@@ -5003,5 +5003,5157 @@
         "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
       }
     }
-  ]
+  ],
+  "supportContext": {
+    "claims": [
+      {
+        "id": "serverless.google-cloud-functions.nodejs26.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs26",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2029-04-29",
+        "conditions": [
+          "Node.js 26 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs26.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs26",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2029-04-30",
+        "conditions": [
+          "Deprecated: Node.js 26 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs26.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs26",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2029-10-31",
+        "conditions": [
+          "Decommissioned: Node.js 26 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs24.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs24",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2028-04-29",
+        "conditions": [
+          "Node.js 24 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs24.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs24",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2028-04-30",
+        "conditions": [
+          "Deprecated: Node.js 24 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs24.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs24",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2028-10-31",
+        "conditions": [
+          "Decommissioned: Node.js 24 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs22.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs22",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2027-04-29",
+        "conditions": [
+          "Node.js 22 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs22.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs22",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2027-04-30",
+        "conditions": [
+          "Deprecated: Node.js 22 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs22.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs22",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2027-10-31",
+        "conditions": [
+          "Decommissioned: Node.js 22 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs22.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs22",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2027-04-29",
+        "conditions": [
+          "Node.js 22 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs22.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs22",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2027-04-30",
+        "conditions": [
+          "Deprecated: Node.js 22 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs22.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs22",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2027-10-31",
+        "conditions": [
+          "Decommissioned: Node.js 22 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs20.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs20",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2026-04-29",
+        "conditions": [
+          "Node.js 20 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs20.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs20",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2026-04-30",
+        "conditions": [
+          "Deprecated: Node.js 20 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs20.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs20",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2026-10-30",
+        "conditions": [
+          "Decommissioned: Node.js 20 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs20.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs20",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2026-04-29",
+        "conditions": [
+          "Node.js 20 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs20.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs20",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2026-04-30",
+        "conditions": [
+          "Deprecated: Node.js 20 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs20.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs20",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2026-10-30",
+        "conditions": [
+          "Decommissioned: Node.js 20 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs18.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs18",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2025-04-29",
+        "conditions": [
+          "Node.js 18 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs18.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs18",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-04-30",
+        "conditions": [
+          "Deprecated: Node.js 18 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs18.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs18",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-10-30",
+        "conditions": [
+          "Decommissioned: Node.js 18 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs18.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs18",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2025-04-29",
+        "conditions": [
+          "Node.js 18 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs18.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs18",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-04-30",
+        "conditions": [
+          "Deprecated: Node.js 18 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs18.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs18",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-10-30",
+        "conditions": [
+          "Decommissioned: Node.js 18 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs16.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs16",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          "Node.js 16 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs16.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs16",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: Node.js 16 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs16.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs16",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: Node.js 16 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs16.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs16",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          "Node.js 16 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs16.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs16",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: Node.js 16 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs16.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs16",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: Node.js 16 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs14.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs14",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          "Node.js 14 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs14.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs14",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: Node.js 14 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs14.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs14",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: Node.js 14 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs14.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs14",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          "Node.js 14 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs14.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs14",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: Node.js 14 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs14.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs14",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: Node.js 14 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs12.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs12",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          "Node.js 12 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs12.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs12",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: Node.js 12 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs12.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs12",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: Node.js 12 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs12.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs12",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          "Node.js 12 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs12.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs12",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: Node.js 12 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs12.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs12",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: Node.js 12 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs10.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs10",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          "Node.js 10 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs10.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs10",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: Node.js 10 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs10.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs10",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: Node.js 10 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs10.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs10",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          "Node.js 10 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs10.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs10",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: Node.js 10 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs10.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs10",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: Node.js 10 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs8.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs8",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2020-06-04",
+        "conditions": [
+          "Node.js 8 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs8.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs8",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2020-06-05",
+        "conditions": [
+          "Deprecated: Node.js 8 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs8.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs8",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2020-06-04",
+        "conditions": [
+          "Node.js 8 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs8.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs8",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2020-06-05",
+        "conditions": [
+          "Deprecated: Node.js 8 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs6.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs6",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2019-04-16",
+        "conditions": [
+          "Node.js 6 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs6.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs6",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2019-04-17",
+        "conditions": [
+          "Deprecated: Node.js 6 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs6.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs6",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2019-04-16",
+        "conditions": [
+          "Node.js 6 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.nodejs6.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs6",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2019-04-17",
+        "conditions": [
+          "Deprecated: Node.js 6 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python315.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python315",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2031-10-09",
+        "conditions": [
+          "Python 3.15 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python315.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python315",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2031-10-10",
+        "conditions": [
+          "Deprecated: Python 3.15 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python315.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python315",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2032-04-10",
+        "conditions": [
+          "Decommissioned: Python 3.15 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python314.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python314",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2030-10-09",
+        "conditions": [
+          "Python 3.14 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python314.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python314",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2030-10-10",
+        "conditions": [
+          "Deprecated: Python 3.14 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python314.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python314",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2031-04-10",
+        "conditions": [
+          "Decommissioned: Python 3.14 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python313.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python313",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2029-10-09",
+        "conditions": [
+          "Python 3.13 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python313.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python313",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2029-10-10",
+        "conditions": [
+          "Deprecated: Python 3.13 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python313.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python313",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2030-04-10",
+        "conditions": [
+          "Decommissioned: Python 3.13 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python312.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python312",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2028-10-01",
+        "conditions": [
+          "Python 3.12 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python312.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python312",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2028-10-02",
+        "conditions": [
+          "Deprecated: Python 3.12 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python312.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python312",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2029-04-02",
+        "conditions": [
+          "Decommissioned: Python 3.12 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python312.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python312",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2028-10-01",
+        "conditions": [
+          "Python 3.12 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python312.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python312",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2028-10-02",
+        "conditions": [
+          "Deprecated: Python 3.12 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python312.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python312",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2029-04-02",
+        "conditions": [
+          "Decommissioned: Python 3.12 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python310.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python310",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2026-10-03",
+        "conditions": [
+          "Python 3.10 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python310.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python310",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2026-10-04",
+        "conditions": [
+          "Deprecated: Python 3.10 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python310.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python310",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2027-04-04",
+        "conditions": [
+          "Decommissioned: Python 3.10 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python310.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python310",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2026-10-03",
+        "conditions": [
+          "Python 3.10 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python310.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python310",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2026-10-04",
+        "conditions": [
+          "Deprecated: Python 3.10 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python310.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python310",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2027-04-04",
+        "conditions": [
+          "Decommissioned: Python 3.10 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python39.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python39",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2025-10-04",
+        "conditions": [
+          "Python 3.9 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python39.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python39",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-10-05",
+        "conditions": [
+          "Deprecated: Python 3.9 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python39.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python39",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2026-04-05",
+        "conditions": [
+          "Decommissioned: Python 3.9 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python39.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python39",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2025-10-04",
+        "conditions": [
+          "Python 3.9 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python39.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python39",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-10-05",
+        "conditions": [
+          "Deprecated: Python 3.9 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python39.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python39",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2026-04-05",
+        "conditions": [
+          "Decommissioned: Python 3.9 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python38.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python38",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2024-10-13",
+        "conditions": [
+          "Python 3.8 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python38.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python38",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2024-10-14",
+        "conditions": [
+          "Deprecated: Python 3.8 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python38.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python38",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-10-14",
+        "conditions": [
+          "Decommissioned: Python 3.8 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python38.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python38",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2024-10-13",
+        "conditions": [
+          "Python 3.8 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python38.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python38",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2024-10-14",
+        "conditions": [
+          "Deprecated: Python 3.8 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python38.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python38",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-10-14",
+        "conditions": [
+          "Decommissioned: Python 3.8 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python37.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python37",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          "Python 3.7 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python37.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python37",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: Python 3.7 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python37.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python37",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: Python 3.7 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python37.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python37",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          "Python 3.7 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python37.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python37",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: Python 3.7 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.python37.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python37",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: Python 3.7 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go125.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go125",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2026-09-30",
+        "conditions": [
+          "Go 1.25 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go125.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go125",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2026-10-01",
+        "conditions": [
+          "Deprecated: Go 1.25 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go125.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go125",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2027-04-01",
+        "conditions": [
+          "Decommissioned: Go 1.25 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go124.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go124",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2026-09-01",
+        "conditions": [
+          "Go 1.24 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go124.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go124",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2026-09-02",
+        "conditions": [
+          "Deprecated: Go 1.24 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go124.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go124",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2027-03-02",
+        "conditions": [
+          "Decommissioned: Go 1.24 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go123.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go123",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2026-02-20",
+        "conditions": [
+          "Go 1.23 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go123.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go123",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2026-02-21",
+        "conditions": [
+          "Deprecated: Go 1.23 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go123.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go123",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2026-08-21",
+        "conditions": [
+          "Decommissioned: Go 1.23 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go122.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go122",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2026-01-27",
+        "conditions": [
+          "Go 1.22 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go122.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go122",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2026-01-28",
+        "conditions": [
+          "Deprecated: Go 1.22 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go122.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go122",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2026-07-28",
+        "conditions": [
+          "Decommissioned: Go 1.22 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go121.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go121",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2025-09-02",
+        "conditions": [
+          "Go 1.21 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go121.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go121",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-09-03",
+        "conditions": [
+          "Deprecated: Go 1.21 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go121.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go121",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2026-03-03",
+        "conditions": [
+          "Decommissioned: Go 1.21 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go121.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go121",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2025-09-02",
+        "conditions": [
+          "Go 1.21 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go121.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go121",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-09-03",
+        "conditions": [
+          "Deprecated: Go 1.21 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go121.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go121",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2026-03-03",
+        "conditions": [
+          "Decommissioned: Go 1.21 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go120.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go120",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2024-04-30",
+        "conditions": [
+          "Go 1.20 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go120.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go120",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2024-05-01",
+        "conditions": [
+          "Deprecated: Go 1.20 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go120.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go120",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-05-01",
+        "conditions": [
+          "Decommissioned: Go 1.20 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go120.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go120",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2024-04-30",
+        "conditions": [
+          "Go 1.20 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go120.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go120",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2024-05-01",
+        "conditions": [
+          "Deprecated: Go 1.20 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go120.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go120",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-05-01",
+        "conditions": [
+          "Decommissioned: Go 1.20 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go119.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go119",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2024-04-29",
+        "conditions": [
+          "Go 1.19 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go119.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go119",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2024-04-30",
+        "conditions": [
+          "Deprecated: Go 1.19 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go119.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go119",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: Go 1.19 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go119.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go119",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2024-04-29",
+        "conditions": [
+          "Go 1.19 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go119.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go119",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2024-04-30",
+        "conditions": [
+          "Deprecated: Go 1.19 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go119.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go119",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: Go 1.19 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go118.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go118",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          "Go 1.18 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go118.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go118",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: Go 1.18 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go118.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go118",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: Go 1.18 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go118.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go118",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          "Go 1.18 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go118.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go118",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: Go 1.18 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go118.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go118",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: Go 1.18 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go116.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go116",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          "Go 1.16 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go116.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go116",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: Go 1.16 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go116.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go116",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: Go 1.16 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go116.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go116",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          "Go 1.16 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go116.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go116",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: Go 1.16 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go116.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go116",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: Go 1.16 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go113.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go113",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          "Go 1.13 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go113.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go113",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: Go 1.13 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go113.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go113",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: Go 1.13 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go113.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go113",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          "Go 1.13 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go113.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go113",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: Go 1.13 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go113.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go113",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: Go 1.13 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go111.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go111",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2020-08-04",
+        "conditions": [
+          "Go 1.11 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go111.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go111",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2020-08-05",
+        "conditions": [
+          "Deprecated: Go 1.11 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go111.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go111",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2020-08-04",
+        "conditions": [
+          "Go 1.11 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.go111.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/go111",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2020-08-05",
+        "conditions": [
+          "Deprecated: Go 1.11 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.java11.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/java11",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2024-10-30",
+        "conditions": [
+          "Java 11 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.java11.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/java11",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2024-10-31",
+        "conditions": [
+          "Deprecated: Java 11 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.java11.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/java11",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-10-31",
+        "conditions": [
+          "Decommissioned: Java 11 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.java11.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/java11",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2024-10-30",
+        "conditions": [
+          "Java 11 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.java11.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/java11",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2024-10-31",
+        "conditions": [
+          "Deprecated: Java 11 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.java11.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/java11",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-10-31",
+        "conditions": [
+          "Decommissioned: Java 11 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby40.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby40",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2029-03-30",
+        "conditions": [
+          "Ruby 4.0 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby40.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby40",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2029-03-31",
+        "conditions": [
+          "Deprecated: Ruby 4.0 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby40.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby40",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2029-09-30",
+        "conditions": [
+          "Decommissioned: Ruby 4.0 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby34.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby34",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2028-03-30",
+        "conditions": [
+          "Ruby 3.4 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby34.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby34",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2028-03-31",
+        "conditions": [
+          "Deprecated: Ruby 3.4 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby34.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby34",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2028-09-30",
+        "conditions": [
+          "Decommissioned: Ruby 3.4 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby33.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby33",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2027-03-30",
+        "conditions": [
+          "Ruby 3.3 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby33.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby33",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2027-03-31",
+        "conditions": [
+          "Deprecated: Ruby 3.3 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby33.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby33",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2027-09-30",
+        "conditions": [
+          "Decommissioned: Ruby 3.3 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby33.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby33",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2027-03-30",
+        "conditions": [
+          "Ruby 3.3 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby33.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby33",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2027-03-31",
+        "conditions": [
+          "Deprecated: Ruby 3.3 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby33.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby33",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2027-09-30",
+        "conditions": [
+          "Decommissioned: Ruby 3.3 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby32.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby32",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2026-03-30",
+        "conditions": [
+          "Ruby 3.2 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby32.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby32",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2026-03-31",
+        "conditions": [
+          "Deprecated: Ruby 3.2 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby32.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby32",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2026-09-30",
+        "conditions": [
+          "Decommissioned: Ruby 3.2 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby32.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby32",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2026-03-30",
+        "conditions": [
+          "Ruby 3.2 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby32.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby32",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2026-03-31",
+        "conditions": [
+          "Deprecated: Ruby 3.2 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby32.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby32",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2026-09-30",
+        "conditions": [
+          "Decommissioned: Ruby 3.2 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby30.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby30",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2024-03-30",
+        "conditions": [
+          "Ruby 3.0 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby30.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby30",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2024-03-31",
+        "conditions": [
+          "Deprecated: Ruby 3.0 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby30.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby30",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-03-31",
+        "conditions": [
+          "Decommissioned: Ruby 3.0 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby30.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby30",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2024-03-30",
+        "conditions": [
+          "Ruby 3.0 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby30.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby30",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2024-03-31",
+        "conditions": [
+          "Deprecated: Ruby 3.0 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby30.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby30",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-03-31",
+        "conditions": [
+          "Decommissioned: Ruby 3.0 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby27.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby27",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          "Ruby 2.7 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby27.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby27",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: Ruby 2.7 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby27.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby27",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: Ruby 2.7 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby27.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby27",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          "Ruby 2.7 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby27.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby27",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: Ruby 2.7 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby27.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby27",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: Ruby 2.7 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby26.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby26",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          "Ruby 2.6 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby26.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby26",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: Ruby 2.6 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby26.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby26",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: Ruby 2.6 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby26.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby26",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          "Ruby 2.6 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby26.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby26",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: Ruby 2.6 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.ruby26.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/ruby26",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: Ruby 2.6 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php85.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php85",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2029-12-30",
+        "conditions": [
+          "PHP 8.5 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php85.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php85",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2029-12-31",
+        "conditions": [
+          "Deprecated: PHP 8.5 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php85.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php85",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2030-06-30",
+        "conditions": [
+          "Decommissioned: PHP 8.5 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php84.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php84",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2028-12-30",
+        "conditions": [
+          "PHP 8.4 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php84.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php84",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2028-12-31",
+        "conditions": [
+          "Deprecated: PHP 8.4 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php84.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php84",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2029-06-30",
+        "conditions": [
+          "Decommissioned: PHP 8.4 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php83.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php83",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2027-12-30",
+        "conditions": [
+          "PHP 8.3 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php83.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php83",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2027-12-31",
+        "conditions": [
+          "Deprecated: PHP 8.3 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php83.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php83",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2028-06-30",
+        "conditions": [
+          "Decommissioned: PHP 8.3 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php82.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php82",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2026-12-30",
+        "conditions": [
+          "PHP 8.2 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php82.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php82",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2026-12-31",
+        "conditions": [
+          "Deprecated: PHP 8.2 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php82.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php82",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2027-06-30",
+        "conditions": [
+          "Decommissioned: PHP 8.2 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php82.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php82",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2026-12-30",
+        "conditions": [
+          "PHP 8.2 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php82.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php82",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2026-12-31",
+        "conditions": [
+          "Deprecated: PHP 8.2 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php82.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php82",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2027-06-30",
+        "conditions": [
+          "Decommissioned: PHP 8.2 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php81.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php81",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2025-12-30",
+        "conditions": [
+          "PHP 8.1 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php81.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php81",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-12-31",
+        "conditions": [
+          "Deprecated: PHP 8.1 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php81.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php81",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2026-06-30",
+        "conditions": [
+          "Decommissioned: PHP 8.1 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php81.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php81",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2025-12-30",
+        "conditions": [
+          "PHP 8.1 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php81.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php81",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-12-31",
+        "conditions": [
+          "Deprecated: PHP 8.1 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php81.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php81",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2026-06-30",
+        "conditions": [
+          "Decommissioned: PHP 8.1 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php74.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php74",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          "PHP 7.4 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php74.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php74",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: PHP 7.4 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php74.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php74",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: PHP 7.4 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php74.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php74",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          "PHP 7.4 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php74.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php74",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: PHP 7.4 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.php74.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/php74",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: PHP 7.4 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.dotnet10.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/dotnet10",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2028-11-13",
+        "conditions": [
+          ".NET 10 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.dotnet10.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/dotnet10",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2028-11-14",
+        "conditions": [
+          "Deprecated: .NET 10 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.dotnet10.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/dotnet10",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2029-05-14",
+        "conditions": [
+          "Decommissioned: .NET 10 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.dotnet8.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/dotnet8",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2026-11-09",
+        "conditions": [
+          ".NET 8 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.dotnet8.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/dotnet8",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2026-11-10",
+        "conditions": [
+          "Deprecated: .NET 8 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.dotnet8.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/dotnet8",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2027-05-10",
+        "conditions": [
+          "Decommissioned: .NET 8 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.dotnet6.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/dotnet6",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2024-11-11",
+        "conditions": [
+          ".NET 6 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.dotnet6.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/dotnet6",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2024-11-12",
+        "conditions": [
+          "Deprecated: .NET 6 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.dotnet6.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/dotnet6",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-11-12",
+        "conditions": [
+          "Decommissioned: .NET 6 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.dotnet6.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/dotnet6",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2024-11-11",
+        "conditions": [
+          ".NET 6 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.dotnet6.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/dotnet6",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2024-11-12",
+        "conditions": [
+          "Deprecated: .NET 6 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.dotnet6.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/dotnet6",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-11-12",
+        "conditions": [
+          "Decommissioned: .NET 6 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.dotnet3.1st-gen.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/dotnet3",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          ".NET Core 3 on 1st gen is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.dotnet3.1st-gen.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/dotnet3",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: .NET Core 3 on 1st gen gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.dotnet3.1st-gen.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/dotnet3",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "1st-gen"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: .NET Core 3 on 1st gen cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.dotnet3.run-functions.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/dotnet3",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveTo": "2024-01-29",
+        "conditions": [
+          ".NET Core 3 on Run functions is before its deprecation date."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.dotnet3.run-functions.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/dotnet3",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2024-01-30",
+        "conditions": [
+          "Deprecated: .NET Core 3 on Run functions gets no runtime support, though Google still allows creation and redeployment."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.google-cloud-functions.dotnet3.run-functions.decommissioned",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-cloud-functions-runtime/dotnet3",
+        "vers": "vers:semver/*",
+        "status": "end-of-life",
+        "scope": {
+          "provider": "google-cloud-functions",
+          "plan": "run-functions"
+        },
+        "effectiveFrom": "2025-01-30",
+        "conditions": [
+          "Decommissioned: .NET Core 3 on Run functions cannot be created or redeployed, and running workloads may be disabled."
+        ],
+        "sources": [
+          {
+            "title": "Cloud Run functions runtime support",
+            "url": "https://cloud.google.com/functions/docs/runtime-support",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      }
+    ]
+  }
 }
