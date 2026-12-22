@@ -1,4 +1,5 @@
 import { isIsoDate } from "../../src/registry.js";
+import { versionScheme } from "../../src/vers.js";
 import { SUPPORTED_SCHEMES } from "../../src/vers/schemes.js";
 import { isoDate } from "./canonical.js";
 import { ImporterError, type DraftRule, type Importer, type ImporterContext } from "./types.js";
@@ -140,6 +141,221 @@ async function optionalText(context: ImporterContext, url: string): Promise<stri
 }
 
 export const debianPackageUrl = (name: string) => `https://sources.debian.org/api/src/${name}/`;
+
+export const DEBIAN_SECURITY_SUPPORT_COMMIT = "4cab597e1ec950561905b97cf29b73e1ebb5e6f8";
+const DEBIAN_SUPPORT_FILES: Readonly<Record<string, string>> = {
+  bullseye: "security-support.deb11",
+  bookworm: "security-support.deb12",
+  trixie: "security-support.deb13",
+};
+const securitySupportBase = "https://salsa.debian.org/debian/debian-security-support/-";
+
+/** The commit-pinned exception list for a Debian suite, as published by debian-security-support. */
+export function debianSupportListUrl(suite: string): string {
+  const file = DEBIAN_SUPPORT_FILES[suite];
+  if (!file) throw new ImporterError(`Unsupported Debian support suite "${suite}".`);
+  return `${securitySupportBase}/raw/${DEBIAN_SECURITY_SUPPORT_COMMIT}/${file}`;
+}
+
+/** Human-readable commit-pinned reference for an exception list. */
+export function debianSupportListArchiveUrl(suite: string): string {
+  const file = DEBIAN_SUPPORT_FILES[suite];
+  if (!file) throw new ImporterError(`Unsupported Debian support suite "${suite}".`);
+  return `${securitySupportBase}/blob/${DEBIAN_SECURITY_SUPPORT_COMMIT}/${file}`;
+}
+
+export const DEBIAN_SUPPORT_SUITES = ["bullseye", "bookworm", "trixie"] as const;
+export type DebianSupportSuite = (typeof DEBIAN_SUPPORT_SUITES)[number];
+
+/** One binary build linked to its Debian source package by madison metadata. */
+export interface DebianSourceBuild {
+  readonly suite: string;
+  readonly binary: string;
+  readonly version: string;
+  readonly source: string;
+  readonly sourceVersion: string;
+  readonly component?: string;
+  readonly architectures: readonly string[];
+  /** JSON pointer to the madison metadata row that identified this build. */
+  readonly pointer: string;
+}
+
+export interface DebianSourceBuildResolution {
+  readonly builds: DebianSourceBuild[];
+  readonly unresolved: { readonly pointer: string; readonly reason: string; readonly binary?: string }[];
+}
+
+export const debianMadisonUrl = (source: string, suite: string) =>
+  `https://api.ftp-master.debian.org/madison?package=${encodeURIComponent(source)}&s=${encodeURIComponent(suite)}&S=1&f=json`;
+
+const DEBIAN_SUITE_KEYS: Readonly<Record<string, ReadonlySet<string>>> = {
+  bullseye: new Set(["oldoldstable", "bullseye"]),
+  bookworm: new Set(["oldstable", "bookworm"]),
+  trixie: new Set(["stable", "trixie"]),
+};
+
+export function isDebianVersion(value: string): boolean {
+  try {
+    versionScheme("deb").compare(value, value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Compare Debian source versions with dpkg ordering, preserving epochs and revisions. */
+export function compareDebianVersions(left: string, right: string): number {
+  return versionScheme("deb").compare(left, right);
+}
+
+/**
+ * Resolve a Debian source package to its binary builds for one suite from madison metadata.
+ * Missing Source fields, malformed versions and duplicate binary identities stay unresolved.
+ */
+export function resolveDebianSourceBuilds(source: string, suite: string, body: string): DebianSourceBuildResolution {
+  let document: unknown;
+  try {
+    document = JSON.parse(body);
+  } catch {
+    throw new ImporterError(`Unexpected Debian madison response for ${source} in ${suite}.`);
+  }
+  if (!Array.isArray(document))
+    throw new ImporterError(`Unexpected Debian madison response for ${source} in ${suite}.`);
+  const suiteKeys = DEBIAN_SUITE_KEYS[suite];
+  const builds: DebianSourceBuild[] = [];
+  const unresolved: { pointer: string; reason: string; binary?: string }[] = [];
+  for (const [elementIndex, element] of document.entries()) {
+    if (!element || typeof element !== "object" || Array.isArray(element)) {
+      unresolved.push({ pointer: `/${elementIndex}`, reason: "madison entry is not an object" });
+      continue;
+    }
+    for (const [binary, suites] of Object.entries(element as Record<string, unknown>)) {
+      if (!suites || typeof suites !== "object" || Array.isArray(suites)) {
+        unresolved.push({
+          pointer: `/${elementIndex}/${escapePointer(binary)}`,
+          reason: "binary has no suite map",
+          binary,
+        });
+        continue;
+      }
+      for (const [suiteKey, versions] of Object.entries(suites as Record<string, unknown>)) {
+        if (suiteKeys && !suiteKeys.has(suiteKey)) continue;
+        if (!versions || typeof versions !== "object" || Array.isArray(versions)) {
+          unresolved.push({
+            pointer: `/${elementIndex}/${escapePointer(binary)}/${escapePointer(suiteKey)}`,
+            reason: "suite has no version map",
+            binary,
+          });
+          continue;
+        }
+        for (const [version, metadata] of Object.entries(versions as Record<string, unknown>)) {
+          const pointer = `/${elementIndex}/${escapePointer(binary)}/${escapePointer(suiteKey)}/${escapePointer(version)}`;
+          if (!metadata || typeof metadata !== "object" || Array.isArray(metadata)) {
+            unresolved.push({ pointer, reason: "build metadata is not an object", binary });
+            continue;
+          }
+          const value = metadata as Record<string, unknown>;
+          const sourceVersion = value.source_version;
+          const architectures = value.architectures;
+          if (typeof value.source !== "string" || !value.source.trim()) {
+            unresolved.push({ pointer, reason: "build has no Source field", binary });
+            continue;
+          }
+          if (value.source !== source) {
+            unresolved.push({ pointer, reason: `Source field names ${value.source}, not ${source}`, binary });
+            continue;
+          }
+          if (typeof sourceVersion !== "string" || !sourceVersion.trim() || !isDebianVersion(sourceVersion)) {
+            unresolved.push({ pointer, reason: "source_version is missing or not a Debian version", binary });
+            continue;
+          }
+          if (!isDebianVersion(version)) {
+            unresolved.push({ pointer, reason: "binary version is not a Debian version", binary });
+            continue;
+          }
+          if (
+            !Array.isArray(architectures) ||
+            architectures.length === 0 ||
+            architectures.some((architecture) => typeof architecture !== "string" || !architecture.trim())
+          ) {
+            unresolved.push({ pointer, reason: "architectures must be a non-empty string list", binary });
+            continue;
+          }
+          const binaryArchitectures = (architectures as string[]).filter((architecture) => architecture !== "source");
+          if (binaryArchitectures.length === 0) continue;
+          builds.push({
+            suite,
+            binary,
+            version,
+            source,
+            sourceVersion,
+            ...(typeof value.component === "string" && value.component ? { component: value.component } : {}),
+            architectures: [...(architectures as string[])],
+            pointer,
+          });
+        }
+      }
+    }
+  }
+  const unique = new Map<string, DebianSourceBuild>();
+  const ambiguous = new Map<string, string[]>();
+  for (const build of builds) {
+    const prior = unique.get(build.binary);
+    if (
+      prior &&
+      (prior.version !== build.version ||
+        prior.source !== build.source ||
+        prior.sourceVersion !== build.sourceVersion ||
+        JSON.stringify(prior.architectures) !== JSON.stringify(build.architectures))
+    ) {
+      ambiguous.set(build.binary, [...(ambiguous.get(build.binary) ?? [prior.pointer]), build.pointer]);
+      continue;
+    }
+    unique.set(build.binary, build);
+  }
+  for (const [binary, pointers] of ambiguous) {
+    unique.delete(binary);
+    unresolved.push({
+      pointer: pointers[0]!,
+      reason: `ambiguous binary mapping at ${pointers.join(", ")}`,
+      binary,
+    });
+  }
+  return {
+    builds: [...unique.values()].sort((left, right) => left.binary.localeCompare(right.binary)),
+    unresolved: unresolved.sort((left, right) => left.pointer.localeCompare(right.pointer)),
+  };
+}
+
+function escapePointer(value: string): string {
+  return value.replaceAll("~", "~0").replaceAll("/", "~1");
+}
+
+/** Return the unique matching binary build, leaving missing or ambiguous mappings undefined. */
+export function resolveDebianBinaryBuild(
+  builds: readonly DebianSourceBuild[],
+  query: {
+    binary: string;
+    suite: string;
+    source?: string;
+    sourceVersion?: string;
+    version?: string;
+    architecture?: string;
+  },
+): DebianSourceBuild | undefined {
+  const matches = builds.filter(
+    (build) =>
+      build.suite === query.suite &&
+      build.binary === query.binary &&
+      (query.source === undefined || build.source === query.source) &&
+      (query.sourceVersion === undefined || build.sourceVersion === query.sourceVersion) &&
+      (query.version === undefined || build.version === query.version) &&
+      (query.architecture === undefined ||
+        (query.architecture !== "source" &&
+          (build.architectures.includes(query.architecture) || build.architectures.includes("all")))),
+  );
+  return matches.length === 1 ? matches[0] : undefined;
+}
 
 export function debianEvidenceFromBody(name: string, releases: DistroRelease[], text: string): Evidence[] {
   const body = JSON.parse(text) as { package?: string; versions?: { version?: string; suites?: string[] }[] };

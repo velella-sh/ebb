@@ -54,6 +54,7 @@ export function countingContext(
 
 /** Builds the summary from a finished draft run. Later stages fill the outcome counts through `withOutcome`. */
 export function summarize(drafts: DraftRegistry, counter: RequestCounter): ImporterRunSummary {
+  const claims = drafts.supportContext?.claims.length ?? 0;
   return {
     version: 1,
     importer: drafts.importer,
@@ -61,8 +62,8 @@ export function summarize(drafts: DraftRegistry, counter: RequestCounter): Impor
     observedAt: drafts.observedAt,
     requests: counter.requests,
     bytes: counter.bytes,
-    candidates: drafts.observedPurls?.length ?? drafts.rules.length,
-    drafts: drafts.rules.length,
+    candidates: drafts.observedPurls?.length ?? drafts.rules.length + claims,
+    drafts: drafts.rules.length + claims,
     promoted: 0,
     carried: 0,
     quarantined: 0,

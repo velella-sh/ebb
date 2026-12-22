@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "ebb.debian-support-depth.selection.v1",
+  "selectionQuery": "Debian security-support exception lists for bullseye, bookworm and trixie pinned at commit 4cab597e1ec950561905b97cf29b73e1ebb5e6f8, resolved to exact binary builds through ftp-master madison metadata for chromium, dnsdist, samba, php-horde-core, rust-openssl and rust-sequoia-sqv",
+  "cursor": {
+    "offset": 0,
+    "limit": 13,
+    "next": null
+  },
+  "capturedAt": "2026-12-22",
+  "inputs": [
+    {
+      "kind": "exception-list",
+      "suite": "bullseye",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "accessedAt": "2026-12-22",
+      "sha256": "1c81a9c92adb53923ea7f1581cf1b633aa9b02593bca773285652eb402e9afad",
+      "pointer": "/"
+    },
+    {
+      "kind": "exception-list",
+      "suite": "bookworm",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+      "accessedAt": "2026-12-22",
+      "sha256": "aca27559e633deecb69b5a769857b98bd78d3ce7bcaf2a97204b902279987296",
+      "pointer": "/"
+    },
+    {
+      "kind": "exception-list",
+      "suite": "trixie",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb13",
+      "accessedAt": "2026-12-22",
+      "sha256": "d392b48a0d303551cddad04dbfa48d114738634d6107a1be5d25e563c13e5521",
+      "pointer": "/"
+    },
+    {
+      "kind": "source-builds",
+      "suite": "bullseye",
+      "source": "chromium",
+      "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "sha256": "241dc9f3aeeaee2b96e1640c4042ee427c62b38cf0c55529eff8f641b33aea9b",
+      "pointer": "/"
+    },
+    {
+      "kind": "source-builds",
+      "suite": "bullseye",
+      "source": "dnsdist",
+      "url": "https://api.ftp-master.debian.org/madison?package=dnsdist&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "sha256": "4b61f703746df774e490311237dc5f9174e251d45ee1773171ef425c8c7e541f",
+      "pointer": "/"
+    },
+    {
+      "kind": "source-builds",
+      "suite": "bullseye",
+      "source": "samba",
+      "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "sha256": "d97c557eafccb4af907c807653aa21fb62840add4f1a937e9994f1a6796ab455",
+      "pointer": "/"
+    },
+    {
+      "kind": "source-builds",
+      "suite": "bookworm",
+      "source": "chromium",
+      "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bookworm&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "sha256": "7ae530e5e94acb7c6681d8b1fa84d46feb7e7907634b0353f34124048663b6b6",
+      "pointer": "/"
+    },
+    {
+      "kind": "source-builds",
+      "suite": "bookworm",
+      "source": "dnsdist",
+      "url": "https://api.ftp-master.debian.org/madison?package=dnsdist&s=bookworm&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "sha256": "498ecec70d4a8d7c1a24f76ee670b7147e1f647528acb39f5d78bffe5ff7df0f",
+      "pointer": "/"
+    },
+    {
+      "kind": "source-builds",
+      "suite": "bookworm",
+      "source": "php-horde-core",
+      "url": "https://api.ftp-master.debian.org/madison?package=php-horde-core&s=bookworm&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "sha256": "e955c8f3b427fb195be6e1e3a3508452dfb514e6b20ff789d067acdadb1bb35b",
+      "pointer": "/"
+    },
+    {
+      "kind": "source-builds",
+      "suite": "bookworm",
+      "source": "rust-openssl",
+      "url": "https://api.ftp-master.debian.org/madison?package=rust-openssl&s=bookworm&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "sha256": "abc26c6052c3518e89cd787fe6ffe2bbd7a9d7f3065e529397bb93e9490e04cc",
+      "pointer": "/"
+    },
+    {
+      "kind": "source-builds",
+      "suite": "trixie",
+      "source": "dnsdist",
+      "url": "https://api.ftp-master.debian.org/madison?package=dnsdist&s=trixie&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "sha256": "e46b21dfac6a6aaa222ffa3cb7e365d472d281e143285f6ef6d5cc740c5f078c",
+      "pointer": "/"
+    },
+    {
+      "kind": "source-builds",
+      "suite": "trixie",
+      "source": "rust-openssl",
+      "url": "https://api.ftp-master.debian.org/madison?package=rust-openssl&s=trixie&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "sha256": "ffbe2b53850d5d278231ac73e946e547ab859cd9464aea05afc54e8417b299ff",
+      "pointer": "/"
+    },
+    {
+      "kind": "source-builds",
+      "suite": "trixie",
+      "source": "rust-sequoia-sqv",
+      "url": "https://api.ftp-master.debian.org/madison?package=rust-sequoia-sqv&s=trixie&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "sha256": "64441dac100215ab4ba3aed0716d9f8fb5cb5c4237f18d81ec56dbaa8a7af214",
+      "pointer": "/"
+    }
+  ],
+  "skippedScopes": [
+    {
+      "scope": "bullseye:golang.*",
+      "reason": "pattern matches no selected Debian source package build"
+    },
+    {
+      "scope": "bookworm:golang.*",
+      "reason": "pattern matches no selected Debian source package build"
+    },
+    {
+      "scope": "trixie:golang.*",
+      "reason": "pattern matches no selected Debian source package build"
+    }
+  ],
+  "digest": "5e50d3afd49e6347ddafe268c0335a67e54bd208f37d4ce2b881562940ec384e"
+}

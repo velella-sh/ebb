@@ -4,8 +4,10 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { validateRegistryV2 } from "../../src/registry.js";
+import { validateRegistryV2, type RegistryV2 } from "../../src/registry.js";
+import type { SupportContextClaim } from "../../src/support-context.js";
 import { gateVersion } from "../../tools/rule-checks/gates.js";
+import type { DraftRegistry } from "../../tools/importers/types.js";
 import { passingPromotionTrail, promoteDrafts, renderPromotion } from "../../tools/importers/promote.js";
 
 test("promotion preserves editorial fields, records gates, and drops only the failed candidate", async () => {
@@ -51,6 +53,59 @@ test("promotion preserves editorial fields, records gates, and drops only the fa
   ]);
   assert.ok(rendered.startsWith(`{"rules":[${compact},`));
   assert.deepEqual(JSON.parse(rendered).rules, [neighbor, promoted, added]);
+});
+
+test("promotion merges and renders added and changed support claims", async () => {
+  const base: SupportContextClaim = {
+    id: "distro.debian.example.claim-1",
+    layer: "distribution",
+    purl: "pkg:deb/debian/example",
+    vers: "vers:deb/1.0",
+    status: "supported",
+    scope: { distribution: "debian", release: "trixie" },
+    conditions: ["Example support."],
+    sources: [
+      {
+        title: "Example source",
+        url: "https://example.test/source",
+        accessedAt: "2026-12-08",
+      },
+    ],
+  };
+  const updated: SupportContextClaim = {
+    ...base,
+    status: "end-of-life",
+    effectiveFrom: "2025-01-01",
+    conditions: ["Example support ended."],
+  };
+  const added: SupportContextClaim = {
+    ...base,
+    id: "distro.debian.example.claim-2",
+    purl: "pkg:deb/debian/other",
+    sources: [{ ...base.sources[0]!, url: "https://example.test/other" }],
+  };
+  const registry = { ecosystem: "distro", rules: [], supportContext: { claims: [base] } } as unknown as RegistryV2;
+  const drafts: DraftRegistry = {
+    importer: "debian-support-depth",
+    ecosystem: "distro",
+    observedAt: "2026-12-08",
+    rules: [],
+    notes: [],
+    supportContext: { claims: [updated, added] },
+  };
+
+  const result = await promoteDrafts(".", registry, drafts, [updated.id, added.id], "2026-12-08", []);
+  assert.deepEqual(result.promoted, [updated.id, added.id]);
+  assert.deepEqual(result.registry.supportContext?.claims, [updated, added]);
+
+  const original = JSON.stringify({ rules: [], supportContext: { claims: [base] } });
+  const rendered = renderPromotion(original, result.registry, result.promoted);
+  const parsed = JSON.parse(rendered) as {
+    rules: unknown[];
+    supportContext: { claims: SupportContextClaim[] };
+  };
+  assert.deepEqual(parsed.rules, []);
+  assert.deepEqual(parsed.supportContext.claims, [updated, added]);
 });
 
 test("historical acknowledgements are immutable", async () => {

@@ -67,6 +67,12 @@ export interface SupportContextSource {
   url: string;
   /** UTC day the source was accessed. */
   accessedAt: string;
+  /** Archived copy of the source, when available. */
+  archiveUrl?: string;
+  /** UTC day the source was archived. */
+  archivedAt?: string;
+  /** JSON pointer to the cited row or record. */
+  pointer?: string;
 }
 
 export interface SupportContextScope {
@@ -317,10 +323,24 @@ function uniqueSources(sources: readonly SupportContextSource[]): SupportContext
   const result: SupportContextSource[] = [];
   const seen = new Set<string>();
   for (const source of sources) {
-    const key = `${source.title}\u0000${source.url}\u0000${source.accessedAt}`;
+    const key = [
+      source.title,
+      source.url,
+      source.accessedAt,
+      source.archiveUrl ?? "",
+      source.archivedAt ?? "",
+      source.pointer ?? "",
+    ].join("\u0000");
     if (seen.has(key)) continue;
     seen.add(key);
-    result.push({ title: source.title, url: source.url, accessedAt: source.accessedAt });
+    result.push({
+      title: source.title,
+      url: source.url,
+      accessedAt: source.accessedAt,
+      ...(source.archiveUrl !== undefined ? { archiveUrl: source.archiveUrl } : {}),
+      ...(source.archivedAt !== undefined ? { archivedAt: source.archivedAt } : {}),
+      ...(source.pointer !== undefined ? { pointer: source.pointer } : {}),
+    });
   }
   return result;
 }
