@@ -28,6 +28,15 @@ test("only new rules of a low precision importer are held after calibration", ()
   assert.equal(candidate.batch.added.length, 0);
   assert.equal(candidate.carried.added, 1);
   assert.equal(candidate.batch.changed.length, 1);
+
+  const claimCandidate = {
+    batch: { added: [], changed: [], removed: [] },
+    supportContext: { added: [{ id: "new-claim" }], changed: [] },
+    carried: { added: 0 },
+  } as unknown as Parameters<typeof holdAdditions>[2];
+  holdAdditions(reports, "low", claimCandidate);
+  assert.equal(claimCandidate.supportContext!.added.length, 0);
+  assert.equal(claimCandidate.carried.added, 1);
 });
 
 import { precisionGate } from "../../tools/safety/precision-gate.js";
