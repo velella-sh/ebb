@@ -1,0 +1,801 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-22",
+  "commit": null,
+  "date": "2026-12-22",
+  "selection": {
+    "path": "tools/importers/selection/lambda-consequences.json",
+    "digest": "40d6b7ffdee618637ba25491fa9b9dff0615b2a180a79e937d59575ad3c90191"
+  },
+  "coverage": {
+    "numerator": 51,
+    "denominator": 52,
+    "growth": 33
+  },
+  "uniqueVerifiedFacts": [
+    {
+      "key": "dotnet10",
+      "event": "deprecation",
+      "date": "2028-11-14"
+    },
+    {
+      "key": "dotnet10",
+      "event": "creation-block",
+      "date": "2028-12-14"
+    },
+    {
+      "key": "dotnet10",
+      "event": "update-block",
+      "date": "2029-01-15"
+    },
+    {
+      "key": "dotnet5.0",
+      "event": "deprecation",
+      "date": "2022-05-10"
+    },
+    {
+      "key": "dotnet6",
+      "event": "deprecation",
+      "date": "2024-12-20"
+    },
+    {
+      "key": "dotnet6",
+      "event": "creation-block",
+      "date": "2027-07-29"
+    },
+    {
+      "key": "dotnet6",
+      "event": "update-block",
+      "date": "2027-08-31"
+    },
+    {
+      "key": "dotnet7",
+      "event": "deprecation",
+      "date": "2024-05-14"
+    },
+    {
+      "key": "dotnet8",
+      "event": "deprecation",
+      "date": "2026-11-10"
+    },
+    {
+      "key": "dotnet8",
+      "event": "creation-block",
+      "date": "2027-07-29"
+    },
+    {
+      "key": "dotnet8",
+      "event": "update-block",
+      "date": "2027-08-31"
+    },
+    {
+      "key": "dotnet9",
+      "event": "deprecation",
+      "date": "2026-11-10"
+    },
+    {
+      "key": "dotnetcore1.0",
+      "event": "deprecation",
+      "date": "2019-06-27"
+    },
+    {
+      "key": "dotnetcore1.0",
+      "event": "creation-block",
+      "date": "2019-06-30"
+    },
+    {
+      "key": "dotnetcore1.0",
+      "event": "update-block",
+      "date": "2019-07-30"
+    },
+    {
+      "key": "dotnetcore2.0",
+      "event": "deprecation",
+      "date": "2019-05-30"
+    },
+    {
+      "key": "dotnetcore2.0",
+      "event": "creation-block",
+      "date": "2019-04-30"
+    },
+    {
+      "key": "dotnetcore2.0",
+      "event": "update-block",
+      "date": "2019-05-30"
+    },
+    {
+      "key": "dotnetcore2.1",
+      "event": "deprecation",
+      "date": "2022-01-05"
+    },
+    {
+      "key": "dotnetcore2.1",
+      "event": "creation-block",
+      "date": "2022-01-05"
+    },
+    {
+      "key": "dotnetcore2.1",
+      "event": "update-block",
+      "date": "2022-04-13"
+    },
+    {
+      "key": "dotnetcore3.1",
+      "event": "deprecation",
+      "date": "2023-04-03"
+    },
+    {
+      "key": "dotnetcore3.1",
+      "event": "creation-block",
+      "date": "2023-04-03"
+    },
+    {
+      "key": "dotnetcore3.1",
+      "event": "update-block",
+      "date": "2023-05-03"
+    },
+    {
+      "key": "go1.x",
+      "event": "deprecation",
+      "date": "2024-01-08"
+    },
+    {
+      "key": "go1.x",
+      "event": "creation-block",
+      "date": "2024-02-08"
+    },
+    {
+      "key": "go1.x",
+      "event": "update-block",
+      "date": "2027-08-31"
+    },
+    {
+      "key": "java11",
+      "event": "deprecation",
+      "date": "2027-06-30"
+    },
+    {
+      "key": "java11",
+      "event": "creation-block",
+      "date": "2027-07-29"
+    },
+    {
+      "key": "java11",
+      "event": "update-block",
+      "date": "2027-08-31"
+    },
+    {
+      "key": "java11.al2023",
+      "event": "deprecation",
+      "date": "2029-06-30"
+    },
+    {
+      "key": "java11.al2023",
+      "event": "creation-block",
+      "date": "2029-07-31"
+    },
+    {
+      "key": "java11.al2023",
+      "event": "update-block",
+      "date": "2029-08-31"
+    },
+    {
+      "key": "java17",
+      "event": "deprecation",
+      "date": "2027-06-30"
+    },
+    {
+      "key": "java17",
+      "event": "creation-block",
+      "date": "2027-07-29"
+    },
+    {
+      "key": "java17",
+      "event": "update-block",
+      "date": "2027-08-31"
+    },
+    {
+      "key": "java17.al2023",
+      "event": "deprecation",
+      "date": "2029-06-30"
+    },
+    {
+      "key": "java17.al2023",
+      "event": "creation-block",
+      "date": "2029-07-31"
+    },
+    {
+      "key": "java17.al2023",
+      "event": "update-block",
+      "date": "2029-08-31"
+    },
+    {
+      "key": "java21",
+      "event": "deprecation",
+      "date": "2029-06-30"
+    },
+    {
+      "key": "java21",
+      "event": "creation-block",
+      "date": "2029-07-31"
+    },
+    {
+      "key": "java21",
+      "event": "update-block",
+      "date": "2029-08-31"
+    },
+    {
+      "key": "java25",
+      "event": "deprecation",
+      "date": "2029-06-30"
+    },
+    {
+      "key": "java25",
+      "event": "creation-block",
+      "date": "2029-07-31"
+    },
+    {
+      "key": "java25",
+      "event": "update-block",
+      "date": "2029-08-31"
+    },
+    {
+      "key": "java8",
+      "event": "deprecation",
+      "date": "2024-01-08"
+    },
+    {
+      "key": "java8",
+      "event": "creation-block",
+      "date": "2024-02-08"
+    },
+    {
+      "key": "java8",
+      "event": "update-block",
+      "date": "2027-08-31"
+    },
+    {
+      "key": "java8.al2",
+      "event": "deprecation",
+      "date": "2027-06-30"
+    },
+    {
+      "key": "java8.al2",
+      "event": "creation-block",
+      "date": "2027-07-29"
+    },
+    {
+      "key": "java8.al2",
+      "event": "update-block",
+      "date": "2027-08-31"
+    },
+    {
+      "key": "java8.al2023",
+      "event": "deprecation",
+      "date": "2029-06-30"
+    },
+    {
+      "key": "java8.al2023",
+      "event": "creation-block",
+      "date": "2029-07-31"
+    },
+    {
+      "key": "java8.al2023",
+      "event": "update-block",
+      "date": "2029-08-31"
+    },
+    {
+      "key": "nodejs",
+      "event": "deprecation",
+      "date": "2016-08-30"
+    },
+    {
+      "key": "nodejs",
+      "event": "creation-block",
+      "date": "2016-09-30"
+    },
+    {
+      "key": "nodejs",
+      "event": "update-block",
+      "date": "2016-10-31"
+    },
+    {
+      "key": "nodejs10.x",
+      "event": "deprecation",
+      "date": "2021-07-30"
+    },
+    {
+      "key": "nodejs10.x",
+      "event": "creation-block",
+      "date": "2021-07-30"
+    },
+    {
+      "key": "nodejs10.x",
+      "event": "update-block",
+      "date": "2022-02-14"
+    },
+    {
+      "key": "nodejs12.x",
+      "event": "deprecation",
+      "date": "2023-03-31"
+    },
+    {
+      "key": "nodejs12.x",
+      "event": "creation-block",
+      "date": "2023-03-31"
+    },
+    {
+      "key": "nodejs12.x",
+      "event": "update-block",
+      "date": "2023-04-30"
+    },
+    {
+      "key": "nodejs14.x",
+      "event": "deprecation",
+      "date": "2023-12-04"
+    },
+    {
+      "key": "nodejs14.x",
+      "event": "creation-block",
+      "date": "2024-01-09"
+    },
+    {
+      "key": "nodejs14.x",
+      "event": "update-block",
+      "date": "2027-08-31"
+    },
+    {
+      "key": "nodejs16.x",
+      "event": "deprecation",
+      "date": "2024-06-12"
+    },
+    {
+      "key": "nodejs16.x",
+      "event": "creation-block",
+      "date": "2027-07-29"
+    },
+    {
+      "key": "nodejs16.x",
+      "event": "update-block",
+      "date": "2027-08-31"
+    },
+    {
+      "key": "nodejs18.x",
+      "event": "deprecation",
+      "date": "2025-09-01"
+    },
+    {
+      "key": "nodejs18.x",
+      "event": "creation-block",
+      "date": "2027-07-29"
+    },
+    {
+      "key": "nodejs18.x",
+      "event": "update-block",
+      "date": "2027-08-31"
+    },
+    {
+      "key": "nodejs20.x",
+      "event": "deprecation",
+      "date": "2026-04-30"
+    },
+    {
+      "key": "nodejs20.x",
+      "event": "creation-block",
+      "date": "2027-07-29"
+    },
+    {
+      "key": "nodejs20.x",
+      "event": "update-block",
+      "date": "2027-08-31"
+    },
+    {
+      "key": "nodejs22.x",
+      "event": "deprecation",
+      "date": "2027-05-30"
+    },
+    {
+      "key": "nodejs22.x",
+      "event": "creation-block",
+      "date": "2027-07-29"
+    },
+    {
+      "key": "nodejs22.x",
+      "event": "update-block",
+      "date": "2027-08-31"
+    },
+    {
+      "key": "nodejs24.x",
+      "event": "deprecation",
+      "date": "2028-04-30"
+    },
+    {
+      "key": "nodejs24.x",
+      "event": "creation-block",
+      "date": "2028-06-01"
+    },
+    {
+      "key": "nodejs24.x",
+      "event": "update-block",
+      "date": "2028-07-01"
+    },
+    {
+      "key": "nodejs4.3",
+      "event": "deprecation",
+      "date": "2020-03-05"
+    },
+    {
+      "key": "nodejs4.3",
+      "event": "creation-block",
+      "date": "2020-02-03"
+    },
+    {
+      "key": "nodejs4.3",
+      "event": "update-block",
+      "date": "2020-03-05"
+    },
+    {
+      "key": "nodejs4.3-edge",
+      "event": "deprecation",
+      "date": "2020-03-05"
+    },
+    {
+      "key": "nodejs4.3-edge",
+      "event": "creation-block",
+      "date": "2019-03-31"
+    },
+    {
+      "key": "nodejs4.3-edge",
+      "event": "update-block",
+      "date": "2019-04-30"
+    },
+    {
+      "key": "nodejs6.10",
+      "event": "deprecation",
+      "date": "2019-08-12"
+    },
+    {
+      "key": "nodejs6.10",
+      "event": "creation-block",
+      "date": "2019-07-12"
+    },
+    {
+      "key": "nodejs6.10",
+      "event": "update-block",
+      "date": "2019-08-12"
+    },
+    {
+      "key": "nodejs8.10",
+      "event": "deprecation",
+      "date": "2020-03-06"
+    },
+    {
+      "key": "nodejs8.10",
+      "event": "creation-block",
+      "date": "2020-02-04"
+    },
+    {
+      "key": "nodejs8.10",
+      "event": "update-block",
+      "date": "2020-03-06"
+    },
+    {
+      "key": "provided",
+      "event": "deprecation",
+      "date": "2024-01-08"
+    },
+    {
+      "key": "provided",
+      "event": "creation-block",
+      "date": "2024-02-08"
+    },
+    {
+      "key": "provided",
+      "event": "update-block",
+      "date": "2027-08-31"
+    },
+    {
+      "key": "provided.al2",
+      "event": "deprecation",
+      "date": "2026-07-31"
+    },
+    {
+      "key": "provided.al2",
+      "event": "creation-block",
+      "date": "2027-07-29"
+    },
+    {
+      "key": "provided.al2",
+      "event": "update-block",
+      "date": "2027-08-31"
+    },
+    {
+      "key": "python2.7",
+      "event": "deprecation",
+      "date": "2021-07-15"
+    },
+    {
+      "key": "python2.7",
+      "event": "creation-block",
+      "date": "2021-07-15"
+    },
+    {
+      "key": "python2.7",
+      "event": "update-block",
+      "date": "2022-05-30"
+    },
+    {
+      "key": "python3.10",
+      "event": "deprecation",
+      "date": "2026-10-31"
+    },
+    {
+      "key": "python3.10",
+      "event": "creation-block",
+      "date": "2027-07-29"
+    },
+    {
+      "key": "python3.10",
+      "event": "update-block",
+      "date": "2027-08-31"
+    },
+    {
+      "key": "python3.11",
+      "event": "deprecation",
+      "date": "2027-06-30"
+    },
+    {
+      "key": "python3.11",
+      "event": "creation-block",
+      "date": "2027-07-29"
+    },
+    {
+      "key": "python3.11",
+      "event": "update-block",
+      "date": "2027-08-31"
+    },
+    {
+      "key": "python3.12",
+      "event": "deprecation",
+      "date": "2028-10-31"
+    },
+    {
+      "key": "python3.12",
+      "event": "creation-block",
+      "date": "2028-11-30"
+    },
+    {
+      "key": "python3.12",
+      "event": "update-block",
+      "date": "2029-01-10"
+    },
+    {
+      "key": "python3.13",
+      "event": "deprecation",
+      "date": "2029-06-30"
+    },
+    {
+      "key": "python3.13",
+      "event": "creation-block",
+      "date": "2029-07-31"
+    },
+    {
+      "key": "python3.13",
+      "event": "update-block",
+      "date": "2029-08-31"
+    },
+    {
+      "key": "python3.14",
+      "event": "deprecation",
+      "date": "2029-06-30"
+    },
+    {
+      "key": "python3.14",
+      "event": "creation-block",
+      "date": "2029-07-31"
+    },
+    {
+      "key": "python3.14",
+      "event": "update-block",
+      "date": "2029-08-31"
+    },
+    {
+      "key": "python3.6",
+      "event": "deprecation",
+      "date": "2022-07-18"
+    },
+    {
+      "key": "python3.6",
+      "event": "creation-block",
+      "date": "2022-07-18"
+    },
+    {
+      "key": "python3.6",
+      "event": "update-block",
+      "date": "2022-08-29"
+    },
+    {
+      "key": "python3.7",
+      "event": "deprecation",
+      "date": "2023-12-04"
+    },
+    {
+      "key": "python3.7",
+      "event": "creation-block",
+      "date": "2024-01-09"
+    },
+    {
+      "key": "python3.7",
+      "event": "update-block",
+      "date": "2027-08-31"
+    },
+    {
+      "key": "python3.8",
+      "event": "deprecation",
+      "date": "2024-10-14"
+    },
+    {
+      "key": "python3.8",
+      "event": "creation-block",
+      "date": "2027-07-29"
+    },
+    {
+      "key": "python3.8",
+      "event": "update-block",
+      "date": "2027-08-31"
+    },
+    {
+      "key": "python3.9",
+      "event": "deprecation",
+      "date": "2025-12-15"
+    },
+    {
+      "key": "python3.9",
+      "event": "creation-block",
+      "date": "2027-07-29"
+    },
+    {
+      "key": "python3.9",
+      "event": "update-block",
+      "date": "2027-08-31"
+    },
+    {
+      "key": "ruby2.5",
+      "event": "deprecation",
+      "date": "2021-07-30"
+    },
+    {
+      "key": "ruby2.5",
+      "event": "creation-block",
+      "date": "2021-07-30"
+    },
+    {
+      "key": "ruby2.5",
+      "event": "update-block",
+      "date": "2022-03-31"
+    },
+    {
+      "key": "ruby2.7",
+      "event": "deprecation",
+      "date": "2023-12-07"
+    },
+    {
+      "key": "ruby2.7",
+      "event": "creation-block",
+      "date": "2024-01-09"
+    },
+    {
+      "key": "ruby2.7",
+      "event": "update-block",
+      "date": "2027-08-31"
+    },
+    {
+      "key": "ruby3.2",
+      "event": "deprecation",
+      "date": "2026-03-31"
+    },
+    {
+      "key": "ruby3.2",
+      "event": "creation-block",
+      "date": "2027-07-29"
+    },
+    {
+      "key": "ruby3.2",
+      "event": "update-block",
+      "date": "2027-08-31"
+    },
+    {
+      "key": "ruby3.3",
+      "event": "deprecation",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "ruby3.3",
+      "event": "creation-block",
+      "date": "2027-07-29"
+    },
+    {
+      "key": "ruby3.3",
+      "event": "update-block",
+      "date": "2027-08-31"
+    },
+    {
+      "key": "ruby3.4",
+      "event": "deprecation",
+      "date": "2028-03-31"
+    },
+    {
+      "key": "ruby3.4",
+      "event": "creation-block",
+      "date": "2028-04-30"
+    },
+    {
+      "key": "ruby3.4",
+      "event": "update-block",
+      "date": "2028-05-31"
+    },
+    {
+      "key": "ruby4.0",
+      "event": "deprecation",
+      "date": "2029-03-31"
+    },
+    {
+      "key": "ruby4.0",
+      "event": "creation-block",
+      "date": "2029-04-30"
+    },
+    {
+      "key": "ruby4.0",
+      "event": "update-block",
+      "date": "2029-05-31"
+    }
+  ],
+  "unresolved": [
+    {
+      "key": "dotnet5.0",
+      "reason": "creation-block cell is \"N/A\"."
+    },
+    {
+      "key": "dotnet5.0",
+      "reason": "update-block cell is \"N/A\"."
+    },
+    {
+      "key": "dotnet7",
+      "reason": "creation-block cell is \"N/A\"."
+    },
+    {
+      "key": "dotnet7",
+      "reason": "update-block cell is \"N/A\"."
+    },
+    {
+      "key": "dotnet9",
+      "reason": "creation-block cell is \"N/A\"."
+    },
+    {
+      "key": "dotnet9",
+      "reason": "update-block cell is \"N/A\"."
+    },
+    {
+      "key": "provided.al2023",
+      "reason": "Listed in two supported tables; the claim-on-source gate finds no unambiguous block, so nothing is promoted."
+    },
+    {
+      "key": "nodejs26.x",
+      "reason": "No rule in the baseline; a new rule needs its own review."
+    },
+    {
+      "key": "python3.15",
+      "reason": "No rule in the baseline; a new rule needs its own review."
+    }
+  ],
+  "freshness": {
+    "accessedAt": "2026-12-22",
+    "maxAgeDays": 90
+  },
+  "precision": {
+    "basis": "recorded AWS table cells",
+    "ambiguousPromoted": 0
+  },
+  "replay": {
+    "identicalOnRepeat": true
+  }
+}

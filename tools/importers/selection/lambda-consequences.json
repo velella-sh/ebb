@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "ebb.lambda-consequences.selection.v1",
+  "selectionQuery": "registry/serverless.json rules with id prefix serverless.aws-lambda.",
+  "cursor": {
+    "offset": 0,
+    "limit": 52,
+    "next": null
+  },
+  "capturedAt": "2026-12-22",
+  "skippedScopes": [
+    {
+      "scope": "container-only shutdown",
+      "reason": "AWS documents no shutdown date; none is inferred."
+    },
+    {
+      "scope": "provided.al2023",
+      "reason": "Listed in two supported tables; the claim-on-source gate finds no unambiguous block, so nothing is promoted."
+    }
+  ],
+  "inputs": [
+    {
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "accessedAt": "2026-12-22",
+      "sha256": "64965f1b43a81644a231d38ba5641e3a2a8a8aef53500ea59d72c37a5b85273f",
+      "pointer": "#runtimes-supported"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "accessedAt": "2026-12-22",
+      "sha256": "12f91c8365f240840b5fc12fe6dda944ca20fb1d9a084fbcabbfb5e756c4771b",
+      "pointer": "#runtimes-deprecated"
+    }
+  ],
+  "digest": "40d6b7ffdee618637ba25491fa9b9dff0615b2a180a79e937d59575ad3c90191"
+}
