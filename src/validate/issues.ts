@@ -28,6 +28,7 @@ export async function standaloneValidators() {
     validateSupportContext: SchemaValidator;
     validateLifecycleConsequences: SchemaValidator;
     validatePythonCompatibility: SchemaValidator;
+    validateJavascriptCompatibility: SchemaValidator;
   };
 }
 

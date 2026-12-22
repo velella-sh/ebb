@@ -160,6 +160,52 @@ export type FirstSupportingResult =
       readonly resolution?: EvidenceResolution;
     };
 
+export interface JavascriptCompatibilityRuntime {
+  readonly purl: string;
+  readonly version: string;
+}
+
+export interface JavascriptCompatibilityQuery extends EvidenceQueryOptions {
+  readonly subject: string;
+  readonly version: string;
+  readonly runtimes: readonly JavascriptCompatibilityRuntime[];
+}
+
+export interface JavascriptCompatibilityConstraint {
+  readonly purl: string;
+  readonly version: string;
+  readonly vers: string;
+  readonly status: "matched" | "mismatched" | "missing";
+}
+
+export interface JavascriptCompatibilityCandidate {
+  readonly rowId: string;
+  readonly subject: string;
+  readonly subjectVers: string;
+  readonly kind: EvidenceKind;
+  readonly source: CompatibilitySource;
+  readonly status: "supported" | "not-supported" | "unknown";
+  readonly constraints: readonly JavascriptCompatibilityConstraint[];
+}
+
+export interface JavascriptCompatibilityResult {
+  readonly schemaVersion: "ebb.javascript-compatibility.v1";
+  readonly query: {
+    readonly subject: string;
+    readonly version: string;
+    readonly runtimes: readonly JavascriptCompatibilityRuntime[];
+    readonly evidence: EvidenceFilter;
+    readonly scope: string;
+    readonly asOf: string | null;
+    readonly observedAt: string | null;
+  };
+  readonly status: "supported" | "not-supported" | "unknown" | "unresolved";
+  readonly reason: string;
+  readonly acceptedRowIds: readonly string[];
+  readonly rejectedRowIds: readonly string[];
+  readonly candidates: readonly JavascriptCompatibilityCandidate[];
+}
+
 interface CompiledRow {
   row: CompatibilityRow;
   subject: VersRange;
@@ -177,6 +223,7 @@ interface CompiledRow {
 /** A reader backed by an explicit set of compatibility tables. */
 export interface CompatibilityReader {
   requirementsOf(purl: string, version: string): readonly CompatibilityRow[];
+  supports(query: JavascriptCompatibilityQuery): JavascriptCompatibilityResult;
   supports(
     purl: string,
     version: string,
@@ -715,20 +762,148 @@ export function createCompatibilityReader(tables: readonly CompatibilityTable[])
     return resolveCompiled(compiled, query).resolution;
   }
 
+  function javascriptSupports(query: JavascriptCompatibilityQuery): JavascriptCompatibilityResult {
+    const subject = purlIdentity(query.subject);
+    const runtimes = query.runtimes.map(({ purl, version }) => ({ purl: purlIdentity(purl), version }));
+    const evidence = query.evidence ?? query.kind ?? "all";
+    const scope = query.scope ?? "runtime";
+    const asOf = query.asOf ?? null;
+    const observedAt = query.observedAt ?? null;
+    const normalizedQuery = { subject, version: query.version, runtimes, evidence, scope, asOf, observedAt };
+    const entries = (bySubject.get(subject) ?? []).filter(
+      ({ row, subject: subjectRange, scope: rowScope, observedAt: rowObserved }) =>
+        matches(subjectRange, query.version) &&
+        row.withdrawn !== true &&
+        (scope === "*" || rowScope === scope) &&
+        (evidence === "all" || row.kind === evidence) &&
+        (row.kind !== "documented" || isStableRuntime(subject, query.version)) &&
+        effectiveAt(row, asOf ?? undefined) &&
+        (observedAt === null || rowObserved <= observedAt),
+    );
+    const candidates: JavascriptCompatibilityCandidate[] = entries
+      .map((entry) => {
+        const constraints = runtimes.map((runtime): JavascriptCompatibilityConstraint => {
+          const ranges = entry.requirements.filter(({ purl }) => purl === runtime.purl);
+          if (!ranges.length) return { ...runtime, vers: "vers:generic/*", status: "missing" };
+          const stable = entry.kind !== "documented" || isStableRuntime(runtime.purl, runtime.version);
+          const status =
+            stable &&
+            canUse(entry.row, runtime.purl, runtime.version) &&
+            ranges.every(({ range }) => matches(range, runtime.version))
+              ? "matched"
+              : "mismatched";
+          return { ...runtime, vers: ranges.map(({ text }) => text).join("|"), status };
+        });
+        const status = constraints.every(({ status }) => status === "matched")
+          ? "supported"
+          : constraints.some(({ status }) => status === "missing")
+            ? "unknown"
+            : "not-supported";
+        return {
+          rowId: entry.id,
+          subject: entry.row.subject,
+          subjectVers: entry.row.subjectVers,
+          kind: entry.kind,
+          source: entry.row.source,
+          status,
+          constraints,
+        } as const;
+      })
+      .sort((left, right) => (left.rowId < right.rowId ? -1 : left.rowId > right.rowId ? 1 : 0));
+    const complete = candidates.filter(({ constraints }) => constraints.every(({ status }) => status !== "missing"));
+    const documented = complete.filter(({ kind }) => kind === "documented");
+    const authoritative =
+      evidence === "all" && documented.length ? documented : complete.length ? complete : candidates;
+    const specificityOf = (rowId: string) => {
+      const entry = entries.find(({ id }) => id === rowId);
+      return entry ? specificity(entry) : 0;
+    };
+    const supported = authoritative.filter(({ status }) => status === "supported");
+    const rejectedRowIds = authoritative.filter(({ status }) => status !== "supported").map(({ rowId }) => rowId);
+    if (supported.length) {
+      const top = Math.max(...supported.map(({ rowId }) => specificityOf(rowId)));
+      const accepted = supported.filter(({ rowId }) => specificityOf(rowId) === top);
+      const opposing = authoritative.filter(
+        ({ status, rowId }) => status !== "supported" && specificityOf(rowId) === top,
+      );
+      if (
+        opposing.length &&
+        accepted.length !== authoritative.filter(({ rowId }) => specificityOf(rowId) === top).length
+      ) {
+        return {
+          schemaVersion: "ebb.javascript-compatibility.v1",
+          query: normalizedQuery,
+          status: "unresolved",
+          reason: "equally specific framework rows disagree",
+          acceptedRowIds: accepted.map(({ rowId }) => rowId),
+          rejectedRowIds,
+          candidates,
+        };
+      }
+      return {
+        schemaVersion: "ebb.javascript-compatibility.v1",
+        query: normalizedQuery,
+        status: "supported",
+        reason: "one framework row satisfies every queried runtime constraint",
+        acceptedRowIds: accepted.map(({ rowId }) => rowId),
+        rejectedRowIds: authoritative
+          .filter(
+            ({ rowId, status }) =>
+              status !== "supported" || specificityOf(rowId) !== top || !accepted.some((row) => row.rowId === rowId),
+          )
+          .map(({ rowId }) => rowId),
+        candidates,
+      };
+    }
+    if (authoritative.length) {
+      return {
+        schemaVersion: "ebb.javascript-compatibility.v1",
+        query: normalizedQuery,
+        status: "not-supported",
+        reason:
+          "no complete framework row satisfies all constraints; constraints from different rows cannot be combined",
+        acceptedRowIds: [],
+        rejectedRowIds: authoritative.map(({ rowId }) => rowId),
+        candidates,
+      };
+    }
+    return {
+      schemaVersion: "ebb.javascript-compatibility.v1",
+      query: normalizedQuery,
+      status: "unknown",
+      reason: candidates.length
+        ? "no authoritative row applies"
+        : "no framework row matches the queried subject version",
+      acceptedRowIds: [],
+      rejectedRowIds: [],
+      candidates,
+    };
+  }
+
+  function supports(query: JavascriptCompatibilityQuery): JavascriptCompatibilityResult;
   function supports(
     purl: string,
     version: string,
     runtimePurl: string,
     runtimeVersion: string,
     options?: EvidenceQueryOptions,
-  ): SupportResult {
-    if (options === undefined) return legacySupports(purl, version, runtimePurl, runtimeVersion);
+  ): SupportResult;
+  function supports(
+    purlOrQuery: string | JavascriptCompatibilityQuery,
+    version?: string,
+    runtimePurl?: string,
+    runtimeVersion?: string,
+    options?: EvidenceQueryOptions,
+  ): SupportResult | JavascriptCompatibilityResult {
+    if (typeof purlOrQuery !== "string") return javascriptSupports(purlOrQuery);
+    const purl = purlOrQuery;
+    if (options === undefined) return legacySupports(purl, version!, runtimePurl!, runtimeVersion!);
     const internal = resolveCompiled(compiled, {
       ...options,
       subject: purl,
-      version,
-      runtime: runtimePurl,
-      runtimeVersion,
+      version: version!,
+      runtime: runtimePurl!,
+      runtimeVersion: runtimeVersion!,
     });
     const { resolution } = internal;
     if (resolution.status === "supported" || resolution.status === "not-supported") {
@@ -805,15 +980,24 @@ export function requirementsOf(purl: string, version: string): readonly Compatib
   return bundled().requirementsOf(purl, version);
 }
 
-/** Evaluates one runtime against the applicable compatibility rows. */
+/** Evaluates one runtime or a joint set of runtimes against complete compatibility rows. */
+export function supports(query: JavascriptCompatibilityQuery): JavascriptCompatibilityResult;
 export function supports(
   purl: string,
   version: string,
   runtimePurl: string,
   runtimeVersion: string,
   options?: EvidenceQueryOptions,
-): SupportResult {
-  return bundled().supports(purl, version, runtimePurl, runtimeVersion, options);
+): SupportResult;
+export function supports(
+  purlOrQuery: string | JavascriptCompatibilityQuery,
+  version?: string,
+  runtimePurl?: string,
+  runtimeVersion?: string,
+  options?: EvidenceQueryOptions,
+): SupportResult | JavascriptCompatibilityResult {
+  if (typeof purlOrQuery !== "string") return bundled().supports(purlOrQuery);
+  return bundled().supports(purlOrQuery, version!, runtimePurl!, runtimeVersion!, options);
 }
 
 /** Finds the first explicitly supported release evidenced by the bundled tables. */

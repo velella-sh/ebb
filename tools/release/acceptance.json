@@ -352,6 +352,11 @@
       "key": "python-compatibility-7",
       "epic": 2624,
       "run": ["node", "--test", "dist/tests/packed-python-compatibility.test.js"]
+    },
+    {
+      "key": "javascript-compatibility-7",
+      "epic": 2623,
+      "run": ["node", "--test", "dist/tests/packed-javascript-compatibility.test.js"]
     }
   ]
 }

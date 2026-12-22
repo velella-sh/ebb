@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-22",
+  "commit": "deae6bc71eaac01c03b11993090ed827208cc0ab",
+  "selection": "tools/importers/selection/javascript-compatibility.json",
+  "baseline": {
+    "eligibleKeys": 12,
+    "coverageDenominator": 12,
+    "uniqueVerifiedFacts": 12
+  },
+  "candidate": {
+    "uniqueVerifiedFacts": 30,
+    "coverageDenominator": 12,
+    "fixedCohortCovered": 12,
+    "addedUniqueVerifiedFacts": 18,
+    "inventoryRows": 30
+  },
+  "unresolvedRecords": [],
+  "sourceAge": {
+    "oldest": "2026-12-22",
+    "accessedAt": "2026-12-22",
+    "days": 0,
+    "maxAgeDays": 30
+  },
+  "precision": {
+    "checkedCases": 8,
+    "verifiedCases": 8,
+    "ratio": 1
+  },
+  "replay": {
+    "identicalOnRepeat": true
+  },
+  "inventoryGrowth": {
+    "documentedAngular": 16,
+    "documentedNext": 4,
+    "declaredNext": 10
+  }
+}

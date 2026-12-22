@@ -1,0 +1,73 @@
+{
+  "tables": [
+    {
+      "schemaVersion": "ebb.compat.v1",
+      "rows": [
+        {
+          "id": "angular-20.2",
+          "subject": "pkg:npm/%40angular/core",
+          "subjectVers": "vers:npm/>=20.2.0|<20.4.0",
+          "kind": "documented",
+          "source": {
+            "url": "https://angular.dev/reference/versions",
+            "title": "Angular version compatibility",
+            "accessedAt": "2026-12-22"
+          },
+          "requires": [
+            {
+              "purl": "pkg:generic/nodejs",
+              "vers": "vers:semver/>=20.19.0|<21.0.0|>=22.12.0|<23.0.0|>=24.0.0|<25.0.0"
+            },
+            { "purl": "pkg:npm/typescript", "vers": "vers:npm/>=5.8.0|<6.0.0" },
+            { "purl": "pkg:npm/rxjs", "vers": "vers:npm/>=6.5.3|<7.0.0|>=7.4.0|<8.0.0" }
+          ]
+        },
+        {
+          "id": "angular-19.2",
+          "subject": "pkg:npm/%40angular/core",
+          "subjectVers": "vers:npm/>=19.2.0|<19.3.0",
+          "kind": "documented",
+          "source": {
+            "url": "https://angular.dev/reference/versions",
+            "title": "Angular version compatibility",
+            "accessedAt": "2026-12-22"
+          },
+          "requires": [
+            {
+              "purl": "pkg:generic/nodejs",
+              "vers": "vers:semver/>=18.19.1|<19.0.0|>=20.11.1|<21.0.0|>=22.0.0|<23.0.0"
+            },
+            { "purl": "pkg:npm/typescript", "vers": "vers:npm/>=5.5.0|<5.9.0" },
+            { "purl": "pkg:npm/rxjs", "vers": "vers:npm/>=6.5.3|<7.0.0|>=7.4.0|<8.0.0" }
+          ]
+        }
+      ]
+    }
+  ],
+  "valid": {
+    "subject": "pkg:npm/%40angular/core",
+    "version": "20.2.5",
+    "runtimes": [
+      { "purl": "pkg:generic/nodejs", "version": "20.19.0" },
+      { "purl": "pkg:npm/typescript", "version": "5.8.1" },
+      { "purl": "pkg:npm/rxjs", "version": "7.8.1" }
+    ]
+  },
+  "crossRow": {
+    "subject": "pkg:npm/%40angular/core",
+    "version": "20.2.5",
+    "runtimes": [
+      { "purl": "pkg:generic/nodejs", "version": "20.19.0" },
+      { "purl": "pkg:npm/typescript", "version": "5.5.0" },
+      { "purl": "pkg:npm/rxjs", "version": "7.8.1" }
+    ]
+  },
+  "missingPeer": {
+    "subject": "pkg:npm/%40angular/core",
+    "version": "20.2.5",
+    "runtimes": [
+      { "purl": "pkg:generic/nodejs", "version": "20.19.0" },
+      { "purl": "pkg:npm/typescript", "version": "5.8.1" }
+    ]
+  }
+}

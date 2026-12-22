@@ -19,6 +19,7 @@ ajv.addSchema(JSON.parse(await readFile("schemas/evidence-resolution.v1.schema.j
 ajv.addSchema(JSON.parse(await readFile("schemas/support-context.v1.schema.json", "utf8")));
 ajv.addSchema(JSON.parse(await readFile("schemas/lifecycle-consequences.v1.schema.json", "utf8")));
 ajv.addSchema(JSON.parse(await readFile("schemas/python-compatibility.v1.schema.json", "utf8")));
+ajv.addSchema(JSON.parse(await readFile("schemas/javascript-compatibility.v1.schema.json", "utf8")));
 const contents = standaloneCode(ajv, {
   validate: "https://velella.sh/ebb/schemas/lifecycle/document.schema.json",
   validateDeclaration: "https://velella.sh/ebb/schemas/lifecycle/declaration.schema.json",
@@ -28,6 +29,7 @@ const contents = standaloneCode(ajv, {
   validateSupportContext: "https://velella.sh/ebb/schemas/support-context.v1.schema.json",
   validateLifecycleConsequences: "https://github.com/velella-sh/ebb/schemas/lifecycle-consequences.v1.schema.json",
   validatePythonCompatibility: "https://velella.sh/ebb/schemas/python-compatibility.v1.schema.json",
+  validateJavascriptCompatibility: "https://velella.sh/ebb/schemas/javascript-compatibility.v1.schema.json",
 });
 const result = await build({
   stdin: { contents, resolveDir: process.cwd() },
