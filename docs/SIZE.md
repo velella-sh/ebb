@@ -113,3 +113,5 @@ The Cargo yanked-version cohort adds 5 lifecycle entries for versions withdrawn 
 The Ubuntu ESM tier cohort adds component-scoped support context claims for `nginx`, `pcre3` and `redis`, each with exact build lists. The combined Worker measures 647,861 gzip bytes, so its budget rises from 632 KiB to 634 KiB.
 
 The Alpine branch cohort adds support context claims for `nginx`, `postgresql17` and `redis` per branch, repository and architecture. The combined Worker measures 649,579 gzip bytes, so its budget rises from 634 KiB to 636 KiB.
+
+The managed Kubernetes cohort adds support context claims for GKE release channels, EKS support stages and AKS support plans. The combined Worker measures 652,738 gzip bytes, so its budget rises from 636 KiB to 640 KiB.

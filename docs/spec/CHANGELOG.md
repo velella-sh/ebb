@@ -11,6 +11,10 @@ The Lifecycle Format has no version numbers. Each entry records a change by its 
 
 The [Alpine branches and repositories contract](https://velella.sh/ebb/spec/alpine-branches/) adds support context claims by branch, repository, architecture and package revision over a fixed Alpine package cohort. Existing payloads and readers are unchanged.
 
+## 2026-12-22 · Managed Kubernetes channels and plans
+
+The [managed Kubernetes channels and plans contract](https://velella.sh/ebb/spec/managed-kubernetes-depth/) adds support context claims for GKE release channels, EKS support stages and AKS support plans. Existing payloads and readers are unchanged.
+
 ## 2026-12-22 · Lambda operation blocks
 
 The [Lambda operation blocks contract](https://velella.sh/ebb/spec/lambda-consequences/) adds creation-block and update-block milestones to deprecated Lambda runtime rules. Existing fields and rule IDs are unchanged.

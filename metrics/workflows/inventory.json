@@ -6,8 +6,8 @@
   "observedAt": "2026-12-16T18:01:18.432Z",
   "since": "2026-09-17T18:01:18.432Z",
   "revision": "dd48360fadce90c9842e55b129cf9470065c72ce",
-  "workflowCount": 64,
-  "cronCount": 37,
+  "workflowCount": 65,
+  "cronCount": 38,
   "workflows": [
     {
       "file": "accuracy-bench.yml",
@@ -12500,6 +12500,29 @@
         "schedule": [
           {
             "cron": "37 7 * * 4"
+          }
+        ],
+        "workflow_dispatch": null
+      },
+      "permissions": {},
+      "jobs": {
+        "refresh": {
+          "permissions": {
+            "contents": "write",
+            "pull-requests": "write"
+          }
+        }
+      },
+      "runs": [],
+      "noRuns": true,
+      "everyRunFailed": false
+    },
+    {
+      "file": "managed-kubernetes.yml",
+      "triggers": {
+        "schedule": [
+          {
+            "cron": "47 7 * * 5"
           }
         ],
         "workflow_dispatch": null
