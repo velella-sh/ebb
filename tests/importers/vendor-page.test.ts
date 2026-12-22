@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { vendorPageDrafts, vendorPages } from "../../tools/importers/vendor-page.js";
+import { vendorPageDrafts, vendorPages, vendorTables } from "../../tools/importers/vendor-page.js";
 import { vendorFeedClaim } from "../../tools/rule-checks/machine/vendor-feed.js";
 import { runImporter } from "../../tools/importers/run.js";
 import { vendorPageImporters } from "../../tools/importers/vendor-page.js";
@@ -10,6 +10,26 @@ const table = (headers: string[], rows: string[][]) =>
   `<table><tr>${headers.map((value) => `<th>${value}</th>`).join("")}</tr>${rows
     .map((row) => `<tr>${row.map((value) => `<td>${value}</td>`).join("")}</tr>`)
     .join("")}</table>`;
+
+test("the generic table reader keeps cell text, sortable values and headings in document order", () => {
+  const html =
+    "<h1>Product tables</h1><h2>RHEL 9 Release Life Cycle</h2><table><tr><th>Application Stream</th><th>Retirement Date</th></tr>" +
+    '<tr><td>PHP 8.1 &amp; friends &amp;lt;b&amp;gt;</td><td data-order="2025-05">May 2025</td></tr></table>' +
+    "<table><tr><td>Empty header table</td></tr></table>";
+  assert.deepEqual(vendorTables(html), [
+    {
+      headings: ["Product tables", "RHEL 9 Release Life Cycle"],
+      rows: [
+        [{ text: "Application Stream" }, { text: "Retirement Date" }],
+        [{ text: "PHP 8.1 & friends &lt;b&gt;" }, { text: "May 2025", dataOrder: "2025-05" }],
+      ],
+    },
+    {
+      headings: ["Product tables", "RHEL 9 Release Life Cycle"],
+      rows: [[{ text: "Empty header table" }]],
+    },
+  ]);
+});
 
 test("RHEL reads uniquely dated retired minor lines under the documented policy", () => {
   const page = vendorPages.find(({ id }) => id === "vendor-rhel")!;
