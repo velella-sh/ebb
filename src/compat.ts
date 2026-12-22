@@ -231,9 +231,6 @@ type DatabaseDriverAliasQuery = DatabaseDriverCompatibilityQuery &
     | { readonly server: JavascriptCompatibilityRuntime }
     | { readonly extraAxes: readonly JavascriptCompatibilityRuntime[] }
   );
-type JavascriptNpmQuery = JavascriptCompatibilityQuery & {
-  readonly subject: `pkg:npm/${string}`;
-};
 
 export interface DatabaseDriverCompatibilityResult {
   readonly schemaVersion: "ebb.database-driver-compatibility.v1";
@@ -342,10 +339,8 @@ export interface CompatibilityReader {
   requirementsOf(purl: string, version: string): readonly CompatibilityRow[];
   supports(query: DatabaseDriverMavenQuery): DatabaseDriverCompatibilityResult;
   supports(query: DatabaseDriverAliasQuery): DatabaseDriverCompatibilityResult;
-  supports(query: JavascriptNpmQuery): JavascriptCompatibilityResult;
-  supports(
-    query: JavascriptCompatibilityQuery | DatabaseDriverCompatibilityQuery,
-  ): JavascriptCompatibilityResult | DatabaseDriverCompatibilityResult;
+  supports(query: JavascriptCompatibilityQuery): JavascriptCompatibilityResult;
+  supports(query: DatabaseDriverCompatibilityQuery): DatabaseDriverCompatibilityResult;
   supports(query: KubernetesCompatibilityQuery): KubernetesCompatibilityResult;
   supports(
     purl: string,
@@ -364,6 +359,12 @@ export interface CompatibilityReader {
 }
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+function isCalendarDate(value: string): boolean {
+  if (!ISO_DATE.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
 
 function hash(value: string): string {
   let digest = 0x811c9dc5;
@@ -1287,17 +1288,20 @@ export function createCompatibilityReader(tables: readonly CompatibilityTable[])
 
   function databaseDriverSupports(query: DatabaseDriverCompatibilityQuery): DatabaseDriverCompatibilityResult {
     const subject = purlIdentity(query.subject);
-    const axes = query.runtimes ?? [
+    const baseAxes = query.runtimes ?? [
       ...(query.runtime ? [query.runtime] : []),
       ...(query.server ? [query.server] : []),
-      ...(query.extraAxes ?? []),
     ];
+    const axes = [...baseAxes, ...(query.extraAxes ?? [])];
     if (axes.length === 0) throw new EbbError("invalid-version", "At least one runtime axis is required.");
     const runtimes = axes.map(({ purl, version }) => ({ purl: purlIdentity(purl), version }));
     const evidence = query.evidence ?? query.kind ?? "all";
     const scope = query.scope ?? "runtime";
     const asOf = query.asOf ?? null;
     const observedAt = query.observedAt ?? null;
+    if (asOf !== null && !isCalendarDate(asOf)) throw new EbbError("invalid-date", `Invalid asOf date "${asOf}".`);
+    if (observedAt !== null && !isCalendarDate(observedAt))
+      throw new EbbError("invalid-date", `Invalid observedAt date "${observedAt}".`);
     const normalizedQuery = { subject, version: query.version, runtimes, evidence, scope, asOf, observedAt };
     const entries = (bySubject.get(subject) ?? []).filter(
       ({ row, subject: subjectRange, scope: rowScope, observedAt: rowObserved }) =>
@@ -1419,21 +1423,14 @@ export function createCompatibilityReader(tables: readonly CompatibilityTable[])
   function isDatabaseDriverQuery(query: JavascriptCompatibilityQuery | DatabaseDriverCompatibilityQuery): boolean {
     if ("runtime" in query || "server" in query || "extraAxes" in query) return true;
     const identity = purlIdentity(query.subject);
-    if (
-      identity === "pkg:maven/org.postgresql/postgresql" ||
-      identity === "pkg:maven/com.mysql/mysql-connector-j" ||
-      identity === "pkg:maven/mysql/mysql-connector-java"
-    )
-      return true;
+    if (identity.startsWith("pkg:maven/")) return true;
     return (bySubject.get(identity) ?? []).some(({ id }) => id.startsWith("database-driver-compatibility."));
   }
 
   function supports(query: DatabaseDriverMavenQuery): DatabaseDriverCompatibilityResult;
   function supports(query: DatabaseDriverAliasQuery): DatabaseDriverCompatibilityResult;
-  function supports(query: JavascriptNpmQuery): JavascriptCompatibilityResult;
-  function supports(
-    query: JavascriptCompatibilityQuery | DatabaseDriverCompatibilityQuery,
-  ): JavascriptCompatibilityResult | DatabaseDriverCompatibilityResult;
+  function supports(query: JavascriptCompatibilityQuery): JavascriptCompatibilityResult;
+  function supports(query: DatabaseDriverCompatibilityQuery): DatabaseDriverCompatibilityResult;
   function supports(query: KubernetesCompatibilityQuery): KubernetesCompatibilityResult;
   function supports(
     purl: string,
@@ -1547,10 +1544,8 @@ export function requirementsOf(purl: string, version: string): readonly Compatib
 export function supports(query: DatabaseDriverMavenQuery): DatabaseDriverCompatibilityResult;
 export function supports(query: DatabaseDriverAliasQuery): DatabaseDriverCompatibilityResult;
 /** Evaluates one runtime or a joint set of runtimes against complete compatibility rows. */
-export function supports(query: JavascriptNpmQuery): JavascriptCompatibilityResult;
-export function supports(
-  query: JavascriptCompatibilityQuery | DatabaseDriverCompatibilityQuery,
-): JavascriptCompatibilityResult | DatabaseDriverCompatibilityResult;
+export function supports(query: JavascriptCompatibilityQuery): JavascriptCompatibilityResult;
+export function supports(query: DatabaseDriverCompatibilityQuery): DatabaseDriverCompatibilityResult;
 /** Evaluates explicit Kubernetes component versions against directional skew policies. */
 export function supports(query: KubernetesCompatibilityQuery): KubernetesCompatibilityResult;
 export function supports(

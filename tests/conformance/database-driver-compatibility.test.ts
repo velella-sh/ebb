@@ -8,7 +8,10 @@ import {
   createCompatibilityReader,
   supports,
   type CompatibilityTable,
+  type DatabaseDriverCompatibilityQuery,
   type DatabaseDriverCompatibilityResult,
+  type JavascriptCompatibilityQuery,
+  type JavascriptCompatibilityResult,
 } from "../../src/compat.js";
 import { standaloneValidators } from "../../src/validate/issues.js";
 
@@ -67,6 +70,25 @@ test("joint driver tuples keep row identity and preserve unknown axes", () => {
     ["matched", "matched", "missing"],
   );
 
+  const combinedExtra = reader.supports({
+    subject: "pkg:maven/org.postgresql/postgresql",
+    version: "42.7.15",
+    runtimes: [
+      { purl: "pkg:generic/java", version: "17" },
+      { purl: "pkg:generic/postgresql", version: "16.4" },
+    ],
+    extraAxes: [{ purl: "pkg:generic/openssl", version: "3.0" }],
+  });
+  assert.equal(combinedExtra.status, "unknown");
+  assert.deepEqual(
+    combinedExtra.query.runtimes.map(({ purl }) => purl),
+    ["pkg:generic/java", "pkg:generic/postgresql", "pkg:generic/openssl"],
+  );
+  assert.deepEqual(
+    combinedExtra.candidates[0]?.constraints.map((constraint) => constraint.status),
+    ["matched", "matched", "missing"],
+  );
+
   const prerelease = reader.supports(cases.prerelease as never);
   assert.equal(prerelease.status, "unknown");
   assert.deepEqual(
@@ -94,9 +116,82 @@ test("documented driver query overload returns the database result type", () => 
   };
   const bundled: DatabaseDriverCompatibilityResult = supports(query);
   assert.equal(bundled.schemaVersion, "ebb.database-driver-compatibility.v1");
+  const typedDatabase: DatabaseDriverCompatibilityQuery = {
+    subject: "pkg:maven/org.postgresql/postgresql",
+    version: "42.7.15",
+    runtimes: [
+      { purl: "pkg:generic/java", version: "17" },
+      { purl: "pkg:generic/postgresql", version: "16.4" },
+    ],
+  };
+  const bundledTyped: DatabaseDriverCompatibilityResult = supports(typedDatabase);
+  assert.equal(bundledTyped.schemaVersion, "ebb.database-driver-compatibility.v1");
+  const jsQuery: JavascriptCompatibilityQuery = {
+    subject: "pkg:npm/%40angular/core",
+    version: "20.2.5",
+    runtimes: [{ purl: "pkg:generic/nodejs", version: "22.12.0" }],
+  };
+  const jsBundled: JavascriptCompatibilityResult = supports(jsQuery);
+  assert.equal(jsBundled.schemaVersion, "ebb.javascript-compatibility.v1");
   const reader = createCompatibilityReader(cases.tables);
   const fromReader: DatabaseDriverCompatibilityResult = reader.supports(query);
+  const typedFromReader: DatabaseDriverCompatibilityResult = reader.supports(typedDatabase);
+  const jsFromReader: JavascriptCompatibilityResult = reader.supports(jsQuery);
   assert.equal(fromReader.schemaVersion, "ebb.database-driver-compatibility.v1");
+  assert.equal(typedFromReader.schemaVersion, "ebb.database-driver-compatibility.v1");
+  assert.equal(jsFromReader.schemaVersion, "ebb.javascript-compatibility.v1");
+});
+
+test("Maven driver routing matches database overloads for unknown and custom tables", () => {
+  const missing: DatabaseDriverCompatibilityResult = supports({
+    subject: "pkg:maven/org.example/missing",
+    version: "1.0.0",
+    runtimes: [{ purl: "pkg:generic/java", version: "17" }],
+  });
+  assert.equal(missing.schemaVersion, "ebb.database-driver-compatibility.v1");
+  assert.equal(missing.status, "unknown");
+
+  const reader = createCompatibilityReader([
+    {
+      schemaVersion: "ebb.compat.v1",
+      rows: [
+        {
+          id: "custom-maven-driver",
+          subject: "pkg:maven/org.example/custom-driver",
+          subjectVers: "vers:maven/1.0.0",
+          kind: "documented",
+          source: { url: "https://example.test/driver", title: "Custom driver", accessedAt: "2026-12-22" },
+          requires: [{ purl: "pkg:generic/java", vers: "vers:intdot/>=17" }],
+        },
+      ],
+    },
+  ]);
+  const custom: DatabaseDriverCompatibilityResult = reader.supports({
+    subject: "pkg:maven/org.example/custom-driver",
+    version: "1.0.0",
+    runtimes: [{ purl: "pkg:generic/java", version: "17" }],
+  });
+  assert.equal(custom.schemaVersion, "ebb.database-driver-compatibility.v1");
+  assert.equal(custom.status, "supported");
+});
+
+test("database driver queries reject invalid asOf and observedAt dates", () => {
+  const reader = createCompatibilityReader(cases.tables);
+  const query = {
+    subject: "pkg:maven/org.postgresql/postgresql" as const,
+    version: "42.7.15",
+    runtimes: [
+      { purl: "pkg:generic/java", version: "17" },
+      { purl: "pkg:generic/postgresql", version: "16.4" },
+    ],
+  };
+  for (const observedAt of ["2024-1-1", "2023-13-99", "not-a-date"])
+    assert.throws(() => reader.supports({ ...query, observedAt }), {
+      name: "EbbError",
+      code: "invalid-date",
+    });
+  for (const asOf of ["2024-1-1", "2023-13-99"])
+    assert.throws(() => reader.supports({ ...query, asOf }), { name: "EbbError", code: "invalid-date" });
 });
 
 test("shared database-driver-compatibility fields agree in TypeScript, Go and Python readers", () => {
