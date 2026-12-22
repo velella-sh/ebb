@@ -5,12 +5,12 @@
   "date": "2026-12-22",
   "selection": {
     "path": "tools/importers/selection/managed-database-depth.json",
-    "digest": "8628c1769440b7b5584f4e1620870b5385d7514141998b06461d3c0cbf91a435"
+    "digest": "82de48a7167b713930c711d67896bb1dd826f75697cb27a29eca8442079f0e31"
   },
   "coverage": {
-    "numerator": 79,
+    "numerator": 77,
     "denominator": 102,
-    "growth": 26
+    "growth": 24
   },
   "uniqueVerifiedFacts": [
     {
@@ -324,16 +324,6 @@
       "date": "2026-10-31"
     },
     {
-      "key": "aws/16.16",
-      "event": "standard-end",
-      "date": "2028-03-31"
-    },
-    {
-      "key": "aws/16.16",
-      "event": "forced-minor-upgrade",
-      "date": "2028-03-31"
-    },
-    {
       "key": "aws/16.15",
       "event": "standard-end",
       "date": "2027-09-30"
@@ -402,16 +392,6 @@
       "key": "aws/16.9",
       "event": "forced-minor-upgrade",
       "date": "2026-10-31"
-    },
-    {
-      "key": "aws/15.20",
-      "event": "standard-end",
-      "date": "2028-02-29"
-    },
-    {
-      "key": "aws/15.20",
-      "event": "forced-minor-upgrade",
-      "date": "2028-02-29"
     },
     {
       "key": "aws/15.19",
@@ -758,6 +738,14 @@
       "reason": "The provider publishes no date."
     },
     {
+      "key": "aws/16.16",
+      "reason": "No rule carries this version and date yet."
+    },
+    {
+      "key": "aws/15.20",
+      "reason": "No rule carries this version and date yet."
+    },
+    {
       "key": "aws/13.23-rds.20260819",
       "reason": "Vendor build suffix is outside this product's numeric VERS scheme."
     },
@@ -862,6 +850,14 @@
     {
       "scope": "database.cloud-sql-postgresql-14-deprecation",
       "reason": "The rule does not pass the evidence gates, so no milestone is added."
+    },
+    {
+      "scope": "aws/15.20",
+      "reason": "A new rule would change a pinned canary verdict; it needs its own review."
+    },
+    {
+      "scope": "aws/16.16",
+      "reason": "A new rule would change a pinned canary verdict; it needs its own review."
     }
   ],
   "freshness": {

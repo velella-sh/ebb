@@ -114,4 +114,4 @@ The Ubuntu ESM tier cohort adds component-scoped support context claims for `ngi
 
 The Alpine branch cohort adds support context claims for `nginx`, `postgresql17` and `redis` per branch, repository and architecture. The combined Worker measures 649,579 gzip bytes, so its budget rises from 634 KiB to 636 KiB.
 
-The managed PostgreSQL depth cohort adds 26 Amazon RDS minor rules and conditional milestones on the managed PostgreSQL rules. The freshly generated gzipped all-rules response measures 666,613 bytes, so `ebb.staticApiBudgets.allGzip` rises from 663,000 to 673,000 bytes (about 1% headroom). The combined Worker measures 653,102 gzip bytes, so its budget rises from 634 KiB to 640 KiB.
+The managed PostgreSQL depth cohort adds 24 Amazon RDS minor rules and conditional milestones on the managed PostgreSQL rules. The freshly generated gzipped all-rules response measures 666,613 bytes, so `ebb.staticApiBudgets.allGzip` rises from 663,000 to 673,000 bytes (about 1% headroom). The combined Worker measures 653,102 gzip bytes, so its budget rises from 634 KiB to 640 KiB.

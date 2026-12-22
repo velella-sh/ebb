@@ -31,6 +31,14 @@
     {
       "scope": "database.cloud-sql-postgresql-14-deprecation",
       "reason": "The rule does not pass the evidence gates, so no milestone is added."
+    },
+    {
+      "scope": "aws/15.20",
+      "reason": "A new rule would change a pinned canary verdict; it needs its own review."
+    },
+    {
+      "scope": "aws/16.16",
+      "reason": "A new rule would change a pinned canary verdict; it needs its own review."
     }
   ],
   "inputs": [
@@ -73,5 +81,5 @@
       "pointer": "tables and policy text"
     }
   ],
-  "digest": "8628c1769440b7b5584f4e1620870b5385d7514141998b06461d3c0cbf91a435"
+  "digest": "82de48a7167b713930c711d67896bb1dd826f75697cb27a29eca8442079f0e31"
 }

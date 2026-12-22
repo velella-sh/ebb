@@ -77,7 +77,13 @@ export function selectionDigest({ digest: _digest, ...core }: DepthSelection) {
 
 /** Keeps headings, tables and policy text; drops attributes so recordings stay small and stable. */
 export function compact(html: string): string {
-  const body = html.replace(/<(script|style)\b[^]*?<\/\1\s*>/giu, "");
+  // Repeat until stable so a removal cannot splice a new script tag together.
+  let body = html;
+  let previous: string;
+  do {
+    previous = body;
+    body = body.replace(/<(script|style)\b[^]*?<\/\1\s*>/giu, "");
+  } while (body !== previous);
   // Cloud SQL writes its billing footnote as bare text after the table, so keep that line too.
   const block = /<table\b[^]*?<\/table\s*>(?:\s*\*[^<]+)?|<(h[1-4]|p|li)\b[^>]*>[^]*?<\/\1\s*>/giu;
   return [...body.matchAll(block)]
