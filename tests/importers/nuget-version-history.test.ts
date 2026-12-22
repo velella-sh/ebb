@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 import { normalizeNugetVersion, registrationUrl } from "../../tools/importers/nuget-deprecation.js";
+import { NUGET_CATALOG_URL } from "../../tools/importers/nuget-catalog.js";
 import {
   NUGET_VERSION_HISTORY_BASELINE_PATH,
   NUGET_VERSION_HISTORY_RECORDING_PATH,
@@ -21,6 +22,7 @@ import {
   snapshotNugetRegistration,
   versionHistoryRanges,
   type NugetRegistrationSnapshot,
+  type NugetVersionHistoryState,
   type NugetVersionRecord,
 } from "../../tools/importers/nuget-version-history.js";
 import { readRecording, replayContext } from "../../tools/importers/recording.js";
@@ -216,6 +218,73 @@ test("complete snapshots report changed and withdrawn alternatives", () => {
     revision.changed.map(({ key, before: old, after: next }) => [key, old.alternatePackage, next.alternatePackage]),
     [["pkg:nuget/example@1.0.0.0", { id: "A" }, { id: "A2" }]],
   );
+});
+
+test("an incremental run fetches only catalog changes, keeps claims and prunes clean packages", async () => {
+  const cursor = "2026-12-08T00:00:00.0000000Z";
+  const through = "2026-12-08T00:00:00.0000001Z";
+  const page = "https://api.nuget.org/v3/catalog0/page1.json";
+  const calls: string[] = [];
+  const context = {
+    now: new Date("2026-12-09"),
+    async fetchText(url: string) {
+      calls.push(url);
+      if (url === NUGET_CATALOG_URL) return JSON.stringify({ items: [{ "@id": page, commitTimeStamp: through }] });
+      if (url === page)
+        return JSON.stringify({
+          items: [
+            { "nuget:id": "Changed", commitTimeStamp: through },
+            { "nuget:id": "Clean", commitTimeStamp: through },
+          ],
+        });
+      if (url === registrationUrl("Changed"))
+        return JSON.stringify({
+          items: [
+            {
+              items: [
+                {
+                  catalogEntry: {
+                    version: "1.0.0",
+                    listed: true,
+                    deprecation: { reasons: ["Legacy"], alternatePackage: { id: "Next" } },
+                  },
+                },
+              ],
+            },
+          ],
+        });
+      if (url === registrationUrl("Clean"))
+        return JSON.stringify({ items: [{ items: [{ catalogEntry: { version: "1.0.0", listed: true } }] }] });
+      if (url === registrationUrl("Tracked")) throw new Error("a tracked package must not be fetched again");
+      throw new Error(`Unexpected request: ${url}`);
+    },
+  };
+  const tracked: NugetVersionHistoryState["snapshots"][number] = {
+    id: "Tracked",
+    pages: [registrationUrl("Tracked")],
+    entries: [
+      {
+        version: "1.0.0",
+        key: "pkg:nuget/tracked@1.0.0.0",
+        listed: true,
+        reasons: ["Legacy"],
+        alternatePackage: { id: "Next" },
+      },
+    ],
+  };
+  let saved: NugetVersionHistoryState | undefined;
+  const output = await nugetVersionHistoryImporter({
+    state: { cursor, packages: ["Tracked"], snapshots: [tracked] },
+    selected: (next) => {
+      saved = next;
+    },
+  }).import(context);
+  assert.ok(!calls.includes(registrationUrl("Tracked")));
+  assert.deepEqual(saved?.packages, ["Changed", "Tracked"]);
+  assert.equal(saved?.cursor, through);
+  assert.ok(output.rules.some(({ purl }) => purl === "pkg:nuget/Tracked"));
+  assert.ok(output.rules.some(({ purl }) => purl === "pkg:nuget/Changed"));
+  assert.ok(output.observedPurls?.includes("pkg:nuget/Tracked"));
 });
 
 test("the checked-in coverage report replays identically and separates cohort coverage from inventory", async (t) => {

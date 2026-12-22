@@ -241,10 +241,10 @@ export function versionHistoryRanges(entries: readonly NugetVersionRecord[]): Nu
   const majors = new Map<number, { stable: number; deprecated: number }>();
   const majorOf = (version: string) => Number(/^v?(\d+)/iu.exec(version)?.[1]);
   for (const entry of entries) {
-    if (!entry.listed) continue;
+    if (!entry.listed || entry.version.split("+", 1)[0]?.includes("-")) continue;
     const major = majorOf(entry.version);
     const counts = majors.get(major) ?? { stable: 0, deprecated: 0 };
-    if (!entry.version.split("+", 1)[0]?.includes("-")) counts.stable++;
+    counts.stable++;
     if (entry.reasons.length) counts.deprecated++;
     majors.set(major, counts);
   }
@@ -364,16 +364,28 @@ export function validateNugetVersionHistoryState(value: unknown): NugetVersionHi
     )
       return fail(`snapshot ${snapshot.id} needs page URLs`);
     if (!Array.isArray(snapshot.entries)) return fail(`snapshot ${snapshot.id} needs entries`);
+    let priorVersion: string | undefined;
+    const keys = new Set<string>();
     for (const entry of snapshot.entries) {
       if (typeof entry.version !== "string" || entry.key !== recordKey(snapshot.id, entry.version))
         return fail(`snapshot ${snapshot.id} has a mismatched version key`);
-      if (typeof entry.listed !== "boolean" || !Array.isArray(entry.reasons))
+      if (keys.has(entry.key)) return fail(`snapshot ${snapshot.id} repeats ${entry.version}`);
+      keys.add(entry.key);
+      if (priorVersion !== undefined && compare(priorVersion, entry.version) >= 0)
+        return fail(`snapshot ${snapshot.id} entries must be sorted by NuGet version`);
+      priorVersion = entry.version;
+      if (
+        typeof entry.listed !== "boolean" ||
+        !Array.isArray(entry.reasons) ||
+        entry.reasons.some((reason) => !REASONS.has(reason))
+      )
         return fail(`snapshot ${snapshot.id} has an invalid record`);
       if (entry.message !== undefined && typeof entry.message !== "string")
         return fail(`snapshot ${snapshot.id} has an invalid message`);
       if (
         entry.alternatePackage !== undefined &&
         (typeof entry.alternatePackage.id !== "string" ||
+          !NUGET_PACKAGE_ID.test(entry.alternatePackage.id) ||
           (entry.alternatePackage.range !== undefined && typeof entry.alternatePackage.range !== "string"))
       )
         return fail(`snapshot ${snapshot.id} has an invalid alternate package`);
@@ -436,7 +448,7 @@ export async function readRegistration(context: ImporterContext, id: string): Pr
     return { snapshot: await snapshotNugetRegistration(context, id), complete: true };
   } catch (error) {
     const message = (error as Error).message;
-    if (/HTTP 404\b/u.test(message)) {
+    if (/HTTP (?:404|410)\b/u.test(message)) {
       return { snapshot: { ...emptySnapshot(id), complete: false }, complete: false, error: message };
     }
     throw error;
@@ -567,7 +579,6 @@ export function nugetVersionHistoryImporter(options: NugetVersionHistoryOptions 
 
     async import(context) {
       const notes: string[] = [];
-      const rules: DraftRule[] = [];
       const prior = new Map(
         (options.state?.snapshots ?? []).map((snapshot) => [snapshot.id.toLowerCase(), snapshotFromState(snapshot)]),
       );
@@ -577,9 +588,9 @@ export function nugetVersionHistoryImporter(options: NugetVersionHistoryOptions 
       if (options.state) {
         const discovered = await nugetCatalogPackages(context, options.state.cursor, options.limit ?? MAX_PAGES);
         cursor = discovered.cursor;
-        ids = [
-          ...new Map([...options.state.packages, ...discovered.ids].map((id) => [id.toLowerCase(), id])).values(),
-        ].sort((left, right) => left.toLowerCase().localeCompare(right.toLowerCase()));
+        // The catalog reports every change, so only changed packages are traversed. Prior snapshots stay
+        // available for reconciliation and drafting instead of being downloaded again.
+        ids = [...discovered.ids].sort((left, right) => left.toLowerCase().localeCompare(right.toLowerCase()));
         notes.push(
           `Catalog through ${cursor}: ${discovered.pageCount} pages, ${discovered.ids.length} changed packages.`,
         );
@@ -588,7 +599,7 @@ export function nugetVersionHistoryImporter(options: NugetVersionHistoryOptions 
           .map(({ id }) => id)
           .sort((left, right) => left.toLowerCase().localeCompare(right.toLowerCase()));
       }
-      const observedPurls: string[] = [];
+      const observed = new Set<string>();
       for (const id of ids) {
         const read = await readRegistration(context, id);
         const previous = prior.get(id.toLowerCase());
@@ -606,20 +617,28 @@ export function nugetVersionHistoryImporter(options: NugetVersionHistoryOptions 
             snapshot = previous;
           } else {
             if (revision.withdrawn.length)
-              notes.push(`${id}: ${revision.withdrawn.length} withdrawn version record(s) kept in history.`);
+              notes.push(`${id}: ${revision.withdrawn.length} withdrawn version record(s) detected.`);
             if (revision.changed.length) notes.push(`${id}: ${revision.changed.length} changed version record(s).`);
           }
         }
         snapshots.set(id.toLowerCase(), snapshot);
-        if (snapshot.entries.length) observedPurls.push(snapshot.purl);
+        if (snapshot.entries.length) observed.add(snapshot.purl);
+      }
+      // Keep only packages with an outstanding claim. A later catalog change refetches a dropped package.
+      for (const [key, snapshot] of snapshots)
+        if (!snapshot.entries.some((entry) => entry.reasons.length)) snapshots.delete(key);
+      for (const snapshot of snapshots.values()) observed.add(snapshot.purl);
+      const rules: DraftRule[] = [];
+      for (const snapshot of [...snapshots.values()].sort((left, right) => left.id.localeCompare(right.id))) {
         const unlisted = snapshot.entries.filter((entry) => !entry.listed && entry.reasons.length).length;
-        if (unlisted) notes.push(`${id}: ${unlisted} unlisted version record(s) kept separate from deprecated ranges.`);
+        if (unlisted)
+          notes.push(`${snapshot.id}: ${unlisted} unlisted version record(s) kept separate from deprecated ranges.`);
         rules.push(...draftRulesFor(snapshot, notes));
       }
       if (options.state && options.selected) {
         options.selected({
           cursor: cursor!,
-          packages: ids,
+          packages: [...snapshots.values()].map(({ id }) => id).sort((left, right) => left.localeCompare(right)),
           snapshots: [...snapshots.values()]
             .sort((left, right) => left.id.localeCompare(right.id))
             .map(stateFromSnapshot),
@@ -629,7 +648,7 @@ export function nugetVersionHistoryImporter(options: NugetVersionHistoryOptions 
         notes.push(
           "Official registration metadata captured. Archive and review evidence are pending; review these drafts before adding rules.",
         );
-      return { rules, notes, observedPurls };
+      return { rules, notes, observedPurls: [...observed].sort() };
     },
   };
 }
@@ -947,7 +966,7 @@ export function nugetVersionHistoryCoverageReport(input: {
   cases: readonly NugetVersionHistoryCase[];
   measuredAt: string;
   corrections?: NugetCorrections;
-  replayIdentical?: boolean;
+  replayIdentical: boolean;
 }) {
   const { selection, baseline, snapshots, registry, cases, measuredAt } = input;
   if (baseline.selectionDigest !== selection.digest)
@@ -1097,7 +1116,7 @@ export function nugetVersionHistoryCoverageReport(input: {
       verifiedCases: verifiedCases.length,
       ratio: relevantCases.length ? verifiedCases.length / relevantCases.length : 0,
     },
-    replay: { identicalOnRepeat: input.replayIdentical ?? true },
+    replay: { identicalOnRepeat: input.replayIdentical },
     ...(input.corrections ? { corrections: input.corrections } : {}),
     evidence: [
       ...new Map(

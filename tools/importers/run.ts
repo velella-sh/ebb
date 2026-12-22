@@ -476,7 +476,8 @@ export async function main(argv: string[]): Promise<number> {
       if (error.code !== "ENOENT") throw error;
       return { cursor: NUGET_BOOTSTRAP_CURSOR, packages: [], snapshots: [] };
     });
-    selectionKey = createHash("sha256").update(JSON.stringify(state)).digest("hex");
+    // The checkpoint belongs to the catalog position, not to the ever-growing snapshot list.
+    selectionKey = createHash("sha256").update(`nuget-version-history\n${state.cursor}`).digest("hex");
     importer = nugetVersionHistoryImporter({
       state,
       selected: (next) => {
@@ -519,9 +520,11 @@ export async function main(argv: string[]): Promise<number> {
       ? 120
       : cursorPath
         ? 100
-        : rustsecDb
-          ? 1050
-          : undefined;
+        : versionHistoryPath
+          ? 100
+          : rustsecDb
+            ? 1050
+            : undefined;
   const counter: RequestCounter = { requests: 0, bytes: 0 };
   const { importerManifest } = await import("./manifest.js");
   const requestCap = importerManifest.find((entry) => entry.id === id)!.requestCap;

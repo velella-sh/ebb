@@ -9,7 +9,7 @@ The NuGet version history workflow records every version in a package's registra
 
 ## Complete registration snapshots
 
-A snapshot is `complete` only when the registration index and every inline or linked page were read. An interrupted or missing page leaves the snapshot incomplete and is never treated as an empty page. Each record keeps the URL of the page that published it, so a claim can be traced to the exact response.
+A snapshot is `complete` only when the registration index and every inline or linked page were read. An interrupted or missing page leaves the snapshot incomplete and is never treated as an empty page. A missing page (HTTP 404 or 410) preserves the prior snapshot; any other request failure aborts the batch before the catalog cursor advances. Each record keeps the URL of the page that published it, so a claim can be traced to the exact response.
 
 ## Revisions and corrections
 
@@ -32,7 +32,7 @@ The report separates fixed-cohort coverage from inventory growth. For the pinned
 
 ## Scheduled refresh
 
-The `nuget-version-history` importer runs in the weekly importer workflow. It reads the NuGet catalog from its saved cursor, traverses every changed package's registration before advancing the cursor, checkpoints pages for resume, and keeps the previous snapshot when a page is missing. Its state is cached between runs and its freshness target is 30 days.
+The `nuget-version-history` importer runs in the weekly importer workflow. It reads the NuGet catalog from its saved cursor, traverses every changed package's registration before advancing the cursor, checkpoints pages for resume, and keeps the previous snapshot when a page is missing. Only packages the catalog reports as changed are fetched, and saved state keeps snapshots that still carry a claim, so it does not grow with the whole registry. Its state is cached between runs and its freshness target is 30 days.
 
 ## Release verification
 

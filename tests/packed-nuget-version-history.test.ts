@@ -52,8 +52,8 @@ const rule = (id, vers, replacement) => ({
 });
 const synthetic = createEbb({
   ecosystems: [[
-    rule("dotnet.package.example.deprecated-1-0-0", "vers:nuget/1.0.0", "NextA"),
-    rule("dotnet.package.example.deprecated-2-0-0", "vers:nuget/2.0.0", "NextB"),
+    rule("dotnet.package.example.deprecated-before-gap", "vers:nuget/>=1.0.0|<1.5.0", "NextA"),
+    rule("dotnet.package.example.deprecated-after-gap", "vers:nuget/>1.5.0|<=2.0.0", "NextB"),
   ]],
 });
 
@@ -95,14 +95,14 @@ const cases = [
     "positive",
     synthetic.check("pkg:nuget/Example", "1.0.0"),
     "deprecated",
-    "dotnet.package.example.deprecated-1-0-0",
+    "dotnet.package.example.deprecated-before-gap",
   ),
   observe(
     "synthetic-2.0.0-alternate-b",
     "positive",
     synthetic.check("pkg:nuget/Example", "2.0.0"),
     "deprecated",
-    "dotnet.package.example.deprecated-2-0-0",
+    "dotnet.package.example.deprecated-after-gap",
   ),
   observe("synthetic-1.5.0-unlisted-only", "negative", synthetic.check("pkg:nuget/Example", "1.5.0"), "ok", null),
 ];
@@ -244,6 +244,8 @@ describe("packed NuGet version history preserves version-specific deprecations",
       };
       const reportPath = join(tempRoot, "nuget-version-history-report.json");
       writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
+      // The acceptance key records the run, commit, version, digests and result in the CI log.
+      console.log(`nuget-version-history acceptance report: ${JSON.stringify(report)}`);
       const written = JSON.parse(readFileSync(reportPath, "utf8")) as typeof report;
       assert.equal(written.result, "pass");
       assert.equal(written.version, manifest.version);
