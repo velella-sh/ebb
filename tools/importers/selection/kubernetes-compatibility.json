@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "ebb.kubernetes-compatibility-selection.v1",
+  "selectedAt": "2026-12-22",
+  "selectionQuery": {
+    "subjects": ["pkg:generic/kube-apiserver", "pkg:generic/kubelet", "pkg:generic/kube-proxy", "pkg:generic/kubectl"],
+    "versions": ["Kubernetes 1.36, 1.37, 1.38 listed release lines"],
+    "evidence": ["documented"]
+  },
+  "cursor": {
+    "page": "version-skew-policy",
+    "complete": true,
+    "resumeAfterPage": null
+  },
+  "inputs": [
+    {
+      "url": "https://kubernetes.io/releases/version-skew-policy/",
+      "sha256": "5cb36092727492e0dce92e90fb9ed9a6bb52ad6720fc637bd709c89821c0255a",
+      "pointer": "#supported-version-skew"
+    }
+  ],
+  "skippedScopes": [
+    {
+      "scope": "Kubernetes <1.36",
+      "reason": "Outside the fixed cohort of the three listed supported release lines."
+    },
+    {
+      "scope": "kubelet and kube-proxy <1.25 legacy two-minor rule",
+      "reason": "Legacy threshold applies only outside the listed release lines and is not extrapolated to unlisted releases."
+    },
+    {
+      "scope": "Patch release and prerelease versions",
+      "reason": "Skew policy is defined by minor version; prerelease versions have no documented stable support."
+    }
+  ],
+  "baseline": {
+    "eligibleKeys": [
+      "documented|pkg:generic/kube-apiserver|vers:semver/>=1.36.0|<1.37.0|pkg:generic/cloud-controller-manager=vers:semver/>=1.35.0|<1.37.0&pkg:generic/kube-apiserver=vers:semver/>=1.35.0|<1.38.0&pkg:generic/kube-controller-manager=vers:semver/>=1.35.0|<1.37.0&pkg:generic/kube-proxy=vers:semver/>=1.33.0|<1.37.0&pkg:generic/kube-scheduler=vers:semver/>=1.35.0|<1.37.0&pkg:generic/kubectl=vers:semver/>=1.35.0|<1.38.0&pkg:generic/kubelet=vers:semver/>=1.33.0|<1.37.0",
+      "documented|pkg:generic/kube-apiserver|vers:semver/>=1.37.0|<1.38.0|pkg:generic/cloud-controller-manager=vers:semver/>=1.36.0|<1.38.0&pkg:generic/kube-apiserver=vers:semver/>=1.36.0|<1.39.0&pkg:generic/kube-controller-manager=vers:semver/>=1.36.0|<1.38.0&pkg:generic/kube-proxy=vers:semver/>=1.34.0|<1.38.0&pkg:generic/kube-scheduler=vers:semver/>=1.36.0|<1.38.0&pkg:generic/kubectl=vers:semver/>=1.36.0|<1.39.0&pkg:generic/kubelet=vers:semver/>=1.34.0|<1.38.0",
+      "documented|pkg:generic/kube-apiserver|vers:semver/>=1.38.0|<1.39.0|pkg:generic/cloud-controller-manager=vers:semver/>=1.37.0|<1.39.0&pkg:generic/kube-apiserver=vers:semver/>=1.37.0|<1.40.0&pkg:generic/kube-controller-manager=vers:semver/>=1.37.0|<1.39.0&pkg:generic/kube-proxy=vers:semver/>=1.35.0|<1.39.0&pkg:generic/kube-scheduler=vers:semver/>=1.37.0|<1.39.0&pkg:generic/kubectl=vers:semver/>=1.37.0|<1.40.0&pkg:generic/kubelet=vers:semver/>=1.35.0|<1.39.0",
+      "documented|pkg:generic/kube-proxy|vers:semver/>=1.36.0|<1.37.0|pkg:generic/kubelet=vers:semver/>=1.33.0|<1.40.0",
+      "documented|pkg:generic/kube-proxy|vers:semver/>=1.37.0|<1.38.0|pkg:generic/kubelet=vers:semver/>=1.34.0|<1.41.0",
+      "documented|pkg:generic/kube-proxy|vers:semver/>=1.38.0|<1.39.0|pkg:generic/kubelet=vers:semver/>=1.35.0|<1.42.0",
+      "documented|pkg:generic/kubelet|vers:semver/>=1.36.0|<1.37.0|pkg:generic/kube-proxy=vers:semver/>=1.33.0|<1.40.0",
+      "documented|pkg:generic/kubelet|vers:semver/>=1.37.0|<1.38.0|pkg:generic/kube-proxy=vers:semver/>=1.34.0|<1.41.0",
+      "documented|pkg:generic/kubelet|vers:semver/>=1.38.0|<1.39.0|pkg:generic/kube-proxy=vers:semver/>=1.35.0|<1.42.0"
+    ],
+    "coverageDenominator": 9,
+    "digest": "6efc9940903c1c83df3ffaff6594ab0f718de226e7aba65e2295334c6429f74c"
+  }
+}

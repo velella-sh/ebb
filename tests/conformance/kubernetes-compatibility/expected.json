@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "ebb.kubernetes-compatibility.v1",
+  "status": "supported",
+  "reason": "every supplied component satisfies the directional version skew policy for all supplied API servers",
+  "acceptedRowIds": ["api-1.38"],
+  "rejectedRowIds": [],
+  "candidateCount": 1,
+  "constraintStatuses": ["matched", "matched", "matched"],
+  "sourceUrl": "https://kubernetes.io/releases/version-skew-policy/",
+  "intersectionStatuses": ["matched", "matched", "matched"],
+  "skewStatus": "matched"
+}

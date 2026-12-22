@@ -357,6 +357,11 @@
       "key": "javascript-compatibility-7",
       "epic": 2623,
       "run": ["node", "--test", "dist/tests/packed-javascript-compatibility.test.js"]
+    },
+    {
+      "key": "kubernetes-compatibility-6",
+      "epic": 2626,
+      "run": ["node", "--test", "dist/tests/packed-kubernetes-compatibility.test.js"]
     }
   ]
 }

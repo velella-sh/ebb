@@ -29,6 +29,7 @@ import { kubernetesDeprecationGuideImporter } from "./kubernetes-1.js";
 import { selectedHelmImporter } from "./helm-deprecated.js";
 import { kubernetesGateImporter } from "./kubernetes-gates.js";
 import { kubernetesReleasesImporter } from "./kubernetes-2.js";
+import { kubernetesCompatibilityImporter } from "./kubernetes-compatibility.js";
 import { rustToolchainImporter } from "./rust-1.js";
 import { rustSecImporter } from "./rustsec.js";
 import { rustYankedImporter } from "./rust-2.js";
@@ -109,6 +110,7 @@ const implementations: readonly RegisteredImporter[] = [
   mavenRelocationImporter,
   kubernetesDeprecationGuideImporter,
   kubernetesReleasesImporter,
+  kubernetesCompatibilityImporter(),
   kubernetesGateImporter(),
   selectedHelmImporter,
   nodejsScheduleImporter,
@@ -350,6 +352,11 @@ const policies: Record<string, Policy> = {
     schedule: "monthly",
     candidateSource: "selection/javascript-compatibility.json",
   },
+  "kubernetes-compatibility": {
+    freshnessDays: 30,
+    schedule: "monthly",
+    candidateSource: "selection/kubernetes-compatibility.json",
+  },
   "runtime-support": {
     freshnessDays: 30,
     schedule: "manual",
@@ -411,8 +418,8 @@ export const importerManifest = implementations.map((importer) => {
     format === "rules"
       ? `registry/${importer.ecosystem}.json`
       : format === "compatibility"
-        ? importer.id === "javascript-compatibility"
-          ? "registry/tables/javascript-compatibility.compat.json"
+        ? importer.id === "javascript-compatibility" || importer.id === "kubernetes-compatibility"
+          ? `registry/tables/${importer.id}.compat.json`
           : "registry/tables/runtime-support.compat.json"
         : "registry/tables/image-variants.json";
   return {
