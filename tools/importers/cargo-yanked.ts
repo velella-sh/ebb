@@ -3,12 +3,12 @@ import { readFile } from "node:fs/promises";
 import { metric } from "../metrics/header.js";
 import { purlIdentity } from "../../src/purl.js";
 import { isIsoDate, type RegistryV2, type RegistryV2Rule } from "../../src/registry.js";
-import { isValidStrictSemver } from "../../src/vers/semver.js";
 import { versContains } from "../../src/vers.js";
 import {
   cargoIndexEligibleKeys,
   cargoIndexKey,
   cargoYankCorrectionsSummary,
+  isCanonicalCargoVersion,
   type CargoIndexSnapshot,
 } from "./rust-2.js";
 import type { CargoYankedSelection } from "./selection/cargo-yanked.js";
@@ -57,7 +57,7 @@ export function validateCargoYankedSnapshots(value: unknown): CargoYankedSnapsho
         return fail(`snapshots[${index}].records[${recordIndex}].name must be ${input.crate}`);
       if (typeof record.version !== "string" || !record.version.trim())
         return fail(`snapshots[${index}].records[${recordIndex}].version is required`);
-      if (!isValidStrictSemver(record.version))
+      if (!isCanonicalCargoVersion(record.version))
         return fail(`snapshots[${index}].records[${recordIndex}].version must be SemVer`);
       if (typeof record.cksum !== "string" || !SHA256.test(record.cksum))
         return fail(`snapshots[${index}].records[${recordIndex}].cksum must be a SHA-256 hex string`);

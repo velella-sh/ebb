@@ -82,6 +82,11 @@ export function cargoIndexKey(purl: string, version: string): string {
 
 const CARGO_CKSUM = /^[a-f0-9]{64}$/u;
 
+/** The index publishes canonical SemVer; the parser tolerates a `v` prefix and padding, the index must not. */
+export function isCanonicalCargoVersion(value: string): boolean {
+  return value === value.trim() && !/^[vV]/u.test(value) && isValidStrictSemver(value);
+}
+
 /**
  * Read one crate's sparse index response. The index is append-only: one JSON line per published
  * version, with the yank flag Cargo itself reads. A line that cannot be read makes the response
@@ -118,7 +123,7 @@ export function snapshotCargoIndex(name: string, body: string, capturedAt: strin
       incomplete.push(`line ${at + 1} has no version`);
       continue;
     }
-    if (!isValidStrictSemver(entry.vers)) {
+    if (!isCanonicalCargoVersion(entry.vers)) {
       incomplete.push(`line ${at + 1} has an invalid SemVer version ${entry.vers}`);
       continue;
     }
