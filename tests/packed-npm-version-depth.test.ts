@@ -134,7 +134,16 @@ describe("packed npm version depth reports verified version-level deprecations",
       assert.ok(output.cases.every(({ result }) => result === "pass"));
       const positive = output.cases.find(({ id }) => id === "rimraf-4.0.0-flagged-patch")!;
       assert.deepEqual(positive.ruleIds, ["npm.package.rimraf.major-4.deprecated"]);
-      assert.ok(positive.sources.includes("https://registry.npmjs.org/rimraf"));
+      assert.ok(
+        positive.sources.some((source) => {
+          try {
+            const parsed = new URL(source);
+            return parsed.protocol === "https:" && parsed.host === "registry.npmjs.org" && parsed.pathname === "/rimraf";
+          } catch {
+            return false;
+          }
+        }),
+      );
       assert.equal(output.coverage.path, coveragePath);
       assert.equal(output.coverage.numerator, 264);
       assert.equal(output.coverage.denominator, 273);
