@@ -22,6 +22,7 @@ import { isDeepStrictEqual } from "node:util";
 import type { EvidenceSource } from "../../src/domain.js";
 import { validateRegistryV2 } from "../../src/registry.js";
 import type { RegistryV2, RegistryV2Rule } from "../../src/registry.js";
+import type { SupportContextClaim } from "../../src/support-context.js";
 import { canonicalByLegacy, canonicalRule } from "./canonical.js";
 import type { DraftRegistry } from "./types.js";
 
@@ -63,6 +64,12 @@ export interface DraftDiff {
    * Accepting both would give one package two rules, so a reviewer should pick one id.
    */
   duplicates: { draft: string; existing: string }[];
+  /** Source-linked support claims this importer adds or updates. */
+  supportContext?: {
+    added: SupportContextClaim[];
+    changed: { id: string; before: SupportContextClaim; after: SupportContextClaim }[];
+    unchanged: string[];
+  };
 }
 
 export const ACKNOWLEDGED_FILE = "tools/importers/acknowledged.json";
@@ -193,6 +200,23 @@ export function componentRangeKey(rule: Pick<RegistryV2Rule, "purl" | "vers">): 
   return `${rule.purl} ${rule.vers}`;
 }
 
+/** Stable claim identity for change detection and quarantine hashing; retrieval dates are ignored. */
+export function supportContextClaimSignature(claim: SupportContextClaim): string {
+  return JSON.stringify({
+    id: claim.id,
+    layer: claim.layer,
+    purl: claim.purl,
+    vers: claim.vers,
+    status: claim.status,
+    ...(claim.scope ? { scope: claim.scope } : {}),
+    ...(claim.requiresEntitlement !== undefined ? { requiresEntitlement: claim.requiresEntitlement } : {}),
+    ...(claim.effectiveFrom ? { effectiveFrom: claim.effectiveFrom } : {}),
+    ...(claim.effectiveTo ? { effectiveTo: claim.effectiveTo } : {}),
+    ...(claim.conditions ? { conditions: claim.conditions } : {}),
+    sources: claim.sources.map(({ accessedAt: _accessedAt, ...source }) => source),
+  });
+}
+
 export function diffDrafts(drafts: DraftRegistry, registry: RegistryV2, acknowledged: Acknowledged = {}): DraftDiff {
   if (drafts.ecosystem !== registry.ecosystem) {
     throw new Error(`Drafts are for "${drafts.ecosystem}" but the registry is "${registry.ecosystem}".`);
@@ -242,11 +266,31 @@ export function diffDrafts(drafts: DraftRegistry, registry: RegistryV2, acknowle
         (observed === undefined || observed.has(rule.purl)),
     )
     .sort((a, b) => a.id.localeCompare(b.id));
+  if (drafts.supportContext) {
+    const existingClaims = new Map((registry.supportContext?.claims ?? []).map((claim) => [claim.id, claim]));
+    const claims = [...drafts.supportContext.claims].sort((a, b) => a.id.localeCompare(b.id));
+    const supportContext: NonNullable<DraftDiff["supportContext"]> = { added: [], changed: [], unchanged: [] };
+    for (const claim of claims) {
+      const current = existingClaims.get(claim.id);
+      if (!current) supportContext.added.push(claim);
+      else if (supportContextClaimSignature(current) === supportContextClaimSignature(claim))
+        supportContext.unchanged.push(claim.id);
+      else supportContext.changed.push({ id: claim.id, before: current, after: claim });
+    }
+    diff.supportContext = supportContext;
+  }
   return diff;
 }
 
 export function hasChanges(diff: DraftDiff): boolean {
-  return diff.added.length + diff.changed.length + diff.removed.length > 0;
+  return (
+    diff.added.length +
+      diff.changed.length +
+      diff.removed.length +
+      (diff.supportContext?.added.length ?? 0) +
+      (diff.supportContext?.changed.length ?? 0) >
+    0
+  );
 }
 
 const show = (value: unknown) => (typeof value === "string" ? value : JSON.stringify(value));
@@ -271,9 +315,15 @@ export function renderDiffText(diff: DraftDiff): string {
     for (const change of rule.fields) lines.push(`    ${change.field}: ${show(change.before)} → ${show(change.after)}`);
   }
   for (const rule of diff.removed) lines.push(`- ${rule.id}`);
+  for (const claim of diff.supportContext?.added ?? [])
+    lines.push(`+ ${claim.id}  (support context: ${claim.status}, ${claim.purl} ${claim.vers})`);
+  for (const change of diff.supportContext?.changed ?? []) lines.push(`~ ${change.id}  (support context)`);
   const left = diff.acknowledged.length > 0 ? `, ${diff.acknowledged.length} acknowledged` : "";
+  const claims = diff.supportContext
+    ? `; ${diff.supportContext.added.length} support claim(s) added, ${diff.supportContext.changed.length} changed`
+    : "";
   lines.push(
-    `${diff.added.length} added, ${diff.changed.length} changed, ${diff.removed.length} removed, ${diff.unchanged.length} unchanged${left}`,
+    `${diff.added.length} added, ${diff.changed.length} changed, ${diff.removed.length} removed, ${diff.unchanged.length} unchanged${left}${claims}`,
   );
   return `${lines.join("\n")}\n`;
 }

@@ -1,6 +1,7 @@
 import type { ImageVariantTable } from "../../src/image-variants.js";
 import type { CompatibilityTable } from "../../src/compat.js";
 import type { RegistryV2Rule } from "../../src/registry.js";
+import type { SupportContextData } from "../../src/support-context.js";
 import type { DeclaredIndexEntry } from "./declared-index.js";
 
 /** Origin marker required by the shared rule schema until the gates assign a reviewer. */
@@ -52,6 +53,8 @@ export interface ImporterOutput {
   declarationsAbsent?: { component: string; commit: string }[];
   /** Package identities this run could evaluate for the removal comparison. */
   observedPurls?: string[];
+  /** Support context claims awaiting promotion; source dates are stamped by the runner. */
+  supportContext?: SupportContextData;
   /** A discovered project name and the project whose metadata brought it into the scan. */
   dependencyParents?: Record<string, string>;
 }
@@ -111,6 +114,8 @@ export interface DraftRegistry {
   declarationsAbsent?: { component: string; commit: string }[];
   /** Package identities this run could evaluate for the removal comparison. */
   observedPurls?: string[];
+  /** Support context claims awaiting promotion. */
+  supportContext?: SupportContextData;
   /** A discovered project name and the project whose metadata brought it into the scan. */
   dependencyParents?: Record<string, string>;
 }

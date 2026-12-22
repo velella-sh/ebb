@@ -724,6 +724,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/coverage/debian-support-depth.ts",
+      "callers": [
+        "tests/importers/debian-support-depth.test.ts",
+        "tests/packed-debian-support-depth.test.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/coverage/eoldate-overlap.ts",
       "callers": [
         "tests/coverage-report/report.test.ts",
@@ -1665,6 +1675,19 @@
       "callers": [
         "tests/importers/database-driver-compatibility.test.ts",
         "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/debian-support-depth.ts",
+      "callers": [
+        "tests/importers/debian-support-depth.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/coverage/debian-support-depth.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/run.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -3154,6 +3177,20 @@
       "callers": [
         "tests/importers/database-driver-compatibility.test.ts",
         "tools/importers/database-driver-compatibility.ts"
+      ],
+      "folder": "tools/importers/selection",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/selection/debian-support-depth.ts",
+      "callers": [
+        "tests/importers/debian-support-depth.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/coverage/debian-support-depth.ts",
+        "tools/importers/debian-support-depth.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/run.ts"
       ],
       "folder": "tools/importers/selection",
       "unused": false,

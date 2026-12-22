@@ -407,6 +407,11 @@
       "key": "lambda-consequences-5",
       "epic": 2627,
       "run": ["node", "--test", "dist/tests/packed-lambda-consequences.test.js"]
+    },
+    {
+      "key": "debian-support-depth-6",
+      "epic": 2619,
+      "run": ["node", "--test", "dist/tests/packed-debian-support-depth.test.js"]
     }
   ]
 }

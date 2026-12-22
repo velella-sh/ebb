@@ -75,8 +75,26 @@ export async function runImporter(importer: Importer, context: ImporterContext):
     }) as unknown as RegistryV2Rule;
   });
   rules.sort((left, right) => left.id.localeCompare(right.id));
+  const supportContext = output.supportContext && {
+    ...output.supportContext,
+    claims: output.supportContext.claims.map((claim) => ({
+      ...claim,
+      sources: claim.sources.map((source) => ({ ...source, accessedAt: observedAt })),
+    })),
+    ...(output.supportContext.fixes !== undefined && {
+      fixes: output.supportContext.fixes.map((fix) => ({
+        ...fix,
+        sources: fix.sources.map((source) => ({ ...source, accessedAt: observedAt })),
+      })),
+    }),
+  };
 
-  const issues = registryV2Issues({ schemaVersion: REGISTRY_V2_SCHEMA_VERSION, ecosystem: importer.ecosystem, rules });
+  const issues = registryV2Issues({
+    schemaVersion: REGISTRY_V2_SCHEMA_VERSION,
+    ecosystem: importer.ecosystem,
+    rules,
+    ...(supportContext !== undefined && { supportContext }),
+  });
   if (issues.length > 0) {
     throw new ImporterError(
       `${name} produced invalid draft rules:\n${issues
@@ -91,6 +109,7 @@ export async function runImporter(importer: Importer, context: ImporterContext):
     observedAt,
     rules,
     notes: output.notes,
+    ...(supportContext !== undefined && { supportContext }),
     ...(output.observedPurls !== undefined && { observedPurls: output.observedPurls }),
     ...(output.dependencyParents !== undefined && { dependencyParents: output.dependencyParents }),
     ...(output.declarationEntries !== undefined && { declarationEntries: output.declarationEntries }),
@@ -329,6 +348,18 @@ export async function main(argv: string[]): Promise<number> {
     const selection = await readPythonCompatibilitySelection(pythonCompatibilitySelectionPath);
     selectionKey = selection.digest;
     importer = pythonCompatibilityImporter(selection);
+  }
+  const debianSupportDepthSelectionPath = values.get("--debian-support-depth-selection");
+  if (debianSupportDepthSelectionPath && id !== "debian-support-depth")
+    throw new ImporterError("--debian-support-depth-selection is only supported by debian-support-depth.");
+  if (id === "debian-support-depth") {
+    const [{ readDebianSupportDepthSelection, DEBIAN_SUPPORT_DEPTH_SELECTION_PATH }, { debianSupportDepthImporter }] =
+      await Promise.all([import("./selection/debian-support-depth.js"), import("./debian-support-depth.js")]);
+    const selection = await readDebianSupportDepthSelection(
+      debianSupportDepthSelectionPath ?? DEBIAN_SUPPORT_DEPTH_SELECTION_PATH,
+    );
+    selectionKey = selection.digest;
+    importer = debianSupportDepthImporter(selection);
   }
   const npmVersionDepthSelectionPath = values.get("--npm-version-depth-selection");
   if (npmVersionDepthSelectionPath && id !== "npm-version-depth")

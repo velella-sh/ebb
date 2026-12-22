@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { createArchivedActionsImporter } from "../../tools/importers/actions-archived.js";
 import { declaredImporter } from "../../tools/importers/declared-drafts.js";
+import { debianSupportDepthImporter } from "../../tools/importers/debian-support-depth.js";
+import { readDebianSupportDepthSelection } from "../../tools/importers/selection/debian-support-depth.js";
 import { NUGET_LEGACY_CANDIDATES } from "../../tools/importers/dotnet-candidates.js";
 import { nugetDeprecationImporterFor } from "../../tools/importers/dotnet-2.js";
 import { collectHelmEvidence, helmDeprecatedImporter } from "../../tools/importers/helm-deprecated.js";
@@ -112,6 +114,10 @@ export async function replayFixture(registered: RegisteredImporter) {
       break;
     case "npm-deprecated-versions":
       importer = npmSelectionImporter("versions", ["glob", "rimraf", "uuid"]);
+      break;
+    case "debian-support-depth":
+      importer = debianSupportDepthImporter(await readDebianSupportDepthSelection());
+      path = `${recordings}/debian-support-depth/recording.json`;
       break;
     case "npm-version-depth":
       importer = npmVersionDepthImporter(await readNpmVersionDepthSelection());

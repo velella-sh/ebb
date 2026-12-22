@@ -38,9 +38,25 @@ export function budget(
     changed: sorted(diff.changed, "changed"),
     removed: sorted(diff.removed, "removed"),
   };
+  const claims = diff.supportContext;
+  const claimBatch = claims
+    ? {
+        added: sorted([...claims.added], "added"),
+        changed: sorted(
+          claims.changed.map((item) => item.after),
+          "changed",
+        ),
+      }
+    : undefined;
   return {
     batch,
-    carried: Object.fromEntries(changeKinds.map((kind) => [kind, diff[kind].length - batch[kind].length])),
+    ...(claimBatch && { supportContext: claimBatch }),
+    carried: {
+      added: diff.added.length + (claims?.added.length ?? 0) - batch.added.length - (claimBatch?.added.length ?? 0),
+      changed:
+        diff.changed.length + (claims?.changed.length ?? 0) - batch.changed.length - (claimBatch?.changed.length ?? 0),
+      removed: diff.removed.length - batch.removed.length,
+    },
   };
 }
 

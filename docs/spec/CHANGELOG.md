@@ -15,6 +15,10 @@ The [Lambda operation blocks contract](https://velella.sh/ebb/spec/lambda-conseq
 
 The [Ubuntu Pro and ESM tiers contract](https://velella.sh/ebb/spec/ubuntu-esm-depth/) adds component-scoped support context claims for standard, ESM Infra, ESM Apps and Legacy terms over a fixed Ubuntu source package cohort. Existing payloads and readers are unchanged.
 
+## 2026-12-22 · Debian package support exceptions
+
+The [support-context contract](https://velella.sh/ebb/spec/support-context/) records suite-scoped Debian limited and ended package support exceptions on exact binary builds, with archived source references and row pointers. Fixed-cohort coverage, unresolved records, freshness and precision are reported in `metrics/coverage/debian-support-depth.json`.
+
 ## 2026-12-22 · Cargo yanked versions
 
 The [Cargo yanked versions contract](https://velella.sh/ebb/spec/cargo-yanked/) records sparse-index version withdrawal snapshots, preserved yank and unyank history with index revisions and fixed-cohort coverage with evidence links.
