@@ -317,9 +317,15 @@ function publishedVersions(rule: RegistryV2Rule, captures: ReadonlyMap<string, C
       const url = cargoIndexUrl(component.name);
       const capture = cited(url) && captures.get(url);
       if (!capture) return [];
-      return cargoIndexDocument(capture.body).lines.flatMap((line) =>
-        typeof (line as { vers?: unknown }).vers === "string" ? [(line as { vers: string }).vers] : [],
-      );
+      return cargoIndexDocument(capture.body).lines.flatMap((line) => {
+        const entry = line as { name?: unknown; vers?: unknown };
+        return typeof entry.name === "string" &&
+          entry.name.toLowerCase() === component.name.toLowerCase() &&
+          typeof entry.vers === "string" &&
+          isCanonicalCargoVersion(entry.vers)
+          ? [entry.vers]
+          : [];
+      });
     }
     default:
       return [];

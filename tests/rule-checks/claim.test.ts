@@ -294,6 +294,18 @@ test("a cargo sparse-index line proves only its own yanked version", () => {
     /does not support/,
     "a non-canonical version is not evidence",
   );
+  const rangeBody = [
+    cargoLine("bytes", "1.0.0", true),
+    cargoLine("bytes", "2.0.0", false),
+    cargoLine("bytes", "v1.5.0", true),
+  ].join("\n");
+  const rangePage = capture(url, rangeBody);
+  const range = rule("pkg:cargo/bytes", "vers:cargo/>=1.0.0|<2.0.0", [url], "removed");
+  assert.equal(
+    registryClaim(range, refer(rangePage, "/lines/0/yanked"), captures(rangePage)).reason,
+    undefined,
+    "a non-canonical line cannot widen the published inventory",
+  );
   assert.match(
     registryClaim(rule("pkg:cargo/bytes", "vers:cargo/3.0.0", [url], "removed"), reference, all).reason ?? "",
     /do not cover the claimed VERS range/,
