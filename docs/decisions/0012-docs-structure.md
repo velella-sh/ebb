@@ -71,6 +71,7 @@ templates intentionally repeat headings.
 - [/spec/evidence-resolution/](/spec/evidence-resolution/)
 - [/spec/support-context/](/spec/support-context/)
 - [/spec/lifecycle-consequences/](/spec/lifecycle-consequences/)
+- [/spec/python-compatibility/](/spec/python-compatibility/)
 | Original source | Disposition and destination |
 | --- | --- |
 | _templates/ai-model.md | Kept as a build template. |
@@ -196,6 +197,7 @@ templates intentionally repeat headings.
 | spec/evidence.md | Reached from this map · [/spec/evidence/](/spec/evidence/) |
 | spec/incremental-data-updates.md | Reached from this map · [/spec/incremental-data-updates/](/spec/incremental-data-updates/) |
 | spec/lifecycle-consequences.md | Reached from this map · [/spec/lifecycle-consequences/](/spec/lifecycle-consequences/) |
+| spec/python-compatibility.md | Reached from this map · [/spec/python-compatibility/](/spec/python-compatibility/) |
 | spec/mapping.md | Reached from this map · [/spec/mapping/](/spec/mapping/) |
 | spec/matching.md | Reached from this map · [/spec/matching/](/spec/matching/) |
 | spec/predictions.md | Reached from this map · [/spec/predictions/](/spec/predictions/) |

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "ebb.python-compatibility.selection.v1",
+  "selectionQuery": "fixed wave-3 cohort of Python web and scientific packages: django, fastapi, flask, numpy, pandas",
+  "cursor": {
+    "offset": 0,
+    "limit": 5,
+    "next": null
+  },
+  "capturedAt": "2026-12-22",
+  "runtime": "pkg:generic/python",
+  "runtimeLines": ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15"],
+  "keys": [
+    {
+      "name": "django",
+      "purl": "pkg:pypi/django",
+      "latestStable": "6.1.4",
+      "sources": [
+        {
+          "url": "https://docs.djangoproject.com/en/6.1/faq/install/#what-python-version-can-i-use-with-django",
+          "title": "Django Python installation FAQ",
+          "pointer": "#what-python-version-can-i-use-with-django"
+        }
+      ]
+    },
+    {
+      "name": "fastapi",
+      "purl": "pkg:pypi/fastapi",
+      "latestStable": "0.168.4",
+      "sources": [
+        {
+          "url": "https://fastapi.tiangolo.com/release-notes/",
+          "title": "FastAPI Python runtime release notes",
+          "pointer": "#python-support"
+        }
+      ]
+    },
+    {
+      "name": "flask",
+      "purl": "pkg:pypi/flask",
+      "latestStable": "3.1.3",
+      "sources": [
+        {
+          "url": "https://flask.palletsprojects.com/en/stable/changes/",
+          "title": "Flask runtime changes",
+          "pointer": "#version-3-1-0"
+        }
+      ]
+    },
+    {
+      "name": "numpy",
+      "purl": "pkg:pypi/numpy",
+      "latestStable": "2.5.5",
+      "sources": [
+        {
+          "url": "https://numpy.org/doc/stable/release/2.5.0-notes.html",
+          "title": "NumPy 2.5.0 release notes",
+          "pointer": "#numpy-2-5-0-release-notes"
+        }
+      ]
+    },
+    {
+      "name": "pandas",
+      "purl": "pkg:pypi/pandas",
+      "latestStable": "3.1.2",
+      "sources": [
+        {
+          "url": "https://pandas.pydata.org/docs/whatsnew/v3.0.0.html",
+          "title": "pandas 3.0.0 Python requirements",
+          "pointer": "#increased-minimum-version-for-python"
+        }
+      ]
+    }
+  ],
+  "skippedScopes": [
+    {
+      "scope": "pkg:pypi/scipy",
+      "reason": "Existing SciPy documented rows are retained outside this wave focus."
+    },
+    {
+      "scope": "pkg:pypi/pandas@3.1.2",
+      "reason": "Release notes for 3.1 add no positive vendor Python support claim; Requires-Python stays declared metadata only."
+    },
+    {
+      "scope": "pkg:pypi/numpy@2.6.0rc1",
+      "reason": "Prerelease framework metadata is not promoted to documented support."
+    }
+  ],
+  "digest": "495084014bc98ff0c735c5c80fc8c321bcb780e79c4ee6ae1bbbddcc3432304d"
+}

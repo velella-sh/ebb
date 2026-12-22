@@ -51,6 +51,7 @@ The Lifecycle Format has no version number. Producers and consumers MUST NOT ide
 | [Evidence resolution](https://velella.sh/ebb/spec/evidence-resolution/) | Additive offline compatibility evidence-resolution contract |
 | [Support context](https://velella.sh/ebb/spec/support-context/) | Additive offline deployment support-context contract |
 | [Lifecycle consequences](https://velella.sh/ebb/spec/lifecycle-consequences/) | Additive offline operational consequence contract |
+| [Python compatibility](https://velella.sh/ebb/spec/python-compatibility/) | Additive offline documented Python support and installability contract |
 
 See the [changelog](https://velella.sh/ebb/spec/changelog/) and [declaration publication issue](https://github.com/velella-sh/ebb/issues/959).
 

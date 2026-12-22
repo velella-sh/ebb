@@ -27,6 +27,7 @@ export async function standaloneValidators() {
     validateEvidenceResolution: SchemaValidator;
     validateSupportContext: SchemaValidator;
     validateLifecycleConsequences: SchemaValidator;
+    validatePythonCompatibility: SchemaValidator;
   };
 }
 

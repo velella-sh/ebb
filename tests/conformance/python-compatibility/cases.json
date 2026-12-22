@@ -1,0 +1,40 @@
+{
+  "subject": "pkg:pypi/django",
+  "runtime": "pkg:generic/python",
+  "boundary": {
+    "outside": "5.2.7",
+    "inside": "5.2.8"
+  },
+  "cases": [
+    {
+      "version": "5.2.7",
+      "runtimeVersion": "3.14",
+      "documented": "not-supported",
+      "declared": "supported"
+    },
+    {
+      "version": "5.2.8",
+      "runtimeVersion": "3.14",
+      "documented": "supported",
+      "declared": "supported"
+    },
+    {
+      "version": "5.2.8",
+      "runtimeVersion": "3.15.0rc1",
+      "documented": "unknown",
+      "declared": "supported"
+    },
+    {
+      "version": "5.2.8",
+      "runtimeVersion": "4.0",
+      "documented": "not-supported",
+      "declared": "supported"
+    },
+    {
+      "version": "999",
+      "runtimeVersion": "3.14",
+      "documented": "unknown",
+      "declared": "unknown"
+    }
+  ]
+}
