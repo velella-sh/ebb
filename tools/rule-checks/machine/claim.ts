@@ -10,7 +10,7 @@ import { packageMetadataUrl, registryUrl } from "../../importers/npm.js";
 import { abandonmentOf, PACKAGIST_LIST_URL } from "../../importers/packagist-list.js";
 import { isPypiYanked, pypiArtifactVersion, pypiSimpleVersions, pypiYankMarker } from "../../importers/pypi-http.js";
 import { simpleUrl } from "../../importers/pypi.js";
-import { cargoIndexDocument, cargoIndexUrl } from "../../importers/rust-2.js";
+import { cargoIndexDocument, cargoIndexUrl, isCanonicalCargoVersion } from "../../importers/rust-2.js";
 import { rustSecUnmaintained, rustSecUrl } from "../../importers/rustsec.js";
 import { milestones } from "../../rules/lifecycle-declaration.js";
 import type { RuleKind } from "../gates.js";
@@ -242,7 +242,7 @@ function readFlag(rule: RegistryV2Rule, url: string, pointer: string, document: 
           | { name?: unknown; vers?: unknown; yanked?: unknown }
           | undefined;
         if (!line || typeof line.name !== "string" || line.name.toLowerCase() !== name.toLowerCase()) return;
-        if (typeof line.vers !== "string" || line.yanked !== true) return;
+        if (typeof line.vers !== "string" || line.yanked !== true || !isCanonicalCargoVersion(line.vers)) return;
         return [line.vers];
       }
       return;

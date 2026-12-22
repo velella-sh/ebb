@@ -288,6 +288,12 @@ test("a cargo sparse-index line proves only its own yanked version", () => {
     /does not support/,
     "the index path must identify the crate",
   );
+  const prefixed = capture(url, cargoLine("bytes", "v2.0.0", true));
+  assert.match(
+    registryClaim(yanked, refer(prefixed, "/lines/0/yanked"), captures(prefixed)).reason ?? "",
+    /does not support/,
+    "a non-canonical version is not evidence",
+  );
   assert.match(
     registryClaim(rule("pkg:cargo/bytes", "vers:cargo/3.0.0", [url], "removed"), reference, all).reason ?? "",
     /do not cover the claimed VERS range/,
