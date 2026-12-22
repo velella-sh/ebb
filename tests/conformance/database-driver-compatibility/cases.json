@@ -1,0 +1,112 @@
+{
+  "tables": [
+    {
+      "schemaVersion": "ebb.compat.v1",
+      "rows": [
+        {
+          "id": "pgjdbc-42.7",
+          "subject": "pkg:maven/org.postgresql/postgresql",
+          "subjectVers": "vers:maven/>=42.7.0|<42.8.0",
+          "kind": "documented",
+          "source": {
+            "url": "https://jdbc.postgresql.org/download/",
+            "title": "pgJDBC download and compatibility",
+            "accessedAt": "2026-12-22"
+          },
+          "requires": [
+            { "purl": "pkg:generic/java", "vers": "vers:intdot/>=8" },
+            { "purl": "pkg:generic/postgresql", "vers": "vers:semver/>=8.4.0" }
+          ]
+        },
+        {
+          "id": "pgjdbc-42.2.30",
+          "subject": "pkg:maven/org.postgresql/postgresql",
+          "subjectVers": "vers:maven/42.2.30",
+          "kind": "documented",
+          "source": {
+            "url": "https://jdbc.postgresql.org/download/",
+            "title": "pgJDBC download and compatibility",
+            "accessedAt": "2026-12-22"
+          },
+          "requires": [{ "purl": "pkg:generic/java", "vers": "vers:intdot/>=7" }]
+        },
+        {
+          "id": "connectorj-8.1",
+          "subject": "pkg:maven/com.mysql/mysql-connector-j",
+          "subjectVers": "vers:maven/>=8.1.0|<8.2.0",
+          "kind": "documented",
+          "source": {
+            "url": "https://dev.mysql.com/doc/connector-j/8.1/en/connector-j-versions.html",
+            "title": "MySQL Connector/J 8.1 compatibility with MySQL and Java versions",
+            "accessedAt": "2026-12-22"
+          },
+          "requires": [
+            { "purl": "pkg:generic/java", "vers": "vers:intdot/>=8" },
+            {
+              "purl": "pkg:generic/mysql",
+              "vers": "vers:semver/>=5.7.0|<5.8.0|>=8.0.0|<8.2.0"
+            }
+          ]
+        },
+        {
+          "id": "connectorj-26.10",
+          "subject": "pkg:maven/com.mysql/mysql-connector-j",
+          "subjectVers": "vers:maven/>=26.10.0|<26.11.0",
+          "kind": "documented",
+          "source": {
+            "url": "https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+            "title": "MySQL Connector/J 26.10 compatibility with MySQL and Java versions",
+            "accessedAt": "2026-12-22"
+          },
+          "requires": [
+            { "purl": "pkg:generic/java", "vers": "vers:intdot/>=8" },
+            { "purl": "pkg:generic/mysql", "vers": "vers:semver/>=8.4.0" }
+          ]
+        }
+      ]
+    }
+  ],
+  "valid": {
+    "subject": "pkg:maven/org.postgresql/postgresql",
+    "version": "42.7.15",
+    "runtimes": [
+      { "purl": "pkg:generic/java", "version": "17" },
+      { "purl": "pkg:generic/postgresql", "version": "16.4" }
+    ]
+  },
+  "crossAxis": {
+    "subject": "pkg:maven/org.postgresql/postgresql",
+    "version": "42.7.15",
+    "runtimes": [
+      { "purl": "pkg:generic/java", "version": "17" },
+      { "purl": "pkg:generic/postgresql", "version": "8.3" }
+    ]
+  },
+  "missingServer": {
+    "subject": "pkg:maven/org.postgresql/postgresql",
+    "version": "42.2.30",
+    "runtimes": [
+      { "purl": "pkg:generic/java", "version": "7" },
+      { "purl": "pkg:generic/postgresql", "version": "16.4" }
+    ]
+  },
+  "missingThirdAxis": {
+    "subject": "pkg:maven/org.postgresql/postgresql",
+    "version": "42.7.15",
+    "runtimes": [
+      { "purl": "pkg:generic/java", "version": "17" },
+      { "purl": "pkg:generic/postgresql", "version": "16.4" },
+      { "purl": "pkg:generic/openssl", "version": "3.0" }
+    ]
+  },
+  "mysqlOldMajor": {
+    "subject": "pkg:maven/com.mysql/mysql-connector-j",
+    "version": "26.10.0",
+    "runtimes": [{ "purl": "pkg:generic/java", "version": "17" }, { "purl": "pkg:generic/mysql", "version": "8.0.36" }]
+  },
+  "mysql81": {
+    "subject": "pkg:maven/com.mysql/mysql-connector-j",
+    "version": "8.1.0",
+    "runtimes": [{ "purl": "pkg:generic/java", "version": "8" }, { "purl": "pkg:generic/mysql", "version": "5.7.44" }]
+  }
+}

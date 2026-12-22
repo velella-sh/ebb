@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "ebb.database-driver-compatibility.v1",
+  "status": "supported",
+  "reason": "one driver row satisfies every queried runtime and server constraint",
+  "acceptedRowIds": ["pgjdbc-42.7"],
+  "rejectedRowIds": [],
+  "candidateCount": 1,
+  "constraintStatuses": ["matched", "matched"],
+  "sourceUrl": "https://jdbc.postgresql.org/download/",
+  "crossAxisStatus": "not-supported",
+  "missingServerStatus": "unknown",
+  "missingThirdAxisStatus": "unknown",
+  "mysqlOldMajorStatus": "not-supported",
+  "mysql81Status": "supported"
+}

@@ -73,6 +73,7 @@ templates intentionally repeat headings.
 - [/spec/lifecycle-consequences/](/spec/lifecycle-consequences/)
 - [/spec/python-compatibility/](/spec/python-compatibility/)
 - [/spec/javascript-compatibility/](/spec/javascript-compatibility/)
+- [/spec/database-driver-compatibility/](/spec/database-driver-compatibility/)
 - [/spec/kubernetes-compatibility/](/spec/kubernetes-compatibility/)
 | Original source | Disposition and destination |
 | --- | --- |

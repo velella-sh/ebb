@@ -1,0 +1,284 @@
+{
+  "$schema": "https://velella.sh/ebb/api/v1/schemas/compat.v1.schema.json",
+  "schemaVersion": "ebb.compat.v1",
+  "rows": [
+    {
+      "subject": "pkg:maven/org.postgresql/postgresql",
+      "subjectVers": "vers:maven/42.7.15",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=8"
+        },
+        {
+          "purl": "pkg:generic/postgresql",
+          "vers": "vers:semver/>=8.4.0"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://jdbc.postgresql.org/download/",
+        "title": "pgJDBC download and compatibility",
+        "accessedAt": "2026-12-22"
+      },
+      "note": "JDBC 4.2 build. If you are using Java 8 or newer then you should use the JDBC 4.2 version. The download page states PostgreSQL 8.4 or newer; testing is limited to PostgreSQL 9.1 and newer, and releases since 42.7.4 are not guaranteed with older servers.",
+      "id": "database-driver-compatibility.pgjdbc.42.7.15"
+    },
+    {
+      "subject": "pkg:maven/org.postgresql/postgresql",
+      "subjectVers": "vers:maven/42.2.30|42.2.30.jre7",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=7"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://jdbc.postgresql.org/download/",
+        "title": "pgJDBC download and compatibility",
+        "accessedAt": "2026-12-22"
+      },
+      "note": "JDBC 4.1 build. If you are using Java 7 then you should use the JDBC 4.1 version. The download page does not state a PostgreSQL server range for this build, so the server axis stays unknown.",
+      "id": "database-driver-compatibility.pgjdbc.42.2.30"
+    },
+    {
+      "subject": "pkg:maven/org.postgresql/postgresql",
+      "subjectVers": "vers:maven/42.2.27|42.2.27.jre6",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=6"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://jdbc.postgresql.org/download/",
+        "title": "pgJDBC download and compatibility",
+        "accessedAt": "2026-12-22"
+      },
+      "note": "JDBC 4.0 build. If you are using Java 6 then you should use the JDBC 4.0 version. The download page does not state a PostgreSQL server range for this build, so the server axis stays unknown.",
+      "id": "database-driver-compatibility.pgjdbc.42.2.27"
+    },
+    {
+      "subject": "pkg:maven/com.mysql/mysql-connector-j",
+      "subjectVers": "vers:maven/>=8.1.0|<8.2.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=8"
+        },
+        {
+          "purl": "pkg:generic/mysql",
+          "vers": "vers:semver/>=5.7.0|<5.8.0|>=8.0.0|<8.2.0"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://dev.mysql.com/doc/connector-j/8.1/en/connector-j-versions.html",
+        "title": "MySQL Connector/J 8.1 compatibility with MySQL and Java versions",
+        "accessedAt": "2026-12-22"
+      },
+      "note": "JDBC 4.2. MySQL server range follows the official compatibility chapter. JRE 8 or higher.",
+      "id": "database-driver-compatibility.connectorj.8.1"
+    },
+    {
+      "subject": "pkg:maven/com.mysql/mysql-connector-j",
+      "subjectVers": "vers:maven/>=9.0.0|<9.1.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=8"
+        },
+        {
+          "purl": "pkg:generic/mysql",
+          "vers": "vers:semver/>=8.0.0"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+        "title": "MySQL Connector/J 9.0 compatibility with MySQL and Java versions",
+        "accessedAt": "2026-12-22"
+      },
+      "note": "JDBC 4.2. MySQL server range follows the official compatibility chapter. JRE 8 or higher.",
+      "id": "database-driver-compatibility.connectorj.9.0"
+    },
+    {
+      "subject": "pkg:maven/com.mysql/mysql-connector-j",
+      "subjectVers": "vers:maven/>=9.2.0|<9.3.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=8"
+        },
+        {
+          "purl": "pkg:generic/mysql",
+          "vers": "vers:semver/>=8.0.0"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+        "title": "MySQL Connector/J 9.2 compatibility with MySQL and Java versions",
+        "accessedAt": "2026-12-22"
+      },
+      "note": "JDBC 4.2. MySQL server range follows the official compatibility chapter. JRE 8 or higher.",
+      "id": "database-driver-compatibility.connectorj.9.2"
+    },
+    {
+      "subject": "pkg:maven/com.mysql/mysql-connector-j",
+      "subjectVers": "vers:maven/>=9.3.0|<9.4.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=8"
+        },
+        {
+          "purl": "pkg:generic/mysql",
+          "vers": "vers:semver/>=8.0.0"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+        "title": "MySQL Connector/J 9.3 compatibility with MySQL and Java versions",
+        "accessedAt": "2026-12-22"
+      },
+      "note": "JDBC 4.2. MySQL server range follows the official compatibility chapter. JRE 8 or higher.",
+      "id": "database-driver-compatibility.connectorj.9.3"
+    },
+    {
+      "subject": "pkg:maven/com.mysql/mysql-connector-j",
+      "subjectVers": "vers:maven/>=9.4.0|<9.5.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=8"
+        },
+        {
+          "purl": "pkg:generic/mysql",
+          "vers": "vers:semver/>=8.0.0"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+        "title": "MySQL Connector/J 9.4 compatibility with MySQL and Java versions",
+        "accessedAt": "2026-12-22"
+      },
+      "note": "JDBC 4.2. MySQL server range follows the official compatibility chapter. JRE 8 or higher.",
+      "id": "database-driver-compatibility.connectorj.9.4"
+    },
+    {
+      "subject": "pkg:maven/com.mysql/mysql-connector-j",
+      "subjectVers": "vers:maven/>=9.5.0|<9.6.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=8"
+        },
+        {
+          "purl": "pkg:generic/mysql",
+          "vers": "vers:semver/>=8.0.0"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+        "title": "MySQL Connector/J 9.5 compatibility with MySQL and Java versions",
+        "accessedAt": "2026-12-22"
+      },
+      "note": "JDBC 4.2. MySQL server range follows the official compatibility chapter. JRE 8 or higher.",
+      "id": "database-driver-compatibility.connectorj.9.5"
+    },
+    {
+      "subject": "pkg:maven/com.mysql/mysql-connector-j",
+      "subjectVers": "vers:maven/>=9.6.0|<9.7.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=8"
+        },
+        {
+          "purl": "pkg:generic/mysql",
+          "vers": "vers:semver/>=8.0.0"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+        "title": "MySQL Connector/J 9.6 compatibility with MySQL and Java versions",
+        "accessedAt": "2026-12-22"
+      },
+      "note": "JDBC 4.2. MySQL server range follows the official compatibility chapter. JRE 8 or higher.",
+      "id": "database-driver-compatibility.connectorj.9.6"
+    },
+    {
+      "subject": "pkg:maven/com.mysql/mysql-connector-j",
+      "subjectVers": "vers:maven/>=9.7.0|<9.8.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=8"
+        },
+        {
+          "purl": "pkg:generic/mysql",
+          "vers": "vers:semver/>=8.0.0"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+        "title": "MySQL Connector/J 9.7 compatibility with MySQL and Java versions",
+        "accessedAt": "2026-12-22"
+      },
+      "note": "JDBC 4.2. MySQL server range follows the official compatibility chapter. JRE 8 or higher.",
+      "id": "database-driver-compatibility.connectorj.9.7"
+    },
+    {
+      "subject": "pkg:maven/com.mysql/mysql-connector-j",
+      "subjectVers": "vers:maven/>=26.7.0|<26.8.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=8"
+        },
+        {
+          "purl": "pkg:generic/mysql",
+          "vers": "vers:semver/>=8.4.0"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+        "title": "MySQL Connector/J 26.7 compatibility with MySQL and Java versions",
+        "accessedAt": "2026-12-22"
+      },
+      "note": "JDBC 4.2. MySQL server range follows the official compatibility chapter. JRE 8 or higher.",
+      "id": "database-driver-compatibility.connectorj.26.7"
+    },
+    {
+      "subject": "pkg:maven/com.mysql/mysql-connector-j",
+      "subjectVers": "vers:maven/>=26.10.0|<26.11.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=8"
+        },
+        {
+          "purl": "pkg:generic/mysql",
+          "vers": "vers:semver/>=8.4.0"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+        "title": "MySQL Connector/J 26.10 compatibility with MySQL and Java versions",
+        "accessedAt": "2026-12-22"
+      },
+      "note": "JDBC 4.2. MySQL server range follows the official compatibility chapter. JRE 8 or higher.",
+      "id": "database-driver-compatibility.connectorj.26.10"
+    }
+  ]
+}

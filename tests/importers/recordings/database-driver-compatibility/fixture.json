@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "ebb.importer-recording.v1",
+  "importer": "database-driver-compatibility",
+  "recordedAt": "2026-12-22",
+  "synthetic": true,
+  "responses": [
+    {
+      "url": "https://jdbc.postgresql.org/download/",
+      "accept": "text/html",
+      "body": "<!doctype html><html><body><main><article><h1>Download</h1><p>This is the current version of the driver. It supports PostgreSQL 8.4 or newer and requires Java 8 or newer.</p><div class=card>\n<div class=card__item><div class=card__title>Java 8</div><div class=card__subtitle>42.7.15</div><p class=card__desc>If you are using Java 8 or newer then you should use the JDBC 4.2 version.</p></div>\n<div class=card__item><div class=card__title>Java 7</div><div class=card__subtitle>42.2.30</div><p class=card__desc>If you are using Java 7 then you should use the JDBC 4.1 version.</p></div>\n<div class=card__item><div class=card__title>Java 6</div><div class=card__subtitle>42.2.27</div><p class=card__desc>If you are using Java 6 then you should use the JDBC 4.0 version.</p></div>\n</div></article></main></body></html>",
+      "sha256": "99ce37ec58c503fcec68bf12eccf12205fe9a1806022368bb5978065bdf7aa44"
+    },
+    {
+      "url": "https://web.archive.org/web/2026id_/https://dev.mysql.com/doc/connector-j/8.1/en/connector-j-versions.html",
+      "accept": "text/html",
+      "body": "<!doctype html><html><body><h1>Chapter 2 Compatibility with MySQL and Java Versions</h1><p>Here is some compatibility information for Connector/J 8.1:</p><ul><li><p><span class=\"bold\"><strong>JDBC versions</strong></span>: Connector/J 8.1 implements JDBC 4.2. While Connector/J 8.1 works with libraries of higher JDBC versions, it returns a SQLFeatureNotSupportedException for any calls of methods supported only by JDBC 4.3 and higher.</p></li><li><p><span class=\"bold\"><strong>MySQL Server versions</strong></span>: Connector/J 8.1 supports MySQL 5.7, 8.0, and 8.1.</p></li><li><p><span class=\"bold\"><strong>JRE versions</strong></span>: Connector/J 8.1 supports JRE 8 or higher.</p></li></ul></body></html>",
+      "sha256": "2076c201ff630803922560e9445d4018775fc462650b5a4c5a40c67294c0af43"
+    },
+    {
+      "url": "https://web.archive.org/web/20240907202919id_/https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "accept": "text/html",
+      "body": "<!doctype html><html><body><h1>Chapter 2 Compatibility with MySQL and Java Versions</h1><p>Here is some compatibility information for Connector/J 9.0:</p><ul><li><p><span class=\"bold\"><strong>JDBC versions</strong></span>: Connector/J 9.0 implements JDBC 4.2. While Connector/J 9.0 works with libraries of higher JDBC versions, it returns a SQLFeatureNotSupportedException for any calls of methods supported only by JDBC 4.3 and higher.</p></li><li><p><span class=\"bold\"><strong>MySQL Server versions</strong></span>: Connector/J 9.0 supports MySQL 8.0 and up.</p></li><li><p><span class=\"bold\"><strong>JRE versions</strong></span>: Connector/J 9.0 supports JRE 8 or higher.</p></li></ul></body></html>",
+      "sha256": "296fe3f003263c0dd95df323875b98e019f785975dda7b060b2f919a8e9fa561"
+    },
+    {
+      "url": "https://web.archive.org/web/20250125190009id_/https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "accept": "text/html",
+      "body": "<!doctype html><html><body><h1>Chapter 2 Compatibility with MySQL and Java Versions</h1><p>Here is some compatibility information for Connector/J 9.2:</p><ul><li><p><span class=\"bold\"><strong>JDBC versions</strong></span>: Connector/J 9.2 implements JDBC 4.2. While Connector/J 9.2 works with libraries of higher JDBC versions, it returns a SQLFeatureNotSupportedException for any calls of methods supported only by JDBC 4.3 and higher.</p></li><li><p><span class=\"bold\"><strong>MySQL Server versions</strong></span>: Connector/J 9.2 supports MySQL 8.0 and up.</p></li><li><p><span class=\"bold\"><strong>JRE versions</strong></span>: Connector/J 9.2 supports JRE 8 or higher.</p></li></ul></body></html>",
+      "sha256": "8cfb7eef5a1650668b7079be0aca5e4130a7f6caee19b330e47d17e691f58019"
+    },
+    {
+      "url": "https://web.archive.org/web/20250429183341id_/https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "accept": "text/html",
+      "body": "<!doctype html><html><body><h1>Chapter 2 Compatibility with MySQL and Java Versions</h1><p>Here is some compatibility information for Connector/J 9.3:</p><ul><li><p><span class=\"bold\"><strong>JDBC versions</strong></span>: Connector/J 9.3 implements JDBC 4.2. While Connector/J 9.3 works with libraries of higher JDBC versions, it returns a SQLFeatureNotSupportedException for any calls of methods supported only by JDBC 4.3 and higher.</p></li><li><p><span class=\"bold\"><strong>MySQL Server versions</strong></span>: Connector/J 9.3 supports MySQL 8.0 and up.</p></li><li><p><span class=\"bold\"><strong>JRE versions</strong></span>: Connector/J 9.3 supports JRE 8 or higher.</p></li></ul></body></html>",
+      "sha256": "48746c807173ded569e387eefee48ec5f5491ed8665a8b7aa7a5e0e9cbd29b45"
+    },
+    {
+      "url": "https://web.archive.org/web/20250814110921id_/https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "accept": "text/html",
+      "body": "<!doctype html><html><body><h1>Chapter 2 Compatibility with MySQL and Java Versions</h1><p>Here is some compatibility information for Connector/J 9.4:</p><ul><li><p><span class=\"bold\"><strong>JDBC versions</strong></span>: Connector/J 9.4 implements JDBC 4.2. While Connector/J 9.4 works with libraries of higher JDBC versions, it returns a SQLFeatureNotSupportedException for any calls of methods supported only by JDBC 4.3 and higher.</p></li><li><p><span class=\"bold\"><strong>MySQL Server versions</strong></span>: Connector/J 9.4 supports MySQL 8.0 and up.</p></li><li><p><span class=\"bold\"><strong>JRE versions</strong></span>: Connector/J 9.4 supports JRE 8 or higher.</p></li></ul></body></html>",
+      "sha256": "a74a3e63686285eddfb6a9e68f6e9057ba02dc7bb1bb58c31035e90e7e35fc3b"
+    },
+    {
+      "url": "https://web.archive.org/web/20251023173638id_/https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "accept": "text/html",
+      "body": "<!doctype html><html><body><h1>Chapter 2 Compatibility with MySQL and Java Versions</h1><p>Here is some compatibility information for Connector/J 9.5:</p><ul><li><p><span class=\"bold\"><strong>JDBC versions</strong></span>: Connector/J 9.5 implements JDBC 4.2. While Connector/J 9.5 works with libraries of higher JDBC versions, it returns a SQLFeatureNotSupportedException for any calls of methods supported only by JDBC 4.3 and higher.</p></li><li><p><span class=\"bold\"><strong>MySQL Server versions</strong></span>: Connector/J 9.5 supports MySQL 8.0 and up.</p></li><li><p><span class=\"bold\"><strong>JRE versions</strong></span>: Connector/J 9.5 supports JRE 8 or higher.</p></li></ul></body></html>",
+      "sha256": "6b21e7e28d364917b63e539b66270b6a436bbd6285c1be4ac032d286acaebef0"
+    },
+    {
+      "url": "https://web.archive.org/web/20260207010255id_/https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "accept": "text/html",
+      "body": "<!doctype html><html><body><h1>Chapter 2 Compatibility with MySQL and Java Versions</h1><p>Here is some compatibility information for Connector/J 9.6:</p><ul><li><p><span class=\"bold\"><strong>JDBC versions</strong></span>: Connector/J 9.6 implements JDBC 4.2. While Connector/J 9.6 works with libraries of higher JDBC versions, it returns a SQLFeatureNotSupportedException for any calls of methods supported only by JDBC 4.3 and higher.</p></li><li><p><span class=\"bold\"><strong>MySQL Server versions</strong></span>: Connector/J 9.6 supports MySQL 8.0 and up.</p></li><li><p><span class=\"bold\"><strong>JRE versions</strong></span>: Connector/J 9.6 supports JRE 8 or higher.</p></li></ul></body></html>",
+      "sha256": "74f3cf75acf3ba0389f9e35df054872b774c2c8a193579dfccb88fd139598c7b"
+    },
+    {
+      "url": "https://web.archive.org/web/20260615044738id_/https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "accept": "text/html",
+      "body": "<!doctype html><html><body><h1>Chapter 2 Compatibility with MySQL and Java Versions</h1><p>Here is some compatibility information for Connector/J 9.7:</p><ul><li><p><span class=\"bold\"><strong>JDBC versions</strong></span>: Connector/J 9.7 implements JDBC 4.2. While Connector/J 9.7 works with libraries of higher JDBC versions, it returns a SQLFeatureNotSupportedException for any calls of methods supported only by JDBC 4.3 and higher.</p></li><li><p><span class=\"bold\"><strong>MySQL Server versions</strong></span>: Connector/J 9.7 supports MySQL 8.0 and up.</p></li><li><p><span class=\"bold\"><strong>JRE versions</strong></span>: Connector/J 9.7 supports JRE 8 or higher.</p></li></ul></body></html>",
+      "sha256": "67f3805421988e171ca230190a3fbfcd16517e315e4454ff78d7260413c90f4a"
+    },
+    {
+      "url": "https://web.archive.org/web/20260831083725id_/https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "accept": "text/html",
+      "body": "<!doctype html><html><body><h1>Chapter 2 Compatibility with MySQL and Java Versions</h1><p>Here is some compatibility information for Connector/J 26.7:</p><ul><li><p><span class=\"bold\"><strong>JDBC versions</strong></span>: Connector/J 26.7 implements JDBC 4.2. While Connector/J 26.7 works with libraries of higher JDBC versions, it returns a SQLFeatureNotSupportedException for any calls of methods supported only by JDBC 4.3 and higher.</p></li><li><p><span class=\"bold\"><strong>MySQL Server versions</strong></span>: Connector/J 26.7 supports MySQL 8.4 and up.</p></li><li><p><span class=\"bold\"><strong>JRE versions</strong></span>: Connector/J 26.7 supports JRE 8 or higher.</p></li></ul></body></html>",
+      "sha256": "e59a24861a5c6d55bde39effed01e6ca5a536b38d0c432cf0abc4f654867e943"
+    },
+    {
+      "url": "https://web.archive.org/web/20261119183501id_/https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "accept": "text/html",
+      "body": "<!doctype html><html><body><h1>Chapter 2 Compatibility with MySQL and Java Versions</h1><p>Here is some compatibility information for Connector/J 26.10:</p><ul><li><p><span class=\"bold\"><strong>JDBC versions</strong></span>: Connector/J 26.10 implements JDBC 4.2. While Connector/J 26.10 works with libraries of higher JDBC versions, it returns a SQLFeatureNotSupportedException for any calls of methods supported only by JDBC 4.3 and higher.</p></li><li><p><span class=\"bold\"><strong>MySQL Server versions</strong></span>: Connector/J 26.10 supports MySQL 8.4 and higher.</p></li><li><p><span class=\"bold\"><strong>JRE versions</strong></span>: Connector/J 26.10 supports JRE 8 or higher.</p></li></ul></body></html>",
+      "sha256": "4df87986f63e3bb2d7697ef5ba0af9f8440dfbd806318afaf0b335c1673952f9"
+    }
+  ]
+}

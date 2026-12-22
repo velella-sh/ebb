@@ -57,6 +57,7 @@ import { runtimeSupportImporter } from "./runtime-support.js";
 import { pythonCompatibilityImporter } from "./python-compatibility.js";
 import { readPythonCompatibilitySelection } from "./selection/python-compatibility.js";
 import { javascriptCompatibilityImporter } from "./javascript-compatibility.js";
+import { databaseDriverCompatibilityImporter } from "./database-driver-compatibility.js";
 import { imageVariantsImporter } from "./image-variants.js";
 import { distroImporters } from "./distros.js";
 import { distroPackagesImporter, type DistroSelection } from "./distro-packages.js";
@@ -128,6 +129,7 @@ const implementations: readonly RegisteredImporter[] = [
   pythonCompatibilityImporter(pythonCompatibilitySelection),
   runtimeSupportImporter(),
   javascriptCompatibilityImporter(),
+  databaseDriverCompatibilityImporter(),
   rustToolchainImporter,
   rustYankedImporter,
   rustSecImporter,
@@ -352,6 +354,12 @@ const policies: Record<string, Policy> = {
     schedule: "monthly",
     candidateSource: "selection/javascript-compatibility.json",
   },
+  "database-driver-compatibility": {
+    freshnessDays: 30,
+    schedule: "monthly",
+    requestCap: 16,
+    candidateSource: "selection/database-driver-compatibility.json",
+  },
   "kubernetes-compatibility": {
     freshnessDays: 30,
     schedule: "monthly",
@@ -418,7 +426,9 @@ export const importerManifest = implementations.map((importer) => {
     format === "rules"
       ? `registry/${importer.ecosystem}.json`
       : format === "compatibility"
-        ? importer.id === "javascript-compatibility" || importer.id === "kubernetes-compatibility"
+        ? ["javascript-compatibility", "kubernetes-compatibility", "database-driver-compatibility"].includes(
+            importer.id,
+          )
           ? `registry/tables/${importer.id}.compat.json`
           : "registry/tables/runtime-support.compat.json"
         : "registry/tables/image-variants.json";
