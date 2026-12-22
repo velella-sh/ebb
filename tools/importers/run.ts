@@ -460,6 +460,32 @@ export async function main(argv: string[]): Promise<number> {
     });
   }
 
+  const versionHistoryPath = values.get("--nuget-version-history-state");
+  let nextNugetVersionHistoryState: import("./nuget-version-history.js").NugetVersionHistoryState | undefined;
+  if (versionHistoryPath) {
+    if (id !== "nuget-version-history")
+      throw new ImporterError("--nuget-version-history-state is only supported by nuget-version-history.");
+    const { NUGET_BOOTSTRAP_CURSOR } = await import("./nuget-catalog.js");
+    const { nugetVersionHistoryImporter, readNugetVersionHistoryStateText } = await import(
+      "./nuget-version-history.js"
+    );
+    const state: import("./nuget-version-history.js").NugetVersionHistoryState = await readFile(
+      versionHistoryPath,
+      "utf8",
+    ).then(readNugetVersionHistoryStateText, (error: NodeJS.ErrnoException) => {
+      if (error.code !== "ENOENT") throw error;
+      return { cursor: NUGET_BOOTSTRAP_CURSOR, packages: [], snapshots: [] };
+    });
+    // The checkpoint belongs to the catalog position, not to the ever-growing snapshot list.
+    selectionKey = createHash("sha256").update(`nuget-version-history\n${state.cursor}`).digest("hex");
+    importer = nugetVersionHistoryImporter({
+      state,
+      selected: (next) => {
+        nextNugetVersionHistoryState = next;
+      },
+    });
+  }
+
   const gateWebsite = values.get("--gate-website");
   if (gateWebsite) {
     if (id !== "kubernetes-gates") throw new ImporterError("--gate-website is only supported by kubernetes-gates.");
@@ -494,9 +520,11 @@ export async function main(argv: string[]): Promise<number> {
       ? 120
       : cursorPath
         ? 100
-        : rustsecDb
-          ? 1050
-          : undefined;
+        : versionHistoryPath
+          ? 100
+          : rustsecDb
+            ? 1050
+            : undefined;
   const counter: RequestCounter = { requests: 0, bytes: 0 };
   const { importerManifest } = await import("./manifest.js");
   const requestCap = importerManifest.find((entry) => entry.id === id)!.requestCap;
@@ -541,6 +569,11 @@ export async function main(argv: string[]): Promise<number> {
     const temporary = `${cursorPath}.${process.pid}.tmp`;
     await writeFile(temporary, JSON.stringify(nextNugetState) + "\n");
     await rename(temporary, cursorPath);
+  }
+  if (versionHistoryPath && nextNugetVersionHistoryState) {
+    const temporary = `${versionHistoryPath}.${process.pid}.tmp`;
+    await writeFile(temporary, JSON.stringify(nextNugetVersionHistoryState) + "\n");
+    await rename(temporary, versionHistoryPath);
   }
   return 0;
 }

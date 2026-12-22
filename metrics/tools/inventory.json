@@ -839,6 +839,15 @@
       "oneOff": false
     },
     {
+      "path": "tools/coverage/nuget-version-history.ts",
+      "callers": [
+        "tests/importers/nuget-version-history.test.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/coverage/packagist-abandoned.ts",
       "callers": [
         ".github/workflows/packagist-selection.yml",
@@ -2520,7 +2529,8 @@
         "tests/importers/nuget-catalog.test.ts",
         "tools/gap-discovery/downloads.ts",
         "tools/importers/manifest.ts",
-        "tools/importers/run.ts"
+        "tools/importers/run.ts",
+        "tools/importers/nuget-version-history.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -2542,7 +2552,21 @@
         "tools/importers/selection/nuget-top.ts",
         "tools/rule-checks/machine/claim.ts",
         "tools/rule-checks/machine/successor.ts",
-        "tools/safety/registry-evidence.ts"
+        "tools/safety/registry-evidence.ts",
+        "tools/importers/nuget-version-history.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/nuget-version-history.ts",
+      "callers": [
+        "tests/importers/nuget-version-history.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/coverage/nuget-version-history.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/run.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -3210,6 +3234,20 @@
         "tests/importers/nuget-top.test.ts",
         "tools/coverage/nuget-deprecated.ts",
         "tools/importers/nuget-audit.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers/selection",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/selection/nuget-version-history.ts",
+      "callers": [
+        "tests/importers/nuget-version-history.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/coverage/nuget-version-history.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/nuget-version-history.ts",
         "tools/importers/run.ts"
       ],
       "folder": "tools/importers/selection",
