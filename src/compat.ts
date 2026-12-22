@@ -166,7 +166,7 @@ export interface JavascriptCompatibilityRuntime {
 }
 
 export interface JavascriptCompatibilityQuery extends EvidenceQueryOptions {
-  readonly subject: string;
+  readonly subject: `pkg:npm/${string}`;
   readonly version: string;
   readonly runtimes: readonly JavascriptCompatibilityRuntime[];
 }
@@ -207,7 +207,7 @@ export interface JavascriptCompatibilityResult {
 }
 
 export interface DatabaseDriverCompatibilityQuery extends EvidenceQueryOptions {
-  readonly subject: string;
+  readonly subject: `pkg:maven/${string}`;
   readonly version: string;
   /** Queried JVM, database server and any additional compatibility axes. */
   readonly runtimes?: readonly JavascriptCompatibilityRuntime[];
@@ -222,15 +222,9 @@ export interface DatabaseDriverCompatibilityQuery extends EvidenceQueryOptions {
 export type DatabaseDriverCompatibilityConstraint = JavascriptCompatibilityConstraint;
 export type DatabaseDriverCompatibilityCandidate = JavascriptCompatibilityCandidate;
 
-type DatabaseDriverMavenQuery = DatabaseDriverCompatibilityQuery & {
-  readonly subject: `pkg:maven/${string}`;
+type WidenedCompatibilityQuery = Omit<DatabaseDriverCompatibilityQuery, "subject"> & {
+  readonly subject: string;
 };
-type DatabaseDriverAliasQuery = DatabaseDriverCompatibilityQuery &
-  (
-    | { readonly runtime: JavascriptCompatibilityRuntime }
-    | { readonly server: JavascriptCompatibilityRuntime }
-    | { readonly extraAxes: readonly JavascriptCompatibilityRuntime[] }
-  );
 
 export interface DatabaseDriverCompatibilityResult {
   readonly schemaVersion: "ebb.database-driver-compatibility.v1";
@@ -337,10 +331,9 @@ interface CompiledRow {
 /** A reader backed by an explicit set of compatibility tables. */
 export interface CompatibilityReader {
   requirementsOf(purl: string, version: string): readonly CompatibilityRow[];
-  supports(query: DatabaseDriverMavenQuery): DatabaseDriverCompatibilityResult;
-  supports(query: DatabaseDriverAliasQuery): DatabaseDriverCompatibilityResult;
-  supports(query: JavascriptCompatibilityQuery): JavascriptCompatibilityResult;
   supports(query: DatabaseDriverCompatibilityQuery): DatabaseDriverCompatibilityResult;
+  supports(query: JavascriptCompatibilityQuery): JavascriptCompatibilityResult;
+  supports(query: WidenedCompatibilityQuery): JavascriptCompatibilityResult | DatabaseDriverCompatibilityResult;
   supports(query: KubernetesCompatibilityQuery): KubernetesCompatibilityResult;
   supports(
     purl: string,
@@ -1420,17 +1413,20 @@ export function createCompatibilityReader(tables: readonly CompatibilityTable[])
     };
   }
 
-  function isDatabaseDriverQuery(query: JavascriptCompatibilityQuery | DatabaseDriverCompatibilityQuery): boolean {
+  function isDatabaseDriverQuery(
+    query: JavascriptCompatibilityQuery | DatabaseDriverCompatibilityQuery | WidenedCompatibilityQuery,
+  ): boolean {
     if ("runtime" in query || "server" in query || "extraAxes" in query) return true;
     const identity = purlIdentity(query.subject);
     if (identity.startsWith("pkg:maven/")) return true;
     return (bySubject.get(identity) ?? []).some(({ id }) => id.startsWith("database-driver-compatibility."));
   }
 
-  function supports(query: DatabaseDriverMavenQuery): DatabaseDriverCompatibilityResult;
-  function supports(query: DatabaseDriverAliasQuery): DatabaseDriverCompatibilityResult;
-  function supports(query: JavascriptCompatibilityQuery): JavascriptCompatibilityResult;
   function supports(query: DatabaseDriverCompatibilityQuery): DatabaseDriverCompatibilityResult;
+  function supports(query: JavascriptCompatibilityQuery): JavascriptCompatibilityResult;
+  function supports(
+    query: WidenedCompatibilityQuery,
+  ): JavascriptCompatibilityResult | DatabaseDriverCompatibilityResult;
   function supports(query: KubernetesCompatibilityQuery): KubernetesCompatibilityResult;
   function supports(
     purl: string,
@@ -1444,6 +1440,7 @@ export function createCompatibilityReader(tables: readonly CompatibilityTable[])
       | string
       | JavascriptCompatibilityQuery
       | DatabaseDriverCompatibilityQuery
+      | WidenedCompatibilityQuery
       | KubernetesCompatibilityQuery,
     version?: string,
     runtimePurl?: string,
@@ -1541,11 +1538,13 @@ export function requirementsOf(purl: string, version: string): readonly Compatib
 }
 
 /** Evaluates joint database driver, server and runtime constraints as complete driver rows. */
-export function supports(query: DatabaseDriverMavenQuery): DatabaseDriverCompatibilityResult;
-export function supports(query: DatabaseDriverAliasQuery): DatabaseDriverCompatibilityResult;
+export function supports(query: DatabaseDriverCompatibilityQuery): DatabaseDriverCompatibilityResult;
 /** Evaluates one runtime or a joint set of runtimes against complete compatibility rows. */
 export function supports(query: JavascriptCompatibilityQuery): JavascriptCompatibilityResult;
-export function supports(query: DatabaseDriverCompatibilityQuery): DatabaseDriverCompatibilityResult;
+/** Evaluates a widened subject whose profile is resolved at runtime. */
+export function supports(
+  query: WidenedCompatibilityQuery,
+): JavascriptCompatibilityResult | DatabaseDriverCompatibilityResult;
 /** Evaluates explicit Kubernetes component versions against directional skew policies. */
 export function supports(query: KubernetesCompatibilityQuery): KubernetesCompatibilityResult;
 export function supports(
@@ -1556,7 +1555,12 @@ export function supports(
   options?: EvidenceQueryOptions,
 ): SupportResult;
 export function supports(
-  purlOrQuery: string | JavascriptCompatibilityQuery | DatabaseDriverCompatibilityQuery | KubernetesCompatibilityQuery,
+  purlOrQuery:
+    | string
+    | JavascriptCompatibilityQuery
+    | DatabaseDriverCompatibilityQuery
+    | WidenedCompatibilityQuery
+    | KubernetesCompatibilityQuery,
   version?: string,
   runtimePurl?: string,
   runtimeVersion?: string,

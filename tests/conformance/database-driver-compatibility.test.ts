@@ -140,6 +140,24 @@ test("documented driver query overload returns the database result type", () => 
   assert.equal(fromReader.schemaVersion, "ebb.database-driver-compatibility.v1");
   assert.equal(typedFromReader.schemaVersion, "ebb.database-driver-compatibility.v1");
   assert.equal(jsFromReader.schemaVersion, "ebb.javascript-compatibility.v1");
+
+  const subject: string = "pkg:maven/org.postgresql/postgresql";
+  const widenedQuery = {
+    subject,
+    version: "42.7.15",
+    runtimes: [
+      { purl: "pkg:generic/java", version: "17" },
+      { purl: "pkg:generic/postgresql", version: "16.4" },
+    ],
+  };
+  const widenedBundled: JavascriptCompatibilityResult | DatabaseDriverCompatibilityResult = supports(widenedQuery);
+  assert.equal(widenedBundled.schemaVersion, "ebb.database-driver-compatibility.v1");
+  const widenedFromReader: JavascriptCompatibilityResult | DatabaseDriverCompatibilityResult =
+    reader.supports(widenedQuery);
+  assert.equal(widenedFromReader.schemaVersion, "ebb.database-driver-compatibility.v1");
+  // @ts-expect-error widened subjects can resolve to either compatibility profile
+  const narrowed: DatabaseDriverCompatibilityResult = supports(widenedQuery);
+  void narrowed;
 });
 
 test("Maven driver routing matches database overloads for unknown and custom tables", () => {
