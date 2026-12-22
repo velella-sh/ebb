@@ -347,6 +347,11 @@
       "key": "lifecycle-consequences-6",
       "epic": 2612,
       "run": ["node", "--test", "dist/tests/packed-lifecycle-consequences.test.js"]
+    },
+    {
+      "key": "python-compatibility-7",
+      "epic": 2624,
+      "run": ["node", "--test", "dist/tests/packed-python-compatibility.test.js"]
     }
   ]
 }

@@ -318,6 +318,18 @@ export async function main(argv: string[]): Promise<number> {
     selectionKey = sha256;
     importer = await rankedPypiImporter(id, [...packages.map(({ name }) => name), ...discovered]);
   }
+  const pythonCompatibilitySelectionPath = values.get("--python-compatibility-selection");
+  if (pythonCompatibilitySelectionPath) {
+    if (id !== "python-compatibility")
+      throw new ImporterError("--python-compatibility-selection is only supported by python-compatibility.");
+    const [{ readPythonCompatibilitySelection }, { pythonCompatibilityImporter }] = await Promise.all([
+      import("./selection/python-compatibility.js"),
+      import("./python-compatibility.js"),
+    ]);
+    const selection = await readPythonCompatibilitySelection(pythonCompatibilitySelectionPath);
+    selectionKey = selection.digest;
+    importer = pythonCompatibilityImporter(selection);
+  }
   const mavenSelection = values.get("--maven-selection");
   if (mavenSelection) {
     if (id !== "java-2") throw new ImporterError("--maven-selection is only supported by java-2.");

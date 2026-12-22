@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "ebb.python-compatibility.v1",
+  "query": {
+    "subject": "pkg:pypi/django",
+    "version": "5.2.8",
+    "runtime": "pkg:generic/python",
+    "runtimeVersion": "3.14"
+  },
+  "documentedStatus": "supported",
+  "declaredStatus": "supported",
+  "documentedRowKind": "documented",
+  "declaredRowKind": "declared",
+  "requirementCount": 2,
+  "requirementKinds": ["declared", "documented"],
+  "requirementFields": ["subject", "subjectVers", "requires", "kind", "source"],
+  "answerFields": ["status", "reason", "row"],
+  "unknowns": 0,
+  "sourceUrls": [
+    "https://docs.djangoproject.com/en/6.1/faq/install/#what-python-version-can-i-use-with-django",
+    "https://pypi.org/pypi/django/json"
+  ]
+}

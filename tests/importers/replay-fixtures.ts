@@ -11,6 +11,8 @@ import { npmSelectionImporter } from "../../tools/importers/npm-versions.js";
 import { pypiInactive } from "../../tools/importers/pypi-inactive.js";
 import { createRunnerImagesImporter } from "../../tools/importers/runner-images.js";
 import { runtimeSupportImporter } from "../../tools/importers/runtime-support.js";
+import { pythonCompatibilityImporter } from "../../tools/importers/python-compatibility.js";
+import { readPythonCompatibilitySelection } from "../../tools/importers/selection/python-compatibility.js";
 import { terraformSchemaImporter } from "../../tools/importers/terraform-3.js";
 import type { ProviderSnapshot } from "../../tools/importers/terraform-schema.js";
 import { readRecording, replayContext, type Recording } from "../../tools/importers/recording.js";
@@ -110,6 +112,10 @@ export async function replayFixture(registered: RegisteredImporter) {
       break;
     case "runner-images":
       importer = createRunnerImagesImporter([]);
+      break;
+    case "python-compatibility":
+      importer = pythonCompatibilityImporter(await readPythonCompatibilitySelection());
+      path = `${recordings}/python-compatibility/recording.json`;
       break;
     case "runtime-support":
       importer = runtimeSupportImporter(["pkg:npm/%40npmcli/move-file", "pkg:pypi/goobook"]);

@@ -5688,6 +5688,31 @@
       "folder": "tools/release",
       "unused": false,
       "oneOff": false
+    },
+    {
+      "path": "tools/importers/python-compatibility.ts",
+      "callers": [
+        "tests/importers/python-compatibility.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/selection/python-compatibility.ts",
+      "callers": [
+        "tests/importers/python-compatibility.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/python-compatibility.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers/selection",
+      "unused": false,
+      "oneOff": false
     }
   ]
 }

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "ebb.python-compatibility.v1",
+  "query": {
+    "subject": "pkg:pypi/django",
+    "version": "5.2.8",
+    "runtime": "pkg:generic/python",
+    "runtimeVersion": "3.14"
+  },
+  "requirements": [
+    {
+      "subject": "pkg:pypi/django",
+      "subjectVers": "vers:pypi/5.0a1|5.0b1|5.0rc1|5.0|5.0.1|5.0.2|5.0.3|5.0.4|5.0.5|5.0.6|5.0.7|5.0.8|5.0.9|5.0.10|5.0.11|5.0.12|5.0.13|5.0.14|5.1a1|5.1b1|5.1rc1|5.1|5.1.1|5.1.2|5.1.3|5.1.4|5.1.5|5.1.6|5.1.7|5.1.8|5.1.9|5.1.10|5.1.11|5.1.12|5.1.13|5.1.14|5.1.15|5.2a1|5.2b1|5.2rc1|5.2|5.2.1|5.2.2|5.2.3|5.2.4|5.2.5|5.2.6|5.2.7|5.2.8|5.2.9|5.2.10|5.2.11|5.2.12|5.2.13|5.2.14|5.2.15|5.2.16|5.2.17|5.2.18|5.2.19",
+      "requires": [
+        {
+          "purl": "pkg:generic/python",
+          "vers": "vers:pypi/>=3.10"
+        }
+      ],
+      "kind": "declared",
+      "source": {
+        "url": "https://pypi.org/pypi/django/json",
+        "title": "django PyPI Requires-Python metadata",
+        "accessedAt": "2026-11-28"
+      }
+    },
+    {
+      "subject": "pkg:pypi/django",
+      "subjectVers": "vers:pypi/>=5.2.8|<5.3",
+      "requires": [
+        {
+          "purl": "pkg:generic/python",
+          "vers": "vers:pypi/>=3.10|<3.15"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://docs.djangoproject.com/en/6.1/faq/install/#what-python-version-can-i-use-with-django",
+        "title": "Django Python installation FAQ",
+        "accessedAt": "2026-11-28"
+      },
+      "note": "Django officially supports the latest micro release of each listed Python line."
+    }
+  ],
+  "documented": {
+    "status": "supported",
+    "reason": "documented evidence supports the runtime",
+    "row": {
+      "subject": "pkg:pypi/django",
+      "subjectVers": "vers:pypi/>=5.2.8|<5.3",
+      "requires": [
+        {
+          "purl": "pkg:generic/python",
+          "vers": "vers:pypi/>=3.10|<3.15"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://docs.djangoproject.com/en/6.1/faq/install/#what-python-version-can-i-use-with-django",
+        "title": "Django Python installation FAQ",
+        "accessedAt": "2026-11-28"
+      },
+      "note": "Django officially supports the latest micro release of each listed Python line."
+    }
+  },
+  "declared": {
+    "status": "supported",
+    "reason": "declared evidence supports the runtime",
+    "row": {
+      "subject": "pkg:pypi/django",
+      "subjectVers": "vers:pypi/5.0a1|5.0b1|5.0rc1|5.0|5.0.1|5.0.2|5.0.3|5.0.4|5.0.5|5.0.6|5.0.7|5.0.8|5.0.9|5.0.10|5.0.11|5.0.12|5.0.13|5.0.14|5.1a1|5.1b1|5.1rc1|5.1|5.1.1|5.1.2|5.1.3|5.1.4|5.1.5|5.1.6|5.1.7|5.1.8|5.1.9|5.1.10|5.1.11|5.1.12|5.1.13|5.1.14|5.1.15|5.2a1|5.2b1|5.2rc1|5.2|5.2.1|5.2.2|5.2.3|5.2.4|5.2.5|5.2.6|5.2.7|5.2.8|5.2.9|5.2.10|5.2.11|5.2.12|5.2.13|5.2.14|5.2.15|5.2.16|5.2.17|5.2.18|5.2.19",
+      "requires": [
+        {
+          "purl": "pkg:generic/python",
+          "vers": "vers:pypi/>=3.10"
+        }
+      ],
+      "kind": "declared",
+      "source": {
+        "url": "https://pypi.org/pypi/django/json",
+        "title": "django PyPI Requires-Python metadata",
+        "accessedAt": "2026-11-28"
+      }
+    }
+  },
+  "unknowns": []
+}

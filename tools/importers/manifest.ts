@@ -53,6 +53,8 @@ import { terraformCliImporter } from "./terraform-1.js";
 import { terraformProviderGuidesImporter } from "./terraform-2.js";
 import { terraformSchemaImporter } from "./terraform-3.js";
 import { runtimeSupportImporter } from "./runtime-support.js";
+import { pythonCompatibilityImporter } from "./python-compatibility.js";
+import { readPythonCompatibilitySelection } from "./selection/python-compatibility.js";
 import { imageVariantsImporter } from "./image-variants.js";
 import { distroImporters } from "./distros.js";
 import { distroPackagesImporter, type DistroSelection } from "./distro-packages.js";
@@ -64,6 +66,7 @@ import { vendorPageImporters } from "./vendor-page.js";
 import type { RegisteredImporter } from "./types.js";
 
 const managedCalendars = await readCalendars();
+const pythonCompatibilitySelection = await readPythonCompatibilitySelection();
 const npmSelection = JSON.parse(await readFile(NPM_SELECTION, "utf8")) as NpmSelection;
 validateSelection(npmSelection);
 const distroSelection = JSON.parse(
@@ -119,6 +122,7 @@ const implementations: readonly RegisteredImporter[] = [
   archivedActionsImporter,
   runnerImagesImporter,
   rubyMaintenanceImporter,
+  pythonCompatibilityImporter(pythonCompatibilitySelection),
   runtimeSupportImporter(),
   rustToolchainImporter,
   rustYankedImporter,
@@ -333,6 +337,11 @@ const policies: Record<string, Policy> = {
   },
   "runner-images": {
     freshnessDays: 60,
+  },
+  "python-compatibility": {
+    freshnessDays: 30,
+    requestCap: 16,
+    candidateSource: "fixed Django, Flask, FastAPI, NumPy and pandas release sources",
   },
   "runtime-support": {
     freshnessDays: 30,

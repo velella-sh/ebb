@@ -1574,14 +1574,14 @@
       "requires": [
         {
           "purl": "pkg:generic/python",
-          "vers": "vers:pypi/>=3.8"
+          "vers": "vers:pypi/>=3.8|<3.16"
         }
       ],
       "kind": "documented",
       "source": {
-        "url": "https://fastapi.tiangolo.com/release-notes/",
         "title": "FastAPI Python runtime release notes",
-        "accessedAt": "2026-11-28"
+        "url": "https://fastapi.tiangolo.com/release-notes/",
+        "accessedAt": "2026-12-22"
       },
       "note": "The release notes record the minimum Python version for this range."
     },
@@ -1591,14 +1591,14 @@
       "requires": [
         {
           "purl": "pkg:generic/python",
-          "vers": "vers:pypi/>=3.9"
+          "vers": "vers:pypi/>=3.9|<3.16"
         }
       ],
       "kind": "documented",
       "source": {
-        "url": "https://fastapi.tiangolo.com/release-notes/",
         "title": "FastAPI Python runtime release notes",
-        "accessedAt": "2026-11-28"
+        "url": "https://fastapi.tiangolo.com/release-notes/",
+        "accessedAt": "2026-12-22"
       },
       "note": "The release notes record the minimum Python version for this range."
     },
@@ -1608,31 +1608,31 @@
       "requires": [
         {
           "purl": "pkg:generic/python",
-          "vers": "vers:pypi/>=3.10"
+          "vers": "vers:pypi/>=3.10|<3.16"
         }
       ],
       "kind": "documented",
       "source": {
-        "url": "https://fastapi.tiangolo.com/release-notes/",
         "title": "FastAPI Python runtime release notes",
-        "accessedAt": "2026-11-28"
+        "url": "https://fastapi.tiangolo.com/release-notes/",
+        "accessedAt": "2026-12-22"
       },
       "note": "The release notes record the minimum Python version for this range."
     },
     {
       "subject": "pkg:pypi/fastapi",
-      "subjectVers": "vers:pypi/>=0.162.6|<0.166.0",
+      "subjectVers": "vers:pypi/>=0.162.6|<0.169.0",
       "requires": [
         {
           "purl": "pkg:generic/python",
-          "vers": "vers:pypi/>=3.11"
+          "vers": "vers:pypi/>=3.11|<3.16"
         }
       ],
       "kind": "documented",
       "source": {
-        "url": "https://fastapi.tiangolo.com/release-notes/",
         "title": "FastAPI Python runtime release notes",
-        "accessedAt": "2026-11-28"
+        "url": "https://fastapi.tiangolo.com/release-notes/",
+        "accessedAt": "2026-12-22"
       },
       "note": "The release notes record the minimum Python version for this range."
     },
@@ -1642,14 +1642,14 @@
       "requires": [
         {
           "purl": "pkg:generic/python",
-          "vers": "vers:pypi/>=3.8"
+          "vers": "vers:pypi/>=3.8|<3.16"
         }
       ],
       "kind": "documented",
       "source": {
-        "url": "https://flask.palletsprojects.com/en/stable/changes/",
         "title": "Flask 2.3 runtime changes",
-        "accessedAt": "2026-11-28"
+        "url": "https://flask.palletsprojects.com/en/stable/changes/",
+        "accessedAt": "2026-12-22"
       }
     },
     {
@@ -1658,14 +1658,14 @@
       "requires": [
         {
           "purl": "pkg:generic/python",
-          "vers": "vers:pypi/>=3.8"
+          "vers": "vers:pypi/>=3.8|<3.16"
         }
       ],
       "kind": "documented",
       "source": {
-        "url": "https://flask.palletsprojects.com/en/stable/changes/",
         "title": "Flask 3.0 runtime changes",
-        "accessedAt": "2026-11-28"
+        "url": "https://flask.palletsprojects.com/en/stable/changes/",
+        "accessedAt": "2026-12-22"
       }
     },
     {
@@ -1674,19 +1674,19 @@
       "requires": [
         {
           "purl": "pkg:generic/python",
-          "vers": "vers:pypi/>=3.9"
+          "vers": "vers:pypi/>=3.9|<3.16"
         }
       ],
       "kind": "documented",
       "source": {
-        "url": "https://flask.palletsprojects.com/en/stable/changes/",
         "title": "Flask 3.1 runtime changes",
-        "accessedAt": "2026-11-28"
+        "url": "https://flask.palletsprojects.com/en/stable/changes/",
+        "accessedAt": "2026-12-22"
       }
     },
     {
       "subject": "pkg:pypi/numpy",
-      "subjectVers": "vers:pypi/2.2.0",
+      "subjectVers": "vers:pypi/>=2.2.0|<2.3.0",
       "requires": [
         {
           "purl": "pkg:generic/python",
@@ -1695,15 +1695,15 @@
       ],
       "kind": "documented",
       "source": {
-        "url": "https://numpy.org/doc/stable/release/2.2.0-notes.html",
         "title": "NumPy 2.2.0 release notes",
-        "accessedAt": "2026-11-28"
+        "url": "https://numpy.org/doc/stable/release/2.2.0-notes.html",
+        "accessedAt": "2026-12-22"
       },
       "note": "Minimum supported dependencies policy: https://scientific-python.org/specs/spec-0000/."
     },
     {
       "subject": "pkg:pypi/numpy",
-      "subjectVers": "vers:pypi/2.3.0",
+      "subjectVers": "vers:pypi/>=2.3.0|<2.4.0",
       "requires": [
         {
           "purl": "pkg:generic/python",
@@ -1712,15 +1712,15 @@
       ],
       "kind": "documented",
       "source": {
-        "url": "https://numpy.org/doc/stable/release/2.3.0-notes.html",
         "title": "NumPy 2.3.0 release notes",
-        "accessedAt": "2026-11-28"
+        "url": "https://numpy.org/doc/stable/release/2.3.0-notes.html",
+        "accessedAt": "2026-12-22"
       },
       "note": "Minimum supported dependencies policy: https://scientific-python.org/specs/spec-0000/."
     },
     {
       "subject": "pkg:pypi/numpy",
-      "subjectVers": "vers:pypi/2.4.0",
+      "subjectVers": "vers:pypi/>=2.4.0|<2.5.0",
       "requires": [
         {
           "purl": "pkg:generic/python",
@@ -1729,15 +1729,15 @@
       ],
       "kind": "documented",
       "source": {
-        "url": "https://numpy.org/doc/stable/release/2.4.0-notes.html",
         "title": "NumPy 2.4.0 release notes",
-        "accessedAt": "2026-11-28"
+        "url": "https://numpy.org/doc/stable/release/2.4.0-notes.html",
+        "accessedAt": "2026-12-22"
       },
       "note": "Minimum supported dependencies policy: https://scientific-python.org/specs/spec-0000/."
     },
     {
       "subject": "pkg:pypi/numpy",
-      "subjectVers": "vers:pypi/2.5.0",
+      "subjectVers": "vers:pypi/>=2.5.0|<2.6.0",
       "requires": [
         {
           "purl": "pkg:generic/python",
@@ -1746,42 +1746,42 @@
       ],
       "kind": "documented",
       "source": {
-        "url": "https://numpy.org/doc/stable/release/2.5.0-notes.html",
         "title": "NumPy 2.5.0 release notes",
-        "accessedAt": "2026-11-28"
+        "url": "https://numpy.org/doc/stable/release/2.5.0-notes.html",
+        "accessedAt": "2026-12-22"
       },
       "note": "Minimum supported dependencies policy: https://scientific-python.org/specs/spec-0000/."
     },
     {
       "subject": "pkg:pypi/pandas",
-      "subjectVers": "vers:pypi/2.3.0",
+      "subjectVers": "vers:pypi/>=2.3.0|<3.0.0",
       "requires": [
         {
           "purl": "pkg:generic/python",
-          "vers": "vers:pypi/>=3.9"
+          "vers": "vers:pypi/>=3.9|<3.13"
         }
       ],
       "kind": "documented",
       "source": {
-        "url": "https://pandas.pydata.org/pandas-docs/version/2.3/getting_started/install.html",
         "title": "pandas 2.3.0 Python requirements",
-        "accessedAt": "2026-11-28"
+        "url": "https://pandas.pydata.org/pandas-docs/version/2.3/getting_started/install.html",
+        "accessedAt": "2026-12-22"
       }
     },
     {
       "subject": "pkg:pypi/pandas",
-      "subjectVers": "vers:pypi/3.0.0",
+      "subjectVers": "vers:pypi/>=3.0.0|<3.1.0",
       "requires": [
         {
           "purl": "pkg:generic/python",
-          "vers": "vers:pypi/>=3.11"
+          "vers": "vers:pypi/>=3.11|<3.16"
         }
       ],
       "kind": "documented",
       "source": {
-        "url": "https://pandas.pydata.org/docs/whatsnew/v3.0.0.html",
         "title": "pandas 3.0.0 Python requirements",
-        "accessedAt": "2026-11-28"
+        "url": "https://pandas.pydata.org/docs/whatsnew/v3.0.0.html",
+        "accessedAt": "2026-12-22"
       }
     },
     {

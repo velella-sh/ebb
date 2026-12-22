@@ -1,0 +1,1614 @@
+{
+  "schemaVersion": "ebb.python-compatibility.metrics.v1",
+  "measuredAt": "2026-12-22",
+  "commit": null,
+  "selection": {
+    "path": "tools/importers/selection/python-compatibility.json",
+    "query": "fixed wave-3 cohort of Python web and scientific packages: django, fastapi, flask, numpy, pandas",
+    "cursor": {
+      "offset": 0,
+      "limit": 5,
+      "next": null
+    },
+    "digest": "495084014bc98ff0c735c5c80fc8c321bcb780e79c4ee6ae1bbbddcc3432304d"
+  },
+  "baseline": {
+    "path": "tests/importers/recordings/python-compatibility/baseline.json",
+    "inputDigest": "ed3a67b48d2458f5a11dd88c10e3cc23af65904f4d5a6b6ad6f7160cf9df144d",
+    "previousTables": {
+      "documented": {
+        "path": "registry/tables/runtime-support.compat.json",
+        "sha256": "9b1c38006f5887c727671d05fffc49ddf9af34bd667e5331fde9b2386db922fa"
+      },
+      "declared": {
+        "path": "registry/tables/runtime-support-declared.compat.json",
+        "sha256": "60f62c8453f6b6fb5eca9bc0e4205a36384b0868aa17edb0a834775766ae5e84"
+      }
+    },
+    "denominator": 40,
+    "covered": 16
+  },
+  "coverage": {
+    "denominator": 40,
+    "covered": 32,
+    "unresolved": 8,
+    "rate": 0.8,
+    "growth": 16,
+    "items": [
+      {
+        "key": "pkg:pypi/django@6.1.4|pkg:generic/python@3.8",
+        "purl": "pkg:pypi/django",
+        "version": "6.1.4",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.8",
+        "documented": {
+          "status": "not-supported",
+          "reason": "documented evidence excludes the runtime",
+          "subjectVers": "vers:pypi/>=6.1.3|<6.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12|<3.16"
+            }
+          ],
+          "source": {
+            "url": "https://docs.djangoproject.com/en/6.1/faq/install/#what-python-version-can-i-use-with-django",
+            "title": "Django Python installation FAQ",
+            "accessedAt": "2026-11-28"
+          },
+          "note": "Django officially supports the latest micro release of each listed Python line."
+        },
+        "declared": {
+          "status": "unknown",
+          "reason": "no applicable declared evidence"
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/django@6.1.4|pkg:generic/python@3.9",
+        "purl": "pkg:pypi/django",
+        "version": "6.1.4",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.9",
+        "documented": {
+          "status": "not-supported",
+          "reason": "documented evidence excludes the runtime",
+          "subjectVers": "vers:pypi/>=6.1.3|<6.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12|<3.16"
+            }
+          ],
+          "source": {
+            "url": "https://docs.djangoproject.com/en/6.1/faq/install/#what-python-version-can-i-use-with-django",
+            "title": "Django Python installation FAQ",
+            "accessedAt": "2026-11-28"
+          },
+          "note": "Django officially supports the latest micro release of each listed Python line."
+        },
+        "declared": {
+          "status": "unknown",
+          "reason": "no applicable declared evidence"
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/django@6.1.4|pkg:generic/python@3.10",
+        "purl": "pkg:pypi/django",
+        "version": "6.1.4",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.10",
+        "documented": {
+          "status": "not-supported",
+          "reason": "documented evidence excludes the runtime",
+          "subjectVers": "vers:pypi/>=6.1.3|<6.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12|<3.16"
+            }
+          ],
+          "source": {
+            "url": "https://docs.djangoproject.com/en/6.1/faq/install/#what-python-version-can-i-use-with-django",
+            "title": "Django Python installation FAQ",
+            "accessedAt": "2026-11-28"
+          },
+          "note": "Django officially supports the latest micro release of each listed Python line."
+        },
+        "declared": {
+          "status": "unknown",
+          "reason": "no applicable declared evidence"
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/django@6.1.4|pkg:generic/python@3.11",
+        "purl": "pkg:pypi/django",
+        "version": "6.1.4",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.11",
+        "documented": {
+          "status": "not-supported",
+          "reason": "documented evidence excludes the runtime",
+          "subjectVers": "vers:pypi/>=6.1.3|<6.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12|<3.16"
+            }
+          ],
+          "source": {
+            "url": "https://docs.djangoproject.com/en/6.1/faq/install/#what-python-version-can-i-use-with-django",
+            "title": "Django Python installation FAQ",
+            "accessedAt": "2026-11-28"
+          },
+          "note": "Django officially supports the latest micro release of each listed Python line."
+        },
+        "declared": {
+          "status": "unknown",
+          "reason": "no applicable declared evidence"
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/django@6.1.4|pkg:generic/python@3.12",
+        "purl": "pkg:pypi/django",
+        "version": "6.1.4",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.12",
+        "documented": {
+          "status": "supported",
+          "reason": "documented evidence supports the runtime",
+          "subjectVers": "vers:pypi/>=6.1.3|<6.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12|<3.16"
+            }
+          ],
+          "source": {
+            "url": "https://docs.djangoproject.com/en/6.1/faq/install/#what-python-version-can-i-use-with-django",
+            "title": "Django Python installation FAQ",
+            "accessedAt": "2026-11-28"
+          },
+          "note": "Django officially supports the latest micro release of each listed Python line."
+        },
+        "declared": {
+          "status": "unknown",
+          "reason": "no applicable declared evidence"
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/django@6.1.4|pkg:generic/python@3.13",
+        "purl": "pkg:pypi/django",
+        "version": "6.1.4",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.13",
+        "documented": {
+          "status": "supported",
+          "reason": "documented evidence supports the runtime",
+          "subjectVers": "vers:pypi/>=6.1.3|<6.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12|<3.16"
+            }
+          ],
+          "source": {
+            "url": "https://docs.djangoproject.com/en/6.1/faq/install/#what-python-version-can-i-use-with-django",
+            "title": "Django Python installation FAQ",
+            "accessedAt": "2026-11-28"
+          },
+          "note": "Django officially supports the latest micro release of each listed Python line."
+        },
+        "declared": {
+          "status": "unknown",
+          "reason": "no applicable declared evidence"
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/django@6.1.4|pkg:generic/python@3.14",
+        "purl": "pkg:pypi/django",
+        "version": "6.1.4",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.14",
+        "documented": {
+          "status": "supported",
+          "reason": "documented evidence supports the runtime",
+          "subjectVers": "vers:pypi/>=6.1.3|<6.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12|<3.16"
+            }
+          ],
+          "source": {
+            "url": "https://docs.djangoproject.com/en/6.1/faq/install/#what-python-version-can-i-use-with-django",
+            "title": "Django Python installation FAQ",
+            "accessedAt": "2026-11-28"
+          },
+          "note": "Django officially supports the latest micro release of each listed Python line."
+        },
+        "declared": {
+          "status": "unknown",
+          "reason": "no applicable declared evidence"
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/django@6.1.4|pkg:generic/python@3.15",
+        "purl": "pkg:pypi/django",
+        "version": "6.1.4",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.15",
+        "documented": {
+          "status": "supported",
+          "reason": "documented evidence supports the runtime",
+          "subjectVers": "vers:pypi/>=6.1.3|<6.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12|<3.16"
+            }
+          ],
+          "source": {
+            "url": "https://docs.djangoproject.com/en/6.1/faq/install/#what-python-version-can-i-use-with-django",
+            "title": "Django Python installation FAQ",
+            "accessedAt": "2026-11-28"
+          },
+          "note": "Django officially supports the latest micro release of each listed Python line."
+        },
+        "declared": {
+          "status": "unknown",
+          "reason": "no applicable declared evidence"
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/fastapi@0.168.4|pkg:generic/python@3.8",
+        "purl": "pkg:pypi/fastapi",
+        "version": "0.168.4",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.8",
+        "documented": {
+          "status": "not-supported",
+          "reason": "documented evidence excludes the runtime",
+          "subjectVers": "vers:pypi/>=0.162.6|<0.169.0",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11|<3.16"
+            }
+          ],
+          "source": {
+            "title": "FastAPI Python runtime release notes",
+            "url": "https://fastapi.tiangolo.com/release-notes/",
+            "accessedAt": "2026-12-22"
+          },
+          "note": "The release notes record the minimum Python version for this range."
+        },
+        "declared": {
+          "status": "not-supported",
+          "reason": "declared evidence excludes the runtime",
+          "subjectVers": "vers:pypi/0.162.6|0.162.7|0.163.0|0.163.1|0.163.2|0.164.0|0.165.0|0.165.1|0.165.2|0.166.0|0.167.0|0.168.0|0.168.1|0.168.2|0.168.3|0.168.4",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/fastapi/json",
+            "title": "fastapi PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/fastapi@0.168.4|pkg:generic/python@3.9",
+        "purl": "pkg:pypi/fastapi",
+        "version": "0.168.4",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.9",
+        "documented": {
+          "status": "not-supported",
+          "reason": "documented evidence excludes the runtime",
+          "subjectVers": "vers:pypi/>=0.162.6|<0.169.0",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11|<3.16"
+            }
+          ],
+          "source": {
+            "title": "FastAPI Python runtime release notes",
+            "url": "https://fastapi.tiangolo.com/release-notes/",
+            "accessedAt": "2026-12-22"
+          },
+          "note": "The release notes record the minimum Python version for this range."
+        },
+        "declared": {
+          "status": "not-supported",
+          "reason": "declared evidence excludes the runtime",
+          "subjectVers": "vers:pypi/0.162.6|0.162.7|0.163.0|0.163.1|0.163.2|0.164.0|0.165.0|0.165.1|0.165.2|0.166.0|0.167.0|0.168.0|0.168.1|0.168.2|0.168.3|0.168.4",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/fastapi/json",
+            "title": "fastapi PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/fastapi@0.168.4|pkg:generic/python@3.10",
+        "purl": "pkg:pypi/fastapi",
+        "version": "0.168.4",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.10",
+        "documented": {
+          "status": "not-supported",
+          "reason": "documented evidence excludes the runtime",
+          "subjectVers": "vers:pypi/>=0.162.6|<0.169.0",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11|<3.16"
+            }
+          ],
+          "source": {
+            "title": "FastAPI Python runtime release notes",
+            "url": "https://fastapi.tiangolo.com/release-notes/",
+            "accessedAt": "2026-12-22"
+          },
+          "note": "The release notes record the minimum Python version for this range."
+        },
+        "declared": {
+          "status": "not-supported",
+          "reason": "declared evidence excludes the runtime",
+          "subjectVers": "vers:pypi/0.162.6|0.162.7|0.163.0|0.163.1|0.163.2|0.164.0|0.165.0|0.165.1|0.165.2|0.166.0|0.167.0|0.168.0|0.168.1|0.168.2|0.168.3|0.168.4",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/fastapi/json",
+            "title": "fastapi PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/fastapi@0.168.4|pkg:generic/python@3.11",
+        "purl": "pkg:pypi/fastapi",
+        "version": "0.168.4",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.11",
+        "documented": {
+          "status": "supported",
+          "reason": "documented evidence supports the runtime",
+          "subjectVers": "vers:pypi/>=0.162.6|<0.169.0",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11|<3.16"
+            }
+          ],
+          "source": {
+            "title": "FastAPI Python runtime release notes",
+            "url": "https://fastapi.tiangolo.com/release-notes/",
+            "accessedAt": "2026-12-22"
+          },
+          "note": "The release notes record the minimum Python version for this range."
+        },
+        "declared": {
+          "status": "supported",
+          "reason": "declared evidence supports the runtime",
+          "subjectVers": "vers:pypi/0.162.6|0.162.7|0.163.0|0.163.1|0.163.2|0.164.0|0.165.0|0.165.1|0.165.2|0.166.0|0.167.0|0.168.0|0.168.1|0.168.2|0.168.3|0.168.4",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/fastapi/json",
+            "title": "fastapi PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/fastapi@0.168.4|pkg:generic/python@3.12",
+        "purl": "pkg:pypi/fastapi",
+        "version": "0.168.4",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.12",
+        "documented": {
+          "status": "supported",
+          "reason": "documented evidence supports the runtime",
+          "subjectVers": "vers:pypi/>=0.162.6|<0.169.0",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11|<3.16"
+            }
+          ],
+          "source": {
+            "title": "FastAPI Python runtime release notes",
+            "url": "https://fastapi.tiangolo.com/release-notes/",
+            "accessedAt": "2026-12-22"
+          },
+          "note": "The release notes record the minimum Python version for this range."
+        },
+        "declared": {
+          "status": "supported",
+          "reason": "declared evidence supports the runtime",
+          "subjectVers": "vers:pypi/0.162.6|0.162.7|0.163.0|0.163.1|0.163.2|0.164.0|0.165.0|0.165.1|0.165.2|0.166.0|0.167.0|0.168.0|0.168.1|0.168.2|0.168.3|0.168.4",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/fastapi/json",
+            "title": "fastapi PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/fastapi@0.168.4|pkg:generic/python@3.13",
+        "purl": "pkg:pypi/fastapi",
+        "version": "0.168.4",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.13",
+        "documented": {
+          "status": "supported",
+          "reason": "documented evidence supports the runtime",
+          "subjectVers": "vers:pypi/>=0.162.6|<0.169.0",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11|<3.16"
+            }
+          ],
+          "source": {
+            "title": "FastAPI Python runtime release notes",
+            "url": "https://fastapi.tiangolo.com/release-notes/",
+            "accessedAt": "2026-12-22"
+          },
+          "note": "The release notes record the minimum Python version for this range."
+        },
+        "declared": {
+          "status": "supported",
+          "reason": "declared evidence supports the runtime",
+          "subjectVers": "vers:pypi/0.162.6|0.162.7|0.163.0|0.163.1|0.163.2|0.164.0|0.165.0|0.165.1|0.165.2|0.166.0|0.167.0|0.168.0|0.168.1|0.168.2|0.168.3|0.168.4",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/fastapi/json",
+            "title": "fastapi PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/fastapi@0.168.4|pkg:generic/python@3.14",
+        "purl": "pkg:pypi/fastapi",
+        "version": "0.168.4",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.14",
+        "documented": {
+          "status": "supported",
+          "reason": "documented evidence supports the runtime",
+          "subjectVers": "vers:pypi/>=0.162.6|<0.169.0",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11|<3.16"
+            }
+          ],
+          "source": {
+            "title": "FastAPI Python runtime release notes",
+            "url": "https://fastapi.tiangolo.com/release-notes/",
+            "accessedAt": "2026-12-22"
+          },
+          "note": "The release notes record the minimum Python version for this range."
+        },
+        "declared": {
+          "status": "supported",
+          "reason": "declared evidence supports the runtime",
+          "subjectVers": "vers:pypi/0.162.6|0.162.7|0.163.0|0.163.1|0.163.2|0.164.0|0.165.0|0.165.1|0.165.2|0.166.0|0.167.0|0.168.0|0.168.1|0.168.2|0.168.3|0.168.4",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/fastapi/json",
+            "title": "fastapi PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/fastapi@0.168.4|pkg:generic/python@3.15",
+        "purl": "pkg:pypi/fastapi",
+        "version": "0.168.4",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.15",
+        "documented": {
+          "status": "supported",
+          "reason": "documented evidence supports the runtime",
+          "subjectVers": "vers:pypi/>=0.162.6|<0.169.0",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11|<3.16"
+            }
+          ],
+          "source": {
+            "title": "FastAPI Python runtime release notes",
+            "url": "https://fastapi.tiangolo.com/release-notes/",
+            "accessedAt": "2026-12-22"
+          },
+          "note": "The release notes record the minimum Python version for this range."
+        },
+        "declared": {
+          "status": "supported",
+          "reason": "declared evidence supports the runtime",
+          "subjectVers": "vers:pypi/0.162.6|0.162.7|0.163.0|0.163.1|0.163.2|0.164.0|0.165.0|0.165.1|0.165.2|0.166.0|0.167.0|0.168.0|0.168.1|0.168.2|0.168.3|0.168.4",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/fastapi/json",
+            "title": "fastapi PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/flask@3.1.3|pkg:generic/python@3.8",
+        "purl": "pkg:pypi/flask",
+        "version": "3.1.3",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.8",
+        "documented": {
+          "status": "not-supported",
+          "reason": "documented evidence excludes the runtime",
+          "subjectVers": "vers:pypi/>=3.1|<3.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.9|<3.16"
+            }
+          ],
+          "source": {
+            "title": "Flask 3.1 runtime changes",
+            "url": "https://flask.palletsprojects.com/en/stable/changes/",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "declared": {
+          "status": "not-supported",
+          "reason": "declared evidence excludes the runtime",
+          "subjectVers": "vers:pypi/3.1.0|3.1.1|3.1.2|3.1.3",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.9"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/flask/json",
+            "title": "flask PyPI Requires-Python metadata",
+            "accessedAt": "2026-11-28"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/flask@3.1.3|pkg:generic/python@3.9",
+        "purl": "pkg:pypi/flask",
+        "version": "3.1.3",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.9",
+        "documented": {
+          "status": "supported",
+          "reason": "documented evidence supports the runtime",
+          "subjectVers": "vers:pypi/>=3.1|<3.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.9|<3.16"
+            }
+          ],
+          "source": {
+            "title": "Flask 3.1 runtime changes",
+            "url": "https://flask.palletsprojects.com/en/stable/changes/",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "declared": {
+          "status": "supported",
+          "reason": "declared evidence supports the runtime",
+          "subjectVers": "vers:pypi/3.1.0|3.1.1|3.1.2|3.1.3",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.9"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/flask/json",
+            "title": "flask PyPI Requires-Python metadata",
+            "accessedAt": "2026-11-28"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/flask@3.1.3|pkg:generic/python@3.10",
+        "purl": "pkg:pypi/flask",
+        "version": "3.1.3",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.10",
+        "documented": {
+          "status": "supported",
+          "reason": "documented evidence supports the runtime",
+          "subjectVers": "vers:pypi/>=3.1|<3.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.9|<3.16"
+            }
+          ],
+          "source": {
+            "title": "Flask 3.1 runtime changes",
+            "url": "https://flask.palletsprojects.com/en/stable/changes/",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "declared": {
+          "status": "supported",
+          "reason": "declared evidence supports the runtime",
+          "subjectVers": "vers:pypi/3.1.0|3.1.1|3.1.2|3.1.3",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.9"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/flask/json",
+            "title": "flask PyPI Requires-Python metadata",
+            "accessedAt": "2026-11-28"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/flask@3.1.3|pkg:generic/python@3.11",
+        "purl": "pkg:pypi/flask",
+        "version": "3.1.3",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.11",
+        "documented": {
+          "status": "supported",
+          "reason": "documented evidence supports the runtime",
+          "subjectVers": "vers:pypi/>=3.1|<3.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.9|<3.16"
+            }
+          ],
+          "source": {
+            "title": "Flask 3.1 runtime changes",
+            "url": "https://flask.palletsprojects.com/en/stable/changes/",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "declared": {
+          "status": "supported",
+          "reason": "declared evidence supports the runtime",
+          "subjectVers": "vers:pypi/3.1.0|3.1.1|3.1.2|3.1.3",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.9"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/flask/json",
+            "title": "flask PyPI Requires-Python metadata",
+            "accessedAt": "2026-11-28"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/flask@3.1.3|pkg:generic/python@3.12",
+        "purl": "pkg:pypi/flask",
+        "version": "3.1.3",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.12",
+        "documented": {
+          "status": "supported",
+          "reason": "documented evidence supports the runtime",
+          "subjectVers": "vers:pypi/>=3.1|<3.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.9|<3.16"
+            }
+          ],
+          "source": {
+            "title": "Flask 3.1 runtime changes",
+            "url": "https://flask.palletsprojects.com/en/stable/changes/",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "declared": {
+          "status": "supported",
+          "reason": "declared evidence supports the runtime",
+          "subjectVers": "vers:pypi/3.1.0|3.1.1|3.1.2|3.1.3",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.9"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/flask/json",
+            "title": "flask PyPI Requires-Python metadata",
+            "accessedAt": "2026-11-28"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/flask@3.1.3|pkg:generic/python@3.13",
+        "purl": "pkg:pypi/flask",
+        "version": "3.1.3",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.13",
+        "documented": {
+          "status": "supported",
+          "reason": "documented evidence supports the runtime",
+          "subjectVers": "vers:pypi/>=3.1|<3.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.9|<3.16"
+            }
+          ],
+          "source": {
+            "title": "Flask 3.1 runtime changes",
+            "url": "https://flask.palletsprojects.com/en/stable/changes/",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "declared": {
+          "status": "supported",
+          "reason": "declared evidence supports the runtime",
+          "subjectVers": "vers:pypi/3.1.0|3.1.1|3.1.2|3.1.3",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.9"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/flask/json",
+            "title": "flask PyPI Requires-Python metadata",
+            "accessedAt": "2026-11-28"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/flask@3.1.3|pkg:generic/python@3.14",
+        "purl": "pkg:pypi/flask",
+        "version": "3.1.3",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.14",
+        "documented": {
+          "status": "supported",
+          "reason": "documented evidence supports the runtime",
+          "subjectVers": "vers:pypi/>=3.1|<3.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.9|<3.16"
+            }
+          ],
+          "source": {
+            "title": "Flask 3.1 runtime changes",
+            "url": "https://flask.palletsprojects.com/en/stable/changes/",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "declared": {
+          "status": "supported",
+          "reason": "declared evidence supports the runtime",
+          "subjectVers": "vers:pypi/3.1.0|3.1.1|3.1.2|3.1.3",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.9"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/flask/json",
+            "title": "flask PyPI Requires-Python metadata",
+            "accessedAt": "2026-11-28"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/flask@3.1.3|pkg:generic/python@3.15",
+        "purl": "pkg:pypi/flask",
+        "version": "3.1.3",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.15",
+        "documented": {
+          "status": "supported",
+          "reason": "documented evidence supports the runtime",
+          "subjectVers": "vers:pypi/>=3.1|<3.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.9|<3.16"
+            }
+          ],
+          "source": {
+            "title": "Flask 3.1 runtime changes",
+            "url": "https://flask.palletsprojects.com/en/stable/changes/",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "declared": {
+          "status": "supported",
+          "reason": "declared evidence supports the runtime",
+          "subjectVers": "vers:pypi/3.1.0|3.1.1|3.1.2|3.1.3",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.9"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/flask/json",
+            "title": "flask PyPI Requires-Python metadata",
+            "accessedAt": "2026-11-28"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/numpy@2.5.5|pkg:generic/python@3.8",
+        "purl": "pkg:pypi/numpy",
+        "version": "2.5.5",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.8",
+        "documented": {
+          "status": "not-supported",
+          "reason": "documented evidence excludes the runtime",
+          "subjectVers": "vers:pypi/>=2.5.0|<2.6.0",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12|<3.15"
+            }
+          ],
+          "source": {
+            "title": "NumPy 2.5.0 release notes",
+            "url": "https://numpy.org/doc/stable/release/2.5.0-notes.html",
+            "accessedAt": "2026-12-22"
+          },
+          "note": "Minimum supported dependencies policy: https://scientific-python.org/specs/spec-0000/."
+        },
+        "declared": {
+          "status": "not-supported",
+          "reason": "declared evidence excludes the runtime",
+          "subjectVers": "vers:pypi/2.5.0rc1|2.5.0|2.5.1|2.5.2|2.5.3|2.5.4|2.5.5|2.6.0rc1",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/numpy/json",
+            "title": "numpy PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/numpy@2.5.5|pkg:generic/python@3.9",
+        "purl": "pkg:pypi/numpy",
+        "version": "2.5.5",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.9",
+        "documented": {
+          "status": "not-supported",
+          "reason": "documented evidence excludes the runtime",
+          "subjectVers": "vers:pypi/>=2.5.0|<2.6.0",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12|<3.15"
+            }
+          ],
+          "source": {
+            "title": "NumPy 2.5.0 release notes",
+            "url": "https://numpy.org/doc/stable/release/2.5.0-notes.html",
+            "accessedAt": "2026-12-22"
+          },
+          "note": "Minimum supported dependencies policy: https://scientific-python.org/specs/spec-0000/."
+        },
+        "declared": {
+          "status": "not-supported",
+          "reason": "declared evidence excludes the runtime",
+          "subjectVers": "vers:pypi/2.5.0rc1|2.5.0|2.5.1|2.5.2|2.5.3|2.5.4|2.5.5|2.6.0rc1",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/numpy/json",
+            "title": "numpy PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/numpy@2.5.5|pkg:generic/python@3.10",
+        "purl": "pkg:pypi/numpy",
+        "version": "2.5.5",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.10",
+        "documented": {
+          "status": "not-supported",
+          "reason": "documented evidence excludes the runtime",
+          "subjectVers": "vers:pypi/>=2.5.0|<2.6.0",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12|<3.15"
+            }
+          ],
+          "source": {
+            "title": "NumPy 2.5.0 release notes",
+            "url": "https://numpy.org/doc/stable/release/2.5.0-notes.html",
+            "accessedAt": "2026-12-22"
+          },
+          "note": "Minimum supported dependencies policy: https://scientific-python.org/specs/spec-0000/."
+        },
+        "declared": {
+          "status": "not-supported",
+          "reason": "declared evidence excludes the runtime",
+          "subjectVers": "vers:pypi/2.5.0rc1|2.5.0|2.5.1|2.5.2|2.5.3|2.5.4|2.5.5|2.6.0rc1",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/numpy/json",
+            "title": "numpy PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/numpy@2.5.5|pkg:generic/python@3.11",
+        "purl": "pkg:pypi/numpy",
+        "version": "2.5.5",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.11",
+        "documented": {
+          "status": "not-supported",
+          "reason": "documented evidence excludes the runtime",
+          "subjectVers": "vers:pypi/>=2.5.0|<2.6.0",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12|<3.15"
+            }
+          ],
+          "source": {
+            "title": "NumPy 2.5.0 release notes",
+            "url": "https://numpy.org/doc/stable/release/2.5.0-notes.html",
+            "accessedAt": "2026-12-22"
+          },
+          "note": "Minimum supported dependencies policy: https://scientific-python.org/specs/spec-0000/."
+        },
+        "declared": {
+          "status": "not-supported",
+          "reason": "declared evidence excludes the runtime",
+          "subjectVers": "vers:pypi/2.5.0rc1|2.5.0|2.5.1|2.5.2|2.5.3|2.5.4|2.5.5|2.6.0rc1",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/numpy/json",
+            "title": "numpy PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/numpy@2.5.5|pkg:generic/python@3.12",
+        "purl": "pkg:pypi/numpy",
+        "version": "2.5.5",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.12",
+        "documented": {
+          "status": "supported",
+          "reason": "documented evidence supports the runtime",
+          "subjectVers": "vers:pypi/>=2.5.0|<2.6.0",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12|<3.15"
+            }
+          ],
+          "source": {
+            "title": "NumPy 2.5.0 release notes",
+            "url": "https://numpy.org/doc/stable/release/2.5.0-notes.html",
+            "accessedAt": "2026-12-22"
+          },
+          "note": "Minimum supported dependencies policy: https://scientific-python.org/specs/spec-0000/."
+        },
+        "declared": {
+          "status": "supported",
+          "reason": "declared evidence supports the runtime",
+          "subjectVers": "vers:pypi/2.5.0rc1|2.5.0|2.5.1|2.5.2|2.5.3|2.5.4|2.5.5|2.6.0rc1",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/numpy/json",
+            "title": "numpy PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/numpy@2.5.5|pkg:generic/python@3.13",
+        "purl": "pkg:pypi/numpy",
+        "version": "2.5.5",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.13",
+        "documented": {
+          "status": "supported",
+          "reason": "documented evidence supports the runtime",
+          "subjectVers": "vers:pypi/>=2.5.0|<2.6.0",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12|<3.15"
+            }
+          ],
+          "source": {
+            "title": "NumPy 2.5.0 release notes",
+            "url": "https://numpy.org/doc/stable/release/2.5.0-notes.html",
+            "accessedAt": "2026-12-22"
+          },
+          "note": "Minimum supported dependencies policy: https://scientific-python.org/specs/spec-0000/."
+        },
+        "declared": {
+          "status": "supported",
+          "reason": "declared evidence supports the runtime",
+          "subjectVers": "vers:pypi/2.5.0rc1|2.5.0|2.5.1|2.5.2|2.5.3|2.5.4|2.5.5|2.6.0rc1",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/numpy/json",
+            "title": "numpy PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/numpy@2.5.5|pkg:generic/python@3.14",
+        "purl": "pkg:pypi/numpy",
+        "version": "2.5.5",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.14",
+        "documented": {
+          "status": "supported",
+          "reason": "documented evidence supports the runtime",
+          "subjectVers": "vers:pypi/>=2.5.0|<2.6.0",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12|<3.15"
+            }
+          ],
+          "source": {
+            "title": "NumPy 2.5.0 release notes",
+            "url": "https://numpy.org/doc/stable/release/2.5.0-notes.html",
+            "accessedAt": "2026-12-22"
+          },
+          "note": "Minimum supported dependencies policy: https://scientific-python.org/specs/spec-0000/."
+        },
+        "declared": {
+          "status": "supported",
+          "reason": "declared evidence supports the runtime",
+          "subjectVers": "vers:pypi/2.5.0rc1|2.5.0|2.5.1|2.5.2|2.5.3|2.5.4|2.5.5|2.6.0rc1",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/numpy/json",
+            "title": "numpy PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "verified"
+      },
+      {
+        "key": "pkg:pypi/numpy@2.5.5|pkg:generic/python@3.15",
+        "purl": "pkg:pypi/numpy",
+        "version": "2.5.5",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.15",
+        "documented": {
+          "status": "not-supported",
+          "reason": "documented evidence excludes the runtime",
+          "subjectVers": "vers:pypi/>=2.5.0|<2.6.0",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12|<3.15"
+            }
+          ],
+          "source": {
+            "title": "NumPy 2.5.0 release notes",
+            "url": "https://numpy.org/doc/stable/release/2.5.0-notes.html",
+            "accessedAt": "2026-12-22"
+          },
+          "note": "Minimum supported dependencies policy: https://scientific-python.org/specs/spec-0000/."
+        },
+        "declared": {
+          "status": "supported",
+          "reason": "declared evidence supports the runtime",
+          "subjectVers": "vers:pypi/2.5.0rc1|2.5.0|2.5.1|2.5.2|2.5.3|2.5.4|2.5.5|2.6.0rc1",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.12"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/numpy/json",
+            "title": "numpy PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "conflict"
+      },
+      {
+        "key": "pkg:pypi/pandas@3.1.2|pkg:generic/python@3.8",
+        "purl": "pkg:pypi/pandas",
+        "version": "3.1.2",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.8",
+        "documented": {
+          "status": "unknown",
+          "reason": "no applicable documented evidence; installability metadata does not establish documented support"
+        },
+        "declared": {
+          "status": "not-supported",
+          "reason": "declared evidence excludes the runtime",
+          "subjectVers": "vers:pypi/3.0.0rc0|3.0.0rc1|3.0.0rc2|3.0.0|3.0.1|3.0.2|3.0.3|3.0.4|3.0.5|3.0.6|3.1.0rc0|3.1.0|3.1.1|3.1.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/pandas/json",
+            "title": "pandas PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "unresolved"
+      },
+      {
+        "key": "pkg:pypi/pandas@3.1.2|pkg:generic/python@3.9",
+        "purl": "pkg:pypi/pandas",
+        "version": "3.1.2",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.9",
+        "documented": {
+          "status": "unknown",
+          "reason": "no applicable documented evidence; installability metadata does not establish documented support"
+        },
+        "declared": {
+          "status": "not-supported",
+          "reason": "declared evidence excludes the runtime",
+          "subjectVers": "vers:pypi/3.0.0rc0|3.0.0rc1|3.0.0rc2|3.0.0|3.0.1|3.0.2|3.0.3|3.0.4|3.0.5|3.0.6|3.1.0rc0|3.1.0|3.1.1|3.1.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/pandas/json",
+            "title": "pandas PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "unresolved"
+      },
+      {
+        "key": "pkg:pypi/pandas@3.1.2|pkg:generic/python@3.10",
+        "purl": "pkg:pypi/pandas",
+        "version": "3.1.2",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.10",
+        "documented": {
+          "status": "unknown",
+          "reason": "no applicable documented evidence; installability metadata does not establish documented support"
+        },
+        "declared": {
+          "status": "not-supported",
+          "reason": "declared evidence excludes the runtime",
+          "subjectVers": "vers:pypi/3.0.0rc0|3.0.0rc1|3.0.0rc2|3.0.0|3.0.1|3.0.2|3.0.3|3.0.4|3.0.5|3.0.6|3.1.0rc0|3.1.0|3.1.1|3.1.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/pandas/json",
+            "title": "pandas PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "unresolved"
+      },
+      {
+        "key": "pkg:pypi/pandas@3.1.2|pkg:generic/python@3.11",
+        "purl": "pkg:pypi/pandas",
+        "version": "3.1.2",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.11",
+        "documented": {
+          "status": "unknown",
+          "reason": "no applicable documented evidence; installability metadata does not establish documented support"
+        },
+        "declared": {
+          "status": "supported",
+          "reason": "declared evidence supports the runtime",
+          "subjectVers": "vers:pypi/3.0.0rc0|3.0.0rc1|3.0.0rc2|3.0.0|3.0.1|3.0.2|3.0.3|3.0.4|3.0.5|3.0.6|3.1.0rc0|3.1.0|3.1.1|3.1.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/pandas/json",
+            "title": "pandas PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "unresolved"
+      },
+      {
+        "key": "pkg:pypi/pandas@3.1.2|pkg:generic/python@3.12",
+        "purl": "pkg:pypi/pandas",
+        "version": "3.1.2",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.12",
+        "documented": {
+          "status": "unknown",
+          "reason": "no applicable documented evidence; installability metadata does not establish documented support"
+        },
+        "declared": {
+          "status": "supported",
+          "reason": "declared evidence supports the runtime",
+          "subjectVers": "vers:pypi/3.0.0rc0|3.0.0rc1|3.0.0rc2|3.0.0|3.0.1|3.0.2|3.0.3|3.0.4|3.0.5|3.0.6|3.1.0rc0|3.1.0|3.1.1|3.1.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/pandas/json",
+            "title": "pandas PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "unresolved"
+      },
+      {
+        "key": "pkg:pypi/pandas@3.1.2|pkg:generic/python@3.13",
+        "purl": "pkg:pypi/pandas",
+        "version": "3.1.2",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.13",
+        "documented": {
+          "status": "unknown",
+          "reason": "no applicable documented evidence; installability metadata does not establish documented support"
+        },
+        "declared": {
+          "status": "supported",
+          "reason": "declared evidence supports the runtime",
+          "subjectVers": "vers:pypi/3.0.0rc0|3.0.0rc1|3.0.0rc2|3.0.0|3.0.1|3.0.2|3.0.3|3.0.4|3.0.5|3.0.6|3.1.0rc0|3.1.0|3.1.1|3.1.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/pandas/json",
+            "title": "pandas PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "unresolved"
+      },
+      {
+        "key": "pkg:pypi/pandas@3.1.2|pkg:generic/python@3.14",
+        "purl": "pkg:pypi/pandas",
+        "version": "3.1.2",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.14",
+        "documented": {
+          "status": "unknown",
+          "reason": "no applicable documented evidence; installability metadata does not establish documented support"
+        },
+        "declared": {
+          "status": "supported",
+          "reason": "declared evidence supports the runtime",
+          "subjectVers": "vers:pypi/3.0.0rc0|3.0.0rc1|3.0.0rc2|3.0.0|3.0.1|3.0.2|3.0.3|3.0.4|3.0.5|3.0.6|3.1.0rc0|3.1.0|3.1.1|3.1.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/pandas/json",
+            "title": "pandas PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "unresolved"
+      },
+      {
+        "key": "pkg:pypi/pandas@3.1.2|pkg:generic/python@3.15",
+        "purl": "pkg:pypi/pandas",
+        "version": "3.1.2",
+        "runtime": "pkg:generic/python",
+        "runtimeVersion": "3.15",
+        "documented": {
+          "status": "unknown",
+          "reason": "no applicable documented evidence; installability metadata does not establish documented support"
+        },
+        "declared": {
+          "status": "supported",
+          "reason": "declared evidence supports the runtime",
+          "subjectVers": "vers:pypi/3.0.0rc0|3.0.0rc1|3.0.0rc2|3.0.0|3.0.1|3.0.2|3.0.3|3.0.4|3.0.5|3.0.6|3.1.0rc0|3.1.0|3.1.1|3.1.2",
+          "requires": [
+            {
+              "purl": "pkg:generic/python",
+              "vers": "vers:pypi/>=3.11"
+            }
+          ],
+          "source": {
+            "url": "https://pypi.org/pypi/pandas/json",
+            "title": "pandas PyPI Requires-Python metadata",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        "state": "unresolved"
+      }
+    ]
+  },
+  "uniqueVerifiedFacts": {
+    "count": 32,
+    "baseline": 16,
+    "growth": 16
+  },
+  "inventory": {
+    "documentedRows": 23,
+    "baselineRows": 23,
+    "growth": 0,
+    "uniqueFactSignatures": 23
+  },
+  "unresolved": [
+    {
+      "key": "pkg:pypi/pandas@3.1.2|pkg:generic/python@3.8",
+      "reason": "no applicable documented evidence; installability metadata does not establish documented support"
+    },
+    {
+      "key": "pkg:pypi/pandas@3.1.2|pkg:generic/python@3.9",
+      "reason": "no applicable documented evidence; installability metadata does not establish documented support"
+    },
+    {
+      "key": "pkg:pypi/pandas@3.1.2|pkg:generic/python@3.10",
+      "reason": "no applicable documented evidence; installability metadata does not establish documented support"
+    },
+    {
+      "key": "pkg:pypi/pandas@3.1.2|pkg:generic/python@3.11",
+      "reason": "no applicable documented evidence; installability metadata does not establish documented support"
+    },
+    {
+      "key": "pkg:pypi/pandas@3.1.2|pkg:generic/python@3.12",
+      "reason": "no applicable documented evidence; installability metadata does not establish documented support"
+    },
+    {
+      "key": "pkg:pypi/pandas@3.1.2|pkg:generic/python@3.13",
+      "reason": "no applicable documented evidence; installability metadata does not establish documented support"
+    },
+    {
+      "key": "pkg:pypi/pandas@3.1.2|pkg:generic/python@3.14",
+      "reason": "no applicable documented evidence; installability metadata does not establish documented support"
+    },
+    {
+      "key": "pkg:pypi/pandas@3.1.2|pkg:generic/python@3.15",
+      "reason": "no applicable documented evidence; installability metadata does not establish documented support"
+    }
+  ],
+  "conflicts": [
+    {
+      "key": "pkg:pypi/numpy@2.5.5|pkg:generic/python@3.15",
+      "documented": "not-supported",
+      "declared": "supported"
+    }
+  ],
+  "freshness": {
+    "measuredAt": "2026-12-22",
+    "maxAgeDays": 30,
+    "stale": 0,
+    "sources": [
+      {
+        "url": "https://docs.djangoproject.com/en/6.1/faq/install/#what-python-version-can-i-use-with-django",
+        "accessedAt": "2026-11-28",
+        "ageDays": 24
+      },
+      {
+        "url": "https://fastapi.tiangolo.com/release-notes/",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0
+      },
+      {
+        "url": "https://flask.palletsprojects.com/en/stable/changes/",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0
+      },
+      {
+        "url": "https://numpy.org/doc/stable/release/2.2.0-notes.html",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0
+      },
+      {
+        "url": "https://numpy.org/doc/stable/release/2.3.0-notes.html",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0
+      },
+      {
+        "url": "https://numpy.org/doc/stable/release/2.4.0-notes.html",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0
+      },
+      {
+        "url": "https://numpy.org/doc/stable/release/2.5.0-notes.html",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0
+      },
+      {
+        "url": "https://pandas.pydata.org/docs/whatsnew/v3.0.0.html",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0
+      },
+      {
+        "url": "https://pandas.pydata.org/pandas-docs/version/2.3/getting_started/install.html",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0
+      }
+    ]
+  },
+  "precision": {
+    "verified": 32,
+    "conflicts": 1,
+    "unresolved": 8,
+    "rate": 0.96875
+  },
+  "prerelease": {
+    "runtimeVersion": "3.15.0rc1",
+    "documentedUnknown": 5,
+    "declaredUnknown": 1,
+    "packages": [
+      {
+        "purl": "pkg:pypi/django",
+        "documented": "unknown",
+        "declared": "unknown"
+      },
+      {
+        "purl": "pkg:pypi/fastapi",
+        "documented": "unknown",
+        "declared": "supported"
+      },
+      {
+        "purl": "pkg:pypi/flask",
+        "documented": "unknown",
+        "declared": "supported"
+      },
+      {
+        "purl": "pkg:pypi/numpy",
+        "documented": "unknown",
+        "declared": "supported"
+      },
+      {
+        "purl": "pkg:pypi/pandas",
+        "documented": "unknown",
+        "declared": "supported"
+      }
+    ]
+  }
+}

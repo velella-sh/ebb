@@ -87,6 +87,10 @@ node dist/tools/importers/run.js runtime-support --out runtime-support-drafts.js
 
 The command reads all npm and PyPI subjects in the canonical lifecycle registry and adds the documented frameworks from those registries. The output contains a reviewable `table` and `notes`. Review the registry evidence, then copy the `table` object into `registry/tables/runtime-support-declared.compat.json`. Reports list packages whose registry entry disappeared and count releases skipped for missing, conflicting, or unsupported metadata. The importer groups exact versions with the same requirement, so releases without evidence stay uncovered.
 
+## Refresh documented Python support
+
+The `python-compatibility` importer reads official Django, Flask, FastAPI, NumPy and pandas release notes against a pinned selection. It drafts documented rows at patch boundaries, preserves Django's latest-micro-release policy, caps runtime ranges at the next known Python line, and records skipped or uncertain scopes without turning PyPI `Requires-Python` metadata into vendor support. The pinned selection and coverage report are [`tools/importers/selection/python-compatibility.json`](https://github.com/velella-sh/ebb/blob/main/tools/importers/selection/python-compatibility.json) and [`metrics/coverage/python-compatibility.json`](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/python-compatibility.json). The additive wire contract is [python compatibility](https://velella.sh/ebb/spec/python-compatibility/).
+
 ## Latest release and end-of-life runtimes
 
 `check()` can return a package-wide `runtimeSupport` observation even when you check an

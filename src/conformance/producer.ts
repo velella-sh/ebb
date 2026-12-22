@@ -107,7 +107,8 @@ export async function checkProducer(document: unknown, asOf: string): Promise<st
     format === "ebb.image-variants.v1" ||
     format === "ebb.evidence-resolution.v1" ||
     format === "ebb.support-context.v1" ||
-    format === "ebb.lifecycle-consequences.v1"
+    format === "ebb.lifecycle-consequences.v1" ||
+    format === "ebb.python-compatibility.v1"
   ) {
     const {
       validateCompatibility,
@@ -115,6 +116,7 @@ export async function checkProducer(document: unknown, asOf: string): Promise<st
       validateEvidenceResolution,
       validateSupportContext,
       validateLifecycleConsequences,
+      validatePythonCompatibility,
     } = await standaloneValidators();
     const validate =
       format === "ebb.compat.v1"
@@ -125,7 +127,9 @@ export async function checkProducer(document: unknown, asOf: string): Promise<st
             ? validateEvidenceResolution
             : format === "ebb.support-context.v1"
               ? validateSupportContext
-              : validateLifecycleConsequences;
+              : format === "ebb.lifecycle-consequences.v1"
+                ? validateLifecycleConsequences
+                : validatePythonCompatibility;
     if (validate(document)) return [];
     const id =
       format === "ebb.compat.v1"
