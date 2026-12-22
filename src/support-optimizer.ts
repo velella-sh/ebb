@@ -598,6 +598,14 @@ export function optimizeSupport(options: SupportOptimizerOptions): SupportOptimi
     if (componentByPurl.has(purl)) throw new EbbError("invalid-purl", `Duplicate component PURL "${purl}".`);
     const versions = [...new Set(component.versions as readonly string[])];
     const scheme = componentScheme(component, parsedPurl.type, bySubject.get(purl));
+    const versText = component.vers;
+    let versRange: VersRange | undefined;
+    if (versText !== undefined) {
+      if (typeof versText !== "string" || versText.trim() === "") {
+        throw new TypeError(`Component ${purl} vers must be a non-empty string.`);
+      }
+      versRange = parseVersLenient(versText);
+    }
     let selected: string[];
     if (component.pin !== undefined) {
       if (typeof component.pin !== "string" || component.pin.trim() === "") {
@@ -612,17 +620,13 @@ export function optimizeSupport(options: SupportOptimizerOptions): SupportOptimi
         });
         selected = [];
       } else selected = [component.pin];
-    } else if (component.vers !== undefined) {
-      if (typeof component.vers !== "string" || component.vers.trim() === "") {
-        throw new TypeError(`Component ${purl} vers must be a non-empty string.`);
-      }
-      const range = parseVersLenient(component.vers);
+    } else if (versRange !== undefined && versText !== undefined) {
       selected = [];
       for (const version of versions) {
         let matches = false;
         let invalid: string | undefined;
         try {
-          matches = versContains(range, version);
+          matches = versContains(versRange, version);
         } catch (error) {
           invalid = error instanceof Error ? error.message : String(error);
         }
@@ -631,7 +635,7 @@ export function optimizeSupport(options: SupportOptimizerOptions): SupportOptimi
             purl,
             version,
             reason: "invalid-version",
-            detail: `Version ${version} is not valid in scheme ${range.scheme}: ${invalid}`,
+            detail: `Version ${version} is not valid in scheme ${versRange.scheme}: ${invalid}`,
           });
           continue;
         }
@@ -641,7 +645,7 @@ export function optimizeSupport(options: SupportOptimizerOptions): SupportOptimi
             purl,
             version,
             reason: "outside-vers",
-            detail: `Version ${version} does not satisfy ${component.vers}.`,
+            detail: `Version ${version} does not satisfy ${versText}.`,
           });
         }
       }

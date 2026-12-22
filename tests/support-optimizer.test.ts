@@ -999,6 +999,11 @@ test("component strings must contain a non-whitespace character", () => {
   assert.throws(() => optimizeSupport({ ...base, components: [{ ...component, pin: " " }] }), TypeError);
   assert.throws(() => optimizeSupport({ ...base, components: [{ ...component, vers: " " }] }), TypeError);
   assert.throws(() => optimizeSupport({ ...base, components: [{ ...component, lts: [" "] }] }), TypeError);
+  assert.throws(() => optimizeSupport({ ...base, components: [{ ...component, pin: "1.0.0", vers: " " }] }), TypeError);
+  assert.throws(
+    () => optimizeSupport({ ...base, components: [{ ...component, pin: "1.0.0", vers: "not-a-range" }] }),
+    /VERS must start with/u,
+  );
 });
 
 test("explicit windows reject ends that overflow four-digit UTC days", () => {
