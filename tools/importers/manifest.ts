@@ -29,6 +29,7 @@ import { kubernetesDeprecationGuideImporter } from "./kubernetes-1.js";
 import { selectedHelmImporter } from "./helm-deprecated.js";
 import { kubernetesGateImporter } from "./kubernetes-gates.js";
 import { kubernetesReleasesImporter } from "./kubernetes-2.js";
+import { kubernetesCompatibilityImporter } from "./kubernetes-compatibility.js";
 import { rustToolchainImporter } from "./rust-1.js";
 import { rustSecImporter } from "./rustsec.js";
 import { rustYankedImporter } from "./rust-2.js";
@@ -58,6 +59,7 @@ import { runtimeSupportImporter } from "./runtime-support.js";
 import { pythonCompatibilityImporter } from "./python-compatibility.js";
 import { readPythonCompatibilitySelection } from "./selection/python-compatibility.js";
 import { javascriptCompatibilityImporter } from "./javascript-compatibility.js";
+import { databaseDriverCompatibilityImporter } from "./database-driver-compatibility.js";
 import { imageVariantsImporter } from "./image-variants.js";
 import { distroImporters } from "./distros.js";
 import { distroPackagesImporter, type DistroSelection } from "./distro-packages.js";
@@ -112,6 +114,7 @@ const implementations: readonly RegisteredImporter[] = [
   mavenRelocationImporter,
   kubernetesDeprecationGuideImporter,
   kubernetesReleasesImporter,
+  kubernetesCompatibilityImporter(),
   kubernetesGateImporter(),
   selectedHelmImporter,
   nodejsScheduleImporter,
@@ -130,6 +133,7 @@ const implementations: readonly RegisteredImporter[] = [
   pythonCompatibilityImporter(pythonCompatibilitySelection),
   runtimeSupportImporter(),
   javascriptCompatibilityImporter(),
+  databaseDriverCompatibilityImporter(),
   rustToolchainImporter,
   rustYankedImporter,
   rustSecImporter,
@@ -359,6 +363,17 @@ const policies: Record<string, Policy> = {
     schedule: "monthly",
     candidateSource: "selection/javascript-compatibility.json",
   },
+  "database-driver-compatibility": {
+    freshnessDays: 30,
+    schedule: "monthly",
+    requestCap: 16,
+    candidateSource: "selection/database-driver-compatibility.json",
+  },
+  "kubernetes-compatibility": {
+    freshnessDays: 30,
+    schedule: "monthly",
+    candidateSource: "selection/kubernetes-compatibility.json",
+  },
   "runtime-support": {
     freshnessDays: 30,
     schedule: "manual",
@@ -420,8 +435,10 @@ export const importerManifest = implementations.map((importer) => {
     format === "rules"
       ? `registry/${importer.ecosystem}.json`
       : format === "compatibility"
-        ? importer.id === "javascript-compatibility"
-          ? "registry/tables/javascript-compatibility.compat.json"
+        ? ["javascript-compatibility", "kubernetes-compatibility", "database-driver-compatibility"].includes(
+            importer.id,
+          )
+          ? `registry/tables/${importer.id}.compat.json`
           : "registry/tables/runtime-support.compat.json"
         : "registry/tables/image-variants.json";
   return {

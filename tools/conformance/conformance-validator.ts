@@ -20,6 +20,8 @@ ajv.addSchema(JSON.parse(await readFile("schemas/support-context.v1.schema.json"
 ajv.addSchema(JSON.parse(await readFile("schemas/lifecycle-consequences.v1.schema.json", "utf8")));
 ajv.addSchema(JSON.parse(await readFile("schemas/python-compatibility.v1.schema.json", "utf8")));
 ajv.addSchema(JSON.parse(await readFile("schemas/javascript-compatibility.v1.schema.json", "utf8")));
+ajv.addSchema(JSON.parse(await readFile("schemas/database-driver-compatibility.v1.schema.json", "utf8")));
+ajv.addSchema(JSON.parse(await readFile("schemas/kubernetes-compatibility.v1.schema.json", "utf8")));
 const contents = standaloneCode(ajv, {
   validate: "https://velella.sh/ebb/schemas/lifecycle/document.schema.json",
   validateDeclaration: "https://velella.sh/ebb/schemas/lifecycle/declaration.schema.json",
@@ -30,6 +32,8 @@ const contents = standaloneCode(ajv, {
   validateLifecycleConsequences: "https://github.com/velella-sh/ebb/schemas/lifecycle-consequences.v1.schema.json",
   validatePythonCompatibility: "https://velella.sh/ebb/schemas/python-compatibility.v1.schema.json",
   validateJavascriptCompatibility: "https://velella.sh/ebb/schemas/javascript-compatibility.v1.schema.json",
+  validateDatabaseDriverCompatibility: "https://velella.sh/ebb/schemas/database-driver-compatibility.v1.schema.json",
+  validateKubernetesCompatibility: "https://velella.sh/ebb/schemas/kubernetes-compatibility.v1.schema.json",
 });
 const result = await build({
   stdin: { contents, resolveDir: process.cwd() },

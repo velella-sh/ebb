@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "ebb.database-driver-compatibility-selection.v1",
+  "selectedAt": "2026-12-22",
+  "selectionQuery": {
+    "subjects": ["pkg:maven/org.postgresql/postgresql", "pkg:maven/com.mysql/mysql-connector-j"],
+    "versions": [
+      "pgJDBC 42.7.15 (Java 8), 42.2.30 (Java 7), 42.2.27 (Java 6)",
+      "Connector/J 8.1, 9.0, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 26.7, 26.10"
+    ],
+    "evidence": ["documented"]
+  },
+  "cursor": {
+    "pgjdbc": "complete: latest build cards and declared server requirement",
+    "connectorj": "complete: archived official compatibility chapters for the frozen lines",
+    "resumeAfterPage": null
+  },
+  "inputs": [
+    {
+      "url": "https://jdbc.postgresql.org/download/",
+      "sourceUrl": "https://jdbc.postgresql.org/download/",
+      "sha256": "99ce37ec58c503fcec68bf12eccf12205fe9a1806022368bb5978065bdf7aa44",
+      "pointer": "/main/article[1]/div[contains(@class,'card')]"
+    },
+    {
+      "url": "https://web.archive.org/web/20231005035936id_/https://dev.mysql.com/doc/connector-j/8.1/en/connector-j-versions.html",
+      "sourceUrl": "https://dev.mysql.com/doc/connector-j/8.1/en/connector-j-versions.html",
+      "sha256": "2076c201ff630803922560e9445d4018775fc462650b5a4c5a40c67294c0af43",
+      "pointer": "web.archive.org/2023-10-05: #connector-j-versions",
+      "archivedAt": "2023-10-05"
+    },
+    {
+      "url": "https://web.archive.org/web/20240907202919id_/https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "sourceUrl": "https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "sha256": "296fe3f003263c0dd95df323875b98e019f785975dda7b060b2f919a8e9fa561",
+      "pointer": "web.archive.org/2024-09-07: #connector-j-versions",
+      "archivedAt": "2024-09-07"
+    },
+    {
+      "url": "https://web.archive.org/web/20250125190009id_/https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "sourceUrl": "https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "sha256": "8cfb7eef5a1650668b7079be0aca5e4130a7f6caee19b330e47d17e691f58019",
+      "pointer": "web.archive.org/2025-01-25: #connector-j-versions",
+      "archivedAt": "2025-01-25"
+    },
+    {
+      "url": "https://web.archive.org/web/20250429183341id_/https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "sourceUrl": "https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "sha256": "48746c807173ded569e387eefee48ec5f5491ed8665a8b7aa7a5e0e9cbd29b45",
+      "pointer": "web.archive.org/2025-04-29: #connector-j-versions",
+      "archivedAt": "2025-04-29"
+    },
+    {
+      "url": "https://web.archive.org/web/20250814110921id_/https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "sourceUrl": "https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "sha256": "a74a3e63686285eddfb6a9e68f6e9057ba02dc7bb1bb58c31035e90e7e35fc3b",
+      "pointer": "web.archive.org/2025-08-14: #connector-j-versions",
+      "archivedAt": "2025-08-14"
+    },
+    {
+      "url": "https://web.archive.org/web/20251023173638id_/https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "sourceUrl": "https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "sha256": "6b21e7e28d364917b63e539b66270b6a436bbd6285c1be4ac032d286acaebef0",
+      "pointer": "web.archive.org/2025-10-23: #connector-j-versions",
+      "archivedAt": "2025-10-23"
+    },
+    {
+      "url": "https://web.archive.org/web/20260207010255id_/https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "sourceUrl": "https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "sha256": "74f3cf75acf3ba0389f9e35df054872b774c2c8a193579dfccb88fd139598c7b",
+      "pointer": "web.archive.org/2026-02-07: #connector-j-versions",
+      "archivedAt": "2026-02-07"
+    },
+    {
+      "url": "https://web.archive.org/web/20260615044738id_/https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "sourceUrl": "https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "sha256": "67f3805421988e171ca230190a3fbfcd16517e315e4454ff78d7260413c90f4a",
+      "pointer": "web.archive.org/2026-06-15: #connector-j-versions",
+      "archivedAt": "2026-06-15"
+    },
+    {
+      "url": "https://web.archive.org/web/20260831083725id_/https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "sourceUrl": "https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "sha256": "e59a24861a5c6d55bde39effed01e6ca5a536b38d0c432cf0abc4f654867e943",
+      "pointer": "web.archive.org/2026-08-31: #connector-j-versions",
+      "archivedAt": "2026-08-31"
+    },
+    {
+      "url": "https://web.archive.org/web/20261119183501id_/https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "sourceUrl": "https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "sha256": "4df87986f63e3bb2d7697ef5ba0af9f8440dfbd806318afaf0b335c1673952f9",
+      "pointer": "web.archive.org/2026-11-19: #connector-j-versions",
+      "archivedAt": "2026-11-19"
+    }
+  ],
+  "skippedScopes": [
+    {
+      "scope": "Connector/J 8.0, 8.2, 8.3, 8.4 and 9.1 lines",
+      "reason": "No archived official compatibility chapter for these driver lines was captured in the frozen selection; they are not inferred from adjacent lines."
+    },
+    {
+      "scope": "Connector/J 9.5 snapshot 2025-11 and 9.6/26.7 intermediate duplicates",
+      "reason": "Only one official compatibility chapter per driver line is pinned so repeated snapshots count once."
+    },
+    {
+      "scope": "pgJDBC older version list beyond the three latest build cards",
+      "reason": "The download page lists older artifact links without per-release Java or server ranges; only explicit build cards are promoted."
+    },
+    {
+      "scope": "pgJDBC 42.2.30 and 42.2.27 PostgreSQL server ranges",
+      "reason": "The official download page states Java 7/6 and JDBC 4.1/4.0 for these builds but does not state a PostgreSQL server range; the server axis stays unknown."
+    },
+    {
+      "scope": "pgJDBC PostgreSQL below 9.1 testing guarantee",
+      "reason": "The page states testing is limited to PostgreSQL 9.1 and newer and releases since 42.7.4 are not guaranteed with older servers; this caveat is recorded in the note without narrowing the stated 8.4 support range."
+    },
+    {
+      "scope": "JDBC API versions as a third constraint axis",
+      "reason": "The official pages state JDBC 4.2/4.1/4.0 for each build, recorded in notes, but no public JDBC API version identity is defined for a third compatibility axis."
+    }
+  ],
+  "baseline": {
+    "eligibleKeys": [
+      "documented|pkg:maven/com.mysql/mysql-connector-j|vers:maven/>=26.10.0|<26.11.0|pkg:generic/java=vers:intdot/>=8&pkg:generic/mysql=vers:semver/>=8.4.0",
+      "documented|pkg:maven/com.mysql/mysql-connector-j|vers:maven/>=26.7.0|<26.8.0|pkg:generic/java=vers:intdot/>=8&pkg:generic/mysql=vers:semver/>=8.4.0",
+      "documented|pkg:maven/com.mysql/mysql-connector-j|vers:maven/>=8.1.0|<8.2.0|pkg:generic/java=vers:intdot/>=8&pkg:generic/mysql=vers:semver/>=5.7.0|<5.8.0|>=8.0.0|<8.2.0",
+      "documented|pkg:maven/com.mysql/mysql-connector-j|vers:maven/>=9.0.0|<9.1.0|pkg:generic/java=vers:intdot/>=8&pkg:generic/mysql=vers:semver/>=8.0.0",
+      "documented|pkg:maven/com.mysql/mysql-connector-j|vers:maven/>=9.2.0|<9.3.0|pkg:generic/java=vers:intdot/>=8&pkg:generic/mysql=vers:semver/>=8.0.0",
+      "documented|pkg:maven/com.mysql/mysql-connector-j|vers:maven/>=9.3.0|<9.4.0|pkg:generic/java=vers:intdot/>=8&pkg:generic/mysql=vers:semver/>=8.0.0",
+      "documented|pkg:maven/com.mysql/mysql-connector-j|vers:maven/>=9.4.0|<9.5.0|pkg:generic/java=vers:intdot/>=8&pkg:generic/mysql=vers:semver/>=8.0.0",
+      "documented|pkg:maven/com.mysql/mysql-connector-j|vers:maven/>=9.5.0|<9.6.0|pkg:generic/java=vers:intdot/>=8&pkg:generic/mysql=vers:semver/>=8.0.0",
+      "documented|pkg:maven/com.mysql/mysql-connector-j|vers:maven/>=9.6.0|<9.7.0|pkg:generic/java=vers:intdot/>=8&pkg:generic/mysql=vers:semver/>=8.0.0",
+      "documented|pkg:maven/com.mysql/mysql-connector-j|vers:maven/>=9.7.0|<9.8.0|pkg:generic/java=vers:intdot/>=8&pkg:generic/mysql=vers:semver/>=8.0.0",
+      "documented|pkg:maven/org.postgresql/postgresql|vers:maven/42.2.27|42.2.27.jre6|pkg:generic/java=vers:intdot/>=6",
+      "documented|pkg:maven/org.postgresql/postgresql|vers:maven/42.2.30|42.2.30.jre7|pkg:generic/java=vers:intdot/>=7",
+      "documented|pkg:maven/org.postgresql/postgresql|vers:maven/42.7.15|pkg:generic/java=vers:intdot/>=8&pkg:generic/postgresql=vers:semver/>=8.4.0"
+    ],
+    "coverageDenominator": 13,
+    "digest": "ceb11f58c5f8f50d550422e822c02676f551d593bbc7884b1ac8cc8aa8294831"
+  }
+}

@@ -14,9 +14,18 @@ The [npm version depth contract](https://velella.sh/ebb/spec/npm-version-depth/)
 ## 2026-12-22 · Python compatibility
 
 The [python-compatibility contract](https://velella.sh/ebb/spec/python-compatibility/) adds the `ebb.python-compatibility.v1` profile, its [JSON Schema](https://velella.sh/ebb/api/v1/schemas/python-compatibility.v1.schema.json) and an offline report that separates documented Python support from PyPI Requires-Python installability. Existing compatibility tables and readers remain unchanged.
+
+## 2026-12-22 · Database driver compatibility
+
+The [database-driver-compatibility contract](https://velella.sh/ebb/spec/database-driver-compatibility/) adds the `ebb.database-driver-compatibility.v1` profile, its [JSON Schema](https://velella.sh/ebb/schemas/database-driver-compatibility.v1.schema.json) and joint driver/server/runtime tuple evaluation for `supports()` while keeping existing `ebb.compat.v1` tables and positional queries readable.
+
 ## 2026-12-22 · JavaScript compatibility
 
 The [javascript-compatibility contract](https://velella.sh/ebb/spec/javascript-compatibility/) adds the `ebb.javascript-compatibility.v1` profile, its [JSON Schema](https://velella.sh/ebb/schemas/javascript-compatibility.v1.schema.json) and joint framework/toolchain tuple evaluation for `supports()` while keeping existing `ebb.compat.v1` tables and positional queries readable.
+
+## 2026-12-22 · Kubernetes compatibility
+
+The [kubernetes-compatibility contract](https://velella.sh/ebb/spec/kubernetes-compatibility/) adds the `ebb.kubernetes-compatibility.v1` profile, its [JSON Schema](https://velella.sh/ebb/schemas/kubernetes-compatibility.v1.schema.json) and directional version skew evaluation across explicit API server and component versions while keeping existing `ebb.compat.v1` tables and positional queries readable.
 
 ## 2026-12-22 · Support context
 

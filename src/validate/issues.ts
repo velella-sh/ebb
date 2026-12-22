@@ -29,6 +29,8 @@ export async function standaloneValidators() {
     validateLifecycleConsequences: SchemaValidator;
     validatePythonCompatibility: SchemaValidator;
     validateJavascriptCompatibility: SchemaValidator;
+    validateDatabaseDriverCompatibility: SchemaValidator;
+    validateKubernetesCompatibility: SchemaValidator;
   };
 }
 

@@ -109,7 +109,9 @@ export async function checkProducer(document: unknown, asOf: string): Promise<st
     format === "ebb.support-context.v1" ||
     format === "ebb.lifecycle-consequences.v1" ||
     format === "ebb.python-compatibility.v1" ||
-    format === "ebb.javascript-compatibility.v1"
+    format === "ebb.javascript-compatibility.v1" ||
+    format === "ebb.database-driver-compatibility.v1" ||
+    format === "ebb.kubernetes-compatibility.v1"
   ) {
     const {
       validateCompatibility,
@@ -119,6 +121,8 @@ export async function checkProducer(document: unknown, asOf: string): Promise<st
       validateLifecycleConsequences,
       validatePythonCompatibility,
       validateJavascriptCompatibility,
+      validateDatabaseDriverCompatibility,
+      validateKubernetesCompatibility,
     } = await standaloneValidators();
     const validate =
       format === "ebb.compat.v1"
@@ -133,7 +137,11 @@ export async function checkProducer(document: unknown, asOf: string): Promise<st
                 ? validateLifecycleConsequences
                 : format === "ebb.python-compatibility.v1"
                   ? validatePythonCompatibility
-                  : validateJavascriptCompatibility;
+                  : format === "ebb.javascript-compatibility.v1"
+                    ? validateJavascriptCompatibility
+                    : format === "ebb.database-driver-compatibility.v1"
+                      ? validateDatabaseDriverCompatibility
+                      : validateKubernetesCompatibility;
     if (validate(document)) return [];
     const id =
       format === "ebb.compat.v1"

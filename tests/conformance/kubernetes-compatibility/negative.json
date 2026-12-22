@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "ebb.kubernetes-compatibility.v1",
+  "query": {
+    "apiServers": ["1.38.0"],
+    "components": [
+      {
+        "purl": "pkg:generic/kubelet",
+        "version": "1.35.0"
+      },
+      {
+        "purl": "pkg:generic/kube-proxy",
+        "version": "1.35.0"
+      },
+      {
+        "purl": "pkg:generic/kubectl",
+        "version": "1.39.0"
+      }
+    ],
+    "evidence": "all",
+    "scope": "runtime",
+    "asOf": null,
+    "observedAt": null
+  },
+  "status": "combined-pairs",
+  "reason": "invalid accepted status",
+  "acceptedRowIds": ["api-1.38", "api-1.37"],
+  "rejectedRowIds": [],
+  "apiServerSkew": {
+    "newest": "1.38.0",
+    "oldest": "1.38.0",
+    "span": 0,
+    "status": "matched"
+  },
+  "intersections": [
+    {
+      "purl": "pkg:generic/kubelet",
+      "version": "1.35.0",
+      "vers": "vers:semver/>=1.35.0|<1.39.0",
+      "status": "matched",
+      "apiServers": [
+        {
+          "apiServer": "1.38.0",
+          "vers": "vers:semver/>=1.35.0|<1.39.0",
+          "status": "matched"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:generic/kube-proxy",
+      "version": "1.35.0",
+      "vers": "vers:semver/>=1.35.0|<1.39.0",
+      "status": "matched",
+      "apiServers": [
+        {
+          "apiServer": "1.38.0",
+          "vers": "vers:semver/>=1.35.0|<1.39.0",
+          "status": "matched"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:generic/kubectl",
+      "version": "1.39.0",
+      "vers": "vers:semver/>=1.37.0|<1.40.0",
+      "status": "matched",
+      "apiServers": [
+        {
+          "apiServer": "1.38.0",
+          "vers": "vers:semver/>=1.37.0|<1.40.0",
+          "status": "matched"
+        }
+      ]
+    }
+  ],
+  "candidates": []
+}

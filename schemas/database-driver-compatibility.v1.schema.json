@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/ebb/schemas/database-driver-compatibility.v1.schema.json",
+  "title": "Ebb database driver compatibility result v1",
+  "description": "Joint database driver, server and runtime constraints evaluated as complete driver rows. See docs/spec/database-driver-compatibility.md.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "query",
+    "status",
+    "reason",
+    "acceptedRowIds",
+    "rejectedRowIds",
+    "candidates"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "ebb.database-driver-compatibility.v1" },
+    "query": { "$ref": "#/$defs/query" },
+    "status": { "enum": ["supported", "not-supported", "unknown", "unresolved"] },
+    "reason": { "$ref": "#/$defs/nonEmpty" },
+    "acceptedRowIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/nonEmpty" } },
+    "rejectedRowIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/nonEmpty" } },
+    "candidates": { "type": "array", "items": { "$ref": "#/$defs/candidate" } }
+  },
+  "$defs": {
+    "nonEmpty": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "purl": { "type": "string", "pattern": "^pkg:[a-z][a-z0-9.+-]*/[^@?#\\s]+$" },
+    "vers": { "type": "string", "pattern": "^vers:[a-z][a-z0-9.+-]*/[^\\s]+$" },
+    "runtime": {
+      "type": "object",
+      "required": ["purl", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "purl": { "$ref": "#/$defs/purl" },
+        "version": { "$ref": "#/$defs/nonEmpty" }
+      }
+    },
+    "query": {
+      "type": "object",
+      "required": ["subject", "version", "runtimes", "evidence", "scope", "asOf", "observedAt"],
+      "additionalProperties": false,
+      "properties": {
+        "subject": { "$ref": "#/$defs/purl" },
+        "version": { "$ref": "#/$defs/nonEmpty" },
+        "runtimes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/runtime" } },
+        "evidence": { "enum": ["all", "documented", "declared"] },
+        "scope": { "$ref": "#/$defs/nonEmpty" },
+        "asOf": { "oneOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] },
+        "observedAt": { "oneOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["url", "title", "accessedAt"],
+      "additionalProperties": false,
+      "properties": {
+        "url": { "type": "string", "pattern": "^https://\\S+$" },
+        "title": { "$ref": "#/$defs/nonEmpty" },
+        "accessedAt": { "$ref": "#/$defs/date" },
+        "id": { "$ref": "#/$defs/nonEmpty" },
+        "lineage": { "$ref": "#/$defs/nonEmpty" }
+      }
+    },
+    "constraint": {
+      "type": "object",
+      "required": ["purl", "version", "vers", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "purl": { "$ref": "#/$defs/purl" },
+        "version": { "$ref": "#/$defs/nonEmpty" },
+        "vers": { "$ref": "#/$defs/vers" },
+        "status": { "enum": ["matched", "mismatched", "missing"] }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "required": ["rowId", "subject", "subjectVers", "kind", "source", "status", "constraints"],
+      "additionalProperties": false,
+      "properties": {
+        "rowId": { "$ref": "#/$defs/nonEmpty" },
+        "subject": { "$ref": "#/$defs/purl" },
+        "subjectVers": { "$ref": "#/$defs/vers" },
+        "kind": { "enum": ["documented", "declared"] },
+        "source": { "$ref": "#/$defs/source" },
+        "status": { "enum": ["supported", "not-supported", "unknown"] },
+        "constraints": { "type": "array", "items": { "$ref": "#/$defs/constraint" } }
+      }
+    }
+  }
+}
