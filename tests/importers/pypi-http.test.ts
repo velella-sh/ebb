@@ -138,7 +138,8 @@ test("Simple file markers survive compacting and yanked files preserve the raw c
 });
 
 test("invalid JSON and wrong shapes are rejected", async () => {
-  await assert.rejects(make([new Response("<html>")]).context.fetchText(SIMPLE), /not valid JSON/);
+  await assert.rejects(make([new Response("<html>")]).context.fetchText(SIMPLE), /No Simple API file links/);
+  await assert.rejects(make([new Response("{")]).context.fetchText(SIMPLE), /not valid JSON/);
   await assert.rejects(make([new Response("[]")]).context.fetchText(SIMPLE), /Invalid PyPI Simple project response/);
   await assert.rejects(make([new Response("null")]).context.fetchText(JSON_URL), /Invalid PyPI JSON project response/);
 });

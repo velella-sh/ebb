@@ -280,6 +280,15 @@ test("replaying restorations preserves earlier snapshots and reports corrections
   assert.throws(() => validatePypiYankedSnapshots({ ...file, project: "" }), /project is required/u);
 });
 
+test("a yanked artifact missing from the next inventory is not reinstated", async () => {
+  const file = await readPypiYankedSnapshots(PYPI_YANKED_SNAPSHOTS_PATH);
+  const previous = file.snapshots[0]!;
+  const current = { ...previous, files: previous.files.filter(({ yank }) => !isPypiYanked(yank)) };
+  const corrections = comparePypiYankedSnapshots(previous, current);
+  assert.equal(corrections.reinstated.length, 0);
+  assert.equal(corrections.unchanged.length, 1);
+});
+
 test("coverage shows new unique facts, unresolved records, freshness and precision with idempotent replay", async () => {
   const selection = await readPypiYankedSelection();
   const baseline = await readPypiYankedBaseline(PYPI_YANKED_BASELINE_PATH, selection);
@@ -384,7 +393,7 @@ test("coverage shows new unique facts, unresolved records, freshness and precisi
   assert.equal(versContains(requestsRule.vers, "2.32.2"), false);
   assert.equal(requestsRule.event, "removed");
   assert.equal(requestsRule.provenance?.importer, "pypi-yanked");
-  assert.equal(requestsRule.provenance?.reviewer, "ebb-gates@36");
+  assert.equal(requestsRule.provenance?.reviewer, "ebb-gates@37");
   assert.ok(requestsRule.provenance?.checks?.every(({ result }) => result === "pass"));
   assert.ok(
     rules.some(({ id, event }) => id === "python.package.urllib3.end-of-support-1.26" && event === "end-of-support"),

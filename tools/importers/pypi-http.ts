@@ -112,7 +112,7 @@ function parseSimpleHtml(body: string): PypiSimpleProject {
     }
     files.push(file);
   }
-  if (files.length === 0) throw new SyntaxError("No Simple API file links.");
+  if (files.length === 0) throw new Error("No Simple API file links.");
   const project: PypiSimpleProject = { files };
   const status = /<meta\b[^>]*\bname\s*=\s*["']pypi:project-status["'][^>]*\bcontent\s*=\s*["']([^"']+)["']/i.exec(
     body,

@@ -241,6 +241,7 @@ export function comparePypiYankedSnapshots(
   for (const key of keys) {
     const old = before.get(key);
     const now = after.get(key);
+    if (old !== undefined && !now) continue;
     const oldYanked = old !== undefined && isPypiYanked(old.yank);
     const newYanked = now !== undefined && isPypiYanked(now.yank);
     const artifact = now ?? old!;

@@ -6,7 +6,6 @@ import type { PypiObservation } from "../coverage/pypi-inactive.js";
 import type { TopList } from "../coverage/top-lists.js";
 import { discoverPypiCandidates, PYPI_CANDIDATES } from "./pypi-candidates.js";
 import { parsePypiSimpleDocument, pypiHttpContext } from "./pypi-http.js";
-import { snapshotPypiYankedProject } from "./pypi-yanked.js";
 import { scanCheckpoint } from "./kit/checkpoint.js";
 import { readPypiInactive } from "./pypi-inactive.js";
 import { normalizeProject, SIMPLE_JSON, simpleUrl } from "./pypi.js";
@@ -80,7 +79,6 @@ export async function capturePypiObservations(
           throw new Error(`Invalid project status at ${simpleUrl(name)}.`);
         }
         observation.status = rawStatus ?? "active";
-        observation.yanked = snapshotPypiYankedProject(name, body, context.now.toISOString().slice(0, 10));
       } catch (error) {
         const { message } = error as Error;
         if (/^(?:PyPI|Registry) scan paused:/u.test(message)) throw error;

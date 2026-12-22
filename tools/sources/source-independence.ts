@@ -22,6 +22,8 @@ const FLAG_DOCUMENTATION = new Set([
   "https://learn.microsoft.com/en-us/nuget/nuget-org/deprecate-packages",
   "https://packaging.python.org/specifications/project-status-markers",
   "https://packaging.python.org/en/latest/specifications/project-status-markers",
+  "https://packaging.python.org/specifications/file-yanking",
+  "https://packaging.python.org/en/latest/specifications/file-yanking",
 ]);
 
 function citationUrl(value: unknown): URL | undefined {

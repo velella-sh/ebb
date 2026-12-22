@@ -10,13 +10,10 @@ import { PYPI_NAME, normalizeProject, simpleUrl } from "../importers/pypi.js";
 import { readPypiSelection } from "../importers/selection/pypi-top.js";
 import { coversPackage } from "./top-packages.js";
 
-import type { PypiYankedSnapshot } from "../importers/pypi-yanked.js";
-
 export interface PypiObservation {
   name: string;
   evidence?: InactiveEvidence;
   status?: string;
-  yanked?: PypiYankedSnapshot;
   errors?: string[];
 }
 
