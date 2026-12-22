@@ -3605,6 +3605,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/ubuntu-esm-depth.ts",
+      "callers": [
+        "tests/importers/ubuntu-esm-depth.test.ts",
+        ".github/workflows/ubuntu-esm.yml"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/unmaintained.ts",
       "callers": [
         "docs/unmaintained-evidence.md",

@@ -81,6 +81,7 @@ templates intentionally repeat headings.
 - [/spec/pypi-yanked/](/spec/pypi-yanked/)
 - [/spec/cargo-yanked/](/spec/cargo-yanked/)
 - [/spec/nuget-version-history/](/spec/nuget-version-history/)
+- [/spec/ubuntu-esm-depth/](/spec/ubuntu-esm-depth/)
 | Original source | Disposition and destination |
 | --- | --- |
 | _templates/ai-model.md | Kept as a build template. |

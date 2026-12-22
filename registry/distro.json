@@ -7891,6 +7891,842 @@
             "accessedAt": "2026-12-22"
           }
         ]
+      },
+      {
+        "id": "distro.ubuntu.nginx.jammy-main-standard",
+        "layer": "distribution",
+        "purl": "pkg:deb/ubuntu/nginx",
+        "vers": "vers:deb/1.18.0-6ubuntu11|1.18.0-6ubuntu12|1.18.0-6ubuntu14|1.18.0-6ubuntu14.1|1.18.0-6ubuntu14.2|1.18.0-6ubuntu14.3|1.18.0-6ubuntu14.4|1.18.0-6ubuntu14.5|1.18.0-6ubuntu14.6|1.18.0-6ubuntu14.7|1.18.0-6ubuntu14.8|1.18.0-6ubuntu14.10|1.18.0-6ubuntu14.11|1.18.0-6ubuntu14.12|1.18.0-6ubuntu14.13|1.18.0-6ubuntu14.14|1.18.0-6ubuntu14.15|1.18.0-6ubuntu14.16|1.18.0-6ubuntu14.17|1.18.0-6ubuntu14.18|1.18.0-6ubuntu14.19|1.18.0-6ubuntu14.20|1.18.0-6ubuntu14.21|1.18.0-6ubuntu14.22|1.18.0-6ubuntu14.23|1.18.0-6ubuntu14.24|1.18.0-6ubuntu14.25",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "22.04"
+        },
+        "effectiveFrom": "2022-04-21",
+        "conditions": [
+          "nginx is in Ubuntu 22.04 Main. Standard security maintenance lasts through 2027-06-01."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu nginx publishing records (jammy)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=nginx&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+            "accessedAt": "2026-12-22"
+          }
+        ],
+        "effectiveTo": "2027-06-01"
+      },
+      {
+        "id": "distro.ubuntu.nginx.jammy-main-esm-infra",
+        "layer": "managed-service",
+        "purl": "pkg:deb/ubuntu/nginx",
+        "vers": "vers:deb/1.18.0-6ubuntu11|1.18.0-6ubuntu12|1.18.0-6ubuntu14|1.18.0-6ubuntu14.1|1.18.0-6ubuntu14.2|1.18.0-6ubuntu14.3|1.18.0-6ubuntu14.4|1.18.0-6ubuntu14.5|1.18.0-6ubuntu14.6|1.18.0-6ubuntu14.7|1.18.0-6ubuntu14.8|1.18.0-6ubuntu14.10|1.18.0-6ubuntu14.11|1.18.0-6ubuntu14.12|1.18.0-6ubuntu14.13|1.18.0-6ubuntu14.14|1.18.0-6ubuntu14.15|1.18.0-6ubuntu14.16|1.18.0-6ubuntu14.17|1.18.0-6ubuntu14.18|1.18.0-6ubuntu14.19|1.18.0-6ubuntu14.20|1.18.0-6ubuntu14.21|1.18.0-6ubuntu14.22|1.18.0-6ubuntu14.23|1.18.0-6ubuntu14.24|1.18.0-6ubuntu14.25",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "22.04",
+          "provider": "ubuntu-pro",
+          "plan": "esm-infra"
+        },
+        "effectiveFrom": "2022-04-21",
+        "conditions": [
+          "nginx is in Ubuntu 22.04 Main. Ubuntu Pro esm-infra covers it through 2032-04-21 with an active subscription."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu nginx publishing records (jammy)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=nginx&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+            "accessedAt": "2026-12-22"
+          }
+        ],
+        "requiresEntitlement": true,
+        "effectiveTo": "2032-04-21"
+      },
+      {
+        "id": "distro.ubuntu.nginx.jammy-main-esm-legacy",
+        "layer": "commercial",
+        "purl": "pkg:deb/ubuntu/nginx",
+        "vers": "vers:deb/1.18.0-6ubuntu11|1.18.0-6ubuntu12|1.18.0-6ubuntu14|1.18.0-6ubuntu14.1|1.18.0-6ubuntu14.2|1.18.0-6ubuntu14.3|1.18.0-6ubuntu14.4|1.18.0-6ubuntu14.5|1.18.0-6ubuntu14.6|1.18.0-6ubuntu14.7|1.18.0-6ubuntu14.8|1.18.0-6ubuntu14.10|1.18.0-6ubuntu14.11|1.18.0-6ubuntu14.12|1.18.0-6ubuntu14.13|1.18.0-6ubuntu14.14|1.18.0-6ubuntu14.15|1.18.0-6ubuntu14.16|1.18.0-6ubuntu14.17|1.18.0-6ubuntu14.18|1.18.0-6ubuntu14.19|1.18.0-6ubuntu14.20|1.18.0-6ubuntu14.21|1.18.0-6ubuntu14.22|1.18.0-6ubuntu14.23|1.18.0-6ubuntu14.24|1.18.0-6ubuntu14.25",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "22.04",
+          "provider": "ubuntu-pro",
+          "plan": "esm-legacy"
+        },
+        "effectiveFrom": "2022-04-21",
+        "conditions": [
+          "nginx is in Ubuntu 22.04 Main. The Ubuntu Pro Legacy add-on covers it through 2037-04-30 with an active subscription."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu nginx publishing records (jammy)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=nginx&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+            "accessedAt": "2026-12-22"
+          }
+        ],
+        "requiresEntitlement": true,
+        "effectiveTo": "2037-04-30"
+      },
+      {
+        "id": "distro.ubuntu.nginx.noble-main-standard",
+        "layer": "distribution",
+        "purl": "pkg:deb/ubuntu/nginx",
+        "vers": "vers:deb/1.24.0-1ubuntu1|1.24.0-2ubuntu1|1.24.0-2ubuntu2|1.24.0-2ubuntu3|1.24.0-2ubuntu4|1.24.0-2ubuntu6|1.24.0-2ubuntu7|1.24.0-2ubuntu7.1|1.24.0-2ubuntu7.3|1.24.0-2ubuntu7.4|1.24.0-2ubuntu7.5|1.24.0-2ubuntu7.6|1.24.0-2ubuntu7.7|1.24.0-2ubuntu7.8|1.24.0-2ubuntu7.9|1.24.0-2ubuntu7.10|1.24.0-2ubuntu7.11|1.24.0-2ubuntu7.12|1.24.0-2ubuntu7.13|1.24.0-2ubuntu7.14|1.24.0-2ubuntu7.15|1.24.0-2ubuntu7.16|1.24.0-2ubuntu7.17|1.24.0-2ubuntu7.18|1.24.0-2ubuntu7.19|1.24.0-2ubuntu7.20|1.24.0-2ubuntu7.21|1.24.0-2ubuntu7.23",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "24.04"
+        },
+        "effectiveFrom": "2024-04-25",
+        "conditions": [
+          "nginx is in Ubuntu 24.04 Main. Standard security maintenance lasts through 2029-05-31."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu nginx publishing records (noble)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=nginx&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+            "accessedAt": "2026-12-22"
+          }
+        ],
+        "effectiveTo": "2029-05-31"
+      },
+      {
+        "id": "distro.ubuntu.nginx.noble-main-esm-infra",
+        "layer": "managed-service",
+        "purl": "pkg:deb/ubuntu/nginx",
+        "vers": "vers:deb/1.24.0-1ubuntu1|1.24.0-2ubuntu1|1.24.0-2ubuntu2|1.24.0-2ubuntu3|1.24.0-2ubuntu4|1.24.0-2ubuntu6|1.24.0-2ubuntu7|1.24.0-2ubuntu7.1|1.24.0-2ubuntu7.3|1.24.0-2ubuntu7.4|1.24.0-2ubuntu7.5|1.24.0-2ubuntu7.6|1.24.0-2ubuntu7.7|1.24.0-2ubuntu7.8|1.24.0-2ubuntu7.9|1.24.0-2ubuntu7.10|1.24.0-2ubuntu7.11|1.24.0-2ubuntu7.12|1.24.0-2ubuntu7.13|1.24.0-2ubuntu7.14|1.24.0-2ubuntu7.15|1.24.0-2ubuntu7.16|1.24.0-2ubuntu7.17|1.24.0-2ubuntu7.18|1.24.0-2ubuntu7.19|1.24.0-2ubuntu7.20|1.24.0-2ubuntu7.21|1.24.0-2ubuntu7.23",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "24.04",
+          "provider": "ubuntu-pro",
+          "plan": "esm-infra"
+        },
+        "effectiveFrom": "2024-04-25",
+        "conditions": [
+          "nginx is in Ubuntu 24.04 Main. Ubuntu Pro esm-infra covers it through 2034-04-25 with an active subscription."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu nginx publishing records (noble)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=nginx&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+            "accessedAt": "2026-12-22"
+          }
+        ],
+        "requiresEntitlement": true,
+        "effectiveTo": "2034-04-25"
+      },
+      {
+        "id": "distro.ubuntu.nginx.noble-main-esm-legacy",
+        "layer": "commercial",
+        "purl": "pkg:deb/ubuntu/nginx",
+        "vers": "vers:deb/1.24.0-1ubuntu1|1.24.0-2ubuntu1|1.24.0-2ubuntu2|1.24.0-2ubuntu3|1.24.0-2ubuntu4|1.24.0-2ubuntu6|1.24.0-2ubuntu7|1.24.0-2ubuntu7.1|1.24.0-2ubuntu7.3|1.24.0-2ubuntu7.4|1.24.0-2ubuntu7.5|1.24.0-2ubuntu7.6|1.24.0-2ubuntu7.7|1.24.0-2ubuntu7.8|1.24.0-2ubuntu7.9|1.24.0-2ubuntu7.10|1.24.0-2ubuntu7.11|1.24.0-2ubuntu7.12|1.24.0-2ubuntu7.13|1.24.0-2ubuntu7.14|1.24.0-2ubuntu7.15|1.24.0-2ubuntu7.16|1.24.0-2ubuntu7.17|1.24.0-2ubuntu7.18|1.24.0-2ubuntu7.19|1.24.0-2ubuntu7.20|1.24.0-2ubuntu7.21|1.24.0-2ubuntu7.23",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "24.04",
+          "provider": "ubuntu-pro",
+          "plan": "esm-legacy"
+        },
+        "effectiveFrom": "2024-04-25",
+        "conditions": [
+          "nginx is in Ubuntu 24.04 Main. The Ubuntu Pro Legacy add-on covers it through 2039-04-28 with an active subscription."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu nginx publishing records (noble)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=nginx&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+            "accessedAt": "2026-12-22"
+          }
+        ],
+        "requiresEntitlement": true,
+        "effectiveTo": "2039-04-28"
+      },
+      {
+        "id": "distro.ubuntu.nginx.resolute-main-standard",
+        "layer": "distribution",
+        "purl": "pkg:deb/ubuntu/nginx",
+        "vers": "vers:deb/1.28.0-6ubuntu1|1.28.1-2ubuntu1|1.28.1-3ubuntu1|1.28.2-2ubuntu1|1.28.3-2ubuntu1|1.28.3-2ubuntu1.1|1.28.3-2ubuntu1.2|1.28.3-2ubuntu1.3|1.28.3-2ubuntu1.4|1.28.3-2ubuntu1.5|1.28.3-2ubuntu1.6|1.28.3-2ubuntu1.7|1.28.3-2ubuntu1.8|1.28.3-2ubuntu1.9|1.28.3-2ubuntu1.10|1.28.3-2ubuntu1.11|1.28.3-2ubuntu1.12|1.28.3-2ubuntu1.13|1.28.3-2ubuntu1.14|1.28.3-2ubuntu1.16",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "26.04"
+        },
+        "effectiveFrom": "2026-04-23",
+        "conditions": [
+          "nginx is in Ubuntu 26.04 Main. Standard security maintenance lasts through 2031-05-29."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu nginx publishing records (resolute)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=nginx&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+            "accessedAt": "2026-12-22"
+          }
+        ],
+        "effectiveTo": "2031-05-29"
+      },
+      {
+        "id": "distro.ubuntu.nginx.resolute-main-esm-infra",
+        "layer": "managed-service",
+        "purl": "pkg:deb/ubuntu/nginx",
+        "vers": "vers:deb/1.28.0-6ubuntu1|1.28.1-2ubuntu1|1.28.1-3ubuntu1|1.28.2-2ubuntu1|1.28.3-2ubuntu1|1.28.3-2ubuntu1.1|1.28.3-2ubuntu1.2|1.28.3-2ubuntu1.3|1.28.3-2ubuntu1.4|1.28.3-2ubuntu1.5|1.28.3-2ubuntu1.6|1.28.3-2ubuntu1.7|1.28.3-2ubuntu1.8|1.28.3-2ubuntu1.9|1.28.3-2ubuntu1.10|1.28.3-2ubuntu1.11|1.28.3-2ubuntu1.12|1.28.3-2ubuntu1.13|1.28.3-2ubuntu1.14|1.28.3-2ubuntu1.16",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "26.04",
+          "provider": "ubuntu-pro",
+          "plan": "esm-infra"
+        },
+        "effectiveFrom": "2026-04-23",
+        "conditions": [
+          "nginx is in Ubuntu 26.04 Main. Ubuntu Pro esm-infra covers it through 2036-04-23 with an active subscription."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu nginx publishing records (resolute)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=nginx&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+            "accessedAt": "2026-12-22"
+          }
+        ],
+        "requiresEntitlement": true,
+        "effectiveTo": "2036-04-23"
+      },
+      {
+        "id": "distro.ubuntu.nginx.resolute-main-esm-legacy",
+        "layer": "commercial",
+        "purl": "pkg:deb/ubuntu/nginx",
+        "vers": "vers:deb/1.28.0-6ubuntu1|1.28.1-2ubuntu1|1.28.1-3ubuntu1|1.28.2-2ubuntu1|1.28.3-2ubuntu1|1.28.3-2ubuntu1.1|1.28.3-2ubuntu1.2|1.28.3-2ubuntu1.3|1.28.3-2ubuntu1.4|1.28.3-2ubuntu1.5|1.28.3-2ubuntu1.6|1.28.3-2ubuntu1.7|1.28.3-2ubuntu1.8|1.28.3-2ubuntu1.9|1.28.3-2ubuntu1.10|1.28.3-2ubuntu1.11|1.28.3-2ubuntu1.12|1.28.3-2ubuntu1.13|1.28.3-2ubuntu1.14|1.28.3-2ubuntu1.16",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "26.04",
+          "provider": "ubuntu-pro",
+          "plan": "esm-legacy"
+        },
+        "effectiveFrom": "2026-04-23",
+        "conditions": [
+          "nginx is in Ubuntu 26.04 Main. The Ubuntu Pro Legacy add-on covers it through 2041-04-30 with an active subscription."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu nginx publishing records (resolute)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=nginx&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+            "accessedAt": "2026-12-22"
+          }
+        ],
+        "requiresEntitlement": true,
+        "effectiveTo": "2041-04-30"
+      },
+      {
+        "id": "distro.ubuntu.pcre3.jammy-main-standard",
+        "layer": "distribution",
+        "purl": "pkg:deb/ubuntu/pcre3",
+        "vers": "vers:deb/2:8.39-13build3|2:8.39-13build4|2:8.39-13build5|2:8.39-13ubuntu0.22.04.1",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "22.04"
+        },
+        "effectiveFrom": "2022-04-21",
+        "conditions": [
+          "pcre3 is in Ubuntu 22.04 Main. Standard security maintenance lasts through 2027-06-01."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu pcre3 publishing records (jammy)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=pcre3&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+            "accessedAt": "2026-12-22"
+          }
+        ],
+        "effectiveTo": "2027-06-01"
+      },
+      {
+        "id": "distro.ubuntu.pcre3.jammy-main-esm-infra",
+        "layer": "managed-service",
+        "purl": "pkg:deb/ubuntu/pcre3",
+        "vers": "vers:deb/2:8.39-13build3|2:8.39-13build4|2:8.39-13build5|2:8.39-13ubuntu0.22.04.1",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "22.04",
+          "provider": "ubuntu-pro",
+          "plan": "esm-infra"
+        },
+        "effectiveFrom": "2022-04-21",
+        "conditions": [
+          "pcre3 is in Ubuntu 22.04 Main. Ubuntu Pro esm-infra covers it through 2032-04-21 with an active subscription."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu pcre3 publishing records (jammy)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=pcre3&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+            "accessedAt": "2026-12-22"
+          }
+        ],
+        "requiresEntitlement": true,
+        "effectiveTo": "2032-04-21"
+      },
+      {
+        "id": "distro.ubuntu.pcre3.jammy-main-esm-legacy",
+        "layer": "commercial",
+        "purl": "pkg:deb/ubuntu/pcre3",
+        "vers": "vers:deb/2:8.39-13build3|2:8.39-13build4|2:8.39-13build5|2:8.39-13ubuntu0.22.04.1",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "22.04",
+          "provider": "ubuntu-pro",
+          "plan": "esm-legacy"
+        },
+        "effectiveFrom": "2022-04-21",
+        "conditions": [
+          "pcre3 is in Ubuntu 22.04 Main. The Ubuntu Pro Legacy add-on covers it through 2037-04-30 with an active subscription."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu pcre3 publishing records (jammy)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=pcre3&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+            "accessedAt": "2026-12-22"
+          }
+        ],
+        "requiresEntitlement": true,
+        "effectiveTo": "2037-04-30"
+      },
+      {
+        "id": "distro.ubuntu.pcre3.noble-universe-standard",
+        "layer": "distribution",
+        "purl": "pkg:deb/ubuntu/pcre3",
+        "vers": "vers:deb/2:8.39-15|2:8.39-15build1",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "24.04"
+        },
+        "effectiveFrom": "2024-04-25",
+        "conditions": [
+          "pcre3 is in Ubuntu 24.04 Universe. Standard security maintenance does not cover Universe."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu pcre3 publishing records (noble)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=pcre3&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.ubuntu.pcre3.noble-universe-esm-apps",
+        "layer": "managed-service",
+        "purl": "pkg:deb/ubuntu/pcre3",
+        "vers": "vers:deb/2:8.39-15|2:8.39-15build1",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "24.04",
+          "provider": "ubuntu-pro",
+          "plan": "esm-apps"
+        },
+        "effectiveFrom": "2024-04-25",
+        "conditions": [
+          "pcre3 is in Ubuntu 24.04 Universe. Ubuntu Pro esm-apps covers it through 2034-04-25 with an active subscription."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu pcre3 publishing records (noble)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=pcre3&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+            "accessedAt": "2026-12-22"
+          }
+        ],
+        "requiresEntitlement": true,
+        "effectiveTo": "2034-04-25"
+      },
+      {
+        "id": "distro.ubuntu.pcre3.noble-universe-esm-legacy",
+        "layer": "commercial",
+        "purl": "pkg:deb/ubuntu/pcre3",
+        "vers": "vers:deb/2:8.39-15|2:8.39-15build1",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "24.04",
+          "provider": "ubuntu-pro",
+          "plan": "esm-legacy"
+        },
+        "effectiveFrom": "2024-04-25",
+        "conditions": [
+          "pcre3 is in Ubuntu 24.04 Universe. The Ubuntu Pro Legacy add-on covers it through 2039-04-28 with an active subscription."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu pcre3 publishing records (noble)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=pcre3&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+            "accessedAt": "2026-12-22"
+          }
+        ],
+        "requiresEntitlement": true,
+        "effectiveTo": "2039-04-28"
+      },
+      {
+        "id": "distro.ubuntu.redis.jammy-universe-standard",
+        "layer": "distribution",
+        "purl": "pkg:deb/ubuntu/redis",
+        "vers": "vers:deb/5:6.0.15-1|5:6.0.16-1|5:6.0.16-1build1|5:6.0.16-1ubuntu1|5:6.0.16-1ubuntu1.1|5:6.0.16-1ubuntu1.2",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "22.04"
+        },
+        "effectiveFrom": "2022-04-21",
+        "conditions": [
+          "redis is in Ubuntu 22.04 Universe. Standard security maintenance does not cover Universe."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu redis publishing records (jammy)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=redis&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.ubuntu.redis.jammy-universe-esm-apps",
+        "layer": "managed-service",
+        "purl": "pkg:deb/ubuntu/redis",
+        "vers": "vers:deb/5:6.0.15-1|5:6.0.16-1|5:6.0.16-1build1|5:6.0.16-1ubuntu1|5:6.0.16-1ubuntu1.1|5:6.0.16-1ubuntu1.2",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "22.04",
+          "provider": "ubuntu-pro",
+          "plan": "esm-apps"
+        },
+        "effectiveFrom": "2022-04-21",
+        "conditions": [
+          "redis is in Ubuntu 22.04 Universe. Ubuntu Pro esm-apps covers it through 2032-04-21 with an active subscription."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu redis publishing records (jammy)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=redis&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+            "accessedAt": "2026-12-22"
+          }
+        ],
+        "requiresEntitlement": true,
+        "effectiveTo": "2032-04-21"
+      },
+      {
+        "id": "distro.ubuntu.redis.jammy-universe-esm-legacy",
+        "layer": "commercial",
+        "purl": "pkg:deb/ubuntu/redis",
+        "vers": "vers:deb/5:6.0.15-1|5:6.0.16-1|5:6.0.16-1build1|5:6.0.16-1ubuntu1|5:6.0.16-1ubuntu1.1|5:6.0.16-1ubuntu1.2",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "22.04",
+          "provider": "ubuntu-pro",
+          "plan": "esm-legacy"
+        },
+        "effectiveFrom": "2022-04-21",
+        "conditions": [
+          "redis is in Ubuntu 22.04 Universe. The Ubuntu Pro Legacy add-on covers it through 2037-04-30 with an active subscription."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu redis publishing records (jammy)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=redis&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+            "accessedAt": "2026-12-22"
+          }
+        ],
+        "requiresEntitlement": true,
+        "effectiveTo": "2037-04-30"
+      },
+      {
+        "id": "distro.ubuntu.redis.noble-universe-standard",
+        "layer": "distribution",
+        "purl": "pkg:deb/ubuntu/redis",
+        "vers": "vers:deb/5:7.0.12-1|5:7.0.14-1|5:7.0.14-2|5:7.0.15-1|5:7.0.15-1build1|5:7.0.15-1build2|5:7.0.15-1ubuntu0.24.04.1|5:7.0.15-1ubuntu0.24.04.2|5:7.0.15-1ubuntu0.24.04.3|5:7.0.15-1ubuntu0.24.04.4|5:7.0.15-1ubuntu0.24.04.5|5:7.0.15-1ubuntu0.24.04.6",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "24.04"
+        },
+        "effectiveFrom": "2024-04-25",
+        "conditions": [
+          "redis is in Ubuntu 24.04 Universe. Standard security maintenance does not cover Universe."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu redis publishing records (noble)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=redis&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.ubuntu.redis.noble-universe-esm-apps",
+        "layer": "managed-service",
+        "purl": "pkg:deb/ubuntu/redis",
+        "vers": "vers:deb/5:7.0.12-1|5:7.0.14-1|5:7.0.14-2|5:7.0.15-1|5:7.0.15-1build1|5:7.0.15-1build2|5:7.0.15-1ubuntu0.24.04.1|5:7.0.15-1ubuntu0.24.04.2|5:7.0.15-1ubuntu0.24.04.3|5:7.0.15-1ubuntu0.24.04.4|5:7.0.15-1ubuntu0.24.04.5|5:7.0.15-1ubuntu0.24.04.6",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "24.04",
+          "provider": "ubuntu-pro",
+          "plan": "esm-apps"
+        },
+        "effectiveFrom": "2024-04-25",
+        "conditions": [
+          "redis is in Ubuntu 24.04 Universe. Ubuntu Pro esm-apps covers it through 2034-04-25 with an active subscription."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu redis publishing records (noble)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=redis&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+            "accessedAt": "2026-12-22"
+          }
+        ],
+        "requiresEntitlement": true,
+        "effectiveTo": "2034-04-25"
+      },
+      {
+        "id": "distro.ubuntu.redis.noble-universe-esm-legacy",
+        "layer": "commercial",
+        "purl": "pkg:deb/ubuntu/redis",
+        "vers": "vers:deb/5:7.0.12-1|5:7.0.14-1|5:7.0.14-2|5:7.0.15-1|5:7.0.15-1build1|5:7.0.15-1build2|5:7.0.15-1ubuntu0.24.04.1|5:7.0.15-1ubuntu0.24.04.2|5:7.0.15-1ubuntu0.24.04.3|5:7.0.15-1ubuntu0.24.04.4|5:7.0.15-1ubuntu0.24.04.5|5:7.0.15-1ubuntu0.24.04.6",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "24.04",
+          "provider": "ubuntu-pro",
+          "plan": "esm-legacy"
+        },
+        "effectiveFrom": "2024-04-25",
+        "conditions": [
+          "redis is in Ubuntu 24.04 Universe. The Ubuntu Pro Legacy add-on covers it through 2039-04-28 with an active subscription."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu redis publishing records (noble)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=redis&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+            "accessedAt": "2026-12-22"
+          }
+        ],
+        "requiresEntitlement": true,
+        "effectiveTo": "2039-04-28"
+      },
+      {
+        "id": "distro.ubuntu.redis.resolute-universe-standard",
+        "layer": "distribution",
+        "purl": "pkg:deb/ubuntu/redis",
+        "vers": "vers:deb/5:8.0.2-3build1|5:8.0.2-3ubuntu0.25.10.1|5:8.0.5-1|5:8.0.5-1ubuntu0.1",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "26.04"
+        },
+        "effectiveFrom": "2026-04-23",
+        "conditions": [
+          "redis is in Ubuntu 26.04 Universe. Standard security maintenance does not cover Universe."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu redis publishing records (resolute)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=redis&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.ubuntu.redis.resolute-universe-esm-apps",
+        "layer": "managed-service",
+        "purl": "pkg:deb/ubuntu/redis",
+        "vers": "vers:deb/5:8.0.2-3build1|5:8.0.2-3ubuntu0.25.10.1|5:8.0.5-1|5:8.0.5-1ubuntu0.1",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "26.04",
+          "provider": "ubuntu-pro",
+          "plan": "esm-apps"
+        },
+        "effectiveFrom": "2026-04-23",
+        "conditions": [
+          "redis is in Ubuntu 26.04 Universe. Ubuntu Pro esm-apps covers it through 2036-04-23 with an active subscription."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu redis publishing records (resolute)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=redis&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+            "accessedAt": "2026-12-22"
+          }
+        ],
+        "requiresEntitlement": true,
+        "effectiveTo": "2036-04-23"
+      },
+      {
+        "id": "distro.ubuntu.redis.resolute-universe-esm-legacy",
+        "layer": "commercial",
+        "purl": "pkg:deb/ubuntu/redis",
+        "vers": "vers:deb/5:8.0.2-3build1|5:8.0.2-3ubuntu0.25.10.1|5:8.0.5-1|5:8.0.5-1ubuntu0.1",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "26.04",
+          "provider": "ubuntu-pro",
+          "plan": "esm-legacy"
+        },
+        "effectiveFrom": "2026-04-23",
+        "conditions": [
+          "redis is in Ubuntu 26.04 Universe. The Ubuntu Pro Legacy add-on covers it through 2041-04-30 with an active subscription."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Expanded Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu redis publishing records (resolute)",
+            "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=redis&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+            "accessedAt": "2026-12-22"
+          }
+        ],
+        "requiresEntitlement": true,
+        "effectiveTo": "2041-04-30"
       }
     ],
     "fixes": [
