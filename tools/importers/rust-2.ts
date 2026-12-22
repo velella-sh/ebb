@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { isValidStrictSemver } from "../../src/vers/semver.js";
 import { noDeadline, noSuccessor } from "./registry-text.js";
 import { RUSTSEC_COMMIT, RUST_CRATE_CANDIDATES, type RustSecCandidate } from "./rust-candidates.js";
 import { rustSecUnmaintained, rustSecUrl } from "./rustsec.js";
@@ -115,6 +116,10 @@ export function snapshotCargoIndex(name: string, body: string, capturedAt: strin
     }
     if (typeof entry.vers !== "string" || !entry.vers.trim()) {
       incomplete.push(`line ${at + 1} has no version`);
+      continue;
+    }
+    if (!isValidStrictSemver(entry.vers)) {
+      incomplete.push(`line ${at + 1} has an invalid SemVer version ${entry.vers}`);
       continue;
     }
     if (typeof entry.cksum !== "string" || !CARGO_CKSUM.test(entry.cksum)) {

@@ -167,6 +167,7 @@ test("index parsing keeps one record per version, normalizes case and path, and 
     JSON.stringify({ name: "other", vers: "3.0.0", cksum: "b".repeat(64), yanked: false }),
     JSON.stringify({ name: "bytes", vers: "3.0.0", yanked: false }),
     "null",
+    JSON.stringify({ name: "bytes", vers: "1.0.0|*", cksum: "b".repeat(64), yanked: false }),
   ].join("\n");
   const snapshot = snapshotCargoIndex("bytes", body, "2026-12-22");
   assert.deepEqual(
@@ -186,7 +187,8 @@ test("index parsing keeps one record per version, normalizes case and path, and 
   assert.match(snapshot.incomplete.join("\n"), /line 7 does not name bytes/u);
   assert.match(snapshot.incomplete.join("\n"), /line 8 has no SHA-256 checksum/u);
   assert.match(snapshot.incomplete.join("\n"), /line 9 is not an object/u);
-  assert.deepEqual(cargoIndexDocument(body).lines.length, 9);
+  assert.match(snapshot.incomplete.join("\n"), /line 10 has an invalid SemVer version 1\.0\.0\|\*/u);
+  assert.deepEqual(cargoIndexDocument(body).lines.length, 10);
   const mixed = snapshotCargoIndex("Tokio", line("1.0.0", true).replace('"bytes"', '"tokio"'), "2026-12-22");
   assert.equal(mixed.purl, "pkg:cargo/Tokio");
   assert.equal(mixed.records[0]?.name, "tokio");
@@ -238,6 +240,19 @@ test("replaying reversals keeps both transitions, deduplicates repeats and never
     unchanged: 4,
   });
   assert.throws(() => validateCargoYankedSnapshots({ ...file, crate: "" }), /crate is required/u);
+  assert.throws(
+    () =>
+      validateCargoYankedSnapshots({
+        ...file,
+        snapshots: [
+          {
+            ...file.snapshots[0],
+            records: [{ ...file.snapshots[0]!.records[0]!, version: "1.0.0|*" }],
+          },
+        ],
+      }),
+    /version must be SemVer/u,
+  );
 });
 
 test("a missing line or a truncated response does not reverse a prior yank", () => {
