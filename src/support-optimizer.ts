@@ -575,14 +575,12 @@ export function optimizeSupport(options: SupportOptimizerOptions): SupportOptimi
     pin: string | null;
     vers: string | null;
     current: string | null;
-    candidates: Candidate[];
   }[] = [];
   const componentByPurl = new Map<
     string,
     {
       component: SupportOptimizerComponent;
       purl: string;
-      versions: readonly string[];
       domain: Candidate[];
     }
   >();
@@ -693,7 +691,7 @@ export function optimizeSupport(options: SupportOptimizerOptions): SupportOptimi
         continue;
       }
       if (explicitWindows !== undefined) {
-        const raw = explicitWindows[version];
+        const raw = Object.hasOwn(explicitWindows, version) ? explicitWindows[version] : undefined;
         if (raw !== undefined && !Array.isArray(raw)) {
           throw new TypeError(`Component ${purl} windows for ${version} must be an array.`);
         }
@@ -777,7 +775,6 @@ export function optimizeSupport(options: SupportOptimizerOptions): SupportOptimi
     const entry = {
       component,
       purl,
-      versions,
       domain: candidates,
     };
     componentByPurl.set(purl, entry);
@@ -787,7 +784,6 @@ export function optimizeSupport(options: SupportOptimizerOptions): SupportOptimi
       pin: component.pin ?? null,
       vers: component.vers ?? null,
       current: component.current ?? null,
-      candidates,
     });
   }
 

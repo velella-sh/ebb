@@ -1097,6 +1097,24 @@ test("component strings must contain a non-whitespace character", () => {
     /Invalid semver version/u,
   );
   assert.throws(() => optimizeSupport({ ...base, components: [{ ...component, windows: [] as never }] }), TypeError);
+
+  const prototypeKey = optimizeSupport({
+    asOf,
+    minDays: 0,
+    components: [
+      {
+        purl: app,
+        versions: ["constructor"],
+        vers: "vers:lexicographic/*",
+        windows: {},
+      },
+    ],
+    tables: [],
+  });
+  assert.deepEqual(
+    prototypeKey.unknown.map(({ version, reason }) => [version, reason]),
+    [["constructor", "no-support-window"]],
+  );
 });
 
 test("explicit windows reject ends that overflow four-digit UTC days", () => {
