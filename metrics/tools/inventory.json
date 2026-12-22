@@ -1377,6 +1377,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/managed-database-depth.ts",
+      "callers": [
+        "tests/importers/managed-database-depth.test.ts",
+        ".github/workflows/managed-database-depth.yml"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/lambda-consequences.ts",
       "callers": [
         "tests/importers/lambda-consequences.test.ts",

@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-22 · Managed PostgreSQL depth
+
+The [managed PostgreSQL depth contract](https://velella.sh/ebb/spec/managed-database-depth/) adds standard-end, billing and forced-upgrade milestones for RDS, Cloud SQL and Azure, and new RDS minor rules. A `conditional` billing or forced-upgrade milestone now reports `uncertain` instead of asserting its effect. Existing rule IDs are unchanged.
+
 ## 2026-12-22 · Lambda operation blocks
 
 The [Lambda operation blocks contract](https://velella.sh/ebb/spec/lambda-consequences/) adds creation-block and update-block milestones to deprecated Lambda runtime rules. Existing fields and rule IDs are unchanged.

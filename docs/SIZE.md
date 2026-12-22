@@ -111,3 +111,5 @@ The PyPI yanked-release cohort adds 9 lifecycle entries for files withdrawn from
 The Cargo yanked-version cohort adds 5 lifecycle entries for versions withdrawn from the crates.io sparse index, with archived index responses and review trails; three yanked tempfile versions stay unresolved because an existing successor rule recommends tempfile. Generated site data measures 31,763,334 bytes, within the existing 31,900,000-byte budget. The combined Worker measures 646,366 gzip bytes, so its budget rises from 630 KiB to 632 KiB.
 
 The Ubuntu ESM tier cohort adds component-scoped support context claims for `nginx`, `pcre3` and `redis`, each with exact build lists. The combined Worker measures 647,861 gzip bytes, so its budget rises from 632 KiB to 634 KiB.
+
+The managed PostgreSQL depth cohort adds 26 Amazon RDS minor rules and conditional milestones on the managed PostgreSQL rules. The freshly generated gzipped all-rules response measures 666,613 bytes, so `ebb.staticApiBudgets.allGzip` rises from 663,000 to 673,000 bytes (about 1% headroom). The combined Worker measures 653,102 gzip bytes, so its budget rises from 634 KiB to 640 KiB.

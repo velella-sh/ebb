@@ -8566,15 +8566,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 11.22: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -8584,74 +8584,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -8666,6 +8666,39 @@
           "name": "Amazon RDS for PostgreSQL 16",
           "kind": "upgrade",
           "vers": "vers:intdot/>=16|<17"
+        }
+      ],
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2024-02-29",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/11.22/standard-end"
+          }
+        },
+        {
+          "id": "forced-minor-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2024-02-29",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/11.22/forced-minor-upgrade"
+          },
+          "note": "Applies only while an instance still runs this minor version; the upgrade follows this date."
         }
       ]
     },
@@ -8683,15 +8716,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 11: extended support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -8701,74 +8734,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -8780,7 +8813,25 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
-      }
+      },
+      "consequences": [
+        {
+          "id": "extended-end-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2027-03-31",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=11|<12/extended-end-upgrade"
+          },
+          "note": "RDS attempts to upgrade databases that still run the engine after this date."
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.12.22.standard",
@@ -8796,15 +8847,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 12.22: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -8814,74 +8865,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -8896,6 +8947,39 @@
           "name": "Amazon RDS for PostgreSQL 16",
           "kind": "upgrade",
           "vers": "vers:intdot/>=16|<17"
+        }
+      ],
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2025-02-28",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/12.22/standard-end"
+          }
+        },
+        {
+          "id": "forced-minor-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2025-02-28",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/12.22/forced-minor-upgrade"
+          },
+          "note": "Applies only while an instance still runs this minor version; the upgrade follows this date."
         }
       ]
     },
@@ -8913,15 +8997,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 12: extended support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -8931,74 +9015,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -9010,7 +9094,25 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
-      }
+      },
+      "consequences": [
+        {
+          "id": "extended-end-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2028-02-29",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=12|<13/extended-end-upgrade"
+          },
+          "note": "RDS attempts to upgrade databases that still run the engine after this date."
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.13.23.standard",
@@ -9026,15 +9128,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 13.23: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -9044,74 +9146,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -9126,6 +9228,39 @@
           "name": "Amazon RDS for PostgreSQL 16",
           "kind": "upgrade",
           "vers": "vers:intdot/>=16|<17"
+        }
+      ],
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2026-02-28",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/13.23/standard-end"
+          }
+        },
+        {
+          "id": "forced-minor-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2026-02-28",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/13.23/forced-minor-upgrade"
+          },
+          "note": "Applies only while an instance still runs this minor version; the upgrade follows this date."
         }
       ]
     },
@@ -9143,15 +9278,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 13: extended support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -9161,74 +9296,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -9240,7 +9375,25 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
-      }
+      },
+      "consequences": [
+        {
+          "id": "extended-end-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2029-02-28",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=13|<14/extended-end-upgrade"
+          },
+          "note": "RDS attempts to upgrade databases that still run the engine after this date."
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.14.18.standard",
@@ -9256,15 +9409,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 14.18: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -9274,74 +9427,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -9356,6 +9509,39 @@
           "name": "Amazon RDS for PostgreSQL 16",
           "kind": "upgrade",
           "vers": "vers:intdot/>=16|<17"
+        }
+      ],
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2026-10-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/14.18/standard-end"
+          }
+        },
+        {
+          "id": "forced-minor-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2026-10-31",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/14.18/forced-minor-upgrade"
+          },
+          "note": "Applies only while an instance still runs this minor version; the upgrade follows this date."
         }
       ]
     },
@@ -9373,15 +9559,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 14.19: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -9391,74 +9577,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -9473,6 +9659,39 @@
           "name": "Amazon RDS for PostgreSQL 16",
           "kind": "upgrade",
           "vers": "vers:intdot/>=16|<17"
+        }
+      ],
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2026-10-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/14.19/standard-end"
+          }
+        },
+        {
+          "id": "forced-minor-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2026-10-31",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/14.19/forced-minor-upgrade"
+          },
+          "note": "Applies only while an instance still runs this minor version; the upgrade follows this date."
         }
       ]
     },
@@ -9490,15 +9709,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 14.21: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -9508,74 +9727,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -9590,6 +9809,39 @@
           "name": "Amazon RDS for PostgreSQL 16",
           "kind": "upgrade",
           "vers": "vers:intdot/>=16|<17"
+        }
+      ],
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2027-02-28",
+          "datePrecision": "day",
+          "projection": "projected",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/14.21/standard-end"
+          }
+        },
+        {
+          "id": "forced-minor-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2027-02-28",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/14.21/forced-minor-upgrade"
+          },
+          "note": "Applies only while an instance still runs this minor version; the upgrade follows this date."
         }
       ]
     },
@@ -9607,15 +9859,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 14.22: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -9625,74 +9877,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -9707,6 +9959,39 @@
           "name": "Amazon RDS for PostgreSQL 16",
           "kind": "upgrade",
           "vers": "vers:intdot/>=16|<17"
+        }
+      ],
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2027-02-28",
+          "datePrecision": "day",
+          "projection": "projected",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/14.22/standard-end"
+          }
+        },
+        {
+          "id": "forced-minor-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2027-02-28",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/14.22/forced-minor-upgrade"
+          },
+          "note": "Applies only while an instance still runs this minor version; the upgrade follows this date."
         }
       ]
     },
@@ -9724,15 +10009,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 14.23: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -9742,74 +10027,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -9824,6 +10109,39 @@
           "name": "Amazon RDS for PostgreSQL 16",
           "kind": "upgrade",
           "vers": "vers:intdot/>=16|<17"
+        }
+      ],
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2027-02-28",
+          "datePrecision": "day",
+          "projection": "projected",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/14.23/standard-end"
+          }
+        },
+        {
+          "id": "forced-minor-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2027-02-28",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/14.23/forced-minor-upgrade"
+          },
+          "note": "Applies only while an instance still runs this minor version; the upgrade follows this date."
         }
       ]
     },
@@ -9841,15 +10159,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 14.24: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -9859,74 +10177,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -9941,6 +10259,39 @@
           "name": "Amazon RDS for PostgreSQL 16",
           "kind": "upgrade",
           "vers": "vers:intdot/>=16|<17"
+        }
+      ],
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2027-02-28",
+          "datePrecision": "day",
+          "projection": "projected",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/14.24/standard-end"
+          }
+        },
+        {
+          "id": "forced-minor-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2027-02-28",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/14.24/forced-minor-upgrade"
+          },
+          "note": "Applies only while an instance still runs this minor version; the upgrade follows this date."
         }
       ]
     },
@@ -9958,15 +10309,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 14: extended support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -9976,74 +10327,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -10055,7 +10406,25 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
-      }
+      },
+      "consequences": [
+        {
+          "id": "extended-end-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2030-02-28",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=14|<15/extended-end-upgrade"
+          },
+          "note": "RDS attempts to upgrade databases that still run the engine after this date."
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.15.13.standard",
@@ -10071,15 +10440,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 15.13: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -10089,74 +10458,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -10171,6 +10540,39 @@
           "name": "Amazon RDS for PostgreSQL 16",
           "kind": "upgrade",
           "vers": "vers:intdot/>=16|<17"
+        }
+      ],
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2026-10-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/15.13/standard-end"
+          }
+        },
+        {
+          "id": "forced-minor-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2026-10-31",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/15.13/forced-minor-upgrade"
+          },
+          "note": "Applies only while an instance still runs this minor version; the upgrade follows this date."
         }
       ]
     },
@@ -10188,15 +10590,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 15.14: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -10206,74 +10608,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -10288,6 +10690,39 @@
           "name": "Amazon RDS for PostgreSQL 16",
           "kind": "upgrade",
           "vers": "vers:intdot/>=16|<17"
+        }
+      ],
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2026-10-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/15.14/standard-end"
+          }
+        },
+        {
+          "id": "forced-minor-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2026-10-31",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/15.14/forced-minor-upgrade"
+          },
+          "note": "Applies only while an instance still runs this minor version; the upgrade follows this date."
         }
       ]
     },
@@ -10305,15 +10740,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 16.10: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -10323,74 +10758,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -10405,6 +10840,39 @@
           "name": "Amazon RDS for PostgreSQL 17",
           "kind": "upgrade",
           "vers": "vers:intdot/>=17|<18"
+        }
+      ],
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2026-10-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/16.10/standard-end"
+          }
+        },
+        {
+          "id": "forced-minor-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2026-10-31",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/16.10/forced-minor-upgrade"
+          },
+          "note": "Applies only while an instance still runs this minor version; the upgrade follows this date."
         }
       ]
     },
@@ -10422,15 +10890,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 16.9: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -10440,74 +10908,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -10522,6 +10990,39 @@
           "name": "Amazon RDS for PostgreSQL 17",
           "kind": "upgrade",
           "vers": "vers:intdot/>=17|<18"
+        }
+      ],
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2026-10-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/16.9/standard-end"
+          }
+        },
+        {
+          "id": "forced-minor-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2026-10-31",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/16.9/forced-minor-upgrade"
+          },
+          "note": "Applies only while an instance still runs this minor version; the upgrade follows this date."
         }
       ]
     },
@@ -10539,15 +11040,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 16: extended support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -10557,74 +11058,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -10636,7 +11137,25 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
-      }
+      },
+      "consequences": [
+        {
+          "id": "extended-end-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2032-02-29",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=16|<17/extended-end-upgrade"
+          },
+          "note": "RDS attempts to upgrade databases that still run the engine after this date."
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.16.standard",
@@ -10653,15 +11172,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 16: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-21",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-21",
-        "reviewer": "ebb-gates@33",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -10669,86 +11188,80 @@
         "importer": "managed-aws-database",
         "checks": [
           {
-            "tool": "ebb-precision@1",
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-21"
-          },
-          {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-21",
+            "at": "2026-12-22",
             "tool": "ebb-gates-authority@15"
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
@@ -10761,7 +11274,56 @@
           "vers": "vers:intdot/>=17|<18"
         }
       ],
-      "confidenceNote": "Independent precision audit disagreed. Queued for reverification."
+      "confidenceNote": "Independent precision audit disagreed. Queued for reverification.",
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2029-02-28",
+          "datePrecision": "day",
+          "projection": "projected",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=16|<17/standard-end"
+          }
+        },
+        {
+          "id": "extended-billing",
+          "event": "billing",
+          "operation": "none",
+          "scope": "account",
+          "date": "2029-03-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=16|<17/extended-billing"
+          },
+          "note": "Charged only while an instance enrolled in RDS Extended Support runs this major version."
+        },
+        {
+          "id": "forced-major-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2029-02-28",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=16|<17/forced-major-upgrade"
+          },
+          "note": "Scheduled only when RDS Extended Support enrollment is disabled."
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.17.5.standard",
@@ -10777,15 +11339,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 17.5: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -10795,74 +11357,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -10877,6 +11439,39 @@
           "name": "Amazon RDS for PostgreSQL 18",
           "kind": "upgrade",
           "vers": "vers:intdot/>=18|<19"
+        }
+      ],
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2026-10-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/17.5/standard-end"
+          }
+        },
+        {
+          "id": "forced-minor-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2026-10-31",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/17.5/forced-minor-upgrade"
+          },
+          "note": "Applies only while an instance still runs this minor version; the upgrade follows this date."
         }
       ]
     },
@@ -10894,15 +11489,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 17.6: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -10912,74 +11507,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -10994,6 +11589,39 @@
           "name": "Amazon RDS for PostgreSQL 18",
           "kind": "upgrade",
           "vers": "vers:intdot/>=18|<19"
+        }
+      ],
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2026-10-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/17.6/standard-end"
+          }
+        },
+        {
+          "id": "forced-minor-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2026-10-31",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/17.6/forced-minor-upgrade"
+          },
+          "note": "Applies only while an instance still runs this minor version; the upgrade follows this date."
         }
       ]
     },
@@ -11011,15 +11639,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 17: extended support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -11029,74 +11657,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -11108,7 +11736,25 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
-      }
+      },
+      "consequences": [
+        {
+          "id": "extended-end-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2033-02-28",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=17|<18/extended-end-upgrade"
+          },
+          "note": "RDS attempts to upgrade databases that still run the engine after this date."
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.17.standard",
@@ -11125,15 +11771,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 17: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-21",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-21",
-        "reviewer": "ebb-gates@33",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -11141,86 +11787,80 @@
         "importer": "managed-aws-database",
         "checks": [
           {
-            "tool": "ebb-precision@1",
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-21"
-          },
-          {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-21",
+            "at": "2026-12-22",
             "tool": "ebb-gates-authority@15"
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
@@ -11233,7 +11873,56 @@
           "vers": "vers:intdot/>=18|<19"
         }
       ],
-      "confidenceNote": "Independent precision audit disagreed. Queued for reverification."
+      "confidenceNote": "Independent precision audit disagreed. Queued for reverification.",
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2030-02-28",
+          "datePrecision": "day",
+          "projection": "projected",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=17|<18/standard-end"
+          }
+        },
+        {
+          "id": "extended-billing",
+          "event": "billing",
+          "operation": "none",
+          "scope": "account",
+          "date": "2030-03-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=17|<18/extended-billing"
+          },
+          "note": "Charged only while an instance enrolled in RDS Extended Support runs this major version."
+        },
+        {
+          "id": "forced-major-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2030-02-28",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=17|<18/forced-major-upgrade"
+          },
+          "note": "Scheduled only when RDS Extended Support enrollment is disabled."
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.18.extended",
@@ -11249,15 +11938,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 18: extended support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -11267,74 +11956,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -11346,7 +12035,25 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
-      }
+      },
+      "consequences": [
+        {
+          "id": "extended-end-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2034-02-28",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=18|<19/extended-end-upgrade"
+          },
+          "note": "RDS attempts to upgrade databases that still run the engine after this date."
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.18.standard",
@@ -11362,15 +12069,15 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 18: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-21",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-21",
-        "reviewer": "ebb-gates@33",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -11378,86 +12085,80 @@
         "importer": "managed-aws-database",
         "checks": [
           {
-            "tool": "ebb-precision@1",
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-21"
-          },
-          {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-21",
+            "at": "2026-12-22",
             "tool": "ebb-gates-authority@15"
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
@@ -11466,7 +12167,56 @@
         "reason": "vendor-names-none",
         "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
       },
-      "confidenceNote": "Independent precision audit disagreed. Queued for reverification."
+      "confidenceNote": "Independent precision audit disagreed. Queued for reverification.",
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2031-02-28",
+          "datePrecision": "day",
+          "projection": "projected",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=18|<19/standard-end"
+          }
+        },
+        {
+          "id": "extended-billing",
+          "event": "billing",
+          "operation": "none",
+          "scope": "account",
+          "date": "2031-03-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=18|<19/extended-billing"
+          },
+          "note": "Charged only while an instance enrolled in RDS Extended Support runs this major version."
+        },
+        {
+          "id": "forced-major-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2031-02-28",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=18|<19/forced-major-upgrade"
+          },
+          "note": "Scheduled only when RDS Extended Support enrollment is disabled."
+        }
+      ]
     },
     {
       "id": "database.managed.azure-database-mysql.5.7.0.extended",
@@ -11946,22 +12696,22 @@
         {
           "title": "Azure Database for PostgreSQL flexible server calendar, 11: standard support",
           "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/8fbcbac0e11d77d9b30a71a1d2bc9ade452e827bc049206290c4eb015f00df7c.snapshot"
         },
         {
           "title": "Azure Database for PostgreSQL flexible server calendar, 11: standard support",
           "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20260731141722/https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
           "archivedAt": "2026-07-31"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -11971,74 +12721,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -12049,6 +12799,39 @@
           "name": "Azure Database for PostgreSQL flexible server 16",
           "kind": "upgrade",
           "vers": "vers:semver/>=16.0.0|<17.0.0"
+        }
+      ],
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2026-07-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
+            "accessedAt": "2026-12-22",
+            "pointer": "/azure-database-postgresql/vers:semver/>=11.0.0|<12.0.0/standard-end"
+          }
+        },
+        {
+          "id": "extended-billing",
+          "event": "billing",
+          "operation": "none",
+          "scope": "account",
+          "date": "2026-09-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
+            "accessedAt": "2026-12-22",
+            "pointer": "/azure-database-postgresql/vers:semver/>=11.0.0|<12.0.0/extended-billing"
+          },
+          "note": "Charged only while a running server stays on this version; enrollment is automatic."
         }
       ]
     },
@@ -12180,22 +12963,22 @@
         {
           "title": "Azure Database for PostgreSQL flexible server calendar, 12: standard support",
           "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/8fbcbac0e11d77d9b30a71a1d2bc9ade452e827bc049206290c4eb015f00df7c.snapshot"
         },
         {
           "title": "Azure Database for PostgreSQL flexible server calendar, 12: standard support",
           "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20260731141722/https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
           "archivedAt": "2026-07-31"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -12205,74 +12988,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -12283,6 +13066,39 @@
           "name": "Azure Database for PostgreSQL flexible server 16",
           "kind": "upgrade",
           "vers": "vers:semver/>=16.0.0|<17.0.0"
+        }
+      ],
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2026-07-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
+            "accessedAt": "2026-12-22",
+            "pointer": "/azure-database-postgresql/vers:semver/>=12.0.0|<13.0.0/standard-end"
+          }
+        },
+        {
+          "id": "extended-billing",
+          "event": "billing",
+          "operation": "none",
+          "scope": "account",
+          "date": "2026-09-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
+            "accessedAt": "2026-12-22",
+            "pointer": "/azure-database-postgresql/vers:semver/>=12.0.0|<13.0.0/extended-billing"
+          },
+          "note": "Charged only while a running server stays on this version; enrollment is automatic."
         }
       ]
     },
@@ -12414,22 +13230,22 @@
         {
           "title": "Azure Database for PostgreSQL flexible server calendar, 13: standard support",
           "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/8fbcbac0e11d77d9b30a71a1d2bc9ade452e827bc049206290c4eb015f00df7c.snapshot"
         },
         {
           "title": "Azure Database for PostgreSQL flexible server calendar, 13: standard support",
           "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20260731141722/https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
           "archivedAt": "2026-07-31"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "gemini-agent"
         ],
@@ -12439,74 +13255,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -12517,6 +13333,39 @@
           "name": "Azure Database for PostgreSQL flexible server 16",
           "kind": "upgrade",
           "vers": "vers:semver/>=16.0.0|<17.0.0"
+        }
+      ],
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2026-07-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
+            "accessedAt": "2026-12-22",
+            "pointer": "/azure-database-postgresql/vers:semver/>=13.0.0|<14.0.0/standard-end"
+          }
+        },
+        {
+          "id": "extended-billing",
+          "event": "billing",
+          "operation": "none",
+          "scope": "account",
+          "date": "2026-09-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
+            "accessedAt": "2026-12-22",
+            "pointer": "/azure-database-postgresql/vers:semver/>=13.0.0|<14.0.0/extended-billing"
+          },
+          "note": "Charged only while a running server stays on this version; enrollment is automatic."
         }
       ]
     },

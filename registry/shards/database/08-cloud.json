@@ -9974,15 +9974,15 @@
         {
           "title": "Cloud SQL for PostgreSQL calendar, 10: deprecation",
           "url": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "accessedAt": "2026-12-20",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/9b41fef6476d174f80ff45ffe06f459532b69e0f081ca281e9f3a96017d0525e.snapshot",
           "archivedAt": "2026-12-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-20",
-        "reviewedAt": "2026-12-20",
-        "reviewer": "ebb-gates@29",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "ebb-importer"
         ],
@@ -9992,73 +9992,73 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-20",
+            "at": "2026-12-22",
             "tool": "ebb-gates-authority@15"
           }
         ]
@@ -10076,7 +10076,56 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The provider publishes the lifecycle of its managed service."
-      }
+      },
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2025-02-01",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=10.0.0|<11.0.0/standard-end"
+          }
+        },
+        {
+          "id": "extended-billing",
+          "event": "billing",
+          "operation": "none",
+          "scope": "account",
+          "date": "2025-05-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=10.0.0|<11.0.0/extended-billing"
+          },
+          "note": "Charged only while an instance runs this major version in extended support."
+        },
+        {
+          "id": "forced-major-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2028-02-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/extended-support",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=10.0.0|<11.0.0/forced-major-upgrade"
+          },
+          "note": "Applies only to instances still on this major version, during regular maintenance."
+        }
+      ]
     },
     {
       "id": "database.managed.google-cloud-sql-postgresql.11.0.0.deprecated",
@@ -10092,15 +10141,15 @@
         {
           "title": "Cloud SQL for PostgreSQL calendar, 11: deprecation",
           "url": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "accessedAt": "2026-12-20",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/9b41fef6476d174f80ff45ffe06f459532b69e0f081ca281e9f3a96017d0525e.snapshot",
           "archivedAt": "2026-12-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-20",
-        "reviewedAt": "2026-12-20",
-        "reviewer": "ebb-gates@29",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "ebb-importer"
         ],
@@ -10110,73 +10159,73 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-20",
+            "at": "2026-12-22",
             "tool": "ebb-gates-authority@15"
           }
         ]
@@ -10194,7 +10243,56 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The provider publishes the lifecycle of its managed service."
-      }
+      },
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2025-02-01",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=11.0.0|<12.0.0/standard-end"
+          }
+        },
+        {
+          "id": "extended-billing",
+          "event": "billing",
+          "operation": "none",
+          "scope": "account",
+          "date": "2025-05-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=11.0.0|<12.0.0/extended-billing"
+          },
+          "note": "Charged only while an instance runs this major version in extended support."
+        },
+        {
+          "id": "forced-major-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2028-02-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/extended-support",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=11.0.0|<12.0.0/forced-major-upgrade"
+          },
+          "note": "Applies only to instances still on this major version, during regular maintenance."
+        }
+      ]
     },
     {
       "id": "database.managed.google-cloud-sql-postgresql.12.0.0.deprecated",
@@ -10210,15 +10308,15 @@
         {
           "title": "Cloud SQL for PostgreSQL calendar, 12: deprecation",
           "url": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "accessedAt": "2026-12-20",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/9b41fef6476d174f80ff45ffe06f459532b69e0f081ca281e9f3a96017d0525e.snapshot",
           "archivedAt": "2026-12-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-20",
-        "reviewedAt": "2026-12-20",
-        "reviewer": "ebb-gates@29",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "ebb-importer"
         ],
@@ -10228,73 +10326,73 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-20",
+            "at": "2026-12-22",
             "tool": "ebb-gates-authority@15"
           }
         ]
@@ -10312,7 +10410,56 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The provider publishes the lifecycle of its managed service."
-      }
+      },
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2025-02-01",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=12.0.0|<13.0.0/standard-end"
+          }
+        },
+        {
+          "id": "extended-billing",
+          "event": "billing",
+          "operation": "none",
+          "scope": "account",
+          "date": "2025-05-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=12.0.0|<13.0.0/extended-billing"
+          },
+          "note": "Charged only while an instance runs this major version in extended support."
+        },
+        {
+          "id": "forced-major-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2028-02-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/extended-support",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=12.0.0|<13.0.0/forced-major-upgrade"
+          },
+          "note": "Applies only to instances still on this major version, during regular maintenance."
+        }
+      ]
     },
     {
       "id": "database.managed.google-cloud-sql-postgresql.13.0.0.deprecated",
@@ -10328,15 +10475,15 @@
         {
           "title": "Cloud SQL for PostgreSQL calendar, 13: deprecation",
           "url": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "accessedAt": "2026-12-20",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/9b41fef6476d174f80ff45ffe06f459532b69e0f081ca281e9f3a96017d0525e.snapshot",
           "archivedAt": "2026-12-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-20",
-        "reviewedAt": "2026-12-20",
-        "reviewer": "ebb-gates@29",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "ebb-importer"
         ],
@@ -10346,73 +10493,73 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-20",
+            "at": "2026-12-22",
             "tool": "ebb-gates-authority@15"
           }
         ]
@@ -10430,7 +10577,56 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The provider publishes the lifecycle of its managed service."
-      }
+      },
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2026-02-01",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=13.0.0|<14.0.0/standard-end"
+          }
+        },
+        {
+          "id": "extended-billing",
+          "event": "billing",
+          "operation": "none",
+          "scope": "account",
+          "date": "2026-02-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/extended-support",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=13.0.0|<14.0.0/extended-billing"
+          },
+          "note": "Charged only while an instance runs this major version in extended support."
+        },
+        {
+          "id": "forced-major-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2029-02-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/extended-support",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=13.0.0|<14.0.0/forced-major-upgrade"
+          },
+          "note": "Applies only to instances still on this major version, during regular maintenance."
+        }
+      ]
     },
     {
       "id": "database.managed.google-cloud-sql-postgresql.15.0.0.deprecated",
@@ -10446,15 +10642,15 @@
         {
           "title": "Cloud SQL for PostgreSQL calendar, 15: deprecation",
           "url": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "accessedAt": "2026-12-20",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/9b41fef6476d174f80ff45ffe06f459532b69e0f081ca281e9f3a96017d0525e.snapshot",
           "archivedAt": "2026-12-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-20",
-        "reviewedAt": "2026-12-20",
-        "reviewer": "ebb-gates@29",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "ebb-importer"
         ],
@@ -10464,73 +10660,73 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-20",
+            "at": "2026-12-22",
             "tool": "ebb-gates-authority@15"
           }
         ]
@@ -10548,7 +10744,56 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The provider publishes the lifecycle of its managed service."
-      }
+      },
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2028-02-01",
+          "datePrecision": "day",
+          "projection": "projected",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=15.0.0|<16.0.0/standard-end"
+          }
+        },
+        {
+          "id": "extended-billing",
+          "event": "billing",
+          "operation": "none",
+          "scope": "account",
+          "date": "2028-02-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/extended-support",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=15.0.0|<16.0.0/extended-billing"
+          },
+          "note": "Charged only while an instance runs this major version in extended support."
+        },
+        {
+          "id": "forced-major-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2031-02-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/extended-support",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=15.0.0|<16.0.0/forced-major-upgrade"
+          },
+          "note": "Applies only to instances still on this major version, during regular maintenance."
+        }
+      ]
     },
     {
       "id": "database.managed.google-cloud-sql-postgresql.16.0.0.deprecated",
@@ -10564,15 +10809,15 @@
         {
           "title": "Cloud SQL for PostgreSQL calendar, 16: deprecation",
           "url": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "accessedAt": "2026-12-20",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/9b41fef6476d174f80ff45ffe06f459532b69e0f081ca281e9f3a96017d0525e.snapshot",
           "archivedAt": "2026-12-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-20",
-        "reviewedAt": "2026-12-20",
-        "reviewer": "ebb-gates@29",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "ebb-importer"
         ],
@@ -10582,73 +10827,73 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-20",
+            "at": "2026-12-22",
             "tool": "ebb-gates-authority@15"
           }
         ]
@@ -10666,7 +10911,56 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The provider publishes the lifecycle of its managed service."
-      }
+      },
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2029-02-01",
+          "datePrecision": "day",
+          "projection": "projected",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=16.0.0|<17.0.0/standard-end"
+          }
+        },
+        {
+          "id": "extended-billing",
+          "event": "billing",
+          "operation": "none",
+          "scope": "account",
+          "date": "2029-02-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/extended-support",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=16.0.0|<17.0.0/extended-billing"
+          },
+          "note": "Charged only while an instance runs this major version in extended support."
+        },
+        {
+          "id": "forced-major-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2032-02-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/extended-support",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=16.0.0|<17.0.0/forced-major-upgrade"
+          },
+          "note": "Applies only to instances still on this major version, during regular maintenance."
+        }
+      ]
     },
     {
       "id": "database.managed.google-cloud-sql-postgresql.17.0.0.deprecated",
@@ -10682,15 +10976,15 @@
         {
           "title": "Cloud SQL for PostgreSQL calendar, 17: deprecation",
           "url": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "accessedAt": "2026-12-20",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/9b41fef6476d174f80ff45ffe06f459532b69e0f081ca281e9f3a96017d0525e.snapshot",
           "archivedAt": "2026-12-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-20",
-        "reviewedAt": "2026-12-20",
-        "reviewer": "ebb-gates@29",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "ebb-importer"
         ],
@@ -10700,73 +10994,73 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-20",
+            "at": "2026-12-22",
             "tool": "ebb-gates-authority@15"
           }
         ]
@@ -10784,7 +11078,56 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The provider publishes the lifecycle of its managed service."
-      }
+      },
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2030-02-01",
+          "datePrecision": "day",
+          "projection": "projected",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=17.0.0|<18.0.0/standard-end"
+          }
+        },
+        {
+          "id": "extended-billing",
+          "event": "billing",
+          "operation": "none",
+          "scope": "account",
+          "date": "2030-02-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/extended-support",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=17.0.0|<18.0.0/extended-billing"
+          },
+          "note": "Charged only while an instance runs this major version in extended support."
+        },
+        {
+          "id": "forced-major-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2033-02-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/extended-support",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=17.0.0|<18.0.0/forced-major-upgrade"
+          },
+          "note": "Applies only to instances still on this major version, during regular maintenance."
+        }
+      ]
     },
     {
       "id": "database.managed.google-cloud-sql-postgresql.9.6.0.deprecated",
@@ -10800,15 +11143,15 @@
         {
           "title": "Cloud SQL for PostgreSQL calendar, 9.6: deprecation",
           "url": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "accessedAt": "2026-12-20",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/9b41fef6476d174f80ff45ffe06f459532b69e0f081ca281e9f3a96017d0525e.snapshot",
           "archivedAt": "2026-12-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-20",
-        "reviewedAt": "2026-12-20",
-        "reviewer": "ebb-gates@29",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "ebb-importer"
         ],
@@ -10818,73 +11161,73 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-20",
-            "tool": "ebb-gates@29"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-20",
+            "at": "2026-12-22",
             "tool": "ebb-gates-authority@15"
           }
         ]
@@ -10902,7 +11245,56 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The provider publishes the lifecycle of its managed service."
-      }
+      },
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2025-02-01",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=9.6.0|<9.7.0/standard-end"
+          }
+        },
+        {
+          "id": "extended-billing",
+          "event": "billing",
+          "operation": "none",
+          "scope": "account",
+          "date": "2025-05-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=9.6.0|<9.7.0/extended-billing"
+          },
+          "note": "Charged only while an instance runs this major version in extended support."
+        },
+        {
+          "id": "forced-major-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2028-02-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/extended-support",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=9.6.0|<9.7.0/forced-major-upgrade"
+          },
+          "note": "Applies only to instances still on this major version, during regular maintenance."
+        }
+      ]
     },
     {
       "id": "database.managed.heroku-postgres.13.end-of-life",

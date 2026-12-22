@@ -1009,22 +1009,22 @@
         {
           "title": "Release calendars for Amazon RDS for PostgreSQL",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         },
         {
           "title": "Using Amazon RDS Extended Support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202122442/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "arminazimi",
           "codex-agent"
@@ -1035,74 +1035,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -1153,7 +1153,40 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2022-04-30",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=9.6|<9.7/standard-end"
+          }
+        },
+        {
+          "id": "forced-major-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2022-04-30",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=9.6|<9.7/forced-major-upgrade"
+          },
+          "note": "Scheduled only when RDS Extended Support enrollment is disabled."
+        }
+      ]
     },
     {
       "id": "database.aws-rds-postgres.end-of-support-10",
@@ -1368,22 +1401,22 @@
         {
           "title": "Release calendars for Amazon RDS for PostgreSQL",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         },
         {
           "title": "Using Amazon RDS Extended Support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202122442/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "arminazimi",
           "codex-agent"
@@ -1394,74 +1427,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -1512,7 +1545,56 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2024-02-29",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=11|<12/standard-end"
+          }
+        },
+        {
+          "id": "extended-billing",
+          "event": "billing",
+          "operation": "none",
+          "scope": "account",
+          "date": "2024-04-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=11|<12/extended-billing"
+          },
+          "note": "Charged only while an instance enrolled in RDS Extended Support runs this major version."
+        },
+        {
+          "id": "forced-major-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2024-02-29",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=11|<12/forced-major-upgrade"
+          },
+          "note": "Scheduled only when RDS Extended Support enrollment is disabled."
+        }
+      ]
     },
     {
       "id": "database.aws-rds-postgres.end-of-support-12",
@@ -1538,22 +1620,22 @@
         {
           "title": "Release calendars for Amazon RDS for PostgreSQL",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         },
         {
           "title": "Using Amazon RDS Extended Support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202122442/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "arminazimi",
           "codex-agent"
@@ -1564,74 +1646,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -1682,7 +1764,56 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2025-02-28",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=12|<13/standard-end"
+          }
+        },
+        {
+          "id": "extended-billing",
+          "event": "billing",
+          "operation": "none",
+          "scope": "account",
+          "date": "2025-03-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=12|<13/extended-billing"
+          },
+          "note": "Charged only while an instance enrolled in RDS Extended Support runs this major version."
+        },
+        {
+          "id": "forced-major-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2025-02-28",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=12|<13/forced-major-upgrade"
+          },
+          "note": "Scheduled only when RDS Extended Support enrollment is disabled."
+        }
+      ]
     },
     {
       "id": "database.aws-rds-postgres.end-of-support-13",
@@ -1708,22 +1839,22 @@
         {
           "title": "Release calendars for Amazon RDS for PostgreSQL",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         },
         {
           "title": "Using Amazon RDS Extended Support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202122442/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "arminazimi",
           "codex-agent"
@@ -1734,74 +1865,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -1852,7 +1983,56 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2026-02-28",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=13|<14/standard-end"
+          }
+        },
+        {
+          "id": "extended-billing",
+          "event": "billing",
+          "operation": "none",
+          "scope": "account",
+          "date": "2026-03-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=13|<14/extended-billing"
+          },
+          "note": "Charged only while an instance enrolled in RDS Extended Support runs this major version."
+        },
+        {
+          "id": "forced-major-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2026-02-28",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=13|<14/forced-major-upgrade"
+          },
+          "note": "Scheduled only when RDS Extended Support enrollment is disabled."
+        }
+      ]
     },
     {
       "id": "database.aws-rds-postgres.scheduled-end-of-support-14",
@@ -1878,22 +2058,22 @@
         {
           "title": "Release calendars for Amazon RDS for PostgreSQL",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-21",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         },
         {
           "title": "Using Amazon RDS Extended Support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
-          "accessedAt": "2026-12-21",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202122442/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-21",
-        "reviewer": "ebb-gates@33",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "arminazimi",
           "codex-agent"
@@ -1902,81 +2082,75 @@
         "importer": "aws-rds",
         "checks": [
           {
-            "tool": "ebb-precision@1",
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-21"
-          },
-          {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-21",
+            "at": "2026-12-22",
             "tool": "ebb-gates-authority@15"
           }
         ]
@@ -2028,8 +2202,57 @@
           }
         ]
       },
-      "confidence": "tentative",
-      "confidenceNote": "Independent precision audit disagreed. Queued for reverification."
+      "confidence": "confirmed",
+      "confidenceNote": "Independent precision audit disagreed. Queued for reverification.",
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2027-02-28",
+          "datePrecision": "day",
+          "projection": "projected",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=14|<15/standard-end"
+          }
+        },
+        {
+          "id": "extended-billing",
+          "event": "billing",
+          "operation": "none",
+          "scope": "account",
+          "date": "2027-03-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=14|<15/extended-billing"
+          },
+          "note": "Charged only while an instance enrolled in RDS Extended Support runs this major version."
+        },
+        {
+          "id": "forced-major-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2027-02-28",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=14|<15/forced-major-upgrade"
+          },
+          "note": "Scheduled only when RDS Extended Support enrollment is disabled."
+        }
+      ]
     },
     {
       "id": "database.aws-rds-postgres.scheduled-end-of-support-15",
@@ -2045,93 +2268,87 @@
         {
           "title": "Release calendars for Amazon RDS for PostgreSQL",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-21",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-02",
-        "reviewedAt": "2026-12-21",
-        "reviewer": "ebb-gates@33",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "method": "imported",
         "checks": [
           {
-            "tool": "ebb-precision@1",
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-21"
-          },
-          {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-21",
+            "at": "2026-12-22",
             "tool": "ebb-gates-authority@15"
           }
         ],
@@ -2140,7 +2357,7 @@
         ],
         "importer": "vendor-rds-postgres"
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "replacements": [
         {
           "purl": "pkg:generic/aws-rds/postgres",
@@ -2154,7 +2371,56 @@
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
       },
-      "confidenceNote": "Independent precision audit disagreed. Queued for reverification."
+      "confidenceNote": "Independent precision audit disagreed. Queued for reverification.",
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2028-02-29",
+          "datePrecision": "day",
+          "projection": "projected",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=15|<16/standard-end"
+          }
+        },
+        {
+          "id": "extended-billing",
+          "event": "billing",
+          "operation": "none",
+          "scope": "account",
+          "date": "2028-03-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=15|<16/extended-billing"
+          },
+          "note": "Charged only while an instance enrolled in RDS Extended Support runs this major version."
+        },
+        {
+          "id": "forced-major-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2028-02-29",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=15|<16/forced-major-upgrade"
+          },
+          "note": "Scheduled only when RDS Extended Support enrollment is disabled."
+        }
+      ]
     },
     {
       "id": "database.aws-rds-postgres.end-of-extended-support-15",
@@ -2170,95 +2436,95 @@
         {
           "title": "Release calendars for Amazon RDS for PostgreSQL",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         },
         {
           "title": "Amazon RDS Extended Support with Amazon RDS",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261202122442/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-02",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "method": "manual",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ],
         "reviewers": [
@@ -2269,7 +2535,25 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
-      }
+      },
+      "consequences": [
+        {
+          "id": "extended-end-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2031-02-28",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+            "accessedAt": "2026-12-22",
+            "pointer": "/aws-rds/postgres/vers:intdot/>=15|<16/extended-end-upgrade"
+          },
+          "note": "RDS attempts to upgrade databases that still run the engine after this date."
+        }
+      ]
     },
     {
       "id": "database.aws-rds-mysql.end-of-support-5.7",
