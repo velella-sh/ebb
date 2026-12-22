@@ -411,40 +411,7 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support page documents this; no second independent official document was found."
-      },
-      "consequences": [
-        {
-          "id": "standard-end",
-          "event": "maintenance-end",
-          "operation": "use",
-          "scope": "resource",
-          "date": "2027-01-31",
-          "datePrecision": "day",
-          "projection": "projected",
-          "source": {
-            "title": "Provider PostgreSQL lifecycle documentation",
-            "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
-            "accessedAt": "2026-12-22",
-            "pointer": "/azure-database-postgresql/vers:semver/>=14.0.0|<15.0.0/standard-end"
-          }
-        },
-        {
-          "id": "extended-billing",
-          "event": "billing",
-          "operation": "none",
-          "scope": "account",
-          "date": "2027-02-01",
-          "datePrecision": "day",
-          "projection": "conditional",
-          "source": {
-            "title": "Provider PostgreSQL lifecycle documentation",
-            "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
-            "accessedAt": "2026-12-22",
-            "pointer": "/azure-database-postgresql/vers:semver/>=14.0.0|<15.0.0/extended-billing"
-          },
-          "note": "Charged only while a running server stays on this version; enrollment is automatic."
-        }
-      ]
+      }
     },
     {
       "id": "database.azure-postgresql-14-extended",
@@ -852,56 +819,7 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support page documents this; no second independent official document was found."
-      },
-      "consequences": [
-        {
-          "id": "standard-end",
-          "event": "maintenance-end",
-          "operation": "use",
-          "scope": "resource",
-          "date": "2027-02-01",
-          "datePrecision": "day",
-          "projection": "projected",
-          "source": {
-            "title": "Provider PostgreSQL lifecycle documentation",
-            "url": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
-            "accessedAt": "2026-12-22",
-            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=14.0.0|<15.0.0/standard-end"
-          }
-        },
-        {
-          "id": "extended-billing",
-          "event": "billing",
-          "operation": "none",
-          "scope": "account",
-          "date": "2027-02-01",
-          "datePrecision": "day",
-          "projection": "conditional",
-          "source": {
-            "title": "Provider PostgreSQL lifecycle documentation",
-            "url": "https://docs.cloud.google.com/sql/docs/postgres/extended-support",
-            "accessedAt": "2026-12-22",
-            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=14.0.0|<15.0.0/extended-billing"
-          },
-          "note": "Charged only while an instance runs this major version in extended support."
-        },
-        {
-          "id": "forced-major-upgrade",
-          "event": "forced-upgrade",
-          "operation": "update",
-          "scope": "resource",
-          "date": "2030-02-01",
-          "datePrecision": "day",
-          "projection": "conditional",
-          "source": {
-            "title": "Provider PostgreSQL lifecycle documentation",
-            "url": "https://docs.cloud.google.com/sql/docs/postgres/extended-support",
-            "accessedAt": "2026-12-22",
-            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=14.0.0|<15.0.0/forced-major-upgrade"
-          },
-          "note": "Applies only to instances still on this major version, during regular maintenance."
-        }
-      ]
+      }
     }
   ]
 }

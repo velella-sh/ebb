@@ -23,6 +23,14 @@
     {
       "scope": "Azure minor versions",
       "reason": "Azure upgrades minors during maintenance and publishes no minor date."
+    },
+    {
+      "scope": "database.azure-postgresql-14-standard",
+      "reason": "The rule does not pass the evidence gates, so no milestone is added."
+    },
+    {
+      "scope": "database.cloud-sql-postgresql-14-deprecation",
+      "reason": "The rule does not pass the evidence gates, so no milestone is added."
     }
   ],
   "inputs": [
@@ -65,5 +73,5 @@
       "pointer": "tables and policy text"
     }
   ],
-  "digest": "2be5be1e3a814430ade31d1da577fa530d6f7a63d5b64f818fa9066934e94532"
+  "digest": "8628c1769440b7b5584f4e1620870b5385d7514141998b06461d3c0cbf91a435"
 }

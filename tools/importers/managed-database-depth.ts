@@ -279,7 +279,9 @@ export function applyFacts(registry: RegistryV2, { facts, accessedAt }: Awaited<
   const planned = new Map<string, Milestone[]>();
   for (const fact of facts) {
     if (!fact.deadline || !fact.milestones.length) continue;
-    for (const { id } of rulesFor(registry.rules, fact)) planned.set(id, fact.milestones);
+    // Only rules that already passed the evidence gates are amended; the others stay as recorded.
+    for (const { id, provenance } of rulesFor(registry.rules, fact))
+      if (provenance.reviewer?.startsWith("ebb-gates@")) planned.set(id, fact.milestones);
   }
   const changed: string[] = [];
   const rules = registry.rules.map((rule): RegistryV2Rule => {
