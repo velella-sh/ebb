@@ -1,0 +1,955 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-22",
+  "commit": null,
+  "date": "2026-12-22",
+  "selection": {
+    "path": "tools/importers/selection/serverless-lifecycle.json",
+    "digest": "7abd1308d105a33a1bb0030d73f5e97ab9a524f1649ad03645e0de4e652ec4cd"
+  },
+  "coverage": {
+    "numerator": 87,
+    "denominator": 105,
+    "growth": 87
+  },
+  "uniqueVerifiedFacts": [
+    {
+      "key": "google:nodejs26:run-functions",
+      "event": "deprecation",
+      "date": "2029-04-30"
+    },
+    {
+      "key": "google:nodejs26:run-functions",
+      "event": "decommission",
+      "date": "2029-10-31"
+    },
+    {
+      "key": "google:nodejs24:run-functions",
+      "event": "deprecation",
+      "date": "2028-04-30"
+    },
+    {
+      "key": "google:nodejs24:run-functions",
+      "event": "decommission",
+      "date": "2028-10-31"
+    },
+    {
+      "key": "google:nodejs22:1st-gen",
+      "event": "deprecation",
+      "date": "2027-04-30"
+    },
+    {
+      "key": "google:nodejs22:1st-gen",
+      "event": "decommission",
+      "date": "2027-10-31"
+    },
+    {
+      "key": "google:nodejs22:run-functions",
+      "event": "deprecation",
+      "date": "2027-04-30"
+    },
+    {
+      "key": "google:nodejs22:run-functions",
+      "event": "decommission",
+      "date": "2027-10-31"
+    },
+    {
+      "key": "google:nodejs20:1st-gen",
+      "event": "deprecation",
+      "date": "2026-04-30"
+    },
+    {
+      "key": "google:nodejs20:1st-gen",
+      "event": "decommission",
+      "date": "2026-10-30"
+    },
+    {
+      "key": "google:nodejs20:run-functions",
+      "event": "deprecation",
+      "date": "2026-04-30"
+    },
+    {
+      "key": "google:nodejs20:run-functions",
+      "event": "decommission",
+      "date": "2026-10-30"
+    },
+    {
+      "key": "google:nodejs18:1st-gen",
+      "event": "deprecation",
+      "date": "2025-04-30"
+    },
+    {
+      "key": "google:nodejs18:1st-gen",
+      "event": "decommission",
+      "date": "2025-10-30"
+    },
+    {
+      "key": "google:nodejs18:run-functions",
+      "event": "deprecation",
+      "date": "2025-04-30"
+    },
+    {
+      "key": "google:nodejs18:run-functions",
+      "event": "decommission",
+      "date": "2025-10-30"
+    },
+    {
+      "key": "google:nodejs16:1st-gen",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:nodejs16:1st-gen",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:nodejs16:run-functions",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:nodejs16:run-functions",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:nodejs14:1st-gen",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:nodejs14:1st-gen",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:nodejs14:run-functions",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:nodejs14:run-functions",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:nodejs12:1st-gen",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:nodejs12:1st-gen",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:nodejs12:run-functions",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:nodejs12:run-functions",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:nodejs10:1st-gen",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:nodejs10:1st-gen",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:nodejs10:run-functions",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:nodejs10:run-functions",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:nodejs8:1st-gen",
+      "event": "deprecation",
+      "date": "2020-06-05"
+    },
+    {
+      "key": "google:nodejs8:run-functions",
+      "event": "deprecation",
+      "date": "2020-06-05"
+    },
+    {
+      "key": "google:nodejs6:1st-gen",
+      "event": "deprecation",
+      "date": "2019-04-17"
+    },
+    {
+      "key": "google:nodejs6:run-functions",
+      "event": "deprecation",
+      "date": "2019-04-17"
+    },
+    {
+      "key": "google:python315:run-functions",
+      "event": "deprecation",
+      "date": "2031-10-10"
+    },
+    {
+      "key": "google:python315:run-functions",
+      "event": "decommission",
+      "date": "2032-04-10"
+    },
+    {
+      "key": "google:python314:run-functions",
+      "event": "deprecation",
+      "date": "2030-10-10"
+    },
+    {
+      "key": "google:python314:run-functions",
+      "event": "decommission",
+      "date": "2031-04-10"
+    },
+    {
+      "key": "google:python313:run-functions",
+      "event": "deprecation",
+      "date": "2029-10-10"
+    },
+    {
+      "key": "google:python313:run-functions",
+      "event": "decommission",
+      "date": "2030-04-10"
+    },
+    {
+      "key": "google:python312:1st-gen",
+      "event": "deprecation",
+      "date": "2028-10-02"
+    },
+    {
+      "key": "google:python312:1st-gen",
+      "event": "decommission",
+      "date": "2029-04-02"
+    },
+    {
+      "key": "google:python312:run-functions",
+      "event": "deprecation",
+      "date": "2028-10-02"
+    },
+    {
+      "key": "google:python312:run-functions",
+      "event": "decommission",
+      "date": "2029-04-02"
+    },
+    {
+      "key": "google:python310:1st-gen",
+      "event": "deprecation",
+      "date": "2026-10-04"
+    },
+    {
+      "key": "google:python310:1st-gen",
+      "event": "decommission",
+      "date": "2027-04-04"
+    },
+    {
+      "key": "google:python310:run-functions",
+      "event": "deprecation",
+      "date": "2026-10-04"
+    },
+    {
+      "key": "google:python310:run-functions",
+      "event": "decommission",
+      "date": "2027-04-04"
+    },
+    {
+      "key": "google:python39:1st-gen",
+      "event": "deprecation",
+      "date": "2025-10-05"
+    },
+    {
+      "key": "google:python39:1st-gen",
+      "event": "decommission",
+      "date": "2026-04-05"
+    },
+    {
+      "key": "google:python39:run-functions",
+      "event": "deprecation",
+      "date": "2025-10-05"
+    },
+    {
+      "key": "google:python39:run-functions",
+      "event": "decommission",
+      "date": "2026-04-05"
+    },
+    {
+      "key": "google:python38:1st-gen",
+      "event": "deprecation",
+      "date": "2024-10-14"
+    },
+    {
+      "key": "google:python38:1st-gen",
+      "event": "decommission",
+      "date": "2025-10-14"
+    },
+    {
+      "key": "google:python38:run-functions",
+      "event": "deprecation",
+      "date": "2024-10-14"
+    },
+    {
+      "key": "google:python38:run-functions",
+      "event": "decommission",
+      "date": "2025-10-14"
+    },
+    {
+      "key": "google:python37:1st-gen",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:python37:1st-gen",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:python37:run-functions",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:python37:run-functions",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:go125:run-functions",
+      "event": "deprecation",
+      "date": "2026-10-01"
+    },
+    {
+      "key": "google:go125:run-functions",
+      "event": "decommission",
+      "date": "2027-04-01"
+    },
+    {
+      "key": "google:go124:run-functions",
+      "event": "deprecation",
+      "date": "2026-09-02"
+    },
+    {
+      "key": "google:go124:run-functions",
+      "event": "decommission",
+      "date": "2027-03-02"
+    },
+    {
+      "key": "google:go123:run-functions",
+      "event": "deprecation",
+      "date": "2026-02-21"
+    },
+    {
+      "key": "google:go123:run-functions",
+      "event": "decommission",
+      "date": "2026-08-21"
+    },
+    {
+      "key": "google:go122:run-functions",
+      "event": "deprecation",
+      "date": "2026-01-28"
+    },
+    {
+      "key": "google:go122:run-functions",
+      "event": "decommission",
+      "date": "2026-07-28"
+    },
+    {
+      "key": "google:go121:1st-gen",
+      "event": "deprecation",
+      "date": "2025-09-03"
+    },
+    {
+      "key": "google:go121:1st-gen",
+      "event": "decommission",
+      "date": "2026-03-03"
+    },
+    {
+      "key": "google:go121:run-functions",
+      "event": "deprecation",
+      "date": "2025-09-03"
+    },
+    {
+      "key": "google:go121:run-functions",
+      "event": "decommission",
+      "date": "2026-03-03"
+    },
+    {
+      "key": "google:go120:1st-gen",
+      "event": "deprecation",
+      "date": "2024-05-01"
+    },
+    {
+      "key": "google:go120:1st-gen",
+      "event": "decommission",
+      "date": "2025-05-01"
+    },
+    {
+      "key": "google:go120:run-functions",
+      "event": "deprecation",
+      "date": "2024-05-01"
+    },
+    {
+      "key": "google:go120:run-functions",
+      "event": "decommission",
+      "date": "2025-05-01"
+    },
+    {
+      "key": "google:go119:1st-gen",
+      "event": "deprecation",
+      "date": "2024-04-30"
+    },
+    {
+      "key": "google:go119:1st-gen",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:go119:run-functions",
+      "event": "deprecation",
+      "date": "2024-04-30"
+    },
+    {
+      "key": "google:go119:run-functions",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:go118:1st-gen",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:go118:1st-gen",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:go118:run-functions",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:go118:run-functions",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:go116:1st-gen",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:go116:1st-gen",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:go116:run-functions",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:go116:run-functions",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:go113:1st-gen",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:go113:1st-gen",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:go113:run-functions",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:go113:run-functions",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:go111:1st-gen",
+      "event": "deprecation",
+      "date": "2020-08-05"
+    },
+    {
+      "key": "google:go111:run-functions",
+      "event": "deprecation",
+      "date": "2020-08-05"
+    },
+    {
+      "key": "google:java11:1st-gen",
+      "event": "deprecation",
+      "date": "2024-10-31"
+    },
+    {
+      "key": "google:java11:1st-gen",
+      "event": "decommission",
+      "date": "2025-10-31"
+    },
+    {
+      "key": "google:java11:run-functions",
+      "event": "deprecation",
+      "date": "2024-10-31"
+    },
+    {
+      "key": "google:java11:run-functions",
+      "event": "decommission",
+      "date": "2025-10-31"
+    },
+    {
+      "key": "google:ruby40:run-functions",
+      "event": "deprecation",
+      "date": "2029-03-31"
+    },
+    {
+      "key": "google:ruby40:run-functions",
+      "event": "decommission",
+      "date": "2029-09-30"
+    },
+    {
+      "key": "google:ruby34:run-functions",
+      "event": "deprecation",
+      "date": "2028-03-31"
+    },
+    {
+      "key": "google:ruby34:run-functions",
+      "event": "decommission",
+      "date": "2028-09-30"
+    },
+    {
+      "key": "google:ruby33:1st-gen",
+      "event": "deprecation",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "google:ruby33:1st-gen",
+      "event": "decommission",
+      "date": "2027-09-30"
+    },
+    {
+      "key": "google:ruby33:run-functions",
+      "event": "deprecation",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "google:ruby33:run-functions",
+      "event": "decommission",
+      "date": "2027-09-30"
+    },
+    {
+      "key": "google:ruby32:1st-gen",
+      "event": "deprecation",
+      "date": "2026-03-31"
+    },
+    {
+      "key": "google:ruby32:1st-gen",
+      "event": "decommission",
+      "date": "2026-09-30"
+    },
+    {
+      "key": "google:ruby32:run-functions",
+      "event": "deprecation",
+      "date": "2026-03-31"
+    },
+    {
+      "key": "google:ruby32:run-functions",
+      "event": "decommission",
+      "date": "2026-09-30"
+    },
+    {
+      "key": "google:ruby30:1st-gen",
+      "event": "deprecation",
+      "date": "2024-03-31"
+    },
+    {
+      "key": "google:ruby30:1st-gen",
+      "event": "decommission",
+      "date": "2025-03-31"
+    },
+    {
+      "key": "google:ruby30:run-functions",
+      "event": "deprecation",
+      "date": "2024-03-31"
+    },
+    {
+      "key": "google:ruby30:run-functions",
+      "event": "decommission",
+      "date": "2025-03-31"
+    },
+    {
+      "key": "google:ruby27:1st-gen",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:ruby27:1st-gen",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:ruby27:run-functions",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:ruby27:run-functions",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:ruby26:1st-gen",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:ruby26:1st-gen",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:ruby26:run-functions",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:ruby26:run-functions",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:php85:run-functions",
+      "event": "deprecation",
+      "date": "2029-12-31"
+    },
+    {
+      "key": "google:php85:run-functions",
+      "event": "decommission",
+      "date": "2030-06-30"
+    },
+    {
+      "key": "google:php84:run-functions",
+      "event": "deprecation",
+      "date": "2028-12-31"
+    },
+    {
+      "key": "google:php84:run-functions",
+      "event": "decommission",
+      "date": "2029-06-30"
+    },
+    {
+      "key": "google:php83:run-functions",
+      "event": "deprecation",
+      "date": "2027-12-31"
+    },
+    {
+      "key": "google:php83:run-functions",
+      "event": "decommission",
+      "date": "2028-06-30"
+    },
+    {
+      "key": "google:php82:1st-gen",
+      "event": "deprecation",
+      "date": "2026-12-31"
+    },
+    {
+      "key": "google:php82:1st-gen",
+      "event": "decommission",
+      "date": "2027-06-30"
+    },
+    {
+      "key": "google:php82:run-functions",
+      "event": "deprecation",
+      "date": "2026-12-31"
+    },
+    {
+      "key": "google:php82:run-functions",
+      "event": "decommission",
+      "date": "2027-06-30"
+    },
+    {
+      "key": "google:php81:1st-gen",
+      "event": "deprecation",
+      "date": "2025-12-31"
+    },
+    {
+      "key": "google:php81:1st-gen",
+      "event": "decommission",
+      "date": "2026-06-30"
+    },
+    {
+      "key": "google:php81:run-functions",
+      "event": "deprecation",
+      "date": "2025-12-31"
+    },
+    {
+      "key": "google:php81:run-functions",
+      "event": "decommission",
+      "date": "2026-06-30"
+    },
+    {
+      "key": "google:php74:1st-gen",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:php74:1st-gen",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:php74:run-functions",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:php74:run-functions",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:dotnet10:run-functions",
+      "event": "deprecation",
+      "date": "2028-11-14"
+    },
+    {
+      "key": "google:dotnet10:run-functions",
+      "event": "decommission",
+      "date": "2029-05-14"
+    },
+    {
+      "key": "google:dotnet8:run-functions",
+      "event": "deprecation",
+      "date": "2026-11-10"
+    },
+    {
+      "key": "google:dotnet8:run-functions",
+      "event": "decommission",
+      "date": "2027-05-10"
+    },
+    {
+      "key": "google:dotnet6:1st-gen",
+      "event": "deprecation",
+      "date": "2024-11-12"
+    },
+    {
+      "key": "google:dotnet6:1st-gen",
+      "event": "decommission",
+      "date": "2025-11-12"
+    },
+    {
+      "key": "google:dotnet6:run-functions",
+      "event": "deprecation",
+      "date": "2024-11-12"
+    },
+    {
+      "key": "google:dotnet6:run-functions",
+      "event": "decommission",
+      "date": "2025-11-12"
+    },
+    {
+      "key": "google:dotnet3:1st-gen",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:dotnet3:1st-gen",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "google:dotnet3:run-functions",
+      "event": "deprecation",
+      "date": "2024-01-30"
+    },
+    {
+      "key": "google:dotnet3:run-functions",
+      "event": "decommission",
+      "date": "2025-01-30"
+    },
+    {
+      "key": "azure:dotnet:in-process",
+      "event": "deprecation",
+      "date": "2026-11-10"
+    },
+    {
+      "key": "azure:dotnet11:isolated",
+      "event": "deprecation",
+      "date": "2028-11-14"
+    },
+    {
+      "key": "azure:dotnet10:isolated",
+      "event": "deprecation",
+      "date": "2028-11-14"
+    },
+    {
+      "key": "azure:node26",
+      "event": "deprecation",
+      "date": "2029-04-30"
+    },
+    {
+      "key": "azure:node24",
+      "event": "deprecation",
+      "date": "2028-04-30"
+    },
+    {
+      "key": "azure:node22",
+      "event": "deprecation",
+      "date": "2027-04-30"
+    },
+    {
+      "key": "azure:powershell7.6",
+      "event": "deprecation",
+      "date": "2028-11-14"
+    }
+  ],
+  "unresolved": [
+    {
+      "key": "google:nodejs8:1st-gen",
+      "reason": "decommission cell is \"Feb 2021\"."
+    },
+    {
+      "key": "google:nodejs8:run-functions",
+      "reason": "decommission cell is \"Feb 2021\"."
+    },
+    {
+      "key": "google:nodejs6:1st-gen",
+      "reason": "decommission cell is \"Aug 2020\"."
+    },
+    {
+      "key": "google:nodejs6:run-functions",
+      "reason": "decommission cell is \"Aug 2020\"."
+    },
+    {
+      "key": "google:go127:run-functions",
+      "reason": "deprecation cell is \"Aug/Sept 2027\"."
+    },
+    {
+      "key": "google:go127:run-functions",
+      "reason": "decommission cell is \"Feb/March 2028\"."
+    },
+    {
+      "key": "google:go126:run-functions",
+      "reason": "deprecation cell is \"Feb/March 2027\"."
+    },
+    {
+      "key": "google:go126:run-functions",
+      "reason": "decommission cell is \"Aug/Sept 2027\"."
+    },
+    {
+      "key": "google:go111:1st-gen",
+      "reason": "decommission cell is \"Feb 2021\"."
+    },
+    {
+      "key": "google:go111:run-functions",
+      "reason": "decommission cell is \"Feb 2021\"."
+    },
+    {
+      "key": "google:java25:run-functions",
+      "reason": "deprecation cell is \"October 2031\"."
+    },
+    {
+      "key": "google:java25:run-functions",
+      "reason": "decommission cell is \"(empty)\"."
+    },
+    {
+      "key": "google:java21:run-functions",
+      "reason": "deprecation cell is \"September 2031\"."
+    },
+    {
+      "key": "google:java21:run-functions",
+      "reason": "decommission cell is \"(empty)\"."
+    },
+    {
+      "key": "google:java17:1st-gen",
+      "reason": "deprecation cell is \"October 2027\"."
+    },
+    {
+      "key": "google:java17:1st-gen",
+      "reason": "decommission cell is \"(empty)\"."
+    },
+    {
+      "key": "google:java17:run-functions",
+      "reason": "deprecation cell is \"October 2027\"."
+    },
+    {
+      "key": "google:java17:run-functions",
+      "reason": "decommission cell is \"(empty)\"."
+    },
+    {
+      "key": "azure:dotnet:.NET Framework 4.8.1:isolated",
+      "reason": "\".NET Framework 4.8.1\" is listed as GA until \"See .NET Framework Support Policy\"."
+    },
+    {
+      "key": "azure:java25",
+      "reason": "\"Java 25\" is listed as GA until \"May 2029\"."
+    },
+    {
+      "key": "azure:java21",
+      "reason": "\"Java 21\" is listed as GA until \"September 2028\"."
+    },
+    {
+      "key": "azure:java17",
+      "reason": "\"Java 17\" is listed as GA until \"September 2027\"."
+    },
+    {
+      "key": "azure:java11",
+      "reason": "\"Java 11\" is listed as GA until \"September 2027\"."
+    },
+    {
+      "key": "azure:java8",
+      "reason": "\"Java 8\" is listed as GA until \"September 2027\"."
+    },
+    {
+      "key": "azure:python3.15",
+      "reason": "\"Python 3.15\" is listed as Preview until \"April 2030\"."
+    },
+    {
+      "key": "azure:python3.14",
+      "reason": "\"Python 3.14\" is listed as GA until \"April 2029\"."
+    },
+    {
+      "key": "azure:python3.13",
+      "reason": "\"Python 3.13\" is listed as GA until \"October 2029\"."
+    },
+    {
+      "key": "azure:python3.12",
+      "reason": "\"Python 3.12\" is listed as GA until \"October 2028\"."
+    },
+    {
+      "key": "azure:python3.11",
+      "reason": "\"Python 3.11\" is listed as GA until \"October 2027\"."
+    },
+    {
+      "key": "azure:go:Go 1.24 or later",
+      "reason": "\"Go 1.24 or later\" is listed as GA until \"See the Go release policy 1\"."
+    }
+  ],
+  "freshness": {
+    "accessedAt": "2026-12-22",
+    "maxAgeDays": 90
+  },
+  "precision": {
+    "basis": "recorded vendor table cells",
+    "ambiguousPromoted": 0
+  },
+  "replay": {
+    "identicalOnRepeat": true
+  }
+}
