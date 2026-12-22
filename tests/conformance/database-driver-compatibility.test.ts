@@ -4,7 +4,12 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { checkProducer } from "../../src/conformance/producer.js";
-import { createCompatibilityReader, type CompatibilityTable } from "../../src/compat.js";
+import {
+  createCompatibilityReader,
+  supports,
+  type CompatibilityTable,
+  type DatabaseDriverCompatibilityResult,
+} from "../../src/compat.js";
 import { standaloneValidators } from "../../src/validate/issues.js";
 
 const directory = "tests/conformance/database-driver-compatibility";
@@ -76,6 +81,22 @@ test("joint driver tuples keep row identity and preserve unknown axes", () => {
     ["matched", "mismatched"],
   );
   assert.equal(reader.supports(cases.mysql81 as never).status, "supported");
+});
+
+test("documented driver query overload returns the database result type", () => {
+  const query = {
+    subject: "pkg:maven/org.postgresql/postgresql" as const,
+    version: "42.7.15",
+    runtimes: [
+      { purl: "pkg:generic/java", version: "17" },
+      { purl: "pkg:generic/postgresql", version: "16.4" },
+    ],
+  };
+  const bundled: DatabaseDriverCompatibilityResult = supports(query);
+  assert.equal(bundled.schemaVersion, "ebb.database-driver-compatibility.v1");
+  const reader = createCompatibilityReader(cases.tables);
+  const fromReader: DatabaseDriverCompatibilityResult = reader.supports(query);
+  assert.equal(fromReader.schemaVersion, "ebb.database-driver-compatibility.v1");
 });
 
 test("shared database-driver-compatibility fields agree in TypeScript, Go and Python readers", () => {

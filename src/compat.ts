@@ -222,6 +222,19 @@ export interface DatabaseDriverCompatibilityQuery extends EvidenceQueryOptions {
 export type DatabaseDriverCompatibilityConstraint = JavascriptCompatibilityConstraint;
 export type DatabaseDriverCompatibilityCandidate = JavascriptCompatibilityCandidate;
 
+type DatabaseDriverMavenQuery = DatabaseDriverCompatibilityQuery & {
+  readonly subject: `pkg:maven/${string}`;
+};
+type DatabaseDriverAliasQuery = DatabaseDriverCompatibilityQuery &
+  (
+    | { readonly runtime: JavascriptCompatibilityRuntime }
+    | { readonly server: JavascriptCompatibilityRuntime }
+    | { readonly extraAxes: readonly JavascriptCompatibilityRuntime[] }
+  );
+type JavascriptNpmQuery = JavascriptCompatibilityQuery & {
+  readonly subject: `pkg:npm/${string}`;
+};
+
 export interface DatabaseDriverCompatibilityResult {
   readonly schemaVersion: "ebb.database-driver-compatibility.v1";
   readonly query: {
@@ -327,8 +340,12 @@ interface CompiledRow {
 /** A reader backed by an explicit set of compatibility tables. */
 export interface CompatibilityReader {
   requirementsOf(purl: string, version: string): readonly CompatibilityRow[];
-  supports(query: JavascriptCompatibilityQuery): JavascriptCompatibilityResult;
-  supports(query: DatabaseDriverCompatibilityQuery): DatabaseDriverCompatibilityResult;
+  supports(query: DatabaseDriverMavenQuery): DatabaseDriverCompatibilityResult;
+  supports(query: DatabaseDriverAliasQuery): DatabaseDriverCompatibilityResult;
+  supports(query: JavascriptNpmQuery): JavascriptCompatibilityResult;
+  supports(
+    query: JavascriptCompatibilityQuery | DatabaseDriverCompatibilityQuery,
+  ): JavascriptCompatibilityResult | DatabaseDriverCompatibilityResult;
   supports(query: KubernetesCompatibilityQuery): KubernetesCompatibilityResult;
   supports(
     purl: string,
@@ -1411,8 +1428,12 @@ export function createCompatibilityReader(tables: readonly CompatibilityTable[])
     return (bySubject.get(identity) ?? []).some(({ id }) => id.startsWith("database-driver-compatibility."));
   }
 
-  function supports(query: JavascriptCompatibilityQuery): JavascriptCompatibilityResult;
-  function supports(query: DatabaseDriverCompatibilityQuery): DatabaseDriverCompatibilityResult;
+  function supports(query: DatabaseDriverMavenQuery): DatabaseDriverCompatibilityResult;
+  function supports(query: DatabaseDriverAliasQuery): DatabaseDriverCompatibilityResult;
+  function supports(query: JavascriptNpmQuery): JavascriptCompatibilityResult;
+  function supports(
+    query: JavascriptCompatibilityQuery | DatabaseDriverCompatibilityQuery,
+  ): JavascriptCompatibilityResult | DatabaseDriverCompatibilityResult;
   function supports(query: KubernetesCompatibilityQuery): KubernetesCompatibilityResult;
   function supports(
     purl: string,
@@ -1522,10 +1543,14 @@ export function requirementsOf(purl: string, version: string): readonly Compatib
   return bundled().requirementsOf(purl, version);
 }
 
-/** Evaluates one runtime or a joint set of runtimes against complete compatibility rows. */
-export function supports(query: JavascriptCompatibilityQuery): JavascriptCompatibilityResult;
 /** Evaluates joint database driver, server and runtime constraints as complete driver rows. */
-export function supports(query: DatabaseDriverCompatibilityQuery): DatabaseDriverCompatibilityResult;
+export function supports(query: DatabaseDriverMavenQuery): DatabaseDriverCompatibilityResult;
+export function supports(query: DatabaseDriverAliasQuery): DatabaseDriverCompatibilityResult;
+/** Evaluates one runtime or a joint set of runtimes against complete compatibility rows. */
+export function supports(query: JavascriptNpmQuery): JavascriptCompatibilityResult;
+export function supports(
+  query: JavascriptCompatibilityQuery | DatabaseDriverCompatibilityQuery,
+): JavascriptCompatibilityResult | DatabaseDriverCompatibilityResult;
 /** Evaluates explicit Kubernetes component versions against directional skew policies. */
 export function supports(query: KubernetesCompatibilityQuery): KubernetesCompatibilityResult;
 export function supports(

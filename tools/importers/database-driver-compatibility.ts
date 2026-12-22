@@ -198,6 +198,7 @@ export function parseConnectorJCompatibility(
   html: string,
   accessedAt: string,
   sourceUrl = CONNECTOR_J_URL,
+  observedAt?: string,
 ): CompatibilityRow | undefined {
   const text = decode(html);
   const version =
@@ -232,6 +233,7 @@ export function parseConnectorJCompatibility(
       accessedAt,
     },
     note: notes.join(" "),
+    ...(observedAt ? { observedAt } : {}),
     id: `database-driver-compatibility.connectorj.${driverVersion}`,
   };
 }
@@ -262,7 +264,12 @@ export function databaseDriverCompatibilityImporter(): CompatibilityImporter {
       const pgRows = parsePgJdbcDownload(pgHtml, accessedAt);
       if (!pgRows.length) throw new Error("pgJDBC download page did not contain the expected build cards.");
       const connectorRows = CONNECTOR_J_SNAPSHOTS.flatMap((snapshot, index) => {
-        const row = parseConnectorJCompatibility(connectorPages[index] ?? "", accessedAt, snapshot.sourceUrl);
+        const row = parseConnectorJCompatibility(
+          connectorPages[index] ?? "",
+          accessedAt,
+          snapshot.sourceUrl,
+          snapshot.archivedAt,
+        );
         if (!row) {
           notes.push(`Connector/J ${snapshot.version} compatibility chapter did not state the expected ranges.`);
           return [];

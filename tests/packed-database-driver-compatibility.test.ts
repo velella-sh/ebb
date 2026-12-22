@@ -82,6 +82,17 @@ const askMysql = (version, javaVersion, serverVersion) =>
 
 const mysql81 = askMysql("8.1.0", "8", "5.7.44");
 assert.equal(mysql81.status, "supported");
+const historical = supports({
+  subject: connectorj,
+  version: "8.1.0",
+  observedAt: "2024-01-01",
+  runtimes: [
+    { purl: java, version: "8" },
+    { purl: mysql, version: "5.7.44" },
+  ],
+});
+assert.equal(historical.status, "supported");
+assert.equal(requirementsOf(connectorj, "8.1.0")[0]?.observedAt, "2023-10-05");
 const mysql2610 = askMysql("26.10.0", "17", "8.4.2");
 assert.equal(mysql2610.status, "supported");
 const mysqlOldMajor = askMysql("26.10.0", "17", "8.0.36");

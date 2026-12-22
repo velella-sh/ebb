@@ -162,8 +162,9 @@ test("Connector/J lines map server and JRE ranges and reject unsupported previou
   assert.equal(row97.requires[1]?.vers, "vers:semver/>=8.0.0");
   assert.equal(row2610.requires[1]?.vers, "vers:semver/>=8.4.0");
   assert.equal(row81.source.url, "https://dev.mysql.com/doc/connector-j/8.1/en/connector-j-versions.html");
+  assert.equal(row81.observedAt, "2023-10-05");
 
-  const ask = (version: string, javaVersion: string, serverVersion: string) =>
+  const ask = (version: string, javaVersion: string, serverVersion: string, observedAt?: string) =>
     reader.supports({
       subject: connectorj,
       version,
@@ -171,9 +172,12 @@ test("Connector/J lines map server and JRE ranges and reject unsupported previou
         { purl: java, version: javaVersion },
         { purl: mysql, version: serverVersion },
       ],
+      ...(observedAt ? { observedAt } : {}),
     });
   assert.equal(ask("8.1.0", "8", "5.7.44").status, "supported");
   assert.equal(ask("8.1.0", "17", "8.0.36").status, "supported");
+  assert.equal(ask("8.1.0", "17", "8.0.36", "2024-01-01").status, "supported");
+  assert.equal(ask("8.1.0", "17", "8.0.36", "2023-10-04").status, "unknown");
   assert.equal(ask("8.1.0", "17", "8.2.0").status, "not-supported");
   assert.equal(ask("9.7.0", "17", "8.0.36").status, "supported");
   assert.equal(ask("9.7.0", "17", "5.7.44").status, "not-supported");
