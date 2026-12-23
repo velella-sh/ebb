@@ -6474,6 +6474,1307 @@
         },
         "dangerousWorkflow": 10
       }
+    },
+    {
+      "date": "2026-12-23",
+      "recordedAt": "2026-12-23T22:57:12.637Z",
+      "sources": {
+        "github": "https://api.github.com/repos/velella-sh/ebb",
+        "githubDependents": "https://github.com/velella-sh/ebb/network/dependents",
+        "npm": "https://registry.npmjs.org/%40velella%2Febb",
+        "npmDownloads": "https://api.npmjs.org/downloads/point/last-week/@velella/ebb"
+      },
+      "stars": 1,
+      "forks": 3,
+      "npmLatest": "0.3.0",
+      "npmWeeklyDownloads": 4244,
+      "npmWeeklyDownloadWindow": {
+        "start": "2026-12-16",
+        "end": "2026-12-22"
+      },
+      "githubDependentRepositories": 4,
+      "npmDependentPackages": null,
+      "documentedIntegrations": 7,
+      "release": {
+        "version": "0.3.0",
+        "commit": "272173bc28eb6bb14e46e477e5d1da52d218cf08",
+        "dataVersion": "2026.12.19",
+        "tarballSha256": "831f76d582d3e9503722d3971d202db7026b73c296584de4ad9f070b6ceada1a",
+        "rules": 4465,
+        "precision": {
+          "baselineDisagreements": 18,
+          "candidateDisagreements": 18
+        },
+        "scorecard": {
+          "score": 8,
+          "commit": "dbbbf93a4deeaf57fc2853b079f215da2176fb23",
+          "date": "2026-12-23T22:37:01Z",
+          "record": "metrics/scorecard/after-0.3.0.json"
+        },
+        "ciLinks": [
+          "https://github.com/velella-sh/ebb/actions/runs/51457581828",
+          "https://github.com/velella-sh/ebb/commit/272173bc28eb6bb14e46e477e5d1da52d218cf08",
+          "https://github.com/velella-sh/ebb/actions/runs/51429218443",
+          "https://github.com/velella-sh/ebb/actions/runs/51425446694"
+        ],
+        "recordedAt": "2026-12-23T22:57:09.788Z",
+        "precisionByImporter": [
+          {
+            "importer": "actions-archived",
+            "size": 48,
+            "precision": 0,
+            "interval": [
+              0,
+              0.0741026511527422
+            ]
+          },
+          {
+            "importer": "android-1",
+            "size": 1,
+            "precision": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ]
+          },
+          {
+            "importer": "aws-rds",
+            "size": 17,
+            "precision": 0.5294117647058824,
+            "interval": [
+              0.3096289731154949,
+              0.738351988039119
+            ]
+          },
+          {
+            "importer": "container-official-images",
+            "size": 4,
+            "precision": 0,
+            "interval": [
+              0,
+              0.48990002040399916
+            ]
+          },
+          {
+            "importer": "dart-1",
+            "size": 1,
+            "precision": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ]
+          },
+          {
+            "importer": "database-1",
+            "size": 5,
+            "precision": 1,
+            "interval": [
+              0.565508505247919,
+              1
+            ]
+          },
+          {
+            "importer": "database-2",
+            "size": 18,
+            "precision": 0,
+            "interval": [
+              0,
+              0.1758845505823749
+            ]
+          },
+          {
+            "importer": "distro-alpine",
+            "size": 3,
+            "precision": 1,
+            "interval": [
+              0.4384939195509822,
+              1
+            ]
+          },
+          {
+            "importer": "distro-debian",
+            "size": 2,
+            "precision": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          {
+            "importer": "distro-packages",
+            "size": 97,
+            "precision": 0,
+            "interval": [
+              0,
+              0.03809538920445529
+            ]
+          },
+          {
+            "importer": "distro-ubuntu",
+            "size": 1,
+            "precision": 1,
+            "interval": [
+              0.20654329147389294,
+              1
+            ]
+          },
+          {
+            "importer": "dotnet-1",
+            "size": 6,
+            "precision": 0,
+            "interval": [
+              0,
+              0.3903430336530645
+            ]
+          },
+          {
+            "importer": "dotnet-2",
+            "size": 97,
+            "precision": 0.16494845360824742,
+            "interval": [
+              0.10415835095438805,
+              0.2512663943888036
+            ]
+          },
+          {
+            "importer": "endoflife-date",
+            "size": 21,
+            "precision": 0.09523809523809523,
+            "interval": [
+              0.026518208796947225,
+              0.2891458386074067
+            ]
+          },
+          {
+            "importer": "go-2",
+            "size": 97,
+            "precision": 0.6701030927835051,
+            "interval": [
+              0.5716254106722979,
+              0.7556204878457738
+            ]
+          },
+          {
+            "importer": "helm-deprecated",
+            "size": 40,
+            "precision": 0,
+            "interval": [
+              0,
+              0.08762453925039232
+            ]
+          },
+          {
+            "importer": "java-2",
+            "size": 5,
+            "precision": 1,
+            "interval": [
+              0.565508505247919,
+              1
+            ]
+          },
+          {
+            "importer": "kubernetes-2",
+            "size": 8,
+            "precision": 0,
+            "interval": [
+              0,
+              0.3244156195108769
+            ]
+          },
+          {
+            "importer": "kubernetes-gates",
+            "size": 97,
+            "precision": 0,
+            "interval": [
+              0,
+              0.03809538920445529
+            ]
+          },
+          {
+            "importer": "managed-aws-database",
+            "size": 97,
+            "precision": 0.10309278350515463,
+            "interval": [
+              0.05696687937241661,
+              0.1794593574187489
+            ]
+          },
+          {
+            "importer": "managed-aws-kubernetes",
+            "size": 7,
+            "precision": 1,
+            "interval": [
+              0.6456611570247934,
+              1
+            ]
+          },
+          {
+            "importer": "managed-azure-database",
+            "size": 13,
+            "precision": 0.5384615384615384,
+            "interval": [
+              0.29143432431832045,
+              0.7679424569851186
+            ]
+          },
+          {
+            "importer": "managed-azure-kubernetes",
+            "size": 1,
+            "precision": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ]
+          },
+          {
+            "importer": "managed-google-kubernetes",
+            "size": 12,
+            "precision": 0,
+            "interval": [
+              0,
+              0.2425007574992425
+            ]
+          },
+          {
+            "importer": "manual",
+            "size": 97,
+            "precision": 0.041237113402061855,
+            "interval": [
+              0.016150975246288893,
+              0.1012767529928505
+            ]
+          },
+          {
+            "importer": "nodejs-schedule",
+            "size": 7,
+            "precision": 1,
+            "interval": [
+              0.6456611570247934,
+              1
+            ]
+          },
+          {
+            "importer": "npm-deprecated",
+            "size": 97,
+            "precision": 0.5154639175257731,
+            "interval": [
+              0.41732951901522114,
+              0.6124201081227852
+            ]
+          },
+          {
+            "importer": "npm-deprecated-versions",
+            "size": 97,
+            "precision": 0.9587628865979382,
+            "interval": [
+              0.8987232470071496,
+              0.983849024753711
+            ]
+          },
+          {
+            "importer": "osv",
+            "size": 2,
+            "precision": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          {
+            "importer": "php-2",
+            "size": 97,
+            "precision": 0.979381443298969,
+            "interval": [
+              0.9279110074824456,
+              0.9943274337957568
+            ]
+          },
+          {
+            "importer": "pypi-inactive",
+            "size": 27,
+            "precision": 0.4444444444444444,
+            "interval": [
+              0.27585597670072826,
+              0.6268728052042312
+            ]
+          },
+          {
+            "importer": "pypi-status",
+            "size": 22,
+            "precision": 0,
+            "interval": [
+              1.1814722454179233e-17,
+              0.14865952572596122
+            ]
+          },
+          {
+            "importer": "python-release-cycle",
+            "size": 1,
+            "precision": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ]
+          },
+          {
+            "importer": "runner-images",
+            "size": 18,
+            "precision": 0,
+            "interval": [
+              0,
+              0.1758845505823749
+            ]
+          },
+          {
+            "importer": "rust-1",
+            "size": 1,
+            "precision": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ]
+          },
+          {
+            "importer": "rust-2",
+            "size": 4,
+            "precision": 1,
+            "interval": [
+              0.5100999795960008,
+              1
+            ]
+          },
+          {
+            "importer": "serverless-1",
+            "size": 26,
+            "precision": 1,
+            "interval": [
+              0.8712669561953783,
+              1
+            ]
+          },
+          {
+            "importer": "serverless-2",
+            "size": 25,
+            "precision": 0,
+            "interval": [
+              0,
+              0.13319649395317873
+            ]
+          },
+          {
+            "importer": "shell-1",
+            "size": 2,
+            "precision": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          {
+            "importer": "terraform-1",
+            "size": 10,
+            "precision": 0,
+            "interval": [
+              0,
+              0.2775401687666165
+            ]
+          },
+          {
+            "importer": "terraform-3",
+            "size": 5,
+            "precision": 0,
+            "interval": [
+              0,
+              0.43449149475208104
+            ]
+          },
+          {
+            "importer": "vendor-rds-postgres",
+            "size": 1,
+            "precision": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ]
+          },
+          {
+            "importer": "vendor-sles",
+            "size": 1,
+            "precision": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ]
+          }
+        ],
+        "precisionDate": "2026-12-19",
+        "candidate": {
+          "run": "https://github.com/velella-sh/ebb/actions/runs/51429218443",
+          "dataTag": "data-v2026.12.19",
+          "tarballSha256": "831f76d582d3e9503722d3971d202db7026b73c296584de4ad9f070b6ceada1a",
+          "acceptance": [
+            {
+              "key": "evidence-resolution-9",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "support-context-7",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "lifecycle-consequences-6",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "python-compatibility-7",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "javascript-compatibility-7",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "database-driver-compatibility-7",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "gpu-compatibility-8",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "kubernetes-compatibility-6",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "npm-version-depth-6",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "support-optimizer-8",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "upgrade-paths-8",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "pypi-yanked-5",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "cargo-yanked-5",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "nuget-version-history-6",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "ubuntu-esm-depth-5",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "rhel-appstreams-5",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "lambda-consequences-5",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "debian-support-depth-6",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "alpine-branches-5",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "managed-database-depth-7",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "hackage-deprecations-5",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "serverless-lifecycle-5",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "bioconductor-lifecycle-6",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "web-api-removals-6",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "hex-retirements-5",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "managed-kubernetes-depth-6",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "maven-relocations-6",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "decision-diff-8",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "static-api",
+              "ok": true,
+              "detail": "Starting smoke test against https://velella.sh/ebb/api/v1...\nSmoke test passed: all requested endpoints validated."
+            }
+          ],
+          "readers": {
+            "typescript": {
+              "pass": 112,
+              "fail": 0,
+              "skipped": 0
+            },
+            "patchedGo": {
+              "pass": 102,
+              "fail": 0,
+              "skipped": 5
+            },
+            "patchedPython": {
+              "pass": 100,
+              "fail": 0,
+              "skipped": 7
+            },
+            "cpe": {
+              "typescript": 21,
+              "go": 21,
+              "python": 21
+            },
+            "evidenceResolution": {
+              "typescript": 1
+            },
+            "supportContext": {
+              "typescript": 1
+            },
+            "lifecycleConsequences": {
+              "typescript": 1
+            }
+          }
+        },
+        "readers": {
+          "typescript": {
+            "pass": 112,
+            "fail": 0,
+            "skipped": 0
+          },
+          "patchedGo": {
+            "pass": 102,
+            "fail": 0,
+            "skipped": 5
+          },
+          "patchedPython": {
+            "pass": 100,
+            "fail": 0,
+            "skipped": 7
+          },
+          "cpe": {
+            "typescript": 21,
+            "go": 21,
+            "python": 21
+          },
+          "evidenceResolution": {
+            "typescript": 1
+          },
+          "supportContext": {
+            "typescript": 1
+          },
+          "lifecycleConsequences": {
+            "typescript": 1
+          }
+        },
+        "readiness": {
+          "ready": true,
+          "version": "0.3.0",
+          "conditions": [
+            {
+              "id": "milestone-closed",
+              "ok": true,
+              "detail": "The milestone is closed."
+            },
+            {
+              "id": "main-green",
+              "ok": true,
+              "detail": "Every check on main is green."
+            },
+            {
+              "id": "npm-check",
+              "ok": true,
+              "detail": "Node 24 check passed on main."
+            },
+            {
+              "id": "scorecard",
+              "ok": true,
+              "detail": "Scorecard 8 is at least 7."
+            },
+            {
+              "id": "no-breaking-change",
+              "ok": true,
+              "detail": "No unannounced breaking contract change."
+            },
+            {
+              "id": "safety-checks",
+              "ok": true,
+              "detail": "Accepted for 0.3.0 (#2914): 110 quarantines, 48 importers switched off."
+            },
+            {
+              "id": "precision-gates",
+              "ok": true,
+              "detail": "Candidate disagreements (18) do not exceed the baseline (18)."
+            },
+            {
+              "id": "recovery-proof",
+              "ok": true,
+              "detail": "Both forced failures recovered without a manual step and the summary matches the metrics."
+            },
+            {
+              "id": "acceptance",
+              "ok": true,
+              "detail": "Evidence resolution, support context, lifecycle consequences, support optimizer, upgrade paths, Python, JavaScript, database driver, Kubernetes, npm version depth, PyPI yanked, Cargo yanked, NuGet version history, Debian support depth, Ubuntu ESM tier, RHEL Application Streams, Lambda consequence, Alpine branch, managed database depth, serverless lifecycle, Hackage deprecation, Hex retirement, Bioconductor lifecycle, managed Kubernetes depth and Maven relocation, web API removal, decision diff compatibility acceptance and main CI required."
+            }
+          ],
+          "epics": [
+            {
+              "epic": 2610,
+              "key": "evidence-resolution-9",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2611,
+              "key": "support-context-7",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2612,
+              "key": "lifecycle-consequences-6",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2624,
+              "key": "python-compatibility-7",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2623,
+              "key": "javascript-compatibility-7",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2625,
+              "key": "database-driver-compatibility-7",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2635,
+              "key": "gpu-compatibility-8",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2626,
+              "key": "kubernetes-compatibility-6",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2615,
+              "key": "npm-version-depth-6",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2613,
+              "key": "support-optimizer-8",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2614,
+              "key": "upgrade-paths-8",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2616,
+              "key": "pypi-yanked-5",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2617,
+              "key": "cargo-yanked-5",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2618,
+              "key": "nuget-version-history-6",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2620,
+              "key": "ubuntu-esm-depth-5",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2621,
+              "key": "rhel-appstreams-5",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2627,
+              "key": "lambda-consequences-5",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2619,
+              "key": "debian-support-depth-6",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2622,
+              "key": "alpine-branches-5",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2628,
+              "key": "managed-database-depth-7",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2632,
+              "key": "hackage-deprecations-5",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2630,
+              "key": "serverless-lifecycle-5",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2633,
+              "key": "bioconductor-lifecycle-6",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2636,
+              "key": "web-api-removals-6",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2631,
+              "key": "hex-retirements-5",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2629,
+              "key": "managed-kubernetes-depth-6",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2634,
+              "key": "maven-relocations-6",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2639,
+              "key": "decision-diff-8",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            }
+          ]
+        },
+        "verification": {
+          "ok": true,
+          "results": [
+            {
+              "name": "npm install",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "npm pack",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "acceptance keys",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "npm registry",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "GitHub, npm and homepage release numbers",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "site",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "static api",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "npm audit signatures",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "download release asset",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "compare npm and GitHub bytes",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "gh attestation verify",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "scorecard",
+              "ok": true,
+              "detail": "passed"
+            }
+          ],
+          "acceptance": [
+            {
+              "key": "evidence-resolution-9",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "support-context-7",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "lifecycle-consequences-6",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "python-compatibility-7",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "javascript-compatibility-7",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "database-driver-compatibility-7",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "gpu-compatibility-8",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "kubernetes-compatibility-6",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "npm-version-depth-6",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "support-optimizer-8",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "upgrade-paths-8",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "pypi-yanked-5",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "cargo-yanked-5",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "nuget-version-history-6",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "ubuntu-esm-depth-5",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "rhel-appstreams-5",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "lambda-consequences-5",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "debian-support-depth-6",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "alpine-branches-5",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "managed-database-depth-7",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "hackage-deprecations-5",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "serverless-lifecycle-5",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "bioconductor-lifecycle-6",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "web-api-removals-6",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "hex-retirements-5",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "managed-kubernetes-depth-6",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "maven-relocations-6",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "decision-diff-8",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "static-api",
+              "ok": true,
+              "detail": "Starting smoke test against https://velella.sh/ebb/api/v1...\nSmoke test passed: all requested endpoints validated."
+            }
+          ]
+        },
+        "coverage": {
+          "LF": 91049,
+          "LH": 87951,
+          "BRF": 38854,
+          "BRH": 32920
+        },
+        "mainCI": {
+          "run": "https://github.com/velella-sh/ebb/actions/runs/51425446694",
+          "commit": "272173bc28eb6bb14e46e477e5d1da52d218cf08",
+          "runner": "ubuntu-latest",
+          "node24CheckStepSeconds": 259
+        },
+        "assets": {
+          "software": [
+            {
+              "digest": "sha256:79aaef56480ba9f2a6182ebc07f37078f38f359d35371192a3dbce327edf7e64",
+              "name": "candidate-v0.3.0.json"
+            },
+            {
+              "digest": "sha256:e0612dbf2bc898941b88f830fdf4b5ece36289fe4036e48cedf79b1dea1f4dcb",
+              "name": "candidate-v0.3.0.json.sigstore.json"
+            },
+            {
+              "digest": "sha256:b59fc8303948b4f7e9702e6a25b6a55e76d2a8b183399435683f55064de8f76f",
+              "name": "ebb-conformance-0.3.0.tar.gz"
+            },
+            {
+              "digest": "sha256:082fa82453ed8fc7c36f469c1fa005fc5d7d1b228a7d7343cc6d8821b8a62ca9",
+              "name": "ebb-conformance-0.3.0.tar.gz.sha256"
+            },
+            {
+              "digest": "sha256:a94a35ecc27dc9e02030c784d4daecd38976bfcec4cbac2bc4fb3cafe1072f30",
+              "name": "ebb-conformance-0.3.0.tar.gz.sha256.sigstore.json"
+            },
+            {
+              "digest": "sha256:a94a35ecc27dc9e02030c784d4daecd38976bfcec4cbac2bc4fb3cafe1072f30",
+              "name": "ebb-conformance-0.3.0.tar.gz.sigstore.json"
+            },
+            {
+              "digest": "sha256:acc0f3ba03b9a17bddc6c4ef53700f2fc5d0d125d7761299e138f631ed413ae7",
+              "name": "size-and-scale-0.3.0.json"
+            },
+            {
+              "digest": "sha256:e0612dbf2bc898941b88f830fdf4b5ece36289fe4036e48cedf79b1dea1f4dcb",
+              "name": "size-and-scale-0.3.0.json.sigstore.json"
+            },
+            {
+              "digest": "sha256:831f76d582d3e9503722d3971d202db7026b73c296584de4ad9f070b6ceada1a",
+              "name": "velella-ebb-0.3.0.tgz"
+            },
+            {
+              "digest": "sha256:d545b84b6ef5beb868b7c1a47ee132321011997a493c8c7750d275116a630be4",
+              "name": "velella-ebb-0.3.0.tgz.intoto.jsonl"
+            },
+            {
+              "digest": "sha256:062c4dd9106a3a1b552cac26534b12a090fee9dca093bc835fb1c26e47bf54a3",
+              "name": "velella-ebb-0.3.0.tgz.sha256"
+            },
+            {
+              "digest": "sha256:e0612dbf2bc898941b88f830fdf4b5ece36289fe4036e48cedf79b1dea1f4dcb",
+              "name": "velella-ebb-0.3.0.tgz.sha256.sigstore.json"
+            },
+            {
+              "digest": "sha256:e0612dbf2bc898941b88f830fdf4b5ece36289fe4036e48cedf79b1dea1f4dcb",
+              "name": "velella-ebb-0.3.0.tgz.sigstore.json"
+            }
+          ],
+          "data": [
+            {
+              "digest": "sha256:bd2672189a928965bd3c4d7436d8c9ae7d1dadfb658b3548efb2a0761ac6cb67",
+              "name": "counts-by-ecosystem.csv"
+            },
+            {
+              "digest": "sha256:7c99f0e9504f92cc2ceed5275fea9596d4f23075b874c0aef4ed6859fe54670a",
+              "name": "counts-by-event.csv"
+            },
+            {
+              "digest": "sha256:afa2ce48bbc1000a4f9d040612d1e6a3e60623176f9a7aa53c0ec217d199dc02",
+              "name": "counts-by-month.csv"
+            },
+            {
+              "digest": "sha256:ac7ba58ad7502e2a940a74c9edb1d5788463f49e3ef573c4c55a0112454bd98a",
+              "name": "data-changelog.atom"
+            },
+            {
+              "digest": "sha256:0c421d7e23fe36dcfe9372bca117025998bf42c72d51cd3e24da294a9ffc01bf",
+              "name": "data-diff.json"
+            },
+            {
+              "digest": "sha256:ad4b7244143568392c7a82dad37da75a1aa7619aaf40fa0e627f1e333a050543",
+              "name": "dataset-manifest.json"
+            },
+            {
+              "digest": "sha256:fe64f652defb806335c7a684dd94bd169ae7aadce249a5136370d8ea3180c2f4",
+              "name": "DATASET-SHA256SUMS"
+            },
+            {
+              "digest": "sha256:e36461e29f36376944452e574185253b41abb4c4cdaf9e7c288b7d8336b56f5e",
+              "name": "DATASET-SHA256SUMS.sigstore.json"
+            },
+            {
+              "digest": "sha256:656eeb52fd3fd3a562ab306b89e957352d500980f96733eb9967062530938e4e",
+              "name": "ebb-data-2026.12.19-dotnet.json"
+            },
+            {
+              "digest": "sha256:817215cccb1626ebb6ba8c6426a262e294d3080226a8f6aefdadb63a9cdd3ec6",
+              "name": "ebb-data-2026.12.19-dotnet.json.gz"
+            },
+            {
+              "digest": "sha256:68c424f2c0cbdcc962ee81ae814ab4816f2067a8e3c1e5417d9713a174952fe7",
+              "name": "ebb-data-2026.12.19-go.json"
+            },
+            {
+              "digest": "sha256:df8ae5d528554dd9a858f72b244502e1419b0a6c51789ae76edb81b29552237a",
+              "name": "ebb-data-2026.12.19-go.json.gz"
+            },
+            {
+              "digest": "sha256:0d5068f695389d1266f6b88dbe6190c72ad046d30ce6df5366ff78ec886b9a4c",
+              "name": "ebb-data-2026.12.19-java.json"
+            },
+            {
+              "digest": "sha256:7fc1a7645d7f904747b4537426274960865fdbb6f3b4e58e9f2ec6cca91aa2e3",
+              "name": "ebb-data-2026.12.19-java.json.gz"
+            },
+            {
+              "digest": "sha256:8d30e7f43e404050294536fef44a856f06e9bb446efefb97f02714332a33d8a9",
+              "name": "ebb-data-2026.12.19-npm.json"
+            },
+            {
+              "digest": "sha256:f965d0f3857b7248887a4b821b8728a6e23498a04bb9c389a911f2a8e9f93e71",
+              "name": "ebb-data-2026.12.19-npm.json.gz"
+            },
+            {
+              "digest": "sha256:1ed7255ca616ad5c40cfa27e63f5216b94e351e31276dd2131a6e4896e5befb2",
+              "name": "ebb-data-2026.12.19-python.json"
+            },
+            {
+              "digest": "sha256:fd9ec989ac21336c8c606dfcdce1fa1d7e667d2fadbbfdbc0ad817fd7d0092a5",
+              "name": "ebb-data-2026.12.19-python.json.gz"
+            },
+            {
+              "digest": "sha256:6376c856d63e2d7fa05c4b9ea51f34f1ea9391a5f78ee1dfbfbdf09b3c210da7",
+              "name": "ebb-data-2026.12.19-ruby.json"
+            },
+            {
+              "digest": "sha256:a29107bb7ed4af59f56b249afdc65a42f2f7209c5b5f93be7b77fc65beb9eb6c",
+              "name": "ebb-data-2026.12.19-ruby.json.gz"
+            },
+            {
+              "digest": "sha256:d2bab2a1954fa8cde50e417078fd5e3b08c696b074ca6572a3cace7c2f1cbe69",
+              "name": "ebb-data-2026.12.19-rust.json"
+            },
+            {
+              "digest": "sha256:64cbb8ad62eed2689445af103fb26e38370b723d1f8d08782d51fdc79c861f74",
+              "name": "ebb-data-2026.12.19-rust.json.gz"
+            },
+            {
+              "digest": "sha256:1681bc713e502010b21fd40c19373225d44b6cf3e0b799e0e3d46118ea3a5879",
+              "name": "ebb-data-2026.12.19.json"
+            },
+            {
+              "digest": "sha256:61d52026a4d1f6dd572c4fa2f141912286ee3dbb85b5cf4f9f07453c6634f911",
+              "name": "ebb-data-2026.12.19.json.gz"
+            },
+            {
+              "digest": "sha256:20e2214d5aa09de98e35308b9045b4b94cacf0ff579fb580afbfc37491cef8c2",
+              "name": "ebb-data-2026.12.19.json.sigstore.json"
+            },
+            {
+              "digest": "sha256:9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+              "name": "LICENSE-DATA"
+            },
+            {
+              "digest": "sha256:02cd2d1b4bfff820f153c90c868059371318c346a4ac790043783bf2f21a0aac",
+              "name": "prediction-table.json"
+            },
+            {
+              "digest": "sha256:d31e4d8b04fcbf3998e6d1ec5ec0420835f706fedb0a539b10982cc997f54179",
+              "name": "predictions.csv"
+            },
+            {
+              "digest": "sha256:f9c2e12b75b41689699bc573c3a0dad0574514c0830aa0b39c1fd8d29ee33374",
+              "name": "predictions.jsonl"
+            },
+            {
+              "digest": "sha256:8717d8de246d2a9cee7f66c39d27238f946e028df72ca5674a5c56c47cc3406c",
+              "name": "release-log.jsonl"
+            },
+            {
+              "digest": "sha256:539d70dda92d1dc20da9d6474fe5c5bcc653cd3965286138355a076f53e39c22",
+              "name": "release-log.jsonl.sigstore.json"
+            },
+            {
+              "digest": "sha256:fe539bbae44e1debf5307764e92ed121c414a7b66880123f773fa37197146302",
+              "name": "release-notes.md"
+            },
+            {
+              "digest": "sha256:546579235d63d206abef5d5588f8765fa1a32a94ebffd955abfac1f5ee705f1e",
+              "name": "release-provenance.intoto.jsonl"
+            },
+            {
+              "digest": "sha256:f8145769ed3e9eb251dbbe4ebc92f79e61e38753a5ce75bd11cd1deb99ec0c85",
+              "name": "release-provenance.sigstore.json"
+            },
+            {
+              "digest": "sha256:ecaf05b97a7e09c9563e37de80aabc4c76c1ef243719ead9e1410d0821941d0f",
+              "name": "rules.csv"
+            },
+            {
+              "digest": "sha256:4a4384c10d2c4a27c0b76840ca36c4587591eec70b71ab7b590cb139b81f798d",
+              "name": "rules.jsonl"
+            },
+            {
+              "digest": "sha256:746ae59ca1762f1fd48b2c4ce9fa88f804236aba6b935f6aa8769aad056f20e8",
+              "name": "SHA256SUMS"
+            }
+          ]
+        },
+        "dangerousWorkflow": 10
+      }
     }
   ]
 }
