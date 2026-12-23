@@ -87,6 +87,7 @@ templates intentionally repeat headings.
 - [/spec/alpine-branches/](/spec/alpine-branches/)
 - [/spec/managed-database-depth/](/spec/managed-database-depth/)
 - [/spec/hackage-deprecations/](/spec/hackage-deprecations/)
+- [/spec/hex-retirements/](/spec/hex-retirements/)
 - [/spec/serverless-lifecycle/](/spec/serverless-lifecycle/)
 | Original source | Disposition and destination |
 | --- | --- |

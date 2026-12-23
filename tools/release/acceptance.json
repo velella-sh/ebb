@@ -437,6 +437,11 @@
       "key": "serverless-lifecycle-5",
       "epic": 2630,
       "run": ["node", "--test", "dist/tests/packed-serverless-lifecycle.test.js"]
+    },
+    {
+      "key": "hex-retirements-5",
+      "epic": 2631,
+      "run": ["node", "--test", "dist/tests/packed-hex-retirements.test.js"]
     }
   ]
 }

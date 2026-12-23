@@ -11,6 +11,10 @@ The Lifecycle Format has no version numbers. Each entry records a change by its 
 
 The [Hackage deprecations contract](https://velella.sh/ebb/spec/hackage-deprecations/) adds `deprecated` rules for `pkg:hackage` packages with their declared successors. Existing payloads and readers are unchanged.
 
+## 2026-12-23 · Hex release retirements
+
+The [Hex release retirements contract](https://velella.sh/ebb/spec/hex-retirements/) adds upstream support context claims for retired Hex releases, and the optional `withdrawnOn` claim field for a claim the publisher took back. A query without `asOf` ignores a withdrawn claim. Existing claims and payloads are unchanged.
+
 ## 2026-12-23 · Alpine branches and repositories
 
 The [Alpine branches and repositories contract](https://velella.sh/ebb/spec/alpine-branches/) adds support context claims by branch, repository, architecture and package revision over a fixed Alpine package cohort. Existing payloads and readers are unchanged.

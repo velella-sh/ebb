@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-22",
+  "commit": null,
+  "date": "2026-12-22",
+  "selection": {
+    "path": "tools/importers/selection/hex-retirements.json",
+    "digest": "c23ded96039a4b229b23a3bb2629e2605dcc497afce2fd648e289a1d29ca2e93"
+  },
+  "coverage": {
+    "numerator": 15,
+    "denominator": 15,
+    "growth": 15
+  },
+  "uniqueVerifiedFacts": [
+    {
+      "key": "pkg:hex/cowlib@2.7.1",
+      "reason": "invalid"
+    },
+    {
+      "key": "pkg:hex/cowlib@2.7.2",
+      "reason": "invalid"
+    },
+    {
+      "key": "pkg:hex/ex_doc@0.17.0",
+      "reason": "invalid"
+    },
+    {
+      "key": "pkg:hex/ex_doc@0.18.0",
+      "reason": "invalid"
+    },
+    {
+      "key": "pkg:hex/hackney@1.6.4",
+      "reason": "invalid"
+    },
+    {
+      "key": "pkg:hex/hackney@1.6.6",
+      "reason": "invalid"
+    },
+    {
+      "key": "pkg:hex/hackney@3.0.0",
+      "reason": "invalid"
+    },
+    {
+      "key": "pkg:hex/phoenix_live_view@1.0.6",
+      "reason": "other"
+    },
+    {
+      "key": "pkg:hex/phoenix_live_view@1.0.8",
+      "reason": "other"
+    },
+    {
+      "key": "pkg:hex/phoenix_live_view@1.1.6",
+      "reason": "other"
+    },
+    {
+      "key": "pkg:hex/plug@1.13.0",
+      "reason": "invalid"
+    },
+    {
+      "key": "pkg:hex/plug@1.13.1",
+      "reason": "invalid"
+    },
+    {
+      "key": "pkg:hex/plug@1.20.0",
+      "reason": "invalid"
+    },
+    {
+      "key": "pkg:hex/plug@1.20.1",
+      "reason": "invalid"
+    },
+    {
+      "key": "pkg:hex/tesla@1.8.1",
+      "reason": "other"
+    }
+  ],
+  "claims": 15,
+  "withdrawn": 0,
+  "unresolved": [],
+  "evidence": [
+    {
+      "url": "https://repo.hex.pm/packages/cowlib",
+      "sha256": "6c9732d2a5c523dd9231706e10781678b923bbdcb68203878807d6a9b502131a"
+    },
+    {
+      "url": "https://repo.hex.pm/packages/ex_doc",
+      "sha256": "b61aabc05c8862dfd883f270a1f412c7a7f972998bbdcd992df6e1539be1b858"
+    },
+    {
+      "url": "https://repo.hex.pm/packages/hackney",
+      "sha256": "e5c059fa2cb1b74e02b664d84dfb1a34960740a3891d8721bf3070d4798196a5"
+    },
+    {
+      "url": "https://repo.hex.pm/packages/phoenix_live_view",
+      "sha256": "d83ddf8e884f3572b761d6f2d086ea9b4ec543d12f2cac6b6a833cdfe116638e"
+    },
+    {
+      "url": "https://repo.hex.pm/packages/plug",
+      "sha256": "4d2c2287c8a44dacbbba4d0a565cf014ce005f86c2aa7354dca16325ded0a227"
+    },
+    {
+      "url": "https://repo.hex.pm/packages/tesla",
+      "sha256": "97731887dc2b47ac5e85b2af9a6aed4959608f88cd5f64493d76266578a13662"
+    }
+  ],
+  "freshness": {
+    "accessedAt": "2026-12-22",
+    "maxAgeDays": 90
+  },
+  "precision": {
+    "basis": "retirement status in the recorded Hex registry responses",
+    "ambiguousPromoted": 0
+  },
+  "replay": {
+    "identicalOnRepeat": true
+  }
+}
