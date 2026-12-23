@@ -133,6 +133,7 @@ test("workflow jobs declare permissions within the inventory's reviewed limits",
       if (file === "jsr-recovery.yml" && id === "publish")
         allowed = { contents: "read", attestations: "read", "id-token": "write" };
       if (file === "release-verify.yml" && id === "close-milestone") allowed = { issues: "write" };
+      if (file === "release-verify.yml" && id === "record") allowed = { ...allowed, actions: "read" }; // Downloads main CI evidence.
       // Read the run's job links and the checked-in metrics template.
       if (file === "autopilot.yml" && id === "triage")
         allowed = {
