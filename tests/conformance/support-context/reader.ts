@@ -15,7 +15,7 @@ for (const layer of document.layers) {
   for (const field of expected.layerFields) assert.ok(field in layer, `missing layer field ${field}`);
   assert.equal(layer.status, expected.layers[layer.layer], `${layer.layer} status`);
 }
-const distribution = document.layers.find((layer) => layer.layer === "distribution");
+const distribution = document.layers.find((layer: any) => layer.layer === "distribution");
 assert.equal(distribution.fixes?.length ?? 0, expected.fixCount);
 if (expected.fixCount > 0) assert.equal(distribution.fixes[0].advisory.id, expected.advisoryId);
 console.log("ok support-context typescript");

@@ -20,7 +20,7 @@ for (const tuple of document.ranked) {
 }
 assert.equal(document.ranked.length, expected.rankedCount);
 assert.deepEqual(
-  document.ranked.map((tuple) => tuple.guaranteedDays),
+  document.ranked.map((tuple: any) => tuple.guaranteedDays),
   expected.rankedDays,
 );
 assert.equal(document.best.identity, expected.bestIdentity);
@@ -31,7 +31,7 @@ assert.equal(document.best.limitingComponent.purl, expected.limitingPurl);
 assert.equal(document.best.limitingComponent.version, expected.limitingVersion);
 assert.equal(document.best.limitingComponent.end, expected.limitingEnd);
 assert.deepEqual(
-  document.unknown.map((entry) => entry.reason),
+  document.unknown.map((entry: any) => entry.reason),
   expected.unknownReasons,
 );
 assert.equal(document.unknown[0].version, expected.unknownVersion);

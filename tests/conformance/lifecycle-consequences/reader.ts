@@ -11,11 +11,11 @@ assert.deepEqual(document.query, expected.query);
 assert.equal(document.milestones.length, expected.milestoneCount);
 assert.equal(document.operations.length, expected.operationCount);
 assert.deepEqual(
-  document.milestones.map((m) => m.event),
+  document.milestones.map((m: any) => m.event),
   expected.events,
 );
 assert.deepEqual(
-  document.operations.map((o) => o.status),
+  document.operations.map((o: any) => o.status),
   expected.statuses,
 );
 for (const milestone of document.milestones) {
@@ -26,5 +26,5 @@ for (const operation of document.operations) {
   for (const field of expected.operationFields) assert.ok(field in operation, `missing operation field ${field}`);
   assert.ok(Array.isArray(operation.evidence) && operation.evidence.length > 0, "missing operation evidence");
 }
-assert.ok(!document.milestones.some((m) => m.event === "shutdown"));
+assert.ok(!document.milestones.some((m: any) => m.event === "shutdown"));
 console.log("ok lifecycle-consequences typescript");

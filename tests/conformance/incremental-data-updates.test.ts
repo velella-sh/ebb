@@ -8,7 +8,7 @@ import { verifyDataBundle } from "../../src/verify.js";
 const vectorsPath = "conformance/vectors/incremental-data-updates.json";
 
 test("the standalone incremental-data-updates validator accepts positive and rejects negative vectors", () => {
-  const output = execFileSync("python3", ["tools/conformance/incremental-data-updates.py"], {
+  const output = execFileSync(process.execPath, ["dist/tools/conformance/incremental-data-updates.js"], {
     encoding: "utf8",
   });
   assert.match(output, /validated 11 incremental data update vectors/u);

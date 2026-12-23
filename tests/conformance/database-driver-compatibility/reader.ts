@@ -10,7 +10,7 @@ for (const field of ["schemaVersion", "status", "reason", "acceptedRowIds", "rej
 assert.equal(doc.query.runtimes.length, 2);
 assert.equal(doc.candidates.length, expected.candidateCount);
 assert.deepEqual(
-  doc.candidates[0].constraints.map((c) => c.status),
+  doc.candidates[0].constraints.map((c: any) => c.status),
   expected.constraintStatuses,
 );
 assert.equal(doc.candidates[0].source.url, expected.sourceUrl);

@@ -9,11 +9,11 @@ for (const field of ["schemaVersion", "status", "reason", "acceptedRowIds", "rej
   assert.deepEqual(doc[field], expected[field], field);
 assert.equal(doc.candidates.length, expected.candidateCount);
 assert.deepEqual(
-  doc.candidates[0].constraints.map((c) => c.status),
+  doc.candidates[0].constraints.map((c: any) => c.status),
   expected.constraintStatuses,
 );
 assert.deepEqual(
-  doc.intersections.map((entry) => entry.status),
+  doc.intersections.map((entry: any) => entry.status),
   expected.intersectionStatuses,
 );
 assert.equal(doc.apiServerSkew.status, expected.skewStatus);
