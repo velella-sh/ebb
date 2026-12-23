@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": null,
+  "commit": null,
+  "version": 1,
+  "lastRun": 51331474529,
+  "events": [
+    {
+      "at": "2026-12-23T16:16:08.952Z",
+      "run": "51331474529",
+      "event": "held",
+      "hash": "278c257680d860d63eb51abc244ad6c988595f76156a90ea53bb95b3a67b52dd",
+      "reasons": [
+        "publisher spike: %40babel",
+        "publisher spike: %40ldapjs",
+        "publisher spike: %40types",
+        "publisher spike: registry.npmjs.org",
+        "publisher spike: www.npmjs.com"
+      ]
+    }
+  ],
+  "pending": {
+    "hash": "278c257680d860d63eb51abc244ad6c988595f76156a90ea53bb95b3a67b52dd",
+    "confirmed": false
+  }
+}
