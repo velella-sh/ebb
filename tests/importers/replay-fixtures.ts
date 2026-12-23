@@ -153,6 +153,9 @@ export async function replayFixture(registered: RegisteredImporter) {
     case "database-driver-compatibility":
       path = `${recordings}/database-driver-compatibility/fixture.json`;
       break;
+    case "gpu-compatibility":
+      path = `${recordings}/gpu-compatibility/fixture.json`;
+      break;
     case "kubernetes-compatibility":
       path = `${recordings}/kubernetes-compatibility/fixture.json`;
       break;

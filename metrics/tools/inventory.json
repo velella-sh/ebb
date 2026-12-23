@@ -1396,6 +1396,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/gpu-compatibility.ts",
+      "callers": [
+        "tests/importers/gpu-compatibility.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/managed-database-depth.ts",
       "callers": [
         "tests/importers/managed-database-depth.test.ts",
@@ -3295,6 +3305,16 @@
         "tests/importers/go-top.test.ts",
         "tools/coverage/go-module-deprecated.ts",
         "tools/importers/go-ranked.ts"
+      ],
+      "folder": "tools/importers/selection",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/selection/gpu-compatibility.ts",
+      "callers": [
+        "tests/importers/gpu-compatibility.test.ts",
+        "tools/importers/gpu-compatibility.ts"
       ],
       "folder": "tools/importers/selection",
       "unused": false,

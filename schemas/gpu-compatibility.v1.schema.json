@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/ebb/schemas/gpu-compatibility.v1.schema.json",
+  "title": "Ebb GPU compatibility result v1",
+  "description": "Framework CUDA builds evaluated against OS scoped NVIDIA driver minima. See docs/spec/gpu-compatibility.md.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "query",
+    "status",
+    "reason",
+    "requirement",
+    "driver",
+    "caveats",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "ebb.gpu-compatibility.v1"
+    },
+    "query": {
+      "type": "object",
+      "required": [
+        "subject",
+        "version",
+        "os",
+        "build",
+        "driver",
+        "cuda",
+        "cudnn"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "subject": {
+          "type": "string",
+          "pattern": "^pkg:pypi/[^@?#\\s]+$"
+        },
+        "version": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "os": {
+          "enum": [
+            "linux",
+            "windows"
+          ]
+        },
+        "build": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/nonEmpty"
+            }
+          ]
+        },
+        "driver": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/version"
+            }
+          ]
+        },
+        "cuda": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/version"
+            }
+          ]
+        },
+        "cudnn": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/version"
+            }
+          ]
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "supported",
+        "not-supported",
+        "not-required",
+        "unknown"
+      ]
+    },
+    "reason": {
+      "$ref": "#/$defs/nonEmpty"
+    },
+    "requirement": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "cuda",
+            "cudnn",
+            "runtime"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "cuda": {
+              "$ref": "#/$defs/version"
+            },
+            "cudnn": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/version"
+                }
+              ]
+            },
+            "runtime": {
+              "enum": [
+                "bundled",
+                "tested-configuration"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "driver": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "minimum",
+            "mode"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "minimum": {
+              "$ref": "#/$defs/version"
+            },
+            "mode": {
+              "enum": [
+                "toolkit",
+                "minor-version"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "caveats": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonEmpty"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rowId",
+          "source"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "rowId": {
+            "$ref": "#/$defs/nonEmpty"
+          },
+          "source": {
+            "type": "object",
+            "required": [
+              "url",
+              "title",
+              "accessedAt"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "url": {
+                "type": "string",
+                "pattern": "^https://\\S+$"
+              },
+              "title": {
+                "$ref": "#/$defs/nonEmpty"
+              },
+              "accessedAt": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "nonEmpty": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+(\\.\\d+){0,3}$"
+    }
+  }
+}

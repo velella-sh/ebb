@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-23",
+  "commit": "c0ab51c721373112d002af28bbec06cba927f588",
+  "selection": "tools/importers/selection/gpu-compatibility.json",
+  "baseline": {
+    "eligibleKeys": 206,
+    "coverageDenominator": 206,
+    "uniqueVerifiedFacts": 0
+  },
+  "candidate": {
+    "uniqueVerifiedFacts": 206,
+    "coverageDenominator": 206,
+    "fixedCohortCovered": 206,
+    "addedUniqueVerifiedFacts": 206,
+    "inventoryRows": 206
+  },
+  "unresolvedRecords": [
+    {
+      "scope": "PyTorch default PyPI wheels",
+      "reason": "A command without a CUDA index or local version does not state its CUDA runtime."
+    },
+    {
+      "scope": "TensorFlow linux tensorflow-cuda13-2.22.0",
+      "reason": "The row does not state one exact release, CUDA and cuDNN version (CUDA \"13.0\", cuDNN \"9.12\")."
+    }
+  ],
+  "sourceAge": {
+    "oldest": "2026-12-23",
+    "accessedAt": "2026-12-23",
+    "days": 0,
+    "maxAgeDays": 30
+  },
+  "precision": {
+    "checkedCases": 7,
+    "verifiedCases": 7,
+    "ratio": 1
+  },
+  "replay": {
+    "identicalOnRepeat": true
+  },
+  "inventoryGrowth": {
+    "pytorchBuilds": 107,
+    "tensorflowConfigurations": 39,
+    "nvidiaDriverRows": 60
+  }
+}

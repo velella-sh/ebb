@@ -53,6 +53,7 @@ The Lifecycle Format has no version number. Producers and consumers MUST NOT ide
 | [Lifecycle consequences](https://velella.sh/ebb/spec/lifecycle-consequences/) | Additive offline operational consequence contract |
 | [Python compatibility](https://velella.sh/ebb/spec/python-compatibility/) | Additive offline documented Python support and installability contract |
 | [JavaScript compatibility](https://velella.sh/ebb/spec/javascript-compatibility/) | Additive offline joint framework and toolchain compatibility contract |
+| [GPU compatibility](https://velella.sh/ebb/spec/gpu-compatibility/) | Additive offline framework, CUDA and NVIDIA driver compatibility contract |
 | [Database driver compatibility](https://velella.sh/ebb/spec/database-driver-compatibility/) | Additive offline joint database driver, server and runtime compatibility contract |
 | [Kubernetes compatibility](https://velella.sh/ebb/spec/kubernetes-compatibility/) | Additive offline directional Kubernetes version skew contract |
 | [Support optimizer](https://velella.sh/ebb/spec/support-optimizer/) | Additive offline ranking of compatible version tuples by guaranteed shared support |

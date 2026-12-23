@@ -1,0 +1,3909 @@
+{
+  "$schema": "https://velella.sh/ebb/schemas/lifecycle/runtime-support.schema.json",
+  "schemaVersion": "ebb.compat.v1",
+  "rows": [
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.10.0.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=10.0|<10.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=410.48"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.10.0.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=10.0|<10.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=411.31"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.10.1.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=10.1|<10.2",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=418.39"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.10.1.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=10.1|<10.2",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=418.96"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.10.2.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=10.2|<10.3",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=440.33"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.10.2.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=10.2|<10.3",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=441.22"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.11.0.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=11.0|<11.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=450.51.05"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.11.0.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=11.0|<11.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=451.48"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.11.1.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=11.1|<11.2",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=455.23"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.11.1.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=11.1|<11.2",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=456.38"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.11.2.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=11.2|<11.3",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=460.27.03"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.11.2.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=11.2|<11.3",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=460.82"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.11.3.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=11.3|<11.4",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=465.19.01"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.11.3.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=11.3|<11.4",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=465.89"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.11.4.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=11.4|<11.5",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=470.42.01"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.11.4.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=11.4|<11.5",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=471.11"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.11.5.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=11.5|<11.6",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=495.29.05"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.11.5.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=11.5|<11.6",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=496.04"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.11.6.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=11.6|<11.7",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=510.39.01"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.11.6.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=11.6|<11.7",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=511.23"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.11.7.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=11.7|<11.8",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=515.43.04"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.11.7.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=11.7|<11.8",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=516.01"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.11.8.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=11.8|<11.9",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=520.06"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.11.8.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=11.8|<11.9",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=520.61.05"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.minor.11.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=11|<12",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=450.80.02"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-minor",
+      "source": {
+        "url": "https://docs.nvidia.com/deploy/cuda-compatibility/minor-version-compatibility.html",
+        "title": "NVIDIA CUDA minor version compatibility",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.minor.11.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=11|<12",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=452.39"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-minor",
+      "source": {
+        "url": "https://docs.nvidia.com/deploy/cuda-compatibility/minor-version-compatibility.html",
+        "title": "NVIDIA CUDA minor version compatibility",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.12.0.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=12.0|<12.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=525.60.13"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.12.0.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=12.0|<12.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=527.41"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.12.1.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=12.1|<12.2",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=530.30.02"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.12.1.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=12.1|<12.2",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=531.14"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.12.2.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=12.2|<12.3",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=535.54.03"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.12.2.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=12.2|<12.3",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=536.25"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.12.3.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=12.3|<12.4",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=545.23.06"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.12.3.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=12.3|<12.4",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=545.84"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.12.4.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=12.4|<12.5",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=550.54.14"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.12.4.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=12.4|<12.5",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=551.61"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.12.5.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=12.5|<12.6",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=555.42.02"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.12.5.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=12.5|<12.6",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=555.85"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.12.6.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=12.6|<12.7",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=560.28.03"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.12.6.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=12.6|<12.7",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=560.76"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.12.8.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=12.8|<12.9",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=570.26"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.12.8.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=12.8|<12.9",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=570.65"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.12.9.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=12.9|<12.10",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=575.51.03"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.12.9.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=12.9|<12.10",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=576.02"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.minor.12.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=12|<13",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=525"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-minor",
+      "source": {
+        "url": "https://docs.nvidia.com/deploy/cuda-compatibility/minor-version-compatibility.html",
+        "title": "NVIDIA CUDA minor version compatibility",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.minor.12.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=12|<13",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=525"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-minor",
+      "source": {
+        "url": "https://docs.nvidia.com/deploy/cuda-compatibility/minor-version-compatibility.html",
+        "title": "NVIDIA CUDA minor version compatibility",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.minor.13.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=13|<14",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=580"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-minor",
+      "source": {
+        "url": "https://docs.nvidia.com/deploy/cuda-compatibility/minor-version-compatibility.html",
+        "title": "NVIDIA CUDA minor version compatibility",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.minor.13.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=13|<14",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=580"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-minor",
+      "source": {
+        "url": "https://docs.nvidia.com/deploy/cuda-compatibility/minor-version-compatibility.html",
+        "title": "NVIDIA CUDA minor version compatibility",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.7.0.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=7.0|<7.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=346.46"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.7.0.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=7.0|<7.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=347.62"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.7.5.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=7.5|<7.6",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=352.31"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.7.5.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=7.5|<7.6",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=353.66"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.8.0.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=8.0|<8.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=367.48"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.8.0.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=8.0|<8.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=369.30"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.9.0.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=9.0|<9.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=384.81"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.9.0.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=9.0|<9.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=385.54"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.9.1.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=9.1|<9.2",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=390.46"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.9.1.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=9.1|<9.2",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=391.29"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.9.2.linux",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=9.2|<9.3",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=396.26"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.nvidia.toolkit.9.2.windows",
+      "subject": "pkg:generic/nvidia/cuda",
+      "subjectVers": "vers:intdot/>=9.2|<9.3",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/driver",
+          "vers": "vers:intdot/>=397.44"
+        }
+      ],
+      "kind": "documented",
+      "scope": "windows-toolkit",
+      "source": {
+        "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+        "title": "NVIDIA CUDA Toolkit release notes: corresponding driver versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.0.0.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.0.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/10.0"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/7.4"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.1.0.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.1.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/10.1"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/7.6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.10.0.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.10.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.2"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/8.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.11.0.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.11.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.2"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/8.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.12.0.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.12.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.8"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/8.6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.13.0.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.13.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.8"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/8.6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.14.0.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.14.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.8"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/8.7"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.15.0.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.15.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.2"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/8.9"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.16.1.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.16.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.3"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/8.9"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.17.0.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.17.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.3"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/8.9"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.18.0.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.18.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.5"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/9.3"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.19.0.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.19.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.5"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/9.3"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.2.0.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.2.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/10.1"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/7.6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.20.0.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.20.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.5"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/9.3"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.21.0.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.21.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.5"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/9.3"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.22.0.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.22.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.5"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/9.10"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.3.0.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.3.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/10.1"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/7.6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.4.0.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.4.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.0"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/8.0"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.5.0.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.5.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.2"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/8.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.6.0.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.6.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.2"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/8.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.7.0.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.7.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.2"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/8.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.8.0.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.8.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.2"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/8.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow.2.9.0.linux",
+      "subject": "pkg:pypi/tensorflow",
+      "subjectVers": "vers:pypi/2.9.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.2"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/8.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow-gpu.1.0.0.linux",
+      "subject": "pkg:pypi/tensorflow-gpu",
+      "subjectVers": "vers:pypi/1.0.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/8"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/5.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow-gpu.1.1.0.linux",
+      "subject": "pkg:pypi/tensorflow-gpu",
+      "subjectVers": "vers:pypi/1.1.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/8"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/5.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow-gpu.1.10.0.linux",
+      "subject": "pkg:pypi/tensorflow-gpu",
+      "subjectVers": "vers:pypi/1.10.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/9"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/7"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow-gpu.1.11.0.linux",
+      "subject": "pkg:pypi/tensorflow-gpu",
+      "subjectVers": "vers:pypi/1.11.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/9"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/7"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow-gpu.1.12.0.linux",
+      "subject": "pkg:pypi/tensorflow-gpu",
+      "subjectVers": "vers:pypi/1.12.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/9"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/7"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow-gpu.1.13.1.linux",
+      "subject": "pkg:pypi/tensorflow-gpu",
+      "subjectVers": "vers:pypi/1.13.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/10.0"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/7.4"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow-gpu.1.14.0.linux",
+      "subject": "pkg:pypi/tensorflow-gpu",
+      "subjectVers": "vers:pypi/1.14.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/10.0"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/7.4"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow-gpu.1.15.0.linux",
+      "subject": "pkg:pypi/tensorflow-gpu",
+      "subjectVers": "vers:pypi/1.15.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/10.0"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/7.4"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow-gpu.1.2.0.linux",
+      "subject": "pkg:pypi/tensorflow-gpu",
+      "subjectVers": "vers:pypi/1.2.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/8"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/5.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow-gpu.1.3.0.linux",
+      "subject": "pkg:pypi/tensorflow-gpu",
+      "subjectVers": "vers:pypi/1.3.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/8"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow-gpu.1.4.0.linux",
+      "subject": "pkg:pypi/tensorflow-gpu",
+      "subjectVers": "vers:pypi/1.4.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/8"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow-gpu.1.5.0.linux",
+      "subject": "pkg:pypi/tensorflow-gpu",
+      "subjectVers": "vers:pypi/1.5.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/9"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/7"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow-gpu.1.6.0.linux",
+      "subject": "pkg:pypi/tensorflow-gpu",
+      "subjectVers": "vers:pypi/1.6.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/9"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/7"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow-gpu.1.7.0.linux",
+      "subject": "pkg:pypi/tensorflow-gpu",
+      "subjectVers": "vers:pypi/1.7.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/9"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/7"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow-gpu.1.8.0.linux",
+      "subject": "pkg:pypi/tensorflow-gpu",
+      "subjectVers": "vers:pypi/1.8.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/9"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/7"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.tensorflow-gpu.1.9.0.linux",
+      "subject": "pkg:pypi/tensorflow-gpu",
+      "subjectVers": "vers:pypi/1.9.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/9"
+        },
+        {
+          "purl": "pkg:generic/nvidia/cudnn",
+          "vers": "vers:intdot/7"
+        }
+      ],
+      "kind": "documented",
+      "scope": "linux",
+      "source": {
+        "url": "https://www.tensorflow.org/install/source#gpu",
+        "title": "TensorFlow tested build configurations",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "A tested configuration; other combinations are not stated to be unsupported."
+    },
+    {
+      "id": "gpu-compatibility.torch.1.10.0.cu102",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.10.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/10.2"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu102",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.10.0.cu111",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.10.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu111",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.10.1.cu102",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.10.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/10.2"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu102",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.10.1.cu111",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.10.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu111",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.11.0.cu102",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.11.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/10.2"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu102",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.11.0.cu113",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.11.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.3"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu113",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.12.0.cu102",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.12.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/10.2"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu102",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.12.0.cu113",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.12.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.3"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu113",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.12.0.cu116",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.12.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu116",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.12.1.cu102",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.12.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/10.2"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu102",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.12.1.cu113",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.12.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.3"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu113",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.12.1.cu116",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.12.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu116",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.13.0.cu116",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.13.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu116",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.13.0.cu117",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.13.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.7"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu117",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.13.1.cu116",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.13.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu116",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.13.1.cu117",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.13.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.7"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu117",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.2.0.cu92",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.2.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/9.2"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu92",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.4.0.cu92",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.4.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/9.2"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu92",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.5.0.cu101",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.5.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/10.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu101",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.5.0.cu92",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.5.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/9.2"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu92",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.5.1.cu101",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.5.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/10.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu101",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.5.1.cu92",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.5.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/9.2"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu92",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.6.0.cu101",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.6.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/10.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu101",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.6.0.cu92",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.6.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/9.2"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu92",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.7.0.cu101",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.7.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/10.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu101",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.7.0.cu110",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.7.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.0"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu110",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.7.0.cu92",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.7.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/9.2"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu92",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.7.1.cu101",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.7.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/10.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu101",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.7.1.cu110",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.7.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.0"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu110",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.7.1.cu92",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.7.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/9.2"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu92",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.8.0.cu111",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.8.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu111",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.8.1.cu101",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.8.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/10.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu101",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.8.1.cu102",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.8.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/10.2"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu102",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.8.1.cu111",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.8.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu111",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.9.0.cu102",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.9.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/10.2"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu102",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.9.0.cu111",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.9.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu111",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.9.1.cu102",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.9.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/10.2"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu102",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.1.9.1.cu111",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/1.9.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu111",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.0.0.cu118",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.0.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu118",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.0.1.cu118",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.0.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu118",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.1.0.cu118",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.1.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu118",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.1.0.cu121",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.1.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu121",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.1.1.cu118",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.1.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu118",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.1.1.cu121",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.1.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu121",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.1.2.cu118",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.1.2",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu118",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.1.2.cu121",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.1.2",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu121",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.10.0.cu126",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.10.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu126",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.10.0.cu128",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.10.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu128",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.10.0.cu130",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.10.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/13.0"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu130",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.11.0.cu126",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.11.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu126",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.11.0.cu128",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.11.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu128",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.11.0.cu130",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.11.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/13.0"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu130",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.12.0.cu126",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.12.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu126",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.12.0.cu130",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.12.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/13.0"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu130",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.12.0.cu132",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.12.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/13.2"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu132",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.12.1.cu126",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.12.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu126",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.12.1.cu130",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.12.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/13.0"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu130",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.12.1.cu132",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.12.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/13.2"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu132",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.13.0.cu126",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.13.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu126",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.13.0.cu130",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.13.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/13.0"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu130",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.13.0.cu132",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.13.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/13.2"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu132",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.14.0.cu126",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.14.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu126",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.14.0.cu130",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.14.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/13.0"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu130",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.14.0.cu132",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.14.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/13.2"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu132",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.14.1.cu126",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.14.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu126",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.14.1.cu130",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.14.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/13.0"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu130",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.14.1.cu132",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.14.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/13.2"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu132",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.2.0.cu118",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.2.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu118",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.2.0.cu121",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.2.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu121",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.2.1.cu118",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.2.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu118",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.2.1.cu121",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.2.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu121",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.2.2.cu118",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.2.2",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu118",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.2.2.cu121",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.2.2",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu121",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.3.0.cu118",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.3.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu118",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.3.0.cu121",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.3.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu121",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.3.1.cu118",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.3.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu118",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.3.1.cu121",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.3.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu121",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.4.0.cu118",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.4.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu118",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.4.0.cu121",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.4.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu121",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.4.0.cu124",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.4.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.4"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu124",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.4.1.cu118",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.4.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu118",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.4.1.cu121",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.4.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu121",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.4.1.cu124",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.4.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.4"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu124",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.5.0.cu118",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.5.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu118",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.5.0.cu121",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.5.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu121",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.5.0.cu124",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.5.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.4"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu124",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.5.1.cu118",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.5.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu118",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.5.1.cu121",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.5.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.1"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu121",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.5.1.cu124",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.5.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.4"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu124",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.6.0.cu118",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.6.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu118",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.6.0.cu124",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.6.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.4"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu124",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.6.0.cu126",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.6.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu126",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.7.0.cu118",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.7.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu118",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.7.0.cu126",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.7.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu126",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.7.0.cu128",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.7.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu128",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.7.1.cu118",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.7.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/11.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu118",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.7.1.cu126",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.7.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu126",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.7.1.cu128",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.7.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu128",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.8.0.cu126",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.8.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu126",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.8.0.cu128",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.8.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu128",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.8.0.cu129",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.8.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.9"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu129",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.9.0.cu126",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.9.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu126",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.9.0.cu128",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.9.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu128",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.9.0.cu130",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.9.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/13.0"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu130",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.9.1.cu126",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.9.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.6"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu126",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.9.1.cu128",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.9.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/12.8"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu128",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "gpu-compatibility.torch.2.9.1.cu130",
+      "subject": "pkg:pypi/torch",
+      "subjectVers": "vers:pypi/2.9.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/nvidia/cuda",
+          "vers": "vers:intdot/13.0"
+        }
+      ],
+      "kind": "documented",
+      "scope": "cu130",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    }
+  ]
+}
