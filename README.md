@@ -9,7 +9,9 @@
 
 <p align="center">
   <strong>Nothing ships forever. Everything ebbs.</strong><br>
-  The open almanac of software end-of-life.
+  Know what ends. Decide what's next.<br>
+  The open software lifecycle decision engine, for developers and AI agents.<br>
+  Offline, zero dependencies, every rule backed by a source.
 </p>
 
 <p align="center">
@@ -22,31 +24,45 @@
   <!-- <a href="https://scorecard.dev/viewer/?uri=github.com/velella-sh/ebb"><img alt="OpenSSF Scorecard" src="https://api.securityscorecards.dev/projects/github.com/velella-sh/ebb/badge"></a> -->
 </p>
 
-```bash
-npm install @velella/ebb
-```
-
-<!-- numbers:start -->
-Data 2026.12.19 · 3064 rules · 28 registries · 2052 components · 34.0% sampled precision · 89.0% date agreement · 1.1 MiB packed
-<!-- numbers:end -->
-
-## An open format
-
-The [Lifecycle Format](docs/spec/README.md) has [schemas](docs/spec/schemas.md), a [declaration guide](docs/lifecycle-file.md), and a [conformance suite](docs/conformance.md). Readers support [TypeScript](docs/QUICKSTART.md), [Python](docs/python.md), and [Go](docs/go.md).
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#command-line">CLI</a> ·
+  <a href="#library">Library</a> ·
+  <a href="#ai-coding-agents">AI agents</a> ·
+  <a href="#ci-and-supply-chain">CI &amp; SBOM</a> ·
+  <a href="#documentation">Docs</a>
+</p>
 
 [![Ebb terminal demo](https://velella.sh/ebb/demo/terminal.svg)](https://velella.sh/ebb/demo/)
 
----
+## Quick start
 
-## Three Ways In
+No install needed:
 
-- **TypeScript / JS Library**: Zero-dependency, offline in-memory lookups across Node.js, browsers, Edge workers, Deno, and Bun. A warm single-package lookup had a median of 9.1 µs in the [Node.js benchmark](docs/benchmarks.md#recorded-ci-measurement). See [Quickstart](docs/QUICKSTART.md).
-- **Command Line (CLI)**: Inspect packages, query upcoming deadlines, find replacements, or audit CycloneDX SBOMs from the terminal. See [CLI Documentation](docs/cli.md).
-- **AI Coding Agents (MCP & Skills)**: Equip Claude Code, Cursor, Codex, and Gemini with proactive check-before-install guardrails. See [MCP Server](docs/mcp.md) and [Agent Skills](docs/skills.md).
+```bash
+npx @velella/ebb check pkg:npm/request@2.88.2 # exit 1
+# Stdout: ✖ pkg:npm/request@2.88.2: deprecated
+```
 
-Coming from xeol? See the [one-minute migration guide](docs/from-xeol.md). The Action `fail-on` input, the pre-commit hooks and the xeol replacement workflow are deprecated: see [Migrating off the deprecated CI entry points](docs/ci-surface-migration.md).
+The result tells you what happened, when, what to use instead and where the evidence is:
 
-## Library Usage
+```text
+✖ pkg:npm/request@2.88.2: deprecated
+  Rule: npm.package.request.deprecated
+  Lifecycle evidence: https://velella.sh/ebb/rules/npm-package-request-deprecated/
+  Confidence: tentative
+  Event: deprecated (2020-02-11)
+  Replacement: Native fetch or a maintained HTTP client
+  Sources:
+    - https://www.npmjs.com/package/request
+```
+
+Use it in code:
+
+```bash
+npm install @velella/ebb
+```
 
 ```ts
 import { check, replacementFor } from "@velella/ebb";
@@ -60,68 +76,176 @@ node.status;           // "end-of-life"
 node.matches[0]?.date; // "2025-04-30"
 ```
 
+Ebb answers with one of these states: `ok`, `scheduled`, `deprecated`, `unsupported`, `end-of-life` or `removed`. See the [result model](docs/result-model.md).
+
+## Features
+
+| | What you get |
+| --- | --- |
+| 🔎 **Lifecycle checks** | One package, a batch, or a whole SBOM. [Batch checking](docs/check-all.md) |
+| 🔁 **Replacements** | What to move to when something is retired |
+| 🧭 **Version picking** | Release lines Ebb knows and which one to take. [Pick a version](docs/pick-version.md) |
+| 📅 **Deadlines** | Upcoming, recent and forecast events, plus a [calendar feed](docs/upcoming.md#subscribable-calendar) |
+| ⏳ **Time travel** | Evaluate any past or future date with [`asOf`](docs/upcoming.md#evaluate-at-a-fixed-date) |
+| 🧾 **Evidence** | [Sources](docs/sources-of.md) and [confidence level](docs/confidence.md) for every rule |
+| 📦 **SBOM** | [Enrich CycloneDX and SPDX](docs/sbom.md) with lifecycle data and predictions |
+| 🛡️ **Scanners** | Pair Trivy or Grype reports with lifecycle findings |
+| 🐳 **Container images** | Resolve a Docker Official Images tag to [its base distribution](docs/image-variants.md) |
+| 🤖 **AI agents** | [MCP server](docs/mcp.md) and [Agent Skill](docs/skills.md) that check before installing |
+| ✍️ **Signed data** | Sigstore-signed updates with rollback and diff. [Data bundles](docs/DATA.md) |
+| 🌐 **Runs anywhere** | Node.js, browsers, Edge workers, Deno and Bun. [Runtimes](docs/runtimes.md) |
+| 📴 **Offline by default** | Rules ship in the package, so queries need no network. [Offline guide](docs/offline.md) |
+| 🪶 **Zero runtime dependencies** | Pure ESM with a CI-enforced [size cap](docs/SIZE.md) |
+
+Coverage spans language packages (npm, Python, Go, Rust, Java, .NET, PHP, Ruby and more), runtimes, Linux distributions, container images, databases, Kubernetes, infrastructure, serverless platforms, GitHub Actions and AI models. See the [coverage report](docs/coverage-report.md).
+
+## Command line
+
+```bash
+# Batch check a CycloneDX or SPDX SBOM, or a list of PURLs
+npx @velella/ebb check-all bom.json # exit 1
+
+# List release lines and the best known option
+npx @velella/ebb versions pkg:github/nodejs/node --as-of 2026-11-15
+# Stdout: pkg:github/nodejs/node as of 2026-11-15
+
+# What ends in the next 90 days?
+npx @velella/ebb upcoming --within 90d --ecosystem nodejs --as-of 2026-04-01
+# Stdout: Upcoming deadlines within 90d (as of 2026-04-01, until 2026-06-30): 2 events
+
+# Will this still be supported on a future date?
+npx @velella/ebb as-of 2027-05-01 node 22.11.0 # exit 1
+# Stdout: ✖ node@22.11.0: end-of-life
+
+# What should I use instead?
+npx @velella/ebb replacement pkg:npm/request 2.88.2
+# Stdout: Native fetch or a maintained HTTP client
+```
+
+<details>
+<summary><strong>All commands</strong></summary>
+
+| Command | Purpose |
+| --- | --- |
+| `check`, `as-of`, `check-all` | Check now, at a date, or in batch |
+| `replacement`, `versions`, `rules` | Find what to use next |
+| `upcoming`, `forecast`, `recent`, `timeline` | Follow deadlines |
+| `sources`, `stale`, `decision-diff` | Audit evidence and explain verdict changes |
+| `sbom enrich`, `bridge` | Work with SBOMs and scanner reports |
+| `update`, `diff`, `verify`, `cache`, `data-status`, `release-log` | Manage signed data |
+| `validate`, `conformance` | Check lifecycle declarations and Lifecycle Format readers |
+| `mcp` | Serve AI agents |
+
+Output formats: `text`, `markdown`, `json`, `ical`, `openmetrics` and `xeol-json`. Exit codes: `0` success, `1` policy threshold met, `2` bad input. Full reference: [CLI documentation](docs/cli.md).
+
+</details>
+
+## Library
+
+A warm single-package lookup had a median of 9.1 µs in the [Node.js benchmark](docs/benchmarks.md#recorded-ci-measurement).
+
 ```ts
 import { check } from "@velella/ebb";
 
-check("pkg:npm/left-pad", "1.3.0");
-check("pkg:github/nodejs/node", "28.0.0");
-check("node", "18.20.4");
-check("pkg:github/nodejs/node", "22.11.0", "2026-04-01");
+check("pkg:npm/left-pad", "1.3.0").status;                      // "deprecated"
+check("pkg:github/nodejs/node", "28.0.0").status;               // "ok"
+check("pkg:github/nodejs/node", "22.11.0", "2026-04-01").status; // "scheduled"
+check("node", "18.20.4").status;                                // "end-of-life"
 ```
 
 ```ts
 import { checkAll, rulesFor } from "@velella/ebb";
 
 const pythonEolRules = rulesFor("pkg:github/python/cpython", { event: "end-of-life" });
-pythonEolRules.some((rule) => rule.id === "python.runtime.eol-3.10-and-older");
+pythonEolRules.some((rule) => rule.id === "python.runtime.eol-3.10-and-older"); // true
 
 const batch = checkAll([
   { purl: "pkg:npm/request", version: "2.88.2" },
   { purl: "pkg:github/nodejs/node", version: "18.20.4" },
 ]);
-batch.summary.total;
+batch.summary.total; // 2
 ```
 
-The legacy keys `pkg:generic/nodejs` and `pkg:generic/python` still work.
+The legacy keys `pkg:generic/nodejs` and `pkg:generic/python` still work. Start with the [Quickstart](docs/QUICKSTART.md), or read lifecycle files from [Python](docs/python.md) and [Go](docs/go.md).
 
-## CLI Usage
+## AI coding agents
+
+Agents often suggest packages and runtimes that are already dead. Ebb lets them check first.
 
 ```bash
-# Check lifecycle status for a package
-npx @velella/ebb check pkg:npm/request@2.88.2 # exit 1
-# Stdout: ✖ pkg:npm/request@2.88.2: deprecated
-
-# List release lines and the best known option
-npx @velella/ebb versions pkg:github/nodejs/node --as-of 2026-11-15
-# Stdout: pkg:github/nodejs/node as of 2026-11-15
-
-# Query upcoming deadlines from a fixed date
-npx @velella/ebb upcoming --within 90d --ecosystem nodejs --as-of 2026-04-01
-# Stdout: Upcoming deadlines within 90d (as of 2026-04-01, until 2026-06-30): 2 events
-
-# Evaluate lifecycle status as of a past or future date
-npx @velella/ebb as-of 2027-05-01 node 22.11.0 # exit 1
-# Stdout: ✖ node@22.11.0: end-of-life
+claude mcp add ebb -- npx -y @velella/ebb mcp
 ```
 
-## Why Ebb
+```bash
+npx skills add velella-sh/ebb
+```
 
-- **Evidence, not opinion:** Every rule cites an authoritative vendor announcement or registry flag with reviewer provenance. See [Trust & Verification](docs/verify.md).
-- **Standard identifiers:** [Package URLs (PURL)](https://github.com/package-url/purl-spec) and [VERS](https://github.com/package-url/vers-spec) ranges throughout, passing official test suites. See [VERS Guide](docs/vers.md).
-- **Broad dataset:** See the [coverage report](docs/coverage-report.md) for rule counts and review evidence.
-- **Zero runtime dependencies.** Pure ESM with a packed size cap enforced by CI. See [package size](docs/SIZE.md) and [benchmark measurements](docs/benchmarks.md).
-- **Offline by default:** Complete rules ship in the package; queries run without network round-trips. See [Offline Guide](docs/offline.md).
-- **Cryptographic signing:** Updated data bundles are signed with Sigstore Cosign and verified offline. See [Data Bundles](docs/DATA.md) and [Verify this release](docs/verify.md).
+The [MCP server](docs/mcp.md) has setup snippets for Claude Code, Cursor, Codex, Gemini CLI, VS Code, Windsurf and Zed. Its tools:
+
+| Tool | Answers |
+| --- | --- |
+| `check_install`, `check_all` | Is it safe to add this? |
+| `replacement_for`, `pick_version` | What should I use instead, and which version? |
+| `runtime_support` | Is this runtime still supported? |
+| `sources_of`, `decision_diff` | Why, and what changed? |
+| `predict_eol` | When is it likely to end? |
+
+See the [agent demo](docs/demo/agent.md) and [evaluation report](docs/agent-evals.md).
+
+## CI and supply chain
+
+```yaml
+- uses: actions/checkout@v4
+- uses: velella-sh/ebb@v0
+  with:
+    purls: |
+      pkg:npm/request@2.88.2
+      pkg:generic/node@22.0.0
+```
+
+The [GitHub Action](action/README.md) writes a job summary with deadlines, replacements and evidence links. It can also enrich an SBOM:
+
+```bash
+npx @velella/ebb sbom enrich bom.json --out bom.enriched.json
+```
+
+Ready-made [examples](examples): GitHub Actions, pre-commit, Dockerfile, `package.json`, CycloneDX, scanners, Prometheus, Grafana, Cloudflare and Vercel workers, browser, Deno, Bun and a static API.
+
+Also available without installing anything: the [static JSON API](docs/static-api.md) and [embeddable release-line cards](docs/cards.md).
+
+## Trust
+
+- **Evidence, not opinion.** Every rule cites a vendor announcement, release schedule or registry flag, never a blog post. See [writing a rule](docs/RULES.md).
+- **Standard identifiers.** [Package URLs](https://github.com/package-url/purl-spec) and [VERS](docs/vers.md) ranges, passing the official test suites.
+- **Verifiable releases.** Data bundles are signed with Sigstore Cosign and verified offline. See [Verify this release](docs/verify.md).
+- **Measured in public.** Precision is the share of sampled rules that were independently confirmed; unverified rules count against it. See the [method and results](docs/accuracy.md) and the [comparison with other databases](docs/compare.md).
+
+<!-- numbers:start -->
+Data 2026.12.19 · 3064 rules · 28 registries · 2052 components · 34.0% sampled precision · 89.0% date agreement · 1.1 MiB packed
+<!-- numbers:end -->
+
+## An open format
+
+Ebb is also a specification. The [Lifecycle Format](docs/spec/README.md) has [schemas](docs/spec/schemas.md), a [declaration guide](docs/lifecycle-file.md) and a [conformance suite](docs/conformance.md), so maintainers can [declare their own lifecycle dates](docs/declared.md) and other tools can read them.
 
 ## Documentation
 
 - **Guides**: [Quickstart](docs/QUICKSTART.md) · [CLI](docs/cli.md) · [Trust & Verification](docs/verify.md) · [Comparing Sources](docs/compare.md) · [Writing a Rule](docs/RULES.md) · [Importers](docs/IMPORTERS.md)
-- **Features**: [Static JSON API](docs/static-api.md) · [Calendar Subscription](docs/upcoming.md#subscribable-calendar) · [Upcoming Deadlines](docs/upcoming.md) · [Time-Travel (`asOf`)](docs/upcoming.md#evaluate-at-a-fixed-date) · [GitHub Action](action/README.md)
-- **Agents**: [MCP Server (`ebb mcp`)](docs/mcp.md) · [Agent Skills](docs/skills.md) · [Agent Demo](docs/demo/agent.md) · [Evaluations Report](docs/agent-evals.md)
+- **Features**: [Static JSON API](docs/static-api.md) · [Calendar Subscription](docs/upcoming.md#subscribable-calendar) · [Upcoming Deadlines](docs/upcoming.md) · [Time-Travel (`asOf`)](docs/upcoming.md#evaluate-at-a-fixed-date) · [GitHub Action](action/README.md) · [SBOM](docs/sbom.md)
+- **Agents**: [MCP Server](docs/mcp.md) · [Agent Skills](docs/skills.md) · [Agent Demo](docs/demo/agent.md) · [Evaluations Report](docs/agent-evals.md)
 - **Runtimes**: [Node.js](docs/QUICKSTART.md) · [Browsers](docs/runtimes.md#browser) · [Edge / Workers](docs/runtimes.md#edge-and-workers) · [Deno](docs/runtimes.md#deno-and-jsr) · [Bun](docs/runtimes.md#bun)
 - **Reference**: [Result Model](docs/result-model.md) · [Batch Checking](docs/check-all.md) · [Evidence Sources](docs/sources-of.md) · [Confidence Levels](docs/confidence.md) · [API Stability](docs/API-STABILITY.md) · [Data Changelog](DATA-CHANGELOG.md)
+- **Migrating**: [From xeol](docs/from-xeol.md) · [Deprecated CI entry points](docs/ci-surface-migration.md) (the Action `fail-on` input, pre-commit hooks and xeol replacement workflow)
 
-## Contributing & License
+## Contributing
 
-Contributions are welcome. Every rule requires an authoritative source: see [CONTRIBUTING.md](CONTRIBUTING.md).
-Code is [MIT](LICENSE); dataset is [CC BY 4.0](LICENSE-DATA). Part of [Velella](https://velella.sh).
+Missing a product or spotted a wrong date? Contributions are welcome. Every rule needs an authoritative source: see [CONTRIBUTING.md](CONTRIBUTING.md) and [adding a product](docs/add-a-product.md).
+
+## License
+
+Code is [MIT](LICENSE); the dataset is [CC BY 4.0](LICENSE-DATA). Part of [Velella](https://velella.sh).
+
+<p align="center">
+  <strong>Nothing ships forever. Everything ebbs.</strong><br>
+  <a href="https://github.com/velella-sh/ebb">⭐ Star Ebb on GitHub</a>
+</p>
