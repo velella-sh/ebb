@@ -245,7 +245,11 @@ export function normalizeSupportContext(
   let qualifiers: Record<string, string> | undefined;
   if (purlOrName.toLowerCase().startsWith("pkg:")) {
     const parsed = parsePurl(normalizePurl(purlOrName));
-    qualifiers = supportContextQualifiers(parsed);
+    // PURLs come from other tools: a qualifier that cannot be read as context is ignored, not an error.
+    const usable = Object.entries(supportContextQualifiers(parsed) ?? {}).filter(([key, value]) =>
+      key === "entitlement" ? /^\s*(active|inactive|unknown)\s*$/iu.test(value) : value.trim() !== "",
+    );
+    if (usable.length > 0) qualifiers = Object.fromEntries(usable);
   }
   for (const key of SNAPSHOT_KEYS) {
     const fromContext =
@@ -468,7 +472,8 @@ export function clearSupportContextCache(): void {
 export function resolveSupportContext(input: ResolveSupportContextInput): SupportContextReport {
   const key = supportContextCacheKey(input);
   const cached = supportContextCache.get(key);
-  if (cached) return cached;
+  // Callers get their own copy, so editing a result cannot change later answers.
+  if (cached) return structuredClone(cached);
   const report: SupportContextReport = {
     schemaVersion: "ebb.support-context.v1",
     query: {
@@ -493,5 +498,5 @@ export function resolveSupportContext(input: ResolveSupportContextInput): Suppor
   };
   if (supportContextCache.size >= 512) supportContextCache.clear();
   supportContextCache.set(key, report);
-  return report;
+  return structuredClone(report);
 }
