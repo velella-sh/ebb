@@ -25,6 +25,7 @@ Data and signatures
   ebb verify <file> [options]                Verify a data bundle or artifact signature
   ebb update [options]                       Update lifecycle data safely and reversibly
   ebb diff [from] [to] [options]             Compare two data releases, versions, or files
+  ebb decision-diff <purl> [version]         Explain whether time or new evidence changed a verdict
   ebb cache <path|info|clear> [options]      Inspect or clear the lifecycle data cache
   ebb data-status [options]                  Show active lifecycle data freshness and origin
   ebb release-log [options]                  List signed data releases known to the local log
@@ -70,6 +71,10 @@ Options:
   --no-hint                     Deprecated (no-op)
   --offline                     Run in offline mode; block any network requests
   --from <file>                 Update data from a local bundle file and adjacent signature
+                                For decision-diff, the first day (YYYY-MM-DD)
+  --to <date>                   Second day for decision-diff
+  --from-data <snapshot>        First decision-diff snapshot: bundled, a data version, or a registry JSON file
+  --to-data <snapshot>          Second decision-diff snapshot
   --delta <file>                Update data offline by rebuilding a target from a delta manifest
   --base <file>                 Base bundle for --delta (defaults to the active cached bundle)
   -q, --quiet                   Silence warnings on stderr
@@ -107,6 +112,7 @@ Examples:
   ebb diff
   ebb diff 2026.10.01 2026.10.16
   ebb diff --format markdown
+  ebb decision-diff pkg:npm/request 2.88.2 --from 2026-06-01 --to 2026-07-01 --from-data bundled --to-data bundled
   ebb bridge trivy report.json
   grype alpine:3.14 -o json | ebb bridge grype -
 `;

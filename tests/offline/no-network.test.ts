@@ -144,6 +144,17 @@ describe("offline-1: core API makes no network requests", () => {
     assert.equal(res.schemaVersion, "ebb.upgrade-paths.v1");
   });
 
+  it("decisionDiff", () => {
+    const res = ebb.decisionDiff({
+      purl: "pkg:npm/request",
+      version: "2.88.2",
+      from: "2026-06-01",
+      to: "2026-07-01",
+      snapshots: { from: "bundled", to: "bundled" },
+    });
+    assert.equal(res.effect, "unchanged");
+  });
+
   it("checkAll", async () => {
     const res = await ebb.checkAll([{ purl: "pkg:npm/express", version: "4.18.2" }]);
     assert.ok(res);

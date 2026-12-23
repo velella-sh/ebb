@@ -14,9 +14,9 @@ const repetitions = 3;
 const providers = ["claude", "codex"] as const;
 
 export function verifyToolTaskLimit(total: number, cap: string | undefined): void {
-  if (total !== 330 || !cap || !/^\d+$/u.test(cap) || !Number.isSafeInteger(Number(cap)) || total > Number(cap)) {
+  if (total !== 360 || !cap || !/^\d+$/u.test(cap) || !Number.isSafeInteger(Number(cap)) || total > Number(cap)) {
     throw new Error(
-      `The two-runner MCP benchmark requires 330 task attempts within EBB_MCP_EVAL_TASK_CAP (requested ${total}).`,
+      `The two-runner MCP benchmark requires 360 task attempts within EBB_MCP_EVAL_TASK_CAP (requested ${total}).`,
     );
   }
 }
@@ -44,7 +44,7 @@ export async function runMcpToolEvaluations(output: string): Promise<void> {
   const { tools } = response?.result as { tools: McpToolDefinition[] };
   const ajv = new Ajv2020({ strict: false });
   const validators = new Map(tools.map((tool) => [tool.name, ajv.compile(tool.inputSchema)]));
-  if (validators.size !== 11) throw new Error("Expected eleven tools in the MCP benchmark server.");
+  if (validators.size !== 12) throw new Error("Expected twelve tools in the MCP benchmark server.");
   for (const [tool, validator] of validators) {
     const group = tasks.filter(({ expectTool, toolInput }) => expectTool === tool && validator(toolInput));
     if (group.length !== 5) throw new Error(`Expected five schema-valid tasks for ${tool}.`);

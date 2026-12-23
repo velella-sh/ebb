@@ -31,11 +31,17 @@ export class DiffError extends EbbError {
   }
 }
 
+/** One field that differs between two versions of a rule. */
 export interface RuleFieldChange {
+  /** Rule field name. */
   readonly field: string;
+  /** Value in the first dataset. */
   readonly from: unknown;
+  /** Value in the second dataset. */
   readonly to: unknown;
+  /** Days a deadline moved, when both sides have one. */
   readonly shiftDays?: number | undefined;
+  /** Human-readable summary of the change. */
   readonly description?: string | undefined;
 }
 

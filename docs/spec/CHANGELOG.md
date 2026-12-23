@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-23 · Decision diff
+
+The [decision-diff contract](https://velella.sh/ebb/spec/decision-diff/) adds the `ebb.decision-diff.v1` profile, its [JSON Schema](https://velella.sh/ebb/schemas/decision-diff.v1.schema.json), `decisionDiff()`, `ebb decision-diff` and the `decision_diff` MCP tool for separating the effect of elapsed time from revised evidence across two snapshots. The existing data diff and readers are unchanged.
+
 ## 2026-12-23 · Web API removals
 
 The [web API removals contract](https://velella.sh/ebb/spec/web-api-removals/) adds `deprecated` and `removed` rules for `pkg:generic/web-api` symbols per browser and execution context. Existing payloads and readers are unchanged.

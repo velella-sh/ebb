@@ -78,6 +78,7 @@ templates intentionally repeat headings.
 - [/spec/kubernetes-compatibility/](/spec/kubernetes-compatibility/)
 - [/spec/support-optimizer/](/spec/support-optimizer/)
 - [/spec/upgrade-paths/](/spec/upgrade-paths/)
+- [/spec/decision-diff/](/spec/decision-diff/)
 - [/spec/npm-version-depth/](/spec/npm-version-depth/)
 - [/spec/pypi-yanked/](/spec/pypi-yanked/)
 - [/spec/cargo-yanked/](/spec/cargo-yanked/)

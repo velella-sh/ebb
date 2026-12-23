@@ -11,6 +11,8 @@ const EXPECTED_SNAPSHOT: Record<string, string> = {
     'Call to audit multiple versions. Supply versioned PURLs or objects with purl and version. Results preserve input order, including individual errors. Example: {"items":["pkg:npm/request@2.88.2",{"purl":"node","version":"18.0.0"}]}.',
   check_install:
     'Call before running an install command. Checks packages parsed from npm, pnpm, yarn, bun, pip, cargo or go commands without executing them or resolving dependencies. Example: {"command":"npm install request@2.88.2"}.',
+  decision_diff:
+    'Call to explain why a lifecycle verdict differs: elapsed time, revised evidence, or both. Evaluates one version on two days against two local snapshots, offline. Example: {"purl":"pkg:npm/request","version":"2.88.2","from":"2026-06-01","to":"2026-07-01","fromData":"bundled","toData":"bundled"}.',
   diff: 'Call to compare lifecycle datasets. Reports added, changed, renamed and removed rules. Text defaults to Markdown. Use format json for JSON text. Example: {"from":"bundled","to":"active"}.',
   pick_version:
     'Call before choosing a runtime or a major version. Compare known release lines, sources and coverage gaps. A recommendation may be absent. Example: {"purl":"node","as_of":"2026-11-15"}.',

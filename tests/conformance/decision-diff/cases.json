@@ -1,0 +1,70 @@
+{
+  "input": {
+    "purl": "pkg:npm/ebb-fixture",
+    "version": "1.0.0",
+    "from": "2026-06-01",
+    "to": "2026-07-01",
+    "snapshots": {
+      "from": {
+        "schemaVersion": "ebb.registry.v2",
+        "ecosystem": "npm",
+        "rules": [
+          {
+            "id": "npm.package.ebb-fixture.support",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/ebb-fixture",
+            "vers": "vers:npm/<2.0.0",
+            "event": "scheduled-end-of-life",
+            "title": "Fixture 1.x support ends",
+            "summary": "Synthetic rule for the decision diff vectors.",
+            "severity": "low",
+            "deadline": "2026-06-30",
+            "sources": [
+              {
+                "url": "https://example.com/schedule",
+                "title": "Synthetic schedule",
+                "accessedAt": "2026-05-01"
+              }
+            ],
+            "provenance": {
+              "observedAt": "2026-05-01",
+              "reviewedAt": "2026-05-01",
+              "reviewer": "fixture",
+              "method": "manual"
+            }
+          }
+        ]
+      },
+      "to": {
+        "schemaVersion": "ebb.registry.v2",
+        "ecosystem": "npm",
+        "rules": [
+          {
+            "id": "npm.package.ebb-fixture.support",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/ebb-fixture",
+            "vers": "vers:npm/<2.0.0",
+            "event": "scheduled-end-of-life",
+            "title": "Fixture 1.x support ends",
+            "summary": "Synthetic rule for the decision diff vectors.",
+            "severity": "low",
+            "deadline": "2026-09-30",
+            "sources": [
+              {
+                "url": "https://example.com/schedule-extended",
+                "title": "Synthetic schedule",
+                "accessedAt": "2026-05-01"
+              }
+            ],
+            "provenance": {
+              "observedAt": "2026-05-01",
+              "reviewedAt": "2026-05-01",
+              "reviewer": "fixture",
+              "method": "manual"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

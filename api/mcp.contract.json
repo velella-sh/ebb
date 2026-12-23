@@ -653,6 +653,101 @@
         "type": "object"
       }
     },
+    "decision_diff": {
+      "inputSchema": {
+        "properties": {
+          "context": {
+            "type": "object"
+          },
+          "format": {
+            "enum": [
+              "text",
+              "json"
+            ],
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "fromData": {
+            "type": "string"
+          },
+          "purl": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "toData": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "purl",
+          "from",
+          "to",
+          "fromData",
+          "toData"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "asOf": {
+            "type": "string"
+          },
+          "dataVersion": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "effect": {
+            "type": "string"
+          },
+          "engine": {
+            "type": "object"
+          },
+          "evaluations": {
+            "type": "object"
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "interaction": {
+            "type": "boolean"
+          },
+          "query": {
+            "type": "object"
+          },
+          "reasons": {
+            "type": "array"
+          },
+          "ruleChanges": {
+            "type": "object"
+          },
+          "schemaVersion": {
+            "type": "string"
+          },
+          "snapshots": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "evaluations",
+          "effect",
+          "reasons",
+          "explanation",
+          "asOf",
+          "dataVersion"
+        ],
+        "type": "object"
+      }
+    },
     "diff": {
       "inputSchema": {
         "properties": {

@@ -22,6 +22,7 @@ for (const name of [
   "release-history.v1",
   "cli-output.v1",
   "lifecycle-consequences.v1",
+  "decision-diff.v1",
 ]) {
   ajv.addSchema(JSON.parse(readFileSync(`schemas/${name}.schema.json`, "utf8")));
 }
@@ -99,7 +100,7 @@ describe("MCP tool structured output and outputSchema validation", () => {
 
     assert.ok(resp && resp.result);
     const tools = (resp.result as { tools: McpToolDefinition[] }).tools;
-    assert.equal(tools.length, 11);
+    assert.equal(tools.length, 12);
     assert.deepEqual(tools.map((tool) => tool.name).sort(), toolCalls.map((fixture) => fixture.name).sort());
 
     for (const tool of tools) {
@@ -113,6 +114,17 @@ describe("MCP tool structured output and outputSchema validation", () => {
     { name: "check_all", args: { items: ["pkg:npm/request@2.88.2"] } },
     { name: "check_install", args: { command: "npm install request@2.88.2" } },
     { name: "diff", args: { from: "bundled", to: "active", format: "json" } },
+    {
+      name: "decision_diff",
+      args: {
+        purl: "pkg:npm/request",
+        version: "2.88.2",
+        from: "2026-06-01",
+        to: "2026-07-01",
+        fromData: "bundled",
+        toData: "bundled",
+      },
+    },
     { name: "pick_version", args: { purl: "node", as_of: "2026-11-15" } },
     { name: "predict_eol", args: { purl: "pkg:generic/golang", version: "1.26.0" } },
     { name: "replacement_for", args: { purl: "pkg:npm/request", version: "2.88.2" } },

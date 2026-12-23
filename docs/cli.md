@@ -455,6 +455,14 @@ ebb diff 2026.10.01 2026.10.16 --format markdown
 ebb diff --ecosystem npm --json
 ```
 
+### `ebb decision-diff <purl> [version]`
+
+Evaluates one version on two days against two snapshots and says whether elapsed time, revised evidence or both changed the verdict. See [decision diff](https://velella.sh/ebb/spec/decision-diff/). `--from` and `--to` are days; `--from-data` and `--to-data` are `bundled`, a cached data version or an `ebb.registry.v2` JSON file. A missing snapshot is an error.
+
+```bash
+ebb decision-diff pkg:npm/request 2.88.2 --from 2026-06-01 --to 2026-07-01 --from-data bundled --to-data bundled
+```
+
 ### `ebb cache <path|info|clear>`
 
 Inspects, queries, or clears Ebb's downloaded lifecycle data cache.

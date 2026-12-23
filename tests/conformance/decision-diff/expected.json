@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "ebb.decision-diff.v1",
+  "purl": "pkg:npm/ebb-fixture",
+  "effect": "combined",
+  "interaction": true,
+  "reasons": ["time-changes-decision", "data-changes-decision", "interaction"],
+  "evaluations": [
+    "fromDateFromData scheduled 2026-06-30",
+    "toDateFromData end-of-life 2026-06-30",
+    "fromDateToData scheduled 2026-09-30",
+    "toDateToData scheduled 2026-09-30"
+  ]
+}

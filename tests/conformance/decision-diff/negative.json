@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "ebb.decision-diff.v1",
+  "engine": {
+    "version": "0.2.10"
+  },
+  "query": {
+    "purl": "pkg:npm/ebb-fixture",
+    "version": "1.0.0",
+    "from": "2026-06-01",
+    "to": "2026-07-01"
+  },
+  "snapshots": {
+    "from": {
+      "verification": "caller-supplied",
+      "version": null,
+      "contentDigest": "7c929e88f032851724bda5750ba0595b7f5555c845bb4fafee63ed273d60baa6"
+    },
+    "to": {
+      "verification": "caller-supplied",
+      "version": null,
+      "contentDigest": "ce09949771d61dda92dd8d422a8732ce153385ee9fd1b4368932c3a9fc3bc46c"
+    }
+  },
+  "evaluations": {
+    "fromDateFromData": {
+      "date": "2026-06-01",
+      "snapshot": "from",
+      "coverage": "covered",
+      "outcome": "scheduled",
+      "deadline": "2026-06-30",
+      "precision": "day",
+      "ruleIds": ["npm.package.ebb-fixture.support"],
+      "sources": [
+        {
+          "url": "https://example.com/schedule",
+          "title": "Synthetic schedule"
+        }
+      ]
+    },
+    "toDateFromData": {
+      "date": "2026-07-01",
+      "snapshot": "from",
+      "coverage": "covered",
+      "outcome": "end-of-life",
+      "deadline": "2026-06-30",
+      "precision": "day",
+      "ruleIds": ["npm.package.ebb-fixture.support"],
+      "sources": [
+        {
+          "url": "https://example.com/schedule",
+          "title": "Synthetic schedule"
+        }
+      ]
+    },
+    "fromDateToData": {
+      "date": "2026-06-01",
+      "snapshot": "to",
+      "coverage": "covered",
+      "outcome": "scheduled",
+      "deadline": "2026-09-30",
+      "precision": "day",
+      "ruleIds": ["npm.package.ebb-fixture.support"],
+      "sources": [
+        {
+          "url": "https://example.com/schedule-extended",
+          "title": "Synthetic schedule"
+        }
+      ]
+    },
+    "toDateToData": {
+      "date": "2026-07-01",
+      "snapshot": "to",
+      "coverage": "covered",
+      "outcome": "scheduled",
+      "deadline": "2026-09-30",
+      "precision": "day",
+      "ruleIds": ["npm.package.ebb-fixture.support"],
+      "sources": [
+        {
+          "url": "https://example.com/schedule-extended",
+          "title": "Synthetic schedule"
+        }
+      ]
+    }
+  },
+  "effect": "vendor-changed",
+  "interaction": true,
+  "reasons": ["time-changes-decision", "data-changes-decision", "interaction"],
+  "explanation": "From 2026-06-01 to 2026-07-01 the first snapshot goes scheduled (deadline 2026-06-30) → end-of-life (deadline 2026-06-30) and the second scheduled (deadline 2026-09-30) → scheduled (deadline 2026-09-30).",
+  "ruleChanges": {
+    "added": [],
+    "removed": [],
+    "changed": [
+      {
+        "id": "npm.package.ebb-fixture.support",
+        "changes": [
+          {
+            "field": "deadline",
+            "from": "2026-06-30",
+            "to": "2026-09-30",
+            "shiftDays": 92,
+            "description": "deadline extended by 92 days (2026-06-30 → 2026-09-30)"
+          },
+          {
+            "field": "sources",
+            "from": ["https://example.com/schedule"],
+            "to": ["https://example.com/schedule-extended"],
+            "description": "sources updated (+1, -1)"
+          }
+        ]
+      }
+    ],
+    "renamed": []
+  }
+}
