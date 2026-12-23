@@ -13,6 +13,7 @@ import { officialDocument } from "../../sources/source-independence.js";
 import type { Capture } from "./claim.js";
 import { osReleaseUrl } from "../../importers/os-releases.js";
 import { vendorPhasePair } from "../../importers/vendor-lines.js";
+import { PAGE_URL as APPLE_PAGE_URL, parseNotices } from "../../importers/apple-submission-rules.js";
 import { serverVendorSuccessor, vendorDistroSuccessor, vendorFeedClaim } from "./vendor-feed.js";
 
 const wording: Record<LifecycleEvent, RegExp> = {
@@ -377,6 +378,21 @@ function phpSupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Cap
   };
 }
 
+/** Apple states no lifecycle wording, only the minimum an upload must be built with. */
+function appleSubmissionClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  const platform = /^pkg:generic\/(ios|ipados|tvos|visionos|watchos)-sdk$/u.exec(rule.purl)?.[1];
+  const major = /^vers:semver\/(?:>=\d+\.0\.0\|)?<(\d+)\.0\.0$/u.exec(rule.vers)?.[1];
+  const page = citedCapture(rule, APPLE_PAGE_URL, captures);
+  if (!platform || !major || !page || rule.event !== "end-of-support") return;
+  const notice = parseNotices(page.body).notices.find(({ sdks }) => sdks[platform] === Number(major));
+  if (!notice) return;
+  return {
+    location: `${page.url}#${notice.anchor}`,
+    date: notice.date === rule.deadline,
+    authoritative: true,
+  };
+}
+
 export function documentedVendorPhases(
   left: RegistryV2Rule,
   right: RegistryV2Rule,
@@ -605,6 +621,7 @@ export function vendorClaim(
     googleFunctionsClaim(rule, captures) ??
     postgresSupportClaim(rule, captures) ??
     phpSupportClaim(rule, captures) ??
+    appleSubmissionClaim(rule, captures) ??
     vendorFeedClaim(rule, captures);
   if (typed) return typed;
   const found: { target: Target; block: string; date: boolean; url: string; official: boolean }[] = [];

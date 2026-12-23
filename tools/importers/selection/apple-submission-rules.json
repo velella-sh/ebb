@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "ebb.apple-submission-rules.selection.v1",
+  "selectionQuery": "Every app platform named by the current SDK minimum notice on Apple's upcoming requirements page.",
+  "cursor": {
+    "offset": 0,
+    "limit": 5,
+    "next": null
+  },
+  "capturedAt": "2026-12-23",
+  "eligibleKeys": ["ios-sdk@26", "ipados-sdk@26", "tvos-sdk@26", "visionos-sdk@26", "watchos-sdk@26"],
+  "skippedScopes": [
+    {
+      "scope": "macOS",
+      "reason": "The notice does not name it."
+    },
+    {
+      "scope": "deployment target",
+      "reason": "A separate requirement, not a build SDK minimum."
+    },
+    {
+      "scope": "notarization",
+      "reason": "Not an App Store Connect upload."
+    }
+  ],
+  "archiveUrl": "https://web.archive.org/web/20261223072530id_/https://developer.apple.com/support/upcoming-requirements/",
+  "inputs": [
+    {
+      "url": "https://developer.apple.com/support/upcoming-requirements/",
+      "accessedAt": "2026-12-23",
+      "sha256": "51abc8996b1c99cff949fcaacb4ff55b549eafd6a640d2882347d4f3a345b668",
+      "pointer": "article"
+    }
+  ]
+}

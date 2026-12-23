@@ -7635,6 +7635,15 @@
     ]
   },
   {
+    "purl": "pkg:generic/ipados-sdk",
+    "rules": 1,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/istio",
     "rules": 18,
     "reasonClass": "server-product",
@@ -11241,6 +11250,15 @@
     ]
   },
   {
+    "purl": "pkg:generic/tvos-sdk",
+    "rules": 1,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/ubuntu",
     "rules": 7,
     "reasonClass": "operating-system-distribution",
@@ -11254,6 +11272,24 @@
     "rules": 6,
     "reasonClass": "server-product",
     "reason": "The maintainer's support policy applies to the server distribution. Source repositories, client libraries and container artifacts have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/visionos-sdk",
+    "rules": 1,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/watchos-sdk",
+    "rules": 1,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
     "references": [
       "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
     ]

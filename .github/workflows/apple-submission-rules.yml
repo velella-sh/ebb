@@ -1,0 +1,61 @@
+name: Refresh Apple submission minimums
+
+on:
+  schedule:
+    - cron: "47 8 * * 2"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: apple-submission-rules-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - run: npm ci
+      - run: npm run build --silent
+      - name: Read Apple
+        id: refresh
+        run: |
+          set -euo pipefail
+          node dist/tools/importers/apple-submission-rules.js --record
+          if git diff --quiet -- registry; then
+            exit 0
+          fi
+          # The pull request still needs its evidence gates replayed before merge.
+          node_modules/.bin/biome format --write metrics/coverage/apple-submission-rules.json \
+            tools/importers/selection/apple-submission-rules.json
+          git add registry/swift.json metrics/coverage/apple-submission-rules.json \
+            tools/importers/selection/apple-submission-rules.json tests/importers/recordings/apple-submission-rules
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Open or update the pull request
+        if: steps.refresh.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch=automation/apple-submission-rules
+          ref="refs/heads/$branch"
+          remote=$(git ls-remote --refs origin "$ref")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          title="data: refresh Apple submission minimums"
+          git commit -m "$title"
+          git push --force-with-lease="$ref:${remote%%$'\t'*}" origin "HEAD:$ref"
+          pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --base main \
+            --json number,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | .number')
+          if [ -z "$pr" ]; then
+            gh pr create --repo "$GITHUB_REPOSITORY" --head "$branch" --base main --title "$title" \
+              --body "Source: https://developer.apple.com/support/upcoming-requirements/. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          fi

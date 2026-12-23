@@ -333,7 +333,8 @@
         "tools/source-heal/index.ts",
         "tools/sources/archive-sources.ts",
         "tools/sources/refresh-evidence.ts",
-        "tools/sources/reverify.ts"
+        "tools/sources/reverify.ts",
+        "tools/importers/apple-submission-rules.ts"
       ],
       "folder": "tools/build",
       "unused": false,
@@ -1426,6 +1427,17 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/apple-submission-rules.ts",
+      "callers": [
+        "tests/importers/apple-submission-rules.test.ts",
+        "tools/rule-checks/machine/vendor.ts",
+        ".github/workflows/apple-submission-rules.yml"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/bioconductor-lifecycle.ts",
       "callers": [
         "tests/importers/bioconductor-lifecycle.test.ts",
@@ -1614,7 +1626,8 @@
         "tools/purl/purl-migrate.ts",
         "tools/rule-checks/identity.ts",
         "tools/rule-checks/trail.ts",
-        "tools/static-api/legacy-paths.ts"
+        "tools/static-api/legacy-paths.ts",
+        "tools/importers/apple-submission-rules.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -2223,7 +2236,8 @@
         "tools/importers/serverless-1.ts",
         "tools/importers/serverless-2.ts",
         "tools/importers/shell-1.ts",
-        "tools/importers/swift-1.ts"
+        "tools/importers/swift-1.ts",
+        "tools/importers/apple-submission-rules.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -2341,7 +2355,8 @@
         "tests/importers/kit/checkpoint.test.ts",
         "tools/importers/pypi-audit.ts",
         "tools/importers/run.ts",
-        "tools/importers/scan-checkpoint.ts"
+        "tools/importers/scan-checkpoint.ts",
+        "tools/importers/apple-submission-rules.ts"
       ],
       "folder": "tools/importers/kit",
       "unused": false,
@@ -2361,7 +2376,8 @@
         "tools/importers/pypi-http.ts",
         "tools/importers/release-metadata.ts",
         "tools/importers/run.ts",
-        "tools/importers/selection/go-top.ts"
+        "tools/importers/selection/go-top.ts",
+        "tools/importers/apple-submission-rules.ts"
       ],
       "folder": "tools/importers/kit",
       "unused": false,
@@ -2842,7 +2858,8 @@
         "tools/safety/importer.ts",
         "tools/safety/route-precision.ts",
         "tools/sources/refresh-evidence.ts",
-        "tools/vendor-drift/propose.ts"
+        "tools/vendor-drift/propose.ts",
+        "tools/importers/apple-submission-rules.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -3006,7 +3023,8 @@
         "tools/importers/run.ts",
         "tools/rule-checks/machine/recording.ts",
         "tools/safety/npm-evidence.ts",
-        "tools/safety/registry-evidence.ts"
+        "tools/safety/registry-evidence.ts",
+        "tools/importers/apple-submission-rules.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -3778,7 +3796,8 @@
         "tools/safety/importer.ts",
         "tools/safety/npm-evidence.ts",
         "tools/safety/registry-evidence.ts",
-        "tools/sources/archive-sources.ts"
+        "tools/sources/archive-sources.ts",
+        "tools/importers/apple-submission-rules.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -3972,7 +3991,8 @@
         "tools/scorecard/watch.ts",
         "tools/sources/refresh-retirement.ts",
         "tools/testing/flaky.ts",
-        "tools/testing/mutation.ts"
+        "tools/testing/mutation.ts",
+        "tools/importers/apple-submission-rules.ts"
       ],
       "folder": "tools/metrics",
       "unused": false,

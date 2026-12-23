@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-23",
+  "commit": null,
+  "date": "2026-12-23",
+  "selection": {
+    "path": "tools/importers/selection/apple-submission-rules.json",
+    "digest": "f195b80c9a27692e298a1bfa9513e491b1c42edcd8119fef516493c627c17d5d"
+  },
+  "coverage": {
+    "numerator": 5,
+    "denominator": 5,
+    "growth": 4
+  },
+  "uniqueVerifiedFacts": [
+    {
+      "key": "ios-sdk@26",
+      "date": "2026-04-28",
+      "xcode": "26",
+      "source": "https://developer.apple.com/support/upcoming-requirements/#20260428a"
+    },
+    {
+      "key": "ipados-sdk@26",
+      "date": "2026-04-28",
+      "xcode": "26",
+      "source": "https://developer.apple.com/support/upcoming-requirements/#20260428a"
+    },
+    {
+      "key": "tvos-sdk@26",
+      "date": "2026-04-28",
+      "xcode": "26",
+      "source": "https://developer.apple.com/support/upcoming-requirements/#20260428a"
+    },
+    {
+      "key": "visionos-sdk@26",
+      "date": "2026-04-28",
+      "xcode": "26",
+      "source": "https://developer.apple.com/support/upcoming-requirements/#20260428a"
+    },
+    {
+      "key": "watchos-sdk@26",
+      "date": "2026-04-28",
+      "xcode": "26",
+      "source": "https://developer.apple.com/support/upcoming-requirements/#20260428a"
+    }
+  ],
+  "unresolved": [
+    {
+      "key": "20240429a",
+      "reason": "unrecognized-wording: no date, Xcode and SDK list in the known form."
+    },
+    {
+      "key": "20230731a",
+      "reason": "unrecognized-wording: no date, Xcode and SDK list in the known form."
+    },
+    {
+      "key": "20230425a",
+      "reason": "unrecognized-wording: no date, Xcode and SDK list in the known form."
+    },
+    {
+      "key": "20220425a",
+      "reason": "unrecognized-wording: no date, Xcode and SDK list in the known form."
+    }
+  ],
+  "freshness": {
+    "accessedAt": "2026-12-23",
+    "maxAgeDays": 90
+  },
+  "precision": {
+    "basis": "recorded Apple requirements page",
+    "ambiguousPromoted": 0
+  },
+  "replay": {
+    "identicalOnRepeat": true
+  },
+  "evidence": "https://web.archive.org/web/20261223072530id_/https://developer.apple.com/support/upcoming-requirements/"
+}

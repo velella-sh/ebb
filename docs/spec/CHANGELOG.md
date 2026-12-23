@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-23 · Apple submission minimums
+
+The [Apple submission minimums contract](https://velella.sh/ebb/spec/apple-submission-rules/) adds SDK rules for iPadOS, tvOS, visionOS and watchOS uploads, with create and update blocks as lifecycle consequences. Existing payloads and readers are unchanged.
+
 ## 2026-12-23 · GPU compatibility
 
 The [gpu-compatibility contract](https://velella.sh/ebb/spec/gpu-compatibility/) adds the `ebb.gpu-compatibility.v1` profile, its [JSON Schema](https://velella.sh/ebb/schemas/gpu-compatibility.v1.schema.json) and offline PyTorch, TensorFlow, CUDA and NVIDIA driver evaluation for `supports()` while keeping existing `ebb.compat.v1` tables and positional queries readable.

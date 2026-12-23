@@ -143,6 +143,10 @@ test("diff against the curated registry reports additions and leaves below-15 fo
       "swift.app-store.ios-sdk-below-17",
       "swift.app-store.ios-sdk-17",
       "swift.app-store.ios-sdk-18-through-25",
+      "swift.app-store.ipados-sdk-below-26",
+      "swift.app-store.tvos-sdk-below-26",
+      "swift.app-store.visionos-sdk-below-26",
+      "swift.app-store.watchos-sdk-below-26",
     ],
   );
   // The listing supplies the rule-wide deadline. The reviewer keeps the separate Xcode 16
