@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { parseCheckAllInput } from "../dist/src/cli.js";
 import { EbbError } from "../dist/src/errors.js";
 import { validateRegistryV2 } from "../dist/src/registry.js";

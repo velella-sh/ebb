@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { formatPurl, parsePurl, PurlError } from "../dist/src/purl.js";
 import { runs } from "./runs.ts";
 

@@ -24,8 +24,7 @@ export interface DataDeltaTarget extends DataDeltaBase {
 }
 
 export type DataDeltaOperation =
-  | { op: "copy"; from: number; to: number; at: number }
-  | { op: "insert"; at: number; data: string };
+  { op: "copy"; from: number; to: number; at: number } | { op: "insert"; at: number; data: string };
 
 export interface DataDeltaManifest {
   schemaVersion: typeof DATA_DELTA_SCHEMA_VERSION;

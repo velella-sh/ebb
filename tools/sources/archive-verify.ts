@@ -13,9 +13,7 @@ export interface Capture {
 }
 
 export type Verification =
-  | ({ kind: "exact" } & Capture)
-  | ({ kind: "nearest"; daysAway: number } & Capture)
-  | { kind: "none" };
+  ({ kind: "exact" } & Capture) | ({ kind: "nearest"; daysAway: number } & Capture) | { kind: "none" };
 
 function dayMillis(day: string): number {
   if (!isIsoDate(day)) throw new Error(`Invalid archive date ${day}.`);

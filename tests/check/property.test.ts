@@ -176,9 +176,7 @@ function randomInput(rng: Rng, registry: readonly string[]): GeneratedInput {
 }
 
 type Outcome =
-  | { kind: "result"; value: CheckResult }
-  | { kind: "purl"; error: PurlError }
-  | { kind: "vers"; error: VersError };
+  { kind: "result"; value: CheckResult } | { kind: "purl"; error: PurlError } | { kind: "vers"; error: VersError };
 
 function runCheck(purl: string, version: string): Outcome {
   try {

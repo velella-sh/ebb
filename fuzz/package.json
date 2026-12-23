@@ -2,6 +2,10 @@
   "name": "ebb-parser-fuzz",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --disable-warning=ExperimentalWarning --test *.fuzz.test.ts" },
-  "devDependencies": { "fast-check": "4.11.1" }
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test *.fuzz.test.ts"
+  },
+  "devDependencies": {
+    "fast-check": "5.0.1"
+  }
 }
