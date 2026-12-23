@@ -86,6 +86,7 @@ templates intentionally repeat headings.
 - [/spec/lambda-consequences/](/spec/lambda-consequences/)
 - [/spec/alpine-branches/](/spec/alpine-branches/)
 - [/spec/hackage-deprecations/](/spec/hackage-deprecations/)
+- [/spec/hex-retirements/](/spec/hex-retirements/)
 - [/spec/serverless-lifecycle/](/spec/serverless-lifecycle/)
 | Original source | Disposition and destination |
 | --- | --- |
