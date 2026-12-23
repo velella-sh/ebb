@@ -4,7 +4,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { partitionTests, runTests, updateFlakes } from "../tools/testing/flaky.js";
+import { partitionTests, runTests, shardTests, updateFlakes } from "../tools/testing/flaky.js";
+import { mergeFlakes } from "../tools/testing/merge-flaky.js";
 
 test("a flaky test becomes overdue on day 14 and retires after a clean stretch", () => {
   const retry = { test: { name: "test", passed_on_attempt: 1 } };
@@ -18,6 +19,21 @@ test("a flaky test becomes overdue on day 14 and retires after a clean stretch",
   const clean = { test: { name: "test", passed_on_attempt: 0 } };
   assert.deepEqual(updateFlakes(day14.history, clean, "2026-12-28").history, day14.history);
   assert.deepEqual(updateFlakes(day14.history, clean, "2026-12-29").history, {});
+});
+
+test("shard histories merge without losing a retirement, an update or a new flake", () => {
+  const base = { kept: 1, retired: 1, updated: 1 };
+  const shards = [{ kept: 1, updated: 2, first: 1 }, { ...base }, { ...base, second: 1 }];
+  assert.deepEqual(mergeFlakes(base, shards), { kept: 1, updated: 2, first: 1, second: 1 });
+});
+
+test("shards split the files by recorded time and keep browser tests apart", () => {
+  const files = ["dist/tests/a", "dist/tests/b", "dist/tests/c", "dist/tests/d", "dist/tests/browser/x"];
+  const seconds = { "dist/tests/a": 10, "dist/tests/b": 6 };
+  assert.deepEqual(shardTests(files, "1/2", seconds), ["dist/tests/a"]);
+  assert.deepEqual(shardTests(files, "2/2", seconds), ["dist/tests/b", "dist/tests/c", "dist/tests/d"]);
+  assert.deepEqual(shardTests(files, "browser", seconds), ["dist/tests/browser/x"]);
+  assert.throws(() => shardTests(files, "3/2", seconds));
 });
 
 test("detects a fixture that fails once and still rejects a persistent failure", {

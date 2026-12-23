@@ -60,19 +60,115 @@ jobs:
         if: ${{ !cancelled() }}
         run: node --test "dist/tests/contracts/*.test.js"
 
-  check:
-    name: check (node 24)
-    needs: contracts
-    if: ${{ !cancelled() }}
+  # The full suite, offline: four runners share it by file, and a fifth runs the browser tests.
+  # Pull requests run Node 24; pushes to main add Node 22.
+  test:
+    name: offline tests (node ${{ matrix.node }}, ${{ matrix.shard }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ${{ fromJSON(github.event_name == 'push' && '[24, 22]' || '[24]') }}
+        shard: [1, 2, 3, 4, browser]
     permissions:
       contents: read
       actions: read
     steps:
-      - name: Require public contract checks
-        if: needs.contracts.result != 'success'
-        run: exit 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Cache legacy Node 18 binary for engine test
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "18"
+      - name: Record legacy Node path
+        run: echo "EBB_OLD_NODE=$(which node)" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/setup
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - name: Install Playwright browsers
+        if: matrix.shard == 'browser'
+        run: ./node_modules/.bin/playwright install --with-deps chromium firefox webkit
+      - name: Set up Deno
+        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
+        with:
+          deno-version: v2.9.9
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: latest
+      - name: Restore flaky-test history from main
+        if: matrix.node == 24
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY_ID: ${{ github.event.repository.id }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=flaky-history-main&per_page=100" \
+            --jq ".artifacts | map(select(.expired == false and .workflow_run.head_branch == \"main\" and .workflow_run.head_repository_id == $REPOSITORY_ID)) | first | .workflow_run.id // empty")
+          if [ -n "$id" ]; then
+            gh run download "$id" --repo "$GITHUB_REPOSITORY" --name flaky-history-main --dir "$RUNNER_TEMP/flaky"
+          else
+            mkdir -p "$RUNNER_TEMP/flaky"
+            cp metrics/tests/flaky.json "$RUNNER_TEMP/flaky/flaky.json"
+          fi
+          cp "$RUNNER_TEMP/flaky/flaky.json" "$RUNNER_TEMP/flaky/base.json"
+          echo "EBB_FLAKY_HISTORY=$RUNNER_TEMP/flaky/flaky.json" >> "$GITHUB_ENV"
+      - name: Build the static API
+        run: npm run build:static-api
+      # Tests that only install the package share this tarball instead of each packing their own.
+      - name: Build and pack
+        run: |
+          npm run build --silent
+          mkdir -p "$RUNNER_TEMP/tarball"
+          archive=$(npm run pack:release --silent -- "$RUNNER_TEMP/tarball")
+          echo "EBB_TEST_TARBALL=$RUNNER_TEMP/tarball/$archive" >> "$GITHUB_ENV"
+      - name: Run test suite without network
+        env:
+          EBB_TEST_SHARD: ${{ matrix.shard == 'browser' && 'browser' || format('{0}/4', matrix.shard) }}
+        run: |
+          # Create an isolated network namespace with only loopback interface (no route out)
+          sudo ip netns add offline
+          sudo ip -n offline link set lo up
+
+          # Verify that outbound network attempts fail immediately
+          if sudo ip netns exec offline curl -s -m 2 https://api.github.com >/dev/null 2>&1; then
+            echo "::error::Network namespace unexpectedly reached the internet"
+            exit 1
+          fi
+
+          # Run the test suite: only local loopback server requests are possible
+          # sudo drops the job's environment, even with -E, so every variable the suite reads is named here.
+          sudo ip netns exec offline sudo -u "$USER" env "PATH=$PATH" "HOME=$HOME" CI=true \
+            "GITHUB_STEP_SUMMARY=$GITHUB_STEP_SUMMARY" "EBB_OLD_NODE=$EBB_OLD_NODE" \
+            "EBB_TEST_CONCURRENCY=$EBB_TEST_CONCURRENCY" "EBB_TEST_SHARD=$EBB_TEST_SHARD" \
+            "EBB_TEST_TARBALL=$EBB_TEST_TARBALL" ${EBB_FLAKY_HISTORY:+"EBB_FLAKY_HISTORY=$EBB_FLAKY_HISTORY"} \
+            node dist/tools/testing/flaky.js --suite
+
+          # The first shard runs the spec suites that report their pass rates. Each step has its own
+          # summary file, so they are read here, in the step that wrote them.
+          if [[ "$EBB_TEST_SHARD" == 1/* ]]; then
+            for spec in purl-spec vers-spec; do
+              if ! grep "$spec pass rate:" "$GITHUB_STEP_SUMMARY"; then
+                echo "::error::$spec pass rate missing from the job summary"
+                exit 1
+              fi
+            done
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() && github.event_name == 'push' && matrix.node == 24 && env.EBB_FLAKY_HISTORY != '' }}
+        with:
+          name: flaky-history-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/flaky
+          retention-days: 1
+          overwrite: true
+
+  lint:
+    name: lint and package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
@@ -89,68 +185,9 @@ jobs:
           tar -xzf actionlint.tar.gz actionlint
           cd "$GITHUB_WORKSPACE"
           "$RUNNER_TEMP/actionlint" -shellcheck='' -pyflakes=''
-      - name: Install Playwright browsers
-        run: ./node_modules/.bin/playwright install --with-deps chromium firefox webkit
-      - name: Set up Deno
-        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
-        with:
-          deno-version: v2.9.9
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
-        with:
-          bun-version: latest
-      - name: Restore flaky-test history from main
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPOSITORY_ID: ${{ github.event.repository.id }}
-        run: |
-          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=flaky-history-main&per_page=100" \
-            --jq ".artifacts | map(select(.expired == false and .workflow_run.head_branch == \"main\" and .workflow_run.head_repository_id == $REPOSITORY_ID)) | first | .workflow_run.id // empty")
-          if [ -n "$id" ]; then
-            gh run download "$id" --repo "$GITHUB_REPOSITORY" --name flaky-history-main --dir "$RUNNER_TEMP/flaky"
-          else
-            mkdir -p "$RUNNER_TEMP/flaky"
-            cp metrics/tests/flaky.json "$RUNNER_TEMP/flaky/flaky.json"
-          fi
-          echo "EBB_FLAKY_HISTORY=$RUNNER_TEMP/flaky/flaky.json" >> "$GITHUB_ENV"
-      - name: check
-        run: |
-          SECONDS=0
-          npm run check
-          echo "CHECK_SECONDS=$SECONDS" >> "$GITHUB_ENV"
-          if ! grep -q 'purl-spec pass rate:' "$GITHUB_STEP_SUMMARY"; then
-            echo "::error::purl-spec pass rate missing from the job summary"
-            exit 1
-          fi
-          grep 'purl-spec pass rate:' "$GITHUB_STEP_SUMMARY"
-          if ! grep -q 'vers-spec pass rate:' "$GITHUB_STEP_SUMMARY"; then
-            echo "::error::vers-spec pass rate missing from the job summary"
-            exit 1
-          fi
-          grep 'vers-spec pass rate:' "$GITHUB_STEP_SUMMARY"
-      # The merge commit and its hosted timing only exist after the PR lands.
-      - name: Record the main check time for the test consolidation
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          jq --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
-            --arg sha "$GITHUB_SHA" --argjson seconds "$CHECK_SECONDS" \
-            '.mainCI = {run: $url, commit: $sha, runner: "ubuntu-latest", node24CheckStepSeconds: $seconds}' \
-            metrics/tests/after-tidy.json > "$RUNNER_TEMP/after-tidy.json"
-          echo "Node 24 check on main: ${CHECK_SECONDS}s" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        with:
-          name: after-tidy
-          path: ${{ runner.temp }}/after-tidy.json
-          if-no-files-found: error
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: ${{ always() && github.event_name == 'push' && env.EBB_FLAKY_HISTORY != '' }}
-        with:
-          name: flaky-history-main
-          path: ${{ env.EBB_FLAKY_HISTORY }}
-          retention-days: 90
-          overwrite: true
-      # Reuse the build from npm run check. Monitoring E2E validates OpenMetrics with promtool.
+      - run: npm run format:check
+      - run: npm run build --silent
+      - run: node dist/tools/rules/changed-rules.js --upstream
       - run: node dist/tools/rules/changed-rules.js --all
       - name: Check documentation links
         run: node dist/tools/docs/markdown.js --check-internal
@@ -188,56 +225,63 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
 
-  offline:
-    # This job also provides full test coverage on Node 22.
-    name: offline test suite
+  # The required status check. It passes only when every job it waits for passed.
+  check:
+    name: check (node 24)
+    needs: [contracts, test, lint]
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Require every check
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')
+        run: exit 1
+      - if: ${{ always() && github.event_name == 'push' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: ./.github/actions/setup
+      - if: ${{ always() && github.event_name == 'push' }}
+        uses: ./.github/actions/setup
         with:
-          node-version: "22"
-          cache: npm
-      - name: Install Playwright browsers
-        run: ./node_modules/.bin/playwright install --with-deps chromium firefox webkit
-      - name: Set up Deno
-        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
-        with:
-          deno-version: v2.9.9
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
-        with:
-          bun-version: latest
-      - name: Cache legacy Node 18 binary for engine test
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: "18"
-      - name: Record legacy Node path and restore Node 22
+          node-version: "24"
+          install: "false"
+          package-manager-cache: "false"
+      - name: Merge the shards' flaky-test history
+        if: ${{ always() && github.event_name == 'push' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          echo "EBB_OLD_NODE=$(which node)" >> "$GITHUB_ENV"
-      - name: Restore Node 22
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'flaky-history-shard-*' --dir "$RUNNER_TEMP/shards"
+          node --experimental-strip-types tools/testing/merge-flaky.ts "$RUNNER_TEMP/flaky.json" "$RUNNER_TEMP"/shards/*
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() && github.event_name == 'push' }}
         with:
-          node-version: "22"
-      - name: Build the static API
-        run: npm run build:static-api
-      - name: Run test suite without network
+          name: flaky-history-main
+          path: ${{ runner.temp }}/flaky.json
+          retention-days: 90
+          overwrite: true
+      # The merge commit and its hosted timing only exist after the PR lands.
+      - name: Record the main check time for the test consolidation
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          # Create an isolated network namespace with only loopback interface (no route out)
-          sudo ip netns add offline
-          sudo ip -n offline link set lo up
-
-          # Verify that outbound network attempts fail immediately
-          if sudo ip netns exec offline curl -s -m 2 https://api.github.com >/dev/null 2>&1; then
-            echo "::error::Network namespace unexpectedly reached the internet"
-            exit 1
-          fi
-
-          # Run the test suite: only local loopback server requests are possible
-          sudo ip netns exec offline sudo -u "$USER" env "PATH=$PATH" "HOME=$HOME" "EBB_OLD_NODE=$EBB_OLD_NODE" "EBB_TEST_CONCURRENCY=$EBB_TEST_CONCURRENCY" npm test
+          seconds=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" \
+            --jq '[.jobs[] | select(.name | startswith("offline tests (node 24")) | (.completed_at | fromdate) - (.started_at | fromdate)] | max')
+          jq --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --arg sha "$GITHUB_SHA" --argjson seconds "$seconds" \
+            '.mainCI = {run: $url, commit: $sha, runner: "ubuntu-latest", node24CheckStepSeconds: $seconds}' \
+            metrics/tests/after-tidy.json > "$RUNNER_TEMP/after-tidy.json"
+          echo "Slowest Node 24 test job on main: ${seconds}s" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'push'
+        with:
+          name: after-tidy
+          path: ${{ runner.temp }}/after-tidy.json
+          if-no-files-found: error
 
   # Measures line coverage and publishes it for the README badge. It runs on main only, and holds the
   # only write permission in this workflow: it can push the `badges` branch and nothing else. The badge
@@ -246,7 +290,7 @@ jobs:
     name: coverage
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     permissions:
       contents: write
     steps:

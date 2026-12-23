@@ -194,5 +194,5 @@ To help air-gapped systems track whether their local data is out of date:
 
 ## Continuous Integration Without Network
 
-<!-- test: .github/workflows/ci.yml ("offline test suite") -->
+<!-- test: .github/workflows/ci.yml ("offline tests") -->
 In CI environments, Ebb runs its full test suite inside a dedicated Linux network namespace with no external route out (`unshare --net`). Only the loopback interface (`127.0.0.1`) is available for local tests. Any outbound attempt to reach the internet causes the job to fail immediately.

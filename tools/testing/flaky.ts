@@ -89,6 +89,24 @@ export function partitionTests(paths: string[]) {
   return { parallel, serial };
 }
 
+const browserTest = (file: string) => file.startsWith("dist/tests/browser/");
+
+// CI's shards are "browser", which alone installs the browsers, and "index/total" for everything else.
+// Files go to the lightest shard, longest first, using recorded seconds; an unlisted file counts as one.
+export function shardTests(files: string[], shard: string, seconds: Record<string, number>) {
+  if (shard === "browser") return files.filter(browserTest);
+  const [index, total] = shard.split("/").map(Number);
+  if (!index || !total || index > total) throw new Error(`Unknown test shard "${shard}"`);
+  const bins = Array.from({ length: total }, () => ({ load: 0, files: [] as string[] }));
+  const weight = (file: string) => seconds[file] ?? 1;
+  for (const file of files.filter((name) => !browserTest(name)).sort((a, b) => weight(b) - weight(a))) {
+    const bin = bins.reduce((lightest, next) => (next.load < lightest.load ? next : lightest));
+    bin.load += weight(file);
+    bin.files.push(file);
+  }
+  return bins[index - 1]!.files;
+}
+
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const options = {
     rerun: process.env.EBB_FLAKY_HISTORY !== undefined,
@@ -105,8 +123,15 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
       delete process.env.GITHUB_STEP_SUMMARY;
       process.exitCode = runTests([...args.slice(1), ...flags, ...parallel, ...serial]);
     } else {
-      const independent = runTests([...flags, ...parallel], options);
-      const shared = runTests(["--test-concurrency=1", ...serial], options);
+      const shard = process.env.EBB_TEST_SHARD;
+      const selected = shard
+        ? shardTests(parallel, shard, JSON.parse(readFileSync("tools/testing/durations.json", "utf8")))
+        : parallel;
+      // Visible in the job log, so a shard that silently runs everything is noticed.
+      console.log(`Test shard ${shard ?? "all"}: ${selected.length} of ${parallel.length} parallel files`);
+      // The two serial files stay together on the first shard. An empty list would make node discover every test.
+      const independent = selected.length ? runTests([...flags, ...selected], options) : 0;
+      const shared = !shard || shard.startsWith("1/") ? runTests(["--test-concurrency=1", ...serial], options) : 0;
       process.exitCode = independent || shared;
     }
   } else {
