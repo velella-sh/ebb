@@ -1,0 +1,74 @@
+name: Milestone 14 evidence (temporary, removed before merge)
+
+on:
+  push:
+    branches: [claude/milestone-14-evidence]
+
+permissions:
+  contents: read
+
+jobs:
+  apple:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/v0.3.0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - run: npm ci
+      - run: npm run build --silent
+      - name: Run apple-submission-rules-7 against the package on npm
+        run: |
+          set -euo pipefail
+          tarball=$(npm pack @velella/ebb@0.3.0 --silent --pack-destination "$RUNNER_TEMP")
+          sha256sum "$RUNNER_TEMP/$tarball"
+          EBB_TEST_TARBALL="$RUNNER_TEMP/$tarball" node --test dist/tests/packed-apple-submission-rules.test.js
+
+  readers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version: "1.26"
+          cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.11"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: velella-sh/ebb-go
+          ref: c7afbda866145724622d934338386840f477c051
+          persist-credentials: false
+          path: reader-go
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: velella-sh/ebb-python
+          ref: a33d177061e1c36da378b6c703c4f2ed296f26eb
+          persist-credentials: false
+          path: reader-python
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Verify the v0.2.5 conformance asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          asset=ebb-conformance-0.2.5.tar.gz
+          gh release download v0.2.5 --repo "$GITHUB_REPOSITORY" --pattern "$asset*"
+          sha256sum --check "$asset.sha256"
+          for file in "$asset" "$asset.sha256"; do
+            cosign verify-blob --bundle "$file.sigstore.json" \
+              --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+              --certificate-identity-regexp '^https://github\.com/velella-sh/ebb/\.github/workflows/' "$file"
+          done
+          tar -xzf "$asset"
+      - name: Run both readers on the scale profile
+        run: |
+          set -euo pipefail
+          export EBB_SCALE_DIR="$GITHUB_WORKSPACE/conformance/profiles/scale"
+          (cd reader-go && go version && go test -count=1 -v -run '^TestScale$' .)
+          (cd reader-python && python3 --version && PYTHONPATH=src python3 -m unittest discover -s tests -p test_parity.py -v)
