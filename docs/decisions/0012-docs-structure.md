@@ -74,6 +74,7 @@ templates intentionally repeat headings.
 - [/spec/python-compatibility/](/spec/python-compatibility/)
 - [/spec/javascript-compatibility/](/spec/javascript-compatibility/)
 - [/spec/database-driver-compatibility/](/spec/database-driver-compatibility/)
+- [/spec/gpu-compatibility/](/spec/gpu-compatibility/)
 - [/spec/kubernetes-compatibility/](/spec/kubernetes-compatibility/)
 - [/spec/support-optimizer/](/spec/support-optimizer/)
 - [/spec/upgrade-paths/](/spec/upgrade-paths/)

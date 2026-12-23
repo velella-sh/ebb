@@ -91,6 +91,7 @@
       "import": "./dist/src/browser.js",
       "types": "./dist/src/browser.d.ts"
     },
+    "./gpu-compat": null,
     "./image-variants": {
       "default": "./dist/src/image-variants.js",
       "import": "./dist/src/image-variants.js",
@@ -1266,6 +1267,9 @@
       "default": true
     },
     "./registry/tables/database-driver-compatibility.compat.json": {
+      "default": true
+    },
+    "./registry/tables/gpu-compatibility.compat.json": {
       "default": true
     },
     "./registry/tables/image-variants.json": {

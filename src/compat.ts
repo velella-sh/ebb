@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { EbbError } from "./errors.js";
+import { type GpuCompatibilityQuery, type GpuCompatibilityResult, gpuSupports, isGpuQuery } from "./gpu-compat.js";
 import { purlIdentity } from "./purl.js";
 import { formatVers, parseVers, type VersRange, versContains, versionScheme } from "./vers.js";
 
@@ -141,6 +142,13 @@ export interface EvidenceReplayResult {
   readonly observations: readonly { readonly observedAt: string; readonly resolution: EvidenceResolution }[];
 }
 
+export type {
+  GpuCompatibilityEvidence,
+  GpuCompatibilityQuery,
+  GpuCompatibilityResult,
+  GpuOs,
+} from "./gpu-compat.js";
+
 type UnknownCompatibility = { readonly status: "unknown"; readonly resolution?: EvidenceResolution };
 
 export type SupportResult =
@@ -247,7 +255,8 @@ export interface DatabaseDriverCompatibilityResult {
 export type JointCompatibilityResult =
   | JavascriptCompatibilityResult
   | DatabaseDriverCompatibilityResult
-  | KubernetesCompatibilityResult;
+  | KubernetesCompatibilityResult
+  | GpuCompatibilityResult;
 
 export interface KubernetesCompatibilityComponent {
   readonly purl: string;
@@ -335,6 +344,7 @@ export interface CompatibilityReader {
   supports(query: JavascriptCompatibilityQuery): JavascriptCompatibilityResult;
   supports(query: WidenedCompatibilityQuery): JavascriptCompatibilityResult | DatabaseDriverCompatibilityResult;
   supports(query: KubernetesCompatibilityQuery): KubernetesCompatibilityResult;
+  supports(query: GpuCompatibilityQuery): GpuCompatibilityResult;
   supports(
     purl: string,
     version: string,
@@ -1428,6 +1438,7 @@ export function createCompatibilityReader(tables: readonly CompatibilityTable[])
     query: WidenedCompatibilityQuery,
   ): JavascriptCompatibilityResult | DatabaseDriverCompatibilityResult;
   function supports(query: KubernetesCompatibilityQuery): KubernetesCompatibilityResult;
+  function supports(query: GpuCompatibilityQuery): GpuCompatibilityResult;
   function supports(
     purl: string,
     version: string,
@@ -1441,13 +1452,19 @@ export function createCompatibilityReader(tables: readonly CompatibilityTable[])
       | JavascriptCompatibilityQuery
       | DatabaseDriverCompatibilityQuery
       | WidenedCompatibilityQuery
-      | KubernetesCompatibilityQuery,
+      | KubernetesCompatibilityQuery
+      | GpuCompatibilityQuery,
     version?: string,
     runtimePurl?: string,
     runtimeVersion?: string,
     options?: EvidenceQueryOptions,
   ): SupportResult | JointCompatibilityResult {
     if (typeof purlOrQuery !== "string") {
+      if (isGpuQuery(purlOrQuery))
+        return gpuSupports(
+          compiled.map(({ row }) => row),
+          purlOrQuery,
+        );
       if ("apiServers" in purlOrQuery) return kubernetesSupports(purlOrQuery as KubernetesCompatibilityQuery);
       return isDatabaseDriverQuery(purlOrQuery)
         ? databaseDriverSupports(purlOrQuery as DatabaseDriverCompatibilityQuery)
@@ -1553,6 +1570,8 @@ export function supports(
 ): JavascriptCompatibilityResult | DatabaseDriverCompatibilityResult;
 /** Evaluates explicit Kubernetes component versions against directional skew policies. */
 export function supports(query: KubernetesCompatibilityQuery): KubernetesCompatibilityResult;
+/** Evaluates a framework release or build against an OS, NVIDIA driver and CUDA toolkit. */
+export function supports(query: GpuCompatibilityQuery): GpuCompatibilityResult;
 export function supports(
   purl: string,
   version: string,
@@ -1566,7 +1585,8 @@ export function supports(
     | JavascriptCompatibilityQuery
     | DatabaseDriverCompatibilityQuery
     | WidenedCompatibilityQuery
-    | KubernetesCompatibilityQuery,
+    | KubernetesCompatibilityQuery
+    | GpuCompatibilityQuery,
   version?: string,
   runtimePurl?: string,
   runtimeVersion?: string,
