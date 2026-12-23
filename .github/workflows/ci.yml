@@ -139,7 +139,12 @@ jobs:
           fi
 
           # Run the test suite: only local loopback server requests are possible
-          sudo -E ip netns exec offline sudo -E -u "$USER" env "PATH=$PATH" "HOME=$HOME" node dist/tools/testing/flaky.js --suite
+          # sudo drops the job's environment, even with -E, so every variable the suite reads is named here.
+          sudo ip netns exec offline sudo -u "$USER" env "PATH=$PATH" "HOME=$HOME" CI=true \
+            "GITHUB_STEP_SUMMARY=$GITHUB_STEP_SUMMARY" "EBB_OLD_NODE=$EBB_OLD_NODE" \
+            "EBB_TEST_CONCURRENCY=$EBB_TEST_CONCURRENCY" "EBB_TEST_SHARD=$EBB_TEST_SHARD" \
+            "EBB_TEST_TARBALL=$EBB_TEST_TARBALL" ${EBB_FLAKY_HISTORY:+"EBB_FLAKY_HISTORY=$EBB_FLAKY_HISTORY"} \
+            node dist/tools/testing/flaky.js --suite
       # The first shard runs the spec suites that report their pass rates.
       - name: Require the spec pass rates
         if: matrix.shard == 1

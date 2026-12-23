@@ -127,6 +127,8 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
       const selected = shard
         ? shardTests(parallel, shard, JSON.parse(readFileSync("tools/testing/durations.json", "utf8")))
         : parallel;
+      // Visible in the job log, so a shard that silently runs everything is noticed.
+      console.log(`Test shard ${shard ?? "all"}: ${selected.length} of ${parallel.length} parallel files`);
       // The two serial files stay together on the first shard. An empty list would make node discover every test.
       const independent = selected.length ? runTests([...flags, ...selected], options) : 0;
       const shared = !shard || shard.startsWith("1/") ? runTests(["--test-concurrency=1", ...serial], options) : 0;
