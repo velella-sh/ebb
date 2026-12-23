@@ -2494,5 +2494,1354 @@
         }
       ]
     }
-  ]
+  ],
+  "supportContext": {
+    "claims": [
+      {
+        "id": "kubernetes.managed-context.amazon-eks.1.37.standard",
+        "layer": "managed-service",
+        "purl": "pkg:generic/amazon-eks",
+        "vers": "vers:semver/>=1.37.0|<1.38.0",
+        "status": "supported",
+        "effectiveFrom": "2026-10-01",
+        "effectiveTo": "2027-12-01",
+        "conditions": [
+          "Amazon EKS 1.37 standard support ends 2027-12-01."
+        ],
+        "sources": [
+          {
+            "title": "Amazon EKS calendar, 1.37",
+            "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.amazon-eks.1.37.extended",
+        "layer": "managed-service",
+        "purl": "pkg:generic/amazon-eks",
+        "vers": "vers:semver/>=1.37.0|<1.38.0",
+        "status": "supported",
+        "scope": {
+          "plan": "extended"
+        },
+        "effectiveFrom": "2026-10-01",
+        "effectiveTo": "2028-12-01",
+        "conditions": [
+          "Amazon EKS 1.37 extended support ends 2028-12-01. It applies to clusters whose upgrade policy allows extended support."
+        ],
+        "sources": [
+          {
+            "title": "Amazon EKS calendar, 1.37",
+            "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.amazon-eks.1.36.standard",
+        "layer": "managed-service",
+        "purl": "pkg:generic/amazon-eks",
+        "vers": "vers:semver/>=1.36.0|<1.37.0",
+        "status": "supported",
+        "effectiveFrom": "2026-06-02",
+        "effectiveTo": "2027-08-02",
+        "conditions": [
+          "Amazon EKS 1.36 standard support ends 2027-08-02."
+        ],
+        "sources": [
+          {
+            "title": "Amazon EKS calendar, 1.36",
+            "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.amazon-eks.1.36.extended",
+        "layer": "managed-service",
+        "purl": "pkg:generic/amazon-eks",
+        "vers": "vers:semver/>=1.36.0|<1.37.0",
+        "status": "supported",
+        "scope": {
+          "plan": "extended"
+        },
+        "effectiveFrom": "2026-06-02",
+        "effectiveTo": "2028-08-02",
+        "conditions": [
+          "Amazon EKS 1.36 extended support ends 2028-08-02. It applies to clusters whose upgrade policy allows extended support."
+        ],
+        "sources": [
+          {
+            "title": "Amazon EKS calendar, 1.36",
+            "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.amazon-eks.1.35.standard",
+        "layer": "managed-service",
+        "purl": "pkg:generic/amazon-eks",
+        "vers": "vers:semver/>=1.35.0|<1.36.0",
+        "status": "supported",
+        "effectiveFrom": "2026-01-27",
+        "effectiveTo": "2027-03-27",
+        "conditions": [
+          "Amazon EKS 1.35 standard support ends 2027-03-27."
+        ],
+        "sources": [
+          {
+            "title": "Amazon EKS calendar, 1.35",
+            "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.amazon-eks.1.35.extended",
+        "layer": "managed-service",
+        "purl": "pkg:generic/amazon-eks",
+        "vers": "vers:semver/>=1.35.0|<1.36.0",
+        "status": "supported",
+        "scope": {
+          "plan": "extended"
+        },
+        "effectiveFrom": "2026-01-27",
+        "effectiveTo": "2028-03-27",
+        "conditions": [
+          "Amazon EKS 1.35 extended support ends 2028-03-27. It applies to clusters whose upgrade policy allows extended support."
+        ],
+        "sources": [
+          {
+            "title": "Amazon EKS calendar, 1.35",
+            "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.amazon-eks.1.34.standard",
+        "layer": "managed-service",
+        "purl": "pkg:generic/amazon-eks",
+        "vers": "vers:semver/>=1.34.0|<1.35.0",
+        "status": "supported",
+        "effectiveFrom": "2025-10-02",
+        "effectiveTo": "2026-12-02",
+        "conditions": [
+          "Amazon EKS 1.34 standard support ends 2026-12-02."
+        ],
+        "sources": [
+          {
+            "title": "Amazon EKS calendar, 1.34",
+            "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.amazon-eks.1.34.extended",
+        "layer": "managed-service",
+        "purl": "pkg:generic/amazon-eks",
+        "vers": "vers:semver/>=1.34.0|<1.35.0",
+        "status": "supported",
+        "scope": {
+          "plan": "extended"
+        },
+        "effectiveFrom": "2025-10-02",
+        "effectiveTo": "2027-12-02",
+        "conditions": [
+          "Amazon EKS 1.34 extended support ends 2027-12-02. It applies to clusters whose upgrade policy allows extended support."
+        ],
+        "sources": [
+          {
+            "title": "Amazon EKS calendar, 1.34",
+            "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.amazon-eks.1.33.standard",
+        "layer": "managed-service",
+        "purl": "pkg:generic/amazon-eks",
+        "vers": "vers:semver/>=1.33.0|<1.34.0",
+        "status": "supported",
+        "effectiveFrom": "2025-05-29",
+        "effectiveTo": "2026-07-29",
+        "conditions": [
+          "Amazon EKS 1.33 standard support ends 2026-07-29."
+        ],
+        "sources": [
+          {
+            "title": "Amazon EKS calendar, 1.33",
+            "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.amazon-eks.1.33.extended",
+        "layer": "managed-service",
+        "purl": "pkg:generic/amazon-eks",
+        "vers": "vers:semver/>=1.33.0|<1.34.0",
+        "status": "supported",
+        "scope": {
+          "plan": "extended"
+        },
+        "effectiveFrom": "2025-05-29",
+        "effectiveTo": "2027-07-29",
+        "conditions": [
+          "Amazon EKS 1.33 extended support ends 2027-07-29. It applies to clusters whose upgrade policy allows extended support."
+        ],
+        "sources": [
+          {
+            "title": "Amazon EKS calendar, 1.33",
+            "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.amazon-eks.1.32.standard",
+        "layer": "managed-service",
+        "purl": "pkg:generic/amazon-eks",
+        "vers": "vers:semver/>=1.32.0|<1.33.0",
+        "status": "supported",
+        "effectiveFrom": "2025-01-23",
+        "effectiveTo": "2026-03-23",
+        "conditions": [
+          "Amazon EKS 1.32 standard support ends 2026-03-23."
+        ],
+        "sources": [
+          {
+            "title": "Amazon EKS calendar, 1.32",
+            "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.amazon-eks.1.32.extended",
+        "layer": "managed-service",
+        "purl": "pkg:generic/amazon-eks",
+        "vers": "vers:semver/>=1.32.0|<1.33.0",
+        "status": "supported",
+        "scope": {
+          "plan": "extended"
+        },
+        "effectiveFrom": "2025-01-23",
+        "effectiveTo": "2027-03-23",
+        "conditions": [
+          "Amazon EKS 1.32 extended support ends 2027-03-23. It applies to clusters whose upgrade policy allows extended support."
+        ],
+        "sources": [
+          {
+            "title": "Amazon EKS calendar, 1.32",
+            "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.31.all",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.31.0|<1.32.0",
+        "status": "supported",
+        "effectiveFrom": "2024-08-20",
+        "effectiveTo": "2026-01-16",
+        "conditions": [
+          "GKE 1.31 standard support ends 2026-01-16. Dates differ by release channel; supply context.stream (rapid, regular, stable or extended). Auto-upgrade: rapid 2024-09-17, regular 2025-03-11, stable 2025-04-30, extended 2026-06-09."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.31",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.31.rapid",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.31.0|<1.32.0",
+        "status": "supported",
+        "scope": {
+          "stream": "rapid"
+        },
+        "effectiveFrom": "2024-08-20",
+        "effectiveTo": "2026-01-16",
+        "conditions": [
+          "GKE 1.31 on the rapid channel: available 2024-08-20, auto-upgrade 2024-09-17, standard support ends 2026-01-16. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.31",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.31.regular",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.31.0|<1.32.0",
+        "status": "supported",
+        "scope": {
+          "stream": "regular"
+        },
+        "effectiveFrom": "2024-10-22",
+        "effectiveTo": "2026-01-16",
+        "conditions": [
+          "GKE 1.31 on the regular channel: available 2024-10-22, auto-upgrade 2025-03-11, standard support ends 2026-01-16. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.31",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.31.stable",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.31.0|<1.32.0",
+        "status": "supported",
+        "scope": {
+          "stream": "stable"
+        },
+        "effectiveFrom": "2025-01-28",
+        "effectiveTo": "2026-01-16",
+        "conditions": [
+          "GKE 1.31 on the stable channel: available 2025-01-28, auto-upgrade 2025-04-30, standard support ends 2026-01-16. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.31",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.31.extended",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.31.0|<1.32.0",
+        "status": "supported",
+        "scope": {
+          "stream": "extended"
+        },
+        "effectiveFrom": "2024-10-22",
+        "effectiveTo": "2026-10-22",
+        "conditions": [
+          "GKE 1.31 on the extended channel: available 2024-10-22, auto-upgrade 2026-06-09, extended support ends 2026-10-22. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.31",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.32.all",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.32.0|<1.33.0",
+        "status": "supported",
+        "effectiveFrom": "2024-12-17",
+        "effectiveTo": "2026-04-27",
+        "conditions": [
+          "GKE 1.32 standard support ends 2026-04-27. Dates differ by release channel; supply context.stream (rapid, regular, stable or extended). Auto-upgrade: rapid 2025-03-11, regular 2025-05-13, stable 2025-07-22, extended 2026-08-25."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.32",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.32.rapid",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.32.0|<1.33.0",
+        "status": "supported",
+        "scope": {
+          "stream": "rapid"
+        },
+        "effectiveFrom": "2024-12-17",
+        "effectiveTo": "2026-04-27",
+        "conditions": [
+          "GKE 1.32 on the rapid channel: available 2024-12-17, auto-upgrade 2025-03-11, standard support ends 2026-04-27. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.32",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.32.regular",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.32.0|<1.33.0",
+        "status": "supported",
+        "scope": {
+          "stream": "regular"
+        },
+        "effectiveFrom": "2025-02-11",
+        "effectiveTo": "2026-04-27",
+        "conditions": [
+          "GKE 1.32 on the regular channel: available 2025-02-11, auto-upgrade 2025-05-13, standard support ends 2026-04-27. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.32",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.32.stable",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.32.0|<1.33.0",
+        "status": "supported",
+        "scope": {
+          "stream": "stable"
+        },
+        "effectiveFrom": "2025-03-04",
+        "effectiveTo": "2026-04-27",
+        "conditions": [
+          "GKE 1.32 on the stable channel: available 2025-03-04, auto-upgrade 2025-07-22, standard support ends 2026-04-27. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.32",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.32.extended",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.32.0|<1.33.0",
+        "status": "supported",
+        "scope": {
+          "stream": "extended"
+        },
+        "effectiveFrom": "2025-02-11",
+        "effectiveTo": "2027-02-11",
+        "conditions": [
+          "GKE 1.32 on the extended channel: available 2025-02-11, auto-upgrade 2026-08-25, extended support ends 2027-02-11. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.32",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.33.all",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.33.0|<1.34.0",
+        "status": "supported",
+        "effectiveFrom": "2025-05-07",
+        "effectiveTo": "2026-08-12",
+        "conditions": [
+          "GKE 1.33 standard support ends 2026-08-12. Dates differ by release channel; supply context.stream (rapid, regular, stable or extended). Auto-upgrade: rapid 2025-06-10, regular 2025-09-09, stable 2025-10-14, extended 2026-12-11 (estimated)."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.33",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.33.rapid",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.33.0|<1.34.0",
+        "status": "supported",
+        "scope": {
+          "stream": "rapid"
+        },
+        "effectiveFrom": "2025-05-07",
+        "effectiveTo": "2026-08-12",
+        "conditions": [
+          "GKE 1.33 on the rapid channel: available 2025-05-07, auto-upgrade 2025-06-10, standard support ends 2026-08-12. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.33",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.33.regular",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.33.0|<1.34.0",
+        "status": "supported",
+        "scope": {
+          "stream": "regular"
+        },
+        "effectiveFrom": "2025-06-04",
+        "effectiveTo": "2026-08-12",
+        "conditions": [
+          "GKE 1.33 on the regular channel: available 2025-06-04, auto-upgrade 2025-09-09, standard support ends 2026-08-12. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.33",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.33.stable",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.33.0|<1.34.0",
+        "status": "supported",
+        "scope": {
+          "stream": "stable"
+        },
+        "effectiveFrom": "2025-07-22",
+        "effectiveTo": "2026-08-12",
+        "conditions": [
+          "GKE 1.33 on the stable channel: available 2025-07-22, auto-upgrade 2025-10-14, standard support ends 2026-08-12. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.33",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.33.extended",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.33.0|<1.34.0",
+        "status": "supported",
+        "scope": {
+          "stream": "extended"
+        },
+        "effectiveFrom": "2025-06-04",
+        "effectiveTo": "2027-06-12",
+        "conditions": [
+          "GKE 1.33 on the extended channel: available 2025-06-04, auto-upgrade 2026-12-11 (estimated), extended support ends 2027-06-12. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.33",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.34.all",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.34.0|<1.35.0",
+        "status": "supported",
+        "effectiveFrom": "2025-09-02",
+        "effectiveTo": "2027-01-25",
+        "conditions": [
+          "GKE 1.34 standard support ends 2027-01-25. Dates differ by release channel; supply context.stream (rapid, regular, stable or extended). Auto-upgrade: rapid 2025-10-28, regular 2026-03-10, stable 2026-06-09, extended 2027-Q2 (estimated)."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.34",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.34.rapid",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.34.0|<1.35.0",
+        "status": "supported",
+        "scope": {
+          "stream": "rapid"
+        },
+        "effectiveFrom": "2025-09-02",
+        "effectiveTo": "2027-01-25",
+        "conditions": [
+          "GKE 1.34 on the rapid channel: available 2025-09-02, auto-upgrade 2025-10-28, standard support ends 2027-01-25. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.34",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.34.regular",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.34.0|<1.35.0",
+        "status": "supported",
+        "scope": {
+          "stream": "regular"
+        },
+        "effectiveFrom": "2025-11-26",
+        "effectiveTo": "2027-01-25",
+        "conditions": [
+          "GKE 1.34 on the regular channel: available 2025-11-26, auto-upgrade 2026-03-10, standard support ends 2027-01-25. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.34",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.34.stable",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.34.0|<1.35.0",
+        "status": "supported",
+        "scope": {
+          "stream": "stable"
+        },
+        "effectiveFrom": "2026-02-18",
+        "effectiveTo": "2027-01-25",
+        "conditions": [
+          "GKE 1.34 on the stable channel: available 2026-02-18, auto-upgrade 2026-06-09, standard support ends 2027-01-25. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.34",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.34.extended",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.34.0|<1.35.0",
+        "status": "supported",
+        "scope": {
+          "stream": "extended"
+        },
+        "effectiveFrom": "2025-12-03",
+        "effectiveTo": "2027-11-25",
+        "conditions": [
+          "GKE 1.34 on the extended channel: available 2025-12-03, auto-upgrade 2027-Q2 (estimated), extended support ends 2027-11-25. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.34",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.35.all",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.35.0|<1.36.0",
+        "status": "supported",
+        "effectiveFrom": "2025-12-24",
+        "effectiveTo": "2027-04-11",
+        "conditions": [
+          "GKE 1.35 standard support ends 2027-04-11. Dates differ by release channel; supply context.stream (rapid, regular, stable or extended). Auto-upgrade: rapid 2026-02-11, regular 2026-04-28, stable 2026-09-15, extended 2027-Q3 (estimated)."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.35",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.35.rapid",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.35.0|<1.36.0",
+        "status": "supported",
+        "scope": {
+          "stream": "rapid"
+        },
+        "effectiveFrom": "2025-12-24",
+        "effectiveTo": "2027-04-11",
+        "conditions": [
+          "GKE 1.35 on the rapid channel: available 2025-12-24, auto-upgrade 2026-02-11, standard support ends 2027-04-11. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.35",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.35.regular",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.35.0|<1.36.0",
+        "status": "supported",
+        "scope": {
+          "stream": "regular"
+        },
+        "effectiveFrom": "2026-02-11",
+        "effectiveTo": "2027-04-11",
+        "conditions": [
+          "GKE 1.35 on the regular channel: available 2026-02-11, auto-upgrade 2026-04-28, standard support ends 2027-04-11. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.35",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.35.stable",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.35.0|<1.36.0",
+        "status": "supported",
+        "scope": {
+          "stream": "stable"
+        },
+        "effectiveFrom": "2026-04-07",
+        "effectiveTo": "2027-04-11",
+        "conditions": [
+          "GKE 1.35 on the stable channel: available 2026-04-07, auto-upgrade 2026-09-15, standard support ends 2027-04-11. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.35",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.35.extended",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.35.0|<1.36.0",
+        "status": "supported",
+        "scope": {
+          "stream": "extended"
+        },
+        "effectiveFrom": "2026-02-11",
+        "effectiveTo": "2028-02-11",
+        "conditions": [
+          "GKE 1.35 on the extended channel: available 2026-02-11, auto-upgrade 2027-Q3 (estimated), extended support ends 2028-02-11. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.35",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.36.all",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.36.0|<1.37.0",
+        "status": "supported",
+        "effectiveFrom": "2026-04-28",
+        "effectiveTo": "2027-08-09",
+        "conditions": [
+          "GKE 1.36 standard support ends 2027-08-09. Dates differ by release channel; supply context.stream (rapid, regular, stable or extended). Auto-upgrade: rapid 2026-06-19, regular 2026-12-09 (estimated), stable 2027-02 (estimated), extended 2027-Q4 (estimated)."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.36",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.36.rapid",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.36.0|<1.37.0",
+        "status": "supported",
+        "scope": {
+          "stream": "rapid"
+        },
+        "effectiveFrom": "2026-04-28",
+        "effectiveTo": "2027-08-09",
+        "conditions": [
+          "GKE 1.36 on the rapid channel: available 2026-04-28, auto-upgrade 2026-06-19, standard support ends 2027-08-09. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.36",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.36.regular",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.36.0|<1.37.0",
+        "status": "supported",
+        "scope": {
+          "stream": "regular"
+        },
+        "effectiveFrom": "2026-06-09",
+        "effectiveTo": "2027-08-09",
+        "conditions": [
+          "GKE 1.36 on the regular channel: available 2026-06-09, auto-upgrade 2026-12-09 (estimated), standard support ends 2027-08-09. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.36",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.36.stable",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.36.0|<1.37.0",
+        "status": "supported",
+        "scope": {
+          "stream": "stable"
+        },
+        "effectiveFrom": "2026-10-27",
+        "effectiveTo": "2027-08-09",
+        "conditions": [
+          "GKE 1.36 on the stable channel: available 2026-10-27, auto-upgrade 2027-02 (estimated), standard support ends 2027-08-09. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.36",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.36.extended",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.36.0|<1.37.0",
+        "status": "supported",
+        "scope": {
+          "stream": "extended"
+        },
+        "effectiveFrom": "2026-06-09",
+        "effectiveTo": "2028-06-09",
+        "conditions": [
+          "GKE 1.36 on the extended channel: available 2026-06-09, auto-upgrade 2027-Q4 (estimated), extended support ends 2028-06-09. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.36",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.37.all",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.37.0|<1.38.0",
+        "status": "supported",
+        "effectiveFrom": "2026-09-02",
+        "effectiveTo": "2027-12-22",
+        "conditions": [
+          "GKE 1.37 standard support ends 2027-12-22. Dates differ by release channel; supply context.stream (rapid, regular, stable or extended). Auto-upgrade: rapid 2026-12-09 (estimated), regular 2027-01 (estimated), stable 2027-Q1 (estimated), extended 2028-Q2 (estimated)."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.37",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.37.rapid",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.37.0|<1.38.0",
+        "status": "supported",
+        "scope": {
+          "stream": "rapid"
+        },
+        "effectiveFrom": "2026-09-02",
+        "effectiveTo": "2027-12-22",
+        "conditions": [
+          "GKE 1.37 on the rapid channel: available 2026-09-02, auto-upgrade 2026-12-09 (estimated), standard support ends 2027-12-22. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.37",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.37.regular",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.37.0|<1.38.0",
+        "status": "supported",
+        "scope": {
+          "stream": "regular"
+        },
+        "effectiveFrom": "2026-10-22",
+        "effectiveTo": "2027-12-22",
+        "conditions": [
+          "GKE 1.37 on the regular channel: available 2026-10-22, auto-upgrade 2027-01 (estimated), standard support ends 2027-12-22. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.37",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.37.stable",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.37.0|<1.38.0",
+        "status": "supported",
+        "scope": {
+          "stream": "stable"
+        },
+        "effectiveTo": "2027-12-22",
+        "conditions": [
+          "GKE 1.37 on the stable channel: available 2027-01 (estimated), auto-upgrade 2027-Q1 (estimated), standard support ends 2027-12-22. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.37",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.google-gke.1.37.extended",
+        "layer": "managed-service",
+        "purl": "pkg:generic/google-gke",
+        "vers": "vers:semver/>=1.37.0|<1.38.0",
+        "status": "supported",
+        "scope": {
+          "stream": "extended"
+        },
+        "effectiveFrom": "2026-10-22",
+        "effectiveTo": "2028-10-22",
+        "conditions": [
+          "GKE 1.37 on the extended channel: available 2026-10-22, auto-upgrade 2028-Q2 (estimated), extended support ends 2028-10-22. Channel dates do not say when a particular cluster upgrades."
+        ],
+        "sources": [
+          {
+            "title": "Google Kubernetes Engine calendar, 1.37",
+            "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+            "accessedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.azure-aks.1.32.standard",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-aks",
+        "vers": "vers:semver/>=1.32.0|<1.33.0",
+        "status": "supported",
+        "effectiveTo": "2026-03-31",
+        "conditions": [
+          "AKS 1.32 community support ends Mar 2026 (month precision unless a day is given)."
+        ],
+        "sources": [
+          {
+            "title": "Azure Kubernetes Service calendar, 1.32",
+            "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.azure-aks.1.32.lts",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-aks",
+        "vers": "vers:semver/>=1.32.0|<1.33.0",
+        "status": "supported",
+        "scope": {
+          "plan": "lts"
+        },
+        "effectiveTo": "2027-03-31",
+        "conditions": [
+          "AKS 1.32 long-term support ends Mar 2027 (month precision unless a day is given). It applies only to clusters that opt in to the LTS plan."
+        ],
+        "sources": [
+          {
+            "title": "Azure Kubernetes Service calendar, 1.32",
+            "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.azure-aks.1.33.standard",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-aks",
+        "vers": "vers:semver/>=1.33.0|<1.34.0",
+        "status": "supported",
+        "effectiveTo": "2026-07-31",
+        "conditions": [
+          "AKS 1.33 community support ends Jul 2026 (month precision unless a day is given)."
+        ],
+        "sources": [
+          {
+            "title": "Azure Kubernetes Service calendar, 1.33",
+            "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.azure-aks.1.33.lts",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-aks",
+        "vers": "vers:semver/>=1.33.0|<1.34.0",
+        "status": "supported",
+        "scope": {
+          "plan": "lts"
+        },
+        "effectiveTo": "2027-07-31",
+        "conditions": [
+          "AKS 1.33 long-term support ends Jul 2027 (month precision unless a day is given). It applies only to clusters that opt in to the LTS plan."
+        ],
+        "sources": [
+          {
+            "title": "Azure Kubernetes Service calendar, 1.33",
+            "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.azure-aks.1.34.standard",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-aks",
+        "vers": "vers:semver/>=1.34.0|<1.35.0",
+        "status": "supported",
+        "effectiveTo": "2026-11-30",
+        "conditions": [
+          "AKS 1.34 community support ends Nov 2026 (month precision unless a day is given)."
+        ],
+        "sources": [
+          {
+            "title": "Azure Kubernetes Service calendar, 1.34",
+            "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.azure-aks.1.34.lts",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-aks",
+        "vers": "vers:semver/>=1.34.0|<1.35.0",
+        "status": "supported",
+        "scope": {
+          "plan": "lts"
+        },
+        "effectiveTo": "2027-11-30",
+        "conditions": [
+          "AKS 1.34 long-term support ends Nov 2027 (month precision unless a day is given). It applies only to clusters that opt in to the LTS plan."
+        ],
+        "sources": [
+          {
+            "title": "Azure Kubernetes Service calendar, 1.34",
+            "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.azure-aks.1.35.standard",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-aks",
+        "vers": "vers:semver/>=1.35.0|<1.36.0",
+        "status": "supported",
+        "effectiveTo": "2027-03-31",
+        "conditions": [
+          "AKS 1.35 community support ends Mar 2027 (month precision unless a day is given)."
+        ],
+        "sources": [
+          {
+            "title": "Azure Kubernetes Service calendar, 1.35",
+            "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.azure-aks.1.35.lts",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-aks",
+        "vers": "vers:semver/>=1.35.0|<1.36.0",
+        "status": "supported",
+        "scope": {
+          "plan": "lts"
+        },
+        "effectiveTo": "2028-03-31",
+        "conditions": [
+          "AKS 1.35 long-term support ends Mar 2028 (month precision unless a day is given). It applies only to clusters that opt in to the LTS plan."
+        ],
+        "sources": [
+          {
+            "title": "Azure Kubernetes Service calendar, 1.35",
+            "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.azure-aks.1.36.standard",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-aks",
+        "vers": "vers:semver/>=1.36.0|<1.37.0",
+        "status": "supported",
+        "effectiveTo": "2027-06-30",
+        "conditions": [
+          "AKS 1.36 community support ends Jun 2027 (month precision unless a day is given)."
+        ],
+        "sources": [
+          {
+            "title": "Azure Kubernetes Service calendar, 1.36",
+            "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.azure-aks.1.36.lts",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-aks",
+        "vers": "vers:semver/>=1.36.0|<1.37.0",
+        "status": "supported",
+        "scope": {
+          "plan": "lts"
+        },
+        "effectiveTo": "2028-06-30",
+        "conditions": [
+          "AKS 1.36 long-term support ends Jun 2028 (month precision unless a day is given). It applies only to clusters that opt in to the LTS plan."
+        ],
+        "sources": [
+          {
+            "title": "Azure Kubernetes Service calendar, 1.36",
+            "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.azure-aks.1.37.standard",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-aks",
+        "vers": "vers:semver/>=1.37.0|<1.38.0",
+        "status": "supported",
+        "effectiveTo": "2027-10-31",
+        "conditions": [
+          "AKS 1.37 community support ends Oct 2027 (month precision unless a day is given)."
+        ],
+        "sources": [
+          {
+            "title": "Azure Kubernetes Service calendar, 1.37",
+            "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.azure-aks.1.37.lts",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-aks",
+        "vers": "vers:semver/>=1.37.0|<1.38.0",
+        "status": "supported",
+        "scope": {
+          "plan": "lts"
+        },
+        "effectiveTo": "2028-10-31",
+        "conditions": [
+          "AKS 1.37 long-term support ends Oct 2028 (month precision unless a day is given). It applies only to clusters that opt in to the LTS plan."
+        ],
+        "sources": [
+          {
+            "title": "Azure Kubernetes Service calendar, 1.37",
+            "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.azure-aks.1.29.standard",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-aks",
+        "vers": "vers:semver/>=1.29.0|<1.30.0",
+        "status": "supported",
+        "effectiveTo": "2025-03-31",
+        "conditions": [
+          "AKS 1.29 community support ends Mar 2025 (month precision unless a day is given)."
+        ],
+        "sources": [
+          {
+            "title": "Azure Kubernetes Service calendar, 1.29",
+            "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.azure-aks.1.29.lts",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-aks",
+        "vers": "vers:semver/>=1.29.0|<1.30.0",
+        "status": "supported",
+        "scope": {
+          "plan": "lts"
+        },
+        "effectiveTo": "2026-04-30",
+        "conditions": [
+          "AKS 1.29 long-term support ends Apr 2026 (month precision unless a day is given). It applies only to clusters that opt in to the LTS plan."
+        ],
+        "sources": [
+          {
+            "title": "Azure Kubernetes Service calendar, 1.29",
+            "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.azure-aks.1.30.standard",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-aks",
+        "vers": "vers:semver/>=1.30.0|<1.31.0",
+        "status": "supported",
+        "effectiveTo": "2025-08-22",
+        "conditions": [
+          "AKS 1.30 community support ends 2025-08-22 (month precision unless a day is given)."
+        ],
+        "sources": [
+          {
+            "title": "Azure Kubernetes Service calendar, 1.30",
+            "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.azure-aks.1.30.lts",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-aks",
+        "vers": "vers:semver/>=1.30.0|<1.31.0",
+        "status": "supported",
+        "scope": {
+          "plan": "lts"
+        },
+        "effectiveTo": "2026-07-31",
+        "conditions": [
+          "AKS 1.30 long-term support ends Jul 2026 (month precision unless a day is given). It applies only to clusters that opt in to the LTS plan."
+        ],
+        "sources": [
+          {
+            "title": "Azure Kubernetes Service calendar, 1.30",
+            "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.azure-aks.1.31.standard",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-aks",
+        "vers": "vers:semver/>=1.31.0|<1.32.0",
+        "status": "supported",
+        "effectiveTo": "2025-11-01",
+        "conditions": [
+          "AKS 1.31 community support ends 2025-11-01 (month precision unless a day is given)."
+        ],
+        "sources": [
+          {
+            "title": "Azure Kubernetes Service calendar, 1.31",
+            "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.managed-context.azure-aks.1.31.lts",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-aks",
+        "vers": "vers:semver/>=1.31.0|<1.32.0",
+        "status": "supported",
+        "scope": {
+          "plan": "lts"
+        },
+        "effectiveTo": "2026-11-30",
+        "conditions": [
+          "AKS 1.31 long-term support ends Nov 2026 (month precision unless a day is given). It applies only to clusters that opt in to the LTS plan."
+        ],
+        "sources": [
+          {
+            "title": "Azure Kubernetes Service calendar, 1.31",
+            "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      }
+    ]
+  }
 }

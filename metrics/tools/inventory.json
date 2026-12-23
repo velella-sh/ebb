@@ -1396,6 +1396,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/managed-kubernetes-depth.ts",
+      "callers": [
+        "tests/importers/managed-kubernetes-depth.test.ts",
+        ".github/workflows/managed-kubernetes.yml"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/hackage-deprecations.ts",
       "callers": [
         "tests/importers/hackage-deprecations.test.ts",

@@ -23,6 +23,10 @@ The [Alpine branches and repositories contract](https://velella.sh/ebb/spec/alpi
 
 The [serverless lifecycle stages contract](https://velella.sh/ebb/spec/serverless-lifecycle/) adds managed-service support context claims for Google Cloud Run functions generations and Azure Functions worker models. Existing payloads, readers and rule IDs are unchanged.
 
+## 2026-12-22 · Managed Kubernetes channels and plans
+
+The [managed Kubernetes channels and plans contract](https://velella.sh/ebb/spec/managed-kubernetes-depth/) adds support context claims for GKE release channels, EKS support stages and AKS support plans. Existing payloads and readers are unchanged.
+
 ## 2026-12-22 · Lambda operation blocks
 
 The [Lambda operation blocks contract](https://velella.sh/ebb/spec/lambda-consequences/) adds creation-block and update-block milestones to deprecated Lambda runtime rules. Existing fields and rule IDs are unchanged.

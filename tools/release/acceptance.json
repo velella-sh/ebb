@@ -437,6 +437,11 @@
       "key": "hex-retirements-5",
       "epic": 2631,
       "run": ["node", "--test", "dist/tests/packed-hex-retirements.test.js"]
+    },
+    {
+      "key": "managed-kubernetes-depth-6",
+      "epic": 2629,
+      "run": ["node", "--test", "dist/tests/packed-managed-kubernetes-depth.test.js"]
     }
   ]
 }

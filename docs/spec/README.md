@@ -64,6 +64,7 @@ The Lifecycle Format has no version number. Producers and consumers MUST NOT ide
 | [NuGet version history](https://velella.sh/ebb/spec/nuget-version-history/) | Version-specific NuGet deprecations, preserved listed state and alternates, immutable revisions and fixed-cohort coverage |
 | [Lambda operation blocks](https://velella.sh/ebb/spec/lambda-consequences/) | Separate Lambda deprecation, creation-block and update-block dates with revision history |
 | [Serverless lifecycle stages](https://velella.sh/ebb/spec/serverless-lifecycle/) | Google Cloud Run functions deprecation and decommission by generation, and Azure Functions support by worker model |
+| [Managed Kubernetes channels and plans](https://velella.sh/ebb/spec/managed-kubernetes-depth/) | Support context by GKE release channel, EKS support stage and AKS support plan |
 | [Ubuntu Pro and ESM tiers](https://velella.sh/ebb/spec/ubuntu-esm-depth/) | Support context by Ubuntu archive component and support plan for a fixed source package cohort |
 | [Alpine branches and repositories](https://velella.sh/ebb/spec/alpine-branches/) | Support context by Alpine branch, repository, architecture and package revision for a fixed cohort |
 | [Hackage deprecations](https://velella.sh/ebb/spec/hackage-deprecations/) | Deprecated Hackage packages and their declared successors, apart from preferred versions |
