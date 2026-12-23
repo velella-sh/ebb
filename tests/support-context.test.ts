@@ -154,3 +154,21 @@ test("cache keys include normalized context and snapshot identity", () => {
   assert.equal(restored.supportContext.layers.find((layer) => layer.layer === "distribution")?.status, "supported");
   assert.equal(restored.supportContext.snapshot.source, "bundled");
 });
+
+test("PURL qualifiers that are not support context are ignored", () => {
+  for (const qualifier of ["entitlement=paid", "release=%20"]) {
+    assert.equal(check(`${purl}?${qualifier}`, version, { asOf }).supportContext, undefined);
+  }
+  const active = check(`${purl}?entitlement=Active`, version, { asOf });
+  assert.equal(active.supportContext?.query.context.entitlement, "active");
+});
+
+test("editing a returned report does not change later answers", () => {
+  const options = { asOf, context: baseContext };
+  const expected = structuredClone(check(purl, version, options).supportContext);
+  for (let call = 0; call < 2; call += 1) {
+    const report = check(purl, version, options).supportContext;
+    assert.deepEqual(report, expected);
+    report!.layers.length = 0;
+  }
+});
