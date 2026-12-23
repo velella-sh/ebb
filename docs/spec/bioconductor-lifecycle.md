@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: doc
 title: Bioconductor releases and package sets
 permalink: /spec/bioconductor-lifecycle/
 ---

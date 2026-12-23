@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: doc
 title: Web API removals
 permalink: /spec/web-api-removals/
 ---

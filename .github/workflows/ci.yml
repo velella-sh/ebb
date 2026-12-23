@@ -244,10 +244,53 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
 
+  # deploy-site runs only after a merge, and a release waits for it. Fail a broken page on the release pull request.
+  # The job always runs, so `check` never sees it skipped; its steps run only for a release branch.
+  site:
+    name: site doctor
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      RELEASE: ${{ startsWith(github.head_ref, 'release/') || startsWith(github.head_ref, 'automation/release-v') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        if: env.RELEASE == 'true'
+        with:
+          persist-credentials: false
+      - if: env.RELEASE == 'true'
+        uses: ./.github/actions/setup
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Build the site records and run Mizzen Doctor
+        if: env.RELEASE == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tools="$RUNNER_TEMP/site-tools"
+          mkdir "$tools"
+          cp .github/npm/site/package*.json "$tools/"
+          npm ci --prefix "$tools" --ignore-scripts --no-audit --no-fund
+          npm run build --silent
+          node dist/tools/docs/docs-numbers.js site
+          version=$(jq -er .version docs/_data/numbers.json)
+          sha256=$(jq -er .sha256 docs/_data/numbers.json)
+          release="$RUNNER_TEMP/site-release"
+          bundle="ebb-data-$version.json"
+          gh release download "data-v$version" --repo velella-sh/ebb --dir "$release" \
+            --pattern "$bundle" --pattern "$bundle.sigstore.json" \
+            --pattern release-log.jsonl --pattern release-log.jsonl.sigstore.json
+          node dist/tools/site-data/index.js --bundle "$release/$bundle" --signature "$release/$bundle.sigstore.json" \
+            --sha256 "$sha256" --data-version "$version" --as-of "$(date -u +%F)" \
+            --out "$RUNNER_TEMP/site-records" --mizzen-out docs/_data/site-records --package-maintenance
+          "$tools/node_modules/.bin/mizzen" doctor docs --theme "$tools/node_modules/@velella/lateen" --out "$RUNNER_TEMP/site"
+
   # The required status check. It passes only when every job it waits for passed.
   check:
     name: check (node 24)
-    needs: [contracts, test, lint]
+    needs: [contracts, test, lint, site]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
