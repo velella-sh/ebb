@@ -1,0 +1,1915 @@
+{
+  "$schema": "https://velella.sh/ebb/api/v1/schemas/compat.v1.schema.json",
+  "schemaVersion": "ebb.compat.v1",
+  "rows": [
+    {
+      "id": "bioconductor.3.19.Biobase.2.64.0",
+      "subject": "pkg:bioconductor/Biobase",
+      "subjectVers": "vers:intdot/2.64.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.4|<4.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2024-05-01",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.19/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.19 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.19, which works with R 4.4."
+    },
+    {
+      "id": "bioconductor.3.20.Biobase.2.66.0",
+      "subject": "pkg:bioconductor/Biobase",
+      "subjectVers": "vers:intdot/2.66.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.4|<4.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2024-10-30",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.20/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.20 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.20, which works with R 4.4."
+    },
+    {
+      "id": "bioconductor.3.21.Biobase.2.68.0",
+      "subject": "pkg:bioconductor/Biobase",
+      "subjectVers": "vers:intdot/2.68.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.5|<4.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2025-04-16",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.21/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.21 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.21, which works with R 4.5."
+    },
+    {
+      "id": "bioconductor.3.22.Biobase.2.70.0",
+      "subject": "pkg:bioconductor/Biobase",
+      "subjectVers": "vers:intdot/2.70.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.5|<4.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2025-10-30",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.22/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.22 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.22, which works with R 4.5."
+    },
+    {
+      "id": "bioconductor.3.23.Biobase.2.72.0",
+      "subject": "pkg:bioconductor/Biobase",
+      "subjectVers": "vers:intdot/2.72.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.6|<4.7"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2026-04-29",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.23 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.23, which works with R 4.6."
+    },
+    {
+      "id": "bioconductor.3.24.Biobase.2.74.1",
+      "subject": "pkg:bioconductor/Biobase",
+      "subjectVers": "vers:intdot/2.74.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.6|<4.7"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.24/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.24 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.24, which works with R 4.6."
+    },
+    {
+      "id": "bioconductor.3.19.BiocGenerics.0.50.0",
+      "subject": "pkg:bioconductor/BiocGenerics",
+      "subjectVers": "vers:intdot/0.50.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.4|<4.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2024-05-01",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.19/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.19 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.19, which works with R 4.4."
+    },
+    {
+      "id": "bioconductor.3.20.BiocGenerics.0.52.0",
+      "subject": "pkg:bioconductor/BiocGenerics",
+      "subjectVers": "vers:intdot/0.52.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.4|<4.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2024-10-30",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.20/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.20 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.20, which works with R 4.4."
+    },
+    {
+      "id": "bioconductor.3.21.BiocGenerics.0.54.1",
+      "subject": "pkg:bioconductor/BiocGenerics",
+      "subjectVers": "vers:intdot/0.54.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.5|<4.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2025-04-16",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.21/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.21 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.21, which works with R 4.5."
+    },
+    {
+      "id": "bioconductor.3.22.BiocGenerics.0.56.0",
+      "subject": "pkg:bioconductor/BiocGenerics",
+      "subjectVers": "vers:intdot/0.56.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.5|<4.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2025-10-30",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.22/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.22 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.22, which works with R 4.5."
+    },
+    {
+      "id": "bioconductor.3.23.BiocGenerics.0.58.1",
+      "subject": "pkg:bioconductor/BiocGenerics",
+      "subjectVers": "vers:intdot/0.58.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.6|<4.7"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2026-04-29",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.23 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.23, which works with R 4.6."
+    },
+    {
+      "id": "bioconductor.3.24.BiocGenerics.0.60.1",
+      "subject": "pkg:bioconductor/BiocGenerics",
+      "subjectVers": "vers:intdot/0.60.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.6|<4.7"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.24/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.24 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.24, which works with R 4.6."
+    },
+    {
+      "id": "bioconductor.3.19.ChAMP.2.34.0",
+      "subject": "pkg:bioconductor/ChAMP",
+      "subjectVers": "vers:intdot/2.34.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.4|<4.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2024-05-01",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.19/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.19 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.19, which works with R 4.4."
+    },
+    {
+      "id": "bioconductor.3.20.ChAMP.2.36.0",
+      "subject": "pkg:bioconductor/ChAMP",
+      "subjectVers": "vers:intdot/2.36.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.4|<4.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2024-10-30",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.20/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.20 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.20, which works with R 4.4."
+    },
+    {
+      "id": "bioconductor.3.21.ChAMP.2.38.1",
+      "subject": "pkg:bioconductor/ChAMP",
+      "subjectVers": "vers:intdot/2.38.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.5|<4.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2025-04-16",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.21/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.21 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.21, which works with R 4.5."
+    },
+    {
+      "id": "bioconductor.3.22.ChAMP.2.40.0",
+      "subject": "pkg:bioconductor/ChAMP",
+      "subjectVers": "vers:intdot/2.40.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.5|<4.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2025-10-30",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.22/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.22 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.22, which works with R 4.5."
+    },
+    {
+      "id": "bioconductor.3.23.ChAMP.2.42.0",
+      "subject": "pkg:bioconductor/ChAMP",
+      "subjectVers": "vers:intdot/2.42.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.6|<4.7"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2026-04-29",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.23 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.23, which works with R 4.6."
+    },
+    {
+      "id": "bioconductor.3.24.ChAMP.2.44.0",
+      "subject": "pkg:bioconductor/ChAMP",
+      "subjectVers": "vers:intdot/2.44.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.6|<4.7"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.24/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.24 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.24, which works with R 4.6."
+    },
+    {
+      "id": "bioconductor.3.19.DESeq2.1.44.0",
+      "subject": "pkg:bioconductor/DESeq2",
+      "subjectVers": "vers:intdot/1.44.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.4|<4.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2024-05-01",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.19/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.19 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.19, which works with R 4.4."
+    },
+    {
+      "id": "bioconductor.3.20.DESeq2.1.46.0",
+      "subject": "pkg:bioconductor/DESeq2",
+      "subjectVers": "vers:intdot/1.46.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.4|<4.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2024-10-30",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.20/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.20 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.20, which works with R 4.4."
+    },
+    {
+      "id": "bioconductor.3.21.DESeq2.1.48.2",
+      "subject": "pkg:bioconductor/DESeq2",
+      "subjectVers": "vers:intdot/1.48.2",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.5|<4.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2025-04-16",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.21/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.21 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.21, which works with R 4.5."
+    },
+    {
+      "id": "bioconductor.3.22.DESeq2.1.50.2",
+      "subject": "pkg:bioconductor/DESeq2",
+      "subjectVers": "vers:intdot/1.50.2",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.5|<4.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2025-10-30",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.22/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.22 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.22, which works with R 4.5."
+    },
+    {
+      "id": "bioconductor.3.23.DESeq2.1.52.0",
+      "subject": "pkg:bioconductor/DESeq2",
+      "subjectVers": "vers:intdot/1.52.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.6|<4.7"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2026-04-29",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.23 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.23, which works with R 4.6."
+    },
+    {
+      "id": "bioconductor.3.24.DESeq2.1.54.2",
+      "subject": "pkg:bioconductor/DESeq2",
+      "subjectVers": "vers:intdot/1.54.2",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.6|<4.7"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.24/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.24 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.24, which works with R 4.6."
+    },
+    {
+      "id": "bioconductor.3.19.GenomicRanges.1.56.2",
+      "subject": "pkg:bioconductor/GenomicRanges",
+      "subjectVers": "vers:intdot/1.56.2",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.4|<4.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2024-05-01",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.19/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.19 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.19, which works with R 4.4."
+    },
+    {
+      "id": "bioconductor.3.20.GenomicRanges.1.58.0",
+      "subject": "pkg:bioconductor/GenomicRanges",
+      "subjectVers": "vers:intdot/1.58.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.4|<4.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2024-10-30",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.20/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.20 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.20, which works with R 4.4."
+    },
+    {
+      "id": "bioconductor.3.21.GenomicRanges.1.60.0",
+      "subject": "pkg:bioconductor/GenomicRanges",
+      "subjectVers": "vers:intdot/1.60.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.5|<4.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2025-04-16",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.21/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.21 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.21, which works with R 4.5."
+    },
+    {
+      "id": "bioconductor.3.22.GenomicRanges.1.62.1",
+      "subject": "pkg:bioconductor/GenomicRanges",
+      "subjectVers": "vers:intdot/1.62.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.5|<4.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2025-10-30",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.22/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.22 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.22, which works with R 4.5."
+    },
+    {
+      "id": "bioconductor.3.23.GenomicRanges.1.64.0",
+      "subject": "pkg:bioconductor/GenomicRanges",
+      "subjectVers": "vers:intdot/1.64.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.6|<4.7"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2026-04-29",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.23 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.23, which works with R 4.6."
+    },
+    {
+      "id": "bioconductor.3.24.GenomicRanges.1.66.0",
+      "subject": "pkg:bioconductor/GenomicRanges",
+      "subjectVers": "vers:intdot/1.66.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.6|<4.7"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.24/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.24 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.24, which works with R 4.6."
+    },
+    {
+      "id": "bioconductor.3.19.IRanges.2.38.1",
+      "subject": "pkg:bioconductor/IRanges",
+      "subjectVers": "vers:intdot/2.38.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.4|<4.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2024-05-01",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.19/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.19 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.19, which works with R 4.4."
+    },
+    {
+      "id": "bioconductor.3.20.IRanges.2.40.1",
+      "subject": "pkg:bioconductor/IRanges",
+      "subjectVers": "vers:intdot/2.40.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.4|<4.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2024-10-30",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.20/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.20 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.20, which works with R 4.4."
+    },
+    {
+      "id": "bioconductor.3.21.IRanges.2.42.0",
+      "subject": "pkg:bioconductor/IRanges",
+      "subjectVers": "vers:intdot/2.42.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.5|<4.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2025-04-16",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.21/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.21 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.21, which works with R 4.5."
+    },
+    {
+      "id": "bioconductor.3.22.IRanges.2.44.0",
+      "subject": "pkg:bioconductor/IRanges",
+      "subjectVers": "vers:intdot/2.44.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.5|<4.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2025-10-30",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.22/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.22 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.22, which works with R 4.5."
+    },
+    {
+      "id": "bioconductor.3.23.IRanges.2.46.0",
+      "subject": "pkg:bioconductor/IRanges",
+      "subjectVers": "vers:intdot/2.46.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.6|<4.7"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2026-04-29",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.23 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.23, which works with R 4.6."
+    },
+    {
+      "id": "bioconductor.3.24.IRanges.2.48.0",
+      "subject": "pkg:bioconductor/IRanges",
+      "subjectVers": "vers:intdot/2.48.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.6|<4.7"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.24/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.24 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.24, which works with R 4.6."
+    },
+    {
+      "id": "bioconductor.3.19.S4Vectors.0.42.1",
+      "subject": "pkg:bioconductor/S4Vectors",
+      "subjectVers": "vers:intdot/0.42.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.4|<4.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2024-05-01",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.19/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.19 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.19, which works with R 4.4."
+    },
+    {
+      "id": "bioconductor.3.20.S4Vectors.0.44.0",
+      "subject": "pkg:bioconductor/S4Vectors",
+      "subjectVers": "vers:intdot/0.44.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.4|<4.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2024-10-30",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.20/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.20 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.20, which works with R 4.4."
+    },
+    {
+      "id": "bioconductor.3.21.S4Vectors.0.46.0",
+      "subject": "pkg:bioconductor/S4Vectors",
+      "subjectVers": "vers:intdot/0.46.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.5|<4.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2025-04-16",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.21/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.21 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.21, which works with R 4.5."
+    },
+    {
+      "id": "bioconductor.3.22.S4Vectors.0.48.1",
+      "subject": "pkg:bioconductor/S4Vectors",
+      "subjectVers": "vers:intdot/0.48.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.5|<4.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2025-10-30",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.22/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.22 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.22, which works with R 4.5."
+    },
+    {
+      "id": "bioconductor.3.23.S4Vectors.0.50.3",
+      "subject": "pkg:bioconductor/S4Vectors",
+      "subjectVers": "vers:intdot/0.50.3",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.6|<4.7"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2026-04-29",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.23 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.23, which works with R 4.6."
+    },
+    {
+      "id": "bioconductor.3.24.S4Vectors.0.52.1",
+      "subject": "pkg:bioconductor/S4Vectors",
+      "subjectVers": "vers:intdot/0.52.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.6|<4.7"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.24/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.24 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.24, which works with R 4.6."
+    },
+    {
+      "id": "bioconductor.3.23.edgeR.4.10.7",
+      "subject": "pkg:bioconductor/edgeR",
+      "subjectVers": "vers:intdot/4.10.7",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.6|<4.7"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2026-04-29",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.23 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.23, which works with R 4.6."
+    },
+    {
+      "id": "bioconductor.3.19.edgeR.4.2.2",
+      "subject": "pkg:bioconductor/edgeR",
+      "subjectVers": "vers:intdot/4.2.2",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.4|<4.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2024-05-01",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.19/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.19 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.19, which works with R 4.4."
+    },
+    {
+      "id": "bioconductor.3.20.edgeR.4.4.2",
+      "subject": "pkg:bioconductor/edgeR",
+      "subjectVers": "vers:intdot/4.4.2",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.4|<4.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2024-10-30",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.20/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.20 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.20, which works with R 4.4."
+    },
+    {
+      "id": "bioconductor.3.21.edgeR.4.6.3",
+      "subject": "pkg:bioconductor/edgeR",
+      "subjectVers": "vers:intdot/4.6.3",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.5|<4.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2025-04-16",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.21/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.21 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.21, which works with R 4.5."
+    },
+    {
+      "id": "bioconductor.3.22.edgeR.4.8.2",
+      "subject": "pkg:bioconductor/edgeR",
+      "subjectVers": "vers:intdot/4.8.2",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.5|<4.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2025-10-30",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.22/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.22 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.22, which works with R 4.5."
+    },
+    {
+      "id": "bioconductor.3.24.edgeR.5.0.1",
+      "subject": "pkg:bioconductor/edgeR",
+      "subjectVers": "vers:intdot/5.0.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.6|<4.7"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.24/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.24 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.24, which works with R 4.6."
+    },
+    {
+      "id": "bioconductor.3.19.limma.3.60.6",
+      "subject": "pkg:bioconductor/limma",
+      "subjectVers": "vers:intdot/3.60.6",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.4|<4.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2024-05-01",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.19/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.19 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.19, which works with R 4.4."
+    },
+    {
+      "id": "bioconductor.3.20.limma.3.62.2",
+      "subject": "pkg:bioconductor/limma",
+      "subjectVers": "vers:intdot/3.62.2",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.4|<4.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2024-10-30",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.20/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.20 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.20, which works with R 4.4."
+    },
+    {
+      "id": "bioconductor.3.21.limma.3.64.3",
+      "subject": "pkg:bioconductor/limma",
+      "subjectVers": "vers:intdot/3.64.3",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.5|<4.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2025-04-16",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.21/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.21 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.21, which works with R 4.5."
+    },
+    {
+      "id": "bioconductor.3.22.limma.3.66.0",
+      "subject": "pkg:bioconductor/limma",
+      "subjectVers": "vers:intdot/3.66.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.5|<4.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2025-10-30",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.22/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.22 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.22, which works with R 4.5."
+    },
+    {
+      "id": "bioconductor.3.23.limma.3.68.5",
+      "subject": "pkg:bioconductor/limma",
+      "subjectVers": "vers:intdot/3.68.5",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.6|<4.7"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2026-04-29",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.23 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.23, which works with R 4.6."
+    },
+    {
+      "id": "bioconductor.3.24.limma.4.0.1",
+      "subject": "pkg:bioconductor/limma",
+      "subjectVers": "vers:intdot/4.0.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.6|<4.7"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.24/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.24 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.24, which works with R 4.6."
+    },
+    {
+      "id": "bioconductor.3.19.zlibbioc.1.50.0",
+      "subject": "pkg:bioconductor/zlibbioc",
+      "subjectVers": "vers:intdot/1.50.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.4|<4.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2024-05-01",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.19/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.19 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.19, which works with R 4.4."
+    },
+    {
+      "id": "bioconductor.3.20.zlibbioc.1.52.0",
+      "subject": "pkg:bioconductor/zlibbioc",
+      "subjectVers": "vers:intdot/1.52.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.4|<4.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2024-10-30",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.20/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.20 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.20, which works with R 4.4."
+    },
+    {
+      "id": "bioconductor.3.21.zlibbioc.1.54.0",
+      "subject": "pkg:bioconductor/zlibbioc",
+      "subjectVers": "vers:intdot/1.54.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.5|<4.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2025-04-16",
+      "source": {
+        "url": "https://bioconductor.org/packages/3.21/bioc/src/contrib/PACKAGES",
+        "title": "Bioconductor 3.21 software package index",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Listed in Bioconductor 3.21, which works with R 4.5."
+    },
+    {
+      "id": "bioconductor.release.1.6",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/1.6",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=2.1|<2.2"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2005-05-18",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 1.6 works with R 2.1."
+    },
+    {
+      "id": "bioconductor.release.1.7",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/1.7",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=2.2|<2.3"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2005-10-14",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 1.7 works with R 2.2."
+    },
+    {
+      "id": "bioconductor.release.1.8",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/1.8",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=2.3|<2.4"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2006-04-27",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 1.8 works with R 2.3."
+    },
+    {
+      "id": "bioconductor.release.1.9",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/1.9",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=2.4|<2.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2006-10-04",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 1.9 works with R 2.4."
+    },
+    {
+      "id": "bioconductor.release.2.0",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/2.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=2.5|<2.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2007-04-26",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 2.0 works with R 2.5."
+    },
+    {
+      "id": "bioconductor.release.2.1",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/2.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=2.6|<2.7"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2007-10-08",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 2.1 works with R 2.6."
+    },
+    {
+      "id": "bioconductor.release.2.10",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/2.10",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=2.15|<2.16"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2012-04-02",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 2.10 works with R 2.15. Announcement: https://bioconductor.org/news/bioc_2_10_release"
+    },
+    {
+      "id": "bioconductor.release.2.11",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/2.11",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=2.15|<2.16"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2012-10-03",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 2.11 works with R 2.15. Announcement: https://bioconductor.org/news/bioc_2_11_release"
+    },
+    {
+      "id": "bioconductor.release.2.12",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/2.12",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=3.0|<3.1"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2013-04-04",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 2.12 works with R 3.0. Announcement: https://bioconductor.org/news/bioc_2_12_release"
+    },
+    {
+      "id": "bioconductor.release.2.13",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/2.13",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=3.0|<3.1"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2013-10-15",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 2.13 works with R 3.0. Announcement: https://bioconductor.org/news/bioc_2_13_release"
+    },
+    {
+      "id": "bioconductor.release.2.14",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/2.14",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=3.1|<3.2"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2014-04-14",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 2.14 works with R 3.1. Announcement: https://bioconductor.org/news/bioc_2_14_release"
+    },
+    {
+      "id": "bioconductor.release.2.2",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/2.2",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=2.7|<2.8"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2008-05-01",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 2.2 works with R 2.7."
+    },
+    {
+      "id": "bioconductor.release.2.3",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/2.3",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=2.8|<2.9"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2008-10-22",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 2.3 works with R 2.8."
+    },
+    {
+      "id": "bioconductor.release.2.4",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/2.4",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=2.9|<2.10"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2009-04-21",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 2.4 works with R 2.9."
+    },
+    {
+      "id": "bioconductor.release.2.5",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/2.5",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=2.10|<2.11"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2009-10-28",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 2.5 works with R 2.10. Announcement: https://bioconductor.org/news/bioc_2_5_release"
+    },
+    {
+      "id": "bioconductor.release.2.6",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/2.6",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=2.11|<2.12"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2010-04-23",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 2.6 works with R 2.11. Announcement: https://bioconductor.org/news/bioc_2_6_release"
+    },
+    {
+      "id": "bioconductor.release.2.7",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/2.7",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=2.12|<2.13"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2010-10-18",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 2.7 works with R 2.12. Announcement: https://bioconductor.org/news/bioc_2_7_release"
+    },
+    {
+      "id": "bioconductor.release.2.8",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/2.8",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=2.13|<2.14"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2011-04-14",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 2.8 works with R 2.13. Announcement: https://bioconductor.org/news/bioc_2_8_release"
+    },
+    {
+      "id": "bioconductor.release.2.9",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/2.9",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=2.14|<2.15"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2011-11-01",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 2.9 works with R 2.14. Announcement: https://bioconductor.org/news/bioc_2_9_release"
+    },
+    {
+      "id": "bioconductor.release.3.0",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=3.1|<3.2"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2014-10-14",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.0 works with R 3.1. Announcement: https://bioconductor.org/news/bioc_3_0_release"
+    },
+    {
+      "id": "bioconductor.release.3.1",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.1",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=3.2|<3.3"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2015-04-17",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.1 works with R 3.2. Announcement: https://bioconductor.org/news/bioc_3_1_release"
+    },
+    {
+      "id": "bioconductor.release.3.10",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.10",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=3.6|<3.7"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2019-10-30",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.10 works with R 3.6. Announcement: https://bioconductor.org/news/bioc_3_10_release"
+    },
+    {
+      "id": "bioconductor.release.3.11",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.11",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.0|<4.1"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2020-04-28",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.11 works with R 4.0. Announcement: https://bioconductor.org/news/bioc_3_11_release"
+    },
+    {
+      "id": "bioconductor.release.3.12",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.12",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.0|<4.1"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2020-10-28",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.12 works with R 4.0. Announcement: https://bioconductor.org/news/bioc_3_12_release"
+    },
+    {
+      "id": "bioconductor.release.3.13",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.13",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.1|<4.2"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2021-05-20",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.13 works with R 4.1. Announcement: https://bioconductor.org/news/bioc_3_13_release"
+    },
+    {
+      "id": "bioconductor.release.3.14",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.14",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.1|<4.2"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2021-10-27",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.14 works with R 4.1. Announcement: https://bioconductor.org/news/bioc_3_14_release"
+    },
+    {
+      "id": "bioconductor.release.3.15",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.15",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.2|<4.3"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2022-04-27",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.15 works with R 4.2. Announcement: https://bioconductor.org/news/bioc_3_15_release"
+    },
+    {
+      "id": "bioconductor.release.3.16",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.16",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.2|<4.3"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2022-11-02",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.16 works with R 4.2. Announcement: https://bioconductor.org/news/bioc_3_16_release"
+    },
+    {
+      "id": "bioconductor.release.3.17",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.17",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.3|<4.4"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2023-04-26",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.17 works with R 4.3. Announcement: https://bioconductor.org/news/bioc_3_17_release"
+    },
+    {
+      "id": "bioconductor.release.3.18",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.18",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.3|<4.4"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2023-10-25",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.18 works with R 4.3. Announcement: https://bioconductor.org/news/bioc_3_18_release"
+    },
+    {
+      "id": "bioconductor.release.3.19",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.19",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.4|<4.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2024-05-01",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.19 works with R 4.4. Announcement: https://bioconductor.org/news/bioc_3_19_release"
+    },
+    {
+      "id": "bioconductor.release.3.2",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.2",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=3.2|<3.3"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2015-10-14",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.2 works with R 3.2. Announcement: https://bioconductor.org/news/bioc_3_2_release"
+    },
+    {
+      "id": "bioconductor.release.3.20",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.20",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.4|<4.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2024-10-30",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.20 works with R 4.4. Announcement: https://bioconductor.org/news/bioc_3_20_release"
+    },
+    {
+      "id": "bioconductor.release.3.21",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.21",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.5|<4.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2025-04-16",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.21 works with R 4.5. Announcement: https://bioconductor.org/news/bioc_3_21_release"
+    },
+    {
+      "id": "bioconductor.release.3.22",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.22",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.5|<4.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2025-10-30",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.22 works with R 4.5. Announcement: https://bioconductor.org/news/bioc_3_22_release"
+    },
+    {
+      "id": "bioconductor.release.3.23",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.23",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.6|<4.7"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2026-04-29",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.23 works with R 4.6. Announcement: https://bioconductor.org/news/bioc_3_23_release"
+    },
+    {
+      "id": "bioconductor.release.3.24",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.24",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=4.6|<4.7"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.24 works with R 4.6. Announcement: https://bioconductor.org/news/bioc_3_24_release"
+    },
+    {
+      "id": "bioconductor.release.3.3",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.3",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=3.3|<3.4"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2016-05-04",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.3 works with R 3.3. Announcement: https://bioconductor.org/news/bioc_3_3_release"
+    },
+    {
+      "id": "bioconductor.release.3.4",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.4",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=3.3|<3.4"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2016-10-18",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.4 works with R 3.3. Announcement: https://bioconductor.org/news/bioc_3_4_release"
+    },
+    {
+      "id": "bioconductor.release.3.5",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.5",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=3.4|<3.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2017-04-25",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.5 works with R 3.4. Announcement: https://bioconductor.org/news/bioc_3_5_release"
+    },
+    {
+      "id": "bioconductor.release.3.6",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.6",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=3.4|<3.5"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2017-10-31",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.6 works with R 3.4. Announcement: https://bioconductor.org/news/bioc_3_6_release"
+    },
+    {
+      "id": "bioconductor.release.3.7",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.7",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=3.5|<3.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2018-05-01",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.7 works with R 3.5. Announcement: https://bioconductor.org/news/bioc_3_7_release"
+    },
+    {
+      "id": "bioconductor.release.3.8",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.8",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=3.5|<3.6"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2018-10-31",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.8 works with R 3.5. Announcement: https://bioconductor.org/news/bioc_3_8_release"
+    },
+    {
+      "id": "bioconductor.release.3.9",
+      "subject": "pkg:generic/bioconductor",
+      "subjectVers": "vers:intdot/3.9",
+      "requires": [
+        {
+          "purl": "pkg:generic/r",
+          "vers": "vers:intdot/>=3.6|<3.7"
+        }
+      ],
+      "kind": "documented",
+      "effectiveFrom": "2019-05-03",
+      "source": {
+        "url": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/",
+        "title": "Bioconductor release announcements",
+        "accessedAt": "2026-12-23"
+      },
+      "note": "Bioconductor 3.9 works with R 3.6. Announcement: https://bioconductor.org/news/bioc_3_9_release"
+    }
+  ]
+}
