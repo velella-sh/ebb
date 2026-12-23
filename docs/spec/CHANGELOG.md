@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-23 · Web API removals
+
+The [web API removals contract](https://velella.sh/ebb/spec/web-api-removals/) adds `deprecated` and `removed` rules for `pkg:generic/web-api` symbols per browser and execution context. Existing payloads and readers are unchanged.
+
 ## 2026-12-23 · Apple submission minimums
 
 The [Apple submission minimums contract](https://velella.sh/ebb/spec/apple-submission-rules/) adds SDK rules for iPadOS, tvOS, visionOS and watchOS uploads, with create and update blocks as lifecycle consequences. Existing payloads and readers are unchanged.

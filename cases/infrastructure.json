@@ -965,20 +965,36 @@
       "version": "2",
       "rules": ["browser-extension.chrome.manifest-v2"]
     },
-    { "purl": "pkg:generic/browser-extension/chrome/manifest", "version": "3", "rules": [] },
+    {
+      "purl": "pkg:generic/browser-extension/chrome/manifest",
+      "version": "3",
+      "rules": []
+    },
     {
       "purl": "pkg:generic/browser-extension/edge-consumer/manifest",
       "version": "2",
       "rules": ["browser-extension.edge-consumer.manifest-v2"]
     },
-    { "purl": "pkg:generic/browser-extension/edge-consumer/manifest", "version": "3", "rules": [] },
-    { "purl": "pkg:generic/browser-extension/chrome/symbol/chrome.browserAction", "version": "2", "rules": [] },
+    {
+      "purl": "pkg:generic/browser-extension/edge-consumer/manifest",
+      "version": "3",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/browser-extension/chrome/symbol/chrome.browserAction",
+      "version": "2",
+      "rules": []
+    },
     {
       "purl": "pkg:generic/browser-extension/chrome/symbol/chrome.browserAction",
       "version": "3",
       "rules": ["browser-extension.chrome.browseraction"]
     },
-    { "purl": "pkg:generic/browser-extension/edge/symbol/chrome.browserAction", "version": "2", "rules": [] },
+    {
+      "purl": "pkg:generic/browser-extension/edge/symbol/chrome.browserAction",
+      "version": "2",
+      "rules": []
+    },
     {
       "purl": "pkg:generic/browser-extension/edge/symbol/chrome.browserAction",
       "version": "3",
@@ -994,8 +1010,198 @@
       "version": "3",
       "rules": ["browser-extension.firefox.extension-geturl"]
     },
-    { "purl": "pkg:generic/browser-extension/firefox/symbol/browser.extension.getURL", "version": "4", "rules": [] },
-    { "purl": "pkg:generic/browser-extension/edge-enterprise/manifest", "version": "2", "rules": [] },
-    { "purl": "pkg:generic/browser-extension/firefox/manifest", "version": "2", "rules": [] }
+    {
+      "purl": "pkg:generic/browser-extension/firefox/symbol/browser.extension.getURL",
+      "version": "4",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/browser-extension/edge-enterprise/manifest",
+      "version": "2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/browser-extension/firefox/manifest",
+      "version": "2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/SVGSVGElement.useCurrentView",
+      "version": "106",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/SVGSVGElement.useCurrentView",
+      "version": "107",
+      "rules": ["web-api.firefox.window.svgsvgelement-usecurrentview.removed"]
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/SVGGraphicsElement.getTransformToElement",
+      "version": "108",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/SVGGraphicsElement.getTransformToElement",
+      "version": "109",
+      "rules": ["web-api.firefox.window.svggraphicselement-gettransformtoelement.removed"]
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/IDBDatabase.createMutableFile",
+      "version": "101",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/IDBDatabase.createMutableFile",
+      "version": "102",
+      "rules": ["web-api.firefox.window.idbdatabase-createmutablefile.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/IDBDatabase.createMutableFile",
+      "version": "112",
+      "rules": [
+        "web-api.firefox.window.idbdatabase-createmutablefile.deprecated",
+        "web-api.firefox.window.idbdatabase-createmutablefile.removed"
+      ]
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/SVGAElement.text",
+      "version": "124",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/SVGAElement.text",
+      "version": "125",
+      "rules": ["web-api.firefox.window.svgaelement-text.removed"]
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/HTMLMediaElement.seekToNextFrame",
+      "version": "127",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/HTMLMediaElement.seekToNextFrame",
+      "version": "128",
+      "rules": ["web-api.firefox.window.htmlmediaelement-seektonextframe.removed"]
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/Navigator.vibrate",
+      "version": "128",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/Navigator.vibrate",
+      "version": "129",
+      "rules": ["web-api.firefox.window.navigator-vibrate.removed"]
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/MutationEvent",
+      "version": "139",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/MutationEvent",
+      "version": "140",
+      "rules": ["web-api.firefox.window.mutationevent.removed"]
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/CompositionEvent.locale",
+      "version": "142",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/CompositionEvent.locale",
+      "version": "143",
+      "rules": ["web-api.firefox.window.compositionevent-locale.removed"]
+    },
+    {
+      "purl": "pkg:generic/web-api/safari/window/symbol/SVGGraphicsElement.getTransformToElement",
+      "version": "17",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/web-api/safari/window/symbol/SVGGraphicsElement.getTransformToElement",
+      "version": "18.0",
+      "rules": ["web-api.safari.window.svggraphicselement-gettransformtoelement.removed"]
+    },
+    {
+      "purl": "pkg:generic/web-api/safari/window/symbol/SVGAnimateColorElement",
+      "version": "17",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/web-api/safari/window/symbol/SVGAnimateColorElement",
+      "version": "18.0",
+      "rules": ["web-api.safari.window.svganimatecolorelement.removed"]
+    },
+    {
+      "purl": "pkg:generic/web-api/safari/window/symbol/OffscreenCanvasRenderingContext2D.commit",
+      "version": "17",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/web-api/safari/window/symbol/OffscreenCanvasRenderingContext2D.commit",
+      "version": "18.0",
+      "rules": ["web-api.safari.window.offscreencanvasrenderingcontext2d-commit.removed"]
+    },
+    {
+      "purl": "pkg:generic/web-api/safari/window/symbol/VTTRegion.track",
+      "version": "17",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/web-api/safari/window/symbol/VTTRegion.track",
+      "version": "18.0",
+      "rules": ["web-api.safari.window.vttregion-track.removed"]
+    },
+    {
+      "purl": "pkg:generic/web-api/safari/window/symbol/CSSUnknownRule",
+      "version": "17",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/web-api/safari/window/symbol/CSSUnknownRule",
+      "version": "18.4",
+      "rules": ["web-api.safari.window.cssunknownrule.removed"]
+    },
+    {
+      "purl": "pkg:generic/web-api/safari/window/symbol/SVGDocument",
+      "version": "17",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/web-api/safari/window/symbol/SVGDocument",
+      "version": "18.4",
+      "rules": ["web-api.safari.window.svgdocument.removed"]
+    },
+    {
+      "purl": "pkg:generic/web-api/chrome/window/symbol/GamepadList",
+      "version": "98",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/web-api/chrome/window/symbol/GamepadList",
+      "version": "99",
+      "rules": ["web-api.chrome.window.gamepadlist.removed"]
+    },
+    {
+      "purl": "pkg:generic/web-api/chrome/window/symbol/NavigateEvent.transitionWhile",
+      "version": "104",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/web-api/chrome/window/symbol/NavigateEvent.transitionWhile",
+      "version": "105",
+      "rules": ["web-api.chrome.window.navigateevent-transitionwhile.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/web-api/chrome/window/symbol/NavigateEvent.restoreScroll",
+      "version": "104",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/web-api/chrome/window/symbol/NavigateEvent.restoreScroll",
+      "version": "105",
+      "rules": ["web-api.chrome.window.navigateevent-restorescroll.deprecated"]
+    }
   ]
 }

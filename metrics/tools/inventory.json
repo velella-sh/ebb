@@ -1438,6 +1438,17 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/web-api-removals.ts",
+      "callers": [
+        "tests/importers/web-api-removals.test.ts",
+        ".github/workflows/web-api-removals.yml",
+        "tools/rule-checks/machine/vendor.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/bioconductor-lifecycle.ts",
       "callers": [
         "tests/importers/bioconductor-lifecycle.test.ts",

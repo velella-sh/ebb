@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "ebb.importer-recording.v1",
+  "importer": "web-api-removals",
+  "recordedAt": "2026-12-23",
+  "responses": [
+    {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/107/index.md",
+      "body": "# ebb-source sha256=bb935603f303ce8b9f220dc37f6532d5d5b1f63b1134266935e4dfa3e9f18132\nFirefox 107 was released on November 15, 2022\n[`SVGSVGElement.useCurrentView`](/en-US/docs/Web/API/SVGSVGElement#svgsvgelement.usecurrentview) property has been removed.\n",
+      "sha256": "37d82d47596ffb12d9434512153655f7618c4dc5af573ee4f827873e7f4919eb"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/109/index.md",
+      "body": "# ebb-source sha256=921d6af3b0446841e2e42da042b5b815ed4d742585735117d8636d04d730308d\nFirefox 109 was released on January 17, 2023\n`SVGGraphicsElement.getTransformToElement()` has been removed.\n",
+      "sha256": "2ab7e09eb1cfb487dd85be95c4ca284e47532ea9e90cd36b1f5ebf7af1f05059"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/102/index.md",
+      "body": "# ebb-source sha256=fca64fa5412995d1e678c2ae0df4e633c19220821b67788d587162489a1f7f55\nFirefox 102 was released on June 28, 2022\nthe method `IDBDatabase.createMutableFile()` have been disabled by default in preparation for removal in a future release\n",
+      "sha256": "820b0ed49ef359ad6373163528f2ed0a93caa303fa4134ccb7f4217d5719c4b3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/112/index.md",
+      "body": "# ebb-source sha256=029d050f11d7c52faef3fef0a5abab6d17e2165b4b964052557aecdd48c57785\nFirefox 112 was released on April 11, 2023\nRemoves support for `IDBMutableFile`, `IDBFileRequest`, `IDBFileHandle`, and `IDBDatabase.createMutableFile()`.\n",
+      "sha256": "4129efa6c3e0cbaf40fd0aed04d42546b0477af4501f6922615e9071945b0444"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/125/index.md",
+      "body": "# ebb-source sha256=263e56d0602e675db118cfecaa4e8c9f1238f89c293f3a3b85242893b600d167\nFirefox 125 was released on [April 16, 2024\nThe `SVGAElement.text` property has been removed.\nThe {{domxref(\"Node.textContent\", \"textContent\")}} property (inherited from `Node`) is broadly supported and should be used instead.\n",
+      "sha256": "1ca6c9823828c34582d83e543de81c6cf6503a3d803fc3557f420d8c19dcb8d0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/128/index.md",
+      "body": "# ebb-source sha256=b291bb69d690b760396bd2ae8359856d92470655b5066d200bc5207ab6b45f56\nFirefox 128 was released on [July 9, 2024\n`HTMLMediaElement.seekToNextFrame()` method has been removed\n",
+      "sha256": "d68ab9a147f7766967aa71fbb42ec983eae155e7e7250a06a5a4e99810e0dfb6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/129/index.md",
+      "body": "# ebb-source sha256=51a4f11dce6e02d1b88dbfa01a812c984d938e84d0144588545694ca67b3583b\nFirefox 129 was released on [August 6, 2024\nThe {{domxref('Navigator.vibrate()')}} method has been removed\n",
+      "sha256": "336f27f621a89b8ff8dd0ef8fbd4bd468982d8e17ce2896e85bfef434f80674a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/140/index.md",
+      "body": "# ebb-source sha256=7f0151031de6d2853f7d3606b706736abb7c213eacb5221534196217490e8b81\nFirefox 140 was released on [June 24, 2025\nThe {{domxref(\"MutationEvent\")}} interface and its associated events (`DOMSubtreeModified`, `DOMNodeInserted`, `DOMNodeRemoved`, `DOMCharacterDataModified`, `DOMAttrModified`) have been removed.\n",
+      "sha256": "db967fc0d93e2ebbeef1a8521e314943bd6949403c5a64b5c374dd76101677de"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/143/index.md",
+      "body": "# ebb-source sha256=24fd149eaab754c6be53dccfd220f437ffa5503b12e674b4c7e84e4bd4c3bdc4\nFirefox 143 was released on [September 16, 2025\nThe deprecated {{domxref(\"CompositionEvent.locale\")}} property is no longer supported.\n",
+      "sha256": "77590aba69ac0efa80d54282c4bc9b0878506682bbd70a1ce8183aed30ed25fd"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18-release-notes.json",
+      "body": "# ebb-source sha256=a8259b6929102890c7bccaa54e4129d32da8e3fe1046bcd84eeb2e322c8878d9\nReleased September 16, 2024 — 18.0 \nRemoved non-standard getTransformToElement from SVGGraphicsElement\nRemoved the SVGAnimateColorElement interface.\nRemoved support for OffscreenCanvasRenderingContext2D’s commit() method.\nRemoved non-standard VTTRegion.track.\n",
+      "sha256": "dd6a8be5f38623625776ffc5ebd17a91d3a32f9cd4355f083772712e22b3411d"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18_4-release-notes.json",
+      "body": "# ebb-source sha256=8fba1f334b15f6d3fbbbcce38dc7f6534972b3c8e49a51ceaf9918334575e9be\nReleased March 31, 2025 — 18.4 \nRemoved the non-standard CSSUnknownRule interface.\nRemoved SVGDocument alias to XMLDocument.\n",
+      "sha256": "7befae9e58e4bf5c92250916044783c643d6f48ef1ca5b1a7cb5a2d5ed8cb869"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/51dd7dd5d510ed85d86f5a91cb8fde50b62351c7/site/en/blog/deps-rems-99/index.md",
+      "body": "# ebb-source sha256=613d5e60f1b0921a89458e62c69534b3ad7e9aea4af50b40af50abaf90ac846c\nDeprecations and removals in Chrome 99\n`GamepadList` is no longer supported in Chrome.\n",
+      "sha256": "1d1dc80dfb560bb2c495977c4765d7ca4c76e91b516b076192cd81c09eca9413"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/51dd7dd5d510ed85d86f5a91cb8fde50b62351c7/site/en/blog/deps-rems-105/index.md",
+      "body": "# ebb-source sha256=8c219efb0d801ee9ebe076baf55da88b6ba26edc18208892e71dcf20f78f1198\nDeprecations and removals in Chrome 105\nThe `transitionWhile()` and `restoreScroll()` methods are also deprecated in this release\nDevelopers who need this functionality should use the new `intercept()` and `scroll()` methods.\n",
+      "sha256": "e7dfeeb850117c9107a707e7b2ae10a352f82d7b135179e85c3b85ad78c120f2"
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "schemaVersion": "ebb.web-api-removals.selection.v1",
+  "selectionQuery": "Web API interfaces and members named as announced, disabled or removed in Chrome, Firefox and Safari vendor notes; extension APIs excluded.",
+  "cursor": {
+    "offset": 0,
+    "limit": 18,
+    "next": null
+  },
+  "capturedAt": "2026-12-23",
+  "sources": {
+    "firefox-107": {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/107/index.md",
+      "title": "Firefox 107 release notes for developers",
+      "archiveUrl": "https://web.archive.org/web/20261223073514id_/https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/107/index.md"
+    },
+    "firefox-109": {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/109/index.md",
+      "title": "Firefox 109 release notes for developers",
+      "archiveUrl": "https://web.archive.org/web/20261223085331id_/https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/109/index.md"
+    },
+    "firefox-102": {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/102/index.md",
+      "title": "Firefox 102 release notes for developers",
+      "archiveUrl": "https://web.archive.org/web/20261223085400id_/https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/102/index.md"
+    },
+    "firefox-112": {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/112/index.md",
+      "title": "Firefox 112 release notes for developers",
+      "archiveUrl": "https://web.archive.org/web/20261223084509id_/https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/112/index.md"
+    },
+    "firefox-125": {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/125/index.md",
+      "title": "Firefox 125 release notes for developers",
+      "archiveUrl": "https://web.archive.org/web/20261223085457id_/https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/125/index.md"
+    },
+    "firefox-128": {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/128/index.md",
+      "title": "Firefox 128 release notes for developers",
+      "archiveUrl": "https://web.archive.org/web/20261223085526id_/https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/128/index.md"
+    },
+    "firefox-129": {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/129/index.md",
+      "title": "Firefox 129 release notes for developers",
+      "archiveUrl": "https://web.archive.org/web/20261223085554id_/https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/129/index.md"
+    },
+    "firefox-140": {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/140/index.md",
+      "title": "Firefox 140 release notes for developers",
+      "archiveUrl": "https://web.archive.org/web/20261223085623id_/https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/140/index.md"
+    },
+    "firefox-143": {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/143/index.md",
+      "title": "Firefox 143 release notes for developers",
+      "archiveUrl": "https://web.archive.org/web/20261223085652id_/https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/143/index.md"
+    },
+    "safari-18": {
+      "url": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18-release-notes.json",
+      "title": "Safari 18 release notes",
+      "archiveUrl": "https://web.archive.org/web/20261223085721id_/https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18-release-notes.json"
+    },
+    "safari-18.4": {
+      "url": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18_4-release-notes.json",
+      "title": "Safari 18.4 release notes",
+      "archiveUrl": "https://web.archive.org/web/20261223085749id_/https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18_4-release-notes.json"
+    },
+    "chrome-99": {
+      "url": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/51dd7dd5d510ed85d86f5a91cb8fde50b62351c7/site/en/blog/deps-rems-99/index.md",
+      "title": "Deprecations and removals in Chrome 99",
+      "archiveUrl": "https://web.archive.org/web/20261223085818id_/https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/51dd7dd5d510ed85d86f5a91cb8fde50b62351c7/site/en/blog/deps-rems-99/index.md"
+    },
+    "chrome-105": {
+      "url": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/51dd7dd5d510ed85d86f5a91cb8fde50b62351c7/site/en/blog/deps-rems-105/index.md",
+      "title": "Deprecations and removals in Chrome 105",
+      "archiveUrl": "https://web.archive.org/web/20261223085847id_/https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/51dd7dd5d510ed85d86f5a91cb8fde50b62351c7/site/en/blog/deps-rems-105/index.md"
+    }
+  },
+  "candidates": [
+    {
+      "browser": "firefox",
+      "context": "window",
+      "symbol": "SVGSVGElement.useCurrentView",
+      "stage": "removed",
+      "release": "107",
+      "source": "firefox-107",
+      "quote": "[`SVGSVGElement.useCurrentView`](/en-US/docs/Web/API/SVGSVGElement#svgsvgelement.usecurrentview) property has been removed."
+    },
+    {
+      "browser": "firefox",
+      "context": "window",
+      "symbol": "SVGGraphicsElement.getTransformToElement",
+      "stage": "removed",
+      "release": "109",
+      "source": "firefox-109",
+      "quote": "`SVGGraphicsElement.getTransformToElement()` has been removed."
+    },
+    {
+      "browser": "firefox",
+      "context": "window",
+      "symbol": "IDBDatabase.createMutableFile",
+      "stage": "disabled-by-default",
+      "release": "102",
+      "source": "firefox-102",
+      "quote": "the method `IDBDatabase.createMutableFile()` have been disabled by default in preparation for removal in a future release"
+    },
+    {
+      "browser": "firefox",
+      "context": "window",
+      "symbol": "IDBDatabase.createMutableFile",
+      "stage": "removed",
+      "release": "112",
+      "source": "firefox-112",
+      "quote": "Removes support for `IDBMutableFile`, `IDBFileRequest`, `IDBFileHandle`, and `IDBDatabase.createMutableFile()`."
+    },
+    {
+      "browser": "firefox",
+      "context": "window",
+      "symbol": "SVGAElement.text",
+      "stage": "removed",
+      "release": "125",
+      "source": "firefox-125",
+      "quote": "The `SVGAElement.text` property has been removed.",
+      "successor": {
+        "symbol": "Node.textContent",
+        "quote": "The {{domxref(\"Node.textContent\", \"textContent\")}} property (inherited from `Node`) is broadly supported and should be used instead."
+      }
+    },
+    {
+      "browser": "firefox",
+      "context": "window",
+      "symbol": "HTMLMediaElement.seekToNextFrame",
+      "stage": "removed",
+      "release": "128",
+      "source": "firefox-128",
+      "quote": "`HTMLMediaElement.seekToNextFrame()` method has been removed"
+    },
+    {
+      "browser": "firefox",
+      "context": "window",
+      "symbol": "Navigator.vibrate",
+      "stage": "removed",
+      "release": "129",
+      "source": "firefox-129",
+      "quote": "The {{domxref('Navigator.vibrate()')}} method has been removed"
+    },
+    {
+      "browser": "firefox",
+      "context": "window",
+      "symbol": "MutationEvent",
+      "stage": "removed",
+      "release": "140",
+      "source": "firefox-140",
+      "quote": "The {{domxref(\"MutationEvent\")}} interface and its associated events (`DOMSubtreeModified`, `DOMNodeInserted`, `DOMNodeRemoved`, `DOMCharacterDataModified`, `DOMAttrModified`) have been removed."
+    },
+    {
+      "browser": "firefox",
+      "context": "window",
+      "symbol": "CompositionEvent.locale",
+      "stage": "removed",
+      "release": "143",
+      "source": "firefox-143",
+      "quote": "The deprecated {{domxref(\"CompositionEvent.locale\")}} property is no longer supported."
+    },
+    {
+      "browser": "safari",
+      "context": "window",
+      "symbol": "SVGGraphicsElement.getTransformToElement",
+      "stage": "removed",
+      "release": "18.0",
+      "source": "safari-18",
+      "quote": "Removed non-standard getTransformToElement from SVGGraphicsElement"
+    },
+    {
+      "browser": "safari",
+      "context": "window",
+      "symbol": "SVGAnimateColorElement",
+      "stage": "removed",
+      "release": "18.0",
+      "source": "safari-18",
+      "quote": "Removed the SVGAnimateColorElement interface."
+    },
+    {
+      "browser": "safari",
+      "context": "window",
+      "symbol": "OffscreenCanvasRenderingContext2D.commit",
+      "stage": "removed",
+      "release": "18.0",
+      "source": "safari-18",
+      "quote": "Removed support for OffscreenCanvasRenderingContext2D’s commit() method."
+    },
+    {
+      "browser": "safari",
+      "context": "window",
+      "symbol": "VTTRegion.track",
+      "stage": "removed",
+      "release": "18.0",
+      "source": "safari-18",
+      "quote": "Removed non-standard VTTRegion.track."
+    },
+    {
+      "browser": "safari",
+      "context": "window",
+      "symbol": "CSSUnknownRule",
+      "stage": "removed",
+      "release": "18.4",
+      "source": "safari-18.4",
+      "quote": "Removed the non-standard CSSUnknownRule interface."
+    },
+    {
+      "browser": "safari",
+      "context": "window",
+      "symbol": "SVGDocument",
+      "stage": "removed",
+      "release": "18.4",
+      "source": "safari-18.4",
+      "quote": "Removed SVGDocument alias to XMLDocument."
+    },
+    {
+      "browser": "chrome",
+      "context": "window",
+      "symbol": "GamepadList",
+      "stage": "removed",
+      "release": "99",
+      "source": "chrome-99",
+      "quote": "`GamepadList` is no longer supported in Chrome."
+    },
+    {
+      "browser": "chrome",
+      "context": "window",
+      "symbol": "NavigateEvent.transitionWhile",
+      "stage": "announced",
+      "release": "105",
+      "source": "chrome-105",
+      "quote": "The `transitionWhile()` and `restoreScroll()` methods are also deprecated in this release",
+      "successor": {
+        "symbol": "NavigateEvent.intercept",
+        "quote": "Developers who need this functionality should use the new `intercept()` and `scroll()` methods."
+      }
+    },
+    {
+      "browser": "chrome",
+      "context": "window",
+      "symbol": "NavigateEvent.restoreScroll",
+      "stage": "announced",
+      "release": "105",
+      "source": "chrome-105",
+      "quote": "The `transitionWhile()` and `restoreScroll()` methods are also deprecated in this release",
+      "successor": {
+        "symbol": "NavigateEvent.scroll",
+        "quote": "Developers who need this functionality should use the new `intercept()` and `scroll()` methods."
+      }
+    }
+  ],
+  "unresolved": [
+    {
+      "key": "chrome/window/MutationEvent",
+      "reason": "Disabled by default behind a deprecation trial; no pinned Chrome statement documents the removal."
+    },
+    {
+      "key": "chrome/window/openDatabase",
+      "reason": "The removal statements cover third-party or non-secure contexts, not every context."
+    },
+    {
+      "key": "chrome/window/Navigator.getBattery",
+      "reason": "Removed on insecure origins only."
+    },
+    {
+      "key": "firefox/worker/IDBDatabase.createMutableFile",
+      "reason": "The vendor statement names no execution context."
+    },
+    {
+      "key": "safari/worker/OffscreenCanvasRenderingContext2D.commit",
+      "reason": "The vendor statement names no execution context."
+    },
+    {
+      "key": "safari/window/webkitBackingStorePixelRatio",
+      "reason": "The vendor statement names no interface."
+    }
+  ],
+  "skippedScopes": [
+    {
+      "scope": "extension APIs",
+      "reason": "Separate identifiers under pkg:generic/browser-extension."
+    },
+    {
+      "scope": "CSS, HTML elements, events, HTTP behaviour",
+      "reason": "Not interface or member symbols."
+    },
+    {
+      "scope": "worker context",
+      "reason": "No vendor statement names it."
+    },
+    {
+      "scope": "Edge and other Chromium browsers",
+      "reason": "A Chromium change is not propagated without vendor evidence."
+    }
+  ],
+  "inputs": [
+    {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/107/index.md",
+      "accessedAt": "2026-12-23",
+      "sha256": "bb935603f303ce8b9f220dc37f6532d5d5b1f63b1134266935e4dfa3e9f18132",
+      "pointer": "quote"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/109/index.md",
+      "accessedAt": "2026-12-23",
+      "sha256": "921d6af3b0446841e2e42da042b5b815ed4d742585735117d8636d04d730308d",
+      "pointer": "quote"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/102/index.md",
+      "accessedAt": "2026-12-23",
+      "sha256": "fca64fa5412995d1e678c2ae0df4e633c19220821b67788d587162489a1f7f55",
+      "pointer": "quote"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/112/index.md",
+      "accessedAt": "2026-12-23",
+      "sha256": "029d050f11d7c52faef3fef0a5abab6d17e2165b4b964052557aecdd48c57785",
+      "pointer": "quote"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/125/index.md",
+      "accessedAt": "2026-12-23",
+      "sha256": "263e56d0602e675db118cfecaa4e8c9f1238f89c293f3a3b85242893b600d167",
+      "pointer": "quote"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/128/index.md",
+      "accessedAt": "2026-12-23",
+      "sha256": "b291bb69d690b760396bd2ae8359856d92470655b5066d200bc5207ab6b45f56",
+      "pointer": "quote"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/129/index.md",
+      "accessedAt": "2026-12-23",
+      "sha256": "51a4f11dce6e02d1b88dbfa01a812c984d938e84d0144588545694ca67b3583b",
+      "pointer": "quote"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/140/index.md",
+      "accessedAt": "2026-12-23",
+      "sha256": "7f0151031de6d2853f7d3606b706736abb7c213eacb5221534196217490e8b81",
+      "pointer": "quote"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/143/index.md",
+      "accessedAt": "2026-12-23",
+      "sha256": "24fd149eaab754c6be53dccfd220f437ffa5503b12e674b4c7e84e4bd4c3bdc4",
+      "pointer": "quote"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18-release-notes.json",
+      "accessedAt": "2026-12-23",
+      "sha256": "a8259b6929102890c7bccaa54e4129d32da8e3fe1046bcd84eeb2e322c8878d9",
+      "pointer": "quote"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18_4-release-notes.json",
+      "accessedAt": "2026-12-23",
+      "sha256": "8fba1f334b15f6d3fbbbcce38dc7f6534972b3c8e49a51ceaf9918334575e9be",
+      "pointer": "quote"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/51dd7dd5d510ed85d86f5a91cb8fde50b62351c7/site/en/blog/deps-rems-99/index.md",
+      "accessedAt": "2026-12-23",
+      "sha256": "613d5e60f1b0921a89458e62c69534b3ad7e9aea4af50b40af50abaf90ac846c",
+      "pointer": "quote"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/51dd7dd5d510ed85d86f5a91cb8fde50b62351c7/site/en/blog/deps-rems-105/index.md",
+      "accessedAt": "2026-12-23",
+      "sha256": "8c219efb0d801ee9ebe076baf55da88b6ba26edc18208892e71dcf20f78f1198",
+      "pointer": "quote"
+    }
+  ],
+  "digest": "4b82d110cf0202eaeb2a579b8f345b6661e95ac41aca980d008da4af6cea4c77"
+}

@@ -133,3 +133,5 @@ With both the Hackage and managed PostgreSQL depth cohorts, generated site data 
 With the Hex retirement and managed PostgreSQL depth cohorts merged, the combined Worker measures 664,844 gzip bytes, so its budget rises from 649 KiB to 652 KiB.
 
 The PostgreSQL 14 milestones and sources on the Azure and Cloud SQL rules bring the combined Worker to 668,240 gzip bytes, so its budget rises from 652 KiB to 655 KiB.
+
+The web API removal rules add 18 per-browser symbols. The gzipped static `index.json` measures 262,696 bytes, so its budget rises from 256 KiB to 260 KiB, and the combined Worker measures about 671,700 gzip bytes, so its budget rises from 655 KiB to 657 KiB.

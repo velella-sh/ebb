@@ -90,6 +90,7 @@ templates intentionally repeat headings.
 - [/spec/hackage-deprecations/](/spec/hackage-deprecations/)
 - [/spec/bioconductor-lifecycle/](/spec/bioconductor-lifecycle/)
 - [/spec/apple-submission-rules/](/spec/apple-submission-rules/)
+- [/spec/web-api-removals/](/spec/web-api-removals/)
 - [/spec/hex-retirements/](/spec/hex-retirements/)
 - [/spec/maven-relocations/](/spec/maven-relocations/)
 - [/spec/serverless-lifecycle/](/spec/serverless-lifecycle/)

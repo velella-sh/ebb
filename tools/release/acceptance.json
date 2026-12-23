@@ -454,6 +454,11 @@
       "run": ["node", "--test", "dist/tests/packed-bioconductor-lifecycle.test.js"]
     },
     {
+      "key": "web-api-removals-6",
+      "epic": 2636,
+      "run": ["node", "--test", "dist/tests/packed-web-api-removals.test.js"]
+    },
+    {
       "key": "hex-retirements-5",
       "epic": 2631,
       "run": ["node", "--test", "dist/tests/packed-hex-retirements.test.js"]
