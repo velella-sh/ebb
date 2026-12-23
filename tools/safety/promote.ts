@@ -74,6 +74,8 @@ function promote() {
     paths[0] = `registry/shards/${ecosystem}`;
   }
   if (archived) run("git", ["add", "--", ...paths]);
+  // The admitted rules can already be on main, which leaves nothing to publish.
+  if (!capture("git", ["status", "--porcelain", "--", ...paths])) return close();
   run("git", [...BOT, "commit", "-m", title, "-m", trailers, "--", ...paths]);
   const head = capture("git", ["rev-parse", "HEAD"]);
   try {

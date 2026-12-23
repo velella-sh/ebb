@@ -2,13 +2,16 @@ import type { RegistryV2Rule as Rule } from "../../src/registry.js";
 import { versContains } from "../../src/vers.js";
 export type Verdict = "agree" | "disagree" | "unverified";
 export type Read = (url: string) => Promise<string>;
-type Flag = { version: string; successor?: string | undefined; flag: boolean };
+type Flag = { version: string; successor?: string | undefined; flag: boolean; ended?: boolean };
+type NugetEntry = { version: string; deprecation?: { alternatePackage?: { id: string } } };
 
 function versions(rule: Rule, rows: Flag[]): Verdict {
   if (!rows.length) return "unverified";
   const selected = rows.filter((row) => versContains(rule.vers, row.version));
   if (!selected.length) return "disagree";
-  return rule.event === "deprecated" &&
+  // A deprecation message that ends support also confirms an end-of-life claim.
+  const event = rule.event === "deprecated" || (rule.event === "end-of-life" && selected.every((row) => row.ended));
+  return event &&
     selected.every((row) => row.flag) &&
     (!rule.replacement || selected.every((row) => row.successor === rule.replacement))
     ? "agree"
@@ -74,6 +77,7 @@ export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | 
         return {
           version,
           flag: !!message,
+          ended: /no longer (?:supported|maintained)/i.test(message),
           successor:
             owner === "npm-deprecated" && successor && !/^(the|a|an|this|instead|version)$/i.test(successor)
               ? successor
@@ -92,30 +96,34 @@ export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | 
     }
     case "pypi-status":
     case "pypi-inactive": {
-      const page = await read("https://pypi.org/project/" + name + "/");
-      if (/This project (?:has been|is) archived|project has been archived by/i.test(page))
-        return compare("vers:pypi/*", undefined, "end-of-life");
-      if (owner === "pypi-status" && !/This project (?:has been|is) deprecated/i.test(page)) return "unverified";
-      if (/This project (?:has been|is) deprecated|7 - Inactive/i.test(page)) return compare("vers:pypi/*");
-      return "unverified";
+      // The project page answers bursts with a bot challenge; the simple index page carries the same status.
+      const page = await read("https://pypi.org/simple/" + name + "/");
+      const status = page.match(/name="pypi:project-status" content="(\w+)"/)?.[1];
+      if (status === "archived") return compare("vers:pypi/*", undefined, "end-of-life");
+      if (status === "deprecated") return compare("vers:pypi/*");
+      if (owner !== "pypi-inactive") return "unverified";
+      const metadata = await read("https://pypi.org/pypi/" + name + "/json");
+      return metadata.includes("Development Status :: 7 - Inactive") ? compare("vers:pypi/*") : "unverified";
     }
     case "dotnet-2": {
-      const base = "https://www.nuget.org/packages/" + encodeURIComponent(name);
-      const page = await read(base);
+      // The package page lists only the newest 20 versions; the registration index lists all of them.
+      type Page = { "@id": string; items?: { catalogEntry: NugetEntry }[] };
+      const hive = "https://api.nuget.org/v3/registration5-gz-semver2/" + encodeURIComponent(name.toLowerCase());
+      const index = JSON.parse(await read(hive + "/index.json")) as { items: Page[] };
       const rows: Flag[] = [];
-      for (const [, flag, version] of page.matchAll(
-        /<tr[^>]*class="[^"]*version-row[^"]*"[^>]*data-deprecated="(true|false)"[^>]*>\s*<td>\s*<a[^>]*title="([^"]+)"/gi,
-      )) {
-        if (!versContains(rule.vers, version!)) continue;
-        rows.push({ version: version!, flag: flag === "true" });
+      for (const page of index.items) {
+        const items = page.items ?? (JSON.parse(await read(page["@id"])) as Required<Page>).items;
+        for (const { catalogEntry: entry } of items) {
+          const version = entry.version.split("+")[0]!;
+          if (!versContains(rule.vers, version)) continue;
+          // NuGet ids are case-insensitive.
+          const id = entry.deprecation?.alternatePackage?.id;
+          const successor = id?.toLowerCase() === rule.replacement?.toLowerCase() ? rule.replacement : id;
+          rows.push({ version, flag: !!entry.deprecation, successor });
+        }
       }
-      if (!rows.length) return "unverified";
-      if (rule.replacement) {
-        const detail = await read(base + "/" + encodeURIComponent(rows[0]!.version));
-        const successor = detail.match(/Suggested Alternatives<\/b>\s*<p><a href="\/packages\/([^/"]+)/i)?.[1];
-        if (!successor) return "unverified";
-        for (const row of rows) row.successor = successor;
-      }
+      // A replacement the registry states but NuGet does not list cannot be checked here.
+      if (rule.replacement && rows.every((row) => !row.successor)) return "unverified";
       return versions(rule, rows);
     }
     case "go-2": {
@@ -123,24 +131,34 @@ export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | 
       const mod = (await read(source.replace("proxy.golang.org", "goproxy.io"))).replace(/\/\/.*$/gm, (s) =>
         s.startsWith("// Deprecated:") ? s : "",
       );
-      if (!mod.includes("module " + name)) return "unverified";
+      // Package URLs lowercase Go module paths; go.mod keeps their case.
+      if (!mod.toLowerCase().includes("module " + name.toLowerCase())) return "unverified";
       if (rule.vers === "vers:golang/*") {
         const line = mod.match(/^\/\/ Deprecated:(.*)$/m)?.[1];
         if (!line) return "disagree";
-        return compare("vers:golang/*", line.match(/[\w.-]+\.\w+\/[\w./-]+/)?.[0]?.replace(/\.$/, ""));
+        const successor = line.match(/[\w.-]+\.\w+\/[\w./-]+/)?.[0]?.replace(/\.$/, "");
+        const same = successor?.toLowerCase() === rule.replacement?.toLowerCase();
+        return compare("vers:golang/*", same ? rule.replacement : successor);
       }
-      const ranges = [...mod.matchAll(/^retract\s+(?:\(([^)]*)\)|([^\n]+))/gm)]
+      const retracted = [...mod.matchAll(/^retract\s+(?:\(([^)]*)\)|([^\n]+))/gm)]
         .flatMap((m) => (m[1] ?? m[2]!).trim().split(/\n/))
-        .map((s) => s.trim());
-      if (ranges.some((r) => r.startsWith("["))) return "unverified";
-      return rule.event === "deprecated" &&
-        !rule.replacement &&
-        rule.vers
-          .slice("vers:golang/".length)
-          .split("|")
-          .every((v) => ranges.includes(decodeURIComponent(v)))
-        ? "agree"
-        : "disagree";
+        .map((line) => line.match(/v[\w.+-]+/g))
+        .filter((bounds) => bounds !== null)
+        .map(([low, high]) => ({ low: low!, high: high ?? low! }));
+      if (!retracted.length) return "disagree";
+      // Compare membership on every published version and on every boundary of either side.
+      const list = await read("https://goproxy.io/" + source.slice(25).split("/@v/")[0] + "/@v/list");
+      const listed = list.split("\n").filter((line) => /^v\d/.test(line));
+      const bounds = retracted.flatMap(({ low, high }) => [low, high]);
+      const claimed = decodeURIComponent(rule.vers).match(/v\d[\w.+-]*/g) ?? [];
+      const agrees = [...listed, ...bounds, ...claimed].every(
+        (version) =>
+          versContains(rule.vers, version) ===
+          retracted.some(({ low, high }) =>
+            versContains("vers:golang/" + (low === high ? low : `>=${low}|<=${high}`), version),
+          ),
+      );
+      return agrees && rule.event === "deprecated" && !rule.replacement ? "agree" : "disagree";
     }
     case "rust-2": {
       const id = source.match(/RUSTSEC-\d+-\d+/)?.[0];

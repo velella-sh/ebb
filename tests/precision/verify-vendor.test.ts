@@ -47,3 +47,31 @@ test("recorded vendor documents expose the expected line and deadline", async ()
     assert.equal(inspect({ ...rule, deadline: "2000-01-01" }, body), "disagree", importer);
   }
 });
+
+test("a managed service date wins over the community column on the same table", () => {
+  const rule = {
+    purl: "pkg:generic/aws-rds/postgres",
+    vers: "vers:intdot/>=18|<19",
+    event: "scheduled-end-of-life",
+    deadline: "2031-02-28",
+    provenance: {},
+  } as RegistryV2Rule;
+  const page =
+    "<table><tr><th>Version<th>Community end of life date<th>RDS end of standard support date" +
+    "<tr><td>PostgreSQL 18<td>November 2030<td>28 February 2031</table>";
+  assert.equal(inspect(rule, page), "agree");
+});
+
+test("a spanning header keeps the date column aligned with its data rows", () => {
+  const rule = {
+    purl: "pkg:generic/google-gke",
+    vers: "vers:semver/>=1.31.0|<1.32.0",
+    event: "end-of-support",
+    deadline: "2026-01-16",
+    provenance: {},
+  } as RegistryV2Rule;
+  const page =
+    "<table><tr><th>Version<th colspan=2>Rapid<th>End of standard support" +
+    "<tr><td>1.31<td>2024-08-20<td>2024-09-17<td>2026-01-16</table>";
+  assert.equal(inspect(rule, page), "agree");
+});

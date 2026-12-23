@@ -96,11 +96,17 @@ async function inspectActionsRest(context: ImporterContext, names: readonly stri
     const detail = await get<{ full_name?: string; archived?: boolean; default_branch?: string }>(url);
     if (!detail) continue;
     if (
-      detail.full_name?.toLowerCase() !== name ||
+      typeof detail.full_name !== "string" ||
       typeof detail.archived !== "boolean" ||
       typeof detail.default_branch !== "string"
     ) {
       throw new ImporterError(`GitHub returned unexpected repository metadata for ${name}.`);
+    }
+    // A renamed repository is gone under its old name. An archived one still stops the run for a selection refresh.
+    if (detail.full_name.toLowerCase() !== name) {
+      if (archivedOnly && detail.archived)
+        throw new ImporterError(`GitHub returned a different repository for ${name}; refresh the selection.`);
+      continue;
     }
     const branch = detail.default_branch;
     const repo: Repository = { isArchived: detail.archived, defaultBranchRef: { name: branch }, yml: null, yaml: null };

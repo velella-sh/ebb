@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { isValidStrictSemver } from "../../src/vers/semver.js";
+import { versionScheme } from "../../src/vers/index.js";
 import { noDeadline, noSuccessor } from "./registry-text.js";
 import { RUSTSEC_COMMIT, RUST_CRATE_CANDIDATES, type RustSecCandidate } from "./rust-candidates.js";
 import { rustSecUnmaintained, rustSecUrl } from "./rustsec.js";
@@ -367,7 +368,8 @@ const cratesImporter = {
         );
         continue;
       }
-      const versions = cargoYankedVersions(snapshot).sort(compareVersions);
+      // VERS needs full SemVer precedence, so that alpha.2 sorts before alpha.10.
+      const versions = cargoYankedVersions(snapshot).sort(versionScheme("cargo").compare);
       if (versions.length === 0) {
         notes.push(`${name}: none of its ${snapshot.records.length} versions is yanked, so there is nothing to draft.`);
         continue;

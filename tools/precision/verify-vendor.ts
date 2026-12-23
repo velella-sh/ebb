@@ -10,9 +10,16 @@ function elements(n: Node, tag: string): Node[] {
   if (n.nodeName === tag) return [n];
   return "childNodes" in n ? n.childNodes.flatMap((child) => elements(child, tag)) : [];
 }
+function span(cell: unknown) {
+  const { attrs = [] } = cell as { attrs?: { name: string; value: string }[] };
+  return Number(attrs.find((a) => a.name === "colspan")?.value) || 1;
+}
 export function tables(body: string) {
   return elements(parse(body), "table").map((t) =>
-    elements(t, "tr").map((row) => [...elements(row, "th"), ...elements(row, "td")].map(content)),
+    elements(t, "tr").map((row) =>
+      // A header spanning several columns is repeated, so its index matches the data rows below it.
+      [...elements(row, "th"), ...elements(row, "td")].flatMap((cell) => Array<string>(span(cell)).fill(content(cell))),
+    ),
   );
 }
 function date(cell: string) {
@@ -47,7 +54,8 @@ export function inspect(rule: Rule, body: string): Verdict {
     if (index < 0) continue;
     const [head, ...rows] = table.slice(index);
     if (!head) continue;
-    const col = head.findIndex((h) => wanted.test(h));
+    // A managed service table also lists the upstream community date, which is not the service date.
+    const col = head.findIndex((h) => wanted.test(h) && !/community/i.test(h));
     if (col < 0) continue;
     for (const row of rows) {
       if (

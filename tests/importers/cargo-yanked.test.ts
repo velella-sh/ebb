@@ -27,6 +27,7 @@ import {
   cargoIndexUrl,
   indexPath,
   replayCargoIndexSnapshots,
+  rustUnmaintainedImporter,
   rustYankedImporter,
   snapshotCargoIndex,
 } from "../../tools/importers/rust-2.js";
@@ -447,4 +448,11 @@ test("coverage CLI writes the checked-in report", async () => {
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
+});
+
+test("yanked pre-releases are listed in SemVer order, so the VERS range is canonical", async () => {
+  const text = [line("2.0.0-alpha.10", true), line("2.0.0-alpha.2", true)].join("\n");
+  const context = { now: new Date("2026-12-23T00:00:00Z"), fetchText: async () => text };
+  const { rules } = await rustUnmaintainedImporter([], ["bytes"]).import(context as never);
+  assert.equal(rules[0]?.vers, "vers:cargo/2.0.0-alpha.2|2.0.0-alpha.10");
 });
