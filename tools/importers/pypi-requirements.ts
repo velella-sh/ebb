@@ -4,9 +4,48 @@ import { versionScheme } from "../../src/vers.js";
 type Value = { text: string; variable: boolean };
 type Environment = Record<string, string>;
 
-const REQUIREMENT =
-  /^\s*([A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?)\s*(\[[A-Za-z0-9._,\s-]*\])?\s*(?:@\s*\S+(?=\s|$)|\(?\s*(?:(?:===|==|!=|~=|<=|>=|<|>)\s*[A-Za-z0-9.*+!_-]+\s*,?\s*)*\)?)\s*(?:;(.*))?$/su;
+const NAME = /^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?/u;
+const SPEC_ITEM = /^(?:===|==|!=|~=|<=|>=|<|>)\s*[A-Za-z0-9.*+!_-]+$/u;
 const TOKEN = /\s*('[^']*'|"[^"]*"|===|==|!=|~=|<=|>=|<|>|\(|\)|[A-Za-z_][A-Za-z0-9_.]*)/uy;
+
+function parseRequirement(value: string): { name: string; marker?: string } | undefined {
+  const index = value.indexOf(";");
+  const body = (index >= 0 ? value.slice(0, index) : value).trim();
+  const marker = index >= 0 ? value.slice(index + 1).trim() : undefined;
+
+  const nameMatch = NAME.exec(body);
+  if (!nameMatch) return undefined;
+  const name = nameMatch[0];
+  let rest = body.slice(name.length).trim();
+
+  if (rest.startsWith("[")) {
+    const end = rest.indexOf("]");
+    if (end < 0) return undefined;
+    rest = rest.slice(end + 1).trim();
+  }
+
+  if (rest.startsWith("@")) {
+    rest = rest.slice(1).trimStart();
+    const direct = /^\S+/u.exec(rest);
+    if (!direct) return undefined;
+    rest = rest.slice(direct[0].length).trim();
+    if (rest) return undefined;
+    return { name, marker };
+  }
+
+  let specs = rest;
+  if (specs.startsWith("(")) {
+    if (!specs.endsWith(")")) return undefined;
+    specs = specs.slice(1, -1).trim();
+  }
+  if (specs) {
+    for (const piece of specs.split(",")) {
+      if (!SPEC_ITEM.test(piece.trim())) return undefined;
+    }
+  }
+
+  return { name, marker };
+}
 
 function tokens(marker: string): string[] {
   const result: string[] = [];
@@ -97,9 +136,9 @@ function possible(marker: string[], environment: Environment): boolean {
 export function baseDependencies(requirements: readonly string[], minors: readonly string[]): string[] {
   const names = new Set<string>();
   for (const value of requirements) {
-    const match = REQUIREMENT.exec(value);
-    if (!match) continue;
-    const [, name, , marker] = match;
+    const parsedRequirement = parseRequirement(value);
+    if (!parsedRequirement) continue;
+    const { name, marker } = parsedRequirement;
     if (marker !== undefined) {
       // Try patch zero and both sides of any explicit patch boundary.
       const patches = new Set([0, 1]);
