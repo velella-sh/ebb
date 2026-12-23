@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import esbuild from "esbuild";
-import { Miniflare } from "miniflare";
+import { convertV4MiniflareOptions, Miniflare } from "miniflare";
 
 import { workerBundleSize, workerGzipBudget, workerRawLimit } from "../../tools/bench/bundle-size.js";
 const packedProject = process.env.EBB_PACKED_PROJECT;
@@ -77,10 +77,7 @@ test("edge: runs under workerd (Cloudflare Workers runtime)", async () => {
     conditions: ["workerd", "worker", "edge-light", "browser"],
   });
 
-  const mf = new Miniflare({
-    modules: true,
-    script: buildResult.outputFiles[0]!.text,
-  });
+  const mf = new Miniflare(convertV4MiniflareOptions({ modules: true, script: buildResult.outputFiles[0]!.text }));
 
   try {
     // 1. check() on deprecated package

@@ -1,13 +1,31 @@
 version: 2
 updates:
+  # tools/ci-pins and .github/npm/historical pin published Ebb releases on purpose.
   - package-ecosystem: "npm"
-    directory: "/"
+    directories:
+      - "/"
+      - "/fuzz"
+      - "/tests/renovate/runner"
+      - "/.github/npm/eval"
+      - "/.github/npm/site"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 10
+    ignore:
+      # TypeScript 7 has no compiler API; @types/node follows the Node version CI runs.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@velella/ebb"
 
-  - package-ecosystem: "npm"
-    directory: "/tests/renovate/runner"
+  - package-ecosystem: "pip"
+    directory: "/.github/requirements"
+    schedule:
+      interval: "weekly"
+
+  - package-ecosystem: "gomod"
+    directory: "/.github/go/spec-demo"
     schedule:
       interval: "weekly"
 
@@ -16,3 +34,6 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 10
+    ignore:
+      # The self-references move with the release process.
+      - dependency-name: "velella-sh/ebb*"
