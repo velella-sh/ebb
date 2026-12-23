@@ -164,6 +164,30 @@ export interface ReplacementItem {
   note?: string;
 }
 
+/** One published POM that moves a package version to new coordinates. */
+export interface RelocationHop {
+  /** Versioned package URL the POM was published for. */
+  from: string;
+  /** Versioned package URL the POM names. */
+  to: string;
+  /** The cited POM. */
+  pom: string;
+}
+
+/** Followed relocation hops and why the traversal stopped. */
+export interface RelocationPath {
+  /** The published hops, from the queried version onwards. */
+  hops: RelocationHop[];
+  /** Why no further hop was followed. */
+  stop: "resolved" | "cycle" | "missing-pom" | "depth-limit";
+}
+
+/** A replacement reached through Maven relocations, with the path that leads to it. */
+export interface RelocatedReplacement extends ReplacementItem {
+  /** Set only when a relocation was followed. */
+  relocation?: RelocationPath;
+}
+
 /** Which lifecycle data a result was produced with, and how fresh its evidence is. */
 export interface DataInfo {
   source: "bundled" | "cache" | "pinned";

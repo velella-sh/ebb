@@ -2518,6 +2518,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/maven-relocations.ts",
+      "callers": [
+        "tests/importers/maven-relocations.test.ts",
+        ".github/workflows/maven-relocations.yml"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/maven-candidates.ts",
       "callers": [
         "docs/IMPORTERS.md",

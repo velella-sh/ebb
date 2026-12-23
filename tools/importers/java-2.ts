@@ -17,6 +17,7 @@ export const pomUrl = (group: string, artifact: string, version: string) =>
 interface Relocation {
   group?: string;
   artifact?: string;
+  version?: string;
   message?: string;
 }
 
@@ -33,6 +34,7 @@ export function relocationOf(pom: string): Relocation | undefined {
   return {
     ...(tag(block, "groupId") ? { group: tag(block, "groupId")! } : {}),
     ...(tag(block, "artifactId") ? { artifact: tag(block, "artifactId")! } : {}),
+    ...(tag(block, "version") ? { version: tag(block, "version")! } : {}),
     ...(message
       ? { message: message.length > MAX_MESSAGE ? `${message.slice(0, MAX_MESSAGE - 1).trimEnd()}…` : message }
       : {}),

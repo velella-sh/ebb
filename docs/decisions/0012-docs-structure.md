@@ -91,6 +91,7 @@ templates intentionally repeat headings.
 - [/spec/bioconductor-lifecycle/](/spec/bioconductor-lifecycle/)
 - [/spec/apple-submission-rules/](/spec/apple-submission-rules/)
 - [/spec/hex-retirements/](/spec/hex-retirements/)
+- [/spec/maven-relocations/](/spec/maven-relocations/)
 - [/spec/serverless-lifecycle/](/spec/serverless-lifecycle/)
 - [/spec/managed-kubernetes-depth/](/spec/managed-kubernetes-depth/)
 | Original source | Disposition and destination |
