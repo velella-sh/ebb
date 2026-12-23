@@ -9,10 +9,13 @@ import { findPackageFileSync } from "./package-files.js";
 export const routeIdsDigest = digest;
 
 export function deriveRuleSlug(ruleId: string): string {
-  return ruleId
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+  return (
+    ruleId
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      // Dash runs are already collapsed, so one per end is enough; `-+$` backtracks quadratically.
+      .replace(/^-|-$/g, "")
+  );
 }
 
 export interface PackedRoutes {
