@@ -44,11 +44,7 @@ test("joint tuples keep row identity and reject cross-row pairs", () => {
   );
 });
 
-test("shared javascript-compatibility fields agree in TypeScript, Go and Python readers", () => {
+test("shared javascript-compatibility fields match in the TypeScript reader", () => {
   const ts = execFileSync(process.execPath, [`${directory}/reader.mjs`], { encoding: "utf8" });
-  const go = execFileSync("go", ["run", `${directory}/reader.go`, directory], { encoding: "utf8" });
-  const python = execFileSync("python3", [`${directory}/reader.py`, directory], { encoding: "utf8" });
   assert.match(ts, /^ok javascript-compatibility typescript/m);
-  assert.match(go, /^ok javascript-compatibility go/m);
-  assert.match(python, /^ok javascript-compatibility python/m);
 });

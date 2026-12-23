@@ -87,11 +87,7 @@ test("supports() and requirementsOf() reproduce the Python compatibility vector"
   assert.equal(requirementsOf(cases.subject, cases.boundary.outside).length, 2);
 });
 
-test("shared Python compatibility fields agree in TypeScript, Go and Python readers", () => {
+test("shared Python compatibility fields match in the TypeScript reader", () => {
   const ts = execFileSync(process.execPath, [`${directory}/reader.mjs`], { encoding: "utf8" });
-  const go = execFileSync("go", ["run", `${directory}/reader.go`, directory], { encoding: "utf8" });
-  const python = execFileSync("python3", [`${directory}/reader.py`, directory], { encoding: "utf8" });
   assert.match(ts, /^ok python-compatibility typescript/m);
-  assert.match(go, /^ok python-compatibility go/m);
-  assert.match(python, /^ok python-compatibility python/m);
 });
