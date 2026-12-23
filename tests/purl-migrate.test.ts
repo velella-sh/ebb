@@ -85,10 +85,14 @@ test("a temporary stored-key switch preserves case and conformance lookups", asy
     const before = createEbb({ ecosystems: [originalRules] });
     const after = createEbb({ ecosystems: [migratedRules] });
     const aliases = canonicalByLegacy();
+    let compared = 0;
 
     for (const cases of (await readCases(process.cwd())).values()) {
       for (const { purl, version, scope, rules } of cases) {
         const migratedPurl = rewritePurl(purl, aliases);
+        // Only GitHub keys were rebuilt above, so every other case sees identical rules in both instances.
+        if (migratedPurl === purl && !purl.startsWith("pkg:github/")) continue;
+        compared += 1;
         assert.deepEqual(
           matchingRules(migratedRules, migratedPurl, version, scope),
           [...rules].sort((a, b) => a.localeCompare(b)),
@@ -97,6 +101,8 @@ test("a temporary stored-key switch preserves case and conformance lookups", asy
         if (migratedPurl !== purl) assertEquivalent(before, after, migratedPurl, version);
       }
     }
+
+    assert.ok(compared > 0);
 
     for (const name of (await readdir("conformance/vectors")).sort()) {
       if (!name.endsWith(".json")) continue;
