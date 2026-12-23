@@ -145,16 +145,17 @@ jobs:
             "EBB_TEST_CONCURRENCY=$EBB_TEST_CONCURRENCY" "EBB_TEST_SHARD=$EBB_TEST_SHARD" \
             "EBB_TEST_TARBALL=$EBB_TEST_TARBALL" ${EBB_FLAKY_HISTORY:+"EBB_FLAKY_HISTORY=$EBB_FLAKY_HISTORY"} \
             node dist/tools/testing/flaky.js --suite
-      # The first shard runs the spec suites that report their pass rates.
-      - name: Require the spec pass rates
-        if: matrix.shard == 1
-        run: |
-          for spec in purl-spec vers-spec; do
-            if ! grep "$spec pass rate:" "$GITHUB_STEP_SUMMARY"; then
-              echo "::error::$spec pass rate missing from the job summary"
-              exit 1
-            fi
-          done
+
+          # The first shard runs the spec suites that report their pass rates. Each step has its own
+          # summary file, so they are read here, in the step that wrote them.
+          if [[ "$EBB_TEST_SHARD" == 1/* ]]; then
+            for spec in purl-spec vers-spec; do
+              if ! grep "$spec pass rate:" "$GITHUB_STEP_SUMMARY"; then
+                echo "::error::$spec pass rate missing from the job summary"
+                exit 1
+              fi
+            done
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ always() && github.event_name == 'push' && matrix.node == 24 && env.EBB_FLAKY_HISTORY != '' }}
         with:
