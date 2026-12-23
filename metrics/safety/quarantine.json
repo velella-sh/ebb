@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": null,
+  "commit": null,
+  "version": 1,
+  "lastRun": 51331474529,
+  "events": [
+    {
+      "at": "2026-12-23T15:52:55.464Z",
+      "run": "51331474529",
+      "event": "held",
+      "hash": "35c7d5f0857f8d807fdbdb5ea8d50f6157d6d41f4811b47073903fa336b45f6a",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
+    }
+  ],
+  "pending": {
+    "hash": "35c7d5f0857f8d807fdbdb5ea8d50f6157d6d41f4811b47073903fa336b45f6a",
+    "confirmed": false
+  }
+}
