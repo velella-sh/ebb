@@ -331,7 +331,7 @@ export function inspectAlma(rule: Rule, body: string): Answer {
   return claims(rule, active ? rule.event : eol(rule), found ? day(found[active ? 1 : 2]!) : undefined);
 }
 
-export function inspectRocky(rule: Rule, body: string): Answer {
+function inspectRocky(rule: Rule, body: string): Answer {
   const release = line(rule);
   if (!release || !rule.deadline) return;
   const active = rule.event === "end-of-active-support";
@@ -343,14 +343,14 @@ export function inspectRocky(rule: Rule, body: string): Answer {
   return claims(rule, active ? rule.event : eol(rule), cell === undefined ? undefined : only(cell));
 }
 
-export function inspectFedora(rule: Rule, body: string): Answer {
+function inspectFedora(rule: Rule, body: string): Answer {
   const release = line(rule);
   if (!release || !rule.deadline) return;
   const data = JSON.parse(body) as { version?: string; eol?: string };
   return claims(rule, eol(rule), data.version === release ? (data.eol ?? undefined) : undefined);
 }
 
-export function inspectWindowsServer(rule: Rule, body: string): Answer {
+function inspectWindowsServer(rule: Rule, body: string): Answer {
   const year = rule.vers.match(/^vers:intdot\/(\d{4})$/)?.[1];
   const phase = { "end-of-active-support": "Mainstream", "end-of-extended-support": "Extended" }[
     rule.event as "end-of-active-support"
