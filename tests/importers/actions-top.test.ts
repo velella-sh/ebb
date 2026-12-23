@@ -199,7 +199,12 @@ test("the REST fallback rejects inconsistent metadata and surfaces non-404 failu
   const mismatch = context((url) =>
     url.endsWith("/graphql") ? graphql : { full_name: "x/y", archived: false, default_branch: "m" },
   );
-  await assert.rejects(inspectActions(mismatch, ["o/p"], "all"), /unexpected repository metadata for o\/p/);
+  // A renamed repository is skipped, unless the archived importer would silently lose a rule.
+  assert.equal((await inspectActions(mismatch, ["o/p"], "all")).size, 0);
+  const moved = context((url) =>
+    url.endsWith("/graphql") ? graphql : { full_name: "x/y", archived: true, default_branch: "m" },
+  );
+  await assert.rejects(inspectActions(moved, ["o/p"], "archived"), /different repository for o\/p/);
   const noBranch = context((url) => (url.endsWith("/graphql") ? graphql : { full_name: "o/p", archived: false }));
   await assert.rejects(inspectActions(noBranch, ["o/p"], "all"), /unexpected repository metadata/);
   const server = context((url) => (url.endsWith("/graphql") ? graphql : new ImporterError("GET failed: HTTP 500")));

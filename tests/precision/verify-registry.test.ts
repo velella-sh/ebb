@@ -29,11 +29,12 @@ const fixtures = [
     "dotnet-2",
     "nuget/demo",
     "nuget/*",
-    '<b>Suggested Alternatives</b><p><a href="/packages/other/">other</a></p><tr class="version-row" data-deprecated="true"><td><a title="1.0.0">',
+    '{"items":[{"items":[{"catalogEntry":{"version":"1.0.0","deprecation":{"alternatePackage":{"id":"Other"}}}}]}]}',
     "other",
   ],
-  ["pypi-status", "pypi/demo", "pypi/*", "This project is archived"],
-  ["pypi-inactive", "pypi/demo", "pypi/*", "7 - Inactive"],
+  ["pypi-status", "pypi/demo", "pypi/*", '<meta name="pypi:project-status" content="archived">'],
+  ["pypi-inactive", "pypi/demo", "pypi/*", "Development Status :: 7 - Inactive"],
+  ["go-2", "golang/demo", "golang/>=v1.0.0|<=v1.0.1", "module Demo\nretract (\n\t[v1.0.0, v1.0.1] // broken\n)"],
   ["go-2", "golang/demo", "golang/v1.0.0", "module demo\nretract v1.0.0"],
   ["go-2", "golang/demo", "golang/v3.9.0%2Bincompatible", "module demo\nretract v3.9.0+incompatible"],
   ["rust-2", "cargo/demo", "cargo/*", "demo unmaintained use other", "other"],
@@ -62,3 +63,29 @@ for (const [importer, purl, vers, body, replacement] of fixtures)
     if (importer === "npm-deprecated")
       assert.equal(await verifyRegistry(rule, async () => body.replace("use other", "use changed")), "disagree");
   });
+
+test("go-2 disagrees when the claimed range is wider than the retraction", async () => {
+  const rule = {
+    purl: "pkg:golang/demo",
+    vers: "vers:golang/>=v1.0.0|<=v1.2.0",
+    event: "deprecated",
+    provenance: { importer: "go-2" },
+    sources: [{ url: "https://proxy.golang.org/demo/@v/v1.mod" }],
+  } as RegistryV2Rule;
+  const read = async (url: string) =>
+    url.endsWith("/list") ? "v1.0.0\nv1.1.0\nv1.2.0" : "module demo\nretract [v1.0.0, v1.0.1]";
+  assert.equal(await verifyRegistry(rule, read), "disagree");
+});
+
+test("a no-longer-supported npm message confirms an end-of-life rule", async () => {
+  const rule = {
+    purl: "pkg:npm/demo",
+    vers: "vers:npm/*",
+    event: "end-of-life",
+    provenance: { importer: "npm-deprecated" },
+    sources: [{ url: "https://registry.npmjs.org/demo" }],
+  } as RegistryV2Rule;
+  const page = (message: string) => `{"name":"demo","versions":{"1.0.0":{"deprecated":"${message}"}}}`;
+  assert.equal(await verifyRegistry(rule, async () => page("This package is no longer supported.")), "agree");
+  assert.equal(await verifyRegistry(rule, async () => page("Use other instead.")), "disagree");
+});
