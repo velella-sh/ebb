@@ -61,7 +61,7 @@ jobs:
         run: node --test "dist/tests/contracts/*.test.js"
 
   # The full suite, offline: four runners share it by file, and a fifth runs the browser tests.
-  # Pull requests run Node 24; pushes to main add Node 22.
+  # The suite runs on Node 24; the lint job smoke-tests the package on Node 22.
   test:
     name: offline tests (node ${{ matrix.node }}, ${{ matrix.shard }})
     runs-on: ubuntu-latest
@@ -69,7 +69,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: ${{ fromJSON(github.event_name == 'push' && '[24, 22]' || '[24]') }}
+        node: [24]
         shard: [1, 2, 3, 4, browser]
     permissions:
       contents: read
@@ -209,6 +209,25 @@ jobs:
             parsePurl("pkg:npm/request@2.88.2");
             console.log(`${rules.length} rules load from the packed package`);
           '
+      # The oldest Node that engines allows only has to load and run the packed package.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Run the packed package on Node 22
+        run: |
+          cd "$RUNNER_TEMP/consumer"
+          node --input-type=module -e '
+            const { bundledRules } = await import("@velella/ebb/bundled-rules");
+            const { parsePurl } = await import("@velella/ebb/purl");
+            if ((await bundledRules()).length === 0) throw new Error("no bundled rules");
+            parsePurl("pkg:npm/request@2.88.2");
+          '
+          ./node_modules/.bin/ebb --version
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
       - name: Generate site data and validate against schema
         run: node dist/tools/site-data/index.js --validate
       - name: Check package and site data sizes
@@ -299,7 +318,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
         with:
-          node-version: "22"
+          node-version: "24"
           cache: npm
       - name: Install Playwright browsers
         run: ./node_modules/.bin/playwright install --with-deps chromium firefox webkit
