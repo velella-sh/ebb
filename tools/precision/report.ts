@@ -6,6 +6,7 @@ import { pathToFileURL } from "node:url";
 import { registryRules } from "../rules/rule-cases.js";
 import { sample, interval } from "./sample.js";
 import { verifyRegistry, type Verdict } from "./verify-registry.js";
+import { verifyScattered } from "./verify-scattered.js";
 import { verifyVendor } from "./verify-vendor.js";
 import { verifyFramework } from "./verify-frameworks.js";
 
@@ -146,6 +147,7 @@ async function run() {
             rule.id,
             (await verifyRegistry(rule, read)) ??
               (await verifyFramework(rule, read)) ??
+              (await verifyScattered(rule, cached)) ??
               (await verifyVendor(rule, archive, cached)),
           );
         } catch {
