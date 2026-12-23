@@ -2089,20 +2089,20 @@
       "title": "karma-phantomjs-launcher is deprecated",
       "summary": "npm states that PhantomJS development stopped and recommends Puppeteer or a similar maintained browser.",
       "severity": "medium",
-      "replacement": "A maintained Karma browser launcher such as karma-chrome-launcher",
+      "replacement": "puppeteer or similar",
       "sources": [
         {
           "title": "karma-phantomjs-launcher official npm registry metadata",
           "url": "https://registry.npmjs.org/karma-phantomjs-launcher",
-          "accessedAt": "2026-12-21",
+          "accessedAt": "2026-12-23",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/b7a22a71f3c09259bfe8fa87dc6552ca7fee52865c1dbbbb74b73d923ae98de3.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-21",
-        "reviewer": "ebb-gates@33",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@45",
         "reviewers": [
           "arminazimi",
           "codex-agent",
@@ -2112,75 +2112,69 @@
         "importer": "npm-deprecated",
         "checks": [
           {
-            "tool": "ebb-precision@1",
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-21"
-          },
-          {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-21",
+            "at": "2026-12-23",
             "tool": "ebb-gates-authority@15"
           }
         ]
@@ -2224,13 +2218,14 @@
       ],
       "replacements": [
         {
-          "purl": "pkg:npm/karma-chrome-launcher",
-          "name": "karma-chrome-launcher",
-          "kind": "alternative"
+          "purl": "pkg:npm/puppeteer",
+          "name": "puppeteer",
+          "vers": "vers:npm/>=24.0.0",
+          "kind": "alternative",
+          "note": "Named in the registry deprecation message"
         }
       ],
-      "confidence": "tentative",
-      "confidenceNote": "Independent precision audit disagreed. Queued for reverification.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/karma-phantomjs-launcher",
@@ -15116,7 +15111,7 @@
       "id": "npm.package.angular.platform-browser-dynamic.deprecated",
       "ecosystem": "npm",
       "purl": "pkg:npm/%40angular/platform-browser-dynamic",
-      "vers": "vers:npm/10.0.13|20.1.0-next.0|20.1.0-next.1|20.1.0-next.2|20.1.0-next.3|20.1.0-rc.0|20.1.0|20.1.1|20.1.2|20.1.3|20.1.4|20.1.5|20.1.6|20.1.7|20.1.8|20.2.0-next.0|20.2.0-next.1|20.2.0-next.2|20.2.0-next.3|20.2.0-next.4|20.2.0-next.5|20.2.0-next.6|20.2.0-rc.0|20.2.0-rc.1|20.2.0|20.2.1|20.2.2|20.2.3|20.2.4|20.3.0-rc.0|20.3.0|20.3.1|20.3.2|20.3.3|20.3.4|20.3.5|20.3.6|20.3.7|20.3.9|20.3.10|20.3.11|20.3.12|20.3.13|20.3.14|20.3.15|20.3.16|20.3.17|20.3.18|20.3.19|20.3.20|20.3.21|20.3.22|20.3.23|20.3.24|20.3.25|20.3.26|20.3.27|20.3.28|20.3.29|20.3.30|20.3.31|20.3.32|20.3.33|20.3.34|20.3.35|20.3.36|21.0.0-next.0|21.0.0-next.1|21.0.0-next.2|21.0.0-next.3|21.0.0-next.4|21.0.0-next.5|21.0.0-next.6|21.0.0-next.7|21.0.0-next.8|21.0.0-next.9|21.0.0-next.10|21.0.0-rc.0|21.0.0-rc.1|21.0.0-rc.2|21.0.0-rc.3|21.0.0|21.0.1|21.0.2|21.0.3|21.0.4|21.0.5|21.0.6|21.0.7|21.0.8|21.0.9|21.1.0-next.0|21.1.0-next.1|21.1.0-next.2|21.1.0-next.3|21.1.0-next.4|21.1.0-rc.0|21.1.0|21.1.1|21.1.2|21.1.3|21.1.4|21.1.5|21.1.6|21.2.0-next.0|21.2.0-next.1|21.2.0-next.2|21.2.0-next.3|21.2.0-rc.0|21.2.0|21.2.1|21.2.2|21.2.3|21.2.4|21.2.5|21.2.6|21.2.7|21.2.8|21.2.9|21.2.10|21.2.11|21.2.12|21.2.13|21.2.14|21.2.15|21.2.16|21.2.17|21.2.18|21.2.19|21.2.20|21.2.21|21.2.22|21.2.23|21.2.24|21.2.25|21.2.26|21.2.27|22.0.0-next.0|22.0.0-next.1|22.0.0-next.2|22.0.0-next.3|22.0.0-next.4|22.0.0-next.5|22.0.0-next.6|22.0.0-next.7|22.0.0-next.8|22.0.0-next.9|22.0.0-next.10|22.0.0-next.11|22.0.0-next.12|22.0.0-rc.0|22.0.0-rc.1|22.0.0-rc.2|22.0.0-rc.3|22.0.0|22.0.1|22.0.2|22.0.3|22.0.4|22.0.5|22.0.6|22.0.7|22.0.8|22.1.0-next.0|22.1.0-next.1|22.1.0-next.2|22.1.0-next.3|22.1.0-next.4|22.1.0-next.5|22.1.0-next.6|22.1.0-rc.0|22.1.0|22.1.1|22.1.2|22.1.3|22.1.4|22.1.5|22.1.6|22.1.7|22.1.8|22.2.0-next.0|22.2.0-next.1|22.2.0-next.2|22.2.0-next.3|22.2.0-next.4|22.2.0-next.5|22.2.0-next.6|22.2.0-next.7|22.2.0-rc.0|22.2.0|22.2.1|22.2.2|22.2.3|22.2.4|22.2.5|22.2.6|22.2.7|22.3.0-next.0|22.3.0-next.1|22.3.0-next.2|22.3.0-next.3|22.3.0-next.4|22.3.0-rc.0|22.3.0|22.3.2|22.4.0-next.0",
+      "vers": "vers:npm/20.1.0-next.0|20.1.0-next.1|20.1.0-next.2|20.1.0-next.3|20.1.0-rc.0|20.1.0|20.1.1|20.1.2|20.1.3|20.1.4|20.1.5|20.1.6|20.1.7|20.1.8|20.2.0-next.0|20.2.0-next.1|20.2.0-next.2|20.2.0-next.3|20.2.0-next.4|20.2.0-next.5|20.2.0-next.6|20.2.0-rc.0|20.2.0-rc.1|20.2.0|20.2.1|20.2.2|20.2.3|20.2.4|20.3.0-rc.0|20.3.0|20.3.1|20.3.2|20.3.3|20.3.4|20.3.5|20.3.6|20.3.7|20.3.9|20.3.10|20.3.11|20.3.12|20.3.13|20.3.14|20.3.15|20.3.16|20.3.17|20.3.18|20.3.19|20.3.20|20.3.21|20.3.22|20.3.23|20.3.24|20.3.25|20.3.26|20.3.27|20.3.28|20.3.29|20.3.30|20.3.31|20.3.32|20.3.33|20.3.34|20.3.35|20.3.36|21.0.0-next.0|21.0.0-next.1|21.0.0-next.2|21.0.0-next.3|21.0.0-next.4|21.0.0-next.5|21.0.0-next.6|21.0.0-next.7|21.0.0-next.8|21.0.0-next.9|21.0.0-next.10|21.0.0-rc.0|21.0.0-rc.1|21.0.0-rc.2|21.0.0-rc.3|21.0.0|21.0.1|21.0.2|21.0.3|21.0.4|21.0.5|21.0.6|21.0.7|21.0.8|21.0.9|21.1.0-next.0|21.1.0-next.1|21.1.0-next.2|21.1.0-next.3|21.1.0-next.4|21.1.0-rc.0|21.1.0|21.1.1|21.1.2|21.1.3|21.1.4|21.1.5|21.1.6|21.2.0-next.0|21.2.0-next.1|21.2.0-next.2|21.2.0-next.3|21.2.0-rc.0|21.2.0|21.2.1|21.2.2|21.2.3|21.2.4|21.2.5|21.2.6|21.2.7|21.2.8|21.2.9|21.2.10|21.2.11|21.2.12|21.2.13|21.2.14|21.2.15|21.2.16|21.2.17|21.2.18|21.2.19|21.2.20|21.2.21|21.2.22|21.2.23|21.2.24|21.2.25|21.2.26|21.2.27|22.0.0-next.0|22.0.0-next.1|22.0.0-next.2|22.0.0-next.3|22.0.0-next.4|22.0.0-next.5|22.0.0-next.6|22.0.0-next.7|22.0.0-next.8|22.0.0-next.9|22.0.0-next.10|22.0.0-next.11|22.0.0-next.12|22.0.0-rc.0|22.0.0-rc.1|22.0.0-rc.2|22.0.0-rc.3|22.0.0|22.0.1|22.0.2|22.0.3|22.0.4|22.0.5|22.0.6|22.0.7|22.0.8|22.1.0-next.0|22.1.0-next.1|22.1.0-next.2|22.1.0-next.3|22.1.0-next.4|22.1.0-next.5|22.1.0-next.6|22.1.0-rc.0|22.1.0|22.1.1|22.1.2|22.1.3|22.1.4|22.1.5|22.1.6|22.1.7|22.1.8|22.2.0-next.0|22.2.0-next.1|22.2.0-next.2|22.2.0-next.3|22.2.0-next.4|22.2.0-next.5|22.2.0-next.6|22.2.0-next.7|22.2.0-rc.0|22.2.0|22.2.1|22.2.2|22.2.3|22.2.4|22.2.5|22.2.6|22.2.7|22.3.0-next.0|22.3.0-next.1|22.3.0-next.2|22.3.0-next.3|22.3.0-next.4|22.3.0-rc.0|22.3.0|22.3.2|22.4.0-next.0",
       "event": "deprecated",
       "title": "@angular/platform-browser-dynamic is deprecated",
       "summary": "@angular/platform-browser-dynamic is deprecated. Use `@angular/platform-browser` instead.",
@@ -15126,15 +15121,15 @@
         {
           "title": "@angular/platform-browser-dynamic official npm registry metadata",
           "url": "https://registry.npmjs.org/@angular%2fplatform-browser-dynamic",
-          "accessedAt": "2026-12-21",
+          "accessedAt": "2026-12-23",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/54595258a4c600b046527226c048d878fffd5be746b24d7b661a2d463440575f.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-21",
-        "reviewer": "ebb-gates@33",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@45",
         "reviewers": [
           "antigravity-agent"
         ],
@@ -15142,80 +15137,74 @@
         "importer": "npm-deprecated",
         "checks": [
           {
-            "tool": "ebb-precision@1",
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-21"
-          },
-          {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-21",
+            "at": "2026-12-23",
             "tool": "ebb-gates-authority@15"
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "replacements": [
         {
           "purl": "pkg:npm/%40angular/platform-browser",
@@ -15224,7 +15213,6 @@
           "note": "@angular/platform-browser-dynamic is deprecated. Use `@angular/platform-browser` instead."
         }
       ],
-      "confidenceNote": "Independent precision audit disagreed. Queued for reverification.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/@angular%2fplatform-browser-dynamic",

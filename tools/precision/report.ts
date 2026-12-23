@@ -6,7 +6,10 @@ import { pathToFileURL } from "node:url";
 import { registryRules } from "../rules/rule-cases.js";
 import { sample, interval } from "./sample.js";
 import { verifyRegistry, type Verdict } from "./verify-registry.js";
+import { verifyScattered } from "./verify-scattered.js";
 import { verifyVendor } from "./verify-vendor.js";
+import { verifyFramework } from "./verify-frameworks.js";
+import { verifyModels } from "./verify-models.js";
 
 export function summarize(importer: string, population: number, results: Map<string, Verdict>) {
   const ids = [...results.keys()],
@@ -141,7 +144,14 @@ async function run() {
     Array.from({ length: 12 }, async () => {
       for (let rule = queue.shift(); rule; rule = queue.shift()) {
         try {
-          results.set(rule.id, (await verifyRegistry(rule, read)) ?? (await verifyVendor(rule, archive, cached)));
+          results.set(
+            rule.id,
+            (await verifyRegistry(rule, read)) ??
+              (await verifyFramework(rule, read)) ??
+              (await verifyScattered(rule, cached)) ??
+              (await verifyModels(rule, read)) ??
+              (await verifyVendor(rule, archive, cached)),
+          );
         } catch {
           results.set(rule.id, "unverified");
         }

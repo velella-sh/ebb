@@ -4143,11 +4143,44 @@
       "oneOff": false
     },
     {
+      "path": "tools/precision/verify-frameworks.ts",
+      "callers": [
+        "tests/precision/verify-frameworks.test.ts",
+        "tools/precision/report.ts"
+      ],
+      "folder": "tools/precision",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/precision/verify-models.ts",
+      "callers": [
+        "tests/precision/verify-models.test.ts",
+        "tools/precision/report.ts"
+      ],
+      "folder": "tools/precision",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/precision/verify-registry.ts",
       "callers": [
         "tests/precision/verify-registry.test.ts",
         "tools/precision/report.ts",
+        "tools/precision/verify-frameworks.ts",
+        "tools/precision/verify-models.ts",
+        "tools/precision/verify-scattered.ts",
         "tools/precision/verify-vendor.ts"
+      ],
+      "folder": "tools/precision",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/precision/verify-scattered.ts",
+      "callers": [
+        "tests/precision/verify-scattered.test.ts",
+        "tools/precision/report.ts"
       ],
       "folder": "tools/precision",
       "unused": false,
@@ -4159,7 +4192,10 @@
         "tests/precision/verify-vendor.test.ts",
         "tools/gap-discovery/page.ts",
         "tools/precision/page.ts",
-        "tools/precision/report.ts"
+        "tools/precision/report.ts",
+        "tools/precision/verify-frameworks.ts",
+        "tools/precision/verify-models.ts",
+        "tools/precision/verify-scattered.ts"
       ],
       "folder": "tools/precision",
       "unused": false,
