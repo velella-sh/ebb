@@ -134,12 +134,11 @@ async function resolve(context: ImporterContext, { coordinate, from, to }: Artif
 
 type Resolved = Exclude<Awaited<ReturnType<typeof resolve>>, { problem: string }>;
 
-/** The newest and oldest POM of the range, which the rule cites. */
-const cited = ({ group, artifact, versions }: Resolved) =>
-  [...new Set([versions.at(-1)!, versions[0]!])].map((version) => ({
-    version,
-    url: pomUrl(group, artifact, version),
-  }));
+/** The newest POM of the range, which the rule cites. POMs of one publisher are one source, not two. */
+const cited = ({ group, artifact, versions }: Resolved) => {
+  const version = versions.at(-1)!;
+  return { version, url: pomUrl(group, artifact, version) };
+};
 
 function draftRule(found: Resolved, archives: Record<string, string>, accessedAt: string) {
   const { group, artifact, versions, target, pinned } = found;
@@ -173,7 +172,7 @@ function draftRule(found: Resolved, archives: Record<string, string>, accessedAt
       reason: "sole-publisher" as const,
       note: "The artifact's own POM on Maven Central is the only declaration of its relocation.",
     },
-    sources: cited(found).map(({ version, url }) => {
+    sources: [cited(found)].map(({ version, url }) => {
       const archiveUrl = archives[url];
       if (!archiveUrl) throw new ImporterError(`Missing the archived copy of ${url}.`);
       return {
@@ -284,7 +283,7 @@ async function main(args: string[]) {
     const live = await scanCheckpoint(liveContext(), ".cache/maven-relocations", isoDate(new Date()), REQUEST_CAP);
     const recorder = recordingContext(live);
     const fresh = await collect(recorder.context, selection);
-    for (const { url } of fresh.found.flatMap(cited)) {
+    for (const { url } of fresh.found.map(cited)) {
       if (!selection.archives[url]) {
         selection.archives[url] = await archive(url);
         // Archiving is rate limited, so each capture is kept even when a later one fails.
