@@ -565,8 +565,7 @@ test("ELF-INCR-04: online update uses a matching delta and falls back to the ful
   // Corrupt delta with matching base refuses and leaves the cache untouched, without full fallback.
   const cache4 = await mkdtemp(join(workspace, "online-corrupt-cache-"));
   await installBase(cache4);
-  const badDelta = deltaText.replace('"ebb.data-delta.v1"', '"ebb.data-delta.v1"');
-  const corruptDelta = JSON.parse(badDelta) as typeof delta;
+  const corruptDelta = JSON.parse(deltaText) as typeof delta;
   const firstInsert = corruptDelta.operations.find((operation) => operation.op === "insert");
   if (firstInsert?.op === "insert") firstInsert.data = Buffer.from("corrupt").toString("base64");
   const requested4: string[] = [];
