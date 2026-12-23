@@ -14,7 +14,7 @@ import type { RegistryV2, RegistryV2Rule } from "../../src/registry.js";
 import { metric } from "../metrics/header.js";
 import { isoDate } from "./canonical.js";
 import { scanCheckpoint } from "./kit/checkpoint.js";
-import { liveContext, liveFinalUrl } from "./kit/http.js";
+import { archiveCapture, liveContext } from "./kit/http.js";
 import { renderPromotion } from "./promote.js";
 import { readRecording, recordingContext, replayContext, writeRecording } from "./recording.js";
 import { ImporterError, type ImporterContext } from "./types.js";
@@ -277,14 +277,6 @@ export function coverageReport(
   });
 }
 
-/** Save the list in the Wayback Machine and return the address of the raw capture. */
-async function archive(): Promise<string> {
-  const saved = await liveFinalUrl(`https://web.archive.org/save/${DEPRECATED_URL}`, 120_000);
-  const timestamp = /\/web\/(\d{14})\//u.exec(saved)?.[1];
-  if (!timestamp) throw new ImporterError("Could not archive the Hackage deprecation list.");
-  return `https://web.archive.org/web/${timestamp}id_/${DEPRECATED_URL}`;
-}
-
 async function main(args: string[]) {
   const { values } = parseArgs({ args, options: { record: { type: "boolean" } } });
   const json = async <T>(path: string) => JSON.parse(await readFile(path, "utf8")) as T;
@@ -298,7 +290,7 @@ async function main(args: string[]) {
     const recorder = recordingContext(live);
     // The first run has no archive to replay, so it makes one before reading.
     const prior = selection.archiveUrl;
-    selection.archiveUrl ??= await archive();
+    selection.archiveUrl ??= await archiveCapture(DEPRECATED_URL);
     let fresh = await collect(recorder.context, selection);
     const changed = applyRules(registry, fresh).changed.length;
     if (!changed && isDeepStrictEqual(reconcile(history, fresh.observations), history)) {
@@ -307,7 +299,7 @@ async function main(args: string[]) {
     }
     let recording = recorder.recording("hackage-deprecations");
     if (prior && changed) {
-      selection.archiveUrl = await archive();
+      selection.archiveUrl = await archiveCapture(DEPRECATED_URL);
       const again = recordingContext(live);
       fresh = await collect(again.context, selection);
       recording = again.recording("hackage-deprecations");

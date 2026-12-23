@@ -11,6 +11,10 @@ The Lifecycle Format has no version numbers. Each entry records a change by its 
 
 The [gpu-compatibility contract](https://velella.sh/ebb/spec/gpu-compatibility/) adds the `ebb.gpu-compatibility.v1` profile, its [JSON Schema](https://velella.sh/ebb/schemas/gpu-compatibility.v1.schema.json) and offline PyTorch, TensorFlow, CUDA and NVIDIA driver evaluation for `supports()` while keeping existing `ebb.compat.v1` tables and positional queries readable.
 
+## 2026-12-23 · Bioconductor releases
+
+The [Bioconductor contract](https://velella.sh/ebb/spec/bioconductor-lifecycle/) adds compatibility rows that require an R line for Bioconductor releases and `pkg:bioconductor` package versions. Existing payloads and readers are unchanged.
+
 ## 2026-12-23 · Hackage deprecations
 
 The [Hackage deprecations contract](https://velella.sh/ebb/spec/hackage-deprecations/) adds `deprecated` rules for `pkg:hackage` packages with their declared successors. Existing payloads and readers are unchanged.

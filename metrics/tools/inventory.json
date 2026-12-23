@@ -1426,6 +1426,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/bioconductor-lifecycle.ts",
+      "callers": [
+        "tests/importers/bioconductor-lifecycle.test.ts",
+        ".github/workflows/bioconductor-lifecycle.yml"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/hackage-deprecations.ts",
       "callers": [
         "tests/importers/hackage-deprecations.test.ts",
@@ -6111,7 +6121,8 @@
       "path": "tools/importers/kubernetes-compatibility.ts",
       "callers": [
         "tests/importers/kubernetes-compatibility.test.ts",
-        "tools/importers/manifest.ts"
+        "tools/importers/manifest.ts",
+        "tools/importers/bioconductor-lifecycle.ts"
       ],
       "folder": "tools/importers",
       "unused": false,

@@ -1,0 +1,361 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-23",
+  "commit": null,
+  "date": "2026-12-23",
+  "selection": {
+    "path": "tools/importers/selection/bioconductor-lifecycle.json",
+    "digest": "5f05b74da9cec7d0515cc0d5a6836334016abce38fb174626da8d92d0ae72418"
+  },
+  "coverage": {
+    "numerator": 57,
+    "denominator": 60,
+    "growth": 57
+  },
+  "uniqueVerifiedFacts": [
+    {
+      "key": "3.19/Biobase",
+      "version": "2.64.0",
+      "source": "https://bioconductor.org/packages/3.19/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.19/BiocGenerics",
+      "version": "0.50.0",
+      "source": "https://bioconductor.org/packages/3.19/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.19/ChAMP",
+      "version": "2.34.0",
+      "source": "https://bioconductor.org/packages/3.19/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.19/DESeq2",
+      "version": "1.44.0",
+      "source": "https://bioconductor.org/packages/3.19/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.19/GenomicRanges",
+      "version": "1.56.2",
+      "source": "https://bioconductor.org/packages/3.19/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.19/IRanges",
+      "version": "2.38.1",
+      "source": "https://bioconductor.org/packages/3.19/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.19/S4Vectors",
+      "version": "0.42.1",
+      "source": "https://bioconductor.org/packages/3.19/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.19/edgeR",
+      "version": "4.2.2",
+      "source": "https://bioconductor.org/packages/3.19/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.19/limma",
+      "version": "3.60.6",
+      "source": "https://bioconductor.org/packages/3.19/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.19/zlibbioc",
+      "version": "1.50.0",
+      "source": "https://bioconductor.org/packages/3.19/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.20/Biobase",
+      "version": "2.66.0",
+      "source": "https://bioconductor.org/packages/3.20/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.20/BiocGenerics",
+      "version": "0.52.0",
+      "source": "https://bioconductor.org/packages/3.20/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.20/ChAMP",
+      "version": "2.36.0",
+      "source": "https://bioconductor.org/packages/3.20/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.20/DESeq2",
+      "version": "1.46.0",
+      "source": "https://bioconductor.org/packages/3.20/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.20/GenomicRanges",
+      "version": "1.58.0",
+      "source": "https://bioconductor.org/packages/3.20/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.20/IRanges",
+      "version": "2.40.1",
+      "source": "https://bioconductor.org/packages/3.20/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.20/S4Vectors",
+      "version": "0.44.0",
+      "source": "https://bioconductor.org/packages/3.20/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.20/edgeR",
+      "version": "4.4.2",
+      "source": "https://bioconductor.org/packages/3.20/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.20/limma",
+      "version": "3.62.2",
+      "source": "https://bioconductor.org/packages/3.20/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.20/zlibbioc",
+      "version": "1.52.0",
+      "source": "https://bioconductor.org/packages/3.20/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.21/Biobase",
+      "version": "2.68.0",
+      "source": "https://bioconductor.org/packages/3.21/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.21/BiocGenerics",
+      "version": "0.54.1",
+      "source": "https://bioconductor.org/packages/3.21/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.21/ChAMP",
+      "version": "2.38.1",
+      "source": "https://bioconductor.org/packages/3.21/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.21/DESeq2",
+      "version": "1.48.2",
+      "source": "https://bioconductor.org/packages/3.21/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.21/GenomicRanges",
+      "version": "1.60.0",
+      "source": "https://bioconductor.org/packages/3.21/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.21/IRanges",
+      "version": "2.42.0",
+      "source": "https://bioconductor.org/packages/3.21/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.21/S4Vectors",
+      "version": "0.46.0",
+      "source": "https://bioconductor.org/packages/3.21/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.21/edgeR",
+      "version": "4.6.3",
+      "source": "https://bioconductor.org/packages/3.21/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.21/limma",
+      "version": "3.64.3",
+      "source": "https://bioconductor.org/packages/3.21/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.21/zlibbioc",
+      "version": "1.54.0",
+      "source": "https://bioconductor.org/packages/3.21/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.22/Biobase",
+      "version": "2.70.0",
+      "source": "https://bioconductor.org/packages/3.22/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.22/BiocGenerics",
+      "version": "0.56.0",
+      "source": "https://bioconductor.org/packages/3.22/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.22/ChAMP",
+      "version": "2.40.0",
+      "source": "https://bioconductor.org/packages/3.22/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.22/DESeq2",
+      "version": "1.50.2",
+      "source": "https://bioconductor.org/packages/3.22/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.22/GenomicRanges",
+      "version": "1.62.1",
+      "source": "https://bioconductor.org/packages/3.22/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.22/IRanges",
+      "version": "2.44.0",
+      "source": "https://bioconductor.org/packages/3.22/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.22/S4Vectors",
+      "version": "0.48.1",
+      "source": "https://bioconductor.org/packages/3.22/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.22/edgeR",
+      "version": "4.8.2",
+      "source": "https://bioconductor.org/packages/3.22/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.22/limma",
+      "version": "3.66.0",
+      "source": "https://bioconductor.org/packages/3.22/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.23/Biobase",
+      "version": "2.72.0",
+      "source": "https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.23/BiocGenerics",
+      "version": "0.58.1",
+      "source": "https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.23/ChAMP",
+      "version": "2.42.0",
+      "source": "https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.23/DESeq2",
+      "version": "1.52.0",
+      "source": "https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.23/GenomicRanges",
+      "version": "1.64.0",
+      "source": "https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.23/IRanges",
+      "version": "2.46.0",
+      "source": "https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.23/S4Vectors",
+      "version": "0.50.3",
+      "source": "https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.23/edgeR",
+      "version": "4.10.7",
+      "source": "https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.23/limma",
+      "version": "3.68.5",
+      "source": "https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.24/Biobase",
+      "version": "2.74.1",
+      "source": "https://bioconductor.org/packages/3.24/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.24/BiocGenerics",
+      "version": "0.60.1",
+      "source": "https://bioconductor.org/packages/3.24/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.24/ChAMP",
+      "version": "2.44.0",
+      "source": "https://bioconductor.org/packages/3.24/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.24/DESeq2",
+      "version": "1.54.2",
+      "source": "https://bioconductor.org/packages/3.24/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.24/GenomicRanges",
+      "version": "1.66.0",
+      "source": "https://bioconductor.org/packages/3.24/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.24/IRanges",
+      "version": "2.48.0",
+      "source": "https://bioconductor.org/packages/3.24/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.24/S4Vectors",
+      "version": "0.52.1",
+      "source": "https://bioconductor.org/packages/3.24/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.24/edgeR",
+      "version": "5.0.1",
+      "source": "https://bioconductor.org/packages/3.24/bioc/src/contrib/PACKAGES"
+    },
+    {
+      "key": "3.24/limma",
+      "version": "4.0.1",
+      "source": "https://bioconductor.org/packages/3.24/bioc/src/contrib/PACKAGES"
+    }
+  ],
+  "releasePairs": 44,
+  "unresolved": [
+    {
+      "key": "bioconductor 3.24",
+      "reason": "Release date is 2026-11-25 in the announcements and 2026-11-26 in config.yaml."
+    },
+    {
+      "key": "bioconductor 1.5",
+      "reason": "The announcements name R 2.0, config.yaml names undefined."
+    },
+    {
+      "key": "bioconductor 1.4",
+      "reason": "The announcements name R 1.9, config.yaml names undefined."
+    },
+    {
+      "key": "bioconductor 1.3",
+      "reason": "The announcements name R 1.8, config.yaml names undefined."
+    },
+    {
+      "key": "bioconductor 1.2",
+      "reason": "The announcements name R 1.7, config.yaml names undefined."
+    },
+    {
+      "key": "bioconductor 1.1",
+      "reason": "The announcements name R 1.6, config.yaml names undefined."
+    },
+    {
+      "key": "bioconductor 1.0",
+      "reason": "The announcements name R 1.5, config.yaml names undefined."
+    },
+    {
+      "key": "3.22/zlibbioc",
+      "reason": "officially-removed: removed with Bioconductor 3.22."
+    },
+    {
+      "key": "3.23/zlibbioc",
+      "reason": "officially-removed: removed with Bioconductor 3.22."
+    },
+    {
+      "key": "3.24/zlibbioc",
+      "reason": "officially-removed: removed with Bioconductor 3.22."
+    }
+  ],
+  "development": {
+    "release": "3.25",
+    "r": "4.7"
+  },
+  "freshness": {
+    "accessedAt": "2026-12-23",
+    "maxAgeDays": 90
+  },
+  "precision": {
+    "basis": "recorded Bioconductor indexes and release tables",
+    "ambiguousPromoted": 0
+  },
+  "replay": {
+    "identicalOnRepeat": true
+  },
+  "evidence": "https://web.archive.org/web/20261223063656id_/https://bioconductor.org/about/release-announcements/"
+}

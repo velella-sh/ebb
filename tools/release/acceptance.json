@@ -444,6 +444,11 @@
       "run": ["node", "--test", "dist/tests/packed-serverless-lifecycle.test.js"]
     },
     {
+      "key": "bioconductor-lifecycle-6",
+      "epic": 2633,
+      "run": ["node", "--test", "dist/tests/packed-bioconductor-lifecycle.test.js"]
+    },
+    {
       "key": "hex-retirements-5",
       "epic": 2631,
       "run": ["node", "--test", "dist/tests/packed-hex-retirements.test.js"]
