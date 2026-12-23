@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": null,
+  "commit": null,
+  "version": 1,
+  "lastRun": 51331474529,
+  "events": [
+    {
+      "at": "2026-12-23T15:59:24.571Z",
+      "run": "51331474529",
+      "event": "held",
+      "hash": "c8828e005ecdb2d8df0321394e9b4731a7545c019171bf58248c1a70c00c3773",
+      "reasons": [
+        "publisher spike: github.com/charmbracelet",
+        "publisher spike: go.opentelemetry.io/collector"
+      ]
+    }
+  ],
+  "pending": {
+    "hash": "c8828e005ecdb2d8df0321394e9b4731a7545c019171bf58248c1a70c00c3773",
+    "confirmed": false
+  }
+}
