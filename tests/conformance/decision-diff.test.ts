@@ -27,11 +27,9 @@ test("decisionDiff reproduces the frozen fixture", async () => {
   assert.deepEqual({ ...decisionDiff(input), engine: expected.engine }, expected);
 });
 
-test("shared decision-diff fields agree in TypeScript, Go and Python readers", () => {
-  const ts = execFileSync(process.execPath, [`${directory}/reader.mjs`], { encoding: "utf8" });
-  const go = execFileSync("go", ["run", `${directory}/reader.go`, directory], { encoding: "utf8" });
-  const python = execFileSync("python3", [`${directory}/reader.py`, directory], { encoding: "utf8" });
+test("shared decision-diff fields match in the TypeScript reader", () => {
+  const ts = execFileSync(process.execPath, ["--experimental-strip-types", `${directory}/reader.ts`], {
+    encoding: "utf8",
+  });
   assert.match(ts, /^ok decision-diff typescript/m);
-  assert.match(go, /^ok decision-diff go/m);
-  assert.match(python, /^ok decision-diff python/m);
 });

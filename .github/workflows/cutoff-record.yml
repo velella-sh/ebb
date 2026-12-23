@@ -120,7 +120,7 @@ jobs:
       - name: Sign and verify all raw assets and their checksum manifest
         env:
           WORKFLOW_REF: ${{ github.workflow_ref }}
-        run: bash evals/cutoff/sign-assets.sh sign recordings "https://github.com/${WORKFLOW_REF}"
+        run: node --experimental-strip-types evals/cutoff/sign-assets.ts sign recordings "https://github.com/${WORKFLOW_REF}"
       - name: Attest the raw recording payloads
         uses: ./.github/actions/release-provenance
         with:
@@ -148,6 +148,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: cutoff-monthly-output
@@ -156,7 +160,7 @@ jobs:
         env:
           WORKFLOW_REF: ${{ github.workflow_ref }}
         run: |
-          bash evals/cutoff/sign-assets.sh verify recordings "https://github.com/${WORKFLOW_REF}"
+          node --experimental-strip-types evals/cutoff/sign-assets.ts verify recordings "https://github.com/${WORKFLOW_REF}"
           for file in recordings/cutoff-*.json recordings/SHA256SUMS; do
             [[ "$file" != *.sigstore.json ]] || continue
             gh attestation verify "$file" --bundle recordings/release-provenance.sigstore.json \
@@ -172,7 +176,7 @@ jobs:
           else
             remote="$RUNNER_TEMP/cutoff-existing"
             gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir "$remote"
-            bash evals/cutoff/sign-assets.sh verify "$remote" "https://github.com/${WORKFLOW_REF}"
+            node --experimental-strip-types evals/cutoff/sign-assets.ts verify "$remote" "https://github.com/${WORKFLOW_REF}"
             cmp recordings/SHA256SUMS "$remote/SHA256SUMS"
           fi
       - name: Open a draft report pull request

@@ -251,19 +251,23 @@ test("the mirror card only advertises predictions when they are in the snapshot"
   skip: process.platform === "win32" || spawnSync("sha256sum", ["--version"]).status !== 0,
 }, async (t) => {
   const script = `
-    git() {
-      case "$*" in
-        'clone --branch main --single-branch '*) mkdir "$RUNNER_TEMP/hf" ;;
-        "-C $RUNNER_TEMP/hf add -- "*|"-C $RUNNER_TEMP/hf diff --cached --quiet") ;;
-        "-C $RUNNER_TEMP/hf rev-parse HEAD") printf '%040d\\n' 1 ;;
-        *) return 1 ;;
-      esac
-    }
-    curl() {
-      local url="\${@: -3:1}"
-      cp "$RUNNER_TEMP/hf/\${url#*/resolve/*/}" "\${@: -1}"
-    }
-    export -f git curl
+    mkdir "$RUNNER_TEMP/bin"
+    cat > "$RUNNER_TEMP/bin/git" <<'FAKE'
+#!/bin/bash
+case "$*" in
+  'clone --branch main --single-branch '*) mkdir "$RUNNER_TEMP/hf" ;;
+  "-C $RUNNER_TEMP/hf add -- "*|"-C $RUNNER_TEMP/hf diff --cached --quiet") ;;
+  "-C $RUNNER_TEMP/hf rev-parse HEAD") printf '%040d\\n' 1 ;;
+  *) exit 1 ;;
+esac
+FAKE
+    cat > "$RUNNER_TEMP/bin/curl" <<'FAKE'
+#!/bin/bash
+url="\${@: -3:1}"
+cp "$RUNNER_TEMP/hf/\${url#*/resolve/*/}" "\${@: -1}"
+FAKE
+    chmod +x "$RUNNER_TEMP/bin/git" "$RUNNER_TEMP/bin/curl"
+    export PATH="$RUNNER_TEMP/bin:$PATH"
     (
       mkdir "$RUNNER_TEMP/dataset"
       cd "$RUNNER_TEMP/dataset"
@@ -273,7 +277,7 @@ test("the mirror card only advertises predictions when they are in the snapshot"
       touch DATASET-SHA256SUMS.sigstore.json
     )
     cd "$TEST_ROOT"
-    bash tools/release/dataset-mirror.sh
+    node dist/tools/release/dataset-mirror.js
   `;
   for (const scenario of ["rules-only", "with-predictions"]) {
     const cwd = await stepDirectory(t);
@@ -870,7 +874,7 @@ test("weekly evidence rejects missing or overlapping stages across job pages", {
     html_url: "https://example.org/" + name,
   }));
   const record = () =>
-    spawnSync("jq", ["-ef", "tools/workflows/weekly-cycle.jq"], {
+    spawnSync(process.execPath, ["--experimental-strip-types", "tools/workflows/weekly-cycle.ts"], {
       encoding: "utf8",
       input: JSON.stringify([{ jobs: jobs.slice(0, 5) }, { jobs: jobs.slice(5) }]),
       env: { ...process.env, MERGED_COMMITS: "abc def", TAG: "data-v2026.12.21", GITHUB_RUN_ID: "123" },

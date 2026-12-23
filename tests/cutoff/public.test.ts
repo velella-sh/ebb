@@ -79,9 +79,10 @@ test("two consecutive scheduled cutoff reports match signed data and a build of 
     try {
       execFileSync("gh", ["release", "download", release, "--repo", repository, "--dir", dir], { stdio: "inherit" });
       execFileSync(
-        "bash",
+        process.execPath,
         [
-          "evals/cutoff/sign-assets.sh",
+          "--experimental-strip-types",
+          "evals/cutoff/sign-assets.ts",
           "verify",
           dir,
           `https://github.com/${repository}/.github/workflows/cutoff-record.yml@refs/heads/main`,

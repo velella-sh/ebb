@@ -16,7 +16,7 @@
         "tools/accuracy/issues.ts",
         "tools/accuracy/page.ts",
         "tools/docs/docs-numbers.ts",
-        "tools/docs/docs-release.sh",
+        "tools/docs/docs-release.ts",
         "tools/safety/accuracy.ts"
       ],
       "folder": "tools/accuracy",
@@ -328,7 +328,7 @@
         "tools/rules/changed-rules.ts",
         "tools/rules/review-trail.ts",
         "tools/safety/canary.ts",
-        "tools/safety/promote.sh",
+        "tools/safety/promote.ts",
         "tools/safety/route-precision.ts",
         "tools/source-heal/index.ts",
         "tools/sources/archive-sources.ts",
@@ -361,7 +361,7 @@
       "oneOff": false
     },
     {
-      "path": "tools/ci-pins/install-ebb.sh",
+      "path": "tools/ci-pins/install-ebb.ts",
       "callers": [
         ".github/workflows/_e2e.yml",
         ".github/workflows/ci.yml",
@@ -416,7 +416,7 @@
       "oneOff": false
     },
     {
-      "path": "tools/conformance/distribution-vectors.py",
+      "path": "tools/conformance/distribution-vectors.ts",
       "callers": [
         "conformance/fixtures/distribution/README.md"
       ],
@@ -434,19 +434,10 @@
       "oneOff": false
     },
     {
-      "path": "tools/conformance/incremental-data-updates.py",
+      "path": "tools/conformance/incremental-data-updates.ts",
       "callers": [
         "conformance/vectors/incremental-data-updates.json",
         "tests/conformance/incremental-data-updates.test.ts"
-      ],
-      "folder": "tools/conformance",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/conformance/pep440-vectors.py",
-      "callers": [
-        "docs/pep440.md"
       ],
       "folder": "tools/conformance",
       "unused": false,
@@ -870,7 +861,7 @@
       "oneOff": false
     },
     {
-      "path": "tools/coverage/prepare-inputs.sh",
+      "path": "tools/coverage/prepare-inputs.ts",
       "callers": [
         ".github/workflows/coverage-report.yml",
         ".github/workflows/deploy-site.yml",
@@ -1242,7 +1233,7 @@
         "tests/docs-numbers.test.ts",
         "tools/docs/build-llms.ts",
         "tools/docs/docs-public.ts",
-        "tools/docs/docs-release.sh"
+        "tools/docs/docs-release.ts"
       ],
       "folder": "tools/docs",
       "unused": false,
@@ -1260,7 +1251,7 @@
       "oneOff": false
     },
     {
-      "path": "tools/docs/docs-release.sh",
+      "path": "tools/docs/docs-release.ts",
       "callers": [
         ".github/workflows/ci.yml",
         ".github/workflows/data-release.yml"
@@ -1340,7 +1331,7 @@
       "oneOff": false
     },
     {
-      "path": "tools/gap-discovery/inputs.sh",
+      "path": "tools/gap-discovery/inputs.ts",
       "callers": [
         ".github/workflows/coverage-report.yml",
         "tools/gap-discovery/README.md"
@@ -1397,109 +1388,6 @@
       "oneOff": false
     },
     {
-      "path": "tools/importers/gpu-compatibility.ts",
-      "callers": [
-        "tests/importers/gpu-compatibility.test.ts",
-        "tools/importers/manifest.ts"
-      ],
-      "folder": "tools/importers",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/importers/managed-database-depth.ts",
-      "callers": [
-        "tests/importers/managed-database-depth.test.ts",
-        ".github/workflows/managed-database-depth.yml"
-      ],
-      "folder": "tools/importers",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/importers/managed-kubernetes-depth.ts",
-      "callers": [
-        "tests/importers/managed-kubernetes-depth.test.ts",
-        ".github/workflows/managed-kubernetes.yml"
-      ],
-      "folder": "tools/importers",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/importers/apple-submission-rules.ts",
-      "callers": [
-        "tests/importers/apple-submission-rules.test.ts",
-        "tools/rule-checks/machine/vendor.ts",
-        ".github/workflows/apple-submission-rules.yml"
-      ],
-      "folder": "tools/importers",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/importers/web-api-removals.ts",
-      "callers": [
-        "tests/importers/web-api-removals.test.ts",
-        ".github/workflows/web-api-removals.yml",
-        "tools/rule-checks/machine/vendor.ts"
-      ],
-      "folder": "tools/importers",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/importers/bioconductor-lifecycle.ts",
-      "callers": [
-        "tests/importers/bioconductor-lifecycle.test.ts",
-        ".github/workflows/bioconductor-lifecycle.yml"
-      ],
-      "folder": "tools/importers",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/importers/hackage-deprecations.ts",
-      "callers": [
-        "tests/importers/hackage-deprecations.test.ts",
-        "tools/rule-checks/machine/successor.ts",
-        ".github/workflows/hackage-deprecations.yml"
-      ],
-      "folder": "tools/importers",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/importers/hex-retirements.ts",
-      "callers": [
-        "tests/importers/hex-retirements.test.ts",
-        ".github/workflows/hex-retirements.yml"
-      ],
-      "folder": "tools/importers",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/importers/serverless-lifecycle.ts",
-      "callers": [
-        "tests/importers/serverless-lifecycle.test.ts",
-        ".github/workflows/serverless-lifecycle.yml"
-      ],
-      "folder": "tools/importers",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/importers/lambda-consequences.ts",
-      "callers": [
-        "tests/importers/lambda-consequences.test.ts",
-        ".github/workflows/lambda-consequences.yml"
-      ],
-      "folder": "tools/importers",
-      "unused": false,
-      "oneOff": false
-    },
-    {
       "path": "tools/importers/actions-archived.ts",
       "callers": [
         "tests/importers/actions-archived.test.ts",
@@ -1551,6 +1439,27 @@
       "callers": [
         "tests/importers/android-1.test.ts",
         "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/apple-submission-rules.ts",
+      "callers": [
+        "tests/importers/apple-submission-rules.test.ts",
+        "tools/rule-checks/machine/vendor.ts",
+        ".github/workflows/apple-submission-rules.yml"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/bioconductor-lifecycle.ts",
+      "callers": [
+        "tests/importers/bioconductor-lifecycle.test.ts",
+        ".github/workflows/bioconductor-lifecycle.yml"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -2218,6 +2127,27 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/gpu-compatibility.ts",
+      "callers": [
+        "tests/importers/gpu-compatibility.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/hackage-deprecations.ts",
+      "callers": [
+        "tests/importers/hackage-deprecations.test.ts",
+        "tools/rule-checks/machine/successor.ts",
+        ".github/workflows/hackage-deprecations.yml"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/helm-deprecated.ts",
       "callers": [
         "docs/IMPORTERS.md",
@@ -2226,6 +2156,16 @@
         "tests/importers/replay-fixtures.ts",
         "tools/coverage/k8s-helm-removals.ts",
         "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/hex-retirements.ts",
+      "callers": [
+        "tests/importers/hex-retirements.test.ts",
+        ".github/workflows/hex-retirements.yml"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -2440,6 +2380,17 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/kubernetes-compatibility.ts",
+      "callers": [
+        "tests/importers/kubernetes-compatibility.test.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/bioconductor-lifecycle.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/kubernetes-gates.ts",
       "callers": [
         "docs/IMPORTERS.md",
@@ -2450,6 +2401,16 @@
         "tools/importers/manifest.ts",
         "tools/importers/run.ts",
         "tools/rule-checks/machine/vendor.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/lambda-consequences.ts",
+      "callers": [
+        "tests/importers/lambda-consequences.test.ts",
+        ".github/workflows/lambda-consequences.yml"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -2483,12 +2444,32 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/managed-database-depth.ts",
+      "callers": [
+        "tests/importers/managed-database-depth.test.ts",
+        ".github/workflows/managed-database-depth.yml"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/managed-draft.ts",
       "callers": [
         "tests/importers/managed-versions.test.ts",
         "tools/coverage/managed-versions.ts",
         "tools/importers/managed.ts",
         "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/managed-kubernetes-depth.ts",
+      "callers": [
+        "tests/importers/managed-kubernetes-depth.test.ts",
+        ".github/workflows/managed-kubernetes.yml"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -2529,16 +2510,6 @@
       "oneOff": false
     },
     {
-      "path": "tools/importers/maven-relocations.ts",
-      "callers": [
-        "tests/importers/maven-relocations.test.ts",
-        ".github/workflows/maven-relocations.yml"
-      ],
-      "folder": "tools/importers",
-      "unused": false,
-      "oneOff": false
-    },
-    {
       "path": "tools/importers/maven-candidates.ts",
       "callers": [
         "docs/IMPORTERS.md",
@@ -2558,6 +2529,16 @@
       "callers": [
         "tests/importers/java-2.test.ts",
         "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/maven-relocations.ts",
+      "callers": [
+        "tests/importers/maven-relocations.test.ts",
+        ".github/workflows/maven-relocations.yml"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -2936,9 +2917,22 @@
       "oneOff": false
     },
     {
-      "path": "tools/importers/pypi-requirements.py",
+      "path": "tools/importers/pypi-requirements.ts",
       "callers": [
         "tools/importers/pypi-candidates.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/pypi-yanked.ts",
+      "callers": [
+        "tests/importers/pypi-yanked.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/coverage/pypi-yanked.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/run.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -2965,19 +2959,6 @@
         "tools/importers/release-metadata.ts",
         "tools/rule-checks/machine/claim.ts",
         "tools/rule-checks/machine/successor.ts"
-      ],
-      "folder": "tools/importers",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/importers/pypi-yanked.ts",
-      "callers": [
-        "tests/importers/pypi-yanked.test.ts",
-        "tests/importers/replay-fixtures.ts",
-        "tools/coverage/pypi-yanked.ts",
-        "tools/importers/manifest.ts",
-        "tools/importers/run.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -3391,6 +3372,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/selection/kubernetes-compatibility.ts",
+      "callers": [
+        "tests/importers/kubernetes-compatibility.test.ts",
+        "tools/importers/kubernetes-compatibility.ts"
+      ],
+      "folder": "tools/importers/selection",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/selection/npm-top.ts",
       "callers": [
         ".github/workflows/npm-ranked.yml",
@@ -3542,6 +3533,16 @@
       "callers": [
         "tests/importers/serverless-2.test.ts",
         "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/serverless-lifecycle.ts",
+      "callers": [
+        "tests/importers/serverless-lifecycle.test.ts",
+        ".github/workflows/serverless-lifecycle.yml"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -3855,6 +3856,17 @@
         "tools/importers/manifest.ts",
         "tools/importers/manual-audit.ts",
         "tools/rule-checks/machine/vendor-feed.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/web-api-removals.ts",
+      "callers": [
+        "tests/importers/web-api-removals.test.ts",
+        ".github/workflows/web-api-removals.yml",
+        "tools/rule-checks/machine/vendor.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -4216,6 +4228,15 @@
       "oneOff": false
     },
     {
+      "path": "tools/process/exec.ts",
+      "callers": [
+        "tools/safety/promote.ts"
+      ],
+      "folder": "tools/process",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/purl/generic-policy.ts",
       "callers": [
         "tools/rule-checks/identity.ts",
@@ -4362,7 +4383,7 @@
       "oneOff": false
     },
     {
-      "path": "tools/release/dataset-mirror.sh",
+      "path": "tools/release/dataset-mirror.ts",
       "callers": [
         ".github/workflows/dataset-publish.yml",
         "tests/data-release-workflow.test.ts"
@@ -4480,7 +4501,7 @@
       "oneOff": false
     },
     {
-      "path": "tools/repo-scan/normalize-cyclonedx.jq",
+      "path": "tools/repo-scan/normalize-cyclonedx.ts",
       "callers": [
         "tests/repo-scan/run.test.ts"
       ],
@@ -4491,15 +4512,15 @@
     {
       "path": "tools/repo-scan/pin-data.ts",
       "callers": [
-        "tools/repo-scan/prepare.sh",
-        "tools/repo-scan/run.sh"
+        "tools/repo-scan/prepare.ts",
+        "tools/repo-scan/run.ts"
       ],
       "folder": "tools/repo-scan",
       "unused": false,
       "oneOff": false
     },
     {
-      "path": "tools/repo-scan/prepare.sh",
+      "path": "tools/repo-scan/prepare.ts",
       "callers": [
         ".github/workflows/repo-scan.yml"
       ],
@@ -4508,7 +4529,7 @@
       "oneOff": false
     },
     {
-      "path": "tools/repo-scan/publish.sh",
+      "path": "tools/repo-scan/publish.ts",
       "callers": [
         ".github/workflows/repo-scan.yml"
       ],
@@ -4530,7 +4551,7 @@
       "oneOff": false
     },
     {
-      "path": "tools/repo-scan/run.sh",
+      "path": "tools/repo-scan/run.ts",
       "callers": [
         ".github/workflows/repo-scan.yml",
         "tests/repo-scan/run.test.ts"
@@ -5072,8 +5093,8 @@
         "tests/data-release-workflow.test.ts",
         "tools/contrib/verify.ts",
         "tools/issue-to-rule/verify.ts",
-        "tools/safety/promote.sh",
-        "tools/safety/publish-refresh.sh"
+        "tools/safety/promote.ts",
+        "tools/safety/publish-refresh.ts"
       ],
       "folder": "tools/safety",
       "unused": false,
@@ -5134,7 +5155,7 @@
       "oneOff": false
     },
     {
-      "path": "tools/safety/promote.sh",
+      "path": "tools/safety/promote.ts",
       "callers": [
         ".github/workflows/_importer.yml",
         "tests/docs-importers.test.ts"
@@ -5144,7 +5165,7 @@
       "oneOff": false
     },
     {
-      "path": "tools/safety/publish-refresh.sh",
+      "path": "tools/safety/publish-refresh.ts",
       "callers": [
         ".github/workflows/contrib-merge.yml",
         ".github/workflows/precision.yml",
@@ -5153,6 +5174,16 @@
         ".github/workflows/sources.yml",
         "tools/source-heal/cli.ts",
         "tools/vendor-drift/publish.ts"
+      ],
+      "folder": "tools/safety",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/safety/pull-request.ts",
+      "callers": [
+        "tools/safety/promote.ts",
+        "tools/safety/publish-refresh.ts"
       ],
       "folder": "tools/safety",
       "unused": false,
@@ -5199,7 +5230,7 @@
       "oneOff": false
     },
     {
-      "path": "tools/safety/state.sh",
+      "path": "tools/safety/state.ts",
       "callers": [
         ".github/actions/importer-safety/action.yml"
       ],
@@ -5280,7 +5311,7 @@
       "oneOff": false
     },
     {
-      "path": "tools/scorecard/osv-findings.sh",
+      "path": "tools/scorecard/osv-findings.ts",
       "callers": [
         "docs/scorecard.md"
       ],
@@ -6149,33 +6180,12 @@
       "oneOff": false
     },
     {
-      "path": "tools/workflows/weekly-cycle.jq",
+      "path": "tools/workflows/weekly-cycle.ts",
       "callers": [
         ".github/workflows/schedule.yml",
         "tests/data-release-workflow.test.ts"
       ],
       "folder": "tools/workflows",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/importers/kubernetes-compatibility.ts",
-      "callers": [
-        "tests/importers/kubernetes-compatibility.test.ts",
-        "tools/importers/manifest.ts",
-        "tools/importers/bioconductor-lifecycle.ts"
-      ],
-      "folder": "tools/importers",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/importers/selection/kubernetes-compatibility.ts",
-      "callers": [
-        "tests/importers/kubernetes-compatibility.test.ts",
-        "tools/importers/kubernetes-compatibility.ts"
-      ],
-      "folder": "tools/importers/selection",
       "unused": false,
       "oneOff": false
     }

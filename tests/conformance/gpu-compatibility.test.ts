@@ -61,11 +61,9 @@ test("invalid versions and operating systems are rejected", () => {
   assert.throws(() => supports({ ...torch, os: "macos" as "linux" }), { code: "invalid-version" });
 });
 
-test("shared gpu-compatibility fields agree in TypeScript, Go and Python readers", () => {
-  const ts = execFileSync(process.execPath, [`${directory}/reader.mjs`], { encoding: "utf8" });
-  const go = execFileSync("go", ["run", `${directory}/reader.go`, directory], { encoding: "utf8" });
-  const python = execFileSync("python3", [`${directory}/reader.py`, directory], { encoding: "utf8" });
+test("shared gpu-compatibility fields match in the TypeScript reader", () => {
+  const ts = execFileSync(process.execPath, ["--experimental-strip-types", `${directory}/reader.ts`], {
+    encoding: "utf8",
+  });
   assert.match(ts, /^ok gpu-compatibility typescript/m);
-  assert.match(go, /^ok gpu-compatibility go/m);
-  assert.match(python, /^ok gpu-compatibility python/m);
 });

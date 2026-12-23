@@ -117,9 +117,9 @@ describe("Examples Suite (Epic 18)", () => {
       assert.ok(stdout.includes("String.prototype.padStart()"));
     });
 
-    it("runs check.sh shell script successfully", () => {
-      const scriptPath = resolve(repoRoot, "examples/static-api/check.sh");
-      const stdout = execFileSync("bash", [scriptPath, "pkg:npm/left-pad"], {
+    it("runs check.ts successfully", () => {
+      const scriptPath = resolve(repoRoot, "examples/static-api/check.ts");
+      const stdout = execFileSync(scriptPath, ["pkg:npm/left-pad"], {
         encoding: "utf-8",
         cwd: repoRoot,
       });

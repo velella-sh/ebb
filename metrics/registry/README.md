@@ -11,8 +11,8 @@ npm run build
 consumer=$(mktemp -d)
 npm run pack:release -- "$consumer"
 (cd "$consumer" && npm install --no-audit --no-fund --ignore-scripts ./*.tgz)
-cp tests/fixtures/registry-layout.mjs "$consumer/"
-node "$consumer/registry-layout.mjs"
+cp tests/fixtures/registry-layout.ts "$consumer/"
+node --experimental-strip-types "$consumer/registry-layout.ts"
 ```
 
 ## Generated text review for 0.2.7

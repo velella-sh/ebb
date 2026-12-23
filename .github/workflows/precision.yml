@@ -34,4 +34,4 @@ jobs:
           EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
         run: |
           echo 'Weekly independent precision sample and reverification queue.' > "$RUNNER_TEMP/body.md"
-          bash tools/safety/publish-refresh.sh precision "$RUNNER_TEMP/body.md"
+          node --experimental-strip-types tools/safety/publish-refresh.ts precision "$RUNNER_TEMP/body.md"
