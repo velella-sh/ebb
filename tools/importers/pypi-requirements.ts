@@ -8,7 +8,7 @@ const NAME = /^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?/u;
 const SPEC_ITEM = /^(?:===|==|!=|~=|<=|>=|<|>)\s*[A-Za-z0-9.*+!_-]+$/u;
 const TOKEN = /\s*('[^']*'|"[^"]*"|===|==|!=|~=|<=|>=|<|>|\(|\)|[A-Za-z_][A-Za-z0-9_.]*)/uy;
 
-function parseRequirement(value: string): { name: string; marker?: string } | undefined {
+function parseRequirement(value: string): { name: string; marker: string | undefined } | undefined {
   const index = value.indexOf(";");
   const body = (index >= 0 ? value.slice(0, index) : value).trim();
   const marker = index >= 0 ? value.slice(index + 1).trim() : undefined;
@@ -40,7 +40,8 @@ function parseRequirement(value: string): { name: string; marker?: string } | un
   }
   if (specs) {
     for (const piece of specs.split(",")) {
-      if (!SPEC_ITEM.test(piece.trim())) return undefined;
+      // packaging ignores empty items, such as the one after a trailing comma.
+      if (piece.trim() && !SPEC_ITEM.test(piece.trim())) return undefined;
     }
   }
 
