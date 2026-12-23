@@ -25,14 +25,6 @@
       "reason": "Azure upgrades minors during maintenance and publishes no minor date."
     },
     {
-      "scope": "database.azure-postgresql-14-standard",
-      "reason": "The rule does not pass the evidence gates, so no milestone is added."
-    },
-    {
-      "scope": "database.cloud-sql-postgresql-14-deprecation",
-      "reason": "The rule does not pass the evidence gates, so no milestone is added."
-    },
-    {
       "scope": "aws/15.20",
       "reason": "A new rule would change a pinned canary verdict; it needs its own review."
     },
@@ -81,5 +73,5 @@
       "pointer": "tables and policy text"
     }
   ],
-  "digest": "82de48a7167b713930c711d67896bb1dd826f75697cb27a29eca8442079f0e31"
+  "digest": "fec0bd87cac2c4fff2e027e9ef6dc756b11ff1438e0463d15a7e365e2beba40c"
 }
