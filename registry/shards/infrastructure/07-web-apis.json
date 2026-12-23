@@ -1,0 +1,1989 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "infrastructure",
+  "rules": [
+    {
+      "id": "web-api.firefox.window.svgsvgelement-usecurrentview.removed",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/web-api/firefox/window/symbol/SVGSVGElement.useCurrentView",
+      "vers": "vers:intdot/>=107",
+      "event": "removed",
+      "title": "Firefox 107 removes SVGSVGElement.useCurrentView",
+      "summary": "Mozilla documents that Firefox 107 removes SVGSVGElement.useCurrentView in the window context.",
+      "severity": "high",
+      "deadline": "2022-11-15",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/107/index.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only Mozilla publishes what Firefox ships."
+      },
+      "sources": [
+        {
+          "title": "Firefox 107 release notes for developers",
+          "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/107/index.md",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20261223073514id_/https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/107/index.md",
+          "archivedAt": "2026-12-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@45",
+        "method": "imported",
+        "importer": "web-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "web-api.firefox.window.svggraphicselement-gettransformtoelement.removed",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/web-api/firefox/window/symbol/SVGGraphicsElement.getTransformToElement",
+      "vers": "vers:intdot/>=109",
+      "event": "removed",
+      "title": "Firefox 109 removes SVGGraphicsElement.getTransformToElement",
+      "summary": "Mozilla documents that Firefox 109 removes SVGGraphicsElement.getTransformToElement in the window context.",
+      "severity": "high",
+      "deadline": "2023-01-17",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/109/index.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only Mozilla publishes what Firefox ships."
+      },
+      "sources": [
+        {
+          "title": "Firefox 109 release notes for developers",
+          "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/109/index.md",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20261223085331id_/https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/109/index.md",
+          "archivedAt": "2026-12-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@45",
+        "method": "imported",
+        "importer": "web-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "web-api.firefox.window.idbdatabase-createmutablefile.deprecated",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/web-api/firefox/window/symbol/IDBDatabase.createMutableFile",
+      "vers": "vers:intdot/>=102",
+      "event": "deprecated",
+      "title": "Firefox 102 disables by default IDBDatabase.createMutableFile",
+      "summary": "Mozilla documents that Firefox 102 disables by default IDBDatabase.createMutableFile in the window context.",
+      "severity": "medium",
+      "deadline": "2022-06-28",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/102/index.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only Mozilla publishes what Firefox ships."
+      },
+      "sources": [
+        {
+          "title": "Firefox 102 release notes for developers",
+          "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/102/index.md",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20261223085400id_/https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/102/index.md",
+          "archivedAt": "2026-12-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@45",
+        "method": "imported",
+        "importer": "web-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "web-api.firefox.window.idbdatabase-createmutablefile.removed",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/web-api/firefox/window/symbol/IDBDatabase.createMutableFile",
+      "vers": "vers:intdot/>=112",
+      "event": "removed",
+      "title": "Firefox 112 removes IDBDatabase.createMutableFile",
+      "summary": "Mozilla documents that Firefox 112 removes IDBDatabase.createMutableFile in the window context.",
+      "severity": "high",
+      "deadline": "2023-04-11",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/112/index.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only Mozilla publishes what Firefox ships."
+      },
+      "sources": [
+        {
+          "title": "Firefox 112 release notes for developers",
+          "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/112/index.md",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20261223084509id_/https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/112/index.md",
+          "archivedAt": "2026-12-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@45",
+        "method": "imported",
+        "importer": "web-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "web-api.firefox.window.svgaelement-text.removed",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/web-api/firefox/window/symbol/SVGAElement.text",
+      "vers": "vers:intdot/>=125",
+      "event": "removed",
+      "title": "Firefox 125 removes SVGAElement.text",
+      "summary": "Mozilla documents that Firefox 125 removes SVGAElement.text in the window context.",
+      "severity": "high",
+      "replacements": [
+        {
+          "purl": "pkg:generic/web-api/firefox/window/symbol/Node.textContent",
+          "name": "Node.textContent",
+          "kind": "alternative"
+        }
+      ],
+      "deadline": "2024-04-16",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only Mozilla publishes what Firefox ships."
+      },
+      "sources": [
+        {
+          "title": "Firefox 125 release notes for developers",
+          "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/125/index.md",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20261223085457id_/https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/125/index.md",
+          "archivedAt": "2026-12-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@45",
+        "method": "imported",
+        "importer": "web-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "web-api.firefox.window.htmlmediaelement-seektonextframe.removed",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/web-api/firefox/window/symbol/HTMLMediaElement.seekToNextFrame",
+      "vers": "vers:intdot/>=128",
+      "event": "removed",
+      "title": "Firefox 128 removes HTMLMediaElement.seekToNextFrame",
+      "summary": "Mozilla documents that Firefox 128 removes HTMLMediaElement.seekToNextFrame in the window context.",
+      "severity": "high",
+      "deadline": "2024-07-09",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/128/index.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only Mozilla publishes what Firefox ships."
+      },
+      "sources": [
+        {
+          "title": "Firefox 128 release notes for developers",
+          "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/128/index.md",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20261223085526id_/https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/128/index.md",
+          "archivedAt": "2026-12-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@45",
+        "method": "imported",
+        "importer": "web-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "web-api.firefox.window.navigator-vibrate.removed",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/web-api/firefox/window/symbol/Navigator.vibrate",
+      "vers": "vers:intdot/>=129",
+      "event": "removed",
+      "title": "Firefox 129 removes Navigator.vibrate",
+      "summary": "Mozilla documents that Firefox 129 removes Navigator.vibrate in the window context.",
+      "severity": "high",
+      "deadline": "2024-08-06",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/129/index.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only Mozilla publishes what Firefox ships."
+      },
+      "sources": [
+        {
+          "title": "Firefox 129 release notes for developers",
+          "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/129/index.md",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20261223085554id_/https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/129/index.md",
+          "archivedAt": "2026-12-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@45",
+        "method": "imported",
+        "importer": "web-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "web-api.firefox.window.mutationevent.removed",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/web-api/firefox/window/symbol/MutationEvent",
+      "vers": "vers:intdot/>=140",
+      "event": "removed",
+      "title": "Firefox 140 removes MutationEvent",
+      "summary": "Mozilla documents that Firefox 140 removes MutationEvent in the window context.",
+      "severity": "high",
+      "deadline": "2025-06-24",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/140/index.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only Mozilla publishes what Firefox ships."
+      },
+      "sources": [
+        {
+          "title": "Firefox 140 release notes for developers",
+          "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/140/index.md",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20261223085623id_/https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/140/index.md",
+          "archivedAt": "2026-12-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@45",
+        "method": "imported",
+        "importer": "web-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "web-api.firefox.window.compositionevent-locale.removed",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/web-api/firefox/window/symbol/CompositionEvent.locale",
+      "vers": "vers:intdot/>=143",
+      "event": "removed",
+      "title": "Firefox 143 removes CompositionEvent.locale",
+      "summary": "Mozilla documents that Firefox 143 removes CompositionEvent.locale in the window context.",
+      "severity": "high",
+      "deadline": "2025-09-16",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/143/index.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only Mozilla publishes what Firefox ships."
+      },
+      "sources": [
+        {
+          "title": "Firefox 143 release notes for developers",
+          "url": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/143/index.md",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20261223085652id_/https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/143/index.md",
+          "archivedAt": "2026-12-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@45",
+        "method": "imported",
+        "importer": "web-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "web-api.safari.window.svggraphicselement-gettransformtoelement.removed",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/web-api/safari/window/symbol/SVGGraphicsElement.getTransformToElement",
+      "vers": "vers:intdot/>=18.0",
+      "event": "removed",
+      "title": "Safari 18.0 removes SVGGraphicsElement.getTransformToElement",
+      "summary": "Apple documents that Safari 18.0 removes SVGGraphicsElement.getTransformToElement in the window context.",
+      "severity": "high",
+      "deadline": "2024-09-16",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18-release-notes.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only Apple publishes what Safari ships."
+      },
+      "sources": [
+        {
+          "title": "Safari 18 release notes",
+          "url": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18-release-notes.json",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20261223085721id_/https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18-release-notes.json",
+          "archivedAt": "2026-12-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@45",
+        "method": "imported",
+        "importer": "web-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "web-api.safari.window.svganimatecolorelement.removed",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/web-api/safari/window/symbol/SVGAnimateColorElement",
+      "vers": "vers:intdot/>=18.0",
+      "event": "removed",
+      "title": "Safari 18.0 removes SVGAnimateColorElement",
+      "summary": "Apple documents that Safari 18.0 removes SVGAnimateColorElement in the window context.",
+      "severity": "high",
+      "deadline": "2024-09-16",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18-release-notes.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only Apple publishes what Safari ships."
+      },
+      "sources": [
+        {
+          "title": "Safari 18 release notes",
+          "url": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18-release-notes.json",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20261223085721id_/https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18-release-notes.json",
+          "archivedAt": "2026-12-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@45",
+        "method": "imported",
+        "importer": "web-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "web-api.safari.window.offscreencanvasrenderingcontext2d-commit.removed",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/web-api/safari/window/symbol/OffscreenCanvasRenderingContext2D.commit",
+      "vers": "vers:intdot/>=18.0",
+      "event": "removed",
+      "title": "Safari 18.0 removes OffscreenCanvasRenderingContext2D.commit",
+      "summary": "Apple documents that Safari 18.0 removes OffscreenCanvasRenderingContext2D.commit in the window context.",
+      "severity": "high",
+      "deadline": "2024-09-16",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18-release-notes.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only Apple publishes what Safari ships."
+      },
+      "sources": [
+        {
+          "title": "Safari 18 release notes",
+          "url": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18-release-notes.json",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20261223085721id_/https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18-release-notes.json",
+          "archivedAt": "2026-12-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@45",
+        "method": "imported",
+        "importer": "web-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "web-api.safari.window.vttregion-track.removed",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/web-api/safari/window/symbol/VTTRegion.track",
+      "vers": "vers:intdot/>=18.0",
+      "event": "removed",
+      "title": "Safari 18.0 removes VTTRegion.track",
+      "summary": "Apple documents that Safari 18.0 removes VTTRegion.track in the window context.",
+      "severity": "high",
+      "deadline": "2024-09-16",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18-release-notes.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only Apple publishes what Safari ships."
+      },
+      "sources": [
+        {
+          "title": "Safari 18 release notes",
+          "url": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18-release-notes.json",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20261223085721id_/https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18-release-notes.json",
+          "archivedAt": "2026-12-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@45",
+        "method": "imported",
+        "importer": "web-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "web-api.safari.window.cssunknownrule.removed",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/web-api/safari/window/symbol/CSSUnknownRule",
+      "vers": "vers:intdot/>=18.4",
+      "event": "removed",
+      "title": "Safari 18.4 removes CSSUnknownRule",
+      "summary": "Apple documents that Safari 18.4 removes CSSUnknownRule in the window context.",
+      "severity": "high",
+      "deadline": "2025-03-31",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18_4-release-notes.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only Apple publishes what Safari ships."
+      },
+      "sources": [
+        {
+          "title": "Safari 18.4 release notes",
+          "url": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18_4-release-notes.json",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20261223085749id_/https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18_4-release-notes.json",
+          "archivedAt": "2026-12-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@45",
+        "method": "imported",
+        "importer": "web-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "web-api.safari.window.svgdocument.removed",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/web-api/safari/window/symbol/SVGDocument",
+      "vers": "vers:intdot/>=18.4",
+      "event": "removed",
+      "title": "Safari 18.4 removes SVGDocument",
+      "summary": "Apple documents that Safari 18.4 removes SVGDocument in the window context.",
+      "severity": "high",
+      "deadline": "2025-03-31",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18_4-release-notes.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only Apple publishes what Safari ships."
+      },
+      "sources": [
+        {
+          "title": "Safari 18.4 release notes",
+          "url": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18_4-release-notes.json",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20261223085749id_/https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18_4-release-notes.json",
+          "archivedAt": "2026-12-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@45",
+        "method": "imported",
+        "importer": "web-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "web-api.chrome.window.gamepadlist.removed",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/web-api/chrome/window/symbol/GamepadList",
+      "vers": "vers:intdot/>=99",
+      "event": "removed",
+      "title": "Chrome 99 removes GamepadList",
+      "summary": "Google documents that Chrome 99 removes GamepadList in the window context.",
+      "severity": "high",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/51dd7dd5d510ed85d86f5a91cb8fde50b62351c7/site/en/blog/deps-rems-99/index.md"
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/51dd7dd5d510ed85d86f5a91cb8fde50b62351c7/site/en/blog/deps-rems-99/index.md",
+        "checkedAt": "2026-12-23"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only Google publishes what Chrome ships."
+      },
+      "sources": [
+        {
+          "title": "Deprecations and removals in Chrome 99",
+          "url": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/51dd7dd5d510ed85d86f5a91cb8fde50b62351c7/site/en/blog/deps-rems-99/index.md",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20261223085818id_/https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/51dd7dd5d510ed85d86f5a91cb8fde50b62351c7/site/en/blog/deps-rems-99/index.md",
+          "archivedAt": "2026-12-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@45",
+        "method": "imported",
+        "importer": "web-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "web-api.chrome.window.navigateevent-transitionwhile.deprecated",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/web-api/chrome/window/symbol/NavigateEvent.transitionWhile",
+      "vers": "vers:intdot/>=105",
+      "event": "deprecated",
+      "title": "Chrome 105 deprecates NavigateEvent.transitionWhile",
+      "summary": "Google documents that Chrome 105 deprecates NavigateEvent.transitionWhile in the window context.",
+      "severity": "medium",
+      "replacements": [
+        {
+          "purl": "pkg:generic/web-api/chrome/window/symbol/NavigateEvent.intercept",
+          "name": "NavigateEvent.intercept",
+          "kind": "alternative"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/51dd7dd5d510ed85d86f5a91cb8fde50b62351c7/site/en/blog/deps-rems-105/index.md",
+        "checkedAt": "2026-12-23"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only Google publishes what Chrome ships."
+      },
+      "sources": [
+        {
+          "title": "Deprecations and removals in Chrome 105",
+          "url": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/51dd7dd5d510ed85d86f5a91cb8fde50b62351c7/site/en/blog/deps-rems-105/index.md",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20261223085847id_/https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/51dd7dd5d510ed85d86f5a91cb8fde50b62351c7/site/en/blog/deps-rems-105/index.md",
+          "archivedAt": "2026-12-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@45",
+        "method": "imported",
+        "importer": "web-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "web-api.chrome.window.navigateevent-restorescroll.deprecated",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/web-api/chrome/window/symbol/NavigateEvent.restoreScroll",
+      "vers": "vers:intdot/>=105",
+      "event": "deprecated",
+      "title": "Chrome 105 deprecates NavigateEvent.restoreScroll",
+      "summary": "Google documents that Chrome 105 deprecates NavigateEvent.restoreScroll in the window context.",
+      "severity": "medium",
+      "replacements": [
+        {
+          "purl": "pkg:generic/web-api/chrome/window/symbol/NavigateEvent.scroll",
+          "name": "NavigateEvent.scroll",
+          "kind": "alternative"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/51dd7dd5d510ed85d86f5a91cb8fde50b62351c7/site/en/blog/deps-rems-105/index.md",
+        "checkedAt": "2026-12-23"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only Google publishes what Chrome ships."
+      },
+      "sources": [
+        {
+          "title": "Deprecations and removals in Chrome 105",
+          "url": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/51dd7dd5d510ed85d86f5a91cb8fde50b62351c7/site/en/blog/deps-rems-105/index.md",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20261223085847id_/https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/51dd7dd5d510ed85d86f5a91cb8fde50b62351c7/site/en/blog/deps-rems-105/index.md",
+          "archivedAt": "2026-12-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@45",
+        "method": "imported",
+        "importer": "web-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@45"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    }
+  ]
+}

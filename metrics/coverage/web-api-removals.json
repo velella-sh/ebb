@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-23",
+  "commit": null,
+  "date": "2026-12-23",
+  "selection": {
+    "path": "tools/importers/selection/web-api-removals.json",
+    "digest": "4b82d110cf0202eaeb2a579b8f345b6661e95ac41aca980d008da4af6cea4c77"
+  },
+  "coverage": {
+    "numerator": 17,
+    "denominator": 23,
+    "growth": 17
+  },
+  "uniqueVerifiedFacts": [
+    {
+      "key": "firefox/window/SVGSVGElement.useCurrentView",
+      "stage": "removed",
+      "release": "107",
+      "rule": "web-api.firefox.window.svgsvgelement-usecurrentview.removed",
+      "source": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/107/index.md"
+    },
+    {
+      "key": "firefox/window/SVGGraphicsElement.getTransformToElement",
+      "stage": "removed",
+      "release": "109",
+      "rule": "web-api.firefox.window.svggraphicselement-gettransformtoelement.removed",
+      "source": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/109/index.md"
+    },
+    {
+      "key": "firefox/window/IDBDatabase.createMutableFile",
+      "stage": "disabled-by-default",
+      "release": "102",
+      "rule": "web-api.firefox.window.idbdatabase-createmutablefile.deprecated",
+      "source": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/102/index.md"
+    },
+    {
+      "key": "firefox/window/IDBDatabase.createMutableFile",
+      "stage": "removed",
+      "release": "112",
+      "rule": "web-api.firefox.window.idbdatabase-createmutablefile.removed",
+      "source": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/112/index.md"
+    },
+    {
+      "key": "firefox/window/SVGAElement.text",
+      "stage": "removed",
+      "release": "125",
+      "rule": "web-api.firefox.window.svgaelement-text.removed",
+      "source": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/125/index.md"
+    },
+    {
+      "key": "firefox/window/HTMLMediaElement.seekToNextFrame",
+      "stage": "removed",
+      "release": "128",
+      "rule": "web-api.firefox.window.htmlmediaelement-seektonextframe.removed",
+      "source": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/128/index.md"
+    },
+    {
+      "key": "firefox/window/Navigator.vibrate",
+      "stage": "removed",
+      "release": "129",
+      "rule": "web-api.firefox.window.navigator-vibrate.removed",
+      "source": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/129/index.md"
+    },
+    {
+      "key": "firefox/window/MutationEvent",
+      "stage": "removed",
+      "release": "140",
+      "rule": "web-api.firefox.window.mutationevent.removed",
+      "source": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/140/index.md"
+    },
+    {
+      "key": "firefox/window/CompositionEvent.locale",
+      "stage": "removed",
+      "release": "143",
+      "rule": "web-api.firefox.window.compositionevent-locale.removed",
+      "source": "https://raw.githubusercontent.com/mdn/content/bf3ae29c839071db41d54ba917e01b5571a809fc/files/en-us/mozilla/firefox/releases/143/index.md"
+    },
+    {
+      "key": "safari/window/SVGGraphicsElement.getTransformToElement",
+      "stage": "removed",
+      "release": "18.0",
+      "rule": "web-api.safari.window.svggraphicselement-gettransformtoelement.removed",
+      "source": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18-release-notes.json"
+    },
+    {
+      "key": "safari/window/SVGAnimateColorElement",
+      "stage": "removed",
+      "release": "18.0",
+      "rule": "web-api.safari.window.svganimatecolorelement.removed",
+      "source": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18-release-notes.json"
+    },
+    {
+      "key": "safari/window/OffscreenCanvasRenderingContext2D.commit",
+      "stage": "removed",
+      "release": "18.0",
+      "rule": "web-api.safari.window.offscreencanvasrenderingcontext2d-commit.removed",
+      "source": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18-release-notes.json"
+    },
+    {
+      "key": "safari/window/VTTRegion.track",
+      "stage": "removed",
+      "release": "18.0",
+      "rule": "web-api.safari.window.vttregion-track.removed",
+      "source": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18-release-notes.json"
+    },
+    {
+      "key": "safari/window/CSSUnknownRule",
+      "stage": "removed",
+      "release": "18.4",
+      "rule": "web-api.safari.window.cssunknownrule.removed",
+      "source": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18_4-release-notes.json"
+    },
+    {
+      "key": "safari/window/SVGDocument",
+      "stage": "removed",
+      "release": "18.4",
+      "rule": "web-api.safari.window.svgdocument.removed",
+      "source": "https://developer.apple.com/tutorials/data/documentation/safari-release-notes/safari-18_4-release-notes.json"
+    },
+    {
+      "key": "chrome/window/GamepadList",
+      "stage": "removed",
+      "release": "99",
+      "rule": "web-api.chrome.window.gamepadlist.removed",
+      "source": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/51dd7dd5d510ed85d86f5a91cb8fde50b62351c7/site/en/blog/deps-rems-99/index.md"
+    },
+    {
+      "key": "chrome/window/NavigateEvent.transitionWhile",
+      "stage": "announced",
+      "release": "105",
+      "rule": "web-api.chrome.window.navigateevent-transitionwhile.deprecated",
+      "source": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/51dd7dd5d510ed85d86f5a91cb8fde50b62351c7/site/en/blog/deps-rems-105/index.md"
+    },
+    {
+      "key": "chrome/window/NavigateEvent.restoreScroll",
+      "stage": "announced",
+      "release": "105",
+      "rule": "web-api.chrome.window.navigateevent-restorescroll.deprecated",
+      "source": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/51dd7dd5d510ed85d86f5a91cb8fde50b62351c7/site/en/blog/deps-rems-105/index.md"
+    }
+  ],
+  "unresolved": [
+    {
+      "key": "chrome/window/MutationEvent",
+      "reason": "Disabled by default behind a deprecation trial; no pinned Chrome statement documents the removal."
+    },
+    {
+      "key": "chrome/window/openDatabase",
+      "reason": "The removal statements cover third-party or non-secure contexts, not every context."
+    },
+    {
+      "key": "chrome/window/Navigator.getBattery",
+      "reason": "Removed on insecure origins only."
+    },
+    {
+      "key": "firefox/worker/IDBDatabase.createMutableFile",
+      "reason": "The vendor statement names no execution context."
+    },
+    {
+      "key": "safari/worker/OffscreenCanvasRenderingContext2D.commit",
+      "reason": "The vendor statement names no execution context."
+    },
+    {
+      "key": "safari/window/webkitBackingStorePixelRatio",
+      "reason": "The vendor statement names no interface."
+    }
+  ],
+  "skippedScopes": [
+    {
+      "scope": "extension APIs",
+      "reason": "Separate identifiers under pkg:generic/browser-extension."
+    },
+    {
+      "scope": "CSS, HTML elements, events, HTTP behaviour",
+      "reason": "Not interface or member symbols."
+    },
+    {
+      "scope": "worker context",
+      "reason": "No vendor statement names it."
+    },
+    {
+      "scope": "Edge and other Chromium browsers",
+      "reason": "A Chromium change is not propagated without vendor evidence."
+    }
+  ],
+  "freshness": {
+    "accessedAt": "2026-12-23",
+    "maxAgeDays": 90
+  },
+  "precision": {
+    "basis": "exact vendor statements in the recorded pages",
+    "ambiguousPromoted": 0
+  },
+  "replay": {
+    "identicalOnRepeat": true
+  }
+}

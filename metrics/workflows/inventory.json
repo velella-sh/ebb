@@ -12275,6 +12275,28 @@
       "everyRunFailed": false
     },
     {
+      "file": "web-api-removals.yml",
+      "triggers": {
+        "schedule": [
+          {
+            "cron": "41 8 * * 3"
+          }
+        ],
+        "workflow_dispatch": null
+      },
+      "permissions": {},
+      "jobs": {
+        "check": {
+          "permissions": {
+            "contents": "read"
+          }
+        }
+      },
+      "runs": [],
+      "noRuns": true,
+      "everyRunFailed": false
+    },
+    {
       "file": "bioconductor-lifecycle.yml",
       "triggers": {
         "schedule": [

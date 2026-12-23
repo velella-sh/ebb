@@ -36,6 +36,10 @@ For API usage, append the exact, case-sensitive global symbol to `pkg:generic/br
 
 These API notices give no exact event day. A response with `coverage: "none"` leaves the lifecycle unknown.
 
+## Web APIs
+
+A web API symbol is `pkg:generic/web-api/<browser>/<context>/symbol/<Interface.member>`, and the version is the browser release. See the [web API removals contract](https://velella.sh/ebb/spec/web-api-removals/).
+
 ## Stable generic identities
 
 On 19 December 2026 the [type index](https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json) had no dedicated type for these identities. The [generic definition](https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/types/generic-definition.json) leaves namespace choice to publishers. [Virtual packages](https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/types/virtual-definition.json) represent abstract requirements. Ebb retains the following concrete keys. No migration is scheduled for 0.2.8.
