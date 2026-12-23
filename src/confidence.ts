@@ -1,4 +1,4 @@
-import { authorityTool, evidenceGateNames, gateVersion, previousGateVersions } from "./evidence-gates.js";
+import { evidenceGateNames, gateVersion, previousGateVersions } from "./evidence-gates.js";
 import type { EvidenceSource } from "./domain.js";
 import type { RegistryV2Rule } from "./registry.js";
 
@@ -46,26 +46,9 @@ export function gateConfidence(rule: ConfidenceInput): RuleConfidence | undefine
     checks.some((entry) => entry?.tool === version),
   );
   if (!tool) return undefined;
-  const authorityForRun =
-    tool === gateVersion ||
-    tool === "ebb-gates@38" ||
-    tool === "ebb-gates@37" ||
-    tool === "ebb-gates@36" ||
-    tool === "ebb-gates@35" ||
-    tool === "ebb-gates@34" ||
-    tool === "ebb-gates@31" ||
-    tool === "ebb-gates@30" ||
-    tool === "ebb-gates@29" ||
-    tool === "ebb-gates@28" ||
-    tool === "ebb-gates@27" ||
-    tool === "ebb-gates@26" ||
-    tool === "ebb-gates@25" ||
-    tool === "ebb-gates@24" ||
-    tool === "ebb-gates@23" ||
-    tool === "ebb-gates@21" ||
-    tool === "ebb-gates@20"
-      ? authorityTool
-      : tool.replace("@", "-authority@");
+  // The authority release moved with the gates up to 15 and has stayed there since.
+  // A new authority release needs a new range here, so older runs keep the one they recorded.
+  const authorityForRun = `ebb-gates-authority@${Math.min(Number(tool.split("@")[1]), 15)}`;
   const machine = checks.filter((entry) => entry?.tool === tool);
   if (!machine.length) return undefined;
   const day = machine
