@@ -91,7 +91,7 @@ jobs:
         run: |
           printf '[Transition run](%s/%s/actions/runs/%s)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/body.md"
           jq .counts "$RUNNER_TEMP/metrics/refresh/transitions.json" >> "$RUNNER_TEMP/body.md"
-          bash tools/safety/publish-refresh.sh transitions "$RUNNER_TEMP/body.md"
+          node --experimental-strip-types tools/safety/publish-refresh.ts transitions "$RUNNER_TEMP/body.md"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:

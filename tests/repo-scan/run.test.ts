@@ -7,9 +7,7 @@ import { test } from "node:test";
 
 const toolDirectory = process.env.EBB_REPO_SCAN_FIXTURE_TOOLS;
 
-test("the normalized SBOM preserves packages and edges when Syft changes their references", {
-  skip: !toolDirectory,
-}, () => {
+test("the normalized SBOM preserves packages and edges when Syft changes their references", () => {
   const normalize = (root: string, a: string, b: string, reversed: boolean) => {
     const components = [
       { "bom-ref": a, name: "a", purl: "pkg:npm/a@1.0.0", version: "1.0.0" },
@@ -20,8 +18,8 @@ test("the normalized SBOM preserves packages and edges when Syft changes their r
       { ref: a, dependsOn: [b] },
     ];
     return execFileSync(
-      "jq",
-      ["-S", "--arg", "root", "pinned-commit", "-f", "tools/repo-scan/normalize-cyclonedx.jq"],
+      process.execPath,
+      ["--experimental-strip-types", "tools/repo-scan/normalize-cyclonedx.ts", "pinned-commit"],
       {
         input: JSON.stringify({
           serialNumber: root,
@@ -84,8 +82,9 @@ test("two network-denied scans reproduce the exact outputs for three sample repo
     const second = join(root, "second");
     cpSync(fixtures, second, { recursive: true });
     for (const [index, source] of [fixtures, second].entries()) {
-      execFileSync("bash", [
-        "tools/repo-scan/run.sh",
+      execFileSync(process.execPath, [
+        "--experimental-strip-types",
+        "tools/repo-scan/run.ts",
         pinsPath,
         toolDirectory!,
         "2026-12-05",

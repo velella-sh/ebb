@@ -17,8 +17,8 @@ test("Trivy plugin manifest adheres to recorded plugin format", () => {
   const { platforms } = parse(manifestContent) as { platforms: { bin: string; uri: string }[] };
   assert.equal(platforms.length, 4);
   for (const { bin, uri } of platforms) {
-    assert.equal(bin, "ebb.sh");
-    assert.equal(uri, "./ebb.sh");
+    assert.equal(bin, "ebb.mts");
+    assert.equal(uri, "./ebb.mts");
   }
   assert.match(manifestContent, /os:\s*linux/);
   assert.match(manifestContent, /os:\s*darwin/);
@@ -39,7 +39,7 @@ cat "${reportPath}"
     writeFileSync(mockTrivy, script, "utf8");
     chmodSync(mockTrivy, 0o755);
 
-    const pluginScript = join(REPO_ROOT, "integrations", "trivy", "ebb.sh");
+    const pluginScript = join(REPO_ROOT, "integrations", "trivy", "ebb.mts");
     const binScript = join(REPO_ROOT, "dist", "src", "bin.js");
 
     const env = {

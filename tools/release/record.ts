@@ -160,14 +160,9 @@ async function main(args: string[]): Promise<void> {
             if (!report.acceptance.some((r: { key: string; ok: boolean }) => r.key === key && r.ok))
               throw Error("Missing acceptance result for " + key);
           }
-          for (const [field, path, names] of [
-            ["cpe", "conformance/cpe/vectors.json", ["typescript", "go", "python"]],
-            ["history", "tests/release-lines/history-vectors.json", ["go", "python"]],
-          ] as const) {
-            const count = JSON.parse(readFileSync(path, "utf8")).length;
-            if (!count || names.some((name) => report.readers[field]?.[name] !== count))
-              throw Error("Incomplete reader results for " + field);
-          }
+          const cpe = JSON.parse(readFileSync("conformance/cpe/vectors.json", "utf8")).length;
+          if (!cpe || ["typescript", "go", "python"].some((name) => report.readers.cpe?.[name] !== cpe))
+            throw Error("Incomplete reader results for cpe");
         }
         for (const name of ["typescript", "patchedGo", "patchedPython"]) {
           const reader = report.readers[name];

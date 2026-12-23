@@ -85,7 +85,7 @@ jobs:
         run: |
           set -e
           IMAGE="alpine:3.14@sha256:0f2d5c38dd7a4f4f733e688e3a6733cb5ab1ac6e3cb4603a5dd564e5bfb80eed"
-          EBB_BIN="node $GITHUB_WORKSPACE/dist/src/bin.js" ./integrations/trivy/ebb.sh image "$IMAGE" > plugin-out.txt
+          EBB_BIN="node $GITHUB_WORKSPACE/dist/src/bin.js" ./integrations/trivy/ebb.mts image "$IMAGE" > plugin-out.txt
           cat plugin-out.txt
           if ! grep -q "end-of-life" plugin-out.txt; then
             echo "Plugin execution did not report expected end-of-life finding!"

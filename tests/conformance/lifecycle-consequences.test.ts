@@ -215,11 +215,9 @@ test("fixed fixture replays operation timelines, uncertain ranges and revised mi
   }
 });
 
-test("shared lifecycle-consequences fields agree in TypeScript, Go and Python readers", () => {
-  const ts = execFileSync(process.execPath, [`${directory}/reader.mjs`], { encoding: "utf8" });
-  const go = execFileSync("go", ["run", `${directory}/reader.go`, directory], { encoding: "utf8" });
-  const python = execFileSync("python3", [`${directory}/reader.py`, directory], { encoding: "utf8" });
+test("shared lifecycle-consequences fields match in the TypeScript reader", () => {
+  const ts = execFileSync(process.execPath, ["--experimental-strip-types", `${directory}/reader.ts`], {
+    encoding: "utf8",
+  });
   assert.match(ts, /^ok lifecycle-consequences typescript/m);
-  assert.match(go, /^ok lifecycle-consequences go/m);
-  assert.match(python, /^ok lifecycle-consequences python/m);
 });

@@ -97,13 +97,12 @@ test("Pages may use checked-in history when archive retrieval fails, while weekl
   t.after(() => rm(directory, { recursive: true, force: true }));
   const bin = join(directory, "bin");
   await mkdir(bin);
-  await writeFile(join(bin, "jq"), "#!/usr/bin/env bash\ncat\n", { mode: 0o755 });
   await writeFile(
     join(bin, "gh"),
     `#!/usr/bin/env bash
 case "$*" in
   *issues*) echo '[]' ;;
-  *actions/artifacts*) echo 42; test "$GH_FAILURE" != list ;;
+  *actions/artifacts*) echo '[{"artifacts":[{"id":1,"expired":false,"workflow_run":{"id":42,"head_branch":"main"}}]}]'; test "$GH_FAILURE" != list ;;
   "run download 42"*) echo snapshot > "$9/2026-11-23.json"; test "$GH_FAILURE" != download ;;
   *) exit 2 ;;
 esac
@@ -119,16 +118,20 @@ esac
     ["success", ["--require-history"], 0],
   ] as const) {
     const inputs = await mkdtemp(join(directory, "inputs-"));
-    const result = spawnSync("bash", ["tools/coverage/prepare-inputs.sh", inputs, ...flags], {
-      encoding: "utf8",
-      env: {
-        ...process.env,
-        PATH: bin + delimiter + process.env.PATH,
-        GH_TOKEN: "fixture",
-        GITHUB_REPOSITORY: "test/ebb",
-        GH_FAILURE: mode,
+    const result = spawnSync(
+      process.execPath,
+      ["--experimental-strip-types", "tools/coverage/prepare-inputs.ts", inputs, ...flags],
+      {
+        encoding: "utf8",
+        env: {
+          ...process.env,
+          PATH: bin + delimiter + process.env.PATH,
+          GH_TOKEN: "fixture",
+          GITHUB_REPOSITORY: "test/ebb",
+          GH_FAILURE: mode,
+        },
       },
-    });
+    );
     assert.equal(result.status, expectedStatus, result.stdout + result.stderr);
     if (mode === "success") {
       assert.equal(await readFile(join(inputs, "prior", "2026-11-23.json"), "utf8"), "snapshot\n");

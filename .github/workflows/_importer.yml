@@ -142,7 +142,7 @@ jobs:
         env:
           EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
           IMPORTER: ${{ inputs.importer }}
-        run: bash tools/safety/promote.sh "$IMPORTER" "$RUNNER_TEMP/importer-safety"
+        run: node --experimental-strip-types tools/safety/promote.ts "$IMPORTER" "$RUNNER_TEMP/importer-safety"
       - name: Publish ranked draft dispositions
         if: >-
           ${{ !cancelled() && steps.policy.outputs.decision != ''

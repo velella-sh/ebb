@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import { baseDependencies } from "./pypi-requirements.js";
 import type { Importer, ImporterContext } from "./types.js";
 import { fetchJson } from "./types.js";
 
@@ -48,14 +48,7 @@ export async function discoverPypiCandidates(
         requirements.push([]);
       }
     }
-    const parser = spawnSync("python3", ["tools/importers/pypi-requirements.py"], {
-      input: JSON.stringify([pythonVersions, requirements]),
-      encoding: "utf8",
-      maxBuffer: 8 * 1024 * 1024,
-    });
-    if (parser.error) throw parser.error;
-    if (parser.status !== 0) throw new Error(`PyPI requirement parsing failed: ${parser.stderr.trim()}`);
-    const dependencies = JSON.parse(parser.stdout) as string[][];
+    const dependencies = requirements.map((entries) => baseDependencies(entries, pythonVersions));
     for (const [index, projects] of dependencies.entries()) {
       for (const name of projects) {
         if (!known.has(name)) {

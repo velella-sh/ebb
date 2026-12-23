@@ -30,6 +30,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
       - name: Verify the published release assets
         env:
@@ -62,7 +66,7 @@ jobs:
           HF_DATASET: ${{ inputs.dataset }}
           HF_TOKEN: ${{ secrets.hf_token }}
           VERSION: ${{ inputs.version }}
-        run: bash tools/release/dataset-mirror.sh
+        run: node --experimental-strip-types tools/release/dataset-mirror.ts
 
   failure:
     needs: publish

@@ -91,7 +91,7 @@ Scorecard v5.7.0 uses OSV-Scanner v2.7.1. The published 6.2 result for `3a48ff6`
 The scanner groups 76 advisory records into those 44 groups by their aliases. The example directory's `osv-scanner.toml` applies only beside the sample SBOM. The test checks each exclusion against that SBOM and rejects exceptions for packages in the root lockfile. Run the pinned inventory without exclusions against a checkout of `3a48ff6` to reproduce the mapping.
 
 ```bash
-tools/scorecard/osv-findings.sh --output-file findings.json
+tools/scorecard/osv-findings.ts --output-file findings.json
 ```
 
 The 6.8 result for `a8414e5` reported 23 advisory IDs. The pinned scanner traced them to the Renovate end-to-end runner lockfile. The runner keeps Renovate 45.15.3 and resolves the affected copies to glob 14.0.6, minimatch 11.0.9 and tar 8.0.2. After [the lockfile fix](https://github.com/velella-sh/ebb/pull/1711) landed, the [hosted Scorecard run](https://github.com/velella-sh/ebb/actions/runs/47549905612) published 7.5 for `471bdaf` with Vulnerabilities at 10.

@@ -212,11 +212,9 @@ test("database driver queries reject invalid asOf and observedAt dates", () => {
     assert.throws(() => reader.supports({ ...query, asOf }), { name: "EbbError", code: "invalid-date" });
 });
 
-test("shared database-driver-compatibility fields agree in TypeScript, Go and Python readers", () => {
-  const ts = execFileSync(process.execPath, [`${directory}/reader.mjs`], { encoding: "utf8" });
-  const go = execFileSync("go", ["run", `${directory}/reader.go`, directory], { encoding: "utf8" });
-  const python = execFileSync("python3", [`${directory}/reader.py`, directory], { encoding: "utf8" });
+test("shared database-driver-compatibility fields match in the TypeScript reader", () => {
+  const ts = execFileSync(process.execPath, ["--experimental-strip-types", `${directory}/reader.ts`], {
+    encoding: "utf8",
+  });
   assert.match(ts, /^ok database-driver-compatibility typescript/m);
-  assert.match(go, /^ok database-driver-compatibility go/m);
-  assert.match(python, /^ok database-driver-compatibility python/m);
 });

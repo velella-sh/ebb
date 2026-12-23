@@ -204,7 +204,7 @@ jobs:
           consumer=$(mktemp -d)
           cp tests/package-diet/kubernetes-helm.ts "$consumer/"
           cd "$consumer"
-          bash "$GITHUB_WORKSPACE/tools/ci-pins/install-ebb.sh" "$RUNNER_TEMP/npm-release/velella-ebb-$VERSION.tgz"
+          node --experimental-strip-types "$GITHUB_WORKSPACE/tools/ci-pins/install-ebb.ts" "$RUNNER_TEMP/npm-release/velella-ebb-$VERSION.tgz"
           node --experimental-strip-types kubernetes-helm.ts | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Verify Helm chart lifecycle results from the exact tarball
@@ -215,7 +215,7 @@ jobs:
           consumer=$(mktemp -d)
           cp tests/package-diet/helm-charts.ts "$consumer/"
           cd "$consumer"
-          bash "$GITHUB_WORKSPACE/tools/ci-pins/install-ebb.sh" "$RUNNER_TEMP/npm-release/velella-ebb-$VERSION.tgz"
+          node --experimental-strip-types "$GITHUB_WORKSPACE/tools/ci-pins/install-ebb.ts" "$RUNNER_TEMP/npm-release/velella-ebb-$VERSION.tgz"
           {
             printf '### Helm chart lifecycle results from the packed candidate\n\n'
             node --experimental-strip-types helm-charts.ts
@@ -233,7 +233,7 @@ jobs:
           consumer="$(mktemp -d)"
           cd "$consumer"
           tar -xzf "$assets/$archive"
-          bash "$GITHUB_WORKSPACE/tools/ci-pins/install-ebb.sh" "$RUNNER_TEMP/npm-release/velella-ebb-$VERSION.tgz"
+          node --experimental-strip-types "$GITHUB_WORKSPACE/tools/ci-pins/install-ebb.ts" "$RUNNER_TEMP/npm-release/velella-ebb-$VERSION.tgz"
           vectors=(conformance/vectors/{matching,events,predictions,aliases,vers-edges,dates,replacements}.json)
           jq -es 'if all(.[]; type == "array" and length > 0) then add else error("empty vector file") end' \
             "${vectors[@]}" > vectors.json
@@ -438,7 +438,7 @@ jobs:
             "$VERSION" "$packed" "$unpacked" "$files" | tee -a "$GITHUB_STEP_SUMMARY"
           npm init -y >/dev/null
           npm pkg set type=module
-          bash "$GITHUB_WORKSPACE/tools/ci-pins/install-ebb.sh" "$candidate" published.json
+          node --experimental-strip-types "$GITHUB_WORKSPACE/tools/ci-pins/install-ebb.ts" "$candidate" published.json
           cp "$GITHUB_WORKSPACE/tests/package-diet/kubernetes-helm.ts" .
           node --experimental-strip-types kubernetes-helm.ts | tee -a "$GITHUB_STEP_SUMMARY"
           cp "$GITHUB_WORKSPACE/tests/package-diet/helm-charts.ts" .

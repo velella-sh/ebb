@@ -45,7 +45,7 @@ jobs:
           set -euo pipefail
           mkdir "$RUNNER_TEMP/trivy-release"
           tar --sort=name --mtime="@$(git show -s --format=%ct)" --owner=0 --group=0 --numeric-owner \
-            -cf - -C integrations/trivy ebb.sh plugin.yaml | gzip -n \
+            -cf - -C integrations/trivy ebb.mts plugin.yaml | gzip -n \
             > "$RUNNER_TEMP/trivy-release/ebb-trivy-plugin.tar.gz"
           cd "$RUNNER_TEMP/trivy-release"
           sha256sum ebb-trivy-plugin.tar.gz > ebb-trivy-plugin.tar.gz.sha256

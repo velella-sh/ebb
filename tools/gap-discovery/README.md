@@ -3,7 +3,7 @@
 The weekly coverage job runs discovery on main after building the signed coverage report. To replay it, build the tools, set `GITHUB_REPOSITORY=velella-sh/ebb`, authenticate the GitHub CLI, and use a fresh directory.
 
 ```sh
-bash tools/gap-discovery/inputs.sh "$inputs"
+node --experimental-strip-types tools/gap-discovery/inputs.ts "$inputs"
 node dist/tools/gap-discovery/weekly.js "$day" "$inputs/results.jsonl" "$report/coverage-report.json" "$inputs/outcomes"
 ```
 
