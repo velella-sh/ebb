@@ -143,25 +143,6 @@ jobs:
           "$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" doctor docs --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --out "$RUNNER_TEMP/site"
       - name: Check the homepage against the signed release metrics
         run: node dist/tools/docs/docs-public.js --built "$RUNNER_TEMP/site/index.html"
-      - name: Profile the site build
-        timeout-minutes: 25
-        # Mizzen 0.2.13: --diagnose writes the build report, invalidation plan, stage ports and
-        # per-stage profile under docs/.mizzen. Advisory only: it never blocks the deploy.
-        continue-on-error: true
-        run: |
-          "$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" build docs --diagnose --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --out "$RUNNER_TEMP/site-profile"
-          "$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" build docs --report --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --out "$RUNNER_TEMP/site-profile" > "$RUNNER_TEMP/build-report.txt" || true
-      - if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: site-build-profile
-          path: |
-            docs/.mizzen/build-report.json
-            docs/.mizzen/build-profile.json
-            docs/.mizzen/invalidation-plan.json
-            docs/.mizzen/build-stages.json
-            ${{ runner.temp }}/build-report.txt
-          if-no-files-found: ignore
       - name: Publish the weekly safety data
         id: safety
         run: |
@@ -378,3 +359,25 @@ jobs:
       - name: Check published importer precision
         if: github.repository == 'velella-sh/ebb'
         run: node dist/tools/precision/page.js public
+
+  # One open issue collects the failures, so a broken site does not stay unnoticed.
+  notify:
+    needs: [merged, build, deploy]
+    if: failure() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Site deploy is failing"
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" \
+            --json number,title --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "Failed again: $RUN"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "The deploy-site run failed: $RUN"
+          fi

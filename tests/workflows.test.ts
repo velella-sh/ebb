@@ -129,6 +129,7 @@ test("workflow jobs declare permissions within the inventory's reviewed limits",
         if (file !== "release-prepare.yml" || id === "ready") allowed.actions = "read"; // Cross-check the main push and CI jobs.
       }
       if (file === "deploy-site.yml" && id === "merged") allowed = { "pull-requests": "read" };
+      if (file === "deploy-site.yml" && id === "notify") allowed = { issues: "write" };
       if (file === "jsr-recovery.yml" && id === "publish")
         allowed = { contents: "read", attestations: "read", "id-token": "write" };
       if (file === "release-verify.yml" && id === "close-milestone") allowed = { issues: "write" };
@@ -162,6 +163,7 @@ test("workflow jobs declare permissions within the inventory's reviewed limits",
       if (file === "ci.yml" && id === "contracts") allowed = { contents: "read" }; // Reads published releases.
       if (file === "ci.yml" && id === "test") allowed = { contents: "read", actions: "read" }; // Same artifact.
       if (file === "ci.yml" && id === "lint") allowed = { contents: "read" };
+      if (file === "ci.yml" && id === "site") allowed = { contents: "read" };
       if (
         (file === "schedule.yml" || job.uses === "./.github/workflows/_e2e.yml") &&
         job.uses?.startsWith(`./${directory}/`)

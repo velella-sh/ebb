@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { test } from "node:test";
 import { parse as parseYaml } from "yaml";
@@ -43,6 +43,18 @@ test("navigation targets current pages and stays within the navigation limits", 
   for (const { url } of items) {
     assert.ok(current.has(url.split("#")[0]!), "navigation points outside the current docs " + url);
   }
+});
+
+// Mizzen runs only after merge, so catch a layout the Lateen theme lacks here.
+test("every page names a layout the site theme has", () => {
+  const known = new Set(["doc", "home", "list", "not-found", "record"]);
+  const unknown = readdirSync("docs", { recursive: true, encoding: "utf8" })
+    .filter((file) => file.endsWith(".md"))
+    .filter((file) => {
+      const layout = /^---\n(?:(?!---\n).*\n)*?layout: *(.*)\n/.exec(readFileSync(join("docs", file), "utf8"))?.[1];
+      return layout !== undefined && !known.has(layout);
+    });
+  assert.deepEqual(unknown, []);
 });
 
 test("the maintenance map includes every published route and redirect destination", () => {
