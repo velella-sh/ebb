@@ -15,6 +15,8 @@ import {
   line,
   verifyDistro,
   verifyScattered,
+  inspectAlma,
+  inspectWindows,
 } from "../../tools/precision/verify-scattered.js";
 import type { RegistryV2Rule } from "../../src/registry.js";
 
@@ -164,4 +166,26 @@ test("dispatch leaves unknown sources and successor claims alone and falls back 
   assert.equal(seen[1], "https://web.archive.org/web/20260102id_/" + url);
   assert.equal(await verifyScattered({ ...lua, replacement: "pkg:generic/x" }, read), undefined);
   assert.equal(await verifyScattered(rule("pkg:generic/lua", "semver/*", "end-of-life"), read), undefined);
+});
+
+test("operating system claims follow the vendor's own table, build and phase", () => {
+  const rule = (vers: string, event: string, deadline: string) =>
+    ({ vers, event, deadline, provenance: { reviewedAt: "2026-12-20" } }) as Parameters<typeof inspectWindows>[0];
+  const table = (rows: string[][]) =>
+    `<table>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
+  const page = table([
+    ["Version", "Start Date", "End Date"],
+    ["Version 25H2", "9/30/2025 8:00:00 AM", "10/13/2027 6:59:59 AM"],
+  ]);
+  const releases = "<h4>Version 25H2 (OS build 26200)</h4>";
+  const build = "vers:intdot/>=10.0.26200|<10.0.26201";
+  assert.equal(inspectWindows(rule(build, "scheduled-end-of-life", "2027-10-12"), page, releases), "agree");
+  assert.equal(inspectWindows(rule(build, "scheduled-end-of-life", "2027-10-13"), page, releases), "disagree");
+  assert.equal(inspectWindows(rule(build, "end-of-life", "2027-10-12"), page, releases), "disagree");
+  assert.equal(inspectWindows(rule(build, "scheduled-end-of-life", "2027-10-12"), page, ""), undefined);
+
+  const alma = "<p>Version 9 will have active support until 31 May 2027, and security support until 31 May 2032.</p>";
+  const nine = "vers:semver/>=9.0.0|<10.0.0";
+  assert.equal(inspectAlma(rule(nine, "end-of-active-support", "2027-05-31"), alma), "agree");
+  assert.equal(inspectAlma(rule(nine, "scheduled-end-of-life", "2027-05-31"), alma), "disagree");
 });
