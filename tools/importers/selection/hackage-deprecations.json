@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "ebb.hackage-deprecations.selection.v1",
+  "selectionQuery": "A fixed cohort of Hackage packages: deprecated ones with one, several and no declared successors, and controls that only have non-preferred versions or neither.",
+  "cursor": {
+    "offset": 0,
+    "limit": 15,
+    "next": null
+  },
+  "capturedAt": "2026-12-22",
+  "packages": [
+    "AERN-Basics",
+    "MonadCatchIO-transformers",
+    "aeson",
+    "control-monad-failure",
+    "cryptonite",
+    "enumerator",
+    "failure",
+    "happstack",
+    "monads-fd",
+    "network",
+    "network-bytestring",
+    "system-fileio",
+    "system-filepath",
+    "text",
+    "transformers-free"
+  ],
+  "skippedScopes": [
+    {
+      "scope": "Hackage packages outside the cohort",
+      "reason": "The cohort is fixed so coverage has a stable denominator."
+    },
+    {
+      "scope": "Non-preferred versions",
+      "reason": "A non-preferred release alone does not establish deprecation; it is kept as an observation."
+    }
+  ],
+  "inputs": [
+    {
+      "url": "https://hackage.haskell.org/packages/deprecated.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "9bfc502c4b69d781fbb08429242be29103805853d459e8ce48047c44b9140893",
+      "pointer": "/"
+    },
+    {
+      "url": "https://web.archive.org/web/20261222214643id_/https://hackage.haskell.org/packages/deprecated.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "9bfc502c4b69d781fbb08429242be29103805853d459e8ce48047c44b9140893",
+      "pointer": "/"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/AERN-Basics/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "2a95c638f38cec784249017b24519435a4f80607aa8ea63aa9da7c4c5a84edcc",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/aern2-mp/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "af8f2efb67685d645d092b9b2afec3adf8e724e57ec3de5f6b944ec60d9dc9fa",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/aern2-real/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "5e7b5116007379f9bf0c23461714b7dbd8e5127e4ff1782d40f9c818fba95c43",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/MonadCatchIO-transformers/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "0060468c1ba83437d880116f453544e106d69362564108c09c423b7077246afb",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/exceptions/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "c359698ffe401329b0504c236d637906f8b0c868dece9b73fc0292148ffa7740",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/aeson/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "4e345aa7061ec86458f5d3d4701f50e79077cbf6ee6b882469162249be061ed0",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/control-monad-failure/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "6b982fcbae288759d9d1b6fb35ffd5c39d9d66d19763683b36cc29ea41f76e7d",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/cryptonite/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "09d157d6660d2f112cf909da635c494b30766474e85f7176b38fc88ed0d1778b",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/crypton/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "1ff464c208bab9bd7e62ff2dd8701c0372604bdba75df20283fdf603fe250d19",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/cryptohash-md5/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "4d7efb364c6805a292739e336b77fc3fea208bde95a139983e6656def5b81d3e",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/cryptohash-sha1/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "4d7efb364c6805a292739e336b77fc3fea208bde95a139983e6656def5b81d3e",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/cryptohash-sha256/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "4bd440d52ca043648adaebbebdb462475b07f2f3c345276e9d730dc9acf48c5c",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/cryptohash-sha512/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "4346dbab93b7dfb333808bb682329c583dee3a951e9ca3114f3d87f80db84708",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/enumerator/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "67a7bee8d8b8dfe4357f514fa444de29850b16263d9d83d2b74f4893933c7356",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/failure/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "9dbc48ac125c9e93eebed02e86b0ce03ec92ede55252132d4b59b202f44e766b",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/happstack/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "611ef1f3427e7fddd4212997852a05b69b86ed0a4ba1d36ab362871e07aa6ee7",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/happstack-server/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "89ca05c7e6766384711acfd43ed24bc62bb7955438ece809e409677a62ac748c",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/monads-fd/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "237ca37c306d8205c21d7d9ec5a336a6196405c8cadcc321b4bec2a178614cd6",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/mtl/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "05e45de0f9b4256b93cc211889d1d7bd06ae6fe62509240dd793977dd2504872",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/network/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "124210525b36df3c2452b9b85064e38ff6ee631c8fa7c96d413e10a88f3944e7",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/network-bytestring/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "b9ceb7f8ca8a0556fee355dfe78ab2f5e11b21deb07c7cb62ee0e03e564afa1d",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/system-fileio/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "3089d1060c51d4cce5b634ea8de36062fdbecb1c9c580e54140d8f0fa72b1aa5",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/directory/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "3d0074c2f9d78b8f2f0d25d3bb2655c9d6c3e1f810bc8e8d3d3b5bddc4d44bf0",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/system-filepath/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "a489063d92a8a2efdc9284f1f27e46429212ac1bdc7e6f37f15ac5e89673ac4d",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/filepath/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "5102fc63296f466399635d892e298fdb1b9740d011e2e609f3f98ecffcc9cef6",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/text/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "2e428014cc6370023085d2987dfd1f96d741f08ce475821232efe70806ed86ae",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/transformers-free/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "2b26108c94b0fd4bbf6029824382ecab42132bda0ee57337cfcced1ab0533b59",
+      "pointer": "/deprecated-version"
+    },
+    {
+      "url": "https://hackage.haskell.org/package/free/preferred.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "cdb7e4df1410a7b075b89ff84629a509297ce0c33c7df7517d2d01114ca152cd",
+      "pointer": "/deprecated-version"
+    }
+  ],
+  "digest": "a7da74530c721268861188420fcba913cc1c25dc621f0a4f845f7561563db22a",
+  "archiveUrl": "https://web.archive.org/web/20261222214643id_/https://hackage.haskell.org/packages/deprecated.json"
+}

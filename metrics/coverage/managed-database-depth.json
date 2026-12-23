@@ -1,0 +1,891 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-22",
+  "commit": null,
+  "date": "2026-12-22",
+  "selection": {
+    "path": "tools/importers/selection/managed-database-depth.json",
+    "digest": "fec0bd87cac2c4fff2e027e9ef6dc756b11ff1438e0463d15a7e365e2beba40c"
+  },
+  "coverage": {
+    "numerator": 77,
+    "denominator": 102,
+    "growth": 24
+  },
+  "uniqueVerifiedFacts": [
+    {
+      "key": "aws/18",
+      "event": "standard-end",
+      "date": "2031-02-28"
+    },
+    {
+      "key": "aws/18",
+      "event": "extended-billing",
+      "date": "2031-03-01"
+    },
+    {
+      "key": "aws/18",
+      "event": "forced-major-upgrade",
+      "date": "2031-02-28"
+    },
+    {
+      "key": "aws/18/extended",
+      "event": "extended-end-upgrade",
+      "date": "2034-02-28"
+    },
+    {
+      "key": "aws/17",
+      "event": "standard-end",
+      "date": "2030-02-28"
+    },
+    {
+      "key": "aws/17",
+      "event": "extended-billing",
+      "date": "2030-03-01"
+    },
+    {
+      "key": "aws/17",
+      "event": "forced-major-upgrade",
+      "date": "2030-02-28"
+    },
+    {
+      "key": "aws/17/extended",
+      "event": "extended-end-upgrade",
+      "date": "2033-02-28"
+    },
+    {
+      "key": "aws/16",
+      "event": "standard-end",
+      "date": "2029-02-28"
+    },
+    {
+      "key": "aws/16",
+      "event": "extended-billing",
+      "date": "2029-03-01"
+    },
+    {
+      "key": "aws/16",
+      "event": "forced-major-upgrade",
+      "date": "2029-02-28"
+    },
+    {
+      "key": "aws/16/extended",
+      "event": "extended-end-upgrade",
+      "date": "2032-02-29"
+    },
+    {
+      "key": "aws/15",
+      "event": "standard-end",
+      "date": "2028-02-29"
+    },
+    {
+      "key": "aws/15",
+      "event": "extended-billing",
+      "date": "2028-03-01"
+    },
+    {
+      "key": "aws/15",
+      "event": "forced-major-upgrade",
+      "date": "2028-02-29"
+    },
+    {
+      "key": "aws/15/extended",
+      "event": "extended-end-upgrade",
+      "date": "2031-02-28"
+    },
+    {
+      "key": "aws/14",
+      "event": "standard-end",
+      "date": "2027-02-28"
+    },
+    {
+      "key": "aws/14",
+      "event": "extended-billing",
+      "date": "2027-03-01"
+    },
+    {
+      "key": "aws/14",
+      "event": "forced-major-upgrade",
+      "date": "2027-02-28"
+    },
+    {
+      "key": "aws/14/extended",
+      "event": "extended-end-upgrade",
+      "date": "2030-02-28"
+    },
+    {
+      "key": "aws/13",
+      "event": "standard-end",
+      "date": "2026-02-28"
+    },
+    {
+      "key": "aws/13",
+      "event": "extended-billing",
+      "date": "2026-03-01"
+    },
+    {
+      "key": "aws/13",
+      "event": "forced-major-upgrade",
+      "date": "2026-02-28"
+    },
+    {
+      "key": "aws/13/extended",
+      "event": "extended-end-upgrade",
+      "date": "2029-02-28"
+    },
+    {
+      "key": "aws/12",
+      "event": "standard-end",
+      "date": "2025-02-28"
+    },
+    {
+      "key": "aws/12",
+      "event": "extended-billing",
+      "date": "2025-03-01"
+    },
+    {
+      "key": "aws/12",
+      "event": "forced-major-upgrade",
+      "date": "2025-02-28"
+    },
+    {
+      "key": "aws/12/extended",
+      "event": "extended-end-upgrade",
+      "date": "2028-02-29"
+    },
+    {
+      "key": "aws/11",
+      "event": "standard-end",
+      "date": "2024-02-29"
+    },
+    {
+      "key": "aws/11",
+      "event": "extended-billing",
+      "date": "2024-04-01"
+    },
+    {
+      "key": "aws/11",
+      "event": "forced-major-upgrade",
+      "date": "2024-02-29"
+    },
+    {
+      "key": "aws/11/extended",
+      "event": "extended-end-upgrade",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/9.6",
+      "event": "standard-end",
+      "date": "2022-04-30"
+    },
+    {
+      "key": "aws/9.6",
+      "event": "forced-major-upgrade",
+      "date": "2022-04-30"
+    },
+    {
+      "key": "aws/18.7",
+      "event": "standard-end",
+      "date": "2028-03-31"
+    },
+    {
+      "key": "aws/18.7",
+      "event": "forced-minor-upgrade",
+      "date": "2028-03-31"
+    },
+    {
+      "key": "aws/18.6",
+      "event": "standard-end",
+      "date": "2027-09-30"
+    },
+    {
+      "key": "aws/18.6",
+      "event": "forced-minor-upgrade",
+      "date": "2027-09-30"
+    },
+    {
+      "key": "aws/18.4",
+      "event": "standard-end",
+      "date": "2027-09-30"
+    },
+    {
+      "key": "aws/18.4",
+      "event": "forced-minor-upgrade",
+      "date": "2027-09-30"
+    },
+    {
+      "key": "aws/18.3",
+      "event": "standard-end",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/18.3",
+      "event": "forced-minor-upgrade",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/18.2",
+      "event": "standard-end",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/18.2",
+      "event": "forced-minor-upgrade",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/18.1",
+      "event": "standard-end",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/18.1",
+      "event": "forced-minor-upgrade",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/17.12",
+      "event": "standard-end",
+      "date": "2028-03-31"
+    },
+    {
+      "key": "aws/17.12",
+      "event": "forced-minor-upgrade",
+      "date": "2028-03-31"
+    },
+    {
+      "key": "aws/17.11",
+      "event": "standard-end",
+      "date": "2027-09-30"
+    },
+    {
+      "key": "aws/17.11",
+      "event": "forced-minor-upgrade",
+      "date": "2027-09-30"
+    },
+    {
+      "key": "aws/17.10",
+      "event": "standard-end",
+      "date": "2027-09-30"
+    },
+    {
+      "key": "aws/17.10",
+      "event": "forced-minor-upgrade",
+      "date": "2027-09-30"
+    },
+    {
+      "key": "aws/17.9",
+      "event": "standard-end",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/17.9",
+      "event": "forced-minor-upgrade",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/17.8",
+      "event": "standard-end",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/17.8",
+      "event": "forced-minor-upgrade",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/17.7",
+      "event": "standard-end",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/17.7",
+      "event": "forced-minor-upgrade",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/17.6",
+      "event": "standard-end",
+      "date": "2026-10-31"
+    },
+    {
+      "key": "aws/17.6",
+      "event": "forced-minor-upgrade",
+      "date": "2026-10-31"
+    },
+    {
+      "key": "aws/17.5",
+      "event": "standard-end",
+      "date": "2026-10-31"
+    },
+    {
+      "key": "aws/17.5",
+      "event": "forced-minor-upgrade",
+      "date": "2026-10-31"
+    },
+    {
+      "key": "aws/16.15",
+      "event": "standard-end",
+      "date": "2027-09-30"
+    },
+    {
+      "key": "aws/16.15",
+      "event": "forced-minor-upgrade",
+      "date": "2027-09-30"
+    },
+    {
+      "key": "aws/16.14",
+      "event": "standard-end",
+      "date": "2027-09-30"
+    },
+    {
+      "key": "aws/16.14",
+      "event": "forced-minor-upgrade",
+      "date": "2027-09-30"
+    },
+    {
+      "key": "aws/16.13",
+      "event": "standard-end",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/16.13",
+      "event": "forced-minor-upgrade",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/16.12",
+      "event": "standard-end",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/16.12",
+      "event": "forced-minor-upgrade",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/16.11",
+      "event": "standard-end",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/16.11",
+      "event": "forced-minor-upgrade",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/16.10",
+      "event": "standard-end",
+      "date": "2026-10-31"
+    },
+    {
+      "key": "aws/16.10",
+      "event": "forced-minor-upgrade",
+      "date": "2026-10-31"
+    },
+    {
+      "key": "aws/16.9",
+      "event": "standard-end",
+      "date": "2026-10-31"
+    },
+    {
+      "key": "aws/16.9",
+      "event": "forced-minor-upgrade",
+      "date": "2026-10-31"
+    },
+    {
+      "key": "aws/15.19",
+      "event": "standard-end",
+      "date": "2027-09-30"
+    },
+    {
+      "key": "aws/15.19",
+      "event": "forced-minor-upgrade",
+      "date": "2027-09-30"
+    },
+    {
+      "key": "aws/15.18",
+      "event": "standard-end",
+      "date": "2027-09-30"
+    },
+    {
+      "key": "aws/15.18",
+      "event": "forced-minor-upgrade",
+      "date": "2027-09-30"
+    },
+    {
+      "key": "aws/15.17",
+      "event": "standard-end",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/15.17",
+      "event": "forced-minor-upgrade",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/15.16",
+      "event": "standard-end",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/15.16",
+      "event": "forced-minor-upgrade",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/15.15",
+      "event": "standard-end",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/15.15",
+      "event": "forced-minor-upgrade",
+      "date": "2027-03-31"
+    },
+    {
+      "key": "aws/15.14",
+      "event": "standard-end",
+      "date": "2026-10-31"
+    },
+    {
+      "key": "aws/15.14",
+      "event": "forced-minor-upgrade",
+      "date": "2026-10-31"
+    },
+    {
+      "key": "aws/15.13",
+      "event": "standard-end",
+      "date": "2026-10-31"
+    },
+    {
+      "key": "aws/15.13",
+      "event": "forced-minor-upgrade",
+      "date": "2026-10-31"
+    },
+    {
+      "key": "aws/14.25",
+      "event": "standard-end",
+      "date": "2027-02-28"
+    },
+    {
+      "key": "aws/14.25",
+      "event": "forced-minor-upgrade",
+      "date": "2027-02-28"
+    },
+    {
+      "key": "aws/14.24",
+      "event": "standard-end",
+      "date": "2027-02-28"
+    },
+    {
+      "key": "aws/14.24",
+      "event": "forced-minor-upgrade",
+      "date": "2027-02-28"
+    },
+    {
+      "key": "aws/14.23",
+      "event": "standard-end",
+      "date": "2027-02-28"
+    },
+    {
+      "key": "aws/14.23",
+      "event": "forced-minor-upgrade",
+      "date": "2027-02-28"
+    },
+    {
+      "key": "aws/14.22",
+      "event": "standard-end",
+      "date": "2027-02-28"
+    },
+    {
+      "key": "aws/14.22",
+      "event": "forced-minor-upgrade",
+      "date": "2027-02-28"
+    },
+    {
+      "key": "aws/14.21",
+      "event": "standard-end",
+      "date": "2027-02-28"
+    },
+    {
+      "key": "aws/14.21",
+      "event": "forced-minor-upgrade",
+      "date": "2027-02-28"
+    },
+    {
+      "key": "aws/14.20",
+      "event": "standard-end",
+      "date": "2027-02-28"
+    },
+    {
+      "key": "aws/14.20",
+      "event": "forced-minor-upgrade",
+      "date": "2027-02-28"
+    },
+    {
+      "key": "aws/14.19",
+      "event": "standard-end",
+      "date": "2026-10-31"
+    },
+    {
+      "key": "aws/14.19",
+      "event": "forced-minor-upgrade",
+      "date": "2026-10-31"
+    },
+    {
+      "key": "aws/14.18",
+      "event": "standard-end",
+      "date": "2026-10-31"
+    },
+    {
+      "key": "aws/14.18",
+      "event": "forced-minor-upgrade",
+      "date": "2026-10-31"
+    },
+    {
+      "key": "aws/13.23",
+      "event": "standard-end",
+      "date": "2026-02-28"
+    },
+    {
+      "key": "aws/13.23",
+      "event": "forced-minor-upgrade",
+      "date": "2026-02-28"
+    },
+    {
+      "key": "aws/12.22",
+      "event": "standard-end",
+      "date": "2025-02-28"
+    },
+    {
+      "key": "aws/12.22",
+      "event": "forced-minor-upgrade",
+      "date": "2025-02-28"
+    },
+    {
+      "key": "aws/11.22",
+      "event": "standard-end",
+      "date": "2024-02-29"
+    },
+    {
+      "key": "aws/11.22",
+      "event": "forced-minor-upgrade",
+      "date": "2024-02-29"
+    },
+    {
+      "key": "google/17",
+      "event": "standard-end",
+      "date": "2030-02-01"
+    },
+    {
+      "key": "google/17",
+      "event": "extended-billing",
+      "date": "2030-02-01"
+    },
+    {
+      "key": "google/17",
+      "event": "forced-major-upgrade",
+      "date": "2033-02-01"
+    },
+    {
+      "key": "google/16",
+      "event": "standard-end",
+      "date": "2029-02-01"
+    },
+    {
+      "key": "google/16",
+      "event": "extended-billing",
+      "date": "2029-02-01"
+    },
+    {
+      "key": "google/16",
+      "event": "forced-major-upgrade",
+      "date": "2032-02-01"
+    },
+    {
+      "key": "google/15",
+      "event": "standard-end",
+      "date": "2028-02-01"
+    },
+    {
+      "key": "google/15",
+      "event": "extended-billing",
+      "date": "2028-02-01"
+    },
+    {
+      "key": "google/15",
+      "event": "forced-major-upgrade",
+      "date": "2031-02-01"
+    },
+    {
+      "key": "google/14",
+      "event": "standard-end",
+      "date": "2027-02-01"
+    },
+    {
+      "key": "google/14",
+      "event": "extended-billing",
+      "date": "2027-02-01"
+    },
+    {
+      "key": "google/14",
+      "event": "forced-major-upgrade",
+      "date": "2030-02-01"
+    },
+    {
+      "key": "google/13",
+      "event": "standard-end",
+      "date": "2026-02-01"
+    },
+    {
+      "key": "google/13",
+      "event": "extended-billing",
+      "date": "2026-02-01"
+    },
+    {
+      "key": "google/13",
+      "event": "forced-major-upgrade",
+      "date": "2029-02-01"
+    },
+    {
+      "key": "google/12",
+      "event": "standard-end",
+      "date": "2025-02-01"
+    },
+    {
+      "key": "google/12",
+      "event": "extended-billing",
+      "date": "2025-05-01"
+    },
+    {
+      "key": "google/12",
+      "event": "forced-major-upgrade",
+      "date": "2028-02-01"
+    },
+    {
+      "key": "google/11",
+      "event": "standard-end",
+      "date": "2025-02-01"
+    },
+    {
+      "key": "google/11",
+      "event": "extended-billing",
+      "date": "2025-05-01"
+    },
+    {
+      "key": "google/11",
+      "event": "forced-major-upgrade",
+      "date": "2028-02-01"
+    },
+    {
+      "key": "google/10",
+      "event": "standard-end",
+      "date": "2025-02-01"
+    },
+    {
+      "key": "google/10",
+      "event": "extended-billing",
+      "date": "2025-05-01"
+    },
+    {
+      "key": "google/10",
+      "event": "forced-major-upgrade",
+      "date": "2028-02-01"
+    },
+    {
+      "key": "google/9.6",
+      "event": "standard-end",
+      "date": "2025-02-01"
+    },
+    {
+      "key": "google/9.6",
+      "event": "extended-billing",
+      "date": "2025-05-01"
+    },
+    {
+      "key": "google/9.6",
+      "event": "forced-major-upgrade",
+      "date": "2028-02-01"
+    },
+    {
+      "key": "azure/11",
+      "event": "standard-end",
+      "date": "2026-07-31"
+    },
+    {
+      "key": "azure/11",
+      "event": "extended-billing",
+      "date": "2026-09-01"
+    },
+    {
+      "key": "azure/12",
+      "event": "standard-end",
+      "date": "2026-07-31"
+    },
+    {
+      "key": "azure/12",
+      "event": "extended-billing",
+      "date": "2026-09-01"
+    },
+    {
+      "key": "azure/13",
+      "event": "standard-end",
+      "date": "2026-07-31"
+    },
+    {
+      "key": "azure/13",
+      "event": "extended-billing",
+      "date": "2026-09-01"
+    },
+    {
+      "key": "azure/14",
+      "event": "standard-end",
+      "date": "2027-01-31"
+    },
+    {
+      "key": "azure/14",
+      "event": "extended-billing",
+      "date": "2027-02-01"
+    }
+  ],
+  "unresolved": [
+    {
+      "key": "aws/10",
+      "reason": "Vendor publishes no exact calendar day."
+    },
+    {
+      "key": "aws/10/extended",
+      "reason": "Vendor publishes no exact calendar day."
+    },
+    {
+      "key": "aws/9.6/extended",
+      "reason": "The provider publishes no date."
+    },
+    {
+      "key": "aws/16.16",
+      "reason": "No rule carries this version and date yet."
+    },
+    {
+      "key": "aws/15.20",
+      "reason": "No rule carries this version and date yet."
+    },
+    {
+      "key": "aws/13.23-rds.20260819",
+      "reason": "Vendor build suffix is outside this product's numeric VERS scheme."
+    },
+    {
+      "key": "aws/13.23-rds.20260514",
+      "reason": "Vendor build suffix is outside this product's numeric VERS scheme."
+    },
+    {
+      "key": "aws/13.23-rds.20260224",
+      "reason": "Vendor build suffix is outside this product's numeric VERS scheme."
+    },
+    {
+      "key": "aws/12.22-rds.20260820",
+      "reason": "Vendor build suffix is outside this product's numeric VERS scheme."
+    },
+    {
+      "key": "aws/12.22-rds.20260514",
+      "reason": "Vendor build suffix is outside this product's numeric VERS scheme."
+    },
+    {
+      "key": "aws/12.22-rds.20260224",
+      "reason": "Vendor build suffix is outside this product's numeric VERS scheme."
+    },
+    {
+      "key": "aws/12.22-rds.20251114",
+      "reason": "Vendor build suffix is outside this product's numeric VERS scheme."
+    },
+    {
+      "key": "aws/12.22-rds.20250814",
+      "reason": "Vendor build suffix is outside this product's numeric VERS scheme."
+    },
+    {
+      "key": "aws/12.22-rds.20250508",
+      "reason": "Vendor build suffix is outside this product's numeric VERS scheme."
+    },
+    {
+      "key": "aws/12.22-rds.20250220",
+      "reason": "Vendor build suffix is outside this product's numeric VERS scheme."
+    },
+    {
+      "key": "aws/11.22-rds.20260822",
+      "reason": "Vendor build suffix is outside this product's numeric VERS scheme."
+    },
+    {
+      "key": "aws/11.22-rds.20260514",
+      "reason": "Vendor build suffix is outside this product's numeric VERS scheme."
+    },
+    {
+      "key": "aws/11.22-rds.20260224",
+      "reason": "Vendor build suffix is outside this product's numeric VERS scheme."
+    },
+    {
+      "key": "aws/11.22-rds.20251114",
+      "reason": "Vendor build suffix is outside this product's numeric VERS scheme."
+    },
+    {
+      "key": "aws/11.22-rds.20250814",
+      "reason": "Vendor build suffix is outside this product's numeric VERS scheme."
+    },
+    {
+      "key": "aws/11.22-rds.20250508",
+      "reason": "Vendor build suffix is outside this product's numeric VERS scheme."
+    },
+    {
+      "key": "aws/11.22-rds.20250220",
+      "reason": "Vendor build suffix is outside this product's numeric VERS scheme."
+    },
+    {
+      "key": "google/19",
+      "reason": "Regional or preview row requires its own scope."
+    },
+    {
+      "key": "google/18",
+      "reason": "Vendor publishes no exact calendar day."
+    },
+    {
+      "key": "azure/19",
+      "reason": "Regional or preview row requires its own scope."
+    }
+  ],
+  "skippedScopes": [
+    {
+      "scope": "other engines",
+      "reason": "This pass starts with PostgreSQL, as the epic plans."
+    },
+    {
+      "scope": "Aurora and Azure single server",
+      "reason": "Separate deployment models; their terms are not merged."
+    },
+    {
+      "scope": "Cloud SQL minor versions",
+      "reason": "Cloud SQL publishes a target minor but no minor retirement date."
+    },
+    {
+      "scope": "Azure minor versions",
+      "reason": "Azure upgrades minors during maintenance and publishes no minor date."
+    },
+    {
+      "scope": "aws/15.20",
+      "reason": "A new rule would change a pinned canary verdict; it needs its own review."
+    },
+    {
+      "scope": "aws/16.16",
+      "reason": "A new rule would change a pinned canary verdict; it needs its own review."
+    }
+  ],
+  "freshness": {
+    "accessedAt": "2026-12-22",
+    "maxAgeDays": 90
+  },
+  "precision": {
+    "basis": "recorded provider table cells and policy sentences",
+    "ambiguousPromoted": 0
+  },
+  "replay": {
+    "identicalOnRepeat": true
+  }
+}

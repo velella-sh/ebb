@@ -687,6 +687,12 @@
       "ecosystem": true,
       "rules": true
     },
+    "./data/ecosystems/haskell": {
+      "data": true,
+      "default": true,
+      "ecosystem": true,
+      "rules": true
+    },
     "./data/ecosystems/helm-charts": {
       "data": true,
       "default": true,
@@ -799,6 +805,12 @@
       "rules": true
     },
     "./data/go": {
+      "data": true,
+      "default": true,
+      "ecosystem": true,
+      "rules": true
+    },
+    "./data/haskell": {
       "data": true,
       "default": true,
       "ecosystem": true,
@@ -1194,6 +1206,9 @@
       "default": true
     },
     "./registry/go.json": {
+      "default": true
+    },
+    "./registry/haskell.json": {
       "default": true
     },
     "./registry/helm-charts.json": {

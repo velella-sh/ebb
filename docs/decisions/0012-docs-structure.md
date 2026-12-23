@@ -85,6 +85,11 @@ templates intentionally repeat headings.
 - [/spec/ubuntu-esm-depth/](/spec/ubuntu-esm-depth/)
 - [/spec/lambda-consequences/](/spec/lambda-consequences/)
 - [/spec/alpine-branches/](/spec/alpine-branches/)
+- [/spec/managed-database-depth/](/spec/managed-database-depth/)
+- [/spec/hackage-deprecations/](/spec/hackage-deprecations/)
+- [/spec/hex-retirements/](/spec/hex-retirements/)
+- [/spec/serverless-lifecycle/](/spec/serverless-lifecycle/)
+- [/spec/managed-kubernetes-depth/](/spec/managed-kubernetes-depth/)
 | Original source | Disposition and destination |
 | --- | --- |
 | _templates/ai-model.md | Kept as a build template. |

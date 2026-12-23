@@ -124,6 +124,7 @@ test("the bundle lists every registry and the SHA map, and matches the published
       "registry/github-actions-shas.json",
       "registry/github-actions.json",
       "registry/go.json",
+      "registry/haskell.json",
       "registry/helm-charts.json",
       "registry/infrastructure.json",
       "registry/java.json",

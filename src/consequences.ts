@@ -138,12 +138,18 @@ export function summarizeConsequenceOperations(
         continue;
       }
       const insideUncertain = milestone.datePrecision !== "day" && asOf <= bounds.end;
-      const status: ConsequenceStatus = insideUncertain ? "uncertain" : eventStatus(milestone.event);
+      // A conditional charge or forced action depends on enrollment the caller has not proven.
+      const conditional =
+        milestone.projection === "conditional" &&
+        (milestone.event === "billing" || milestone.event === "forced-upgrade");
+      const status: ConsequenceStatus = insideUncertain || conditional ? "uncertain" : eventStatus(milestone.event);
       if (status === "uncertain") {
         if (statusRank.uncertain > statusRank[chosen]) {
           chosen = "uncertain";
           evidence = [milestone.id];
-          reason = `Boundary ${milestone.event} is uncertain within ${bounds.start}..${bounds.end} (${milestone.id}).`;
+          reason = insideUncertain
+            ? `Boundary ${milestone.event} is uncertain within ${bounds.start}..${bounds.end} (${milestone.id}).`
+            : `Conditional ${milestone.event} from ${boundaryLabel(milestone)} applies only if its conditions hold (${milestone.id}).`;
         } else if (chosen === "uncertain") {
           evidence.push(milestone.id);
         }
