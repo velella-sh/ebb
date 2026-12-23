@@ -3,7 +3,26 @@ import { versContains } from "../../src/vers.js";
 export type Verdict = "agree" | "disagree" | "unverified";
 export type Read = (url: string) => Promise<string>;
 type Flag = { version: string; successor?: string | undefined; flag: boolean; ended?: boolean };
-type NugetEntry = { version: string; deprecation?: { alternatePackage?: { id: string } } };
+type NugetEntry = {
+  version: string;
+  listed?: boolean;
+  deprecation?: { message?: string; alternatePackage?: { id: string } };
+};
+type PypiInfo = { summary?: string; description?: string; classifiers?: string[] };
+
+// NuGet has no successor field for "upgrade this package", so the publisher's message has to say it.
+function upgrade(rule: Rule, name: string, entries: NugetEntry[]): Verdict {
+  const target = rule.replacements?.find((r) => r.kind === "upgrade" && r.name === rule.replacement)?.vers;
+  const selected = entries.filter((e) => versContains(rule.vers, e.version.split("+")[0]!));
+  if (!target || !selected.length) return "unverified";
+  if (rule.event !== "deprecated" || selected.some((e) => !e.deprecation)) return "disagree";
+  const advice = new RegExp("\\b(?:upgrade|update|latest|most recent)\\b|" + name.replaceAll(".", "\\.") + " \\d", "i");
+  if (!selected.every((e) => advice.test(e.deprecation!.message ?? ""))) return "unverified";
+  const available = entries.some(
+    (e) => e.listed !== false && !e.deprecation && versContains(target, e.version.split("+")[0]!),
+  );
+  return available ? "agree" : "disagree";
+}
 
 function versions(rule: Rule, rows: Flag[]): Verdict {
   if (!rows.length) return "unverified";
@@ -102,8 +121,12 @@ export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | 
       if (status === "archived") return compare("vers:pypi/*", undefined, "end-of-life");
       if (status === "deprecated") return compare("vers:pypi/*");
       if (owner !== "pypi-inactive") return "unverified";
-      const metadata = await read("https://pypi.org/pypi/" + name + "/json");
-      return metadata.includes("Development Status :: 7 - Inactive") ? compare("vers:pypi/*") : "unverified";
+      const { info } = JSON.parse(await read("https://pypi.org/pypi/" + name + "/json")) as { info: PypiInfo };
+      // A metapackage can deprecate only the releases from one version onwards.
+      const from = info.description?.match(/Starting with v?(\d+(?:\.\d+)*), this package is deprecated/i)?.[1];
+      if (from) return compare("vers:pypi/>=" + from);
+      const inactive = info.classifiers?.includes("Development Status :: 7 - Inactive");
+      return inactive || /^\W*deprecated\b/i.test(info.summary ?? "") ? compare("vers:pypi/*") : "unverified";
     }
     case "dotnet-2": {
       // The package page lists only the newest 20 versions; the registration index lists all of them.
@@ -111,9 +134,11 @@ export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | 
       const hive = "https://api.nuget.org/v3/registration5-gz-semver2/" + encodeURIComponent(name.toLowerCase());
       const index = JSON.parse(await read(hive + "/index.json")) as { items: Page[] };
       const rows: Flag[] = [];
+      const entries: NugetEntry[] = [];
       for (const page of index.items) {
         const items = page.items ?? (JSON.parse(await read(page["@id"])) as Required<Page>).items;
         for (const { catalogEntry: entry } of items) {
+          entries.push(entry);
           const version = entry.version.split("+")[0]!;
           if (!versContains(rule.vers, version)) continue;
           // NuGet ids are case-insensitive.
@@ -122,8 +147,9 @@ export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | 
           rows.push({ version, flag: !!entry.deprecation, successor });
         }
       }
-      // A replacement the registry states but NuGet does not list cannot be checked here.
-      if (rule.replacement && rows.every((row) => !row.successor)) return "unverified";
+      if (rule.replacement && rows.every((row) => !row.successor))
+        // A replacement the registry states but NuGet does not list cannot be checked here.
+        return rule.replacement.toLowerCase() === name.toLowerCase() ? upgrade(rule, name, entries) : "unverified";
       return versions(rule, rows);
     }
     case "go-2": {

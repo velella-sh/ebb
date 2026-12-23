@@ -33,7 +33,7 @@ const fixtures = [
     "other",
   ],
   ["pypi-status", "pypi/demo", "pypi/*", '<meta name="pypi:project-status" content="archived">'],
-  ["pypi-inactive", "pypi/demo", "pypi/*", "Development Status :: 7 - Inactive"],
+  ["pypi-inactive", "pypi/demo", "pypi/*", '{"info":{"classifiers":["Development Status :: 7 - Inactive"]}}'],
   ["go-2", "golang/demo", "golang/>=v1.0.0|<=v1.0.1", "module Demo\nretract (\n\t[v1.0.0, v1.0.1] // broken\n)"],
   ["go-2", "golang/demo", "golang/v1.0.0", "module demo\nretract v1.0.0"],
   ["go-2", "golang/demo", "golang/v3.9.0%2Bincompatible", "module demo\nretract v3.9.0+incompatible"],
@@ -88,4 +88,49 @@ test("a no-longer-supported npm message confirms an end-of-life rule", async () 
   const page = (message: string) => `{"name":"demo","versions":{"1.0.0":{"deprecated":"${message}"}}}`;
   assert.equal(await verifyRegistry(rule, async () => page("This package is no longer supported.")), "agree");
   assert.equal(await verifyRegistry(rule, async () => page("Use other instead.")), "disagree");
+});
+
+test("pypi-inactive reads a summary notice and a deprecation from one version onwards", async () => {
+  const rule = {
+    purl: "pkg:pypi/demo",
+    vers: "vers:pypi/*",
+    event: "deprecated",
+    provenance: { importer: "pypi-inactive" },
+    sources: [{ url: "https://pypi.org/pypi/demo/json" }],
+  } as RegistryV2Rule;
+  const read = (info: object) => async () => JSON.stringify({ info });
+  assert.equal(await verifyRegistry(rule, read({ summary: "Deprecated: use other instead" })), "agree");
+  assert.equal(await verifyRegistry(rule, read({ summary: "Finds deprecated calls" })), "unverified");
+  const partial = read({ description: "Starting with v5.0.0, this package is deprecated." });
+  assert.equal(await verifyRegistry({ ...rule, vers: "vers:pypi/>=5.0.0" }, partial), "agree");
+  assert.equal(await verifyRegistry(rule, partial), "disagree");
+});
+
+test("dotnet-2 confirms an upgrade within one package only from the publisher's advice", async () => {
+  const rule = {
+    purl: "pkg:nuget/Demo",
+    vers: "vers:nuget/<2.0.0",
+    event: "deprecated",
+    replacement: "Demo",
+    replacements: [{ purl: "pkg:nuget/Demo", name: "Demo", kind: "upgrade", vers: "vers:nuget/2.0.0" }],
+    provenance: { importer: "dotnet-2" },
+    sources: [{ url: "https://api.nuget.org/v3/registration5-gz-semver2/demo/index.json" }],
+  } as RegistryV2Rule;
+  const read =
+    (message: string, newer: object = {}) =>
+    async () =>
+      JSON.stringify({
+        items: [
+          {
+            items: [
+              { catalogEntry: { version: "1.0.0", deprecation: { message } } },
+              { catalogEntry: { version: "2.0.0", ...newer } },
+            ],
+          },
+        ],
+      });
+  assert.equal(await verifyRegistry(rule, read("Please upgrade to the latest version.")), "agree");
+  assert.equal(await verifyRegistry(rule, read("Has a critical bug.")), "unverified");
+  assert.equal(await verifyRegistry(rule, read("Update now.", { deprecation: {} })), "disagree");
+  assert.equal(await verifyRegistry(rule, read("Update now.", { listed: false })), "disagree");
 });
