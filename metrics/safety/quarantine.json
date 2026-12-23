@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": null,
+  "commit": null,
+  "version": 1,
+  "lastRun": 51331474529,
+  "events": [
+    {
+      "at": "2026-12-23T16:04:37.480Z",
+      "run": "51331474529",
+      "event": "held",
+      "hash": "b4cac3f4c0a0d0e52a02793fa684abb4032d209a14e3416f9262176d32d0af53",
+      "reasons": [
+        "publisher spike: helm-chart/bitnami",
+        "publisher spike: helm-chart/grafana"
+      ]
+    }
+  ],
+  "pending": {
+    "hash": "b4cac3f4c0a0d0e52a02793fa684abb4032d209a14e3416f9262176d32d0af53",
+    "confirmed": false
+  }
+}
