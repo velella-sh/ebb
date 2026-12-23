@@ -132,6 +132,7 @@
       "check": true,
       "checkAll": true,
       "createEbb": true,
+      "decisionDiff": true,
       "optimizeSupport": true,
       "preload": true,
       "recent": true,
@@ -934,6 +935,10 @@
       "ecosystem": true,
       "rules": true
     },
+    "./decision-diff": {
+      "decisionDiff": true,
+      "formatDecisionDiffText": true
+    },
     "./diff": {
       "DATA_DIFF_SCHEMA_VERSION": true,
       "DiffError": true,
@@ -1020,6 +1025,7 @@
       "check": true,
       "checkAll": true,
       "createEbb": true,
+      "decisionDiff": true,
       "optimizeSupport": true,
       "preload": true,
       "recent": true,

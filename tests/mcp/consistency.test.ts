@@ -12,8 +12,8 @@ const definitions = await server.handleMessage({ jsonrpc: "2.0", id: 1, method: 
 const tools = (definitions?.result as { tools: McpToolDefinition[] }).tools;
 const ajv = new Ajv2020({ strict: false, validateFormats: false });
 
-test("all eleven MCP tools use the same structured result context", async () => {
-  assert.equal(tools.length, 11);
+test("all twelve MCP tools use the same structured result context", async () => {
+  assert.equal(tools.length, 12);
   for (const { name, outputSchema } of tools) {
     const task = tasks.find(({ expectTool }) => expectTool === name);
     assert.ok(task);

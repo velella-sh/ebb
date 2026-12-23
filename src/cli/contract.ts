@@ -90,6 +90,10 @@ export const commands: Readonly<Record<string, Command>> = {
     json: "cli-output.v1#/$defs/update",
   },
   diff: { load: async () => (await import("./commands/diff.js")).runDiff, json: "cli-output.v1#/$defs/diff" },
+  "decision-diff": {
+    load: async () => (await import("./commands/decision-diff.js")).runDecisionDiff,
+    json: "decision-diff.v1",
+  },
   "data-status": {
     load: async () => (await import("./commands/data-status.js")).runDataStatus,
     aliases: ["status", "freshness"],

@@ -114,7 +114,8 @@ export async function checkProducer(document: unknown, asOf: string): Promise<st
     format === "ebb.kubernetes-compatibility.v1" ||
     format === "ebb.gpu-compatibility.v1" ||
     format === "ebb.support-optimizer.v1" ||
-    format === "ebb.upgrade-paths.v1"
+    format === "ebb.upgrade-paths.v1" ||
+    format === "ebb.decision-diff.v1"
   ) {
     const {
       validateCompatibility,
@@ -129,6 +130,7 @@ export async function checkProducer(document: unknown, asOf: string): Promise<st
       validateGpuCompatibility,
       validateSupportOptimizer,
       validateUpgradePaths,
+      validateDecisionDiff,
     } = await standaloneValidators();
     const validate =
       format === "ebb.compat.v1"
@@ -153,7 +155,9 @@ export async function checkProducer(document: unknown, asOf: string): Promise<st
                           ? validateGpuCompatibility
                           : format === "ebb.support-optimizer.v1"
                             ? validateSupportOptimizer
-                            : validateUpgradePaths;
+                            : format === "ebb.upgrade-paths.v1"
+                              ? validateUpgradePaths
+                              : validateDecisionDiff;
     if (validate(document)) return [];
     const id =
       format === "ebb.compat.v1"

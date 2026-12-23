@@ -125,6 +125,18 @@ export {
   type UpgradePathsResult,
   upgradePaths,
 } from "./upgrade-paths.js";
+export {
+  type DecisionDiffDocument,
+  type DecisionDiffEffect,
+  type DecisionDiffEvaluation,
+  type DecisionDiffOptions,
+  type DecisionDiffReason,
+  type DecisionDiffResult,
+  type DecisionDiffRuleChanges,
+  type DecisionDiffSnapshot,
+  type DecisionDiffSnapshotIdentity,
+  decisionDiff,
+} from "./decision-diff.js";
 
 export type {
   ConsequenceEvent,
@@ -155,6 +167,7 @@ export {
 export type { EbbErrorCode } from "./errors.js";
 export type { RuleConfidence } from "./confidence.js";
 export type { LifecycleEvent, RegistryV2Rule, Provenance, ProvenanceMethod } from "./registry.js";
+export type { RuleFieldChange } from "./diff.js";
 export type { DataSourceOptions } from "./data-source.js";
 export type { DataBundle } from "./data-bundle.js";
 export { replacementFor, replacementsFor, type ReplacementDetails, type NoSuccessor } from "./replacement.js";

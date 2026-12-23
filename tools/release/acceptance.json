@@ -472,6 +472,11 @@
       "key": "maven-relocations-6",
       "epic": 2634,
       "run": ["node", "--test", "dist/tests/packed-maven-relocations.test.js"]
+    },
+    {
+      "key": "decision-diff-8",
+      "epic": 2639,
+      "run": ["node", "--test", "dist/tests/packed-decision-diff.test.js"]
     }
   ]
 }

@@ -5,6 +5,6 @@ import { readSnapshot } from "../../tools/contracts/snapshots.js";
 
 test("MCP registrations match the committed contract", async () => {
   const contract = await mcpContract();
-  assert.equal(Object.keys(contract.tools).length, 11);
+  assert.equal(Object.keys(contract.tools).length, 12);
   assert.deepEqual(contract, readSnapshot("mcp"), "Run npm run contracts to regenerate snapshots");
 });

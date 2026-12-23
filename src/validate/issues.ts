@@ -34,6 +34,7 @@ export async function standaloneValidators() {
     validateGpuCompatibility: SchemaValidator;
     validateSupportOptimizer: SchemaValidator;
     validateUpgradePaths: SchemaValidator;
+    validateDecisionDiff: SchemaValidator;
   };
 }
 

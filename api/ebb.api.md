@@ -191,6 +191,111 @@ export interface DataSourceOptions {
     verifySignature?: (bytes: Uint8Array, signatureJson: string) => VerifiedSigner;
 }
 
+// @public
+export function decisionDiff(options: DecisionDiffOptions): DecisionDiffResult;
+
+// @public
+export interface DecisionDiffDocument {
+    readonly ecosystem: string;
+    readonly rules: readonly RegistryV2Rule[];
+    readonly schemaVersion: "ebb.registry.v2";
+    // Warning: (ae-forgotten-export) The symbol "SupportContextData" needs to be exported by the entry point index.d.ts
+    readonly supportContext?: SupportContextData;
+}
+
+// @public
+export type DecisionDiffEffect = "time-only" | "data-only" | "combined" | "unchanged" | "indeterminate";
+
+// @public
+export interface DecisionDiffEvaluation {
+    readonly coverage: "covered" | "none";
+    readonly date: string;
+    readonly deadline: string | null;
+    readonly layers?: readonly {
+        readonly layer: SupportContextLayer;
+        readonly status: SupportContextStatus;
+    }[];
+    readonly outcome: string;
+    readonly precision: "day" | "month" | null;
+    readonly ruleIds: readonly string[];
+    readonly snapshot: "from" | "to";
+    readonly sources: readonly {
+        readonly url: string;
+        readonly title: string;
+    }[];
+}
+
+// @public
+export interface DecisionDiffOptions {
+    readonly cacheDirectory?: string;
+    readonly context?: SupportContext;
+    readonly from: string;
+    readonly purl: string;
+    readonly snapshots: {
+        readonly from: DecisionDiffSnapshot;
+        readonly to: DecisionDiffSnapshot;
+    };
+    readonly to: string;
+    readonly version?: string;
+}
+
+// @public
+export type DecisionDiffReason = "time-changes-decision" | "data-changes-decision" | "interaction" | "endpoints-agree" | "evidence-added" | "evidence-removed" | "evidence-revised-only" | "missing-coverage";
+
+// @public
+export interface DecisionDiffResult {
+    readonly effect: DecisionDiffEffect;
+    readonly engine: {
+        readonly version: string;
+    };
+    readonly evaluations: {
+        readonly fromDateFromData: DecisionDiffEvaluation;
+        readonly toDateFromData: DecisionDiffEvaluation;
+        readonly fromDateToData: DecisionDiffEvaluation;
+        readonly toDateToData: DecisionDiffEvaluation;
+    };
+    readonly explanation: string;
+    readonly interaction: boolean;
+    readonly query: {
+        readonly purl: string;
+        readonly version: string;
+        readonly from: string;
+        readonly to: string;
+        readonly context?: NormalizedSupportContext;
+    };
+    readonly reasons: readonly DecisionDiffReason[];
+    readonly ruleChanges: DecisionDiffRuleChanges;
+    readonly schemaVersion: "ebb.decision-diff.v1";
+    readonly snapshots: {
+        readonly from: DecisionDiffSnapshotIdentity;
+        readonly to: DecisionDiffSnapshotIdentity;
+    };
+}
+
+// @public
+export interface DecisionDiffRuleChanges {
+    readonly added: readonly string[];
+    readonly changed: readonly {
+        readonly id: string;
+        readonly changes: readonly RuleFieldChange[];
+    }[];
+    readonly removed: readonly string[];
+    readonly renamed: readonly {
+        readonly from: string;
+        readonly to: string;
+    }[];
+}
+
+// @public
+export type DecisionDiffSnapshot = string | DecisionDiffDocument;
+
+// @public
+export interface DecisionDiffSnapshotIdentity {
+    readonly contentDigest: string | null;
+    readonly verification: "bundled" | "signed" | "caller-supplied";
+    readonly version: string | null;
+}
+
 // Warning: (ae-forgotten-export) The symbol "EBB_ERROR_CODES" needs to be exported by the entry point index.d.ts
 //
 // @public
@@ -511,6 +616,15 @@ export type RuleConfidence = "confirmed" | "likely" | "tentative";
 
 // @public
 export type RuleEvent = LifecycleEvent;
+
+// @public
+export interface RuleFieldChange {
+    readonly description?: string | undefined;
+    readonly field: string;
+    readonly from: unknown;
+    readonly shiftDays?: number | undefined;
+    readonly to: unknown;
+}
 
 // @public
 export function rulesFor(purl: string, options?: RulesForOptions): Rule[];

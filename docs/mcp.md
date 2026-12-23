@@ -142,6 +142,7 @@ The server provides these tools over JSON-RPC 2.0:
 | `check` | Call before installing or upgrading a specific version. Pass a versioned PURL or supply version separately. Matches include sources and available migration guidance. Unknown coverage does not establish support. |
 | `check_all` | Call to audit multiple versions. Supply versioned PURLs or objects with purl and version. Results preserve input order, including individual errors. |
 | `check_install` | Call before running an install command. Checks packages parsed from npm, pnpm, yarn, bun, pip, cargo or go commands without executing them or resolving dependencies. |
+| `decision_diff` | Call to explain why a lifecycle verdict differs: elapsed time, revised evidence, or both. Evaluates one version on two days against two local snapshots, offline. |
 | `diff` | Call to compare lifecycle datasets. Reports added, changed, renamed and removed rules. Text defaults to Markdown. Use format json for JSON text. |
 | `pick_version` | Call before choosing a runtime or a major version. Compare known release lines, sources and coverage gaps. A recommendation may be absent. |
 | `predict_eol` | Call for a planning estimate when no end date has been announced. Returns a range with confidence and sources, or null if no estimate applies. |
@@ -261,6 +262,35 @@ Call before running an install command. Checks packages parsed from npm, pnpm, y
     "summary": { "total": 2, "byStatus": { "deprecated": 1, "ok": 1 } },
     "results": []
   }
+  ```
+
+### `decision_diff`
+Call to explain why a lifecycle verdict differs: elapsed time, revised evidence, or both. Evaluates one version on two days against two local snapshots, offline.
+
+- **Parameters**:
+  - `purl` *(string, required)*: Package URL or product name.
+  - `version` *(string, optional)*: Exact version, unless embedded in the PURL.
+  - `from`, `to` *(string, required)*: The two days (YYYY-MM-DD).
+  - `fromData`, `toData` *(string, required)*: `bundled`, a cached data version, or an `ebb.registry.v2` JSON file.
+  - `context` *(object, optional)*: Support context, as for `check()`.
+  - `format` *(string, optional)*: `text` (default) or `json`.
+- **Example call**:
+  ```json
+  {
+    "name": "decision_diff",
+    "arguments": {
+      "purl": "pkg:npm/request",
+      "version": "2.88.2",
+      "from": "2026-06-01",
+      "to": "2026-07-01",
+      "fromData": "bundled",
+      "toData": "bundled"
+    }
+  }
+  ```
+- **Example answer (abridged)**:
+  ```json
+  { "effect": "unchanged", "interaction": false, "reasons": [] }
   ```
 
 ### `diff`

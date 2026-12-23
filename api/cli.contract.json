@@ -95,6 +95,14 @@
       "json": "cli-output.v1#/$defs/data-status",
       "parser": "main"
     },
+    "decision-diff": {
+      "exitCodes": [
+        0,
+        2
+      ],
+      "json": "decision-diff.v1",
+      "parser": "main"
+    },
     "diff": {
       "exitCodes": [
         0,
@@ -386,6 +394,9 @@
     "from": {
       "type": "string"
     },
+    "from-data": {
+      "type": "string"
+    },
     "help": {
       "default": false,
       "short": "h",
@@ -452,6 +463,12 @@
       "type": "string"
     },
     "since": {
+      "type": "string"
+    },
+    "to": {
+      "type": "string"
+    },
+    "to-data": {
       "type": "string"
     },
     "version": {

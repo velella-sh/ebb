@@ -94,8 +94,8 @@ $ npm run eval\:agents
 
 Select the `mcp-tools` suite in the manual workflow on the default branch. The
 workflow requires the owner opt-in, exact CLI and model versions, both provider
-credentials in the `mcp-agent-evals` environment, and approval for 330 task
-attempts. It runs 55 prompts three times per agent and stores the sanitized MCP
+credentials in the `mcp-agent-evals` environment, and approval for 360 task
+attempts. It runs 60 prompts three times per agent and stores the sanitized MCP
 calls with each task score. The artifact includes observed token counts.
 
 Review the candidate results before replacing the tracked `results.json`.

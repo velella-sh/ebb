@@ -28,6 +28,7 @@ import {
   createEbb,
   optimizeSupport,
   upgradePaths,
+  decisionDiff,
   preload,
   recent,
   replacementFor,
@@ -41,6 +42,7 @@ test("root entry exports only the public functions at runtime", () => {
     "check",
     "checkAll",
     "createEbb",
+    "decisionDiff",
     "optimizeSupport",
     "preload",
     "recent",
@@ -125,6 +127,7 @@ test("root exports evaluate components and expose the public types", () => {
   assert.equal(optimized.best?.guaranteedDays, 812);
   assert.equal(typeof preload, "function");
   assert.equal(typeof upgradePaths, "function");
+  assert.equal(typeof decisionDiff, "function");
   assert.equal(typeof recent, "function");
 
   // Compile-time assertions that result alias types stay identical to check aliases.

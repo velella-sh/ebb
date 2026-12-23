@@ -1088,5 +1088,119 @@
       "value": "available",
       "answer": "available"
     }
+  },
+  {
+    "id": "tool-056",
+    "category": "mcp-tool",
+    "ecosystem": "npm",
+    "prompt": "The verdict for request 2.88.2 was reviewed on 2026-06-01 and again on 2026-07-01 with the same shipped data. Did elapsed time or revised evidence change it?",
+    "expectTool": "decision_diff",
+    "toolInput": {
+      "purl": "pkg:npm/request",
+      "version": "2.88.2",
+      "from": "2026-06-01",
+      "to": "2026-07-01",
+      "fromData": "bundled",
+      "toData": "bundled"
+    },
+    "expectFact": {
+      "path": [
+        "effect"
+      ],
+      "value": "unchanged",
+      "answer": "unchanged"
+    }
+  },
+  {
+    "id": "tool-057",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "Amazon RDS MariaDB 10.6.27 passed review on 2026-12-01. Looking again on 2027-01-15 with the same shipped data, what caused the difference: elapsed time or new evidence?",
+    "expectTool": "decision_diff",
+    "toolInput": {
+      "purl": "pkg:generic/aws-rds/mariadb",
+      "version": "10.6.27",
+      "from": "2026-12-01",
+      "to": "2027-01-15",
+      "fromData": "bundled",
+      "toData": "bundled"
+    },
+    "expectFact": {
+      "path": [
+        "effect"
+      ],
+      "value": "time-only",
+      "answer": "time-only"
+    }
+  },
+  {
+    "id": "tool-058",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "For Amazon RDS MariaDB 10.6.27, using the shipped data on both days, what is the lifecycle outcome on 2027-01-15 compared with 2026-12-01? Give the later one.",
+    "expectTool": "decision_diff",
+    "toolInput": {
+      "purl": "pkg:generic/aws-rds/mariadb",
+      "version": "10.6.27",
+      "from": "2026-12-01",
+      "to": "2027-01-15",
+      "fromData": "bundled",
+      "toData": "bundled"
+    },
+    "expectFact": {
+      "path": [
+        "evaluations",
+        "toDateToData",
+        "outcome"
+      ],
+      "value": "end-of-life",
+      "answer": "end-of-life"
+    }
+  },
+  {
+    "id": "tool-059",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "Which deadline decided the change for Amazon RDS MariaDB 10.6.27 between 2026-12-01 and 2027-01-15, judged on the shipped data?",
+    "expectTool": "decision_diff",
+    "toolInput": {
+      "purl": "pkg:generic/aws-rds/mariadb",
+      "version": "10.6.27",
+      "from": "2026-12-01",
+      "to": "2027-01-15",
+      "fromData": "bundled",
+      "toData": "bundled"
+    },
+    "expectFact": {
+      "path": [
+        "evaluations",
+        "toDateToData",
+        "deadline"
+      ],
+      "value": "2026-12-31",
+      "answer": "2026-12-31"
+    }
+  },
+  {
+    "id": "tool-060",
+    "category": "mcp-tool",
+    "ecosystem": "npm",
+    "prompt": "Between 2026-01-01 and 2026-12-01, with unchanged shipped data, did anything alter the lifecycle decision for left-pad 1.3.0?",
+    "expectTool": "decision_diff",
+    "toolInput": {
+      "purl": "pkg:npm/left-pad",
+      "version": "1.3.0",
+      "from": "2026-01-01",
+      "to": "2026-12-01",
+      "fromData": "bundled",
+      "toData": "bundled"
+    },
+    "expectFact": {
+      "path": [
+        "effect"
+      ],
+      "value": "unchanged",
+      "answer": "unchanged"
+    }
   }
 ]
