@@ -46,7 +46,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
         with:
-          node-version: "22"
+          node-version: "24"
           cache: npm
       - run: npm run build
       - name: Check internal links and historical routes

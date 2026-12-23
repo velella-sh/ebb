@@ -32,7 +32,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          name: e2e-package-22
+          name: e2e-package-24
 
       - name: Validate Prometheus alerts with promtool
         run: |

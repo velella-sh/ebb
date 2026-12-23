@@ -32,7 +32,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "22"
+          node-version: "24"
       - name: Build an exact-version tarball and install it in a clean project
         working-directory: action-source
         run: |
@@ -80,7 +80,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "22"
+          node-version: "24"
       - uses: velella-sh/ebb/validate@3eb47461c19755e87830ccb2c60f421c52004f10 # v0.2.6
         with:
           path: project/lifecycle.json
