@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-23",
+  "commit": "272173bc28eb6bb14e46e477e5d1da52d218cf08",
+  "issue": "https://github.com/velella-sh/ebb/issues/2903",
+  "epic": 2637,
+  "key": "apple-submission-rules-7",
+  "run": "https://github.com/velella-sh/ebb/actions/runs/51464994630",
+  "version": "0.3.0",
+  "artifactDigests": {
+    "tarball": "831f76d582d3e9503722d3971d202db7026b73c296584de4ad9f070b6ceada1a",
+    "registry": "10b34b5c77ce51518e7fdbff3aed01d5778157c89bb0db74db2bee8518f65671"
+  },
+  "data": {
+    "version": "0.3.0",
+    "source": "bundled",
+    "note": "data-v2026.12.19 predates these rules and does not contain them. ebb update on 0.3.0 keeps the bundled data."
+  },
+  "timeline": {
+    "purl": "pkg:generic/tvos-sdk@18.0.0",
+    "asOf": "2026-12-23",
+    "blocked": ["create", "update"],
+    "installedAppOperations": []
+  },
+  "result": "pass"
+}

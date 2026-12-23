@@ -31,5 +31,34 @@
     },
     "bytesPerRule": 3124,
     "smallestProjectionOverCap": true
+  },
+  "publishedScale": {
+    "issue": "https://github.com/velella-sh/ebb/issues/2378",
+    "measuredAt": "2026-12-23",
+    "release": "v0.2.5",
+    "asset": "ebb-conformance-0.2.5.tar.gz",
+    "sha256": "f2f63357916263454b70fc9636244eef47a67e826c26b2a964767517682e4844",
+    "signature": "Verified with cosign verify-blob in the run",
+    "run": "https://github.com/velella-sh/ebb/actions/runs/51464994630",
+    "rules": 100000,
+    "vectors": 1000,
+    "bytes": 305983398,
+    "note": "Reader commits on main. The published 0.1.1 releases keep the 16 MiB cap recorded above.",
+    "readers": {
+      "ebb-go": {
+        "commit": "c7afbda866145724622d934338386840f477c051",
+        "runtime": "go1.26.12 linux/amd64",
+        "loadSeconds": 11.127,
+        "querySeconds": 0.0034,
+        "result": "pass"
+      },
+      "ebb-python": {
+        "commit": "a33d177061e1c36da378b6c703c4f2ed296f26eb",
+        "runtime": "CPython 3.11.18 linux/amd64",
+        "loadSeconds": 6.671,
+        "querySeconds": 0.047,
+        "result": "pass"
+      }
+    }
   }
 }
