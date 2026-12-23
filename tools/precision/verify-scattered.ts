@@ -307,6 +307,90 @@ export async function verifyDistro(rule: Rule, read: Read): Promise<Answer> {
   return verdict(end === rule.deadline && claimed.every(present));
 }
 
+// A past date is an end, a future one a schedule; the rule's event has to say the same.
+const eol = (rule: Rule) => (rule.deadline! <= rule.provenance.reviewedAt ? "end-of-life" : "scheduled-end-of-life");
+const claims = (rule: Rule, event: string, found: string | undefined): Answer =>
+  found ? verdict(rule.event === event && rule.deadline === found) : undefined;
+
+/** Microsoft writes lifecycle instants in UTC; the calendar day meant is the Pacific one. */
+function pacific(text: string | undefined) {
+  const at = Date.parse(text + " UTC");
+  if (!Number.isNaN(at)) return new Date(at - 8 * 3_600_000).toISOString().slice(0, 10);
+}
+
+export function inspectAlma(rule: Rule, body: string): Answer {
+  const release = line(rule);
+  if (!release || !rule.deadline) return;
+  const text = body.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const found = text.match(
+    new RegExp(
+      `Version ${release} will have active support until (\\d{1,2} \\w+ \\d{4}), and security support until (\\d{1,2} \\w+ \\d{4})`,
+    ),
+  );
+  const active = rule.event === "end-of-active-support";
+  return claims(rule, active ? rule.event : eol(rule), found ? day(found[active ? 1 : 2]!) : undefined);
+}
+
+function inspectRocky(rule: Rule, body: string): Answer {
+  const release = line(rule);
+  if (!release || !rule.deadline) return;
+  const active = rule.event === "end-of-active-support";
+  const cell = column(
+    body,
+    active ? /^Active Support Ends$/ : /^End of Life$/,
+    (cells) => cells[0] === "Rocky Linux " + release,
+  );
+  return claims(rule, active ? rule.event : eol(rule), cell === undefined ? undefined : only(cell));
+}
+
+function inspectFedora(rule: Rule, body: string): Answer {
+  const release = line(rule);
+  if (!release || !rule.deadline) return;
+  const data = JSON.parse(body) as { version?: string; eol?: string };
+  return claims(rule, eol(rule), data.version === release ? (data.eol ?? undefined) : undefined);
+}
+
+function inspectWindowsServer(rule: Rule, body: string): Answer {
+  const year = rule.vers.match(/^vers:intdot\/(\d{4})$/)?.[1];
+  const phase = { "end-of-active-support": "Mainstream", "end-of-extended-support": "Extended" }[
+    rule.event as "end-of-active-support"
+  ];
+  if (!year || !phase || !rule.deadline) return;
+  const cell = column(body, new RegExp(`^${phase} End Date$`), (cells) => cells[0] === "Windows Server " + year);
+  return claims(rule, rule.event, pacific(cell));
+}
+
+/** The lifecycle page lists versions by name; the release-health page says which build each name is. */
+export function inspectWindows(rule: Rule, lifecyclePage: string, releases: string): Answer {
+  const build = rule.vers.match(/^vers:intdot\/>=10\.0\.(\d+)\|<10\.0\.(\d+)$/);
+  if (!build || +build[2]! !== +build[1]! + 1 || !rule.deadline) return;
+  const version = releases.match(new RegExp(`Version (\\w+) \\(OS build ${build[1]}\\)`))?.[1];
+  if (!version) return;
+  const cell = column(lifecyclePage, /^End Date$/, (cells) => cells[0] === "Version " + version);
+  return claims(rule, eol(rule), pacific(cell));
+}
+
+async function verifyOs(rule: Rule, read: Read): Promise<Answer> {
+  const url = rule.sources[0]!.url;
+  const name = rule.purl.replace("pkg:generic/", "");
+  if (name === "almalinux" && url === "https://wiki.almalinux.org/release-notes/")
+    return inspectAlma(rule, await read(url));
+  if (name === "rocky-linux" && url === "https://docs.rockylinux.org/releases/")
+    return inspectRocky(rule, await read(url));
+  if (name === "fedora" && url === "https://bodhi.fedoraproject.org/releases/F" + line(rule))
+    return inspectFedora(rule, await read(url));
+  const learn = "https://learn.microsoft.com/en-us/";
+  if (name === "windows-server" && url.startsWith(learn + "lifecycle/products/windows-server-"))
+    return inspectWindowsServer(rule, await read(url));
+  const desktop = name.match(/^windows-(1[01])-(home-pro|enterprise-education)$/);
+  if (!desktop) return;
+  const edition = desktop[2] === "home-pro" ? "home-and-pro" : "enterprise-and-education";
+  if (url !== `${learn}lifecycle/products/windows-${desktop[1]}-${edition}`) return;
+  const health =
+    learn + "windows/release-health/" + (desktop[1] === "11" ? "windows11-release-information" : "release-information");
+  return inspectWindows(rule, await read(url), await read(health));
+}
+
 const cache = new WeakMap<Read, Map<string, Promise<string>>>();
 /** Undefined leaves the rule to the next verifier. */
 export async function verifyScattered(rule: Rule, read: Read): Promise<Answer> {
@@ -320,6 +404,9 @@ export async function verifyScattered(rule: Rule, read: Read): Promise<Answer> {
     return response;
   };
   if (/^pkg:(?:apk|deb|rpm)\//.test(rule.purl)) return verifyDistro(rule, cached);
+  // A vendor that cannot be read leaves the rule to the next verifier.
+  const os = await verifyOs(rule, cached).catch(() => undefined);
+  if (os) return os;
   const url = rule.sources[0]!.url;
   const check: Check | undefined = rule.purl.startsWith("pkg:github/godotengine/")
     ? url === "https://docs.godotengine.org/en/stable/about/release_policy.html"
