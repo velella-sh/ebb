@@ -131,3 +131,5 @@ The managed PostgreSQL depth cohort adds 24 Amazon RDS minor rules and condition
 With both the Hackage and managed PostgreSQL depth cohorts, generated site data measures 31,946,852 bytes, so `ebb.siteDataBudget` rises from 31,900,000 to 32,200,000 bytes, and the gzipped all-rules response measures 667,334 bytes against the 673,000-byte budget.
 
 With the Hex retirement and managed PostgreSQL depth cohorts merged, the combined Worker measures 664,844 gzip bytes, so its budget rises from 649 KiB to 652 KiB.
+
+The PostgreSQL 14 milestones and sources on the Azure and Cloud SQL rules bring the combined Worker to 668,240 gzip bytes, so its budget rises from 652 KiB to 655 KiB.

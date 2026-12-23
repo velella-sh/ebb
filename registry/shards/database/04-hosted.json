@@ -547,11 +547,7 @@
           "vers": "vers:semver/>=15.0.0|<16.0.0",
           "note": "Check the vendor's supported upgrade path and back up data before a major upgrade."
         }
-      ],
-      "singleSource": {
-        "reason": "second-source-unavailable",
-        "note": "Only the vendor's own support page documents this; no second independent official document was found."
-      }
+      ]
     },
     {
       "id": "database.cloud-sql-postgresql-14-extended-start",
