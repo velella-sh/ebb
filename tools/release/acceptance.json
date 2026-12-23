@@ -447,6 +447,11 @@
       "key": "managed-kubernetes-depth-6",
       "epic": 2629,
       "run": ["node", "--test", "dist/tests/packed-managed-kubernetes-depth.test.js"]
+    },
+    {
+      "key": "maven-relocations-6",
+      "epic": 2634,
+      "run": ["node", "--test", "dist/tests/packed-maven-relocations.test.js"]
     }
   ]
 }

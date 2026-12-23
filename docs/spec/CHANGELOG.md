@@ -11,6 +11,10 @@ The Lifecycle Format has no version numbers. Each entry records a change by its 
 
 The [Hackage deprecations contract](https://velella.sh/ebb/spec/hackage-deprecations/) adds `deprecated` rules for `pkg:hackage` packages with their declared successors. Existing payloads and readers are unchanged.
 
+## 2026-12-23 · Maven relocations
+
+The [Maven relocations contract](https://velella.sh/ebb/spec/maven-relocations/) adds `deprecated` rules for relocated `pkg:maven` artifacts and the optional `relocation` path on the items `replacementsFor` returns. Existing readers are unchanged.
+
 ## 2026-12-23 · Hex release retirements
 
 The [Hex release retirements contract](https://velella.sh/ebb/spec/hex-retirements/) adds upstream support context claims for retired Hex releases, and the optional `withdrawnOn` claim field for a claim the publisher took back. A query without `asOf` ignores a withdrawn claim. Existing claims and payloads are unchanged.

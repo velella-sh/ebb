@@ -70,6 +70,7 @@ The Lifecycle Format has no version number. Producers and consumers MUST NOT ide
 | [Alpine branches and repositories](https://velella.sh/ebb/spec/alpine-branches/) | Support context by Alpine branch, repository, architecture and package revision for a fixed cohort |
 | [Hackage deprecations](https://velella.sh/ebb/spec/hackage-deprecations/) | Deprecated Hackage packages and their declared successors, apart from preferred versions |
 | [Hex release retirements](https://velella.sh/ebb/spec/hex-retirements/) | Retired and reinstated Hex releases for a fixed package cohort, as upstream support context |
+| [Maven relocations](https://velella.sh/ebb/spec/maven-relocations/) | Coordinate changes published in Maven POMs and the relocation path `replacementsFor` follows |
 
 See the [changelog](https://velella.sh/ebb/spec/changelog/) and [declaration publication issue](https://github.com/velella-sh/ebb/issues/959).
 

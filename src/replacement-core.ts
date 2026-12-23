@@ -3,9 +3,10 @@
  */
 
 import { check, resolveCandidateRules, type CheckMatch } from "./check-core.js";
-import type { ReplacementItem } from "./domain.js";
-import { normalizePurl, parsePurl } from "./purl.js";
+import type { RelocatedReplacement, ReplacementItem } from "./domain.js";
+import { formatPurl, normalizePurl, parsePurl } from "./purl.js";
 import type { RegistryV2Rule } from "./registry.js";
+import { followRelocations, type RelocationStep } from "./relocation.js";
 
 const NPM_PACKAGE_PATTERN = /^(?:@[a-z0-9-~][a-z0-9._~-]*\/)?[a-z0-9-~][a-z0-9._~-]*(?:@[A-Za-z0-9._+-]+)?$/;
 const PYPI_PACKAGE_PATTERN = /^(?=.*[a-z])[A-Za-z0-9][A-Za-z0-9._-]*$/;
@@ -127,12 +128,31 @@ function structuredCandidates(matches: readonly CheckMatch[]): ReplacementItem[]
   return [...(matches.find((entry) => entry.replacements?.length)?.replacements ?? [])];
 }
 
+/** The relocation rule that wins for a version, read as one hop. */
+function relocationStep(purl: string, version: string): RelocationStep | "missing-pom" | undefined {
+  const match = check(purl, version).matches.find((entry) => entry.replacements?.length);
+  if (!match?.ruleId.startsWith("java.maven.") || !match.ruleId.endsWith(".relocated")) return undefined;
+  const item = match.replacements![0]!;
+  const pom = match.sources.find(({ url }) => url.endsWith(".pom"))?.url;
+  if (!pom) return "missing-pom";
+  // A target range is only recorded when the POM pins another version; otherwise the version is kept.
+  return { item, pom, version: /^vers:maven\/([^|<>=!*]+)$/.exec(item.vers ?? "")?.[1] ?? version };
+}
+
 /**
  * Returns the structured replacement items named by the highest-precedence
  * matching lifecycle rule for `purl` at `version`, or an empty array when no matching
  * rule provides structured replacements.
+ * A Maven relocation is followed to its last evidenced target, which carries the path in `relocation`.
  * Delegates rule resolution, ordering, and version matching to {@link check}.
  */
-export function replacementsFor(purl: string, version: string): ReplacementItem[] {
-  return structuredCandidates(check(purl, version).matches);
+export function replacementsFor(purl: string, version: string): RelocatedReplacement[] {
+  const items = structuredCandidates(check(purl, version).matches);
+  if (!items.length || !purl.startsWith("pkg:maven/")) return items;
+  const { qualifiers, version: _queried, ...query } = parsePurl(normalizePurl(purl));
+  const { item, path } = followRelocations({ purl: formatPurl(query), version }, relocationStep);
+  if (!item) return items;
+  // A relocation moves the whole POM, so the classifier and type of the query still apply to the target.
+  const target = qualifiers ? formatPurl({ ...parsePurl(item.purl), qualifiers }) : item.purl;
+  return [{ ...item, purl: target, relocation: path }];
 }

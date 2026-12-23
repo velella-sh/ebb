@@ -73,13 +73,19 @@ test("relocation rules name Maven coordinates and cite the artifact's own POM", 
       "pkg:maven/org.hibernate/hibernate-entitymanager",
       "pkg:maven/org.hibernate/hibernate-core",
       "pkg:maven/org.hibernate/hibernate-validator",
+      "pkg:maven/org.hibernate/hibernate-jpamodelgen",
+      "pkg:maven/org.hibernate.orm/hibernate-jpamodelgen",
+      "pkg:maven/org.hibernate/hibernate-infinispan",
+      "pkg:maven/org.apache.activemq/artemis-server",
+      "pkg:maven/org.apache.commons/commons-io",
     ],
   );
   for (const rule of relocations) {
     assert.equal(rule.event, "deprecated");
     assert.ok(rule.replacement, rule.id);
     assert.match(rule.sources[0]!.url, /^https:\/\/repo1\.maven\.org\/maven2\/.+\.pom$/, rule.id);
-    assert.ok(rule.vers.startsWith("vers:maven/>="), rule.id);
+    // A relocation read from one release claims that release alone.
+    assert.match(rule.vers, /^vers:maven\/(>=|\d)/, rule.id);
   }
   const mysql = relocations[0]!;
   assert.equal(versContains(mysql.vers, "8.0.33"), true);

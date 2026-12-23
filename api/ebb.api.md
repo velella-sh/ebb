@@ -403,6 +403,24 @@ export interface ReleaseLine {
 export type ReleaseLineStatus = "ended" | "ending" | "no-known-end";
 
 // @public
+export interface RelocatedReplacement extends ReplacementItem {
+    relocation?: RelocationPath;
+}
+
+// @public
+export interface RelocationHop {
+    from: string;
+    pom: string;
+    to: string;
+}
+
+// @public
+export interface RelocationPath {
+    hops: RelocationHop[];
+    stop: "resolved" | "cycle" | "missing-pom" | "depth-limit";
+}
+
+// @public
 export interface ReplacementDetails {
     noSuccessor?: NoSuccessor;
     replacement: string | null;
@@ -430,7 +448,7 @@ export interface ReplacementItem {
 export type ReplacementKind = "successor" | "alternative" | "upgrade";
 
 // @public
-export function replacementsFor(purl: string, version: string): ReplacementItem[];
+export function replacementsFor(purl: string, version: string): RelocatedReplacement[];
 
 // @public @deprecated
 export interface Result {

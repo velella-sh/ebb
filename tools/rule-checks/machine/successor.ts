@@ -185,11 +185,13 @@ function release(component: Component, captures: ReadonlyMap<string, Capture>, r
   if (component.type === "maven") {
     const group = component.namespace!;
     const { release, versions } = mavenInventory(capture.body, group, component.name);
+    // A relocation that pins a version is judged at that version, not at the newest one.
+    const inRange = versions.filter((version) => !range || versContains(range, version));
     const version =
-      release ??
+      (release && inRange.includes(release) ? release : undefined) ??
       latest(
         "maven",
-        versions.map((version) => ({ version })),
+        inRange.map((version) => ({ version })),
       )?.version;
     if (!version) throw new Error("No published Maven version");
     const pom = captures.get(pomUrl(group, component.name, version));
