@@ -102,14 +102,14 @@ The safety summary covers automatic registry changes during the previous seven d
 
 <!-- safety-results:start -->
 
-- Week ending: 2026-12-08
-- Auto-merged rules: 0
+- Week ending: 2026-12-23
+- Auto-merged rules: 5
 - Rollbacks: 0
-- Quarantines: 0
-- Importers switched off: 0
+- Quarantines: 110
+- Importers switched off: 48
 - Baseline agreements: 120
 - Baseline disagreements: 18
-- Current agreements: 120
+- Current agreements: 133
 - Current disagreements: 18
 
 <!-- safety-results:end -->
