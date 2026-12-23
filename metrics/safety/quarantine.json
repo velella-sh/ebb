@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": null,
+  "commit": null,
+  "version": 1,
+  "lastRun": 51331474529,
+  "events": [
+    {
+      "at": "2026-12-23T16:03:32.093Z",
+      "run": "51331474529",
+      "event": "held",
+      "hash": "db80511d01f8a090489ee3aadb71f874c50de61de8710e6c41af2400c0d4e5e0",
+      "reasons": [
+        "publisher spike: kubernetes/feature-gate"
+      ]
+    }
+  ],
+  "pending": {
+    "hash": "db80511d01f8a090489ee3aadb71f874c50de61de8710e6c41af2400c0d4e5e0",
+    "confirmed": false
+  }
+}
