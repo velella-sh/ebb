@@ -1,0 +1,348 @@
+{
+  "schemaVersion": "ebb.maven-relocations.selection.v1",
+  "selectionQuery": "Maven artifacts with a published relocation POM that the previous signed data has no rule for",
+  "cursor": {
+    "offset": 0,
+    "limit": 6,
+    "next": null
+  },
+  "capturedAt": "2026-12-23",
+  "artifacts": [
+    {
+      "coordinate": "org.hibernate:hibernate-jpamodelgen",
+      "from": "7.0.0.Beta4",
+      "to": "7.0.0.Final"
+    },
+    {
+      "coordinate": "org.hibernate.orm:hibernate-jpamodelgen",
+      "from": "7.0.0.Alpha1",
+      "to": "7.0.0.Final"
+    },
+    {
+      "coordinate": "org.hibernate:hibernate-infinispan",
+      "from": "5.6.15.Final",
+      "to": "5.6.15.Final"
+    },
+    {
+      "coordinate": "org.apache.activemq:artemis-server",
+      "from": "2.50.0",
+      "to": "2.58.0"
+    },
+    {
+      "coordinate": "org.apache.commons:commons-io",
+      "from": "1.3.2",
+      "to": "1.3.2"
+    },
+    {
+      "coordinate": "io.quarkus:quarkus-resteasy-reactive",
+      "from": "3.15.0",
+      "to": "3.15.0"
+    }
+  ],
+  "archives": {
+    "https://repo1.maven.org/maven2/org/hibernate/hibernate-jpamodelgen/7.0.0.Final/hibernate-jpamodelgen-7.0.0.Final.pom": "https://web.archive.org/web/20261223064532id_/https://repo1.maven.org/maven2/org/hibernate/hibernate-jpamodelgen/7.0.0.Final/hibernate-jpamodelgen-7.0.0.Final.pom",
+    "https://repo1.maven.org/maven2/org/hibernate/orm/hibernate-jpamodelgen/7.0.0.Final/hibernate-jpamodelgen-7.0.0.Final.pom": "https://web.archive.org/web/20261223070352id_/https://repo1.maven.org/maven2/org/hibernate/orm/hibernate-jpamodelgen/7.0.0.Final/hibernate-jpamodelgen-7.0.0.Final.pom",
+    "https://repo1.maven.org/maven2/org/hibernate/hibernate-infinispan/5.6.15.Final/hibernate-infinispan-5.6.15.Final.pom": "https://web.archive.org/web/20261223070409id_/https://repo1.maven.org/maven2/org/hibernate/hibernate-infinispan/5.6.15.Final/hibernate-infinispan-5.6.15.Final.pom",
+    "https://repo1.maven.org/maven2/org/apache/activemq/artemis-server/2.58.0/artemis-server-2.58.0.pom": "https://web.archive.org/web/20261223070419id_/https://repo1.maven.org/maven2/org/apache/activemq/artemis-server/2.58.0/artemis-server-2.58.0.pom",
+    "https://repo1.maven.org/maven2/org/apache/commons/commons-io/1.3.2/commons-io-1.3.2.pom": "https://web.archive.org/web/20230514170325id_/https://repo1.maven.org/maven2/org/apache/commons/commons-io/1.3.2/commons-io-1.3.2.pom"
+  },
+  "skippedScopes": [
+    {
+      "scope": "version-only relocations such as xml-apis:xml-apis",
+      "reason": "They name no other package."
+    },
+    {
+      "scope": "versions outside each artifact's from and to range",
+      "reason": "Their POMs were not read."
+    },
+    {
+      "scope": "artifacts outside the frozen cohort",
+      "reason": "Maven Central publishes no list of relocations."
+    }
+  ],
+  "inputs": [
+    {
+      "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-jpamodelgen/maven-metadata.xml",
+      "accessedAt": "2026-12-23",
+      "sha256": "0c3d38eac05d64ffb6f48d156a0eb12365f36cb6144c5ce06e18456e7b822a9d",
+      "pointer": "/metadata/versioning"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-jpamodelgen/7.0.0.Beta4/hibernate-jpamodelgen-7.0.0.Beta4.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "d0b6f742953f193b01bd67887edd74952fc956591079177176f828c785d61890",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-jpamodelgen/7.0.0.Beta5/hibernate-jpamodelgen-7.0.0.Beta5.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "f33ed138dad98b9d36114112fb5b705490a4cdbbce454ca916b1939c7c9f48d9",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-jpamodelgen/7.0.0.CR1/hibernate-jpamodelgen-7.0.0.CR1.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "6f09f71d0bc1f996b466c71ece2f4e784ec92b4130fc5eef47366b35a6461e6e",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-jpamodelgen/7.0.0.CR2/hibernate-jpamodelgen-7.0.0.CR2.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "076287011946e0a9684b73da2c6ee0d540935a345fdde0d5b00346d49b8453c8",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-jpamodelgen/7.0.0.Final/hibernate-jpamodelgen-7.0.0.Final.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "fe897ee49473b89b83df2ad296262b7e218a7753e20c419d9598c0ffd07bbcff",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/hibernate/orm/hibernate-processor/maven-metadata.xml",
+      "accessedAt": "2026-12-23",
+      "sha256": "eaa56579ff48c1b5a321a77d50dfdf506a6cd783a4508e405b43634a41a7248d",
+      "pointer": "/metadata/versioning"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/hibernate/orm/hibernate-processor/8.0.0.CR3/hibernate-processor-8.0.0.CR3.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "31e21a67230ac80d48e2ead55e42896d387ec47a335558d2ca671372cfc81a1a",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/hibernate/orm/hibernate-jpamodelgen/maven-metadata.xml",
+      "accessedAt": "2026-12-23",
+      "sha256": "4344ee87b9c34c43291431cf86d90054dddc7b7a58ba6f0843852dd92033cb85",
+      "pointer": "/metadata/versioning"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/hibernate/orm/hibernate-jpamodelgen/7.0.0.Alpha1/hibernate-jpamodelgen-7.0.0.Alpha1.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "1d46cdf629db58139a1e87d60e9fb9e2d0945c7bb6fd0c7d0858a59af708b74a",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/hibernate/orm/hibernate-jpamodelgen/7.0.0.Alpha2/hibernate-jpamodelgen-7.0.0.Alpha2.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "20872192b9ff87bef3e6a0d9aae06cd7fa646860e1d2dfb2b5c0b258ee58a936",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/hibernate/orm/hibernate-jpamodelgen/7.0.0.Alpha3/hibernate-jpamodelgen-7.0.0.Alpha3.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "1c1834451618d5946b4ac4b1b275c83dabe047f818421cccceba07a7e5453186",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/hibernate/orm/hibernate-jpamodelgen/7.0.0.Beta1/hibernate-jpamodelgen-7.0.0.Beta1.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "be6b5bb966d6d2827def0793c109b79661351ae38d7b220be701794e3fed68d3",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/hibernate/orm/hibernate-jpamodelgen/7.0.0.Beta2/hibernate-jpamodelgen-7.0.0.Beta2.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "fad28105ccc513b51114e3d20e3b3426251a3d63571d26fc4c0d02d85ab6fc35",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/hibernate/orm/hibernate-jpamodelgen/7.0.0.Beta3/hibernate-jpamodelgen-7.0.0.Beta3.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "c3cd0ecd66e449f3adc82b6c79b9feecb36c6a30d5f3049f49532f0e9c7091a0",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/hibernate/orm/hibernate-jpamodelgen/7.0.0.Beta4/hibernate-jpamodelgen-7.0.0.Beta4.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "6104ed5698d5cbf7cc4b75eb08b2be4f910b1d985f888749ff33bf0f14d93453",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/hibernate/orm/hibernate-jpamodelgen/7.0.0.Beta5/hibernate-jpamodelgen-7.0.0.Beta5.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "ce4f8809d5ed7153c0f6b0fa8874ae68aaecbcb8675b4d1527428dcbf7dd52c0",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/hibernate/orm/hibernate-jpamodelgen/7.0.0.CR1/hibernate-jpamodelgen-7.0.0.CR1.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "2abbdc43f5f450dd760fee8ec9af01a2227b1b5a7f3ebd131c34e8ff2ba4d969",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/hibernate/orm/hibernate-jpamodelgen/7.0.0.CR2/hibernate-jpamodelgen-7.0.0.CR2.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "8effd79d5a1538b90fb3a3481f7a9fbf1d17917786891f35d370f9c03715483f",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/hibernate/orm/hibernate-jpamodelgen/7.0.0.Final/hibernate-jpamodelgen-7.0.0.Final.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "8cf1ea04e056363bd1f7cc1bec4da9c4a38129fc7a6d58f44fc32318b60e976a",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-infinispan/maven-metadata.xml",
+      "accessedAt": "2026-12-23",
+      "sha256": "6bfa5b8d2ea8f5d9f74295e1ec41994fcfc6ec0b698f1dc61b914ac5f657c96a",
+      "pointer": "/metadata/versioning"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-infinispan/5.6.15.Final/hibernate-infinispan-5.6.15.Final.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "6b3bb07111a71a63fa3d6822b4dc33ba18a0ea8594a2bd0d6e9c4654fb0ade0c",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/infinispan/infinispan-hibernate-cache-v53/maven-metadata.xml",
+      "accessedAt": "2026-12-23",
+      "sha256": "04939e51aea529e5e92633be59035b7e3117349e782bae7bf7859673416566f5",
+      "pointer": "/metadata/versioning"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/infinispan/infinispan-hibernate-cache-v53/9.3.0.Final/infinispan-hibernate-cache-v53-9.3.0.Final.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "b144cf117828ebc283ef503e1379872fac58631fde8b2b3a5e55ddbdb83621db",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/apache/activemq/artemis-server/maven-metadata.xml",
+      "accessedAt": "2026-12-23",
+      "sha256": "8bcf1f01c247976eaf3964b12b96147bf33d1691f356354670b9bb08d9690db1",
+      "pointer": "/metadata/versioning"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/apache/activemq/artemis-server/2.50.0/artemis-server-2.50.0.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "dbae0938cabb11acfa81bc8d2d712dc952bd4360bcc05eefb53c5ee24d55b046",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/apache/activemq/artemis-server/2.51.0/artemis-server-2.51.0.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "97962aca7b5d4b6ab2247b591b85cd193ad6f21dc504a707d240c69100bdb155",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/apache/activemq/artemis-server/2.52.0/artemis-server-2.52.0.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "85251d7a8b4e68c0c9bc9c4f341d6d9ce8de99bf1407c4bb1bf2c329909af590",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/apache/activemq/artemis-server/2.53.0/artemis-server-2.53.0.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "c0c821ee5dc414036ea496936e90c33d19a403552152cc6ab8fb0897ce1f2275",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/apache/activemq/artemis-server/2.54.0/artemis-server-2.54.0.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "11eceb4ba25b17d3d9050fa74448ff98831583a035e7b52e56790312fbe2d479",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/apache/activemq/artemis-server/2.55.0/artemis-server-2.55.0.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "b6f6e39a343c77b5df256848e39279ad1fece4e7f871f192a4550d77af507edd",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/apache/activemq/artemis-server/2.56.0/artemis-server-2.56.0.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "488d6dad2d99e0cc7033a9fa12251960a8faacd87179e2da13698d4d8a69d5ff",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/apache/activemq/artemis-server/2.57.0/artemis-server-2.57.0.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "8dba6a0c44f871e3afb3f36f056022c2e014387ce436430920440adaeccfbc07",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/apache/activemq/artemis-server/2.58.0/artemis-server-2.58.0.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "bdaa5668d17cad466f61748061461b5ecca82b1359a91887451c1c1133106d18",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/apache/artemis/artemis-server/maven-metadata.xml",
+      "accessedAt": "2026-12-23",
+      "sha256": "cd4851ca086a2a781800b001bc12a073865d4ebc36e686326c286985d695d045",
+      "pointer": "/metadata/versioning"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/apache/artemis/artemis-server/2.58.0/artemis-server-2.58.0.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "b86c316fa8be4b0af6aa42d0a25e65c4b29efecb0d596d325bf0ed3d5fbcb659",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/apache/commons/commons-io/maven-metadata.xml",
+      "accessedAt": "2026-12-23",
+      "sha256": "05ab587580b9c7511825d2a003b56c37b9711c262dab4ee87e2599bde3908b35",
+      "pointer": "/metadata/versioning"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/apache/commons/commons-io/1.3.2/commons-io-1.3.2.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "6bd9a4de95b23d52956909e91aab6f79c8a7aa269e3519b31f77f1ef7a729f4d",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/commons-io/commons-io/maven-metadata.xml",
+      "accessedAt": "2026-12-23",
+      "sha256": "d4cfab4d36abe07a1e41c779c53918ee0bff6c30b374e5ec5e43d1960706ad04",
+      "pointer": "/metadata/versioning"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/commons-io/commons-io/2.22.0/commons-io-2.22.0.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "6425cec0ea760035efa77277de85f89fa6dbed147ab3dd95b8d2cbc55340accf",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/io/quarkus/quarkus-resteasy-reactive/maven-metadata.xml",
+      "accessedAt": "2026-12-23",
+      "sha256": "5e33e4616c29b50733cd443626b93a572476e2d59df73fd805f00e05f860f4a1",
+      "pointer": "/metadata/versioning"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/io/quarkus/quarkus-resteasy-reactive/3.15.0/quarkus-resteasy-reactive-3.15.0.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "700ce7d545e1a8d55672075bd3a6b19c673e862816e5144d4e036a1b7808c016",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://web.archive.org/web/20261223064532id_/https://repo1.maven.org/maven2/org/hibernate/hibernate-jpamodelgen/7.0.0.Final/hibernate-jpamodelgen-7.0.0.Final.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "0709776124daefa09d22622ed7471b975a9e2f0afa381ee56d2c6b5fa46fe6df",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://web.archive.org/web/20261223070352id_/https://repo1.maven.org/maven2/org/hibernate/orm/hibernate-jpamodelgen/7.0.0.Final/hibernate-jpamodelgen-7.0.0.Final.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "ccf6b0cbb297fac0a56b04834ff78dc667d3e0c0c2eabde89bece100513fffde",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://web.archive.org/web/20261223070409id_/https://repo1.maven.org/maven2/org/hibernate/hibernate-infinispan/5.6.15.Final/hibernate-infinispan-5.6.15.Final.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "1e10d2cc4f47e74cd04f944d8e54029ef0723b5aca798de405633284e173cc32",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://web.archive.org/web/20261223070419id_/https://repo1.maven.org/maven2/org/apache/activemq/artemis-server/2.58.0/artemis-server-2.58.0.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "762b8d19884bc0c3e974db2e8b8423c9954583098e917eced0025cfb6a53ab3f",
+      "pointer": "/project/distributionManagement/relocation"
+    },
+    {
+      "url": "https://web.archive.org/web/20230514170325id_/https://repo1.maven.org/maven2/org/apache/commons/commons-io/1.3.2/commons-io-1.3.2.pom",
+      "accessedAt": "2026-12-23",
+      "sha256": "6bd9a4de95b23d52956909e91aab6f79c8a7aa269e3519b31f77f1ef7a729f4d",
+      "pointer": "/project/distributionManagement/relocation"
+    }
+  ],
+  "digest": "592b013aac6e9e75730c74e67bd0a7bc3398cd12b4b0e92da1c5b9b7740bca7b"
+}

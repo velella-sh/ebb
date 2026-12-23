@@ -72,6 +72,7 @@ The Lifecycle Format has no version number. Producers and consumers MUST NOT ide
 | [Bioconductor releases and package sets](https://velella.sh/ebb/spec/bioconductor-lifecycle/) | The R line of each Bioconductor release and of listed package versions |
 | [Hackage deprecations](https://velella.sh/ebb/spec/hackage-deprecations/) | Deprecated Hackage packages and their declared successors, apart from preferred versions |
 | [Hex release retirements](https://velella.sh/ebb/spec/hex-retirements/) | Retired and reinstated Hex releases for a fixed package cohort, as upstream support context |
+| [Maven relocations](https://velella.sh/ebb/spec/maven-relocations/) | Coordinate changes published in Maven POMs and the relocation path `replacementsFor` follows |
 
 See the [changelog](https://velella.sh/ebb/spec/changelog/) and [declaration publication issue](https://github.com/velella-sh/ebb/issues/959).
 

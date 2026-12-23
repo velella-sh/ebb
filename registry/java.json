@@ -13318,6 +13318,567 @@
         "note": "The provider publishes the lifecycle and migration notice for this product."
       },
       "confidence": "confirmed"
+    },
+    {
+      "id": "java.maven.org.hibernate.hibernate-jpamodelgen.relocated",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.hibernate/hibernate-jpamodelgen",
+      "vers": "vers:maven/>=7.0.0.Beta4|<=7.0.0.Final",
+      "event": "deprecated",
+      "title": "org.hibernate:hibernate-jpamodelgen has moved to org.hibernate.orm:hibernate-processor",
+      "summary": "The POM of org.hibernate:hibernate-jpamodelgen 7.0.0.Final declares a relocation to org.hibernate.orm:hibernate-processor.",
+      "severity": "medium",
+      "replacement": "org.hibernate.orm:hibernate-processor",
+      "replacements": [
+        {
+          "purl": "pkg:maven/org.hibernate.orm/hibernate-processor",
+          "name": "org.hibernate.orm:hibernate-processor",
+          "kind": "successor"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo1.maven.org/maven2/org/hibernate/hibernate-jpamodelgen/7.0.0.Final/hibernate-jpamodelgen-7.0.0.Final.pom",
+        "checkedAt": "2026-12-23"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The artifact's own POM on Maven Central is the only declaration of its relocation."
+      },
+      "sources": [
+        {
+          "title": "org.hibernate:hibernate-jpamodelgen 7.0.0.Final POM on Maven Central",
+          "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-jpamodelgen/7.0.0.Final/hibernate-jpamodelgen-7.0.0.Final.pom",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20261223064532id_/https://repo1.maven.org/maven2/org/hibernate/hibernate-jpamodelgen/7.0.0.Final/hibernate-jpamodelgen-7.0.0.Final.pom",
+          "archivedAt": "2026-12-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@43",
+        "method": "imported",
+        "importer": "maven-relocations",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.maven.org.hibernate.orm.hibernate-jpamodelgen.relocated",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.hibernate.orm/hibernate-jpamodelgen",
+      "vers": "vers:maven/>=7.0.0.Alpha1|<=7.0.0.Final",
+      "event": "deprecated",
+      "title": "org.hibernate.orm:hibernate-jpamodelgen has moved to org.hibernate.orm:hibernate-processor",
+      "summary": "The POM of org.hibernate.orm:hibernate-jpamodelgen 7.0.0.Final declares a relocation to org.hibernate.orm:hibernate-processor.",
+      "severity": "medium",
+      "replacement": "org.hibernate.orm:hibernate-processor",
+      "replacements": [
+        {
+          "purl": "pkg:maven/org.hibernate.orm/hibernate-processor",
+          "name": "org.hibernate.orm:hibernate-processor",
+          "kind": "successor"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo1.maven.org/maven2/org/hibernate/orm/hibernate-jpamodelgen/7.0.0.Final/hibernate-jpamodelgen-7.0.0.Final.pom",
+        "checkedAt": "2026-12-23"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The artifact's own POM on Maven Central is the only declaration of its relocation."
+      },
+      "sources": [
+        {
+          "title": "org.hibernate.orm:hibernate-jpamodelgen 7.0.0.Final POM on Maven Central",
+          "url": "https://repo1.maven.org/maven2/org/hibernate/orm/hibernate-jpamodelgen/7.0.0.Final/hibernate-jpamodelgen-7.0.0.Final.pom",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20261223070352id_/https://repo1.maven.org/maven2/org/hibernate/orm/hibernate-jpamodelgen/7.0.0.Final/hibernate-jpamodelgen-7.0.0.Final.pom",
+          "archivedAt": "2026-12-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@43",
+        "method": "imported",
+        "importer": "maven-relocations",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.maven.org.hibernate.hibernate-infinispan.relocated",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.hibernate/hibernate-infinispan",
+      "vers": "vers:maven/5.6.15.Final",
+      "event": "deprecated",
+      "title": "org.hibernate:hibernate-infinispan has moved to org.infinispan:infinispan-hibernate-cache-v53",
+      "summary": "The POM of org.hibernate:hibernate-infinispan 5.6.15.Final declares a relocation to org.infinispan:infinispan-hibernate-cache-v53 9.3.0.Final.",
+      "severity": "medium",
+      "replacement": "org.infinispan:infinispan-hibernate-cache-v53",
+      "replacements": [
+        {
+          "purl": "pkg:maven/org.infinispan/infinispan-hibernate-cache-v53",
+          "vers": "vers:maven/9.3.0.Final",
+          "name": "org.infinispan:infinispan-hibernate-cache-v53",
+          "kind": "successor"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo1.maven.org/maven2/org/hibernate/hibernate-infinispan/5.6.15.Final/hibernate-infinispan-5.6.15.Final.pom",
+        "checkedAt": "2026-12-23"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The artifact's own POM on Maven Central is the only declaration of its relocation."
+      },
+      "sources": [
+        {
+          "title": "org.hibernate:hibernate-infinispan 5.6.15.Final POM on Maven Central",
+          "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-infinispan/5.6.15.Final/hibernate-infinispan-5.6.15.Final.pom",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20261223070409id_/https://repo1.maven.org/maven2/org/hibernate/hibernate-infinispan/5.6.15.Final/hibernate-infinispan-5.6.15.Final.pom",
+          "archivedAt": "2026-12-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@43",
+        "method": "imported",
+        "importer": "maven-relocations",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.maven.org.apache.activemq.artemis-server.relocated",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.apache.activemq/artemis-server",
+      "vers": "vers:maven/>=2.50.0|<=2.58.0",
+      "event": "deprecated",
+      "title": "org.apache.activemq:artemis-server has moved to org.apache.artemis:artemis-server",
+      "summary": "The POM of org.apache.activemq:artemis-server 2.58.0 declares a relocation to org.apache.artemis:artemis-server.",
+      "severity": "medium",
+      "replacement": "org.apache.artemis:artemis-server",
+      "replacements": [
+        {
+          "purl": "pkg:maven/org.apache.artemis/artemis-server",
+          "name": "org.apache.artemis:artemis-server",
+          "kind": "successor"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo1.maven.org/maven2/org/apache/activemq/artemis-server/2.58.0/artemis-server-2.58.0.pom",
+        "checkedAt": "2026-12-23"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The artifact's own POM on Maven Central is the only declaration of its relocation."
+      },
+      "sources": [
+        {
+          "title": "org.apache.activemq:artemis-server 2.58.0 POM on Maven Central",
+          "url": "https://repo1.maven.org/maven2/org/apache/activemq/artemis-server/2.58.0/artemis-server-2.58.0.pom",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20261223070419id_/https://repo1.maven.org/maven2/org/apache/activemq/artemis-server/2.58.0/artemis-server-2.58.0.pom",
+          "archivedAt": "2026-12-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@43",
+        "method": "imported",
+        "importer": "maven-relocations",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.maven.org.apache.commons.commons-io.relocated",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.apache.commons/commons-io",
+      "vers": "vers:maven/1.3.2",
+      "event": "deprecated",
+      "title": "org.apache.commons:commons-io has moved to commons-io:commons-io",
+      "summary": "The POM of org.apache.commons:commons-io 1.3.2 declares a relocation to commons-io:commons-io.",
+      "severity": "medium",
+      "replacement": "commons-io:commons-io",
+      "replacements": [
+        {
+          "purl": "pkg:maven/commons-io/commons-io",
+          "name": "commons-io:commons-io",
+          "kind": "successor"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo1.maven.org/maven2/org/apache/commons/commons-io/1.3.2/commons-io-1.3.2.pom",
+        "checkedAt": "2026-12-23"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The artifact's own POM on Maven Central is the only declaration of its relocation."
+      },
+      "sources": [
+        {
+          "title": "org.apache.commons:commons-io 1.3.2 POM on Maven Central",
+          "url": "https://repo1.maven.org/maven2/org/apache/commons/commons-io/1.3.2/commons-io-1.3.2.pom",
+          "accessedAt": "2026-12-23",
+          "archiveUrl": "https://web.archive.org/web/20230514170325id_/https://repo1.maven.org/maven2/org/apache/commons/commons-io/1.3.2/commons-io-1.3.2.pom",
+          "archivedAt": "2023-05-14"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-23",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@43",
+        "method": "imported",
+        "importer": "maven-relocations",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates@43"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-23",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
     }
   ],
   "unmaintained": [
