@@ -9,6 +9,7 @@ import { verifyRegistry, type Verdict } from "./verify-registry.js";
 import { verifyScattered } from "./verify-scattered.js";
 import { verifyVendor } from "./verify-vendor.js";
 import { verifyFramework } from "./verify-frameworks.js";
+import { verifyModels } from "./verify-models.js";
 
 export function summarize(importer: string, population: number, results: Map<string, Verdict>) {
   const ids = [...results.keys()],
@@ -148,6 +149,7 @@ async function run() {
             (await verifyRegistry(rule, read)) ??
               (await verifyFramework(rule, read)) ??
               (await verifyScattered(rule, cached)) ??
+              (await verifyModels(rule, read)) ??
               (await verifyVendor(rule, archive, cached)),
           );
         } catch {
