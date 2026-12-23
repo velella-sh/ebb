@@ -68,6 +68,7 @@ The Lifecycle Format has no version number. Producers and consumers MUST NOT ide
 | [Managed Kubernetes channels and plans](https://velella.sh/ebb/spec/managed-kubernetes-depth/) | Support context by GKE release channel, EKS support stage and AKS support plan |
 | [Ubuntu Pro and ESM tiers](https://velella.sh/ebb/spec/ubuntu-esm-depth/) | Support context by Ubuntu archive component and support plan for a fixed source package cohort |
 | [Alpine branches and repositories](https://velella.sh/ebb/spec/alpine-branches/) | Support context by Alpine branch, repository, architecture and package revision for a fixed cohort |
+| [Bioconductor releases and package sets](https://velella.sh/ebb/spec/bioconductor-lifecycle/) | The R line of each Bioconductor release and of listed package versions |
 | [Hackage deprecations](https://velella.sh/ebb/spec/hackage-deprecations/) | Deprecated Hackage packages and their declared successors, apart from preferred versions |
 | [Hex release retirements](https://velella.sh/ebb/spec/hex-retirements/) | Retired and reinstated Hex releases for a fixed package cohort, as upstream support context |
 
