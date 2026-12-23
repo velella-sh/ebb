@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "ebb.gpu-compatibility.v1",
+  "status": "not-supported",
+  "reason": "the driver is older than the documented minimum 525",
+  "requiredCuda": "12.1",
+  "driverMinimum": "525",
+  "sourceUrls": [
+    "https://pytorch.org/get-started/previous-versions/",
+    "https://docs.nvidia.com/deploy/cuda-compatibility/minor-version-compatibility.html"
+  ]
+}
