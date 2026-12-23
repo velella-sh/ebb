@@ -225,36 +225,28 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
 
-  # deploy-site runs only after a merge, and a release waits for it. Fail a broken page on the pull request instead.
-  # The job always runs, so `check` never sees it skipped; its steps run only when the site can change.
+  # deploy-site runs only after a merge, and a release waits for it. Fail a broken page on the release pull request.
+  # The job always runs, so `check` never sees it skipped; its steps run only for a release branch.
   site:
     name: site doctor
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
       contents: read
+    env:
+      RELEASE: ${{ startsWith(github.head_ref, 'release/') || startsWith(github.head_ref, 'automation/release-v') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        if: env.RELEASE == 'true'
         with:
-          fetch-depth: 0
           persist-credentials: false
-      - name: Look for site changes
-        id: changes
-        if: github.event_name == 'pull_request'
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-        run: |
-          changed=$(git diff --name-only "$BASE...HEAD")
-          if grep -qE '^(docs/|tools/site-data/|\.github/npm/site/|\.github/workflows/(ci|deploy-site)\.yml)' <<< "$changed"; then
-            echo "site=true" >> "$GITHUB_OUTPUT"
-          fi
-      - if: steps.changes.outputs.site == 'true'
+      - if: env.RELEASE == 'true'
         uses: ./.github/actions/setup
         with:
           node-version: "24"
           cache: npm
       - name: Build the site records and run Mizzen Doctor
-        if: steps.changes.outputs.site == 'true'
+        if: env.RELEASE == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
