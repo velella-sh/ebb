@@ -292,15 +292,15 @@
         {
           "title": "Azure Database for PostgreSQL version policy",
           "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
-          "accessedAt": "2026-12-22",
+          "accessedAt": "2026-12-23",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/8fbcbac0e11d77d9b30a71a1d2bc9ade452e827bc049206290c4eb015f00df7c.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-22",
-        "reviewer": "ebb-gates@39",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@42",
         "reviewers": [
           "claude-agent"
         ],
@@ -309,73 +309,73 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-22",
+            "at": "2026-12-23",
             "tool": "ebb-gates-authority@15"
           }
         ]
@@ -393,7 +393,40 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support page documents this; no second independent official document was found."
-      }
+      },
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2027-01-31",
+          "datePrecision": "day",
+          "projection": "projected",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
+            "accessedAt": "2026-12-22",
+            "pointer": "/azure-database-postgresql/vers:semver/>=14.0.0|<15.0.0/standard-end"
+          }
+        },
+        {
+          "id": "extended-billing",
+          "event": "billing",
+          "operation": "none",
+          "scope": "account",
+          "date": "2027-02-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
+            "accessedAt": "2026-12-22",
+            "pointer": "/azure-database-postgresql/vers:semver/>=14.0.0|<15.0.0/extended-billing"
+          },
+          "note": "Charged only while a running server stays on this version; enrollment is automatic."
+        }
+      ]
     },
     {
       "id": "database.azure-postgresql-14-extended",
@@ -410,22 +443,22 @@
         {
           "title": "Azure Database for PostgreSQL Flexible Server Extended Support",
           "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
-          "accessedAt": "2026-12-22",
+          "accessedAt": "2026-12-23",
           "archiveUrl": "https://web.archive.org/web/20260731141722/https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
           "archivedAt": "2026-07-31"
         },
         {
           "title": "Azure Database for PostgreSQL version policy",
           "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
-          "accessedAt": "2026-12-22",
+          "accessedAt": "2026-12-23",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/8fbcbac0e11d77d9b30a71a1d2bc9ade452e827bc049206290c4eb015f00df7c.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-22",
-        "reviewer": "ebb-gates@39",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@42",
         "reviewers": [
           "claude-agent"
         ],
@@ -434,73 +467,73 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-22",
+            "at": "2026-12-23",
             "tool": "ebb-gates-authority@15"
           }
         ]
@@ -671,15 +704,15 @@
         {
           "title": "Cloud SQL database version policies",
           "url": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "accessedAt": "2026-12-22",
+          "accessedAt": "2026-12-23",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/9b41fef6476d174f80ff45ffe06f459532b69e0f081ca281e9f3a96017d0525e.snapshot",
           "archivedAt": "2026-12-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-22",
-        "reviewer": "ebb-gates@39",
+        "reviewedAt": "2026-12-23",
+        "reviewer": "ebb-gates@42",
         "reviewers": [
           "claude-agent"
         ],
@@ -688,73 +721,73 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-22",
-            "tool": "ebb-gates@39"
+            "at": "2026-12-23",
+            "tool": "ebb-gates@42"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-22",
+            "at": "2026-12-23",
             "tool": "ebb-gates-authority@15"
           }
         ]
@@ -772,7 +805,56 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support page documents this; no second independent official document was found."
-      }
+      },
+      "consequences": [
+        {
+          "id": "standard-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "resource",
+          "date": "2027-02-01",
+          "datePrecision": "day",
+          "projection": "projected",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=14.0.0|<15.0.0/standard-end"
+          }
+        },
+        {
+          "id": "extended-billing",
+          "event": "billing",
+          "operation": "none",
+          "scope": "account",
+          "date": "2027-02-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/extended-support",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=14.0.0|<15.0.0/extended-billing"
+          },
+          "note": "Charged only while an instance runs this major version in extended support."
+        },
+        {
+          "id": "forced-major-upgrade",
+          "event": "forced-upgrade",
+          "operation": "update",
+          "scope": "resource",
+          "date": "2030-02-01",
+          "datePrecision": "day",
+          "projection": "conditional",
+          "source": {
+            "title": "Provider PostgreSQL lifecycle documentation",
+            "url": "https://docs.cloud.google.com/sql/docs/postgres/extended-support",
+            "accessedAt": "2026-12-22",
+            "pointer": "/google-cloud-sql-postgresql/vers:semver/>=14.0.0|<15.0.0/forced-major-upgrade"
+          },
+          "note": "Applies only to instances still on this major version, during regular maintenance."
+        }
+      ]
     }
   ]
 }

@@ -5,7 +5,7 @@
   "date": "2026-12-22",
   "selection": {
     "path": "tools/importers/selection/managed-database-depth.json",
-    "digest": "82de48a7167b713930c711d67896bb1dd826f75697cb27a29eca8442079f0e31"
+    "digest": "fec0bd87cac2c4fff2e027e9ef6dc756b11ff1438e0463d15a7e365e2beba40c"
   },
   "coverage": {
     "numerator": 77,
@@ -619,6 +619,21 @@
       "date": "2031-02-01"
     },
     {
+      "key": "google/14",
+      "event": "standard-end",
+      "date": "2027-02-01"
+    },
+    {
+      "key": "google/14",
+      "event": "extended-billing",
+      "date": "2027-02-01"
+    },
+    {
+      "key": "google/14",
+      "event": "forced-major-upgrade",
+      "date": "2030-02-01"
+    },
+    {
       "key": "google/13",
       "event": "standard-end",
       "date": "2026-02-01"
@@ -722,6 +737,16 @@
       "key": "azure/13",
       "event": "extended-billing",
       "date": "2026-09-01"
+    },
+    {
+      "key": "azure/14",
+      "event": "standard-end",
+      "date": "2027-01-31"
+    },
+    {
+      "key": "azure/14",
+      "event": "extended-billing",
+      "date": "2027-02-01"
     }
   ],
   "unresolved": [
@@ -842,14 +867,6 @@
     {
       "scope": "Azure minor versions",
       "reason": "Azure upgrades minors during maintenance and publishes no minor date."
-    },
-    {
-      "scope": "database.azure-postgresql-14-standard",
-      "reason": "The rule does not pass the evidence gates, so no milestone is added."
-    },
-    {
-      "scope": "database.cloud-sql-postgresql-14-deprecation",
-      "reason": "The rule does not pass the evidence gates, so no milestone is added."
     },
     {
       "scope": "aws/15.20",
