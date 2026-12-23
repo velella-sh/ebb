@@ -425,7 +425,7 @@ export function remainingIdentities(rows: readonly AuditRow[], publishedAliases:
       key === "linux" ||
       key === "linux-cip" ||
       key === "ios" ||
-      key === "ios-sdk" ||
+      /^(ios|ipados|tvos|visionos|watchos)-sdk$/u.test(key) ||
       (ecosystem === "container" && key !== "dockerfile")
     ) {
       reasonClass = "operating-system-distribution";

@@ -12252,6 +12252,29 @@
       "everyRunFailed": false
     },
     {
+      "file": "apple-submission-rules.yml",
+      "triggers": {
+        "schedule": [
+          {
+            "cron": "47 8 * * 2"
+          }
+        ],
+        "workflow_dispatch": null
+      },
+      "permissions": {},
+      "jobs": {
+        "refresh": {
+          "permissions": {
+            "contents": "write",
+            "pull-requests": "write"
+          }
+        }
+      },
+      "runs": [],
+      "noRuns": true,
+      "everyRunFailed": false
+    },
+    {
       "file": "bioconductor-lifecycle.yml",
       "triggers": {
         "schedule": [

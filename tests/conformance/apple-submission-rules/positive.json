@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "ebb.lifecycle-consequences.v1",
+  "query": {
+    "purl": "pkg:generic/tvos-sdk",
+    "version": "18.0.0",
+    "asOf": "2026-12-23"
+  },
+  "milestones": [
+    {
+      "id": "swift.app-store.tvos-sdk-below-26:new-submission",
+      "ruleId": "swift.app-store.tvos-sdk-below-26",
+      "event": "creation-block",
+      "operation": "create",
+      "scope": "package",
+      "date": "2026-04-28",
+      "datePrecision": "day",
+      "projection": "documented",
+      "source": {
+        "title": "Apple upcoming requirements: SDK minimum requirements",
+        "url": "https://developer.apple.com/support/upcoming-requirements/",
+        "pointer": "#20260428a"
+      }
+    },
+    {
+      "id": "swift.app-store.tvos-sdk-below-26:update-submission",
+      "ruleId": "swift.app-store.tvos-sdk-below-26",
+      "event": "update-block",
+      "operation": "update",
+      "scope": "package",
+      "date": "2026-04-28",
+      "datePrecision": "day",
+      "projection": "documented",
+      "source": {
+        "title": "Apple upcoming requirements: SDK minimum requirements",
+        "url": "https://developer.apple.com/support/upcoming-requirements/",
+        "pointer": "#20260428a"
+      }
+    }
+  ],
+  "operations": [
+    {
+      "operation": "create",
+      "scope": "package",
+      "status": "blocked",
+      "evidence": ["swift.app-store.tvos-sdk-below-26:new-submission"],
+      "reason": "creation-block applies on 2026-04-28"
+    },
+    {
+      "operation": "update",
+      "scope": "package",
+      "status": "blocked",
+      "evidence": ["swift.app-store.tvos-sdk-below-26:update-submission"],
+      "reason": "update-block applies on 2026-04-28"
+    }
+  ]
+}

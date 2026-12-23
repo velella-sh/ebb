@@ -439,6 +439,11 @@
       "run": ["node", "--test", "dist/tests/packed-serverless-lifecycle.test.js"]
     },
     {
+      "key": "apple-submission-rules-7",
+      "epic": 2637,
+      "run": ["node", "--test", "dist/tests/packed-apple-submission-rules.test.js"]
+    },
+    {
       "key": "bioconductor-lifecycle-6",
       "epic": 2633,
       "run": ["node", "--test", "dist/tests/packed-bioconductor-lifecycle.test.js"]

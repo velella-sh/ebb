@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-23 · Apple submission minimums
+
+The [Apple submission minimums contract](https://velella.sh/ebb/spec/apple-submission-rules/) adds SDK rules for iPadOS, tvOS, visionOS and watchOS uploads, with create and update blocks as lifecycle consequences. Existing payloads and readers are unchanged.
+
 ## 2026-12-23 · Bioconductor releases
 
 The [Bioconductor contract](https://velella.sh/ebb/spec/bioconductor-lifecycle/) adds compatibility rows that require an R line for Bioconductor releases and `pkg:bioconductor` package versions. Existing payloads and readers are unchanged.

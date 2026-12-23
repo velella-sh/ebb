@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "ebb.lifecycle-consequences.v1",
+  "query": {
+    "purl": "pkg:generic/tvos-sdk",
+    "version": "18.0.0",
+    "asOf": "2026-12-23"
+  },
+  "milestoneFields": ["id", "ruleId", "event", "operation", "scope", "date", "datePrecision", "projection", "source"],
+  "sourceFields": ["title", "url", "pointer"],
+  "operationFields": ["operation", "scope", "status", "evidence", "reason"],
+  "milestoneCount": 2,
+  "operationCount": 2,
+  "events": ["creation-block", "update-block"],
+  "statuses": ["blocked", "blocked"]
+}

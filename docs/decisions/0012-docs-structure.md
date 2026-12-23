@@ -88,6 +88,7 @@ templates intentionally repeat headings.
 - [/spec/managed-database-depth/](/spec/managed-database-depth/)
 - [/spec/hackage-deprecations/](/spec/hackage-deprecations/)
 - [/spec/bioconductor-lifecycle/](/spec/bioconductor-lifecycle/)
+- [/spec/apple-submission-rules/](/spec/apple-submission-rules/)
 - [/spec/hex-retirements/](/spec/hex-retirements/)
 - [/spec/serverless-lifecycle/](/spec/serverless-lifecycle/)
 - [/spec/managed-kubernetes-depth/](/spec/managed-kubernetes-depth/)

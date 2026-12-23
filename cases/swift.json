@@ -49,6 +49,46 @@
       "purl": "pkg:generic/ios-sdk",
       "version": "26.0.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:generic/ipados-sdk",
+      "version": "18.0.0",
+      "rules": ["swift.app-store.ipados-sdk-below-26"]
+    },
+    {
+      "purl": "pkg:generic/ipados-sdk",
+      "version": "26.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/tvos-sdk",
+      "version": "18.0.0",
+      "rules": ["swift.app-store.tvos-sdk-below-26"]
+    },
+    {
+      "purl": "pkg:generic/tvos-sdk",
+      "version": "26.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/visionos-sdk",
+      "version": "18.0.0",
+      "rules": ["swift.app-store.visionos-sdk-below-26"]
+    },
+    {
+      "purl": "pkg:generic/visionos-sdk",
+      "version": "26.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/watchos-sdk",
+      "version": "18.0.0",
+      "rules": ["swift.app-store.watchos-sdk-below-26"]
+    },
+    {
+      "purl": "pkg:generic/watchos-sdk",
+      "version": "26.0.0",
+      "rules": []
     }
   ]
 }
