@@ -154,6 +154,14 @@ export async function liveFinalUrl(url: string, timeoutMs: number): Promise<stri
   return response.url;
 }
 
+/** Save a page in the Wayback Machine and return the address of the raw capture. */
+export async function archiveCapture(url: string): Promise<string> {
+  const saved = await liveFinalUrl(`https://web.archive.org/save/${url}`, 120_000);
+  const timestamp = /\/web\/(\d{14})\//u.exec(saved)?.[1];
+  if (!timestamp) throw new ImporterError(`Could not archive ${url}.`);
+  return `https://web.archive.org/web/${timestamp}id_/${url}`;
+}
+
 /** A context that reads from the network, for maintainer runs and scheduled CI. */
 export function liveContext(
   now: Date = new Date(),

@@ -1,0 +1,72 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { describe, it } from "node:test";
+import { packageTarball } from "./package-tarball.js";
+
+const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
+const sha256 = (path: string) => createHash("sha256").update(readFileSync(path)).digest("hex");
+
+const consumer = `
+import assert from "node:assert/strict";
+import { requirementsOf } from "@velella/ebb/compat";
+
+const observe = (id, category, purl, version, ranges) => {
+  const rows = requirementsOf(purl, version);
+  assert.deepEqual(rows.flatMap(({ requires }) => requires.map(({ vers }) => vers)), ranges, id);
+  return { id, category, sources: rows.map(({ source }) => source.url) };
+};
+
+console.log(JSON.stringify([
+  observe("listed-package", "positive", "pkg:bioconductor/Biobase", "2.70.0", ["vers:intdot/>=4.5|<4.6"]),
+  observe("development-release", "negative", "pkg:generic/bioconductor", "3.25", []),
+  observe("removed-package", "uncertain", "pkg:bioconductor/zlibbioc", "1.54.0", ["vers:intdot/>=4.5|<4.6"]),
+]));
+`;
+
+describe("packed Bioconductor lifecycle", () => {
+  it("answers requirementsOf() from the packed candidate", () => {
+    const tempRoot = mkdtempSync(join(tmpdir(), "ebb-packed-bioconductor-lifecycle-"));
+    try {
+      const tarball = packageTarball(resolve("."), tempRoot);
+      const app = join(tempRoot, "app");
+      mkdirSync(app, { recursive: true });
+      writeFileSync(join(app, "package.json"), JSON.stringify({ name: "consumer", private: true, type: "module" }));
+      execFileSync(npmCmd, ["install", "--prefer-offline", "--ignore-scripts", "--no-audit", "--no-fund", tarball], {
+        cwd: app,
+        stdio: "pipe",
+      });
+      writeFileSync(join(app, "consumer.mjs"), consumer);
+      const cases = JSON.parse(execFileSync(process.execPath, ["consumer.mjs"], { cwd: app, encoding: "utf8" })) as {
+        id: string;
+        sources: string[];
+      }[];
+      assert.equal(cases.length, 3);
+      const runUrl = process.env.GITHUB_RUN_ID
+        ? `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`
+        : null;
+      const { version } = JSON.parse(readFileSync(join(app, "node_modules/@velella/ebb/package.json"), "utf8")) as {
+        version: string;
+      };
+      // The acceptance key records the run, commit, version, digests and result in the CI log.
+      console.log(
+        `bioconductor-lifecycle acceptance report: ${JSON.stringify({
+          runUrl,
+          commit: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
+          version,
+          artifactDigests: {
+            tarball: sha256(tarball),
+            table: sha256("registry/tables/bioconductor-lifecycle.compat.json"),
+          },
+          cases,
+          result: "pass",
+        })}`,
+      );
+    } finally {
+      rmSync(tempRoot, { recursive: true, force: true });
+    }
+  });
+});

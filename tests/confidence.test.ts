@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { confidenceOf, isOfficialSource } from "../src/confidence.js";
-import { authorityTool, evidenceGateNames, gateVersion } from "../src/evidence-gates.js";
+import { authorityTool, evidenceGateNames, gateVersion, previousGateVersions } from "../src/evidence-gates.js";
 import { readFile } from "node:fs/promises";
 import { validateRegistryV2 } from "../src/registry.js";
 import { defaultRuleFiles } from "../src/rule-lint.js";
@@ -29,6 +29,28 @@ test("confidence uses a complete gate run and its recorded source authority", ()
   assert.equal(confidenceOf({ ...rule("pass"), deadline: at }), "tentative");
   assert.equal(confidenceOf({ ...rule("fail"), confidence: "confirmed" }), "tentative");
   assert.equal(confidenceOf(rule("pass", [...checks, { ...checks[0]!, at: "2026-12-09" }])), "tentative");
+});
+
+test("every earlier gate release keeps the authority it was recorded with", () => {
+  const at = "2026-12-08";
+  for (const tool of [gateVersion, ...previousGateVersions]) {
+    const release = Math.min(Number(tool.split("@")[1]), 15);
+    const checks = evidenceGateNames({}).map((check) => ({ check, result: "pass", at, tool }));
+    const authority = { check: "claim-on-source", result: "pass", at, tool: `ebb-gates-authority@${release}` };
+    assert.equal(confidenceOf({ provenance: { checks: [...checks, authority] } }), "confirmed", tool);
+  }
+});
+
+// The lint below tolerates a tentative result from an older reviewer, so it cannot see a reader regression.
+test("rules reviewed by a gate release derive the confidence they store", async () => {
+  const violations = [];
+  for (const file of await defaultRuleFiles()) {
+    for (const rule of validateRegistryV2(await readFile(file, "utf8")).rules) {
+      if (!rule.provenance.reviewer?.startsWith("ebb-gates@")) continue;
+      if (confidenceOf(rule) !== rule.confidence) violations.push(rule.id);
+    }
+  }
+  assert.deepEqual(violations, []);
 });
 
 test("older rules keep explicit confidence and never gain it from the review method", () => {

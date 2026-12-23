@@ -87,6 +87,7 @@ templates intentionally repeat headings.
 - [/spec/alpine-branches/](/spec/alpine-branches/)
 - [/spec/managed-database-depth/](/spec/managed-database-depth/)
 - [/spec/hackage-deprecations/](/spec/hackage-deprecations/)
+- [/spec/bioconductor-lifecycle/](/spec/bioconductor-lifecycle/)
 - [/spec/hex-retirements/](/spec/hex-retirements/)
 - [/spec/maven-relocations/](/spec/maven-relocations/)
 - [/spec/serverless-lifecycle/](/spec/serverless-lifecycle/)
