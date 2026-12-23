@@ -246,7 +246,7 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
       : evidenceResolution
         ? [
             2610, 2611, 2612, 2613, 2614, 2615, 2616, 2617, 2618, 2619, 2620, 2621, 2622, 2623, 2624, 2625, 2626, 2627,
-            2628, 2629, 2630, 2631, 2632, 2633,
+            2628, 2629, 2630, 2631, 2632, 2633, 2635,
           ]
         : [
             ...outsideCases.keys(),
@@ -323,7 +323,7 @@ export function collect(now: number, milestoneTitle: string, repository: string)
     if (version === "0.3.0")
       return [
         2610, 2611, 2612, 2613, 2614, 2615, 2616, 2617, 2618, 2619, 2620, 2621, 2622, 2623, 2624, 2625, 2626, 2627,
-        2628, 2629, 2630, 2631, 2632, 2633,
+        2628, 2629, 2630, 2631, 2632, 2633, 2635,
       ].includes(k.epic);
     if (outsideCases.has(k.epic)) return version === "0.2.11";
     return k.epic < 2295 || k.epic === 2298 || k.epic === 2299;

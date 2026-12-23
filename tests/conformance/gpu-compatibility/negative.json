@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "ebb.gpu-compatibility.v1",
+  "query": {
+    "subject": "pkg:pypi/torch",
+    "version": "2.5.1",
+    "os": "linux",
+    "build": "cu121",
+    "driver": "524.99",
+    "cuda": null,
+    "cudnn": null
+  },
+  "status": "unresolved",
+  "reason": "the driver is older than the documented minimum 525",
+  "requirement": {
+    "cuda": "12.1",
+    "cudnn": null,
+    "runtime": "bundled"
+  },
+  "driver": {
+    "minimum": "525",
+    "mode": "minor-version"
+  },
+  "caveats": [],
+  "evidence": [
+    {
+      "rowId": "gpu-compatibility.torch.2.5.1.cu121",
+      "source": {
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "title": "PyTorch previous versions",
+        "accessedAt": "2026-12-23"
+      }
+    },
+    {
+      "rowId": "gpu-compatibility.nvidia.minor.12.linux",
+      "source": {
+        "url": "https://docs.nvidia.com/deploy/cuda-compatibility/minor-version-compatibility.html",
+        "title": "NVIDIA CUDA minor version compatibility",
+        "accessedAt": "2026-12-23"
+      }
+    }
+  ]
+}
