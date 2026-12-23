@@ -81,6 +81,7 @@ export function writeRegistry(path: string, text: string) {
   if (existsSync(dir)) {
     const parts = readParts(dir);
     const { rules, unmaintained, runtimeSupport, supportContext, ...header } = JSON.parse(text) as RegistryV2;
+    const claimOwners = new Map<string, string>();
     const owners = new Map<string, string>();
     const buckets = new Map<string, RegistryV2["rules"]>();
     const evidenceOwners = new Map<string, string>();
@@ -90,6 +91,7 @@ export function writeRegistry(path: string, text: string) {
       const part = JSON.parse(raw) as RegistryV2;
       for (const rule of part.rules) owners.set(rule.id, file);
       for (const row of part.unmaintained ?? []) evidenceOwners.set(row.purl, file);
+      for (const claim of part.supportContext?.claims ?? []) claimOwners.set(claim.id, file);
     }
     const last = [...parts.keys()].at(-1)!;
     for (const rule of rules) buckets.get(owners.get(rule.id) ?? last)!.push(rule);
@@ -99,9 +101,18 @@ export function writeRegistry(path: string, text: string) {
       observations.push(row);
       evidenceBuckets.set(owner, observations);
     }
+    // A new claim joins the part that owns rules of the same product, such as `serverless.azure-functions.`.
+    const product = (id: string) => id.split(".").slice(0, 2).join(".");
+    const productOwners = new Map(Array.from(owners, ([id, file]) => [product(id), file]));
+    const claimBuckets = new Map<string, NonNullable<RegistryV2["supportContext"]>["claims"]>();
+    for (const claim of supportContext?.claims ?? []) {
+      const owner = claimOwners.get(claim.id) ?? productOwners.get(product(claim.id)) ?? last;
+      claimBuckets.set(owner, [...(claimBuckets.get(owner) ?? []), claim]);
+    }
     const next = new Map<string, string>();
     for (const [file, group] of buckets) {
       const evidence = evidenceBuckets.get(file);
+      const claims = claimBuckets.get(file);
       next.set(
         file,
         JSON.stringify(
@@ -110,7 +121,7 @@ export function writeRegistry(path: string, text: string) {
             rules: group,
             ...(evidence && { unmaintained: evidence }),
             ...(file === last && runtimeSupport && { runtimeSupport }),
-            ...(file === last && supportContext && { supportContext }),
+            ...(claims && { supportContext: { claims, ...(file === last && { fixes: supportContext?.fixes }) } }),
           },
           null,
           2,

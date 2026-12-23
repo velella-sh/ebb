@@ -848,5 +848,367 @@
       },
       "confidence": "confirmed"
     }
-  ]
+  ],
+  "supportContext": {
+    "claims": [
+      {
+        "id": "elixir.hex.cowlib.2.7.1.retired-2026-12-22",
+        "layer": "upstream",
+        "purl": "pkg:hex/cowlib",
+        "vers": "vers:semver/2.7.1",
+        "status": "unsupported",
+        "effectiveFrom": "2026-12-22",
+        "conditions": [
+          "cowlib 2.7.1 is retired on Hex. Reason code: invalid.",
+          "Publisher message, unverified guidance: Published with invalid version in .app file"
+        ],
+        "sources": [
+          {
+            "title": "Hex registry releases of cowlib",
+            "url": "https://repo.hex.pm/packages/cowlib",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Hex release retirement",
+            "url": "https://hexdocs.pm/hex/Mix.Tasks.Hex.Retire.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "elixir.hex.cowlib.2.7.2.retired-2026-12-22",
+        "layer": "upstream",
+        "purl": "pkg:hex/cowlib",
+        "vers": "vers:semver/2.7.2",
+        "status": "unsupported",
+        "effectiveFrom": "2026-12-22",
+        "conditions": [
+          "cowlib 2.7.2 is retired on Hex. Reason code: invalid.",
+          "Publisher message, unverified guidance: Published with invalid version in .app file"
+        ],
+        "sources": [
+          {
+            "title": "Hex registry releases of cowlib",
+            "url": "https://repo.hex.pm/packages/cowlib",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Hex release retirement",
+            "url": "https://hexdocs.pm/hex/Mix.Tasks.Hex.Retire.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "elixir.hex.ex_doc.0.17.0.retired-2026-12-22",
+        "layer": "upstream",
+        "purl": "pkg:hex/ex_doc",
+        "vers": "vers:semver/0.17.0",
+        "status": "unsupported",
+        "effectiveFrom": "2026-12-22",
+        "conditions": [
+          "ex_doc 0.17.0 is retired on Hex. Reason code: invalid.",
+          "Publisher message, unverified guidance: Search functionality was broken"
+        ],
+        "sources": [
+          {
+            "title": "Hex registry releases of ex_doc",
+            "url": "https://repo.hex.pm/packages/ex_doc",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Hex release retirement",
+            "url": "https://hexdocs.pm/hex/Mix.Tasks.Hex.Retire.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "elixir.hex.ex_doc.0.18.0.retired-2026-12-22",
+        "layer": "upstream",
+        "purl": "pkg:hex/ex_doc",
+        "vers": "vers:semver/0.18.0",
+        "status": "unsupported",
+        "effectiveFrom": "2026-12-22",
+        "conditions": [
+          "ex_doc 0.18.0 is retired on Hex. Reason code: invalid.",
+          "Publisher message, unverified guidance: The package does not compile"
+        ],
+        "sources": [
+          {
+            "title": "Hex registry releases of ex_doc",
+            "url": "https://repo.hex.pm/packages/ex_doc",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Hex release retirement",
+            "url": "https://hexdocs.pm/hex/Mix.Tasks.Hex.Retire.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "elixir.hex.hackney.1.6.4.retired-2026-12-22",
+        "layer": "upstream",
+        "purl": "pkg:hex/hackney",
+        "vers": "vers:semver/1.6.4",
+        "status": "unsupported",
+        "effectiveFrom": "2026-12-22",
+        "conditions": [
+          "hackney 1.6.4 is retired on Hex. Reason code: invalid."
+        ],
+        "sources": [
+          {
+            "title": "Hex registry releases of hackney",
+            "url": "https://repo.hex.pm/packages/hackney",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Hex release retirement",
+            "url": "https://hexdocs.pm/hex/Mix.Tasks.Hex.Retire.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "elixir.hex.hackney.1.6.6.retired-2026-12-22",
+        "layer": "upstream",
+        "purl": "pkg:hex/hackney",
+        "vers": "vers:semver/1.6.6",
+        "status": "unsupported",
+        "effectiveFrom": "2026-12-22",
+        "conditions": [
+          "hackney 1.6.6 is retired on Hex. Reason code: invalid."
+        ],
+        "sources": [
+          {
+            "title": "Hex registry releases of hackney",
+            "url": "https://repo.hex.pm/packages/hackney",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Hex release retirement",
+            "url": "https://hexdocs.pm/hex/Mix.Tasks.Hex.Retire.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "elixir.hex.hackney.3.0.0.retired-2026-12-22",
+        "layer": "upstream",
+        "purl": "pkg:hex/hackney",
+        "vers": "vers:semver/3.0.0",
+        "status": "unsupported",
+        "effectiveFrom": "2026-12-22",
+        "conditions": [
+          "hackney 3.0.0 is retired on Hex. Reason code: invalid.",
+          "Publisher message, unverified guidance: Use 3.0.1 instead"
+        ],
+        "sources": [
+          {
+            "title": "Hex registry releases of hackney",
+            "url": "https://repo.hex.pm/packages/hackney",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Hex release retirement",
+            "url": "https://hexdocs.pm/hex/Mix.Tasks.Hex.Retire.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "elixir.hex.phoenix_live_view.1.0.6.retired-2026-12-22",
+        "layer": "upstream",
+        "purl": "pkg:hex/phoenix_live_view",
+        "vers": "vers:semver/1.0.6",
+        "status": "unsupported",
+        "effectiveFrom": "2026-12-22",
+        "conditions": [
+          "phoenix_live_view 1.0.6 is retired on Hex. Reason code: other.",
+          "Publisher message, unverified guidance: Bug in form serialization"
+        ],
+        "sources": [
+          {
+            "title": "Hex registry releases of phoenix_live_view",
+            "url": "https://repo.hex.pm/packages/phoenix_live_view",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Hex release retirement",
+            "url": "https://hexdocs.pm/hex/Mix.Tasks.Hex.Retire.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "elixir.hex.phoenix_live_view.1.0.8.retired-2026-12-22",
+        "layer": "upstream",
+        "purl": "pkg:hex/phoenix_live_view",
+        "vers": "vers:semver/1.0.8",
+        "status": "unsupported",
+        "effectiveFrom": "2026-12-22",
+        "conditions": [
+          "phoenix_live_view 1.0.8 is retired on Hex. Reason code: other.",
+          "Publisher message, unverified guidance: Invalid version in bundled assets"
+        ],
+        "sources": [
+          {
+            "title": "Hex registry releases of phoenix_live_view",
+            "url": "https://repo.hex.pm/packages/phoenix_live_view",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Hex release retirement",
+            "url": "https://hexdocs.pm/hex/Mix.Tasks.Hex.Retire.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "elixir.hex.phoenix_live_view.1.1.6.retired-2026-12-22",
+        "layer": "upstream",
+        "purl": "pkg:hex/phoenix_live_view",
+        "vers": "vers:semver/1.1.6",
+        "status": "unsupported",
+        "effectiveFrom": "2026-12-22",
+        "conditions": [
+          "phoenix_live_view 1.1.6 is retired on Hex. Reason code: other.",
+          "Publisher message, unverified guidance: Regression"
+        ],
+        "sources": [
+          {
+            "title": "Hex registry releases of phoenix_live_view",
+            "url": "https://repo.hex.pm/packages/phoenix_live_view",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Hex release retirement",
+            "url": "https://hexdocs.pm/hex/Mix.Tasks.Hex.Retire.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "elixir.hex.plug.1.13.0.retired-2026-12-22",
+        "layer": "upstream",
+        "purl": "pkg:hex/plug",
+        "vers": "vers:semver/1.13.0",
+        "status": "unsupported",
+        "effectiveFrom": "2026-12-22",
+        "conditions": [
+          "plug 1.13.0 is retired on Hex. Reason code: invalid.",
+          "Publisher message, unverified guidance: Package has an incompatible breaking change"
+        ],
+        "sources": [
+          {
+            "title": "Hex registry releases of plug",
+            "url": "https://repo.hex.pm/packages/plug",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Hex release retirement",
+            "url": "https://hexdocs.pm/hex/Mix.Tasks.Hex.Retire.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "elixir.hex.plug.1.13.1.retired-2026-12-22",
+        "layer": "upstream",
+        "purl": "pkg:hex/plug",
+        "vers": "vers:semver/1.13.1",
+        "status": "unsupported",
+        "effectiveFrom": "2026-12-22",
+        "conditions": [
+          "plug 1.13.1 is retired on Hex. Reason code: invalid.",
+          "Publisher message, unverified guidance: Package has an incompatible breaking change"
+        ],
+        "sources": [
+          {
+            "title": "Hex registry releases of plug",
+            "url": "https://repo.hex.pm/packages/plug",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Hex release retirement",
+            "url": "https://hexdocs.pm/hex/Mix.Tasks.Hex.Retire.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "elixir.hex.plug.1.20.0.retired-2026-12-22",
+        "layer": "upstream",
+        "purl": "pkg:hex/plug",
+        "vers": "vers:semver/1.20.0",
+        "status": "unsupported",
+        "effectiveFrom": "2026-12-22",
+        "conditions": [
+          "plug 1.20.0 is retired on Hex. Reason code: invalid.",
+          "Publisher message, unverified guidance: Accidental breaking change on Plug.Conn.inform"
+        ],
+        "sources": [
+          {
+            "title": "Hex registry releases of plug",
+            "url": "https://repo.hex.pm/packages/plug",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Hex release retirement",
+            "url": "https://hexdocs.pm/hex/Mix.Tasks.Hex.Retire.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "elixir.hex.plug.1.20.1.retired-2026-12-22",
+        "layer": "upstream",
+        "purl": "pkg:hex/plug",
+        "vers": "vers:semver/1.20.1",
+        "status": "unsupported",
+        "effectiveFrom": "2026-12-22",
+        "conditions": [
+          "plug 1.20.1 is retired on Hex. Reason code: invalid.",
+          "Publisher message, unverified guidance: Accidental breaking change on Plug.Conn.upgrade"
+        ],
+        "sources": [
+          {
+            "title": "Hex registry releases of plug",
+            "url": "https://repo.hex.pm/packages/plug",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Hex release retirement",
+            "url": "https://hexdocs.pm/hex/Mix.Tasks.Hex.Retire.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "elixir.hex.tesla.1.8.1.retired-2026-12-22",
+        "layer": "upstream",
+        "purl": "pkg:hex/tesla",
+        "vers": "vers:semver/1.8.1",
+        "status": "unsupported",
+        "effectiveFrom": "2026-12-22",
+        "conditions": [
+          "tesla 1.8.1 is retired on Hex. Reason code: other.",
+          "Publisher message, unverified guidance: Version not conforming to semver"
+        ],
+        "sources": [
+          {
+            "title": "Hex registry releases of tesla",
+            "url": "https://repo.hex.pm/packages/tesla",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Hex release retirement",
+            "url": "https://hexdocs.pm/hex/Mix.Tasks.Hex.Retire.html",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      }
+    ]
+  }
 }

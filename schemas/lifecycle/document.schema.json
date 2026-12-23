@@ -198,6 +198,20 @@
         "accessedAt": {
           "$ref": "#/$defs/supportDate",
           "description": "ELF-COMPONENT-01. Support-context accessedAt field."
+        },
+        "archiveUrl": {
+          "type": "string",
+          "pattern": "^https://\\S+$",
+          "description": "ELF-COMPONENT-01. Support-context archiveUrl field."
+        },
+        "archivedAt": {
+          "$ref": "#/$defs/supportDate",
+          "description": "ELF-COMPONENT-01. Support-context archivedAt field."
+        },
+        "pointer": {
+          "type": "string",
+          "pattern": "^/",
+          "description": "ELF-COMPONENT-01. Support-context pointer field."
         }
       }
     },

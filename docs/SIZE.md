@@ -112,8 +112,16 @@ The Cargo yanked-version cohort adds 5 lifecycle entries for versions withdrawn 
 
 The Ubuntu ESM tier cohort adds component-scoped support context claims for `nginx`, `pcre3` and `redis`, each with exact build lists. The combined Worker measures 647,861 gzip bytes, so its budget rises from 632 KiB to 634 KiB.
 
-The Alpine branch cohort adds support context claims for `nginx`, `postgresql17` and `redis` per branch, repository and architecture. The combined Worker measures 649,579 gzip bytes, so its budget rises from 634 KiB to 636 KiB.
+The Alpine branch cohort adds support context claims for `nginx`, `postgresql17` and `redis` per branch, repository and architecture.
 
-The RHEL Application Streams cohort adds 13 scoped distribution claims for RHEL 8, 9 and 10 streams to `registry/distro.json`; two cohort records stay unresolved with reasons. Generated site data measures 31,748,971 bytes against the existing 31,900,000-byte budget. The gzipped all-rules response measures 662,763 bytes against the existing 663,000-byte budget. With both the Alpine branch and RHEL Application Streams cohorts, the combined Worker measures 651,189 gzip bytes, within the existing 636 KiB budget.
+The Debian support depth cohort adds 49 suite-scoped security support claims with exact binary build lists and archived exception references.
 
-The managed Kubernetes cohort adds support context claims for GKE release channels, EKS support stages and AKS support plans. The combined Worker measures 653,870 gzip bytes, so its budget rises from 636 KiB to 640 KiB.
+The RHEL Application Streams cohort adds 13 scoped distribution claims for RHEL 8, 9 and 10 streams to `registry/distro.json`; two cohort records stay unresolved with reasons. Generated site data measures 31,748,971 bytes against the existing 31,900,000-byte budget. The gzipped all-rules response measures 662,763 bytes against the existing 663,000-byte budget.
+
+With the Alpine, Debian support depth and RHEL Application Streams cohorts, the combined Worker measures 653,304 gzip bytes, so its budget rises from 634 KiB to 640 KiB.
+
+The Hackage cohort adds 12 package deprecation rules in a new `haskell` registry. The gzipped all-rules response measures 663,928 bytes, so `ebb.staticApiBudgets.allGzip` rises from 663,000 to 671,000 bytes (about 1% headroom). The combined Worker measures 659,768 gzip bytes, so its budget rises from 644 KiB to 649 KiB.
+
+The Hex retirement cohort adds support context claims for 15 retired releases to `registry/elixir.json`. With the serverless lifecycle and Hackage cohorts merged, the combined Worker measures 660,580 gzip bytes, within the 649 KiB budget.
+
+The managed Kubernetes cohort adds support context claims for GKE release channels, EKS support stages and AKS support plans. With it merged, the combined Worker measures 663,394 gzip bytes, within the 649 KiB budget.

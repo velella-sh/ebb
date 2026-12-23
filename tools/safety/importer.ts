@@ -47,7 +47,10 @@ export function planImporter(
   const diff = drafts ? diffDrafts(drafts, registry, acknowledged) : undefined;
   const limited = diff ? budget(diff, registry.rules.length, state.resumeAfterFailures) : undefined;
   const reasons = detectAnomalies(drafts, diff, registry.rules);
-  const hash = drafts?.rules.length ? sourceHash(drafts, source) : undefined;
+  const hash =
+    drafts && (drafts.rules.length > 0 || drafts.supportContext?.claims.length)
+      ? sourceHash(drafts, source)
+      : undefined;
   const carried = !!limited && Object.values(limited.carried).some(Boolean);
   return { diff, limited, reasons, hash, decision: quarantine(state.pending, hash, reasons, carried) };
 }
@@ -86,7 +89,7 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
     status === "success" ? (JSON.parse(await readFile(join(dir, "source.json"), "utf8")) as DraftRegistry) : undefined;
   if (observedDrafts && (!slug.test(observedDrafts.ecosystem) || observedDrafts.importer !== importer))
     throw new Error("Unexpected draft artifact.");
-  let clean: boolean | undefined = !!observedDrafts?.rules.length;
+  let clean: boolean | undefined = !!observedDrafts?.rules.length || !!observedDrafts?.supportContext?.claims.length;
   let admitted = false;
 
   let details = "No valid source data";
@@ -156,7 +159,10 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
         dispositions.set(id, { outcome: plan.decision.allow ? "carried" : "quarantined" });
     }
     if (batch && plan.decision.allow) {
-      const ids = [...batch.added, ...batch.changed].map(({ id }) => id);
+      const claimBatch = plan.limited?.supportContext;
+      const ids = [...batch.added, ...batch.changed, ...(claimBatch?.added ?? []), ...(claimBatch?.changed ?? [])].map(
+        ({ id }) => id,
+      );
       const packRoutes = () =>
         execFileSync(process.execPath, ["dist/tools/site-data/pack-routes.js"], { stdio: "inherit" });
       try {

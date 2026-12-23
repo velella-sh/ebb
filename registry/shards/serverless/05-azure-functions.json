@@ -343,5 +343,309 @@
         "note": "Microsoft publishes the Azure Functions runtime support dates in its runtime versions table. No separate official announcement with the same date was identified."
       }
     }
-  ]
+  ],
+  "supportContext": {
+    "claims": [
+      {
+        "id": "serverless.azure-functions.dotnet.in-process.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-functions-dotnet",
+        "vers": "vers:semver/*",
+        "status": "supported",
+        "scope": {
+          "provider": "azure-functions",
+          "stream": "in-process"
+        },
+        "effectiveTo": "2026-11-09",
+        "conditions": [
+          "The .NET in-process model is before its end of support."
+        ],
+        "sources": [
+          {
+            "title": "Supported languages in Azure Functions",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.azure-functions.dotnet.in-process.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-functions-dotnet",
+        "vers": "vers:semver/*",
+        "status": "unsupported",
+        "scope": {
+          "provider": "azure-functions",
+          "stream": "in-process"
+        },
+        "effectiveFrom": "2026-11-10",
+        "conditions": [
+          "Support for the .NET in-process model has ended. Migrate to the isolated worker model."
+        ],
+        "sources": [
+          {
+            "title": "Supported languages in Azure Functions",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.azure-functions.dotnet11.isolated.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-functions-dotnet",
+        "vers": "vers:semver/>=11.0.0|<12.0.0",
+        "status": "supported",
+        "scope": {
+          "provider": "azure-functions",
+          "stream": "isolated"
+        },
+        "effectiveTo": "2028-11-13",
+        "conditions": [
+          ".NET 11 (isolated worker model) is listed as GA."
+        ],
+        "sources": [
+          {
+            "title": "Supported languages in Azure Functions",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.azure-functions.dotnet11.isolated.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-functions-dotnet",
+        "vers": "vers:semver/>=11.0.0|<12.0.0",
+        "status": "unsupported",
+        "scope": {
+          "provider": "azure-functions",
+          "stream": "isolated"
+        },
+        "effectiveFrom": "2028-11-14",
+        "conditions": [
+          ".NET 11 (isolated worker model) has reached its end-of-support date."
+        ],
+        "sources": [
+          {
+            "title": "Supported languages in Azure Functions",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.azure-functions.dotnet10.isolated.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-functions-dotnet",
+        "vers": "vers:semver/>=10.0.0|<11.0.0",
+        "status": "supported",
+        "scope": {
+          "provider": "azure-functions",
+          "stream": "isolated"
+        },
+        "effectiveTo": "2028-11-13",
+        "conditions": [
+          ".NET 10 (isolated worker model) is listed as GA."
+        ],
+        "sources": [
+          {
+            "title": "Supported languages in Azure Functions",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.azure-functions.dotnet10.isolated.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-functions-dotnet",
+        "vers": "vers:semver/>=10.0.0|<11.0.0",
+        "status": "unsupported",
+        "scope": {
+          "provider": "azure-functions",
+          "stream": "isolated"
+        },
+        "effectiveFrom": "2028-11-14",
+        "conditions": [
+          ".NET 10 (isolated worker model) has reached its end-of-support date."
+        ],
+        "sources": [
+          {
+            "title": "Supported languages in Azure Functions",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.azure-functions.node26.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-functions-node",
+        "vers": "vers:semver/>=26.0.0|<27.0.0",
+        "status": "supported",
+        "scope": {
+          "provider": "azure-functions"
+        },
+        "effectiveTo": "2029-04-29",
+        "conditions": [
+          "Node.js 26 is listed as GA (Linux), Preview (Windows)."
+        ],
+        "sources": [
+          {
+            "title": "Supported languages in Azure Functions",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.azure-functions.node26.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-functions-node",
+        "vers": "vers:semver/>=26.0.0|<27.0.0",
+        "status": "unsupported",
+        "scope": {
+          "provider": "azure-functions"
+        },
+        "effectiveFrom": "2029-04-30",
+        "conditions": [
+          "Node.js 26 has reached its end-of-support date."
+        ],
+        "sources": [
+          {
+            "title": "Supported languages in Azure Functions",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.azure-functions.node24.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-functions-node",
+        "vers": "vers:semver/>=24.0.0|<25.0.0",
+        "status": "supported",
+        "scope": {
+          "provider": "azure-functions"
+        },
+        "effectiveTo": "2028-04-29",
+        "conditions": [
+          "Node.js 24 is listed as GA."
+        ],
+        "sources": [
+          {
+            "title": "Supported languages in Azure Functions",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.azure-functions.node24.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-functions-node",
+        "vers": "vers:semver/>=24.0.0|<25.0.0",
+        "status": "unsupported",
+        "scope": {
+          "provider": "azure-functions"
+        },
+        "effectiveFrom": "2028-04-30",
+        "conditions": [
+          "Node.js 24 has reached its end-of-support date."
+        ],
+        "sources": [
+          {
+            "title": "Supported languages in Azure Functions",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.azure-functions.node22.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-functions-node",
+        "vers": "vers:semver/>=22.0.0|<23.0.0",
+        "status": "supported",
+        "scope": {
+          "provider": "azure-functions"
+        },
+        "effectiveTo": "2027-04-29",
+        "conditions": [
+          "Node.js 22 is listed as GA."
+        ],
+        "sources": [
+          {
+            "title": "Supported languages in Azure Functions",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.azure-functions.node22.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-functions-node",
+        "vers": "vers:semver/>=22.0.0|<23.0.0",
+        "status": "unsupported",
+        "scope": {
+          "provider": "azure-functions"
+        },
+        "effectiveFrom": "2027-04-30",
+        "conditions": [
+          "Node.js 22 has reached its end-of-support date."
+        ],
+        "sources": [
+          {
+            "title": "Supported languages in Azure Functions",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.azure-functions.powershell7.6.supported",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-functions-powershell",
+        "vers": "vers:semver/>=7.6.0|<7.7.0",
+        "status": "supported",
+        "scope": {
+          "provider": "azure-functions"
+        },
+        "effectiveTo": "2028-11-13",
+        "conditions": [
+          "PowerShell 7.6 is listed as GA."
+        ],
+        "sources": [
+          {
+            "title": "Supported languages in Azure Functions",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "serverless.azure-functions.powershell7.6.deprecated",
+        "layer": "managed-service",
+        "purl": "pkg:generic/azure-functions-powershell",
+        "vers": "vers:semver/>=7.6.0|<7.7.0",
+        "status": "unsupported",
+        "scope": {
+          "provider": "azure-functions"
+        },
+        "effectiveFrom": "2028-11-14",
+        "conditions": [
+          "PowerShell 7.6 has reached its end-of-support date."
+        ],
+        "sources": [
+          {
+            "title": "Supported languages in Azure Functions",
+            "url": "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      }
+    ]
+  }
 }

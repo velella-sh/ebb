@@ -6,6 +6,7 @@ import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { validateRegistryV2 } from "../../src/registry.js";
 import type { DraftRegistry } from "../../tools/importers/types.js";
+import { limitFor } from "../../tools/safety/budget.js";
 import { planImporter, type SafetyState } from "../../tools/safety/importer.js";
 
 const idle: SafetyState = { version: 1, lastRun: 0, events: [] };
@@ -69,6 +70,44 @@ test("planImporter admits an unchanged source, and confirms a held one on the ne
     "https://example.test/other",
   );
   assert.deepEqual(changedSource.decision.events, ["dropped"]);
+});
+
+test("planImporter batches claims-only drafts and confirms an identical retry", async () => {
+  const registry = validateRegistryV2(await readFile("registry/distro.json", "utf8"));
+  const template = registry.supportContext?.claims[0];
+  assert.ok(template);
+  const limit = limitFor("added", registry.rules.length);
+  const claims = Array.from({ length: limit + 1 }, (_, index) => ({
+    ...template,
+    id: `distro.debian.fixture.claim-${index}`,
+  }));
+  const drafts: DraftRegistry = {
+    importer: "debian-support-depth",
+    ecosystem: "distro",
+    observedAt: "2026-12-08",
+    rules: [],
+    notes: [],
+    supportContext: { claims },
+  };
+  const first = planImporter(registry, drafts, idle, {}, "https://example.test/source");
+  assert.deepEqual(first.reasons, []);
+  assert.ok(first.hash);
+  assert.equal(first.limited?.batch.added.length, 0);
+  assert.equal(first.limited?.supportContext?.added.length, limit);
+  assert.equal(first.limited?.carried.added, 1);
+  assert.equal(first.decision.allow, true);
+  assert.deepEqual(first.decision.events, []);
+
+  const second = planImporter(
+    registry,
+    drafts,
+    { ...idle, pending: { hash: first.hash, confirmed: false } },
+    {},
+    "https://example.test/source",
+  );
+  assert.equal(second.hash, first.hash);
+  assert.equal(second.decision.allow, true);
+  assert.deepEqual(second.decision.events, ["confirmed"]);
 });
 
 // The entry point runs only as a script, so exercise it in a scratch checkout with real files.

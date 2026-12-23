@@ -7,9 +7,21 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-23 · Hackage deprecations
+
+The [Hackage deprecations contract](https://velella.sh/ebb/spec/hackage-deprecations/) adds `deprecated` rules for `pkg:hackage` packages with their declared successors. Existing payloads and readers are unchanged.
+
+## 2026-12-23 · Hex release retirements
+
+The [Hex release retirements contract](https://velella.sh/ebb/spec/hex-retirements/) adds upstream support context claims for retired Hex releases, and the optional `withdrawnOn` claim field for a claim the publisher took back. A query without `asOf` ignores a withdrawn claim. Existing claims and payloads are unchanged.
+
 ## 2026-12-23 · Alpine branches and repositories
 
 The [Alpine branches and repositories contract](https://velella.sh/ebb/spec/alpine-branches/) adds support context claims by branch, repository, architecture and package revision over a fixed Alpine package cohort. Existing payloads and readers are unchanged.
+
+## 2026-12-22 · Serverless lifecycle stages
+
+The [serverless lifecycle stages contract](https://velella.sh/ebb/spec/serverless-lifecycle/) adds managed-service support context claims for Google Cloud Run functions generations and Azure Functions worker models. Existing payloads, readers and rule IDs are unchanged.
 
 ## 2026-12-22 · Managed Kubernetes channels and plans
 
@@ -26,6 +38,10 @@ The [RHEL Application Streams contract](https://velella.sh/ebb/spec/rhel-appstre
 ## 2026-12-22 · Ubuntu Pro and ESM tiers
 
 The [Ubuntu Pro and ESM tiers contract](https://velella.sh/ebb/spec/ubuntu-esm-depth/) adds component-scoped support context claims for standard, ESM Infra, ESM Apps and Legacy terms over a fixed Ubuntu source package cohort. Existing payloads and readers are unchanged.
+
+## 2026-12-22 · Debian package support exceptions
+
+The [support-context contract](https://velella.sh/ebb/spec/support-context/) records suite-scoped Debian limited and ended package support exceptions on exact binary builds, with archived source references and row pointers. Fixed-cohort coverage, unresolved records, freshness and precision are reported in `metrics/coverage/debian-support-depth.json`.
 
 ## 2026-12-22 · Cargo yanked versions
 

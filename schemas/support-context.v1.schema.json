@@ -30,7 +30,10 @@
       "properties": {
         "title": { "$ref": "#/$defs/nonEmpty" },
         "url": { "type": "string", "pattern": "^https://\\S+$" },
-        "accessedAt": { "$ref": "#/$defs/date" }
+        "accessedAt": { "$ref": "#/$defs/date" },
+        "archiveUrl": { "type": "string", "pattern": "^https://\\S+$" },
+        "archivedAt": { "$ref": "#/$defs/date" },
+        "pointer": { "type": "string", "pattern": "^/" }
       }
     },
     "advisory": {

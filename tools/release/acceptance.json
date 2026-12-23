@@ -414,9 +414,29 @@
       "run": ["node", "--test", "dist/tests/packed-lambda-consequences.test.js"]
     },
     {
+      "key": "debian-support-depth-6",
+      "epic": 2619,
+      "run": ["node", "--test", "dist/tests/packed-debian-support-depth.test.js"]
+    },
+    {
       "key": "alpine-branches-5",
       "epic": 2622,
       "run": ["node", "--test", "dist/tests/packed-alpine-branches.test.js"]
+    },
+    {
+      "key": "hackage-deprecations-5",
+      "epic": 2632,
+      "run": ["node", "--test", "dist/tests/packed-hackage-deprecations.test.js"]
+    },
+    {
+      "key": "serverless-lifecycle-5",
+      "epic": 2630,
+      "run": ["node", "--test", "dist/tests/packed-serverless-lifecycle.test.js"]
+    },
+    {
+      "key": "hex-retirements-5",
+      "epic": 2631,
+      "run": ["node", "--test", "dist/tests/packed-hex-retirements.test.js"]
     },
     {
       "key": "managed-kubernetes-depth-6",

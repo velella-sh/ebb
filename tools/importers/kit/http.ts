@@ -143,6 +143,17 @@ export async function liveBytes(url: string, timeoutMs: number, attempts = 3): P
     }
 }
 
+/** Where a request ends up after redirects, for services that answer with the address of what they made. */
+export async function liveFinalUrl(url: string, timeoutMs: number): Promise<string> {
+  const response = await globalThis.fetch(url, {
+    headers: { "user-agent": "ebb-importer (+https://github.com/velella-sh/ebb)" },
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  await response.body?.cancel();
+  if (!response.ok) throw new ImporterError(`GET ${url} failed: HTTP ${response.status}`);
+  return response.url;
+}
+
 /** A context that reads from the network, for maintainer runs and scheduled CI. */
 export function liveContext(
   now: Date = new Date(),

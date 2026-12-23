@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import type { RegistryV2Rule } from "../../src/registry.js";
+import type { SupportContextClaim } from "../../src/support-context.js";
 import type { Report } from "../../tools/accuracy/compare.js";
 import type { DraftDiff } from "../../tools/importers/diff.js";
 import { accuracyCounts, accuracyRegression } from "../../tools/safety/accuracy.js";
@@ -58,6 +59,29 @@ test("per-kind budgets enforce the count and share, in id order across runs", ()
     draft.added = draft.added.filter(({ id }) => !chosen.has(id));
   }
   assert.deepEqual(applied, initial.map(({ id }) => id).sort());
+});
+
+test("the change budget is shared across rules and support claims", () => {
+  const claim = (id: string) => ({ id }) as SupportContextClaim;
+  const diff: DraftDiff = {
+    importer: "fixture",
+    ecosystem: "distro",
+    added: [{ id: "01" } as RegistryV2Rule],
+    changed: [],
+    removed: [],
+    unchanged: [],
+    acknowledged: [],
+    duplicates: [],
+    supportContext: {
+      added: [claim("03"), claim("04")],
+      changed: [],
+      unchanged: [],
+    },
+  };
+  const result = budget(diff, 40);
+  const selected = [...result.batch.added, ...result.supportContext!.added].map(({ id }) => id);
+  assert.deepEqual(selected, ["01", "03"]);
+  assert.equal(result.carried.added, 1);
 });
 
 test("quarantine admits the same source on the second run, carries confirmation, and drops a changed source", () => {
