@@ -381,7 +381,7 @@ function phpSupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Cap
 /** Apple states no lifecycle wording, only the minimum an upload must be built with. */
 function appleSubmissionClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
   const platform = /^pkg:generic\/(ios|ipados|tvos|visionos|watchos)-sdk$/u.exec(rule.purl)?.[1];
-  const major = /^vers:semver\/<(\d+)\.0\.0$/u.exec(rule.vers)?.[1];
+  const major = /^vers:semver\/(?:>=\d+\.0\.0\|)?<(\d+)\.0\.0$/u.exec(rule.vers)?.[1];
   const page = citedCapture(rule, APPLE_PAGE_URL, captures);
   if (!platform || !major || !page || rule.event !== "end-of-support") return;
   const notice = parseNotices(page.body).notices.find(({ sdks }) => sdks[platform] === Number(major));

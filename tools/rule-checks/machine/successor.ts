@@ -1,3 +1,4 @@
+import { PAGE_URL as APPLE_PAGE_URL, parseNotices } from "../../importers/apple-submission-rules.js";
 import { formatPurl, parsePurl, purlIdentity } from "../../../src/purl.js";
 import type { RegistryV2Rule } from "../../../src/registry.js";
 import { parseVers, validateVersVersions, versionScheme, versContains } from "../../../src/vers.js";
@@ -164,7 +165,18 @@ export function nugetInventory(component: Component, captures: ReadonlyMap<strin
   return versions;
 }
 
+/** Apple publishes no SDK index; the accepted major its upload notice names is the evidence for a successor. */
+function appleSdkRelease(component: Component, captures: ReadonlyMap<string, Capture>): Release | undefined {
+  const platform = /^(ios|ipados|tvos|visionos|watchos)-sdk$/u.exec(component.name)?.[1];
+  const page = captures.get(APPLE_PAGE_URL);
+  if (component.type !== "generic" || !platform || !page) return;
+  const major = parseNotices(page.body).notices.find(({ sdks }) => sdks[platform])?.sdks[platform];
+  return major ? { version: `${major}.0.0`, retired: false } : undefined;
+}
+
 function release(component: Component, captures: ReadonlyMap<string, Capture>, range?: string): Release | undefined {
+  const apple = appleSdkRelease(component, captures);
+  if (apple) return apple;
   const [url, alternate] = endpoints(component);
   if (!url) return;
   const capture =
