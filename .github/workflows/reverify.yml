@@ -77,4 +77,4 @@ jobs:
         run: |
           printf '[Reverification run](%s/%s/actions/runs/%s)\n\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/body.md"
           cat "$GITHUB_STEP_SUMMARY" >> "$RUNNER_TEMP/body.md"
-          bash tools/safety/publish-refresh.sh reverify "$RUNNER_TEMP/body.md"
+          node --experimental-strip-types tools/safety/publish-refresh.ts reverify "$RUNNER_TEMP/body.md"

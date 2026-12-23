@@ -42,8 +42,13 @@ test("workflow dependencies and CI install commands are pinned", async () => {
   for (const path of files) {
     if (/^\.github\/(?:actions|workflows).+\.ya?ml$/.test(path)) {
       checkWorkflow(parse(await readFile(path, "utf8")), path);
-    } else if (path.endsWith(".sh")) {
-      checkInstalls(await readFile(path, "utf8"), path);
+    } else if (/^tools\/.+\.ts$/.test(path)) {
+      // Release scripts start commands with argument arrays, so match that shape.
+      assert.doesNotMatch(
+        await readFile(path, "utf8"),
+        /\b(?:run|capture|succeeds|execFileSync|spawnSync)\(\s*"(?:npx"|npm"\s*,\s*\[\s*"(?:install|i|add)"|pip3?"\s*,\s*\[\s*"install")/,
+        path,
+      );
     } else if (path.endsWith("/Dockerfile")) {
       for (const [, image] of (await readFile(path, "utf8")).matchAll(/^FROM\s+(\S+)/gim)) {
         if (image !== "scratch") assert.match(image!, digest, path);
@@ -324,7 +329,7 @@ test("scheduled importer observations are read-only and promotion requires main 
   const policy = propose.steps.findIndex((step: { id?: string }) => step.id === "policy");
   assert.equal(propose.steps[policy]?.uses, "./.github/actions/importer-safety");
   const publish = propose.steps[policy + 1];
-  assert.match(publish.run, /tools\/safety\/promote\.sh/);
+  assert.match(publish.run, /tools\/safety\/promote\.ts/);
   assert.equal(
     publish.if,
     "steps.policy.outputs.decision == 'candidate' || (!inputs.candidates-only && steps.policy.outputs.decision != '')",

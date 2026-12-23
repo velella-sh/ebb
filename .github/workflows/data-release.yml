@@ -499,7 +499,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           git fetch origin "refs/tags/data-v$VERSION:refs/tags/data-v$VERSION"
-          bash tools/docs/docs-release.sh write "$VERSION"
+          node --experimental-strip-types tools/docs/docs-release.ts write "$VERSION"
       - name: Open and auto-merge the numbers pull request
         if: steps.publish.outputs.published == 'true' && github.ref == 'refs/heads/main'
         env:

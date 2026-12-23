@@ -130,7 +130,14 @@ function canonical(value: unknown): string {
   );
 }
 
-function buildBundle(version: string, sequence: number, createdAt: string, digit: string, variant: string, padding: string) {
+function buildBundle(
+  version: string,
+  sequence: number,
+  createdAt: string,
+  digit: string,
+  variant: string,
+  padding: string,
+) {
   const manifest = {
     schemaVersion: "ebb.data-bundle.v2",
     sequence,
@@ -158,7 +165,9 @@ function makeVectors() {
   const padding = "shared-padding-".repeat(40);
   const base = buildBundle("2026.12.20", 1, "2026-12-20T00:00:00Z", "1", "base", padding);
   const target = buildBundle("2026.12.21", 2, "2026-12-21T00:00:00Z", "2", "target", padding);
-  const signature = Buffer.from('{"mediaType":"application/vnd.dev.sigstore.bundle+json;version=0.3","synthetic":true}');
+  const signature = Buffer.from(
+    '{"mediaType":"application/vnd.dev.sigstore.bundle+json;version=0.3","synthetic":true}',
+  );
   const pad = Buffer.from(padding);
   const baseStart = base.indexOf(pad);
   const targetStart = target.indexOf(pad);
@@ -212,7 +221,13 @@ function writeVectors() {
       input: { delta, baseBase64: encode(base), signatureBase64: encode(signatureBytes) },
       expected,
     });
-  const reject = (id: string, description: string, reason: string, edit: (delta: typeof valid) => void, spec: string) => {
+  const reject = (
+    id: string,
+    description: string,
+    reason: string,
+    edit: (delta: typeof valid) => void,
+    spec: string,
+  ) => {
     const delta = structuredClone(valid);
     edit(delta);
     add(id, "negative", description, delta, { valid: false, reason }, [spec]);

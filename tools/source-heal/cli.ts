@@ -123,9 +123,18 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
         const body = join(temp, "body.md");
         await writeFile(body, formatHealPrBody(healed));
         pr = (
-          await exec("bash", [resolve("tools/safety/publish-refresh.sh"), `source-heal-${documentKey(url)}`, body], {
-            cwd: tree,
-          })
+          await exec(
+            process.execPath,
+            [
+              "--experimental-strip-types",
+              resolve("tools/safety/publish-refresh.ts"),
+              `source-heal-${documentKey(url)}`,
+              body,
+            ],
+            {
+              cwd: tree,
+            },
+          )
         ).stdout.trim();
       }
       for (const { ecosystem } of rules) attempted.set(ecosystem, (attempted.get(ecosystem) ?? 0) + 1);

@@ -46,7 +46,7 @@ runs:
         archive="ebb-conformance-$VERSION.tar.gz"
         (cd "$RUNNER_TEMP/conformance-release" && sha256sum --check "$archive.sha256")
         tar -xzf "$RUNNER_TEMP/conformance-release/$archive"
-        bash "$GITHUB_WORKSPACE/tools/ci-pins/install-ebb.sh" "$ASSETS/velella-ebb-$VERSION.tgz"
+        node --experimental-strip-types "$GITHUB_WORKSPACE/tools/ci-pins/install-ebb.ts" "$ASSETS/velella-ebb-$VERSION.tgz"
         jq -s add conformance/vectors/{matching,events,aliases,dates,predictions,vers-edges,extension-fields,unmaintained}.json > common.json
         jq -s add common.json conformance/vectors/replacements.json > full.json
         profiles=historical-projection,ebb.prediction.v1,purl-aliases,unmaintained

@@ -71,9 +71,13 @@ async function publishDates(
     const body = join(temporary, "body.md");
     await writeFile(body, prBody(source, changes, archive));
     return (
-      await run("bash", [resolve("tools/safety/publish-refresh.sh"), `vendor-drift-${short}`, body], {
-        cwd: tree,
-      })
+      await run(
+        process.execPath,
+        ["--experimental-strip-types", resolve("tools/safety/publish-refresh.ts"), `vendor-drift-${short}`, body],
+        {
+          cwd: tree,
+        },
+      )
     ).stdout.trim();
   } finally {
     await git(["worktree", "remove", "--force", tree]).catch(() => undefined);

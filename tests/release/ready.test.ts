@@ -409,10 +409,7 @@ esac`,
   write("metrics/scorecard/after-0.2.9.json", read("metrics/scorecard/after-0.2.6.json"));
   write("verified/v0.2.9.json", read("verified/v0.2.8.json"));
   write("verified/readiness.md.json", read("verified/readiness.md.json").replace("0.2.8", "0.2.9"));
-  const files = [
-    "conformance/cpe/vectors.json",
-    "metrics/coverage/products-0.2.9.json",
-  ];
+  const files = ["conformance/cpe/vectors.json", "metrics/coverage/products-0.2.9.json"];
   for (const path of files) write(path, readFileSync(path, "utf8"));
   const count = JSON.parse(read(files[0]!)).length;
   const allReaders = {

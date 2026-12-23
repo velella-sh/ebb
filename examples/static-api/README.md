@@ -14,7 +14,7 @@ Every component is accessible via standard HTTP GET at `/<type>/<name>.json`.
 Run the included shell script:
 
 ```bash
-./examples/static-api/check.sh pkg:npm/request
+./examples/static-api/check.ts pkg:npm/request
 ```
 
 Or query directly with `curl`:

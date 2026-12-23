@@ -102,12 +102,21 @@ function bundleVectors() {
     make("extra-file", "file-set", (data) => (data.files["registry/extra.json"] = {})),
     make("wrong-size", "file-size", (data) => (data.manifest.files[0].bytes = 1)),
     make("wrong-file-digest", "file-digest", wrongDigest),
-    make("wrong-content-digest", "content-digest", (data) => (data.manifest.contentDigest = `sha256:${"0".repeat(64)}`)),
+    make(
+      "wrong-content-digest",
+      "content-digest",
+      (data) => (data.manifest.contentDigest = `sha256:${"0".repeat(64)}`),
+    ),
     make("reordered-keys", "verified", (data) => {
       data.files[REGISTRY] = Object.fromEntries(Object.entries(data.files[REGISTRY]).reverse());
     }),
     make("unicode-utf16-key-order", "verified", undefined, "03", true),
-    make("unsupported-format", "unsupported-format", (data) => (data.manifest.schemaVersion = "ebb.data-bundle.v9"), "02"),
+    make(
+      "unsupported-format",
+      "unsupported-format",
+      (data) => (data.manifest.schemaVersion = "ebb.data-bundle.v9"),
+      "02",
+    ),
     make("newer-reader-required", "minimum-version", (data) => (data.manifest.minimumEbbVersion = "99.0.0"), "02"),
   ];
 }

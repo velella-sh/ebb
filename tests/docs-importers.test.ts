@@ -160,7 +160,7 @@ test("the weekly NuGet catalog scan and manual ranked review use separate inputs
   assert.deepEqual(workflow.jobs.propose.permissions, { contents: "write", "pull-requests": "write" });
   assert.equal(reusable.jobs.propose.needs, "draft");
   const proposeSteps = reusable.jobs.propose.steps as { run?: string; uses?: string }[];
-  assert.ok(proposeSteps.some(({ run }) => run?.includes('tools/safety/promote.sh "$IMPORTER"')));
+  assert.ok(proposeSteps.some(({ run }) => run?.includes('tools/safety/promote.ts "$IMPORTER"')));
   assert.ok(proposeSteps.some(({ uses }) => uses === "./.github/actions/importer-safety"));
   assert.ok(!proposeSteps.some(({ run }) => /git push\b.*\bmain\b/.test(run ?? "")));
 });

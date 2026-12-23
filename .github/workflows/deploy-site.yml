@@ -122,7 +122,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           inputs="$RUNNER_TEMP/coverage-inputs"
-          bash tools/coverage/prepare-inputs.sh "$inputs"
+          node --experimental-strip-types tools/coverage/prepare-inputs.ts "$inputs"
           release_dir="$RUNNER_TEMP/site-release"
           bundle="ebb-data-$SITE_DATA_VERSION.json"
           args=()
@@ -245,7 +245,7 @@ jobs:
           tools="$RUNNER_TEMP/site-tools"
           fixture="$(mktemp -d "$RUNNER_TEMP/tool-island-fixture.XXXXXX")"
           cp tests/fixtures/site-tool-island/index.md "$fixture/"
-          npx tsc tests/fixtures/site-tool-island/release.ts --target es2022 --module esnext --outDir "$fixture"
+          node_modules/.bin/tsc tests/fixtures/site-tool-island/release.ts --target es2022 --module esnext --outDir "$fixture"
           cp docs/_data/site-records/data-releases.json "$fixture/"
           "$tools/node_modules/.bin/mizzen" build "$fixture" --theme "$tools/node_modules/@velella/lateen" --out "$RUNNER_TEMP/tool-island-site"
           cat > "$tools/check-tool-island.mjs" <<'EOF'

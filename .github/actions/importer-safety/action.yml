@@ -25,11 +25,11 @@ runs:
         STATE_DIR: ${{ inputs.directory }}
         PERSIST_STATE: ${{ inputs.persist-state }}
       run: |
-        bash tools/safety/state.sh read "$IMPORTER" "$STATE_DIR"
+        node --experimental-strip-types tools/safety/state.ts read "$IMPORTER" "$STATE_DIR"
         npm run build --silent
         node dist/tools/safety/importer.js "$IMPORTER" "$STATE_DIR" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
         if [[ "$PERSIST_STATE" == true ]]; then
-          bash tools/safety/state.sh write "$IMPORTER" "$STATE_DIR"
+          node --experimental-strip-types tools/safety/state.ts write "$IMPORTER" "$STATE_DIR"
         fi
         decision=$(cat "$STATE_DIR/decision" 2>/dev/null || echo skipped)
         echo "decision=$decision" >> "$GITHUB_OUTPUT"

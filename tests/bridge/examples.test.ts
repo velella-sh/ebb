@@ -9,7 +9,7 @@ const REPO_ROOT = resolve(process.cwd());
 const TRIVY_FIXTURES = join(REPO_ROOT, "tests", "fixtures", "trivy");
 const GRYPE_FIXTURES = join(REPO_ROOT, "tests", "fixtures", "grype");
 
-test("scan-trivy.sh runs mock trivy and produces lifecycle table", () => {
+test("scan-trivy.ts runs mock trivy and produces lifecycle table", () => {
   const tempDir = mkdtempSync(join(tmpdir(), "scan-trivy-test-"));
   try {
     const mockTrivy = join(tempDir, "trivy");
@@ -18,7 +18,7 @@ test("scan-trivy.sh runs mock trivy and produces lifecycle table", () => {
     writeFileSync(mockTrivy, `#!/bin/sh\ncat "${reportPath}"\n`, "utf8");
     chmodSync(mockTrivy, 0o755);
 
-    const script = join(REPO_ROOT, "examples", "scanners", "scan-trivy.sh");
+    const script = join(REPO_ROOT, "examples", "scanners", "scan-trivy.ts");
     const binScript = join(REPO_ROOT, "dist", "src", "bin.js");
 
     const stdout = execFileSync(script, ["alpine:3.14"], {
@@ -37,7 +37,7 @@ test("scan-trivy.sh runs mock trivy and produces lifecycle table", () => {
   }
 });
 
-test("scan-grype.sh runs mock grype and produces lifecycle table", () => {
+test("scan-grype.ts runs mock grype and produces lifecycle table", () => {
   const tempDir = mkdtempSync(join(tmpdir(), "scan-grype-test-"));
   try {
     const mockGrype = join(tempDir, "grype");
@@ -46,7 +46,7 @@ test("scan-grype.sh runs mock grype and produces lifecycle table", () => {
     writeFileSync(mockGrype, `#!/bin/sh\ncat "${reportPath}"\n`, "utf8");
     chmodSync(mockGrype, 0o755);
 
-    const script = join(REPO_ROOT, "examples", "scanners", "scan-grype.sh");
+    const script = join(REPO_ROOT, "examples", "scanners", "scan-grype.ts");
     const binScript = join(REPO_ROOT, "dist", "src", "bin.js");
 
     const stdout = execFileSync(script, ["alpine:3.14"], {

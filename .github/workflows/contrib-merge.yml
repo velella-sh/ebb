@@ -108,4 +108,4 @@ jobs:
           EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
         run: |
           echo "Record contribution verification for #$PR." > "$RUNNER_TEMP/body.md"
-          bash tools/safety/publish-refresh.sh "contrib-$PR" "$RUNNER_TEMP/body.md"
+          node --experimental-strip-types tools/safety/publish-refresh.ts "contrib-$PR" "$RUNNER_TEMP/body.md"
