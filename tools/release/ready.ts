@@ -454,14 +454,14 @@ export function coverageTotals(lcov: string) {
   return totals;
 }
 
-function checkEvidence(key: string, repository: string) {
+export function checkEvidence(key: string, repository: string, revision = "HEAD") {
   if (key === "milestone-debt-6") {
     const milestone = gh("api", `repos/${repository}/milestones/6`) as { state: string; title: string };
     if (milestone.title !== "0.2.1" || milestone.state !== "closed") throw Error("0.2.1 is not closed");
     return milestone.title + " closed";
   }
   if (key !== "tests-tidy-6") throw Error("Unknown release evidence key");
-  const commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  const commit = execFileSync("git", ["rev-parse", revision], { encoding: "utf8" }).trim();
   const runs = (workflow: string) =>
     gh(
       "run",

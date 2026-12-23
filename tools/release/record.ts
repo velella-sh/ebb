@@ -11,6 +11,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { coveragePath } from "./product-coverage.js";
 import { growthSnapshot } from "./growth-snapshot.js";
+import { checkEvidence } from "./ready.js";
 
 export interface ReleaseEvidence {
   version: string;
@@ -127,7 +128,9 @@ async function main(args: string[]): Promise<void> {
     const load = (file: string) => JSON.parse(readFileSync(directory + "/" + file + ".json", "utf8"));
     const verification = load("verification");
     const readiness = load("readiness.md");
-    const ci = JSON.parse(verification.acceptance.find((r: { key: string }) => r.key === "tests-tidy-6").detail);
+    // 0.3.0 does not run this key in its acceptance list, so read the same CI evidence for the tagged commit.
+    const tidy = verification.acceptance.find((r: { key: string }) => r.key === "tests-tidy-6");
+    const ci = JSON.parse(tidy?.detail ?? checkEvidence("tests-tidy-6", repository, commit));
     if (!verification.ok || !readiness.ready || readiness.version !== version || ci.mainCI.commit !== commit)
       throw Error("Release verification does not match tag");
     if (["0.2.7", "0.2.8", "0.2.9", "0.2.10", "0.3.0"].includes(version)) {
