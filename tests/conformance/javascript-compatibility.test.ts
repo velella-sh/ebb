@@ -45,6 +45,6 @@ test("joint tuples keep row identity and reject cross-row pairs", () => {
 });
 
 test("shared javascript-compatibility fields match in the TypeScript reader", () => {
-  const ts = execFileSync(process.execPath, [`${directory}/reader.mjs`], { encoding: "utf8" });
+  const ts = execFileSync(process.execPath, ["--experimental-strip-types", `${directory}/reader.ts`], { encoding: "utf8" });
   assert.match(ts, /^ok javascript-compatibility typescript/m);
 });

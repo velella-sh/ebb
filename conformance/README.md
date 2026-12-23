@@ -112,7 +112,6 @@ ebb conformance consumer --vectors conformance/fixtures/frameworks/vectors.json 
 The [AI model vectors](fixtures/ai-models/vectors.json) check literal model IDs, provider and region scope, an explicitly named alias and a published successor. The installed-package test also checks the real shutdown calendar.
 
 The shared [stranded package vectors](../tests/stranded/vectors.json) exercise the installed
-TypeScript `check()` and candidate rule pages. Go and Python read the installed CLI's JSON
-and compare the complete observation, including the absence of the flag on compatible
-and undeclared releases. Pass the vector file and the installed `dist/src/bin.js` to
-`go run tests/stranded/reader.go` or `python3 tests/stranded/reader.py`.
+TypeScript `check()`, the installed CLI's JSON and candidate rule pages, including the absence
+of the flag on compatible and undeclared releases. The release check passes the vector file and
+the installed `dist/src/bin.js` to `node --experimental-strip-types tests/stranded/reader.ts`.

@@ -3,10 +3,10 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
-const load = (path) => import("@velella/ebb" + path);
+const load = (path: string) => import("@velella/ebb" + path);
 const { check } = await load("");
 const { BUNDLED_ECOSYSTEMS } = await import(process.cwd() + "/dist/src/data/ecosystems.js");
-const digest = (data) => createHash("sha256").update(JSON.stringify(data)).digest("hex");
+const digest = (data: unknown) => createHash("sha256").update(JSON.stringify(data)).digest("hex");
 const { baseline, asOf } = JSON.parse(readFileSync("metrics/registry/layout.json"));
 assert.deepEqual([...BUNDLED_ECOSYSTEMS].sort(), Object.keys(baseline).sort());
 for (const name of BUNDLED_ECOSYSTEMS) {
@@ -17,12 +17,12 @@ for (const name of BUNDLED_ECOSYSTEMS) {
   assert.equal(mod.data.ecosystem, name);
   assert.equal(mod.data.schemaVersion, "ebb.registry.v2");
   const { cases } = JSON.parse(readFileSync("cases/" + name + ".json"));
-  const verdicts = cases.map(({ purl, version }) => [purl, version, check(purl, version, asOf)]);
+  const verdicts = cases.map(({ purl, version }: { purl: string; version: string }) => [purl, version, check(purl, version, asOf)]);
   const { sourceBytes, ...expected } = baseline[name];
   assert.deepEqual({
     exports: Object.keys(mod),
     rules: mod.rules.length,
-    orderedIds: digest(mod.rules.map((r) => r.id)),
+    orderedIds: digest(mod.rules.map((r: { id: string }) => r.id)),
     document: digest(mod.data),
     cases: cases.length,
     verdicts: digest(verdicts),

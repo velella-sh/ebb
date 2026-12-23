@@ -27,6 +27,6 @@ test("upgradePaths reproduces the frozen fixture", async () => {
 });
 
 test("shared upgrade-paths fields match in the TypeScript reader", () => {
-  const ts = execFileSync(process.execPath, [`${directory}/reader.mjs`], { encoding: "utf8" });
+  const ts = execFileSync(process.execPath, ["--experimental-strip-types", `${directory}/reader.ts`], { encoding: "utf8" });
   assert.match(ts, /^ok upgrade-paths typescript/m);
 });

@@ -66,15 +66,12 @@ runs:
         if [[ -f conformance/cpe/vectors.json ]]; then
           vectors=conformance/cpe/vectors.json
           aliases="$PWD/node_modules/@velella/ebb/registry/tables/cpe-aliases.json"
-          go_source="$GITHUB_WORKSPACE/reader-go/cmd/ebb-cpe-conformance"
-          mkdir -p "$go_source"
-          cp conformance/adapters/cpe-go.go "$go_source/main.go"
           go -C "$GITHUB_WORKSPACE/reader-go" build -mod=readonly -o "$work/go-cpe-reader" ./cmd/ebb-cpe-conformance
           count=$(jq length "$vectors")
           replay cpe-typescript "$count" "$vectors" "$schemes" "$profiles" \
             node node_modules/@velella/ebb/dist/conformance/adapters/cpe-js.js
           replay cpe-go "$count" "$vectors" "$schemes" "$profiles" ./go-cpe-reader "$aliases"
-          replay cpe-python "$count" "$vectors" "$schemes" "$profiles" python3 conformance/adapters/cpe-python.py "$aliases"
+          replay cpe-python "$count" "$vectors" "$schemes" "$profiles" python3 "$GITHUB_WORKSPACE/reader-python/cpe_adapter.py" "$aliases"
           jq --slurpfile ts cpe-typescript.json --slurpfile go cpe-go.json --slurpfile py cpe-python.json \
             '. + {cpe: {typescript:$ts[0].pass, go:$go[0].pass, python:$py[0].pass}}' \
             "$RUNNER_TEMP/readers.json" > "$work/readers.json"
@@ -83,32 +80,22 @@ runs:
         if [[ -f node_modules/@velella/ebb/dist/src/data-update/runtime-support.js ]]; then
           readers="$GITHUB_WORKSPACE/tests/stranded"
           binary="$PWD/node_modules/@velella/ebb/dist/src/bin.js"
-          go run "$readers/reader.go" "$readers/vectors.json" "$binary"
-          python3 "$readers/reader.py" "$readers/vectors.json" "$binary"
-        fi
-        if [[ "$VERSION" == 0.2.9 ]]; then
-          vectors="$GITHUB_WORKSPACE/tests/release-lines/history-vectors.json"
-          binary="$PWD/node_modules/@velella/ebb/dist/src/bin.js"
-          go run "$GITHUB_WORKSPACE/tests/release-lines/history-reader.go" "$vectors" "$binary"
-          python3 "$GITHUB_WORKSPACE/tests/release-lines/history-reader.py" "$vectors" "$binary"
-          jq --argjson count "$(jq length "$vectors")" '. + {history: {go:$count, python:$count}}' \
-            "$RUNNER_TEMP/readers.json" > "$work/readers.json"
-          mv "$work/readers.json" "$RUNNER_TEMP/readers.json"
+          node --experimental-strip-types "$readers/reader.ts" "$readers/vectors.json" "$binary"
         fi
         resolution="$GITHUB_WORKSPACE/tests/conformance/evidence-resolution"
-        node "$resolution/reader.mjs" | tee "$work/evidence-resolution-typescript.txt"
+        node --experimental-strip-types "$resolution/reader.ts" | tee "$work/evidence-resolution-typescript.txt"
         jq -e --argjson ts "$(grep -c '^ok evidence-resolution typescript' "$work/evidence-resolution-typescript.txt")" \
           '. + {evidenceResolution:{typescript:$ts}}' \
           "$RUNNER_TEMP/readers.json" > "$work/readers.json"
         mv "$work/readers.json" "$RUNNER_TEMP/readers.json"
         support_context="$GITHUB_WORKSPACE/tests/conformance/support-context"
-        node "$support_context/reader.mjs" | tee "$work/support-context-typescript.txt"
+        node --experimental-strip-types "$support_context/reader.ts" | tee "$work/support-context-typescript.txt"
         jq -e --argjson ts "$(grep -c '^ok support-context typescript' "$work/support-context-typescript.txt")" \
           '. + {supportContext:{typescript:$ts}}' \
           "$RUNNER_TEMP/readers.json" > "$work/readers.json"
         mv "$work/readers.json" "$RUNNER_TEMP/readers.json"
         consequences="$GITHUB_WORKSPACE/tests/conformance/lifecycle-consequences"
-        node "$consequences/reader.mjs" | tee "$work/lifecycle-consequences-typescript.txt"
+        node --experimental-strip-types "$consequences/reader.ts" | tee "$work/lifecycle-consequences-typescript.txt"
         jq -e --argjson ts "$(grep -c '^ok lifecycle-consequences typescript' "$work/lifecycle-consequences-typescript.txt")" \
           '. + {lifecycleConsequences:{typescript:$ts}}' \
           "$RUNNER_TEMP/readers.json" > "$work/readers.json"

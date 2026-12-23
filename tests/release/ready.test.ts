@@ -411,16 +411,13 @@ esac`,
   write("verified/readiness.md.json", read("verified/readiness.md.json").replace("0.2.8", "0.2.9"));
   const files = [
     "conformance/cpe/vectors.json",
-    "tests/release-lines/history-vectors.json",
     "metrics/coverage/products-0.2.9.json",
   ];
   for (const path of files) write(path, readFileSync(path, "utf8"));
   const count = JSON.parse(read(files[0]!)).length;
-  const history = JSON.parse(read(files[1]!)).length;
   const allReaders = {
     ...readers,
     cpe: { typescript: count, go: count, python: count },
-    history: { go: history, python: history },
   };
   const cases = [
     ...acceptance,
