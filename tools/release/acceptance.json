@@ -424,6 +424,11 @@
       "run": ["node", "--test", "dist/tests/packed-alpine-branches.test.js"]
     },
     {
+      "key": "managed-database-depth-7",
+      "epic": 2628,
+      "run": ["node", "--test", "dist/tests/packed-managed-database-depth.test.js"]
+    },
+    {
       "key": "hackage-deprecations-5",
       "epic": 2632,
       "run": ["node", "--test", "dist/tests/packed-hackage-deprecations.test.js"]

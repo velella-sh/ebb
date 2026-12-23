@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "ebb.managed-database-depth.selection.v1",
+  "selectionQuery": "rules with purl pkg:generic/aws-rds/postgres, pkg:generic/google-cloud-sql-postgresql, pkg:generic/azure-database-postgresql",
+  "cursor": {
+    "offset": 0,
+    "limit": 102,
+    "next": null
+  },
+  "capturedAt": "2026-12-22",
+  "skippedScopes": [
+    {
+      "scope": "other engines",
+      "reason": "This pass starts with PostgreSQL, as the epic plans."
+    },
+    {
+      "scope": "Aurora and Azure single server",
+      "reason": "Separate deployment models; their terms are not merged."
+    },
+    {
+      "scope": "Cloud SQL minor versions",
+      "reason": "Cloud SQL publishes a target minor but no minor retirement date."
+    },
+    {
+      "scope": "Azure minor versions",
+      "reason": "Azure upgrades minors during maintenance and publishes no minor date."
+    },
+    {
+      "scope": "database.azure-postgresql-14-standard",
+      "reason": "The rule does not pass the evidence gates, so no milestone is added."
+    },
+    {
+      "scope": "database.cloud-sql-postgresql-14-deprecation",
+      "reason": "The rule does not pass the evidence gates, so no milestone is added."
+    },
+    {
+      "scope": "aws/15.20",
+      "reason": "A new rule would change a pinned canary verdict; it needs its own review."
+    },
+    {
+      "scope": "aws/16.16",
+      "reason": "A new rule would change a pinned canary verdict; it needs its own review."
+    }
+  ],
+  "inputs": [
+    {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+      "accessedAt": "2026-12-22",
+      "sha256": "847303c383e661490038d1d8631c07df26e24372d1091d43906b0f75cff755fa",
+      "pointer": "tables and policy text"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html",
+      "accessedAt": "2026-12-22",
+      "sha256": "e966d2b9200e4e0c5f46ed41212e4aebd4bc1164ecc82b5035b72876cea83184",
+      "pointer": "tables and policy text"
+    },
+    {
+      "url": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+      "accessedAt": "2026-12-22",
+      "sha256": "5632b06d31db8ff68a34775ea5157709e8cbd945455e2b346a9770fb74c5637d",
+      "pointer": "tables and policy text",
+      "capture": "https://web.archive.org/web/20261222125215/https://docs.cloud.google.com/sql/docs/postgres/db-versions"
+    },
+    {
+      "url": "https://docs.cloud.google.com/sql/docs/postgres/extended-support",
+      "accessedAt": "2026-12-22",
+      "sha256": "8394870169264f4e59a09971f7570f8ca852b0f8f8d0d891b1bd186ef62d8905",
+      "pointer": "tables and policy text",
+      "capture": "https://web.archive.org/web/20261115190901/https://docs.cloud.google.com/sql/docs/postgres/extended-support"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
+      "accessedAt": "2026-12-22",
+      "sha256": "932903ccc549041f8ea92d87b0774916e33c1ba9476996e3a1804bf2f368d6a2",
+      "pointer": "tables and policy text"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
+      "accessedAt": "2026-12-22",
+      "sha256": "aabb617f40094bb7ad4330fadb9103d9ea425d1904ad545dc67b6d3c6181ea34",
+      "pointer": "tables and policy text"
+    }
+  ],
+  "digest": "82de48a7167b713930c711d67896bb1dd826f75697cb27a29eca8442079f0e31"
+}

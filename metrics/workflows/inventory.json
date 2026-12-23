@@ -12564,6 +12564,29 @@
       "everyRunFailed": false
     },
     {
+      "file": "managed-database-depth.yml",
+      "triggers": {
+        "schedule": [
+          {
+            "cron": "37 7 * * 5"
+          }
+        ],
+        "workflow_dispatch": null
+      },
+      "permissions": {},
+      "jobs": {
+        "refresh": {
+          "permissions": {
+            "contents": "write",
+            "pull-requests": "write"
+          }
+        }
+      },
+      "runs": [],
+      "noRuns": true,
+      "everyRunFailed": false
+    },
+    {
       "file": "managed-kubernetes.yml",
       "triggers": {
         "schedule": [
