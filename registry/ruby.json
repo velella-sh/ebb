@@ -1416,10 +1416,10 @@
       "ecosystem": "ruby",
       "purl": "pkg:gem/rails",
       "vers": "vers:gem/>=8.0.0|<8.1.0",
-      "event": "end-of-life",
-      "title": "Rails 8.0 security support ended",
-      "summary": "Rails 8.0 security support ended on 2026-11-07. The Rails 8.0.5.2 security release reaffirmed this cutoff.",
-      "severity": "high",
+      "event": "scheduled-end-of-life",
+      "title": "Rails 8.0 security support ends",
+      "summary": "Rails 8.0 security support ends on 2027-01-31.",
+      "severity": "low",
       "replacement": "Rails 8.1.x",
       "replacements": [
         {
@@ -1430,21 +1430,15 @@
           "note": "Rails 8.1 receives security fixes through 2027-10-10. Review the major-upgrade guide and Ruby minimum."
         }
       ],
-      "deadline": "2026-11-07",
+      "deadline": "2027-01-31",
+      "calendarSequence": 1,
       "sources": [
         {
           "title": "Ruby on Rails maintenance policy",
           "url": "https://rubyonrails.org/maintenance",
-          "accessedAt": "2026-12-03",
-          "archiveUrl": "https://web.archive.org/web/20261129061754/https://rubyonrails.org/maintenance",
-          "archivedAt": "2026-11-29"
-        },
-        {
-          "title": "Rails Versions 8.0.5.2 and 8.1.4.1 have been released!",
-          "url": "https://rubyonrails.org/2026/11/4/Rails-8.0.5.2-and-8.1.4.1-have-been-released",
-          "accessedAt": "2026-12-03",
-          "archiveUrl": "https://web.archive.org/web/20261114203940/https://rubyonrails.org/2026/11/4/Rails-8.0.5.2-and-8.1.4.1-have-been-released",
-          "archivedAt": "2026-11-14"
+          "archiveUrl": "https://web.archive.org/web/20261224111244/https://rubyonrails.org/maintenance",
+          "archivedAt": "2026-12-24",
+          "accessedAt": "2026-12-24"
         },
         {
           "title": "Upgrading Ruby on Rails",
@@ -1455,9 +1449,9 @@
         }
       ],
       "provenance": {
-        "observedAt": "2026-10-23",
-        "reviewedAt": "2026-12-03",
-        "reviewer": "codex-agent",
+        "observedAt": "2026-12-24",
+        "reviewedAt": "2026-12-24",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
           "codex-agent"
@@ -1494,17 +1488,17 @@
             "at": "2026-12-06",
             "tool": "review-trail@e6b47f7"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-24", "tool": "ebb-gates@47" }
         ]
       },
       "migration": {
@@ -1606,17 +1600,17 @@
             "at": "2026-12-11",
             "tool": "review-trail@11a55673"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-24", "tool": "ebb-gates@47" }
         ],
         "reviewers": [
           "claude-agent"

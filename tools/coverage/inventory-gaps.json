@@ -411,12 +411,12 @@
     "key": "rails-8.0-end-of-life",
     "component": "pkg:gem/rails",
     "reason": "Rails 8.0 end-of-life boundary",
-    "evidence": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
+    "evidence": "https://rubyonrails.org/maintenance",
     "requestNumbers": [1137],
-    "boundary": "2026-11-07",
+    "boundary": "2027-01-31",
     "coveredBy": {
-      "event": "end-of-life",
-      "deadline": "2026-11-07",
+      "event": "scheduled-end-of-life",
+      "deadline": "2027-01-31",
       "vers": "vers:gem/>=8.0.0|<8.1.0"
     }
   },
