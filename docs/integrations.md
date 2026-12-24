@@ -28,6 +28,8 @@ Release-day status and reaction counts were checked on 4 December 2026 UTC again
 
 On 19 December 2026 the owner kept OpenEoX, Dependency-Track and Renovate outreach open without authorizing publication. No proposal was sent to those projects or to CycloneDX and Ecma TC54.
 
+The [CLE example](https://github.com/velella-sh/ebb/tree/main/examples/cle) that the Dependency-Track offer points to runs from the packed package. The hold on that offer still applies.
+
 SchemaStore merged the catalog entry on 3 December 2026. Its source still points to the versioned schema URL, which returned HTTP 404 after the Lifecycle Format moved to unversioned addresses. [SchemaStore catalog submission](https://github.com/SchemaStore/schemastore/pull/6798) · [Current declaration schema](https://velella.sh/ebb/schemas/lifecycle/declaration.schema.json) · [Address change](https://github.com/velella-sh/ebb/pull/1206)
 
 The linked purl-spec, Dependency-Track, and Renovate issues were open with four, 32, and 15 reactions respectively at the check date. Those counts belong to the existing upstream topics. When a maintainer sends an Ebb proposal, record its public URL, sent date, current state, and reaction count in this table. Add a shipped integration under Published integrations once its artifact is available.

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
@@ -66,6 +66,12 @@ test("a clean consumer round-trips CLE and OpenEoX documents exported by Ebb fro
       assert.equal(got.error.name, "LifecycleDocumentError", name);
       assert.equal(got.error.issues[0]?.pointer, "/identifier", name);
     }
+
+    for (const file of ["export-cle.mjs", "bom.json"]) copyFileSync(resolve("examples/cle", file), join(app, file));
+    const example = execFileSync(process.execPath, ["export-cle.mjs", "bom.json"], { cwd: app, encoding: "utf8" });
+    assert.match(example, /^Wrote 2 CLE documents to cle\./);
+    assert.match(example, /pkg:pypi\/django 5\.2\.0: (?!no matching)/);
+    assert.match(example, /pkg:npm\/left-pad 1\.3\.0: no matching CLE event/);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
