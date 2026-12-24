@@ -186,7 +186,7 @@ describe("CLI output formatting and snapshots", () => {
     const out = mock.stdout;
     assert.ok(out.includes("### Ebb Lifecycle Check Summary"));
     assert.ok(out.includes("| **Total Checked** | 2 |"));
-    assert.ok(out.includes("| ✅ **ok** | 1 |"));
+    assert.ok(out.includes("| ❔ **no-data** | 1 |"));
     assert.ok(out.includes("| ❌ **deprecated** | 1 |"));
     assert.ok(out.includes("#### Findings"));
     assert.ok(out.includes("`pkg:npm/request@2.88.2`"));

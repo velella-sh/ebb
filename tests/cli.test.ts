@@ -1154,7 +1154,7 @@ describe("CLI input and output formats", () => {
     };
     assert.equal(parsed.summary.total, 2);
     assert.equal(parsed.summary.byStatus.deprecated, 1);
-    assert.equal(parsed.summary.byStatus.ok, 1);
+    assert.equal(parsed.summary.byStatus["no-data"], 1);
     assert.ok((parsed.summary.byEvent.deprecated ?? 0) >= 1);
   });
 

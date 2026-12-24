@@ -144,12 +144,12 @@ test("browser: runs in Chromium, Firefox, and WebKit with identical verdicts", a
           assert.equal(nodeResult.status, "end-of-life");
           assert.equal(nodeResult.matches[0].event, "end-of-life");
 
-          // 3. check() on ok package version
+          // 3. check() on package with no rules
           const okResult = await page.evaluate(() => {
             const { check } = (window as any).__ebb;
             return check("pkg:npm/chalk", "5.3.0");
           });
-          assert.equal(okResult.status, "ok");
+          assert.equal(okResult.status, "no-data");
 
           // 4. replacementFor()
           const replacement = await page.evaluate(() => {

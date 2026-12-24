@@ -82,7 +82,7 @@ assert.deepEqual(seen,new Set(fields));
 for (const [pkg, version, status] of [
   ["protobufjs", "6.11.4", "unsupported"], ["protobufjs", "7.0.0", "ok"],
   ["socket.io", "2.3.0", "unsupported"], ["socket.io", "2.4.0", "ok"],
-  ["axios", "1.22.0", "ok"], ["nanoid", "3.0.0", "ok"],
+  ["axios", "1.22.0", "no-data"], ["nanoid", "3.0.0", "no-data"],
 ]) {
   const result = check("pkg:npm/" + pkg, version, "2026-12-20");
   assert.equal(result.status, status, pkg + " " + version);
@@ -135,7 +135,7 @@ for (const [purl, version, kinds] of [
   }
   assert.equal(check(purl, version, "2026-12-19").unmaintainedEvidence, undefined, purl);
   if (purl === "pkg:pypi/peppercorn") {
-    assert.equal(result.status, "ok");
+    assert.equal(result.status, "no-data");
     assert.deepEqual(result.matches, []);
     assert.equal(result.unmaintainedEvidence[0].confidence, "low");
     assert.equal(result.unmaintainedEvidence[0].thresholdDays, 730);
@@ -193,14 +193,14 @@ describe("packed package reports check statuses", () => {
 
       assert.notEqual((bundled.affected as { status: string }).status, "ok");
       assert.deepEqual(bundled.notAffected, { status: "ok", matches: 0, coverage: null });
-      assert.deepEqual(bundled.noData, { status: "ok", matches: 0, coverage: "none" });
+      assert.deepEqual(bundled.noData, { status: "no-data", matches: 0, coverage: "none" });
       assert.equal(bundled.versionless, "no-data");
 
       const page = readFileSync("docs/identifiers.md", "utf8");
       assert.equal(identities.length, 8);
       for (const { query, expected, status, coverage, ids, via } of identities) {
         assert.deepEqual(ids, expected.matchedRuleIds, query.purl);
-        assert.equal(status, expected.event ?? "ok");
+        assert.equal(status, expected.event ?? "no-data");
         assert.equal(via, expected.matchedVia);
         assert.equal(coverage, expected.event ? undefined : "none");
         const route = coverage ? "coverage none" : (via ?? "direct");

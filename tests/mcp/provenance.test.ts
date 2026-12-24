@@ -89,7 +89,7 @@ describe("MCP provenance (sources and reviewer)", () => {
     assert.equal(toolResult.isError, false);
     const parsed = JSON.parse(toolResult.content[0]?.text ?? "{}");
 
-    assert.equal(parsed.status, "ok");
+    assert.equal(parsed.status, "no-data");
     assert.deepEqual(parsed.matches, []);
     assert.deepEqual(parsed.provenance.sources, []);
     assert.deepEqual(parsed.provenance.reviewers, []);

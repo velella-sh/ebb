@@ -117,7 +117,7 @@ describe("MCP check tool", () => {
     assert.equal(parsed.status, "end-of-life");
   });
 
-  it("returns status ok for unknown package with no rules", async () => {
+  it("returns status no-data for unknown package with no rules", async () => {
     const resp = await server.handleMessage({
       jsonrpc: "2.0",
       id: 5,
@@ -134,7 +134,7 @@ describe("MCP check tool", () => {
     const toolResult = resp.result as McpToolResult;
     assert.equal(toolResult.isError, false);
     const parsed = JSON.parse(toolResult.content[0]?.text ?? "{}");
-    assert.equal(parsed.status, "ok");
+    assert.equal(parsed.status, "no-data");
     assert.deepEqual(parsed.matches, []);
   });
 
