@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 51331474529,
+  "lastRun": 51585910205,
   "events": [
     {
       "at": "2026-12-23T16:36:41.615Z",
@@ -13,10 +13,19 @@
       "reasons": [
         "publisher spike: aws-lambda-runtime"
       ]
+    },
+    {
+      "at": "2026-12-24T16:33:11.971Z",
+      "run": "51585910205",
+      "event": "confirmed",
+      "hash": "543a91890bffb00a12f15ccc84dc660bad0c52ef380f3ec0f9668c5fa51bf6a3",
+      "reasons": [
+        "publisher spike: aws-lambda-runtime"
+      ]
     }
   ],
   "pending": {
     "hash": "543a91890bffb00a12f15ccc84dc660bad0c52ef380f3ec0f9668c5fa51bf6a3",
-    "confirmed": false
+    "confirmed": true
   }
 }
