@@ -1494,6 +1494,18 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/repository-archived.ts",
+      "callers": [
+        "tests/importers/repository-archived.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/importers/manifest.ts",
+        "tools/rule-checks/machine/claim.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/canonical.ts",
       "callers": [
         "tests/cards/output.test.ts",

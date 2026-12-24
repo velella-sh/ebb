@@ -1,3 +1,9 @@
+/**
+ * Rule lookup by PURL or product name over the bundled and active data.
+ *
+ * @module
+ */
+
 import type { EvidenceSource, Severity } from "./domain.js";
 import { BUNDLED_ECOSYSTEMS } from "./data-bundle.js";
 import { loadDataFile } from "./data-source.js";

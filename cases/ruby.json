@@ -264,6 +264,26 @@
       "purl": "pkg:gem/railties",
       "version": "6.1.0.rc1",
       "rules": []
+    },
+    {
+      "purl": "pkg:gem/htmlentities",
+      "version": "4.3.4",
+      "rules": ["ruby.gem.htmlentities.repository-archived"]
+    },
+    {
+      "purl": "pkg:gem/xcpretty-travis-formatter",
+      "version": "1.0.1",
+      "rules": ["ruby.gem.xcpretty-travis-formatter.repository-archived"]
+    },
+    {
+      "purl": "pkg:gem/rake",
+      "version": "13.3.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:gem/fastlane-sirp",
+      "version": "1.0.0",
+      "rules": []
     }
   ]
 }

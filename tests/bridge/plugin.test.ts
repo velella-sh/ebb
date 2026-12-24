@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import { parse } from "yaml";
 
@@ -12,7 +12,8 @@ const FIXTURES_DIR = join(REPO_ROOT, "tests", "fixtures", "trivy");
 test("Trivy plugin manifest adheres to recorded plugin format", () => {
   const manifestContent = readFileSync(join(REPO_ROOT, "integrations", "trivy", "plugin.yaml"), "utf8");
   assert.match(manifestContent, /name:\s*"ebb"/);
-  assert.match(manifestContent, /version:\s*"0\.2\.1"/);
+  const pin = /@velella\/ebb@([\d.]+)/.exec(readFileSync(join(REPO_ROOT, "integrations", "trivy", "ebb.mts"), "utf8"));
+  assert.equal((parse(manifestContent) as { version: string }).version, pin?.[1]);
   assert.match(manifestContent, /usage:\s*"trivy ebb/);
   const { platforms } = parse(manifestContent) as { platforms: { bin: string; uri: string }[] };
   assert.equal(platforms.length, 4);
@@ -64,4 +65,21 @@ cat "${reportPath}"
   } finally {
     rmSync(tempDir, { recursive: true, force: true });
   }
+});
+
+test("Trivy plugin reads a saved report or stdin without running trivy", () => {
+  const plugin = join(REPO_ROOT, "integrations", "trivy", "ebb.mts");
+  const report = join(FIXTURES_DIR, "image-report.json");
+  // PATH keeps only node, so calling trivy would fail.
+  const env = { PATH: `${dirname(process.execPath)}:/usr/bin:/bin`, EBB_BIN: `node ${join("dist", "src", "bin.js")}` };
+
+  for (const [args, input] of [
+    [[report], undefined],
+    [[], readFileSync(report)],
+  ] as const) {
+    assert.match(execFileSync(plugin, args, { env, input, encoding: "utf8" }), /❌ end-of-life/);
+  }
+  assert.throws(() => execFileSync(plugin, [report, "--fail-on", "end-of-life"], { env, stdio: "pipe" }), {
+    status: 1,
+  });
 });

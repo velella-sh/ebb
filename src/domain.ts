@@ -1,6 +1,8 @@
 /**
  * The lifecycle data types: severities, evidence sources, usage matchers, migration guidance and data info.
  * Consumers can re-export these from their own modules.
+ *
+ * @module
  */
 
 /** How much attention a finding or rule deserves, from informational to critical. */

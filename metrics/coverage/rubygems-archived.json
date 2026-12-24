@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-24",
+  "commit": null,
+  "date": "2026-12-24",
+  "selection": {
+    "path": "tools/importers/selection/rubygems-archived.json",
+    "query": "Every pkg:gem identity without an importer in metrics/coverage/gap-excluded.jsonl on 2026-12-24"
+  },
+  "coverage": {
+    "numerator": 2,
+    "denominator": 386
+  },
+  "verified": [
+    {
+      "id": "ruby.gem.htmlentities.repository-archived",
+      "purl": "pkg:gem/htmlentities"
+    },
+    {
+      "id": "ruby.gem.xcpretty-travis-formatter.repository-archived",
+      "purl": "pkg:gem/xcpretty-travis-formatter"
+    }
+  ],
+  "unresolved": {
+    "noRepository": 95,
+    "notArchived": 289
+  },
+  "freshness": {
+    "accessedAt": "2026-12-24",
+    "maxAgeDays": 30
+  }
+}

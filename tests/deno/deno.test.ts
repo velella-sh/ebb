@@ -185,3 +185,11 @@ test("JSR exposes all explicit npm ESM entry points", () => {
     }
   }
 });
+
+test("every JSR entry point documents its module", () => {
+  const { exports } = JSON.parse(readFileSync("jsr.json", "utf8")) as { exports: Record<string, string> };
+  for (const [name, path] of Object.entries(exports)) {
+    const source = readFileSync(path.replace("./dist/", "./").replace(/\.js$/, ".ts"), "utf8");
+    assert.match(source, /@module/, name);
+  }
+});

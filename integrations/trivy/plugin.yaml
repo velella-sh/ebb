@@ -1,7 +1,7 @@
 name: "ebb"
 repository: "https://github.com/velella-sh/ebb"
-version: "0.2.1"
-usage: "trivy ebb [image|fs] <target>"
+version: "0.3.0"
+usage: "trivy ebb [image|fs] <target> | trivy ebb <report.json>"
 description: "Scan for package lifecycle milestones, end-of-life runtimes, and deprecations"
 platforms:
   - selector:

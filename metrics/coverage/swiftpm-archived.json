@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-24",
+  "commit": null,
+  "date": "2026-12-24",
+  "selection": {
+    "path": "tools/importers/selection/swiftpm-archived.json",
+    "query": "Every pkg:swift identity without an importer in metrics/coverage/gap-excluded.jsonl on 2026-12-24"
+  },
+  "coverage": {
+    "numerator": 0,
+    "denominator": 28
+  },
+  "verified": [],
+  "unresolved": {
+    "noRepository": 0,
+    "notArchived": 28
+  },
+  "freshness": {
+    "accessedAt": "2026-12-24",
+    "maxAgeDays": 30
+  }
+}

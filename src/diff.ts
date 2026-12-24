@@ -1,6 +1,8 @@
 /**
  * Compares two software lifecycle data versions, bundles, or rulesets and reports
  * added, changed, removed, and renamed rules with field-level delta tracking.
+ *
+ * @module
  */
 
 import { existsSync } from "node:fs";

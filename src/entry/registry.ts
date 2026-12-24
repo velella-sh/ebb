@@ -1,4 +1,9 @@
-/** Rule registry: loading, validation and linting. */
+/**
+ * Rule registry: loading, validation and linting.
+ *
+ * @module
+ */
+
 export * from "../registry.js";
 export * from "../rule-guards.js";
 export * from "../rule-lint.js";

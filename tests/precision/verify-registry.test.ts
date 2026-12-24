@@ -136,52 +136,54 @@ test("dotnet-2 confirms an upgrade within one package only from the publisher's 
 });
 
 const claims = [
-  [
-    "pypi-yanked",
-    "pypi/demo",
-    "pypi/1.0",
-    "removed",
-    "https://pypi.org/simple/demo/",
-    '{"releases":{"1.0":[{"yanked":true}],"2.0":[{"yanked":false}]}}',
-  ],
-  [
-    "rust-2",
-    "cargo/demo",
-    "cargo/1.0.0",
-    "removed",
-    "https://index.crates.io/de/mo/demo",
-    '{"name":"demo","vers":"1.0.0","yanked":true}\n{"name":"demo","vers":"2.0.0","yanked":false}',
-  ],
-  [
-    "hackage-deprecations",
-    "hackage/demo",
-    "intdot/*",
-    "deprecated",
-    "https://hackage.haskell.org/packages/deprecated.json",
-    '[{"deprecated-package":"demo","in-favour-of":["other"]}]',
-    "pkg:hackage/other",
-  ],
-  [
-    "maven-relocations",
-    "maven/a/demo",
-    "maven/1",
-    "deprecated",
-    "https://repo1.maven.org/maven2/a/demo/1/demo-1.pom",
-    "<version>1</version><relocation><groupId>b</groupId></relocation>",
-    "b:demo",
-  ],
-  [
-    "dotnet-1",
-    "generic/dotnet",
-    "semver/>=3.1.0|<3.2.0",
-    "end-of-support",
-    "https://example.com/releases-index.json",
-    '{"releases-index":[{"channel-version":"3.1","eol-date":"2022-12-13"},{"channel-version":"10.0","release-type":"lts","support-phase":"active"}]}',
-    ".NET 10 (LTS), or newer",
-  ],
+  {
+    importer: "pypi-yanked",
+    purl: "pypi/demo",
+    vers: "pypi/1.0",
+    event: "removed",
+    url: "https://pypi.org/simple/demo/",
+    body: '{"releases":{"1.0":[{"yanked":true}],"2.0":[{"yanked":false}]}}',
+  },
+  {
+    importer: "rust-2",
+    purl: "cargo/demo",
+    vers: "cargo/1.0.0",
+    event: "removed",
+    url: "https://index.crates.io/de/mo/demo",
+    body: '{"name":"demo","vers":"1.0.0","yanked":true}\n{"name":"demo","vers":"2.0.0","yanked":false}',
+  },
+  {
+    importer: "hackage-deprecations",
+    purl: "hackage/demo",
+    vers: "intdot/*",
+    event: "deprecated",
+    url: "https://hackage.haskell.org/packages/deprecated.json",
+    body: '[{"deprecated-package":"demo","in-favour-of":["other"]}]',
+    replacement: "pkg:hackage/other",
+  },
+  {
+    importer: "maven-relocations",
+    purl: "maven/a/demo",
+    vers: "maven/1",
+    event: "deprecated",
+    url: "https://repo1.maven.org/maven2/a/demo/1/demo-1.pom",
+    body: "<version>1</version><relocation><groupId>b</groupId></relocation>",
+    replacement: "b:demo",
+  },
+  {
+    importer: "dotnet-1",
+    purl: "generic/dotnet",
+    vers: "semver/>=3.1.0|<3.2.0",
+    event: "end-of-support",
+    url: "https://example.com/releases-index.json",
+    body: '{"releases-index":[{"channel-version":"3.1","eol-date":"2022-12-13"},{"channel-version":"10.0","release-type":"lts","support-phase":"active"}]}',
+    replacement: ".NET 10 (LTS), or newer",
+  },
 ] as const;
-for (const [importer, purl, vers, event, url, body, replacement] of claims)
-  test(importer + " reads the published record", async () => {
+for (const claim of claims)
+  test(claim.importer + " reads the published record", async () => {
+    const { importer, purl, vers, event, url, body } = claim;
+    const replacement = "replacement" in claim ? claim.replacement : undefined;
     const rule = {
       purl: "pkg:" + purl,
       vers: "vers:" + vers,

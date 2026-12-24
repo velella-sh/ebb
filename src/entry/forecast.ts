@@ -1,4 +1,9 @@
-/** Forecasts, countdowns, as-of evaluation and predictions. */
+/**
+ * Forecasts, countdowns, as-of evaluation and predictions.
+ *
+ * @module
+ */
+
 export * from "../forecast.js";
 export * from "../countdown.js";
 export * from "../as-of.js";

@@ -19,6 +19,7 @@ import { rhelAppstreamsImporter } from "../../tools/importers/rhel-appstreams.js
 import { readRhelAppstreamsSelection } from "../../tools/importers/selection/rhel-appstreams.js";
 import { readPypiYankedSelection } from "../../tools/importers/selection/pypi-yanked.js";
 import { pypiInactive } from "../../tools/importers/pypi-inactive.js";
+import { repositoryArchivedImporter } from "../../tools/importers/repository-archived.js";
 import { createRunnerImagesImporter } from "../../tools/importers/runner-images.js";
 import { runtimeSupportImporter } from "../../tools/importers/runtime-support.js";
 import { pythonCompatibilityImporter } from "../../tools/importers/python-compatibility.js";
@@ -72,6 +73,15 @@ export async function replayFixture(registered: RegisteredImporter) {
         "actions-rs/toolchain",
         "actions/checkout",
         "actions/upload-release-asset",
+      ]);
+      break;
+    case "rubygems-archived":
+      importer = repositoryArchivedImporter("gem", ["htmlentities", "rake"]);
+      break;
+    case "swiftpm-archived":
+      importer = repositoryArchivedImporter("swift", [
+        "github.com/apple/swift-numerics",
+        "github.com/peripheryapp/periphery",
       ]);
       break;
     case "cle":
