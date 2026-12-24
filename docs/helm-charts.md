@@ -35,7 +35,7 @@ A rule needs an explicit upstream lifecycle claim. These signals qualify, in thi
 
 1. **A dated publisher statement**, such as the Helm project's notice that the `stable` and `incubator` chart repositories reach end of life on 2020-11-13. It produces an `end-of-life` rule with a `deadline`. These repository records stay in `registry/kubernetes.json`, so their public URLs do not move.
 2. **A `deprecated: true` flag in the publisher's own `index.yaml`.** It produces a `deprecated` rule. The index carries no date, so the rule records `noDeadline` with the reason `vendor-gives-no-date`. A deadline needs an explicit date from the publisher.
-3. **A successor named by the publisher** in the chart description, within the same repository. It becomes a `replacements` entry. Without one, the rule records `noSuccessor`.
+3. **A successor named by the publisher** in the chart description or in the `artifacthub.io/changes` annotation of its `index.yaml` entry, within the same repository. It becomes a `replacements` entry. Without one, the rule records `noSuccessor`.
 
 Artifact Hub supplies chart names, repository locations and star rank for the selection. Its listing, its deprecation badge and its "last updated" time discover candidates. They are not evidence. Every rule cites the publisher's index and passes the same machine gates as other automatic rules. The importer fetches only from a reviewed publisher allowlist. Artifact Hub cannot add a location to it.
 

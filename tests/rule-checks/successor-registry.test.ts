@@ -149,3 +149,30 @@ test("RubyGems rejects unrelated, malformed and yanked successor releases", () =
     assert.equal(successorGate(rule, new Map(), new Map([[url, capture]])).result, "fail");
   }
 });
+
+test("a chart successor is judged against its publisher index", () => {
+  const url = "https://argoproj.github.io/argo-helm/index.yaml";
+  const index = (deprecated: boolean) =>
+    new Map([
+      [
+        url,
+        {
+          url,
+          at: "2026-12-24",
+          sha256: "",
+          body: `entries:\n  argo-cd:\n    - version: 10.0.0\n      created: "2026-01-01T00:00:00Z"\n      deprecated: ${deprecated}\n`,
+        },
+      ],
+    ]);
+  const chart = (vers: string) => ({
+    ...base,
+    replacements: [
+      { purl: "pkg:generic/helm-chart/argo/argo-cd", vers, kind: "successor" as const, name: "argo/argo-cd" },
+    ],
+  });
+  const rule = chart("vers:semver/>=4.0.0");
+  assert.ok(recordsSuccessor(rule, url));
+  assert.equal(successorGate(rule, new Map(), index(false)).result, "pass");
+  assert.equal(successorGate(rule, new Map(), index(true)).result, "fail");
+  assert.equal(successorGate(chart("vers:semver/<5.0.0"), new Map(), index(false)).result, "fail");
+});

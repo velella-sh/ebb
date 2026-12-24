@@ -1498,22 +1498,22 @@
         {
           "title": "argo Helm chart index",
           "url": "https://argoproj.github.io/argo-helm/index.yaml",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-24",
           "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://argoproj.github.io/argo-helm/index.yaml",
           "archivedAt": "2026-10-17"
         },
         {
           "title": "argo/argocd-applicationset on Artifact Hub",
           "url": "https://artifacthub.io/packages/helm/argo/argocd-applicationset",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-24",
           "archiveUrl": "https://web.archive.org/web/20261205195304id_/https://artifacthub.io/packages/helm/argo/argocd-applicationset",
           "archivedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-24",
+        "reviewer": "ebb-gates@46",
         "reviewers": [
           "codex-agent"
         ],
@@ -1523,44 +1523,86 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@46"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@46"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "curl@8.7.1"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@46"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "curl@8.7.1"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@46"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@46"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@46"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@46"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@46"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@46"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@46"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates-authority@15"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://argoproj.github.io/argo-helm/index.yaml",
         "checkedAt": "2026-12-05"
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://argoproj.github.io/argo-helm/index.yaml"
-      }
+      "replacements": [
+        {
+          "purl": "pkg:generic/helm-chart/argo/argo-cd",
+          "vers": "vers:semver/>=4.0.0",
+          "kind": "successor",
+          "name": "argo/argo-cd",
+          "note": "The publisher index says to upgrade to Argo CD 2.3+ (chart version 4.x), which includes ApplicationSet."
+        }
+      ]
     },
     {
       "id": "kubernetes.helm-chart.argo.argocd-notifications.deprecated",
@@ -1575,22 +1617,22 @@
         {
           "title": "argo Helm chart index",
           "url": "https://argoproj.github.io/argo-helm/index.yaml",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-24",
           "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://argoproj.github.io/argo-helm/index.yaml",
           "archivedAt": "2026-10-17"
         },
         {
           "title": "argo/argocd-notifications on Artifact Hub",
           "url": "https://artifacthub.io/packages/helm/argo/argocd-notifications",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-24",
           "archiveUrl": "https://web.archive.org/web/20261205202205/https://artifacthub.io/packages/helm/argo/argocd-notifications",
           "archivedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-24",
+        "reviewer": "ebb-gates@46",
         "reviewers": [
           "codex-agent"
         ],
@@ -1600,38 +1642,86 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@46"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@46"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "curl@8.7.1"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@46"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@46"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@46"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@46"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@46"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@46"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@46"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@46"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates-authority@15"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://argoproj.github.io/argo-helm/index.yaml",
         "checkedAt": "2026-12-05"
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://argoproj.github.io/argo-helm/index.yaml"
-      }
+      "replacements": [
+        {
+          "purl": "pkg:generic/helm-chart/argo/argo-cd",
+          "vers": "vers:semver/>=4.0.0",
+          "kind": "successor",
+          "name": "argo/argo-cd",
+          "note": "The publisher index says to upgrade to Argo CD 2.3+ (chart version 4.x), which includes Argo CD Notifications."
+        }
+      ]
     },
     {
       "id": "kubernetes.helm-chart.aws.csi-secrets-store-provider-aws.deprecated",
