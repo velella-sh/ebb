@@ -38,9 +38,17 @@ If the source is vague about versions, the event, or a date, open an issue inste
 
 See the [automated merge threat model](docs/automated-merge-threat-model.md) for permissions, evidence checks and release results.
 
-Automatic merges start when the v0.2.5 milestone closes. Open a ready PR against main that changes only existing `registry/<ecosystem>.json` files or [numbered registry shards](docs/RULES.md#registry-ownership). Keep the registry metadata and existing IDs intact. Submit additions or corrections with a passing review trail. The matching cases and evidence needed for offline replay must already exist on main. When a change needs new cases, a new source, a removal or code, include the necessary files and use ordinary review.
+Open a ready PR against main that changes only existing `registry/<ecosystem>.json` files or [numbered registry shards](docs/RULES.md#registry-ownership). Keep the registry metadata and existing IDs intact. Submit additions or corrections with a passing review trail. The matching cases and evidence needed for offline replay must already exist on main. When a change needs new cases, a new source, a removal or code, include the necessary files and use ordinary review.
 
-The verifier checks the entire diff, refreshes the reviewed source and archive URLs, and reruns evidence, change limits, accuracy and canary checks. A failed or unavailable source leaves the PR open. Inspect **Contribution evidence**, correct the issue and push again. Each new head requires fresh verification.
+The verifier checks the entire diff, refreshes the reviewed source and archive URLs, and reruns evidence, change limits, accuracy and canary checks. Each new head requires fresh verification.
+
+One failing rule holds the whole PR: nothing is merged in part, and the bot does not close it. The **Contribution evidence** check reports the result:
+
+- **Verified**: every gate passed. The bot merges once the required checks pass.
+- **Manual review needed**: a gate failed or a source was unavailable. Open the linked run, fix the rule and push again. Open PRs are also retried daily.
+- **Carried to next allowance**: the rules passed but exceed your allowance. You do not need to do anything.
+
+GitHub may ask a maintainer to approve the first workflow run of an account that is new to GitHub. A PR that needed that approval is not counted as merged with no manual step.
 
 The rolling seven-day allowance is five rules per GitHub account, reduced to one after a rollback or precision disagreement. Over-limit submissions stay open for daily retry. Split a batch larger than your entire allowance. Once the checks pass, the bot merges the verified SHA and opens a gated provenance follow-up. Weekly results and the [first independent fork check](metrics/contrib/acceptance.md) are recorded under `metrics/contrib/`.
 
