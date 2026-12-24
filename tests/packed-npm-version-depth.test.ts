@@ -75,7 +75,7 @@ const cases = [
   observe("synthetic-1.0.0-neighbor-clear", "negative", synthetic.check("pkg:npm/example", "1.0.0"), "ok", null),
   observe("synthetic-1.0.2-neighbor-clear", "negative", synthetic.check("pkg:npm/example", "1.0.2"), "ok", null),
   observe("synthetic-1.0.1-rc.1-prerelease-clear", "negative", synthetic.check("pkg:npm/example", "1.0.1-rc.1"), "ok", null),
-  observe("synthetic-unpromoted", "uncertain", synthetic.check("pkg:npm/unpromoted", "1.0.0"), "ok", null),
+  observe("synthetic-unpromoted", "uncertain", synthetic.check("pkg:npm/unpromoted", "1.0.0"), "no-data", null),
 ];
 
 const unresolved = new Set(metric.unresolvedRecords.map(({ key }) => key));
