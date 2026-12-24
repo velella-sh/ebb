@@ -96,4 +96,10 @@ test("the suite and coverage runners discover sources and isolate summary writes
     assert.equal(result.status, 0, result.stderr + result.stdout);
   }
   assert.equal(read("observed"), "example summary\nvers/spec summary\nexample off\nvers/spec off\n");
+
+  write("tests/slow.test.ts", "");
+  write("dist/tests/slow.test.js", "throw Error('slow file must be skipped')");
+  write("tools/testing/durations.json", JSON.stringify({ "dist/tests/slow.test.js": 30 }));
+  const fast = run("testing/flaky", "--suite", "--fast");
+  assert.equal(fast.status, 0, fast.stderr + fast.stdout);
 });

@@ -14,6 +14,7 @@ Most contributions are one of these:
 ```bash
 npm ci
 npm run check        # formatting and every test
+npm run test:fast    # quicker local loop: skips test files recorded at 30s or more
 npm run lint:rules   # every registry and every case
 ```
 

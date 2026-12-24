@@ -1,4 +1,5 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import { purlIdentity } from "../../src/purl.js";
@@ -105,8 +106,8 @@ export async function writeEolDateApi({ outDir, baseUrl, rules, ids, createdAt }
   const products = [];
   const productsDir = join(outDir, "products");
   const renovateDir = join(outDir, "renovate");
-  await mkdir(productsDir, { recursive: true });
-  await mkdir(renovateDir, { recursive: true });
+  mkdirSync(productsDir, { recursive: true });
+  mkdirSync(renovateDir, { recursive: true });
   for (const { purl, id } of [...ids].sort((left, right) => left.id.localeCompare(right.id))) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) throw new Error(`Invalid compatibility product ID: ${id}`);
     const productRules = rules.filter((rule) => purlIdentity(rule.purl) === purl);
@@ -140,10 +141,10 @@ export async function writeEolDateApi({ outDir, baseUrl, rules, ids, createdAt }
         .sort()
         .at(-1) ?? asOf;
     const json = JSON.stringify({ ...envelope, last_modified: `${lastModified}T00:00:00Z`, result }, null, 2);
-    await writeFile(join(productsDir, `${id}.json`), json, "utf8");
+    writeFileSync(join(productsDir, `${id}.json`), json, "utf8");
     // v1 clients normally request product routes without an extension.
-    await writeFile(join(productsDir, id), json, "utf8");
-    await writeFile(
+    writeFileSync(join(productsDir, id), json, "utf8");
+    writeFileSync(
       join(renovateDir, `${id}.json`),
       JSON.stringify(
         releases.map((release) => ({
@@ -157,7 +158,7 @@ export async function writeEolDateApi({ outDir, baseUrl, rules, ids, createdAt }
     );
     products.push({ ...summary, uri: `${compatUrl}products/${id}.json` });
   }
-  await writeFile(
+  writeFileSync(
     join(outDir, "products.json"),
     JSON.stringify({ ...envelope, total: products.length, result: products }, null, 2),
     "utf8",
