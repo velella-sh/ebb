@@ -43,6 +43,41 @@ function removed(rule: Rule, rows: { version: string; gone: boolean }[]): Verdic
   return rule.event === "removed" && selected.every((row) => row.gone) ? "agree" : "disagree";
 }
 
+function modulePaths(line: string) {
+  // Links are not modules, apart from the Go package index that wraps one.
+  const text = line.replace(/https:\/\/pkg\.go\.dev\//g, "").replace(/https?:\/\/\S+/g, "");
+  const paths = [...text.matchAll(/[\w.-]+\.\w+\/[\w./-]+/g)].map(([path]) => path.replace(/\.$/, "").toLowerCase());
+  return { text: text.toLowerCase(), paths };
+}
+
+async function goSuccessor(rule: Rule, name: string, line: string, read: Read): Promise<Verdict> {
+  const stated = modulePaths(line);
+  // A notice often names its own module before the successor.
+  const paths = stated.paths.filter((path) => path !== name.toLowerCase());
+  const claimed = rule.replacement?.toLowerCase();
+  if (!claimed) return paths.length ? "disagree" : "agree";
+  const [first] = paths;
+  if (first === claimed || paths.join(" or ") === claimed) return "agree";
+  if (!first) {
+    // "Use aws-sdk-go-v2" or "feature/s3/transfermanager" shortens the path it means.
+    const short = stated.text.split(/\s+/).some((word) => {
+      const tail = word.replace(/[.,]$/, "");
+      return /[-/]/.test(tail) && claimed.endsWith("/" + tail);
+    });
+    return short ? "agree" : "unverified";
+  }
+  // A package inside the claimed module, but not its next major version.
+  if (first.startsWith(claimed + "/") && !/^v\d+(\/|$)/.test(first.slice(claimed.length + 1))) return "agree";
+  // The named module may itself have moved on: its own notice has to say where.
+  const original = line.match(new RegExp(first.replaceAll(".", "\\."), "i"))![0];
+  const moved = "https://goproxy.io/" + original.replace(/[A-Z]/g, (c) => "!" + c.toLowerCase());
+  const { Version } = JSON.parse(await read(moved + "/@latest")) as { Version: string };
+  const mod = await read(moved + "/@v/" + Version + ".mod");
+  const next = mod.match(/^\/\/ Deprecated:(.*)$/m)?.[1];
+  const renamed = mod.match(/^module\s+(\S+)/m)?.[1]?.toLowerCase();
+  return renamed === claimed || (next && modulePaths(next).paths.includes(claimed)) ? "agree" : "disagree";
+}
+
 export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | undefined> {
   // Select an independent verifier without changing the sampling cohort.
   const type = rule.purl.slice(4).split("/")[0]!;
@@ -120,9 +155,14 @@ export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | 
     case "php-2": {
       const data = JSON.parse(await read("https://packagist.org/packages/" + name + ".json")).package;
       if (data.name !== name) return "unverified";
-      return !data.abandoned
-        ? "disagree"
-        : compare("vers:composer/*", data.abandoned === true ? undefined : data.abandoned);
+      if (!data.abandoned) return "disagree";
+      // A rule may quote the field as it stands, such as two alternatives or a link.
+      if (rule.replacement === data.abandoned) return compare("vers:composer/*", rule.replacement);
+      // Otherwise it is free text, and only a package name in it states a successor.
+      const named = String(data.abandoned).match(/[a-z0-9_.-]+\/[a-z0-9_.-]+/i)?.[0];
+      const successor = named === name ? undefined : named;
+      if (!successor && rule.replacement) return "unverified";
+      return compare("vers:composer/*", successor);
     }
     case "pypi-status":
     case "pypi-inactive": {
@@ -151,16 +191,26 @@ export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | 
         for (const { catalogEntry: entry } of items) {
           entries.push(entry);
           const version = entry.version.split("+")[0]!;
-          if (!versContains(rule.vers, version)) continue;
+          // An unlisted version is withdrawn, so a missing notice on it says nothing.
+          if (!versContains(rule.vers, version) || (entry.listed === false && !entry.deprecation)) continue;
           // NuGet ids are case-insensitive.
           const id = entry.deprecation?.alternatePackage?.id;
           const successor = id?.toLowerCase() === rule.replacement?.toLowerCase() ? rule.replacement : id;
           rows.push({ version, flag: !!entry.deprecation, successor });
         }
       }
-      if (rule.replacement && rows.every((row) => !row.successor))
-        // A replacement the registry states but NuGet does not list cannot be checked here.
-        return rule.replacement.toLowerCase() === name.toLowerCase() ? upgrade(rule, name, entries) : "unverified";
+      const self = rule.replacement?.toLowerCase() === name.toLowerCase();
+      // "Upgrade within this package" and a later notice renaming the package name the rename.
+      const renamed =
+        !self &&
+        rows.length &&
+        rows.every((row) => row.flag && row.successor?.toLowerCase() === name.toLowerCase()) &&
+        entries.some((e) => e.deprecation?.alternatePackage?.id.toLowerCase() === rule.replacement?.toLowerCase());
+      if (renamed && rule.event === "deprecated") return "agree";
+      // Some versions name the package itself and others nothing: the publisher's advice has to decide.
+      if (self && rows.some((row) => !row.successor)) return upgrade(rule, name, entries);
+      // A replacement the registry states but NuGet does not list cannot be checked here.
+      if (rule.replacement && rows.every((row) => !row.successor)) return "unverified";
       return versions(rule, rows);
     }
     case "go-2": {
@@ -173,9 +223,8 @@ export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | 
       if (rule.vers === "vers:golang/*") {
         const line = mod.match(/^\/\/ Deprecated:(.*)$/m)?.[1];
         if (!line) return "disagree";
-        const successor = line.match(/[\w.-]+\.\w+\/[\w./-]+/)?.[0]?.replace(/\.$/, "");
-        const same = successor?.toLowerCase() === rule.replacement?.toLowerCase();
-        return compare("vers:golang/*", same ? rule.replacement : successor);
+        const verdict = await goSuccessor(rule, name, line, read);
+        return rule.event === "deprecated" ? verdict : "disagree";
       }
       const retracted = [...mod.matchAll(/^retract\s+(?:\(([^)]*)\)|([^\n]+))/gm)]
         .flatMap((m) => (m[1] ?? m[2]!).trim().split(/\n/))
