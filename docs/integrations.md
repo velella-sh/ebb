@@ -23,12 +23,12 @@ Release-day status and reaction counts were checked on 4 December 2026 UTC again
 | purl-spec | [Share the identifier audit](https://github.com/velella-sh/ebb/issues/935) | [Evidence posted](https://github.com/package-url/purl-spec/issues/698#issuecomment-7371357591) | 2026-12-03 | 0 | [GitHub Actions PURL proposal](https://github.com/package-url/purl-spec/issues/698) |
 | CycloneDX and Ecma TC54 | [Share the lifecycle mapping](https://github.com/velella-sh/ebb/issues/966) | On hold for owner review of the text (19 December 2026) | — | — | [Property taxonomy](https://github.com/CycloneDX/cyclonedx-property-taxonomy) · [Ecma TC54](https://ecma-international.org/technical-committees/tc54/) |
 | OpenEoX | [Share the experimental mapping](https://github.com/velella-sh/ebb/issues/948) | Not sent | — | — | [OASIS OpenEoX committee](https://www.oasis-open.org/tc-openeox/) |
-| Dependency-Track | [Offer CLE and conformance examples](https://github.com/velella-sh/ebb/issues/953) | Not sent | — | — | [Component lifecycle issue](https://github.com/DependencyTrack/dependency-track/issues/3108) |
+| Dependency-Track | [Offer CLE and conformance examples](https://github.com/velella-sh/ebb/issues/953) | [Offer posted](https://github.com/DependencyTrack/dependency-track/issues/3108#issuecomment-8045265060) | 2026-12-24 | 0 | [Component lifecycle issue](https://github.com/DependencyTrack/dependency-track/issues/3108) |
 | Renovate | [Offer maintainer declarations](https://github.com/velella-sh/ebb/issues/981) | Not sent | — | — | [Package enrichment proposal](https://github.com/renovatebot/renovate/issues/40048) |
 
 On 19 December 2026 the owner kept OpenEoX, Dependency-Track and Renovate outreach open without authorizing publication. No proposal was sent to those projects or to CycloneDX and Ecma TC54.
 
-The [CLE example](https://github.com/velella-sh/ebb/tree/main/examples/cle) that the Dependency-Track offer points to runs from the packed package. The hold on that offer still applies.
+On 24 December 2026 the owner authorized the Dependency-Track offer, and it was [posted](https://github.com/DependencyTrack/dependency-track/issues/3108#issuecomment-8045265060) with the [CLE example](https://github.com/velella-sh/ebb/tree/main/examples/cle). No answer had arrived at the time of posting.
 
 SchemaStore merged the catalog entry on 3 December 2026. Its source still points to the versioned schema URL, which returned HTTP 404 after the Lifecycle Format moved to unversioned addresses. [SchemaStore catalog submission](https://github.com/SchemaStore/schemastore/pull/6798) · [Current declaration schema](https://velella.sh/ebb/schemas/lifecycle/declaration.schema.json) · [Address change](https://github.com/velella-sh/ebb/pull/1206)
 
