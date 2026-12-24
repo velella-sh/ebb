@@ -91,7 +91,7 @@ async function generate(bundlePath: string, version: string, root: string) {
 type Numbers = Awaited<ReturnType<typeof generate>>;
 export const loadNumbers = (): Numbers => JSON.parse(read(file));
 export function headline(n: Numbers) {
-  return `Data ${n.version} · ${n.rules} rules · ${n.registries} registries · ${n.components} components · ${((100 * n.confirmed) / n.sampled).toFixed(1)}% sampled precision · ${((100 * n.agreed) / n.compared).toFixed(1)}% date agreement · ${n.packedMiB} MiB packed`;
+  return `Data ${n.version} · ${n.rules} rules · ${n.registries} registries · ${n.components} components · ${((100 * n.agreed) / n.compared).toFixed(1)}% date agreement · ${n.packedMiB} MiB packed`;
 }
 const block = /<!-- numbers:start -->[\s\S]*?<!-- numbers:end -->/gu;
 export function render(source: string, n: Numbers) {
