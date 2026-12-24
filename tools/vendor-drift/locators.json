@@ -3290,7 +3290,7 @@
   "https://web.archive.org/web/20261224111244/https://rubyonrails.org/maintenance": [
     {
       "kind": "text-near",
-      "pattern": "Minor releases will receive security fixes .{0,400}?{line} - Supported until ([A-Za-z]+ \\d{1,2}, \\d{4})",
+      "pattern": "Minor releases will receive security fixes .{0,600}?{line} - Supported until ([A-Za-z]+ \\d{1,2}, \\d{4})",
       "targets": [
         {
           "ruleId": "ruby.gem.rails-8.0.scheduled-end-of-life",
@@ -3300,8 +3300,12 @@
     },
     {
       "kind": "text-near",
-      "pattern": "Minor releases will receive bug fixes .{0,400}?{line} - Supported until ([A-Za-z]+ \\d{1,2}, \\d{4})",
+      "pattern": "Minor releases will receive bug fixes .{0,600}?{line} - Supported until ([A-Za-z]+ \\d{1,2}, \\d{4})",
       "targets": [
+        {
+          "ruleId": "ruby.gem.rails-8.0.end-of-active-support",
+          "line": "8.0.x"
+        },
         {
           "ruleId": "ruby.gem.rails-8.1.end-of-active-support",
           "line": "8.1.x"
@@ -3310,16 +3314,6 @@
     }
   ],
   "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement": [
-    {
-      "kind": "text-near",
-      "pattern": "Bug Fixes Support (?:Rails 8\\.1\\.x - Supported until [A-Za-z]+ \\d{1,2}, \\d{4} )?{line} - Supported until ([A-Za-z]+ \\d{1,2}, \\d{4})",
-      "targets": [
-        {
-          "ruleId": "ruby.gem.rails-8.0.end-of-active-support",
-          "line": "Rails 8.0.x"
-        }
-      ]
-    },
     {
       "kind": "text-near",
       "pattern": "Security Fixes Support (?:Rails 8\\.1\\.x - Supported until [A-Za-z]+ \\d{1,2}, \\d{4} Rails 8\\.0\\.x - Supported until [A-Za-z]+ \\d{1,2}, \\d{4} )?{line} - Supported until ([A-Za-z]+ \\d{1,2}, \\d{4})",
