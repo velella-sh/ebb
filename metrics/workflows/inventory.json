@@ -7096,6 +7096,31 @@
       "everyRunFailed": false
     },
     {
+      "file": "consumer-count.yml",
+      "triggers": {
+        "schedule": [
+          {
+            "cron": "23 9 3 * *"
+          }
+        ],
+        "workflow_dispatch": null
+      },
+      "permissions": {
+        "contents": "read"
+      },
+      "jobs": {
+        "count": {
+          "permissions": {
+            "contents": "write",
+            "pull-requests": "write"
+          }
+        }
+      },
+      "runs": [],
+      "noRuns": true,
+      "everyRunFailed": false
+    },
+    {
       "file": "coverage-report.yml",
       "triggers": {
         "schedule": [
