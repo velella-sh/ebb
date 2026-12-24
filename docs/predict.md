@@ -10,7 +10,7 @@ ebb versions pkg:generic/golang
 ebb versions pkg:generic/golang --json
 ```
 
-Use `predictEol(purl, version)` or `predictions(purl)` from `@velella/ebb/predict`. The MCP tool is `predict_eol`. The [static prediction table](https://velella.sh/ebb/api/v1/predictions.json) includes the same [evidence and range fields](formats/prediction.v1.md). The CLI's `predicted` array is available from the snapshot date onward and sits alongside the existing release lines.
+Use `predictEol(purl, version)` or `predictions(purl)` from `@velella/ebb/forecast`. The MCP tool is `predict_eol`. The [static prediction table](https://velella.sh/ebb/api/v1/predictions.json) includes the same [evidence and range fields](formats/prediction.v1.md). The CLI's `predicted` array is available from the snapshot date onward and sits alongside the existing release lines.
 
 ## Methods
 

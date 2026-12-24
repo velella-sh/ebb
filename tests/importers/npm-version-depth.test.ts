@@ -333,8 +333,10 @@ test("coverage shows new unique facts, unresolved records, freshness and precisi
     snapshots.push(snapshotNpmPackument(entry.name, JSON.parse(packument) as NpmPackument, recording.recordedAt));
   }
   const [registry, cases] = await Promise.all([
-    readJson<{ rules: [] }>("registry/npm.json"),
-    readJson<{ cases: { purl: string; version: string; rules: string[] }[] }>("cases/npm.json"),
+    readJson<{ rules: [] }>("tests/importers/recordings/npm-version-depth/registry.json"),
+    readJson<{ cases: { purl: string; version: string; rules: string[] }[] }>(
+      "tests/importers/recordings/npm-version-depth/cases.json",
+    ),
   ]);
   const report = npmVersionDepthCoverageReport({
     selection,

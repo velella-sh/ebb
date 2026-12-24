@@ -54,7 +54,7 @@ import {
 } from "../../tools/importers/selection/debian-support-depth.js";
 import { ImporterError } from "../../tools/importers/types.js";
 
-const DISTRO_REGISTRY = "registry/distro.json";
+const DISTRO_REGISTRY = "tests/importers/recordings/debian-support-depth/registry.json";
 const COVERAGE_METRIC = DEBIAN_SUPPORT_DEPTH_COVERAGE;
 const COMMIT = "4cab597e1ec950561905b97cf29b73e1ebb5e6f8";
 const SHA256 = /^[a-f0-9]{64}$/u;

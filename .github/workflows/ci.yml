@@ -204,7 +204,7 @@ jobs:
           npm init -y >/dev/null
           node --experimental-strip-types "$GITHUB_WORKSPACE/tools/ci-pins/install-ebb.ts" "$RUNNER_TEMP/consumer/$archive"
           node --input-type=module -e '
-            const { bundledRules } = await import("@velella/ebb/bundled-rules");
+            const { bundledRules } = await import("@velella/ebb/registry");
             const { parsePurl } = await import("@velella/ebb/purl");
             const rules = await bundledRules();
             if (rules.length === 0) throw new Error("no bundled rules");
@@ -220,7 +220,7 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/consumer"
           node --input-type=module -e '
-            const { bundledRules } = await import("@velella/ebb/bundled-rules");
+            const { bundledRules } = await import("@velella/ebb/registry");
             const { parsePurl } = await import("@velella/ebb/purl");
             if ((await bundledRules()).length === 0) throw new Error("no bundled rules");
             parsePurl("pkg:npm/request@2.88.2");

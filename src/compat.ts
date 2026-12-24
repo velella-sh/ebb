@@ -1706,7 +1706,10 @@ export function createCompatibilityReader(tables: readonly CompatibilityTable[])
 let bundledReader: CompatibilityReader | undefined;
 let bundledTableList: readonly CompatibilityTable[] | undefined;
 
-/** @internal Reads bundled compatibility tables once for offline tuple evaluation. */
+/**
+ * Returns the compatibility tables shipped with this package, sorted by file name.
+ * Tables are read from disk once, offline, and shared between callers: treat them as read-only.
+ */
 export function bundledCompatibilityTables(): readonly CompatibilityTable[] {
   if (!bundledTableList) {
     const directory = new URL("../../registry/tables/", import.meta.url);

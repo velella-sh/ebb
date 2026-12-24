@@ -15,7 +15,7 @@ Socket.prototype.connect = offline;
 globalThis.fetch = offline;
 
 const { check } = await import("@velella/ebb");
-const { baseImageOf } = await import("@velella/ebb/image-variants");
+const { baseImageOf } = await import("@velella/ebb/compat");
 const asOf = report.measuredAt;
 for (const { product, checks, images } of report.items) {
   for (const { purl, version, status, dates, precision, extendedSupportUntil } of checks) {

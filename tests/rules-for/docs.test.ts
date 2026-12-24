@@ -7,8 +7,7 @@ import { test } from "node:test";
 import ts from "typescript";
 import { lifecycleEvents } from "../../src/registry.js";
 
-const rulesForModuleUrl = new URL("../../src/rules-for.js", import.meta.url).href;
-const replacementModuleUrl = new URL("../../src/replacement.js", import.meta.url).href;
+const rootModuleUrl = new URL("../../src/index.js", import.meta.url).href;
 
 interface FencedBlock {
   readonly lang: string;
@@ -26,9 +25,7 @@ function extractFencedBlocks(markdown: string): FencedBlock[] {
 }
 
 async function runExampleBlock(code: string): Promise<string> {
-  const rewritten = code
-    .replaceAll('"@velella/ebb/rules-for"', JSON.stringify(rulesForModuleUrl))
-    .replaceAll('"@velella/ebb/replacement"', JSON.stringify(replacementModuleUrl));
+  const rewritten = code.replaceAll('"@velella/ebb"', JSON.stringify(rootModuleUrl));
   const transpiled = ts.transpileModule(rewritten, {
     reportDiagnostics: true,
     compilerOptions: {

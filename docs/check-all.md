@@ -11,7 +11,8 @@ permalink: /check-all/
 > `checkAll` runs synchronously with zero network requests. It deduplicates identical `(purl, version)` pairs while preserving exact input ordering and returning a complete summary.
 
 ```ts
-import { checkAll, isCheckAllError } from "@velella/ebb/check-all";
+import { checkAll } from "@velella/ebb";
+import { isCheckAllError } from "@velella/ebb/errors";
 ```
 
 By design, `checkAll` never reads SBOM or lockfile files and never touches the network; only the first evaluation loads Ebb's active local rule index (later calls reuse the warm index). Map your SBOM components or lockfile entries into `{ purl, version }` objects before calling it.
@@ -21,7 +22,8 @@ By design, `checkAll` never reads SBOM or lockfile files and never touches the n
 The runnable example below builds a CycloneDX `1.5` component list modeled on [`tests/check-all/fixtures/sbom.json`](https://github.com/velella-sh/ebb/blob/main/tests/check-all/fixtures/sbom.json), adding two invalid entries (`"pkg:"` and a component with no `version`) and keeping a duplicated dependency (`request@2.88.2`).
 
 ```ts
-import { checkAll, isCheckAllError } from "@velella/ebb/check-all";
+import { checkAll } from "@velella/ebb";
+import { isCheckAllError } from "@velella/ebb/errors";
 
 const sbom = {
   bomFormat: "CycloneDX",
@@ -257,7 +259,8 @@ Every valid entry in `results` has the schema documented in [Result model](resul
 `checkAll` accepts any `Iterable<CheckAllItem>`. Arrays use an indexed fast path with a pre-sized output array; generators, `Set`s, and other iterables stream in a single pass without building a second intermediate list first:
 
 ```ts
-import { checkAll, isCheckAllError } from "@velella/ebb/check-all";
+import { checkAll } from "@velella/ebb";
+import { isCheckAllError } from "@velella/ebb/errors";
 
 function* itemsFromLockfile() {
   yield { purl: "pkg:npm/express", version: "4.21.0" };

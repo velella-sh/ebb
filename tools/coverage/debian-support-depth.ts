@@ -28,7 +28,7 @@ async function main(args: string[]): Promise<void> {
   const selection = await readDebianSupportDepthSelection(DEBIAN_SUPPORT_DEPTH_SELECTION_PATH);
   const [baseline, registryText, casesText] = await Promise.all([
     readDebianSupportDepthBaseline(DEBIAN_SUPPORT_DEPTH_BASELINE_PATH, selection),
-    readFile("registry/distro.json", "utf8"),
+    readFile("tests/importers/recordings/debian-support-depth/registry.json", "utf8"),
     readFile(DEBIAN_SUPPORT_DEPTH_CASES_PATH, "utf8"),
   ]);
   const registry = validateRegistryV2(registryText);

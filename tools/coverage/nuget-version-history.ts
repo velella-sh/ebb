@@ -30,8 +30,8 @@ async function main(args: string[]): Promise<void> {
     readNugetVersionHistorySelection(NUGET_VERSION_HISTORY_SELECTION_PATH),
     readNugetVersionHistoryBaseline(NUGET_VERSION_HISTORY_BASELINE_PATH),
     readNugetHistorySnapshotsFile(NUGET_VERSION_HISTORY_SNAPSHOTS_PATH),
-    readFile("registry/dotnet.json", "utf8"),
-    readFile("cases/dotnet.json", "utf8"),
+    readFile("tests/importers/recordings/nuget-version-history/registry.json", "utf8"),
+    readFile("tests/importers/recordings/nuget-version-history/cases.json", "utf8"),
   ]);
   const registry = validateRegistryV2(registryText);
   const cases = (JSON.parse(casesText) as { cases: NugetVersionHistoryCase[] }).cases;

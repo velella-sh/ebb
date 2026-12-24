@@ -17,7 +17,6 @@ function resolveHome(explicit?: string): string {
 
 /**
  * Where downloaded data lives: `EBB_DATA_DIR`, else Ebb's folder in the platform's cache directory.
- * @deprecated Import from `@velella/ebb` instead; subpath imports will be removed in 1.0.
  */
 export function defaultCacheDirectory(
   env: NodeJS.ProcessEnv = process.env,

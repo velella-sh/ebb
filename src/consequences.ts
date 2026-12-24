@@ -20,7 +20,7 @@ function lastDayOfMonth(month: string): string {
 }
 
 /** Effective first and last UTC days of a milestone boundary. */
-export function milestoneBounds(milestone: Pick<ConsequenceMilestone, "date" | "range" | "datePrecision">): {
+function milestoneBounds(milestone: Pick<ConsequenceMilestone, "date" | "range" | "datePrecision">): {
   start: string;
   end: string;
 } {
@@ -257,7 +257,7 @@ export function legacyConsequenceMilestones(
 }
 
 /** Map a check() short event back to a consequence event for legacy timeline fallback. */
-export function mapLegacyCheckEvent(
+function mapLegacyCheckEvent(
   event: "deprecated" | "unsupported" | "end-of-life" | "removed" | "scheduled",
 ): ConsequenceMilestone["event"] {
   switch (event) {

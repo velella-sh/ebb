@@ -12,7 +12,7 @@ const repoRoot = resolve(".");
 // Reads [version, specifier] pairs on stdin and prints the installed package's answer for each.
 const consumer = `
 import { readFileSync } from "node:fs";
-import { pep440Matches } from "@velella/ebb/vers/pep440";
+import { pep440Matches } from "@velella/ebb/purl";
 
 const answer = ([version, specifier]) => {
   try {

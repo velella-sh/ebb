@@ -2,8 +2,8 @@ import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { EbbError } from "./errors.js";
 
-export const DEFAULT_LOCK_TIMEOUT_MS = 5000;
-export const TEN_MINUTES_MS = 10 * 60 * 1000;
+const DEFAULT_LOCK_TIMEOUT_MS = 5000;
+const TEN_MINUTES_MS = 10 * 60 * 1000;
 const POLL_INTERVAL_MS = 50;
 
 export class CacheLockError extends EbbError {
@@ -36,10 +36,7 @@ function sleep(ms: number): Promise<void> {
  * Waits up to timeoutMs before failing.
  * Removes locks older than staleMs (default 10 minutes).
  */
-export async function acquireCacheLock(
-  cacheDirectory: string,
-  options: CacheLockOptions = {},
-): Promise<() => Promise<void>> {
+async function acquireCacheLock(cacheDirectory: string, options: CacheLockOptions = {}): Promise<() => Promise<void>> {
   const lockPath = cacheLockPath(cacheDirectory);
   const timeoutMs = options.timeoutMs ?? DEFAULT_LOCK_TIMEOUT_MS;
   const staleMs = options.staleMs ?? TEN_MINUTES_MS;

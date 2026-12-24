@@ -219,7 +219,6 @@ export interface LifecycleFinding {
 
 /**
  * The parts of a scan result the lifecycle helpers read.
- * @deprecated Import from `@velella/ebb` instead; subpath imports will be removed in 1.0.
  */
 export interface LifecycleScan {
   root: string;

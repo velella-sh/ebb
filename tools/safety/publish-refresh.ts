@@ -35,7 +35,7 @@ function publish(category: string, body: string) {
   const add = (...paths: string[]) => run("git", ["add", "--", ...paths], log);
   if (category.startsWith("contrib-")) add("metrics/vendor-feeds/manual.json");
   if (category === "osv-lines") add("src/data-update/osv-lines.ts", "tests/fixtures/osv-lines.json");
-  if (category === "precision") add("docs/accuracy.md", "metrics/precision", "metrics/contrib");
+  if (category === "precision") add("README.md", "docs/accuracy.md", "metrics/precision", "metrics/contrib");
   add("registry", "cases", "DATA-CHANGELOG.md", "tools/rule-checks", "tools/vendor-drift/locators.json");
   if (existsSync("metrics/refresh")) add("metrics/refresh");
   run("git", [...BOT, "commit", "-m", title], log);
