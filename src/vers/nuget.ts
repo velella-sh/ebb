@@ -36,7 +36,6 @@ function compareIdentifier(left: string, right: string): number {
 
 /**
  * NuGet version ordering: four numeric parts, SemVer 2.0 pre-release rules, case-insensitive labels, build metadata ignored.
- * @deprecated Import from `@velella/ebb` instead; subpath imports will be removed in 1.0.
  */
 export const nugetScheme: VersionScheme = {
   names: ["nuget"],

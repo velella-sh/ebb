@@ -134,7 +134,6 @@ function cleDocument(
 /**
  * Projects dated component rules into deterministic CLE snapshots. Deprecation and removal
  * lack a direct CLE equivalent. Terminal retirement and exact successors need explicit evidence.
- * @deprecated Import from `@velella/ebb` instead; subpath imports will be removed in 1.0.
  */
 export function exportCle(rules: readonly RegistryV2Rule[]): { documents: CleDocument[]; skipped: number } {
   const groups = new Map<string, RegistryV2Rule[]>();

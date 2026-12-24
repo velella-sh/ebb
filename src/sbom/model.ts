@@ -22,7 +22,7 @@ export interface SbomSummary {
   notIdentified: string[];
 }
 
-export const ruleUrlPrefix = "https://velella.sh/ebb/api/v1/rules/";
+const ruleUrlPrefix = "https://velella.sh/ebb/api/v1/rules/";
 const commentPrefix = "Ebb lifecycle: ";
 const ownershipSeparator = "; Ebb fields: ";
 

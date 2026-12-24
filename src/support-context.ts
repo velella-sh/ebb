@@ -3,12 +3,12 @@ import { normalizePurl, parsePurl, purlIdentity, supportContextQualifiers } from
 import { parseVersLenient, versContains } from "./vers.js";
 
 /** Names of the independent coverage layers reported by support context. */
-export const SUPPORT_CONTEXT_LAYERS = ["upstream", "distribution", "managed-service", "commercial"] as const;
+const SUPPORT_CONTEXT_LAYERS = ["upstream", "distribution", "managed-service", "commercial"] as const;
 /** One independent support coverage layer. */
 export type SupportContextLayer = (typeof SUPPORT_CONTEXT_LAYERS)[number];
 
 /** Coverage statuses reported for a support layer. */
-export const SUPPORT_CONTEXT_STATUSES = ["supported", "unsupported", "end-of-life", "not-covered", "unknown"] as const;
+const SUPPORT_CONTEXT_STATUSES = ["supported", "unsupported", "end-of-life", "not-covered", "unknown"] as const;
 /** One support layer status. */
 export type SupportContextStatus = (typeof SUPPORT_CONTEXT_STATUSES)[number];
 
@@ -86,7 +86,7 @@ export interface SupportContextScope {
   architecture?: string;
 }
 
-export interface SupportContextAdvisory {
+interface SupportContextAdvisory {
   id: string;
   url: string;
 }
@@ -453,7 +453,7 @@ export interface ResolveSupportContextInput {
 const supportContextCache = new Map<string, SupportContextReport>();
 
 /** @internal */
-export function supportContextCacheKey(input: ResolveSupportContextInput): string {
+function supportContextCacheKey(input: ResolveSupportContextInput): string {
   return JSON.stringify([
     input.snapshotKey ?? `${input.snapshot.source}|${input.snapshot.version}|${input.snapshot.contentDigest}`,
     input.purl,
@@ -461,11 +461,6 @@ export function supportContextCacheKey(input: ResolveSupportContextInput): strin
     input.asOf ?? null,
     input.context,
   ]);
-}
-
-/** @internal */
-export function clearSupportContextCache(): void {
-  supportContextCache.clear();
 }
 
 /** Resolve upstream, distribution, managed-service and commercial layers offline. */

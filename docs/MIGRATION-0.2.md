@@ -11,6 +11,8 @@ Ebb 0.2.0 establishes the stable Core API, zero runtime dependencies, multi-runt
 
 > [!IMPORTANT]
 > Deep subpath imports such as `@velella/ebb/check.js` are deprecated and will be removed in 1.0. All core functions are now exported directly from the package root.
+>
+> 0.3.1 closed most subpaths. See [Closed subpaths in 0.3.1](API-STABILITY.md#closed-subpaths-in-031).
 
 ---
 

@@ -7,7 +7,7 @@ import { isCheckAllError } from "../check-all-core.js";
 import { VERSION } from "../version.js";
 import type { SyftCheckItem, SyftDocument } from "./syft.js";
 
-export interface XeolCycle {
+interface XeolCycle {
   ProductName: string;
   ProductPermalink: string;
   ReleaseCycle: string;
@@ -17,7 +17,7 @@ export interface XeolCycle {
   ReleaseDate: string;
 }
 
-export interface XeolPackage {
+interface XeolPackage {
   ID: string;
   Name: string;
   Version: string;
@@ -32,7 +32,7 @@ export interface XeolPackage {
   Metadata: unknown;
 }
 
-export interface XeolArtifact {
+interface XeolArtifact {
   name: string;
   version: string;
   type: string;
@@ -46,13 +46,13 @@ export interface XeolArtifact {
   metadata?: unknown;
 }
 
-export interface XeolEbbMeta {
+interface XeolEbbMeta {
   ruleId?: string | undefined;
   evidence?: string | null | undefined;
   dataVersion?: string | undefined;
 }
 
-export interface XeolMatch {
+interface XeolMatch {
   Cycle: XeolCycle;
   Package: XeolPackage;
   artifact: XeolArtifact;

@@ -48,7 +48,7 @@ Factory to create an isolated Ebb instance containing lifecycle rules for specif
 Example:
 ```ts
 import { createEbb } from "@velella/ebb";
-import npmRules from "@velella/ebb/data/npm";
+import npmRules from "@velella/ebb/data/ecosystems/npm";
 
 const ebb = createEbb({ ecosystems: [npmRules] });
 const result = ebb.check("pkg:npm/request", "2.88.2");
@@ -82,10 +82,10 @@ Ebb utilizes on-demand lazy loading:
 
 ## Subpath Exports
 
-- `@velella/ebb/data/<ecosystem>`: Standalone static data modules for each of the {{numbers.registries}} ecosystems (e.g. `@velella/ebb/data/npm`, `@velella/ebb/data/python`). Exports `rules`, `data`, and `ecosystem`. Supports full bundler tree-shaking.
+- `@velella/ebb/data/ecosystems/<ecosystem>`: Standalone static data modules for each of the {{numbers.registries}} ecosystems (e.g. `@velella/ebb/data/ecosystems/npm`, `@velella/ebb/data/ecosystems/python`). Exports `rules`, `data`, and `ecosystem`. Supports full bundler tree-shaking.
 - `@velella/ebb/data/load`: Lazy loading and preloading primitives (`loadEcosystem`, `loadEcosystemSync`, `preload`, `purlToEcosystems`).
 - `@velella/ebb/create`: Scoped instance factory (`createEbb`).
 - `@velella/ebb/api`: Static JSON API client helpers (`fetchRule`, `fetchComponent`, `purlToApiPath`). See [Static API Reference](../static-api.md).
 - `@velella/ebb/purl`: Package URL parser and normalizer (`parsePurl`, `normalizePurl`).
-- `@velella/ebb/vers`: Native VERS range evaluator (`parseVers`, `satisfiesVers`).
+- `@velella/ebb/purl`: Native VERS range evaluator (`parseVers`, `satisfiesVers`).
 - `@velella/ebb/errors`: Error taxonomy and stable error codes (`EbbErrorCode`).

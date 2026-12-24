@@ -1,5 +1,6 @@
 import { toolError } from "./format.js";
 import { EbbError } from "../errors.js";
+import { readInstalledPackageMeta } from "./package-meta.js";
 import type {
   JsonRpcNotification,
   JsonRpcRequest,
@@ -11,14 +12,8 @@ import type {
   McpTool,
   McpToolResult,
 } from "./types.js";
-import { readInstalledPackageMeta } from "./package-meta.js";
 
-export const LATEST_PROTOCOL_VERSION = "2024-11-05";
-
-const installed = readInstalledPackageMeta();
-export const SERVER_NAME = installed.name;
-/** Version reported in initialize; from the installed package or the JSR release. */
-export const SERVER_VERSION = installed.version;
+const LATEST_PROTOCOL_VERSION = "2024-11-05";
 
 const resultContext = {
   asOf: { type: "string", description: "UTC reference day (YYYY-MM-DD)." },

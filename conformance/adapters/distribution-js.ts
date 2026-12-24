@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
-import { checkRollbackGuard, DATA_SIGNER, SUPPORTED_BUNDLE_SCHEMA_VERSIONS } from "@velella/ebb/data-bundle";
-import { DataSignatureError, verifyArtifactSignature, verifyDataBundle } from "@velella/ebb/verify";
+import { checkRollbackGuard, DATA_SIGNER, SUPPORTED_BUNDLE_SCHEMA_VERSIONS } from "@velella/ebb/data";
+import { DataSignatureError, verifyArtifactSignature, verifyDataBundle } from "@velella/ebb/data";
 
 const fixtureFiles = new Set([
   "release-log.jsonl",

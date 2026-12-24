@@ -13,8 +13,7 @@ const consumer = `
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { check } from "@velella/ebb";
-import { timeline } from "@velella/ebb/timeline";
+import { check, timeline } from "@velella/ebb";
 
 const root = process.argv[2];
 const fixture = "tests/conformance/lifecycle-consequences";

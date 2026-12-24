@@ -5,10 +5,10 @@ layout: doc
 permalink: /read-cle-openeox/
 ---
 
-`@velella/ebb/cle` exports `readCle()` and `@velella/ebb/openeox` exports `readOpenEox()`. Both are offline. Pass a parsed object, JSON text or bytes, and the HTTPS URL the document came from. That URL becomes the evidence of every rule. `asOf` (a UTC day, default today) separates past from future dates.
+`@velella/ebb/sbom` exports `readCle()` and `readOpenEox()`. Both are offline. Pass a parsed object, JSON text or bytes, and the HTTPS URL the document came from. That URL becomes the evidence of every rule. `asOf` (a UTC day, default today) separates past from future dates.
 
 ```ts
-import { readCle } from "@velella/ebb/cle";
+import { readCle } from "@velella/ebb/sbom";
 
 const text = JSON.stringify({
   $schema: "https://tc54.org/schemas/cle/cle-1.0.0.schema.json",

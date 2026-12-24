@@ -3,18 +3,18 @@ import { EbbError } from "../errors.js";
  * Syft JSON document parser for xeol migration compatibility.
  */
 
-export interface SyftLocation {
+interface SyftLocation {
   path?: string;
   layerID?: string;
   [key: string]: unknown;
 }
 
-export interface SyftUpstream {
+interface SyftUpstream {
   name: string;
   version?: string;
 }
 
-export interface SyftArtifact {
+interface SyftArtifact {
   id?: string;
   name?: string;
   version?: string;
@@ -30,20 +30,20 @@ export interface SyftArtifact {
   [key: string]: unknown;
 }
 
-export interface SyftSource {
+interface SyftSource {
   type?: string;
   target?: unknown;
   [key: string]: unknown;
 }
 
-export interface SyftDistro {
+interface SyftDistro {
   name?: string;
   version?: string;
   idLike?: string[];
   [key: string]: unknown;
 }
 
-export interface SyftDescriptor {
+interface SyftDescriptor {
   name?: string;
   version?: string;
   [key: string]: unknown;

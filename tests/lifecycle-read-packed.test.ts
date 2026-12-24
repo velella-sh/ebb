@@ -13,8 +13,8 @@ const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
 
 const consumer = `
 import { readFileSync } from "node:fs";
-import { readCle } from "@velella/ebb/cle";
-import { readOpenEox } from "@velella/ebb/openeox";
+import { readCle } from "@velella/ebb/sbom";
+import { readOpenEox } from "@velella/ebb/sbom";
 const options = { source: "https://example.test/doc.json", asOf: "2026-01-01" };
 const out = {};
 for (const [name, read] of [["cle", readCle], ["openeox", readOpenEox]]) {

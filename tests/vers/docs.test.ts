@@ -26,7 +26,7 @@ function extractFencedBlocks(markdown: string): FencedBlock[] {
 }
 
 async function runExampleBlock(code: string): Promise<string> {
-  const rewritten = code.replaceAll('"@velella/ebb/vers"', JSON.stringify(versModuleUrl));
+  const rewritten = code.replaceAll('"@velella/ebb/purl"', JSON.stringify(versModuleUrl));
   const transpiled = ts.transpileModule(rewritten, {
     reportDiagnostics: true,
     compilerOptions: {

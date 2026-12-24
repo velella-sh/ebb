@@ -56,7 +56,7 @@ bytes, so regenerate any signature that covers those bytes.
 
 ```ts
 import { createEbb } from "@velella/ebb/create";
-import { data as nodejsRegistry } from "@velella/ebb/data/nodejs";
+import { data as nodejsRegistry } from "@velella/ebb/data/ecosystems/nodejs";
 import { enrichSbom } from "@velella/ebb/sbom";
 
 const input = {
