@@ -11,7 +11,7 @@ A registry MUST declare `schemaVersion: "ebb.registry.v2"`, its `ecosystem`, and
 
 ### ELF-DIST-02
 
-A consumer claiming the bundle profile MUST read and validate the declared bundle format. A bundle carries a `manifest` and `files` keyed by path. The manifest records the bundle format, release version, minimum Ebb implementation version, UTC creation time, content digest and per-file entries. Bundle v2 adds a sequence number. It may also carry an ecosystem scope and digest indexes. Each published release uses the tag `data-vYYYY.MM.DD`, with `.N` for a same-day revision. [Bundle v2 schema](https://github.com/velella-sh/ebb/blob/main/schemas/data-bundle.v2.schema.json) · [Decision 0006](https://velella.sh/ebb/decisions/0006-data-bundle/)
+A consumer claiming the bundle profile MUST read and validate the declared bundle format. A bundle carries a `manifest` and `files` keyed by path. The manifest records the bundle format, release version, minimum Ebb implementation version, UTC creation time, content digest and per-file entries. Bundle v2 adds a sequence number. It may also carry an ecosystem scope and digest indexes. Each published release uses the tag `data-vYYYY.MM.DD`, with `.N` for a same-day revision. [Bundle v2 schema](https://github.com/velella-sh/ebb/blob/main/schemas/data-bundle.v2.schema.json) · [Decision 0006](https://github.com/velella-sh/ebb/blob/main/records/decisions/0006-data-bundle.md)
 
 Ebb 0.2.7 requires `ebb.data-bundle.v2` with a positive sequence. Use the primary signed asset. The separate v1 download ended with 0.2.6. [Migration notice](https://velella.sh/ebb/api-stability/#v1-retirement)
 

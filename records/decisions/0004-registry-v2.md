@@ -1,9 +1,4 @@
----
-title: "0004 — Key lifecycle rules by PURL and VERS with provenance"
-description: "Lifecycle rules move to one registry format, ebb.registry.v2 (schema), shared by every ecosystem."
-layout: doc
-permalink: /decisions/0004-registry-v2/
----
+# 0004 — Key lifecycle rules by PURL and VERS with provenance
 
 Status: accepted
 

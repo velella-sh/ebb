@@ -1,9 +1,4 @@
----
-title: Ebb 0.2.4 release verification
-description: Public acceptance evidence for the Ebb 0.2.4 software release.
-layout: doc
-permalink: /release-verification/0.2.4/
----
+# Ebb 0.2.4 release verification
 
 Evidence collected on 2026-12-16 for [#2105](https://github.com/velella-sh/ebb/issues/2105). **Published; acceptance incomplete.** Several required scenarios either fail on the published version or lack passing evidence. No approved deferral was identified.
 

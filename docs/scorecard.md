@@ -47,7 +47,7 @@ The [14 December baseline](https://github.com/velella-sh/ebb/blob/main/metrics/s
 | Branch-Protection | 3 | The [main ruleset](https://github.com/velella-sh/ebb/rules/28593791) requires a status check. Approvers, code owner review, stale review dismissal, last-push approval and an up-to-date branch were optional. [#722](https://github.com/velella-sh/ebb/issues/722) tracks review policy. |
 | CII-Best-Practices | 5 | Ebb earned the [Passing badge](https://www.bestpractices.dev/en/projects/18385/passing) on 19 December. Scorecard awards more points for higher badge levels. |
 
-See the [release verification](release-verification-0.2.5.md) for the signed assets and data rebuild. The [public Scorecard](https://scorecard.dev/viewer/?uri=github.com/velella-sh/ebb) changes with each scan.
+See the [release verification](https://github.com/velella-sh/ebb/blob/main/records/release-verification-0.2.5.md) for the signed assets and data rebuild. The [public Scorecard](https://scorecard.dev/viewer/?uri=github.com/velella-sh/ebb) changes with each scan.
 
 ## Verify the candidate's file-based checks
 

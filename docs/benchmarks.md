@@ -57,7 +57,6 @@ npm run size
 | Bun and browser/edge behavior | Runtime compatibility tests establish behavior. Fixed timing and browser/edge bundle-size claims without a retained, revisioned measurement have been removed. Measure deployment bundles with the application's own build. |
 | Packed npm footprint, static index size | Use `npm run size` and the [package size page](https://velella.sh/ebb/size/). The README no longer asserts a fixed package size. |
 | Agent accuracy or deprecation-rate reduction | The [matrix](https://velella.sh/ebb/agent-evals/) labels each simulated result. The numerical quickstart claim has been removed pending published live comparisons. |
-| xeol migration duration | The xeol replacement workflow was removed in 0.3.1. No timing claim is made. |
 | VERS parser conformance | The [documented conformance cases](https://velella.sh/ebb/vers/) and CI tests measure compatibility with the pinned corpus. |
 
 

@@ -1,9 +1,4 @@
----
-title: "0013 — `no-data` exits 0"
-description: "A component Ebb has no rules for reports no-data and does not fail a build."
-layout: doc
-permalink: /decisions/0013-no-data-exit-code/
----
+# 0013 — `no-data` exits 0
 
 Status: accepted
 

@@ -12,7 +12,7 @@ Every lifecycle claim in Ebb is a rule in `registry/`. A rule says which compone
 > [!IMPORTANT]
 > Rules in Ebb are reviewed data, not heuristic code. Every rule requires an authoritative source, canonical Package URL (PURL), valid VERS range, and recorded provenance.
 
-The format is `ebb.registry.v2`. Its JSON Schema is [`schemas/registry.v2.schema.json`](https://github.com/velella-sh/ebb/blob/main/schemas/registry.v2.schema.json), and the reasoning is in [Decision 0004](/decisions/0004-registry-v2/).
+The format is `ebb.registry.v2`. Its JSON Schema is [`schemas/registry.v2.schema.json`](https://github.com/velella-sh/ebb/blob/main/schemas/registry.v2.schema.json), and the reasoning is in [Decision 0004](https://github.com/velella-sh/ebb/blob/main/records/decisions/0004-registry-v2.md).
 
 A rule names a component by its [Package URL](https://github.com/package-url/purl-spec) and its versions by a [VERS](https://github.com/package-url/vers-spec) range. It never says how to find the component in a project: that is the job of whoever reads the data, such as a scanner. So a rule is useful to any tool that knows a purl and a version. Choose the PURL type and namespace using the [identifier guide](https://velella.sh/ebb/identifiers/).
 
@@ -431,7 +431,7 @@ Dates are real calendar dates written `YYYY-MM-DD`; timestamps are rejected.
 | `end-of-support` | The release or version no longer receives support, for example because its runtime is gone. |
 | `end-of-life` | The project or release line has reached end of life, is unmaintained, or is archived. |
 | `removed` | The component, release, or service has been retired and no longer works. |
-| `scheduled-end-of-life` | The vendor has announced a future end of life or end of support, with a date. The rule needs that date as its `deadline` and `severity: low`. It names the affected versions exactly as the later end-of-support or end-of-life rule will. When the date has passed, a reviewed change turns it into that rule (same `id`). See [decision 0010](/decisions/0010-scheduled-end-of-life/). |
+| `scheduled-end-of-life` | The vendor has announced a future end of life or end of support, with a date. The rule needs that date as its `deadline` and `severity: low`. It names the affected versions exactly as the later end-of-support or end-of-life rule will. When the date has passed, a reviewed change turns it into that rule (same `id`). See [decision 0010](https://github.com/velella-sh/ebb/blob/main/records/decisions/0010-scheduled-end-of-life.md). |
 | `end-of-active-support` | The branch transitions to security-only maintenance on the stated deadline. Use a separate rule for the end of security support. |
 
 If the source's wording fits two events, use the earlier one and quote the source in `summary`.

@@ -1,9 +1,4 @@
----
-title: Packed size budget for the lifecycle badge
-description: The npm tarball size limit after adding the lifecycle declaration badge to the README.
-layout: doc
-permalink: /decisions/lifecycle-badge-size-budget/
----
+# Packed size budget for the lifecycle badge
 
 The npm tarball includes the README, so publishing the lifecycle declaration badge adds to its packed size. A local Node 22 build with the badge measured 695,032 bytes against the previous 695,000-byte cap.
 

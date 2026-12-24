@@ -11,13 +11,13 @@ Record how a query can request a dated view of the evidence. [ELF-MATCH-05](http
 
 ## Motivation
 
-A consumer may need either a countdown from a fixed source snapshot or an answer constrained to the facts known on an earlier day. Both need the original rule for traceability. [Scheduled end-of-life decision](https://velella.sh/ebb/decisions/0010-scheduled-end-of-life/)
+A consumer may need either a countdown from a fixed source snapshot or an answer constrained to the facts known on an earlier day. Both need the original rule for traceability. [Scheduled end-of-life decision](https://github.com/velella-sh/ebb/blob/main/records/decisions/0010-scheduled-end-of-life.md)
 
 ## Specification text
 
 ### Before
 
-The stored scheduled event and announced deadline gave the source snapshot's status and countdown. [Scheduled end-of-life decision](https://velella.sh/ebb/decisions/0010-scheduled-end-of-life/)
+The stored scheduled event and announced deadline gave the source snapshot's status and countdown. [Scheduled end-of-life decision](https://github.com/velella-sh/ebb/blob/main/records/decisions/0010-scheduled-end-of-life.md)
 
 ### After
 

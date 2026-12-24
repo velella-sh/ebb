@@ -1,9 +1,4 @@
----
-title: Ebb 0.2.3 release verification
-description: Public acceptance evidence for the Ebb 0.2.3 software release.
-layout: doc
-permalink: /release-verification/0.2.3/
----
+# Ebb 0.2.3 release verification
 
 Evidence collected on 2026-12-13 for [release checklist #1957](https://github.com/velella-sh/ebb/issues/1957). The software release is public. **Acceptance is not complete**: the checks listed under "Blocking or unverified" have no passing evidence yet, and the checklist treats a missing case as blocking.
 

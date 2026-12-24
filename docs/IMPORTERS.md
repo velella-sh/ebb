@@ -5,7 +5,7 @@ layout: doc
 permalink: /importers/
 ---
 
-An importer reads one authoritative, machine-readable source and drafts [lifecycle rules](RULES.md) from it. Importers exist so the registry grows from sources instead of being typed in by hand. They are maintainer tooling: scans never run them, never use the network, and never read their drafts. The decision behind them is [Decision 0005](decisions/0005-lifecycle-importers.md).
+An importer reads one authoritative, machine-readable source and drafts [lifecycle rules](RULES.md) from it. Importers exist so the registry grows from sources instead of being typed in by hand. They are maintainer tooling: scans never run them, never use the network, and never read their drafts. The decision behind them is [Decision 0005](https://github.com/velella-sh/ebb/blob/main/records/decisions/0005-lifecycle-importers.md).
 
 The runner records the source observation, importer ID and the importer origin marker required by the rule schema. Promotion assigns the versioned gate reviewer and derives confidence from the recorded outcomes. Only the registry is shipped with the package.
 

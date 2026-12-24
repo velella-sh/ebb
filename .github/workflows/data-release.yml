@@ -1,7 +1,7 @@
 name: Data release
 
 # Builds the lifecycle data bundle from registry/, signs it keylessly with Sigstore (GitHub OIDC), checks the
-# signature, and publishes the bundle and its signature as release assets. Format: docs/decisions/0006-data-bundle.md.
+# signature, and publishes the bundle and its signature as release assets. Format: records/decisions/0006-data-bundle.md.
 #
 # Push a tag named data-vYYYY.MM.DD (or data-vYYYY.MM.DD.N for a second bundle on the same day) to release.
 # Manual runs on main build and sign a dry-run artifact by default. Set dry_run to false to publish.

@@ -5,6 +5,28 @@ lang: en
 url: https://velella.sh
 base: /ebb
 redirects:
+  /decisions/0004-registry-v2/: /rules/
+  /decisions/0005-lifecycle-importers/: /importers/
+  /decisions/0006-data-bundle/: /dataset/
+  /decisions/0010-scheduled-end-of-life/: /rules/
+  /decisions/0011-check-incomplete-purls/: /cli/
+  /decisions/0012-docs-structure/: /
+  /decisions/0013-no-data-exit-code/: /cli/
+  /decisions/0014-range-verdicts/: /api/
+  /decisions/compatibility-size-budget/: /size/
+  /decisions/conformance-size-budget/: /size/
+  /decisions/infrastructure-size-budget/: /size/
+  /decisions/lifecycle-badge-size-budget/: /size/
+  /decisions/package-diet-budget/: /size/
+  /decisions/pick-version/: /pick-version/
+  /decisions/purl-alias-size-budget/: /size/
+  /decisions/runtime-baseline-0.2.7/: /runtimes/
+  /decisions/successor-data-budget/: /size/
+  /decisions/thin-registries/: /size/
+  /release-verification/0.2.2/: /verify/
+  /release-verification/0.2.3/: /verify/
+  /release-verification/0.2.4/: /verify/
+  /release-verification/0.2.5/: /verify/
   /from-xeol/: "/ci-surface-migration/#xeol-replacement-workflow"
   /pre-commit/: "/ci-surface-migration/#pre-commit-hooks"
   /spec/support-optimizer/: "/spec/"

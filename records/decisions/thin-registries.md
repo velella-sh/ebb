@@ -1,10 +1,3 @@
----
-title: Scope of the thin registries
-description: The vendor policies, starting counts and boundaries for the ten smallest registries.
-layout: doc
-permalink: /decisions/thin-registries/
----
-
 # Scope of the thin registries
 
 The starting point is commit `3a48ff6`. The table counts rules and distinct PURLs in each registry that held eight rules or fewer on 2026-12-05. Each named registry has a public npm data subpath. No new registry is needed for this work.

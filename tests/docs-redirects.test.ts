@@ -58,7 +58,7 @@ test("every page names a layout the site theme has", () => {
 });
 
 test("the maintenance map includes every published route and redirect destination", () => {
-  const map = readFileSync("docs/decisions/0012-docs-structure.md", "utf8").split("## Documentation inventory")[1]!;
+  const map = readFileSync("records/decisions/0012-docs-structure.md", "utf8").split("## Documentation inventory")[1]!;
   for (const route of [...current, ...Object.values(redirects)]) {
     assert.ok(map.includes("](" + route + ")"), "missing inventory link " + route);
   }

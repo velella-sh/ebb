@@ -6,7 +6,7 @@ This document provides a concise reference for all public functions and types ex
 
 ### `checkRange(purlOrName, range, options?)`
 
-Judges a declared [VERS](https://github.com/package-url/vers-spec) range instead of one version. `status` is `affected`, `partly-affected`, `unaffected` or `no-data`. Each match carries `overlap: "full" | "partial"`. `ebb check <purl> <vers:...>` and the MCP `check` tool give the same answer. See [decision 0014](../decisions/0014-range-verdicts.md).
+Judges a declared [VERS](https://github.com/package-url/vers-spec) range instead of one version. `status` is `affected`, `partly-affected`, `unaffected` or `no-data`. Each match carries `overlap: "full" | "partial"`. `ebb check <purl> <vers:...>` and the MCP `check` tool give the same answer. See [decision 0014](https://github.com/velella-sh/ebb/blob/main/records/decisions/0014-range-verdicts.md).
 
 ```js
 import { checkRange } from "@velella/ebb";

@@ -124,7 +124,7 @@ export function scan(path: string, source: string) {
       /\b20\d\d[-.]\d\d|\b(?:January|February|March|April|May|June|July|August|September|October|November|December) .*20\d\d|registry snapshot|historical measurements|measured candidate|candidate .*measured|adjusted limits/iu.test(
         line,
       ) ||
-      /(?:decisions|tide-report|data-changelog|release-verification)/u.test(path);
+      /(?:tide-report|data-changelog)/u.test(path);
     for (const m of line.matchAll(/\b\d[\d,]*(?:\.\d+)*(?:%|\s?[KMG]i?B\b)?/giu)) {
       const before = line.slice(0, m.index);
       const after = line.slice(m.index + m[0].length);

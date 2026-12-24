@@ -1,6 +1,6 @@
 # Reader and tooling review for 0.2.7
 
-On 2026-12-19 we compared main at `677baa1a` with the candidate for [#2408](https://github.com/velella-sh/ebb/issues/2408). The [0.2.6 release notes](https://github.com/velella-sh/ebb/releases/tag/v0.2.6) announced no increase. Keep the [reader minimums](../readers.md) for 0.2.7. No finding requires an increase for 0.2.8. Recheck before Node 22 retires and give consumers one release of notice before dropping a line.
+On 2026-12-19 we compared main at `677baa1a` with the candidate for [#2408](https://github.com/velella-sh/ebb/issues/2408). The [0.2.6 release notes](https://github.com/velella-sh/ebb/releases/tag/v0.2.6) announced no increase. Keep the [reader minimums](../../docs/readers.md) for 0.2.7. No finding requires an increase for 0.2.8. Recheck before Node 22 retires and give consumers one release of notice before dropping a line.
 
 ## Public contracts
 

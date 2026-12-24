@@ -181,7 +181,7 @@ test("the schema rejects each malformed field", async () => {
 });
 
 test("the decision record describes the same format as the schema", async () => {
-  const record = await readFile(resolve("docs/decisions/0006-data-bundle.md"), "utf8");
+  const record = await readFile(resolve("records/decisions/0006-data-bundle.md"), "utf8");
   const schema = JSON.parse(await readFile(resolve("schemas/data-bundle.v2.schema.json"), "utf8")) as {
     $defs: { manifest: { required: string[] } };
   };
