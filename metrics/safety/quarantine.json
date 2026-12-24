@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 51331474529,
+  "lastRun": 51585910205,
   "events": [
     {
       "at": "2026-12-23T16:03:32.093Z",
@@ -13,10 +13,28 @@
       "reasons": [
         "publisher spike: kubernetes/feature-gate"
       ]
+    },
+    {
+      "at": "2026-12-24T16:07:59.465Z",
+      "run": "51585910205",
+      "event": "dropped",
+      "hash": "9aeb63ab4ab1ec6991a1020415716fd68d0f59ac9873ceee69324c5ad36fc098",
+      "reasons": [
+        "publisher spike: kubernetes/feature-gate"
+      ]
+    },
+    {
+      "at": "2026-12-24T16:07:59.465Z",
+      "run": "51585910205",
+      "event": "held",
+      "hash": "9aeb63ab4ab1ec6991a1020415716fd68d0f59ac9873ceee69324c5ad36fc098",
+      "reasons": [
+        "publisher spike: kubernetes/feature-gate"
+      ]
     }
   ],
   "pending": {
-    "hash": "db80511d01f8a090489ee3aadb71f874c50de61de8710e6c41af2400c0d4e5e0",
+    "hash": "9aeb63ab4ab1ec6991a1020415716fd68d0f59ac9873ceee69324c5ad36fc098",
     "confirmed": false
   }
 }
