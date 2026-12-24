@@ -18,9 +18,9 @@ An endoflife.date value never becomes evidence for an Ebb rule. Each disagreemen
 
 ## Weekly precision
 
-Audit date 2026-12-21 · [Download the sample and results](https://github.com/velella-sh/ebb/blob/main/metrics/precision/2026-12-21.json)
+Audit date 2026-12-24 · [Download the sample and results](https://github.com/velella-sh/ebb/blob/main/metrics/precision/2026-12-24.json)
 
-Audit 2026-12-21: [coverage](#coverage) 25.0% (498/1990) of sampled rules could be checked · [correctness](#correctness) 92.0% (458/498) of checked rules were right.
+Audit 2026-12-24: [coverage](#coverage) 81.3% (1673/2059) of sampled rules could be checked · [correctness](#correctness) 99.1% (1658/1673) of checked rules were right.
 
 ### Coverage
 
@@ -38,73 +38,85 @@ The [0.2.7 baseline](https://github.com/velella-sh/ebb/blob/v0.2.7/metrics/preci
 
 | Importer | Sample | Coverage | Correctness | Precision | 95% interval | Disagreements | Unverified | 0.2.7 sample | 0.2.7 precision | Floor | Gate | Precision pause | Disputed claim |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |
-| actions-archived | 48 | 0.0% (0/48) | — | 0.0% | 0.0% to 7.4% | 0 | 48 | 48 | 0.0% | 90.0% | Hold | below precision floor | — |
+| actions-archived | 48 | 100.0% (48/48) | 100.0% (48/48) | 100.0% | 92.6% to 100.0% | 0 | 0 | 48 | 0.0% | 90.0% | Pass | — | — |
 | android-1 | 1 | 0.0% (0/1) | — | 0.0% | 0.0% to 79.3% | 0 | 1 | 1 | 0.0% | 90.0% | Hold | below precision floor | — |
-| aws-rds | 17 | 64.7% (11/17) | 81.8% (9/11) | 52.9% | 31.0% to 73.8% | 2 | 6 | 17 | 52.9% | 90.0% | Hold | below precision floor | Support deadline |
+| aws-rds | 17 | 76.5% (13/17) | 100.0% (13/13) | 76.5% | 52.7% to 90.4% | 0 | 4 | 17 | 52.9% | 90.0% | Hold | below precision floor | — |
+| browser-extensions | 5 | 0.0% (0/5) | — | 0.0% | 0.0% to 43.4% | 0 | 5 | — | — | 90.0% | Hold | below precision floor | — |
 | container-official-images | 4 | 0.0% (0/4) | — | 0.0% | 0.0% to 49.0% | 0 | 4 | 4 | 0.0% | 90.0% | Hold | below precision floor | — |
 | container-tags | 12 | 0.0% (0/12) | — | 0.0% | 0.0% to 24.3% | 0 | 12 | — | — | 90.0% | Hold | below precision floor | — |
-| contrib | 1 | 0.0% (0/1) | — | 0.0% | 0.0% to 79.3% | 0 | 1 | — | — | — | — | — | — |
+| contrib | 1 | 100.0% (1/1) | 0.0% (0/1) | 0.0% | 0.0% to 79.3% | 1 | 0 | — | — | — | — | — | Claim differs |
 | dart-1 | 1 | 0.0% (0/1) | — | 0.0% | 0.0% to 79.3% | 0 | 1 | 1 | 0.0% | 90.0% | Hold | below precision floor | — |
 | database-1 | 5 | 100.0% (5/5) | 100.0% (5/5) | 100.0% | 56.6% to 100.0% | 0 | 0 | 5 | 100.0% | 90.0% | Pass | — | — |
 | database-2 | 18 | 0.0% (0/18) | — | 0.0% | 0.0% to 17.6% | 0 | 18 | 18 | 0.0% | 90.0% | Hold | below precision floor | — |
-| dev-tools | 59 | 10.2% (6/59) | 100.0% (6/6) | 10.2% | 4.7% to 20.5% | 0 | 53 | — | — | 90.0% | Hold | below precision floor | — |
+| dev-tools | 59 | 49.2% (29/59) | 100.0% (29/29) | 49.2% | 36.8% to 61.6% | 0 | 30 | — | — | 90.0% | Hold | below precision floor | — |
 | distro-alpine | 3 | 100.0% (3/3) | 100.0% (3/3) | 100.0% | 43.8% to 100.0% | 0 | 0 | 3 | 100.0% | 90.0% | Pass | — | — |
 | distro-debian | 2 | 0.0% (0/2) | — | 0.0% | 0.0% to 65.8% | 0 | 2 | 2 | 0.0% | 90.0% | Hold | below precision floor | — |
-| distro-packages | 97 | 0.0% (0/97) | — | 0.0% | 0.0% to 3.8% | 0 | 97 | 97 | 0.0% | 90.0% | Hold | below precision floor | — |
+| distro-packages | 97 | 97.9% (95/97) | 100.0% (95/95) | 97.9% | 92.8% to 99.4% | 0 | 2 | 97 | 0.0% | 90.0% | Pass | — | — |
 | distro-ubuntu | 1 | 100.0% (1/1) | 100.0% (1/1) | 100.0% | 20.7% to 100.0% | 0 | 0 | 1 | 100.0% | 90.0% | Pass | — | — |
-| dotnet-1 | 6 | 0.0% (0/6) | — | 0.0% | 0.0% to 39.0% | 0 | 6 | 6 | 0.0% | 90.0% | Hold | below precision floor | — |
-| dotnet-2 | 97 | 18.6% (18/97) | 100.0% (18/18) | 18.6% | 12.1% to 27.4% | 0 | 79 | 97 | 16.5% | 90.0% | Hold | below precision floor | — |
+| dotnet-1 | 6 | 100.0% (6/6) | 100.0% (6/6) | 100.0% | 61.0% to 100.0% | 0 | 0 | 6 | 0.0% | 90.0% | Pass | — | — |
+| dotnet-2 | 97 | 100.0% (97/97) | 97.9% (95/97) | 97.9% | 92.8% to 99.4% | 2 | 0 | 97 | 16.5% | 90.0% | Pass | — | Claim differs |
 | endoflife-date | 21 | 9.5% (2/21) | 100.0% (2/2) | 9.5% | 2.7% to 28.9% | 0 | 19 | 21 | 9.5% | 90.0% | Hold | below precision floor | — |
-| framework-angular | 14 | 0.0% (0/14) | — | 0.0% | 0.0% to 21.5% | 0 | 14 | — | — | 90.0% | Hold | below precision floor | — |
-| framework-angularjs | 12 | 0.0% (0/12) | — | 0.0% | 0.0% to 24.3% | 0 | 12 | — | — | 90.0% | Hold | below precision floor | — |
+| framework-angular | 14 | 100.0% (14/14) | 100.0% (14/14) | 100.0% | 78.5% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
+| framework-angularjs | 12 | 100.0% (12/12) | 100.0% (12/12) | 100.0% | 75.7% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
 | framework-electron | 2 | 0.0% (0/2) | — | 0.0% | 0.0% to 65.8% | 0 | 2 | — | — | 90.0% | Hold | below precision floor | — |
-| framework-laravel | 32 | 0.0% (0/32) | — | 0.0% | 0.0% to 10.7% | 0 | 32 | — | — | 90.0% | Hold | below precision floor | — |
+| framework-laravel | 32 | 100.0% (32/32) | 100.0% (32/32) | 100.0% | 89.3% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
 | framework-quarkus | 3 | 0.0% (0/3) | — | 0.0% | 0.0% to 56.2% | 0 | 3 | — | — | 90.0% | Hold | below precision floor | — |
-| framework-rails | 13 | 0.0% (0/13) | — | 0.0% | 0.0% to 22.8% | 0 | 13 | — | — | 90.0% | Hold | below precision floor | — |
-| framework-spring-framework | 45 | 0.0% (0/45) | — | 0.0% | 0.0% to 7.9% | 0 | 45 | — | — | 90.0% | Hold | below precision floor | — |
-| framework-symfony | 63 | 0.0% (0/63) | — | 0.0% | 0.0% to 5.7% | 0 | 63 | — | — | 90.0% | Hold | below precision floor | — |
-| go-2 | 97 | 74.2% (72/97) | 97.2% (70/72) | 72.2% | 62.5% to 80.1% | 2 | 25 | 97 | 67.0% | 90.0% | Hold | below precision floor | Module replacement or retraction |
-| helm-deprecated | 40 | 0.0% (0/40) | — | 0.0% | 0.0% to 8.8% | 0 | 40 | 40 | 0.0% | 90.0% | Hold | below precision floor | — |
+| framework-rails | 13 | 100.0% (13/13) | 100.0% (13/13) | 100.0% | 77.2% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
+| framework-spring-framework | 45 | 100.0% (45/45) | 100.0% (45/45) | 100.0% | 92.1% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
+| framework-symfony | 63 | 100.0% (63/63) | 100.0% (63/63) | 100.0% | 94.3% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
+| go-2 | 97 | 100.0% (97/97) | 94.8% (92/97) | 94.8% | 88.5% to 97.8% | 5 | 0 | 97 | 67.0% | 90.0% | Pass | — | Module replacement or retraction |
+| hackage-deprecations | 12 | 100.0% (12/12) | 100.0% (12/12) | 100.0% | 75.7% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
+| helm-deprecated | 40 | 97.5% (39/40) | 100.0% (39/39) | 97.5% | 87.1% to 99.6% | 0 | 1 | 40 | 0.0% | 90.0% | Pass | — | — |
 | java-2 | 5 | 100.0% (5/5) | 100.0% (5/5) | 100.0% | 56.6% to 100.0% | 0 | 0 | 5 | 100.0% | 90.0% | Pass | — | — |
-| jvm-vendors | 56 | 3.6% (2/56) | 100.0% (2/2) | 3.6% | 1.0% to 12.1% | 0 | 54 | — | — | 90.0% | Hold | below precision floor | — |
+| jvm-vendors | 56 | 94.6% (53/56) | 100.0% (53/53) | 94.6% | 85.4% to 98.2% | 0 | 3 | — | — | 90.0% | Pass | — | — |
 | kubernetes-2 | 8 | 0.0% (0/8) | — | 0.0% | 0.0% to 32.4% | 0 | 8 | 8 | 0.0% | 90.0% | Hold | below precision floor | — |
-| kubernetes-gates | 97 | 0.0% (0/97) | — | 0.0% | 0.0% to 3.8% | 0 | 97 | 97 | 0.0% | 90.0% | Hold | below precision floor | — |
-| managed-aws-database | 97 | 15.5% (15/97) | 60.0% (9/15) | 9.3% | 5.0% to 16.7% | 6 | 82 | 97 | 10.3% | 90.0% | Hold | below precision floor | Support deadline |
+| kubernetes-gates | 97 | 100.0% (97/97) | 100.0% (97/97) | 100.0% | 96.2% to 100.0% | 0 | 0 | 97 | 0.0% | 90.0% | Pass | — | — |
+| managed-aws-database | 97 | 100.0% (97/97) | 100.0% (97/97) | 100.0% | 96.2% to 100.0% | 0 | 0 | 97 | 10.3% | 90.0% | Pass | — | — |
 | managed-aws-kubernetes | 7 | 100.0% (7/7) | 100.0% (7/7) | 100.0% | 64.6% to 100.0% | 0 | 0 | 7 | 100.0% | 90.0% | Pass | — | — |
 | managed-azure-database | 13 | 53.8% (7/13) | 100.0% (7/7) | 53.8% | 29.1% to 76.8% | 0 | 6 | 13 | 53.8% | 90.0% | Hold | below precision floor | — |
 | managed-azure-kubernetes | 1 | 0.0% (0/1) | — | 0.0% | 0.0% to 79.3% | 0 | 1 | 1 | 0.0% | 90.0% | Hold | below precision floor | — |
 | managed-google-database | 11 | 90.9% (10/11) | 100.0% (10/10) | 90.9% | 62.3% to 98.4% | 0 | 1 | — | — | 90.0% | Pass | — | — |
-| managed-google-kubernetes | 12 | 75.0% (9/12) | 0.0% (0/9) | 0.0% | 0.0% to 24.3% | 9 | 3 | 12 | 0.0% | 90.0% | Hold | below precision floor | Support deadline |
+| managed-google-kubernetes | 12 | 100.0% (12/12) | 100.0% (12/12) | 100.0% | 75.7% to 100.0% | 0 | 0 | 12 | 0.0% | 90.0% | Pass | — | — |
 | managed-heroku-database | 3 | 100.0% (3/3) | 100.0% (3/3) | 100.0% | 43.8% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
-| manual | 97 | 11.3% (11/97) | 90.9% (10/11) | 10.3% | 5.7% to 17.9% | 1 | 86 | 97 | 4.1% | — | — | — | Claim differs |
-| models-anthropic-api | 24 | 0.0% (0/24) | — | 0.0% | 0.0% to 13.8% | 0 | 24 | — | — | 90.0% | Hold | below precision floor | — |
-| models-aws-bedrock | 97 | 0.0% (0/97) | — | 0.0% | 0.0% to 3.8% | 0 | 97 | — | — | 90.0% | Hold | below precision floor | — |
-| models-gemini-api | 56 | 0.0% (0/56) | — | 0.0% | 0.0% to 6.4% | 0 | 56 | — | — | 90.0% | Hold | below precision floor | — |
-| models-openai-api | 97 | 0.0% (0/97) | — | 0.0% | 0.0% to 3.8% | 0 | 97 | — | — | 90.0% | Hold | below precision floor | — |
+| manual | 97 | 12.4% (12/97) | 91.7% (11/12) | 11.3% | 6.5% to 19.2% | 1 | 85 | 97 | 4.1% | — | — | — | Claim differs |
+| maven-relocations | 5 | 100.0% (5/5) | 100.0% (5/5) | 100.0% | 56.6% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
+| models-anthropic-api | 24 | 100.0% (24/24) | 100.0% (24/24) | 100.0% | 86.2% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
+| models-aws-bedrock | 97 | 100.0% (97/97) | 100.0% (97/97) | 100.0% | 96.2% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
+| models-gemini-api | 56 | 94.6% (53/56) | 98.1% (52/53) | 92.9% | 83.0% to 97.2% | 1 | 3 | — | — | 90.0% | Pass | — | Claim differs |
+| models-openai-api | 97 | 100.0% (97/97) | 100.0% (97/97) | 100.0% | 96.2% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
 | nodejs-schedule | 7 | 100.0% (7/7) | 100.0% (7/7) | 100.0% | 64.6% to 100.0% | 0 | 0 | 7 | 100.0% | 90.0% | Pass | — | — |
-| npm-deprecated | 97 | 69.1% (67/97) | 80.6% (54/67) | 55.7% | 45.8% to 65.2% | 13 | 30 | 97 | 51.5% | 90.0% | Hold | below precision floor | Version flag, event or replacement |
-| npm-deprecated-versions | 97 | 80.4% (78/97) | 100.0% (78/78) | 80.4% | 71.4% to 87.1% | 0 | 19 | 97 | 95.9% | 90.0% | Hold | below precision floor | — |
-| os-releases | 58 | 0.0% (0/58) | — | 0.0% | 0.0% to 6.2% | 0 | 58 | — | — | 90.0% | Hold | below precision floor | — |
+| npm-deprecated | 97 | 62.9% (61/97) | 100.0% (61/61) | 62.9% | 53.0% to 71.8% | 0 | 36 | 97 | 51.5% | 90.0% | Hold | below precision floor | — |
+| npm-deprecated-versions | 97 | 88.7% (86/97) | 100.0% (86/86) | 88.7% | 80.8% to 93.5% | 0 | 11 | 97 | 95.9% | 90.0% | Hold | below precision floor | — |
+| npm-version-depth | 1 | 0.0% (0/1) | — | 0.0% | 0.0% to 79.3% | 0 | 1 | — | — | 90.0% | Hold | below precision floor | — |
+| os-releases | 58 | 84.5% (49/58) | 100.0% (49/49) | 84.5% | 73.1% to 91.6% | 0 | 9 | — | — | 90.0% | Hold | below precision floor | — |
 | osv | 2 | 0.0% (0/2) | — | 0.0% | 0.0% to 65.8% | 0 | 2 | 2 | 0.0% | 90.0% | Hold | below precision floor | — |
-| php-2 | 97 | 100.0% (97/97) | 94.8% (92/97) | 94.8% | 88.5% to 97.8% | 5 | 0 | 97 | 97.9% | 90.0% | Pass | two consecutive weekly precision disagreements | Abandonment or replacement |
-| pypi-inactive | 27 | 37.0% (10/27) | 90.0% (9/10) | 33.3% | 18.6% to 52.2% | 1 | 17 | 27 | 44.4% | 90.0% | Hold | below precision floor | Project status or version range |
-| pypi-status | 22 | 4.5% (1/22) | 100.0% (1/1) | 4.5% | 0.8% to 21.8% | 0 | 21 | 22 | 0.0% | 90.0% | Hold | below precision floor | — |
+| php-2 | 97 | 100.0% (97/97) | 94.8% (92/97) | 94.8% | 88.5% to 97.8% | 5 | 0 | 97 | 97.9% | 90.0% | Pass | — | Abandonment or replacement |
+| platform-ad-manager | 3 | 0.0% (0/3) | — | 0.0% | 0.0% to 56.2% | 0 | 3 | — | — | 90.0% | Hold | below precision floor | — |
+| platform-aws-java | 6 | 0.0% (0/6) | — | 0.0% | 0.0% to 39.0% | 0 | 6 | — | — | 90.0% | Hold | below precision floor | — |
+| platform-aws-js | 1 | 0.0% (0/1) | — | 0.0% | 0.0% to 79.3% | 0 | 1 | — | — | 90.0% | Hold | below precision floor | — |
+| platform-azure-servicebus | 1 | 0.0% (0/1) | — | 0.0% | 0.0% to 79.3% | 0 | 1 | — | — | 90.0% | Hold | below precision floor | — |
+| platform-github-rest | 1 | 0.0% (0/1) | — | 0.0% | 0.0% to 79.3% | 0 | 1 | — | — | 90.0% | Hold | below precision floor | — |
+| platform-google-genai | 1 | 0.0% (0/1) | — | 0.0% | 0.0% to 79.3% | 0 | 1 | — | — | 90.0% | Hold | below precision floor | — |
+| pypi-inactive | 27 | 100.0% (27/27) | 100.0% (27/27) | 100.0% | 87.5% to 100.0% | 0 | 0 | 27 | 44.4% | 90.0% | Pass | — | — |
+| pypi-status | 22 | 100.0% (22/22) | 100.0% (22/22) | 100.0% | 85.1% to 100.0% | 0 | 0 | 22 | 0.0% | 90.0% | Pass | — | — |
+| pypi-yanked | 10 | 100.0% (10/10) | 100.0% (10/10) | 100.0% | 72.2% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
 | python-release-cycle | 1 | 0.0% (0/1) | — | 0.0% | 0.0% to 79.3% | 0 | 1 | 1 | 0.0% | 90.0% | Hold | below precision floor | — |
-| runner-images | 18 | 0.0% (0/18) | — | 0.0% | 0.0% to 17.6% | 0 | 18 | 18 | 0.0% | 90.0% | Hold | below precision floor | — |
+| runner-images | 18 | 94.4% (17/18) | 100.0% (17/17) | 94.4% | 74.2% to 99.0% | 0 | 1 | 18 | 0.0% | 90.0% | Pass | — | — |
 | rust-1 | 1 | 0.0% (0/1) | — | 0.0% | 0.0% to 79.3% | 0 | 1 | 1 | 0.0% | 90.0% | Hold | below precision floor | — |
-| rust-2 | 4 | 100.0% (4/4) | 100.0% (4/4) | 100.0% | 51.0% to 100.0% | 0 | 0 | 4 | 100.0% | 90.0% | Pass | — | — |
+| rust-2 | 9 | 100.0% (9/9) | 100.0% (9/9) | 100.0% | 70.1% to 100.0% | 0 | 0 | 4 | 100.0% | 90.0% | Pass | — | — |
 | security-md-lines | 2 | 100.0% (2/2) | 100.0% (2/2) | 100.0% | 34.2% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
 | server-software-container | 11 | 0.0% (0/11) | — | 0.0% | 0.0% to 25.9% | 0 | 11 | — | — | 90.0% | Hold | below precision floor | — |
-| server-software-database | 19 | 0.0% (0/19) | — | 0.0% | 0.0% to 16.8% | 0 | 19 | — | — | 90.0% | Hold | below precision floor | — |
-| server-software-infrastructure | 59 | 30.5% (18/59) | 100.0% (18/18) | 30.5% | 20.3% to 43.1% | 0 | 41 | — | — | 90.0% | Hold | below precision floor | — |
+| server-software-database | 19 | 31.6% (6/19) | 100.0% (6/6) | 31.6% | 15.4% to 54.0% | 0 | 13 | — | — | 90.0% | Hold | below precision floor | — |
+| server-software-infrastructure | 59 | 79.7% (47/59) | 100.0% (47/47) | 79.7% | 67.7% to 88.0% | 0 | 12 | — | — | 90.0% | Hold | below precision floor | — |
 | server-software-java | 3 | 0.0% (0/3) | — | 0.0% | 0.0% to 56.2% | 0 | 3 | — | — | 90.0% | Hold | below precision floor | — |
 | serverless-1 | 26 | 100.0% (26/26) | 100.0% (26/26) | 100.0% | 87.1% to 100.0% | 0 | 0 | 26 | 100.0% | 90.0% | Pass | — | — |
 | serverless-2 | 25 | 0.0% (0/25) | — | 0.0% | 0.0% to 13.3% | 0 | 25 | 25 | 0.0% | 90.0% | Hold | below precision floor | — |
 | shell-1 | 2 | 0.0% (0/2) | — | 0.0% | 0.0% to 65.8% | 0 | 2 | 2 | 0.0% | 90.0% | Hold | below precision floor | — |
 | terraform-1 | 10 | 0.0% (0/10) | — | 0.0% | 0.0% to 27.8% | 0 | 10 | 10 | 0.0% | 90.0% | Hold | below precision floor | — |
 | terraform-3 | 5 | 0.0% (0/5) | — | 0.0% | 0.0% to 43.4% | 0 | 5 | 5 | 0.0% | 90.0% | Hold | below precision floor | — |
-| vendor-rds-postgres | 1 | 100.0% (1/1) | 0.0% (0/1) | 0.0% | 0.0% to 79.3% | 1 | 0 | 1 | 0.0% | 90.0% | Hold | below precision floor | Support deadline |
+| vendor-rds-postgres | 1 | 100.0% (1/1) | 100.0% (1/1) | 100.0% | 20.7% to 100.0% | 0 | 0 | 1 | 0.0% | 90.0% | Pass | — | — |
 | vendor-sles | 1 | 0.0% (0/1) | — | 0.0% | 0.0% to 79.3% | 0 | 1 | 1 | 0.0% | 90.0% | Hold | below precision floor | — |
+| web-api-removals | 18 | 0.0% (0/18) | — | 0.0% | 0.0% to 17.6% | 0 | 18 | — | — | 90.0% | Hold | below precision floor | — |
 
 <!-- precision:end -->
 

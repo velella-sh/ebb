@@ -56,6 +56,14 @@ The versioned limits in `tools/safety/budget.ts` cap the per-run batch. An empty
 
 The repository maintainer enables squash auto-merge and configures `EBB_DATA_AUTOMATION_TOKEN` for a dedicated identity with contents and pull-request write access whose PRs trigger Actions. The main ruleset requires CI, registry gates, offline accuracy and the canary without a bot bypass. Keep the existing history and schema rulesets active. Production acceptance records the scheduled run, its PR and merge commit, and the result of calling the packed package for a promoted rule. For an on-demand production check of the ranked npm path, dispatch `importers.yml` on the default branch with `npm-only=true`. It uses the weekly workflow’s acquisition, budgets and promotion gates and uploads one disposition report per npm importer.
 
+### Why importers were held on 2026-12-24
+
+- **Publisher spike on live registries** (npm, PyPI, NuGet, Go, Packagist, Helm, runtime schedules): confirmation needs the same source hash on two runs. These sources change daily, so the pending batch is dropped and held again. The rule stays as written until the owner decides how a moving source may be confirmed.
+- **Empty result** (`ci-images-1`, `swift-1`, `container-tags`): the source was read and yielded no rule, which the safety policy treats like a failure.
+- **Source refuses automated clients**: `managed-google-database` received HTTP 403 from `docs.cloud.google.com`; `actions-archived` received HTTP 403 from the GitHub GraphQL API without a token.
+- **Transient source failure**: `nuget-version-history`, `vendor-rhel` and `rust-2` ran cleanly when repeated locally.
+- **Below the precision floor**: most of these rules are unverified, not wrong. See [accuracy](accuracy.md).
+
 ## Shared importer kit
 
 Register implementations and policies in `tools/importers/manifest.ts`. The manifest supplies the CLI list,

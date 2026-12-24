@@ -134,3 +134,83 @@ test("dotnet-2 confirms an upgrade within one package only from the publisher's 
   assert.equal(await verifyRegistry(rule, read("Update now.", { deprecation: {} })), "disagree");
   assert.equal(await verifyRegistry(rule, read("Update now.", { listed: false })), "disagree");
 });
+
+const claims = [
+  [
+    "pypi-yanked",
+    "pypi/demo",
+    "pypi/1.0",
+    "removed",
+    "https://pypi.org/simple/demo/",
+    '{"releases":{"1.0":[{"yanked":true}],"2.0":[{"yanked":false}]}}',
+  ],
+  [
+    "rust-2",
+    "cargo/demo",
+    "cargo/1.0.0",
+    "removed",
+    "https://index.crates.io/de/mo/demo",
+    '{"name":"demo","vers":"1.0.0","yanked":true}\n{"name":"demo","vers":"2.0.0","yanked":false}',
+  ],
+  [
+    "hackage-deprecations",
+    "hackage/demo",
+    "intdot/*",
+    "deprecated",
+    "https://hackage.haskell.org/packages/deprecated.json",
+    '[{"deprecated-package":"demo","in-favour-of":["other"]}]',
+    "pkg:hackage/other",
+  ],
+  [
+    "maven-relocations",
+    "maven/a/demo",
+    "maven/1",
+    "deprecated",
+    "https://repo1.maven.org/maven2/a/demo/1/demo-1.pom",
+    "<version>1</version><relocation><groupId>b</groupId></relocation>",
+    "b:demo",
+  ],
+  [
+    "dotnet-1",
+    "generic/dotnet",
+    "semver/>=3.1.0|<3.2.0",
+    "end-of-support",
+    "https://example.com/releases-index.json",
+    '{"releases-index":[{"channel-version":"3.1","eol-date":"2022-12-13"},{"channel-version":"10.0","release-type":"lts","support-phase":"active"}]}',
+    ".NET 10 (LTS), or newer",
+  ],
+] as const;
+for (const [importer, purl, vers, event, url, body, replacement] of claims)
+  test(importer + " reads the published record", async () => {
+    const rule = {
+      purl: "pkg:" + purl,
+      vers: "vers:" + vers,
+      event,
+      deadline: "2022-12-13",
+      provenance: { importer },
+      sources: [{ url }],
+      replacement,
+    } as RegistryV2Rule;
+    assert.equal(await verifyRegistry(rule, async () => body), "agree");
+    const changed = body
+      .replace('"yanked":true', '"yanked":false')
+      .replace('"deprecated-package":"demo"', '"deprecated-package":"x"');
+    const other = changed.replace("<groupId>b<", "<groupId>c<").replace("2022-12-13", "2023-01-01");
+    assert.equal(await verifyRegistry(rule, async () => other), "disagree");
+  });
+
+test("npm successors need a whole word that names a package", async () => {
+  const rule = {
+    purl: "pkg:npm/demo",
+    vers: "vers:npm/*",
+    event: "deprecated",
+    replacement: "curated advice",
+    provenance: { importer: "npm-deprecated" },
+    sources: [{ url: "https://registry.npmjs.org/demo" }],
+  } as RegistryV2Rule;
+  for (const message of ["deprecated because it extends request", "Do not use it", "Use your platform"])
+    assert.equal(
+      await verifyRegistry(rule, async () => `{"name":"demo","versions":{"1.0.0":{"deprecated":"${message}"}}}`),
+      "unverified",
+    );
+});
