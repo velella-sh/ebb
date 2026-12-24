@@ -4,6 +4,16 @@ This document provides a concise reference for all public functions and types ex
 
 ## Main Entry Points
 
+### `checkRange(purlOrName, range, options?)`
+
+Judges a declared [VERS](https://github.com/package-url/vers-spec) range instead of one version. `status` is `affected`, `partly-affected`, `unaffected` or `no-data`. Each match carries `overlap: "full" | "partial"`. `ebb check <purl> <vers:...>` and the MCP `check` tool give the same answer. See [decision 0014](../decisions/0014-range-verdicts.md).
+
+```js
+import { checkRange } from "@velella/ebb";
+
+checkRange("pkg:npm/request", "vers:npm/>=2.0.0|<3.0.0").status; // "affected"
+```
+
 ### `check(purlOrName, version?, options?)`
 Checks a package against the active lifecycle rules without network access.
 

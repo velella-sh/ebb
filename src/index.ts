@@ -85,6 +85,13 @@ export {
 } from "./pick-version.js";
 
 export {
+  type RangeCheckResult,
+  type RangeMatch,
+  type RangeStatus,
+  checkRange,
+} from "./check.js";
+
+export {
   type CheckAllEntry,
   type CheckAllError,
   type CheckAllErrorCode,

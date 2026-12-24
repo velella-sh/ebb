@@ -22,7 +22,7 @@ export async function runCheck({
   CommandContext,
   "first" | "positionals" | "values" | "io" | "format" | "colors" | "noHint" | "failOn" | "minConfidence" | "inputError"
 >): Promise<number> {
-  const { check } = await import("../../check.js");
+  const { check, checkRange, statusFromMatches } = await import("../../check.js");
   const { dataStatus } = await import("../../data-status.js");
   const isCheckSubcommand = first === "check";
   const purlArg = isCheckSubcommand ? positionals[1] : first;
@@ -34,6 +34,20 @@ export async function runCheck({
 
   const { purl, version: suppliedVersion } = extractPurlAndVersion(purlArg, versionArg);
   const asOf = values["as-of"] as string | undefined;
+  if (suppliedVersion?.startsWith("vers:")) {
+    // A confidence filter would change which part of the range the rules cover.
+    if (minConfidence) return inputError("internal", "--min-confidence does not apply to a version range.");
+    const result = checkRange(purl, suppliedVersion, asOf === undefined ? {} : { asOf });
+    if (format === "json") io.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+    else {
+      const lines = result.matches.map(
+        (match) => `- ${match.ruleId}: ${match.event}, ${match.overlap} overlap, ${match.date ?? "no date"}`,
+      );
+      const head = format === "markdown" ? `\`${purl}\` \`${result.range}\`` : `${purl} ${result.range}`;
+      io.stdout.write(`${[`${head}: ${result.status}`, ...lines].join("\n")}\n`);
+    }
+    return result.matches.length && shouldFail(statusFromMatches(result.matches), failOn) ? 1 : 0;
+  }
   const cpe = isCpeInput(purl);
   const version = suppliedVersion ?? (cpe ? resolveCpe(purl).version : undefined);
   if (!version) {

@@ -33,7 +33,9 @@ import {
 } from "./result.js";
 import { getCompiledVers } from "./vers/compile.js";
 import { checkUnmaintained, loadedUnmaintained, type UnmaintainedEvidence } from "./data-update/unmaintained.js";
-import { VersError, versContains } from "./vers.js";
+import { parseVersLenient, validateVersVersions, VersError, versContains, versionScheme } from "./vers.js";
+import type { VersRange } from "./vers.js";
+import { coversAfter } from "./vers/covers.js";
 import {
   normalizeSupportContext,
   resolveSupportContext,
@@ -611,5 +613,96 @@ export function check(
     ...(extendedSupportUntil !== undefined ? { extendedSupportUntil } : {}),
     ...(candidates.length === 0 ? { coverage: "none" as const } : {}),
     ...(supportContext !== undefined ? { supportContext } : {}),
+  };
+}
+
+/** How a declared version range relates to the lifecycle rules of a component. */
+export type RangeStatus = "affected" | "partly-affected" | "unaffected" | "no-data";
+
+/** A rule that applies to some of the range. */
+export type RangeMatch = CheckMatch & {
+  /** Whether this rule alone covers every version in the range. */
+  overlap: "full" | "partial";
+};
+
+/** The verdict for a declared version range. */
+export interface RangeCheckResult {
+  /** Result format version, as on {@link CheckResult}. */
+  schemaVersion: CheckResult["schemaVersion"];
+  /** `affected` only when the matching rules together cover the whole range. */
+  status: RangeStatus;
+  /** The range as supplied. */
+  range: string;
+  /** Rules that apply to some of the range, most serious event first. */
+  matches: RangeMatch[];
+  /** UTC reference day, when supplied. */
+  asOf?: string;
+  /** Present when no rule exists for the component. */
+  coverage?: "none";
+}
+
+/**
+ * Splits the version line at every constraint of `ranges` into points and the open gaps between them.
+ * Membership in any of the ranges is constant inside each cell. Returns one `contains` test per cell.
+ */
+function rangeCells(ranges: readonly VersRange[], scheme: ReturnType<typeof versionScheme>) {
+  const { compare } = scheme;
+  const boundaries = ranges.flatMap((range) => range.constraints.map(({ version }) => version));
+  return [
+    (range: VersRange) => coversAfter(range, compare),
+    ...boundaries.flatMap((boundary) => [
+      (range: VersRange) => versContains(range, boundary),
+      (range: VersRange) => coversAfter(range, compare, boundary),
+    ]),
+  ];
+}
+
+/**
+ * Judges a declared VERS range, such as `vers:npm/>=2.0.0|<3.0.0`, against the active lifecycle rules.
+ * Offline and synchronous, like {@link check}.
+ * A range is `affected` when the matching rules cover all of it, `partly-affected` when they cover
+ * some of it, `unaffected` when they cover none of it, and `no-data` when the component has no rule
+ * or its rules order versions differently from the range.
+ * @throws VersError for an invalid range; PurlError, CheckError or EbbError as {@link check} does.
+ */
+export function checkRange(purlOrName: string, range: string, options?: CheckOptions): RangeCheckResult {
+  const asOf = options?.asOf;
+  if (asOf !== undefined) daysUntil(null, asOf);
+  const declared = parseVersLenient(range);
+  validateVersVersions(declared);
+  const scheme = versionScheme(declared.scheme);
+  const { rules: candidates, matchedVia } = verdictCandidates(purlOrName);
+  const comparable = candidates
+    .map((rule) => ({ rule, compiled: getCompiledVers(rule) }))
+    .filter(({ compiled }) => compiled.all || versionScheme(compiled.scheme) === scheme);
+  const cells = rangeCells([declared, ...comparable.map(({ compiled }) => compiled)], scheme).filter((contains) =>
+    contains(declared),
+  );
+  const hits = comparable
+    .map(({ rule, compiled }) => ({ rule, covered: cells.map((contains) => contains(compiled)) }))
+    .filter(({ covered }) => covered.includes(true));
+  const matches = orderMatches(
+    hits.map(({ rule, covered }) => ({
+      ...toCheckMatch(
+        rule,
+        (rule.releaseLineDeadlines ?? rule["x-release-line-deadlines"]) ? null : (rule.deadline ?? null),
+        asOf,
+        matchedVia,
+      ),
+      overlap: covered.every(Boolean) ? "full" : "partial",
+    })),
+  ) as RangeMatch[];
+  let status: RangeStatus = "unaffected";
+  if (cells.length > 0 && cells.every((_, index) => hits.some(({ covered }) => covered[index]))) status = "affected";
+  // An incomparable rule could cover what the others leave open, so it cannot be ruled out.
+  else if (candidates.length === 0 || comparable.length < candidates.length) status = "no-data";
+  else if (hits.length > 0) status = "partly-affected";
+  return {
+    schemaVersion: RESULT_SCHEMA_VERSION,
+    status,
+    range,
+    matches,
+    ...(asOf !== undefined ? { asOf } : {}),
+    ...(candidates.length === 0 ? { coverage: "none" as const } : {}),
   };
 }

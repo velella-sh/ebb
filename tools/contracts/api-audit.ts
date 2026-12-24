@@ -153,7 +153,7 @@ export function conventionViolations(rows: readonly ApiAuditRow[]): string[] {
           if (
             identity &&
             identity !== "purl" &&
-            !(identity === "purlOrName" && (row.name === "check" || row.name === "supportedVersions"))
+            !(identity === "purlOrName" && ["check", "checkRange", "supportedVersions"].includes(row.name))
           )
             issues.push(`${key}: identity name`);
           if (signature.positionalCount > 2) issues.push(`${key}: positional arguments`);
