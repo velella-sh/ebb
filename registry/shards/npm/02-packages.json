@@ -6329,6 +6329,35 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://registry.npmjs.org/glob"
+      },
+      "migration": {
+        "constraints": [
+          "npm says old glob versions are unsupported and contain publicized security vulnerabilities. The current major may require a newer Node.js, so check its engines field."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-dependency",
+            "title": "Upgrade glob",
+            "instructions": "Move to a glob release that npm does not mark deprecated. For a transitive copy, upgrade the direct dependency that requires it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "migrate-calls",
+            "title": "Update glob calls",
+            "instructions": "The API changed across majors. Follow the glob changelog from your current major and rewrite the reported imports and calls.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm ls glob",
+            "purpose": "Confirm no affected version remains in the tree."
+          },
+          {
+            "command": "npm run test --if-present",
+            "purpose": "Run the repository tests when defined."
+          }
+        ]
       }
     },
     {
@@ -10753,6 +10782,35 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://registry.npmjs.org/minimatch"
+      },
+      "migration": {
+        "constraints": [
+          "npm asks for 3.0.2 or later to avoid a regular expression denial of service. Newer majors may require a newer Node.js, so check the engines field of the release you pick."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-dependency",
+            "title": "Upgrade minimatch",
+            "instructions": "Move to the newest minimatch release your Node.js version supports that npm does not mark deprecated, and at least 3.0.2. For a transitive copy, upgrade the direct dependency that requires it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-imports",
+            "title": "Update usages",
+            "instructions": "Compare the import form and options of each reported usage with the README of the new release.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm ls minimatch",
+            "purpose": "Confirm no affected version remains in the tree."
+          },
+          {
+            "command": "npm run test --if-present",
+            "purpose": "Run the repository tests when defined."
+          }
+        ]
       }
     },
     {

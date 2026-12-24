@@ -4959,6 +4959,15 @@
       "oneOff": false
     },
     {
+      "path": "tools/rules/migration-ranking.ts",
+      "callers": [
+        "tests/migration-ranking.test.ts"
+      ],
+      "folder": "tools/rules",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/rules/release-lines-audit.ts",
       "callers": [
         "docs/coverage.md",

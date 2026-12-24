@@ -12596,6 +12596,29 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
+      },
+      "migration": {
+        "constraints": [
+          "Change only this module and what the Go toolchain requires with it."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-module",
+            "title": "Upgrade github.com/klauspost/compress",
+            "instructions": "The author retracted v1.14.1, v1.14.2, v1.14.3 and v1.18.1. Run go get github.com/klauspost/compress@latest, then go mod tidy.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "go list -m -u -retracted all",
+            "purpose": "Confirm no selected module version is retracted."
+          },
+          {
+            "command": "go test ./...",
+            "purpose": "Run the repository tests."
+          }
+        ]
       }
     },
     {
@@ -23173,6 +23196,29 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
+      },
+      "migration": {
+        "constraints": [
+          "Change only this module and what the Go toolchain requires with it."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-module",
+            "title": "Upgrade go.yaml.in/yaml/v3",
+            "instructions": "v3.0.0 and v3.0.1 come from gopkg.in/yaml.v3 and cannot be installed under this module path; v3.0.2 is the first valid one. Run go get go.yaml.in/yaml/v3@latest, then go mod tidy.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "go list -m -u -retracted all",
+            "purpose": "Confirm no selected module version is retracted."
+          },
+          {
+            "command": "go test ./...",
+            "purpose": "Run the repository tests."
+          }
+        ]
       }
     },
     {
@@ -23733,6 +23779,29 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
+      },
+      "migration": {
+        "constraints": [
+          "Change only this module and what the Go toolchain requires with it."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-module",
+            "title": "Upgrade google.golang.org/grpc",
+            "instructions": "v1.74.0 was published prematurely with known issues, and the author retracted v1.74.0 and v1.74.1. Run go get google.golang.org/grpc@latest, then go mod tidy.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "go list -m -u -retracted all",
+            "purpose": "Confirm no selected module version is retracted."
+          },
+          {
+            "command": "go test ./...",
+            "purpose": "Run the repository tests."
+          }
+        ]
       }
     },
     {

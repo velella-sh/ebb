@@ -135,3 +135,5 @@ With the Hex retirement and managed PostgreSQL depth cohorts merged, the combine
 The PostgreSQL 14 milestones and sources on the Azure and Cloud SQL rules bring the combined Worker to 668,240 gzip bytes, so its budget rises from 652 KiB to 655 KiB.
 
 The web API removal rules add 18 per-browser symbols. The gzipped static `index.json` measures 262,696 bytes, so its budget rises from 256 KiB to 260 KiB, and the combined Worker measures about 671,700 gzip bytes, so its budget rises from 655 KiB to 657 KiB.
+
+Migration guidance for the 50 most used rules adds constraints, steps and verification commands. The gzipped all-rules response measures 679,938 bytes, so `ebb.staticApiBudgets.allGzip` rises from 673,000 to 683,000 bytes, generated site data measures 32,201,440 bytes, so `ebb.siteDataBudget` rises from 32,200,000 to 32,400,000 bytes, and the combined Worker measures 676,998 gzip bytes, so its budget rises from 657 KiB to 664 KiB.

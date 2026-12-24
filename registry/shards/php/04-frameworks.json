@@ -4729,7 +4729,37 @@
         "line": "7.2",
         "primary": "pkg:composer/symfony/symfony"
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Symfony 7.2 receives no more security fixes. Symfony 7.4 is the LTS line, with security fixes until November 2029 (https://symfony.com/releases/7.4.json), and needs PHP 8.2 or later.",
+          "Keep the installed Symfony components on one minor version."
+        ],
+        "steps": [
+          {
+            "id": "raise-constraint",
+            "title": "Require symfony/console 7.4",
+            "instructions": "Set the constraint to ^7.4 in composer.json, together with extra.symfony.require if the project uses it, then run composer update \"symfony/*\" --with-all-dependencies.",
+            "targets": "declaration"
+          },
+          {
+            "id": "fix-deprecations",
+            "title": "Fix deprecations",
+            "instructions": "Read the Symfony UPGRADE-7.3 and UPGRADE-7.4 notes and replace the deprecated calls among the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "composer show symfony/console",
+            "purpose": "Confirm a 7.4 or later release is installed."
+          },
+          {
+            "command": "composer audit",
+            "purpose": "Check the installed packages for security advisories."
+          }
+        ]
+      }
     },
     {
       "id": "php.framework.symfony.symfony.css-selector.7.2.support",
@@ -5827,7 +5857,37 @@
         "line": "7.2",
         "primary": "pkg:composer/symfony/symfony"
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Symfony 7.2 receives no more security fixes. Symfony 7.4 is the LTS line, with security fixes until November 2029 (https://symfony.com/releases/7.4.json), and needs PHP 8.2 or later.",
+          "Keep the installed Symfony components on one minor version."
+        ],
+        "steps": [
+          {
+            "id": "raise-constraint",
+            "title": "Require symfony/event-dispatcher 7.4",
+            "instructions": "Set the constraint to ^7.4 in composer.json, together with extra.symfony.require if the project uses it, then run composer update \"symfony/*\" --with-all-dependencies.",
+            "targets": "declaration"
+          },
+          {
+            "id": "fix-deprecations",
+            "title": "Fix deprecations",
+            "instructions": "Read the Symfony UPGRADE-7.3 and UPGRADE-7.4 notes and replace the deprecated calls among the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "composer show symfony/event-dispatcher",
+            "purpose": "Confirm a 7.4 or later release is installed."
+          },
+          {
+            "command": "composer audit",
+            "purpose": "Check the installed packages for security advisories."
+          }
+        ]
+      }
     },
     {
       "id": "php.framework.symfony.symfony.expression-language.7.2.support",
@@ -6193,7 +6253,37 @@
         "line": "7.2",
         "primary": "pkg:composer/symfony/symfony"
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Symfony 7.2 receives no more security fixes. Symfony 7.4 is the LTS line, with security fixes until November 2029 (https://symfony.com/releases/7.4.json), and needs PHP 8.2 or later.",
+          "Keep the installed Symfony components on one minor version."
+        ],
+        "steps": [
+          {
+            "id": "raise-constraint",
+            "title": "Require symfony/finder 7.4",
+            "instructions": "Set the constraint to ^7.4 in composer.json, together with extra.symfony.require if the project uses it, then run composer update \"symfony/*\" --with-all-dependencies.",
+            "targets": "declaration"
+          },
+          {
+            "id": "fix-deprecations",
+            "title": "Fix deprecations",
+            "instructions": "Read the Symfony UPGRADE-7.3 and UPGRADE-7.4 notes and replace the deprecated calls among the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "composer show symfony/finder",
+            "purpose": "Confirm a 7.4 or later release is installed."
+          },
+          {
+            "command": "composer audit",
+            "purpose": "Check the installed packages for security advisories."
+          }
+        ]
+      }
     },
     {
       "id": "php.framework.symfony.symfony.form.7.2.support",
@@ -6681,7 +6771,37 @@
         "line": "7.2",
         "primary": "pkg:composer/symfony/symfony"
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Symfony 7.2 receives no more security fixes. Symfony 7.4 is the LTS line, with security fixes until November 2029 (https://symfony.com/releases/7.4.json), and needs PHP 8.2 or later.",
+          "Keep the installed Symfony components on one minor version."
+        ],
+        "steps": [
+          {
+            "id": "raise-constraint",
+            "title": "Require symfony/http-foundation 7.4",
+            "instructions": "Set the constraint to ^7.4 in composer.json, together with extra.symfony.require if the project uses it, then run composer update \"symfony/*\" --with-all-dependencies.",
+            "targets": "declaration"
+          },
+          {
+            "id": "fix-deprecations",
+            "title": "Fix deprecations",
+            "instructions": "Read the Symfony UPGRADE-7.3 and UPGRADE-7.4 notes and replace the deprecated calls among the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "composer show symfony/http-foundation",
+            "purpose": "Confirm a 7.4 or later release is installed."
+          },
+          {
+            "command": "composer audit",
+            "purpose": "Check the installed packages for security advisories."
+          }
+        ]
+      }
     },
     {
       "id": "php.framework.symfony.symfony.http-kernel.7.2.support",
@@ -8145,7 +8265,37 @@
         "line": "7.2",
         "primary": "pkg:composer/symfony/symfony"
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Symfony 7.2 receives no more security fixes. Symfony 7.4 is the LTS line, with security fixes until November 2029 (https://symfony.com/releases/7.4.json), and needs PHP 8.2 or later.",
+          "Keep the installed Symfony components on one minor version."
+        ],
+        "steps": [
+          {
+            "id": "raise-constraint",
+            "title": "Require symfony/process 7.4",
+            "instructions": "Set the constraint to ^7.4 in composer.json, together with extra.symfony.require if the project uses it, then run composer update \"symfony/*\" --with-all-dependencies.",
+            "targets": "declaration"
+          },
+          {
+            "id": "fix-deprecations",
+            "title": "Fix deprecations",
+            "instructions": "Read the Symfony UPGRADE-7.3 and UPGRADE-7.4 notes and replace the deprecated calls among the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "composer show symfony/process",
+            "purpose": "Confirm a 7.4 or later release is installed."
+          },
+          {
+            "command": "composer audit",
+            "purpose": "Check the installed packages for security advisories."
+          }
+        ]
+      }
     },
     {
       "id": "php.framework.symfony.symfony.property-access.7.2.support",
@@ -9853,7 +10003,37 @@
         "line": "7.2",
         "primary": "pkg:composer/symfony/symfony"
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Symfony 7.2 receives no more security fixes. Symfony 7.4 is the LTS line, with security fixes until November 2029 (https://symfony.com/releases/7.4.json), and needs PHP 8.2 or later.",
+          "Keep the installed Symfony components on one minor version."
+        ],
+        "steps": [
+          {
+            "id": "raise-constraint",
+            "title": "Require symfony/string 7.4",
+            "instructions": "Set the constraint to ^7.4 in composer.json, together with extra.symfony.require if the project uses it, then run composer update \"symfony/*\" --with-all-dependencies.",
+            "targets": "declaration"
+          },
+          {
+            "id": "fix-deprecations",
+            "title": "Fix deprecations",
+            "instructions": "Read the Symfony UPGRADE-7.3 and UPGRADE-7.4 notes and replace the deprecated calls among the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "composer show symfony/string",
+            "purpose": "Confirm a 7.4 or later release is installed."
+          },
+          {
+            "command": "composer audit",
+            "purpose": "Check the installed packages for security advisories."
+          }
+        ]
+      }
     },
     {
       "id": "php.framework.symfony.symfony.symfony.7.2.support",
@@ -10829,7 +11009,37 @@
         "line": "7.2",
         "primary": "pkg:composer/symfony/symfony"
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Symfony 7.2 receives no more security fixes. Symfony 7.4 is the LTS line, with security fixes until November 2029 (https://symfony.com/releases/7.4.json), and needs PHP 8.2 or later.",
+          "Keep the installed Symfony components on one minor version."
+        ],
+        "steps": [
+          {
+            "id": "raise-constraint",
+            "title": "Require symfony/var-dumper 7.4",
+            "instructions": "Set the constraint to ^7.4 in composer.json, together with extra.symfony.require if the project uses it, then run composer update \"symfony/*\" --with-all-dependencies.",
+            "targets": "declaration"
+          },
+          {
+            "id": "fix-deprecations",
+            "title": "Fix deprecations",
+            "instructions": "Read the Symfony UPGRADE-7.3 and UPGRADE-7.4 notes and replace the deprecated calls among the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "composer show symfony/var-dumper",
+            "purpose": "Confirm a 7.4 or later release is installed."
+          },
+          {
+            "command": "composer audit",
+            "purpose": "Check the installed packages for security advisories."
+          }
+        ]
+      }
     },
     {
       "id": "php.framework.symfony.symfony.var-exporter.7.2.support",

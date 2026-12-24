@@ -8975,6 +8975,40 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "The urllib3 v2 migration guide is the only official document found that states 1.26.x is no longer maintained."
+      },
+      "migration": {
+        "constraints": [
+          "urllib3 2.x needs Python 3.10 or later, OpenSSL 1.1.1 or later, and CPython or PyPy.",
+          "botocore requires urllib3 1.26 on Python 3.9 and earlier, so upgrade Python first in that case."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-dependency",
+            "title": "Require urllib3 2",
+            "instructions": "Upgrade urllib3 to a supported 2.x release and update any dependency that caps it below 2.",
+            "targets": "declaration"
+          },
+          {
+            "id": "apply-breaking-changes",
+            "title": "Apply 2.x changes",
+            "instructions": "Follow the urllib3 v2 migration guide: removed contrib modules and the secure extra, TLS 1.2 minimum, UTF-8 request bodies and hostname checks against subjectAltName only.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "python -m pip show urllib3",
+            "purpose": "Confirm the installed version is outside the affected range."
+          },
+          {
+            "command": "python -m pip check",
+            "purpose": "Confirm the installed dependencies are compatible."
+          },
+          {
+            "command": "python -W error::DeprecationWarning -m pytest",
+            "purpose": "Run the tests with deprecation warnings as errors."
+          }
+        ]
       }
     },
     {
@@ -20724,6 +20758,29 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "PyPI publishes the yanked file flags for this release."
+      },
+      "migration": {
+        "constraints": [
+          "Regenerate lock files with the project's own tool instead of editing hashes by hand."
+        ],
+        "steps": [
+          {
+            "id": "replace-pin",
+            "title": "Move off the yanked click release",
+            "instructions": "8.2.2 was yanked for an unintended change in the behavior of boolean options and None. Pin another 8.x release that is not yanked, then check commands with boolean flags.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "python -m pip show click",
+            "purpose": "Confirm the installed version is outside the affected range."
+          },
+          {
+            "command": "python -m pip check",
+            "purpose": "Confirm the installed dependencies are compatible."
+          }
+        ]
       }
     },
     {
@@ -21196,6 +21253,30 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "PyPI publishes the yanked file flags for this release."
+      },
+      "migration": {
+        "constraints": [
+          "Regenerate lock files with the project's own tool instead of editing hashes by hand.",
+          "Do not go back below 2.32.0: earlier releases lack the CVE-2024-35195 mitigation."
+        ],
+        "steps": [
+          {
+            "id": "replace-pin",
+            "title": "Move off the yanked requests release",
+            "instructions": "2.32.0 was yanked over conflicts with the CVE-2024-35195 mitigation. Pin a later release that is not yanked.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "python -m pip show requests",
+            "purpose": "Confirm the installed version is outside the affected range."
+          },
+          {
+            "command": "python -m pip check",
+            "purpose": "Confirm the installed dependencies are compatible."
+          }
+        ]
       }
     },
     {
@@ -21259,6 +21340,30 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "PyPI publishes the yanked file flags for this release."
+      },
+      "migration": {
+        "constraints": [
+          "Regenerate lock files with the project's own tool instead of editing hashes by hand.",
+          "Do not go back below 2.32.0: earlier releases lack the CVE-2024-35195 mitigation."
+        ],
+        "steps": [
+          {
+            "id": "replace-pin",
+            "title": "Move off the yanked requests release",
+            "instructions": "2.32.1 was yanked over conflicts with the CVE-2024-35195 mitigation. Pin a later release that is not yanked.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "python -m pip show requests",
+            "purpose": "Confirm the installed version is outside the affected range."
+          },
+          {
+            "command": "python -m pip check",
+            "purpose": "Confirm the installed dependencies are compatible."
+          }
+        ]
       }
     },
     {
@@ -21322,6 +21427,29 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "PyPI publishes the yanked file flags for this release."
+      },
+      "migration": {
+        "constraints": [
+          "Regenerate lock files with the project's own tool instead of editing hashes by hand."
+        ],
+        "steps": [
+          {
+            "id": "replace-pin",
+            "title": "Move off the yanked urllib3 release",
+            "instructions": "PyPI yanked 1.25 as a broken release. Pin a later release that is not yanked and satisfies your other dependencies.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "python -m pip show urllib3",
+            "purpose": "Confirm the installed version is outside the affected range."
+          },
+          {
+            "command": "python -m pip check",
+            "purpose": "Confirm the installed dependencies are compatible."
+          }
+        ]
       }
     },
     {
@@ -21385,6 +21513,29 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "PyPI publishes the yanked file flags for this release."
+      },
+      "migration": {
+        "constraints": [
+          "Regenerate lock files with the project's own tool instead of editing hashes by hand."
+        ],
+        "steps": [
+          {
+            "id": "replace-pin",
+            "title": "Move off the yanked urllib3 release",
+            "instructions": "PyPI yanked 1.25.1 as a broken release. Pin a later release that is not yanked and satisfies your other dependencies.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "python -m pip show urllib3",
+            "purpose": "Confirm the installed version is outside the affected range."
+          },
+          {
+            "command": "python -m pip check",
+            "purpose": "Confirm the installed dependencies are compatible."
+          }
+        ]
       }
     },
     {
@@ -21448,6 +21599,29 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "PyPI publishes the yanked file flags for this release."
+      },
+      "migration": {
+        "constraints": [
+          "Regenerate lock files with the project's own tool instead of editing hashes by hand."
+        ],
+        "steps": [
+          {
+            "id": "replace-pin",
+            "title": "Move off the yanked urllib3 release",
+            "instructions": "2.0.0 truncates response bodies when streaming a large compressed body. Require urllib3 2.0.2 or later.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "python -m pip show urllib3",
+            "purpose": "Confirm the installed version is outside the affected range."
+          },
+          {
+            "command": "python -m pip check",
+            "purpose": "Confirm the installed dependencies are compatible."
+          }
+        ]
       }
     },
     {
@@ -21563,6 +21737,29 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "PyPI publishes the yanked file flags for this release."
+      },
+      "migration": {
+        "constraints": [
+          "Regenerate lock files with the project's own tool instead of editing hashes by hand."
+        ],
+        "steps": [
+          {
+            "id": "replace-pin",
+            "title": "Move off the yanked urllib3 release",
+            "instructions": "2.0.1 truncates response bodies when streaming a large compressed body. Require urllib3 2.0.2 or later.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "python -m pip show urllib3",
+            "purpose": "Confirm the installed version is outside the affected range."
+          },
+          {
+            "command": "python -m pip check",
+            "purpose": "Confirm the installed dependencies are compatible."
+          }
+        ]
       }
     }
   ],
