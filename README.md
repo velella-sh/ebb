@@ -249,5 +249,4 @@ Code is [MIT](LICENSE); the dataset is [CC BY 4.0](LICENSE-DATA). Part of [Velel
 
 <p align="center">
   <strong>Nothing ships forever. Everything ebbs.</strong><br>
-  <a href="https://github.com/velella-sh/ebb">⭐ Star Ebb on GitHub</a>
 </p>
