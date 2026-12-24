@@ -7,6 +7,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "23 2 * * *" # Daily coverage badge.
 
 env:
   EBB_TEST_CONCURRENCY: "4"
@@ -15,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
@@ -345,12 +347,14 @@ jobs:
           path: ${{ runner.temp }}/after-tidy.json
           if-no-files-found: error
 
-  # Measures line coverage and publishes it for the README badge. It runs on main only, and holds the
-  # only write permission in this workflow: it can push the `badges` branch and nothing else. The badge
-  # is a shields.io endpoint badge reading coverage.json from that branch, so the number follows main.
+  # Measures line coverage and publishes it for the README badge. It runs daily, and on the release
+  # merge because the release record reads its artifact from that commit. It holds the only write
+  # permission in this workflow: it can push the `badges` branch and nothing else.
   coverage:
     name: coverage
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' && (github.event_name == 'schedule' ||
+      (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Prepare the Ebb ')))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

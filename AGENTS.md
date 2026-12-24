@@ -37,7 +37,6 @@ Follow [automatic review](CONTRIBUTING.md#automatic-review-for-outside-forks) fo
 
 ## The "Do Not" List
 
-- **One issue = one pull request:** Do not bundle multiple unrelated features or bug fixes into a single PR.
 - **No unrelated edits:** Keep diffs focused exclusively on the claimed issue. Do not reformat untouched files.
 - **No new runtime dependencies:** The core library is strictly zero-dependency (`dependencies: {}`).
 - **Do not edit vendored fixtures:** Upstream test fixtures (e.g. `tests/purl/fixtures/`) must remain byte-for-byte identical to upstream.

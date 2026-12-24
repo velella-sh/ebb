@@ -9,3 +9,7 @@ Every JSON document is an object with these fields.
 - `commit` identifies the measured Git revision as a full SHA, or `null` when unknown or inapplicable.
 
 Keep report fields alongside the header. Store lists under `items`. Use `metric` in [the writer](../tools/metrics/header.ts) to preserve source dates and make repeated offline runs reproducible. Never substitute the migration time or checkout revision for missing historical provenance.
+
+## Accepted accuracy differences
+
+The accuracy gate compares each row with the newest recorded benchmark. To accept a sourced difference until the next benchmark, add `accuracy/accepted/<product>-<cycle>-<field>.json` on `main` with the usual header plus `product`, `cycle`, `field` and `reason`. One file per row keeps pull requests from conflicting.

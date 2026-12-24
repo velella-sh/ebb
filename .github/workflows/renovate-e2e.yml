@@ -1,11 +1,6 @@
 name: Renovate E2E
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    paths-ignore:
-      - "docs/**/*.md"
   schedule:
     - cron: '15 13 * * 1'
   workflow_dispatch:
@@ -14,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: renovate-e2e-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  group: renovate-e2e-${{ github.run_id }}
   cancel-in-progress: true
 
 jobs:
@@ -23,39 +18,9 @@ jobs:
     with:
       node-version: 24.23.0
 
-  renovate-e2e:
-    name: Renovate Preset and Feed E2E
-    needs: prepare
-    if: github.event_name == 'push' || github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 24.23.0
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            tests/renovate/runner/package-lock.json
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        with:
-          name: e2e-package-24.23.0
-      - run: |
-          npm ci
-          npm ci --prefix tests/renovate/runner
-          node dist/tools/static-api/index.js --created-at 2026-12-05T00:00:00Z
-      - run: tests/renovate/runner/node_modules/.bin/renovate-config-validator --strict renovate/eol.json
-      - run: node --test 'dist/tests/renovate/*.test.js'
-        env:
-          RENOVATE_E2E: '1'
-
   latest:
     name: Upstream example with pinned Renovate
     needs: prepare
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

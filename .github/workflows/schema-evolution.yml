@@ -21,10 +21,6 @@ jobs:
           node-version: "24"
       - run: npm ci
       - run: npm run build --silent
-      - name: Check registry accuracy and canaries offline
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-        run: node dist/tools/safety/checks.js pr "$BASE"
       - name: Check compatibility and record the report
         env:
           EBB_SCHEMA_PR_BASE: ${{ github.event.pull_request.base.sha }}

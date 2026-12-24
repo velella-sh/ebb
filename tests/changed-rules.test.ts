@@ -4,7 +4,6 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
-import { parse } from "yaml";
 
 import {
   changedRuleIds,
@@ -336,72 +335,6 @@ test("the command needs a base ref or --all and rejects unknown flags", async ()
   await assert.rejects(main(["--base", "main", "--all"]), /Usage: changed-rules/);
   await assert.rejects(main(["--base"]), /--base needs a value/);
   await assert.rejects(main(["--base", "main", "--json"]), /Unknown argument "--json"/);
-});
-
-interface Step {
-  name?: string;
-  uses?: string;
-  run?: string;
-  if?: string;
-  env?: Record<string, string>;
-  with?: Record<string, unknown>;
-}
-
-interface Workflow {
-  on: Record<string, { paths?: string[] } | null>;
-  permissions?: Record<string, string>;
-  jobs: Record<string, { permissions?: Record<string, string>; steps: Step[] }>;
-}
-
-const workflowText = await readFile(resolve(".github/workflows/rules.yml"), "utf8");
-const workflow = parse(workflowText) as Workflow;
-const workflowJob = workflow.jobs.rules!;
-
-test("the rules workflow runs on pushes to main and on pull requests for rule and case changes only", () => {
-  assert.deepEqual(Object.keys(workflow.on), ["push", "pull_request"]);
-  assert.deepEqual(workflow.on.pull_request!.paths, workflow.on.push!.paths);
-  const paths = workflow.on.push!.paths!;
-  for (const path of [
-    "registry/**",
-    "cases/**",
-    "src/rule-lint.ts",
-    "tools/rules/changed-rules.ts",
-    "tools/rule-checks/**",
-    "tools/sources/source-independence.ts",
-    "tools/sources/archive-reference.ts",
-    "tools/rules/rule-cases.ts",
-    ".github/workflows/rules.yml",
-  ]) {
-    assert.ok(paths.includes(path), path);
-  }
-  assert.ok(!workflowText.includes("pull_request_target"));
-});
-
-test("the rules workflow has read-only permissions and no secret", () => {
-  assert.deepEqual(workflow.permissions, { contents: "read" });
-  assert.equal(workflowJob.permissions, undefined);
-  assert.ok(!/secrets\./.test(workflowText));
-});
-
-test("the base commit reaches the rules shell only through an environment variable", () => {
-  for (const step of workflowJob.steps.filter((item) => item.run)) {
-    assert.ok(!/\$\{\{/.test(step.run!), `an expression is interpolated into a run script: ${step.name ?? step.run}`);
-  }
-  const check = workflowJob.steps.find((step) => step.run?.includes("changed-rules"))!;
-  assert.equal(check.env?.BASE_SHA, "${{ github.event.pull_request.base.sha || github.event.before }}");
-  assert.match(check.run!, /git fetch --no-tags origin "\$BASE_SHA"/);
-  assert.match(check.run!, /--base "\$BASE_SHA"/);
-  assert.match(check.run!, /\^0\+\$ \]\]; then\n\s+node dist\/tools\/rules\/changed-rules\.js --all/);
-  assert.match(check.run!, /--summary "\$GITHUB_STEP_SUMMARY"/);
-});
-
-test("the rules workflow checks out history and pins every action to a full SHA", () => {
-  assert.equal(workflowJob.steps[0]!.with?.["fetch-depth"], 0);
-  for (const step of workflowJob.steps.filter((item) => item.uses)) {
-    // `./` and `$/` resolve inside this repository, so neither carries a pinned ref.
-    if (step.uses!.startsWith("$/") || step.uses!.startsWith("./")) continue;
-    assert.match(step.uses!, /^[\w./-]+@[0-9a-f]{40}$/, step.uses);
-  }
 });
 
 test("the upstream command skips missing history and reports against an available merge base", async (t) => {

@@ -261,7 +261,7 @@ Exit code `1` when at least one rule is already stale; `0` when the list is empt
 
 [`.github/workflows/stale-rules.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/stale-rules.yml) runs every Monday, writes `stale-rules.json` for the badge endpoint, and opens or updates **one** issue labeled `good first issue` with the stale and soon-stale checklists.
 
-The shields endpoint file is `stale-rules.json` (produced by `npm run badges` / the Badges workflow).
+The shields endpoint file is `stale-rules.json` (produced by `npm run badges`).
 
 ## What you can rely on
 
