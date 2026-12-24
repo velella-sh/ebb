@@ -75,6 +75,16 @@ test("quarantines, switched-off importers and a stale summary each block the rel
   assert.equal(condition({ weekEnding: "2026-01-01" }).ok, false);
 });
 
+test("only 0.3.1 accepts quarantines and switched-off importers, never a stale summary", () => {
+  const safety = { ...ready.safety!, quarantines: 2, importersOff: 3 };
+  const condition = (patch: Partial<ReadinessInput>) =>
+    evaluate({ ...ready, safety, ...patch }).conditions.find((c) => c.id === "safety-checks")!;
+  assert.equal(condition({ version: "0.3.1" }).ok, true);
+  assert.match(condition({ version: "0.3.1" }).detail, /2 quarantines, 3 importers switched off/);
+  assert.equal(condition({ version: "0.3.2" }).ok, false);
+  assert.equal(condition({ version: "0.3.1", safety: { ...safety, weekEnding: "2026-01-01" } }).ok, false);
+});
+
 test("unreadable facts never count as passing", () => {
   const report = evaluate({
     ...ready,

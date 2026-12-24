@@ -191,14 +191,14 @@ jobs:
           echo "::error::Checks did not finish on $GITHUB_SHA."
           exit 1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        if: steps.version.outputs.tag == 'true' && (steps.version.outputs.version == '0.2.6' || steps.version.outputs.version == '0.2.7' || steps.version.outputs.version == '0.2.8' || steps.version.outputs.version == '0.2.9' || steps.version.outputs.version == '0.2.10' || steps.version.outputs.version == '0.3.0')
+        if: steps.version.outputs.tag == 'true' && (steps.version.outputs.version == '0.2.6' || steps.version.outputs.version == '0.2.7' || steps.version.outputs.version == '0.2.8' || steps.version.outputs.version == '0.2.9' || steps.version.outputs.version == '0.2.10' || steps.version.outputs.version == '0.3.0' || steps.version.outputs.version == '0.3.1')
         with:
           node-version: '24'
       - name: Require the release roadmap and public evidence before tagging
-        if: steps.version.outputs.tag == 'true' && (steps.version.outputs.version == '0.2.6' || steps.version.outputs.version == '0.2.7' || steps.version.outputs.version == '0.2.8' || steps.version.outputs.version == '0.2.9' || steps.version.outputs.version == '0.2.10' || steps.version.outputs.version == '0.3.0')
+        if: steps.version.outputs.tag == 'true' && (steps.version.outputs.version == '0.2.6' || steps.version.outputs.version == '0.2.7' || steps.version.outputs.version == '0.2.8' || steps.version.outputs.version == '0.2.9' || steps.version.outputs.version == '0.2.10' || steps.version.outputs.version == '0.3.0' || steps.version.outputs.version == '0.3.1')
         run: npm ci && npm run build --silent
       - name: Check the merged release candidate
-        if: steps.version.outputs.tag == 'true' && (steps.version.outputs.version == '0.2.6' || steps.version.outputs.version == '0.2.7' || steps.version.outputs.version == '0.2.8' || steps.version.outputs.version == '0.2.9' || steps.version.outputs.version == '0.2.10' || steps.version.outputs.version == '0.3.0')
+        if: steps.version.outputs.tag == 'true' && (steps.version.outputs.version == '0.2.6' || steps.version.outputs.version == '0.2.7' || steps.version.outputs.version == '0.2.8' || steps.version.outputs.version == '0.2.9' || steps.version.outputs.version == '0.2.10' || steps.version.outputs.version == '0.3.0' || steps.version.outputs.version == '0.3.1')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

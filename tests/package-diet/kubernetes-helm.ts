@@ -20,7 +20,7 @@ const cases: Case[] = [
   [grafana + "k8s-monitoring", "1.6.54", "deprecated", null, index],
   [grafana + "k8s-monitoring", "2.0.46", "deprecated", null, index],
   [grafana + "k8s-monitoring", "4.6.2", "ok"],
-  [grafana + "loki", "7.7.0", "ok"],
+  [grafana + "loki", "7.7.0", "no-data"],
 ];
 
 console.log("| Component and version | Verdict | Deadline | Evidence |");
