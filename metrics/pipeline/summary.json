@@ -2,14 +2,14 @@
   "schemaVersion": "ebb.metrics.v1",
   "measuredAt": null,
   "commit": null,
-  "weekEnding": "2026-12-22",
+  "weekEnding": "2026-12-24",
   "pipelines": [
     {
       "workflow": "accuracy-bench.yml",
       "runs": 1,
       "successRate": 100,
       "reruns": 0,
-      "medianSeconds": 94
+      "medianSeconds": 112
     },
     {
       "workflow": "action-canary.yml",
@@ -23,21 +23,28 @@
       "runs": 1,
       "successRate": 100,
       "reruns": 0,
-      "medianSeconds": 38
+      "medianSeconds": 44
+    },
+    {
+      "workflow": "alpine-branches.yml",
+      "runs": 1,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 66
     },
     {
       "workflow": "archive-sources.yml",
-      "runs": 2,
+      "runs": 1,
       "successRate": 100,
       "reruns": 0,
-      "medianSeconds": 294
+      "medianSeconds": 70
     },
     {
       "workflow": "autopilot.yml",
-      "runs": 3,
-      "successRate": 66.7,
+      "runs": 5,
+      "successRate": 80,
       "reruns": 0,
-      "medianSeconds": 23
+      "medianSeconds": 20
     },
     {
       "workflow": "codeql.yml",
@@ -55,10 +62,10 @@
     },
     {
       "workflow": "contrib-merge.yml",
-      "runs": 3,
+      "runs": 5,
       "successRate": 100,
       "reruns": 0,
-      "medianSeconds": 11
+      "medianSeconds": 12
     },
     {
       "workflow": "coverage-report.yml",
@@ -69,7 +76,7 @@
     },
     {
       "workflow": "data-release.yml",
-      "runs": 3,
+      "runs": 2,
       "successRate": 0,
       "reruns": 0,
       "medianSeconds": 474
@@ -83,10 +90,10 @@
     },
     {
       "workflow": "deploy-site.yml",
-      "runs": 3,
-      "successRate": 66.7,
+      "runs": 4,
+      "successRate": 50,
       "reruns": 0,
-      "medianSeconds": 759
+      "medianSeconds": 1270
     },
     {
       "workflow": "fuzz.yml",
@@ -96,11 +103,18 @@
       "medianSeconds": 33
     },
     {
+      "workflow": "hex-retirements.yml",
+      "runs": 1,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 46
+    },
+    {
       "workflow": "importers.yml",
-      "runs": 6,
+      "runs": 4,
       "successRate": 0,
       "reruns": 0,
-      "medianSeconds": 12668
+      "medianSeconds": 16075
     },
     {
       "workflow": "jsr-recovery.yml",
@@ -118,10 +132,10 @@
     },
     {
       "workflow": "pipeline-health.yml",
-      "runs": 6,
-      "successRate": 66.7,
+      "runs": 5,
+      "successRate": 40,
       "reruns": 0,
-      "medianSeconds": 577
+      "medianSeconds": 1223
     },
     {
       "workflow": "precision.yml",
@@ -135,7 +149,7 @@
       "runs": 1,
       "successRate": 0,
       "reruns": 0,
-      "medianSeconds": 111
+      "medianSeconds": 913
     },
     {
       "workflow": "release-prepare.yml",
@@ -147,15 +161,15 @@
     {
       "workflow": "release-signatures.yml",
       "runs": 6,
-      "successRate": 33.3,
+      "successRate": 66.7,
       "reruns": 0,
-      "medianSeconds": 77
+      "medianSeconds": 88
     },
     {
       "workflow": "release-verify.yml",
-      "runs": 2,
-      "successRate": 100,
-      "reruns": 2,
+      "runs": 4,
+      "successRate": 75,
+      "reruns": 3,
       "medianSeconds": 272
     },
     {
@@ -173,16 +187,16 @@
       "medianSeconds": 81
     },
     {
-      "workflow": "reverify.yml",
-      "runs": 2,
+      "workflow": "rhel-appstreams.yml",
+      "runs": 1,
       "successRate": 100,
       "reruns": 0,
-      "medianSeconds": 248
+      "medianSeconds": 51
     },
     {
       "workflow": "schedule.yml",
-      "runs": 6,
-      "successRate": 50,
+      "runs": 7,
+      "successRate": 71.4,
       "reruns": 0,
       "medianSeconds": 838
     },
@@ -201,13 +215,6 @@
       "medianSeconds": 46
     },
     {
-      "workflow": "sources.yml",
-      "runs": 2,
-      "successRate": 100,
-      "reruns": 0,
-      "medianSeconds": 431
-    },
-    {
       "workflow": "tide-report.yml",
       "runs": 1,
       "successRate": 100,
@@ -215,11 +222,11 @@
       "medianSeconds": 9
     },
     {
-      "workflow": "vendor-drift.yml",
+      "workflow": "ubuntu-esm.yml",
       "runs": 1,
       "successRate": 100,
       "reruns": 0,
-      "medianSeconds": 207
+      "medianSeconds": 143
     }
   ],
   "automaticFixes": 0,
