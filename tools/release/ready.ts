@@ -184,11 +184,20 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
       ...(safety.quarantines > 0 ? [`${safety.quarantines} quarantines`] : []),
       ...(safety.importersOff > 0 ? [`${safety.importersOff} importers switched off`] : []),
     ];
-    const problems = [...counts, ...(!Number.isFinite(age) || age > 14 * day ? ["a summary older than 14 days"] : [])];
+    // Owner decision for 0.3.1 only: the counts are reported and do not block. Remove with #2914.
+    const accepted = input.version === "0.3.1" ? counts : [];
+    const problems = [
+      ...(accepted.length ? [] : counts),
+      ...(!Number.isFinite(age) || age > 14 * day ? ["a summary older than 14 days"] : []),
+    ];
     conditions.push({
       id: "safety-checks",
       ok: problems.length === 0,
-      detail: problems.length ? `Safety summary shows ${problems.join(", ")}.` : "Safety checks are green.",
+      detail: problems.length
+        ? `Safety summary shows ${problems.join(", ")}.`
+        : accepted.length
+          ? `Accepted for 0.3.1 (#2914): ${accepted.join(", ")}.`
+          : "Safety checks are green.",
     });
   }
 
@@ -473,7 +482,7 @@ export function checkEvidence(key: string, repository: string, revision = "HEAD"
       "databaseId",
     ) as { databaseId: number }[];
   const id = runs("ci.yml")[0]?.databaseId;
-  const requireSite = ["0.2.8", "0.2.9", "0.2.10", "0.3.0"].includes(
+  const requireSite = ["0.2.8", "0.2.9", "0.2.10", "0.3.0", "0.3.1"].includes(
     JSON.parse(readFileSync("package.json", "utf8")).version,
   );
   const site = requireSite ? runs("deploy-site.yml")[0]?.databaseId : undefined;

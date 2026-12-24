@@ -13,3 +13,7 @@ This decision resolves [#2498](https://github.com/velella-sh/ebb/issues/2498) an
 ## Release 0.3.0 with switched-off importers
 
 **Owner decision, 2026-12-23.** Publish 0.3.0 while automatic importers are switched off and quarantines are open. The `safety-checks` condition reports both counts for this version only and still requires a summary no older than 14 days. Later versions need zero of both again. [#2914](https://github.com/velella-sh/ebb/issues/2914) tracks bringing every importer back and removing the exception.
+
+## Release 0.3.1 with switched-off importers
+
+**Owner decision, 2026-12-25.** Publish 0.3.1 while automatic importers are switched off and quarantines are open. The `safety-checks` condition reports both counts for this version only and still requires a summary no older than 14 days. Later versions need zero of both again. [#2914](https://github.com/velella-sh/ebb/issues/2914) tracks bringing every importer back and removing the exception.

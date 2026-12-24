@@ -112,9 +112,9 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
-        if: github.event_name != 'pull_request' && (steps.pack.outputs.version == '0.2.8' || steps.pack.outputs.version == '0.2.9' || steps.pack.outputs.version == '0.2.10' || steps.pack.outputs.version == '0.3.0')
+        if: github.event_name != 'pull_request' && (steps.pack.outputs.version == '0.2.8' || steps.pack.outputs.version == '0.2.9' || steps.pack.outputs.version == '0.2.10' || steps.pack.outputs.version == '0.3.0' || steps.pack.outputs.version == '0.3.1')
       - name: Verify the signed data release before publishing
-        if: github.event_name != 'pull_request' && (steps.pack.outputs.version == '0.2.8' || steps.pack.outputs.version == '0.2.9' || steps.pack.outputs.version == '0.2.10' || steps.pack.outputs.version == '0.3.0')
+        if: github.event_name != 'pull_request' && (steps.pack.outputs.version == '0.2.8' || steps.pack.outputs.version == '0.2.9' || steps.pack.outputs.version == '0.2.10' || steps.pack.outputs.version == '0.3.0' || steps.pack.outputs.version == '0.3.1')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -123,7 +123,7 @@ jobs:
           echo "DATA_TAG=$data_tag" >> "$GITHUB_ENV"
 
       - name: Run the roadmap against the exact release archive
-        if: github.event_name != 'pull_request' && (steps.pack.outputs.version == '0.2.6' || steps.pack.outputs.version == '0.2.7' || steps.pack.outputs.version == '0.2.8' || steps.pack.outputs.version == '0.2.9' || steps.pack.outputs.version == '0.2.10' || steps.pack.outputs.version == '0.3.0')
+        if: github.event_name != 'pull_request' && (steps.pack.outputs.version == '0.2.6' || steps.pack.outputs.version == '0.2.7' || steps.pack.outputs.version == '0.2.8' || steps.pack.outputs.version == '0.2.9' || steps.pack.outputs.version == '0.2.10' || steps.pack.outputs.version == '0.3.0' || steps.pack.outputs.version == '0.3.1')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -247,13 +247,13 @@ jobs:
           jq -e '.pass > 0 and .fail == 0 and .skipped == 0' "$assets/distribution-results.json"
 
       - name: Replay the conformance archive with all three readers
-        if: (steps.pack.outputs.version == '0.2.7' || steps.pack.outputs.version == '0.2.8' || steps.pack.outputs.version == '0.2.9' || steps.pack.outputs.version == '0.2.10' || steps.pack.outputs.version == '0.3.0')
+        if: (steps.pack.outputs.version == '0.2.7' || steps.pack.outputs.version == '0.2.8' || steps.pack.outputs.version == '0.2.9' || steps.pack.outputs.version == '0.2.10' || steps.pack.outputs.version == '0.3.0' || steps.pack.outputs.version == '0.3.1')
         uses: ./.github/actions/release-readers
         with:
           directory: ${{ runner.temp }}/npm-release
           version: ${{ steps.pack.outputs.version }}
       - name: Preserve candidate acceptance and reader evidence
-        if: github.event_name != 'pull_request' && (steps.pack.outputs.version == '0.2.7' || steps.pack.outputs.version == '0.2.8' || steps.pack.outputs.version == '0.2.9' || steps.pack.outputs.version == '0.2.10' || steps.pack.outputs.version == '0.3.0')
+        if: github.event_name != 'pull_request' && (steps.pack.outputs.version == '0.2.7' || steps.pack.outputs.version == '0.2.8' || steps.pack.outputs.version == '0.2.9' || steps.pack.outputs.version == '0.2.10' || steps.pack.outputs.version == '0.3.0' || steps.pack.outputs.version == '0.3.1')
         run: |
           sha=$(sha256sum "$RUNNER_TEMP/npm-release/velella-ebb-${TAG#v}.tgz" | cut -d' ' -f1)
           jq -n --arg sha "$sha" --arg data "${DATA_TAG:-}" --slurpfile cases "$RUNNER_TEMP/candidate.json" --slurpfile readers "$RUNNER_TEMP/readers.json" \
