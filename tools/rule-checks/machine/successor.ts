@@ -321,7 +321,11 @@ export function successorGate(
   supportedManaged: (target: Target) => boolean = () => false,
 ): Verdict {
   for (const target of targets(rule)) {
-    if (!target.purl.startsWith("pkg:")) return skipped("Free-form successor has no verifiable PURL");
+    if (!target.purl.startsWith("pkg:")) {
+      // Generic advice is not a successor claim when the rule records that the vendor names none.
+      if (rule.noSuccessor) continue;
+      return skipped("Free-form successor has no verifiable PURL");
+    }
     let component: Component;
     try {
       component = parsePurl(target.purl);
