@@ -1,6 +1,8 @@
 /**
  * Client helpers for querying the Ebb static JSON API.
  * https://velella.sh/ebb/api/v1/
+ *
+ * @module
  */
 
 import { type PackageUrl, parsePurl } from "./purl.js";

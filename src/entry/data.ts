@@ -1,4 +1,9 @@
-/** Lifecycle data: source, status, updates, bundles and signature verification. */
+/**
+ * Lifecycle data: source, status, updates, bundles and signature verification.
+ *
+ * @module
+ */
+
 export * from "../data-source.js";
 export * from "../data-status.js";
 export * from "../data-update.js";
