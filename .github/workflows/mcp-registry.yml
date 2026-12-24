@@ -1,0 +1,59 @@
+name: Publish to the MCP Registry
+
+# Release calls this after npm serves the version. Dispatch it to submit or recover an existing tag.
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: Published version tag, such as v0.3.0
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published version tag, such as v0.3.0
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  publish:
+    name: Publish server.json
+    if: github.repository == 'velella-sh/ebb'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # GitHub OIDC proves the io.github.velella-sh namespace.
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+
+      - name: Publish the manifest unless the registry already has it
+        env:
+          PUBLISHER_URL: https://github.com/modelcontextprotocol/registry/releases/download/v1.8.42/mcp-publisher_linux_amd64.tar.gz
+          PUBLISHER_SHA256: f4d61a0bff64fb829bb9be5baaa09e9d1fa3f63ada3f25d2017ce3a4109ba694
+        run: |
+          set -euo pipefail
+          name=$(jq -er .name server.json)
+          version=$(jq -er .version server.json)
+          test "$TAG" = "v$version"
+          test "$(npm view "@velella/ebb@$version" mcpName)" = "$name"
+          url="https://registry.modelcontextprotocol.io/v0.1/servers/$(jq -rn --arg name "$name" '$name | @uri')/versions/$version"
+          if [ "$(curl -sS --retry 5 -o /dev/null -w '%{http_code}' "$url")" = 200 ]; then
+            echo "$name@$version is already in the registry."
+          else
+            archive="$RUNNER_TEMP/mcp-publisher.tar.gz"
+            curl -fsSL --retry 5 -o "$archive" "$PUBLISHER_URL"
+            echo "$PUBLISHER_SHA256  $archive" | sha256sum --check
+            tar -xzf "$archive" -C "$RUNNER_TEMP" mcp-publisher
+            "$RUNNER_TEMP/mcp-publisher" login github-oidc
+            "$RUNNER_TEMP/mcp-publisher" publish
+          fi
+          curl -fsS --retry 5 --retry-all-errors --retry-delay 5 "$url" >/dev/null
+          echo "Published $name@$version · $url" >> "$GITHUB_STEP_SUMMARY"

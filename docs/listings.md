@@ -1,4 +1,4 @@
----
+| JSR | [`@velella/ebb`](https://jsr.io/@velella/ebb) | 2026-12-19 | [Version 0.3.0](https://jsr.io/@velella/ebb@0.3.0) is live with `/mcp` and `/sbom`, and the [Deno guide](https://velella.sh/ebb/runtimes/#deno-and-jsr) links it. Module documentation for every entry point ships with the next release. The package description and runtime compatibility are owner settings on JSR and are not set. |
 title: Ebb listing kit
 description: Project descriptions, brand assets and the status of Ebb's public listings.
 layout: doc
@@ -31,7 +31,7 @@ Ebb helps developers and scanners check when software is deprecated, reaches end
 
 ## Listing status
 
-The MCP Registry and JSR rows were checked on 19 December 2026. Other rows retain their earlier observations. Recheck each row at every software release. Record a submission or release date only after it happens, and link to the resulting listing or pull request when one exists.
+The JSR row was checked on 25 December 2026 and the MCP Registry row on 19 December 2026. Other rows retain their earlier observations. Recheck each row at every software release. Record a submission or release date only after it happens, and link to the resulting listing or pull request when one exists.
 
 | Place | URL | Submitted or released on | State |
 | --- | --- | --- | --- |
@@ -52,4 +52,4 @@ The MCP Registry and JSR rows were checked on 19 December 2026. Other rows retai
 
 Package indexes checked on 2026-12-07. The [published npm manifest](https://registry.npmjs.org/@velella%2Febb/0.2.2) already provides the software license and repository link, so the verified indexes required no manifest changes.
 
-The [JSR package score](https://jsr.io/@velella/ebb/score) reached 88% for [version 0.2.2](https://github.com/velella-sh/ebb/issues/583), up from 76%. Check the score again after each publication.
+The [JSR package score](https://jsr.io/@velella/ebb/score) was 70% on 25 December 2026, down from 88% for [version 0.2.2](https://github.com/velella-sh/ebb/issues/583). Check the score again after each publication.

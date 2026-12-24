@@ -1,3 +1,9 @@
+/**
+ * The Ebb MCP server, its stdio transport and its tools.
+ *
+ * @module
+ */
+
 export * from "./types.js";
 export { McpServer } from "./server.js";
 export { listenStdio } from "./transport.js";
