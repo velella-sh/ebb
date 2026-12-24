@@ -10,6 +10,10 @@ The component PURL, version range and UTC calendar date survive the projection. 
 
 CLE lifecycle and supersession events do not accept source or data-version extensions. Use the original component rules for evidence, severity, provenance, migration guidance and usages. Use the static API's [metadata](https://velella.sh/ebb/api/v1/meta.json) for the data version. A component with no expressible event has no CLE entry. Event IDs describe the order within a snapshot. Rebuild consumers' view from each snapshot instead of treating Ebb as an append-only CLE publisher.
 
+## Export the components of an SBOM
+
+The [CLE example](https://github.com/velella-sh/ebb/tree/main/examples/cle) reads a CycloneDX or SPDX file, writes a CLE document for each component that has a CLE event and shows how to consume it. It runs offline with the published package.
+
 ## Schema
 
 The checked-in schema is the byte-for-byte [TC54 canonical CLE 1.0.0 document schema](https://tc54.org/schemas/cle/cle-1.0.0.schema.json) for ECMA-428, first edition, published 10 December 2025. Section 6.2 asks the document to identify the schema it uses. Ebb uses the canonical schema's `$id` as `$schema`. The URL in the prose example originally pointed to a GitHub Pages location that returns 404. See [ECMA-428 §6](https://ecma-tc54.github.io/ECMA-428/) and the [TC54 schema index](https://tc54.org/schemas/).
