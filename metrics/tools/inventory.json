@@ -4440,6 +4440,7 @@
     {
       "path": "tools/release/growth-snapshot.ts",
       "callers": [
+        ".github/workflows/consumer-count.yml",
         "docs/release-verification-0.2.3.md",
         "docs/scorecard.md",
         "tests/growth-snapshot.test.ts",

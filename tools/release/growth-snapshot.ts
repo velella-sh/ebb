@@ -1,6 +1,7 @@
 import { metric, metricItems } from "../metrics/header.js";
 /** Record public adoption signals without requiring credentials. */
-import { readFile, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
@@ -83,8 +84,99 @@ export async function growthSnapshot(now: Date, documentedIntegrations: number, 
   };
 }
 
+const ownOwners = ["velella-sh", "arminazimi"];
+const consumerQueries = [
+  { kind: "dependency", terms: '"@velella/ebb" filename:package.json', match: /"@velella\/ebb"\s*:/u },
+  { kind: "action", terms: '"velella-sh/ebb" path:.github/workflows', match: /uses:\s*["']?velella-sh\/ebb[@/]/u },
+  { kind: "data-url", terms: '"velella.sh/ebb/api"', match: /velella\.sh\/ebb\/api/u },
+];
+
+interface SearchPage {
+  total_count: number;
+  incomplete_results: boolean;
+  items: {
+    html_url: string;
+    repository: { full_name: string; owner: { login: string } };
+    text_matches?: { fragment: string }[];
+  }[];
+}
+
+/** Count public repositories outside our own that use Ebb. Code search is approximate. */
+export async function consumerCount(now: Date, commit: string, search: PublicFetch) {
+  const queries = [];
+  for (const { kind, terms, match } of consumerQueries) {
+    const query = [terms, ...ownOwners.map((owner) => "-user:" + owner)].join(" ");
+    const evidence: { repository: string; url: string }[] = [];
+    let page = 0;
+    let body: SearchPage;
+    // shortcut: no throttling; code search allows 10 requests a minute, so add a delay past about 900 hits.
+    do {
+      const url = "https://api.github.com/search/code?" + new URLSearchParams({ q: query, per_page: "100" });
+      const response = await search(url + "&page=" + ++page);
+      // A failed search must not be recorded as zero consumers.
+      if (!response.ok) throw new Error(`Code search failed with HTTP ${response.status}: ${query}`);
+      body = (await response.json()) as SearchPage;
+      for (const { html_url, repository, text_matches } of body.items) {
+        if (ownOwners.includes(repository.owner.login.toLowerCase())) continue;
+        // Search ignores punctuation, so keep only hits whose text really contains the use.
+        if (text_matches?.some(({ fragment }) => match.test(fragment)))
+          evidence.push({ repository: repository.full_name, url: html_url });
+      }
+    } while (body.items.length === 100 && page < 10);
+    queries.push({
+      kind,
+      query,
+      hits: body.total_count,
+      incomplete: body.incomplete_results || body.total_count > 1000,
+      evidence,
+    });
+  }
+  const consumers = [
+    ...new Set(queries.flatMap(({ evidence }) => evidence.map(({ repository }) => repository))),
+  ].sort();
+  const report = {
+    date: now.toISOString().slice(0, 10),
+    commit,
+    count: consumers.length,
+    approximate: true,
+    method:
+      "Distinct public repositories found by GitHub code search with a matching dependency, Action use or data URL. " +
+      "Private repositories, unindexed files and forks that search skips are not counted.",
+    excludedOwners: ownOwners,
+    consumers,
+    queries,
+  };
+  return { ...metric(report), ...report };
+}
+
 async function main(args: string[]) {
-  const { values } = parseArgs({ args, options: { stdout: { type: "boolean" } } });
+  const { values } = parseArgs({ args, options: { stdout: { type: "boolean" }, consumers: { type: "boolean" } } });
+  const format = (value: unknown) => JSON.stringify(value, null, 2) + "\n";
+  if (values.consumers) {
+    const token = process.env["GH_TOKEN"];
+    if (!token) throw new Error("GH_TOKEN is required for code search");
+    const result = await consumerCount(
+      new Date(),
+      execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
+      (url) =>
+        fetch(url, {
+          signal: AbortSignal.timeout(30_000),
+          headers: {
+            accept: "application/vnd.github.text-match+json",
+            authorization: "Bearer " + token,
+            "user-agent": "ebb-growth-snapshot",
+          },
+        }),
+    );
+    if (values.stdout) {
+      process.stdout.write(format(result));
+      return;
+    }
+    const directory = new URL("../../../metrics/consumers/", import.meta.url);
+    await mkdir(directory, { recursive: true });
+    await writeFile(new URL(String(result.measuredAt).slice(0, 7) + ".json", directory), format(result));
+    return;
+  }
   const integrationsFile = new URL("../../../metrics/growth/integrations.json", import.meta.url);
   const integrations = metricItems(await readFile(integrationsFile, "utf8")) as { status: string }[];
   const snapshot = await growthSnapshot(
@@ -99,7 +191,6 @@ async function main(args: string[]) {
         },
       }),
   );
-  const format = (value: unknown) => JSON.stringify(value, null, 2) + "\n";
   if (values.stdout) {
     process.stdout.write(format(snapshot));
     return;

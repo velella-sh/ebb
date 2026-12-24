@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-import { growthSnapshot } from "../tools/release/growth-snapshot.js";
+import { consumerCount, growthSnapshot } from "../tools/release/growth-snapshot.js";
 
 const now = new Date("2026-11-28T04:50:00Z");
 const releases = {
@@ -84,4 +84,29 @@ globalThis.fetch = async (url, options) => {
   assert.equal(snapshot.githubDependentRepositories, 3);
   assert.equal(snapshot.npmWeeklyDownloads, 187);
   assert.equal(snapshot.date, snapshot.recordedAt.slice(0, 10));
+});
+
+test("counts each outside repository once and drops own and loose matches", async () => {
+  const hit = (name: string, fragment: string) => ({
+    html_url: "https://github.com/" + name + "/blob/main/file",
+    repository: { full_name: name, owner: { login: name.split("/")[0] } },
+    text_matches: [{ fragment }],
+  });
+  const items = [
+    hit("acme/app", '"@velella/ebb": "^0.3.0"'),
+    hit("acme/app", "- uses: velella-sh/ebb@v0"),
+    hit("acme/docs", "see velella ebb"),
+    hit("velella-sh/ebb", "https://velella.sh/ebb/api/v1"),
+  ];
+  const result = await consumerCount(now, "a".repeat(40), async () =>
+    Response.json({ total_count: items.length, incomplete_results: false, items }),
+  );
+  assert.deepEqual([result.count, result.consumers], [1, ["acme/app"]]);
+});
+
+test("a failed code search is an error, not a zero count", async () => {
+  await assert.rejects(
+    consumerCount(now, "a".repeat(40), async () => new Response("limit", { status: 403 })),
+    /HTTP 403/u,
+  );
 });

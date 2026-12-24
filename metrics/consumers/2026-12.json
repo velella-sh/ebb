@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-24",
+  "commit": "993d732ea0f7949d810aac630341ae9b6a5cc2df",
+  "date": "2026-12-24",
+  "count": 0,
+  "approximate": true,
+  "method": "Distinct public repositories found by GitHub code search with a matching dependency, Action use or data URL. Private repositories, unindexed files and forks that search skips are not counted.",
+  "excludedOwners": [
+    "velella-sh",
+    "arminazimi"
+  ],
+  "consumers": [],
+  "queries": [
+    {
+      "kind": "dependency",
+      "query": "\"@velella/ebb\" filename:package.json -user:velella-sh -user:arminazimi",
+      "hits": 0,
+      "incomplete": false,
+      "evidence": []
+    },
+    {
+      "kind": "action",
+      "query": "\"velella-sh/ebb\" path:.github/workflows -user:velella-sh -user:arminazimi",
+      "hits": 0,
+      "incomplete": false,
+      "evidence": []
+    },
+    {
+      "kind": "data-url",
+      "query": "\"velella.sh/ebb/api\" -user:velella-sh -user:arminazimi",
+      "hits": 0,
+      "incomplete": false,
+      "evidence": []
+    }
+  ]
+}
