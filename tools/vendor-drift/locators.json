@@ -3287,6 +3287,18 @@
       ]
     }
   ],
+  "https://raw.githubusercontent.com/rails/website/cadf502ba3f17cb25e3f9d828ac5c49db285415a/_pages/maintenance.html": [
+    {
+      "kind": "text-near",
+      "pattern": "Minor releases will receive bug fixes .{0,400}?{line} - Supported until ([A-Za-z]+ \\d{1,2}, \\d{4})",
+      "targets": [
+        {
+          "ruleId": "ruby.gem.rails-8.1.end-of-active-support",
+          "line": "8.1.x"
+        }
+      ]
+    }
+  ],
   "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement": [
     {
       "kind": "text-near",
@@ -3295,10 +3307,6 @@
         {
           "ruleId": "ruby.gem.rails-8.0.end-of-active-support",
           "line": "Rails 8.0.x"
-        },
-        {
-          "ruleId": "ruby.gem.rails-8.1.end-of-active-support",
-          "line": "Rails 8.1.x"
         }
       ]
     },
