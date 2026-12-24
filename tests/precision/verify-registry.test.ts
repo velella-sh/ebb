@@ -216,3 +216,99 @@ test("npm successors need a whole word that names a package", async () => {
       "unverified",
     );
 });
+
+test("go-2 reads successors the way publishers write them", async () => {
+  const check = (replacement: string | undefined, notice: string, next = "") =>
+    verifyRegistry(
+      {
+        purl: "pkg:golang/example.com/old",
+        vers: "vers:golang/*",
+        event: "deprecated",
+        replacement,
+        provenance: { importer: "go-2" },
+        sources: [{ url: "https://proxy.golang.org/example.com/old/@v/v1.0.0.mod" }],
+      } as RegistryV2Rule,
+      async (url) => {
+        if (url.endsWith("/@latest")) return '{"Version":"v1.1.0"}';
+        return url.includes("/old/") ? "// Deprecated: " + notice + "\nmodule example.com/old\n" : next;
+      },
+    );
+  const moved = "// Deprecated: use example.com/newest instead.\n";
+  assert.equal(await check("example.com/new", "example.com/old is over. Use example.com/new."), "agree");
+  assert.equal(await check("example.com/a/new-v2", "Use new-v2."), "agree");
+  assert.equal(await check("example.com/sdk", "use example.com/sdk/to instead."), "agree");
+  assert.equal(await check("example.com/sdk", "use example.com/sdk/v2 instead."), "disagree");
+  assert.equal(await check("example.com/newest", "use https://pkg.go.dev/example.com/newest"), "agree");
+  assert.equal(await check("example.com/newest", "use example.com/middle instead.", moved), "agree");
+  assert.equal(
+    await check("example.com/newest", "use example.com/middle instead.", "module example.com/newest\n"),
+    "agree",
+  );
+  assert.equal(await check("example.com/other", "use example.com/middle instead.", moved), "disagree");
+  assert.equal(await check("example.com/new", "no longer supported."), "unverified");
+  assert.equal(await check("example.com/new", "moved to https://git.example.org/new."), "unverified");
+  assert.equal(await check(undefined, "use example.com/new instead."), "disagree");
+});
+
+test("php-2 takes a successor only from a package name in the notice", async () => {
+  const check = (abandoned: unknown, replacement?: string) =>
+    verifyRegistry(
+      {
+        purl: "pkg:composer/a/demo",
+        vers: "vers:composer/*",
+        event: "deprecated",
+        replacement,
+        provenance: { importer: "php-2" },
+        sources: [{ url: "https://packagist.org/packages/a/demo" }],
+      } as RegistryV2Rule,
+      async () => JSON.stringify({ package: { name: "a/demo", abandoned } }),
+    );
+  assert.equal(await check("Reintegrated into a/other", "a/other"), "agree");
+  assert.equal(await check("a/demo"), "agree");
+  assert.equal(await check("a/one or a/two", "a/one or a/two"), "agree");
+  assert.equal(await check(true, "a/other"), "unverified");
+  assert.equal(await check("the String component", "a/other"), "unverified");
+  assert.equal(await check(undefined), "disagree");
+});
+
+test("dotnet-2 ignores unlisted versions that carry no notice", async () => {
+  const rule = {
+    purl: "pkg:nuget/demo",
+    vers: "vers:nuget/>=1.0.0|<=2.0.0",
+    event: "deprecated",
+    provenance: { importer: "dotnet-2" },
+    sources: [{ url: "https://api.nuget.org/v3/registration5-gz-semver2/demo/index.json" }],
+  } as RegistryV2Rule;
+  const page = (listed: boolean) =>
+    JSON.stringify({
+      items: [
+        {
+          items: [
+            { catalogEntry: { version: "1.0.0", deprecation: {} } },
+            { catalogEntry: { version: "2.0.0", listed } },
+          ],
+        },
+      ],
+    });
+  assert.equal(await verifyRegistry(rule, async () => page(false)), "agree");
+  assert.equal(await verifyRegistry(rule, async () => page(true)), "disagree");
+});
+
+test("dotnet-2 follows a package that was renamed after an upgrade notice", async () => {
+  const rule = {
+    purl: "pkg:nuget/demo.dll",
+    vers: "vers:nuget/1.0.0",
+    event: "deprecated",
+    replacement: "Demo",
+    provenance: { importer: "dotnet-2" },
+    sources: [{ url: "https://api.nuget.org/v3/registration5-gz-semver2/demo.dll/index.json" }],
+  } as RegistryV2Rule;
+  const page = (later: string) => {
+    const entry = (version: string, id: string) => ({
+      catalogEntry: { version, deprecation: { alternatePackage: { id } } },
+    });
+    return async () => JSON.stringify({ items: [{ items: [entry("1.0.0", "demo.dll"), entry("2.0.0", later)] }] });
+  };
+  assert.equal(await verifyRegistry(rule, page("Demo")), "agree");
+  assert.equal(await verifyRegistry(rule, page("demo.dll")), "disagree");
+});
