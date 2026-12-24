@@ -64,6 +64,10 @@ The repository maintainer enables squash auto-merge and configures `EBB_DATA_AUT
 - **Transient source failure**: `nuget-version-history`, `vendor-rhel` and `rust-2` ran cleanly when repeated locally.
 - **Below the precision floor**: most of these rules are unverified, not wrong. See [accuracy](accuracy.md).
 
+### Withdrawn registry flags
+
+Reverification removes a rule when its registry withdrew the claim: an npm deprecation or a Packagist `abandoned` flag with no deadline. Two observations on different days must read the same response, the claim gate must fail, every cited source must be that registry's own record, and the per-run removal limit applies.
+
 ## Shared importer kit
 
 Register implementations and policies in `tools/importers/manifest.ts`. The manifest supplies the CLI list,
