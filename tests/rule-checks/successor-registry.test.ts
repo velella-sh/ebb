@@ -106,6 +106,10 @@ test("plain registry package names and absent replacement fields", () => {
     successorGate({ ...rule, replacement: "a different maintained package" }, new Map(), new Map()).result,
     "skipped",
   );
+  const noSuccessor = { reason: "vendor-names-none" as const, source: "https://example.com/" };
+  const advice = { ...base, replacement: "A supported release", noSuccessor };
+  assert.equal(successorGate(advice, new Map(), new Map()).result, "pass");
+  assert.equal(successorGate({ ...advice, replacement: "next" }, new Map(), new Map()).result, "fail");
 });
 
 test("an invalid successor range becomes a held gate", () => {

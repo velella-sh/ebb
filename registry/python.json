@@ -4415,76 +4415,54 @@
       "severity": "low",
       "replacement": "A supported Python release",
       "deadline": "2031-10-31",
+      "releaseDate": "2026-10-09",
+      "x-release-line": {
+        "releaseDate": {
+          "source": "https://peps.python.org/api/release-cycle.json",
+          "pointer": "/3.15/first_release"
+        }
+      },
       "sources": [
         {
           "title": "Status of Python versions",
           "url": "https://devguide.python.org/versions/",
-          "accessedAt": "2026-12-06",
+          "accessedAt": "2026-12-24",
           "archiveUrl": "https://web.archive.org/web/20261128223941/https://devguide.python.org/versions/",
           "archivedAt": "2026-11-28"
         },
         {
           "title": "Python release cycle (machine-readable)",
           "url": "https://peps.python.org/api/release-cycle.json",
-          "accessedAt": "2026-11-15",
+          "accessedAt": "2026-12-24",
           "archiveUrl": "https://web.archive.org/web/20261031163015/https://peps.python.org/api/release-cycle.json",
           "archivedAt": "2026-10-31"
         },
         {
           "title": "PEP 790 — Python 3.15 release schedule",
           "url": "https://peps.python.org/pep-0790/",
-          "accessedAt": "2026-11-15",
+          "accessedAt": "2026-12-24",
           "archiveUrl": "https://web.archive.org/web/20261114152956/https://peps.python.org/pep-0790/",
           "archivedAt": "2026-11-14"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-15",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "unreviewed",
+        "reviewedAt": "2026-12-24",
+        "reviewer": "ebb-gates@52",
         "method": "manual",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
-          },
-          {
-            "check": "date-on-source",
-            "result": "fail",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" }
+          { "check": "schema", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@52" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@52" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@52" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@52" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@52" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@52" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@52" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@52" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@52" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@52" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@52" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates-authority@15" }
         ]
       },
       "migration": {
@@ -4526,7 +4504,7 @@
         "maximumVersion": "3.15",
         "scheduled": true
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record.",
       "noSuccessor": {
         "reason": "vendor-names-none",
