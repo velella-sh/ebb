@@ -38,6 +38,12 @@ const PUBLISHER_INDEXES: Readonly<Record<string, string>> = {
   "https://stevehipwell.github.io/helm-charts/": "https://steve.hipwell.xyz/helm-charts/index.yaml",
 };
 
+/** The index of an allowlisted publisher, or undefined for a repository name outside the allowlist. */
+export function helmIndexUrl(repository: string): string | undefined {
+  const approved: Readonly<Record<string, string>> = APPROVED_PUBLISHERS;
+  return Object.hasOwn(approved, repository) ? indexUrl(approved[repository]!) : undefined;
+}
+
 function indexUrl(publisher: string): string {
   return PUBLISHER_INDEXES[publisher] ?? `${publisher.replace(/\/$/u, "")}/index.yaml`;
 }

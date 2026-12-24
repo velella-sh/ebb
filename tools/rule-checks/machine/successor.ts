@@ -2,6 +2,7 @@ import { PAGE_URL as APPLE_PAGE_URL, parseNotices } from "../../importers/apple-
 import { formatPurl, parsePurl, purlIdentity } from "../../../src/purl.js";
 import type { RegistryV2Rule } from "../../../src/registry.js";
 import { parseVers, validateVersVersions, versionScheme, versContains } from "../../../src/vers.js";
+import { helmIndexUrl, readHelmIndex } from "../../importers/helm-deprecated.js";
 import { preferredUrl } from "../../importers/hackage-deprecations.js";
 import { goModUrl, goModulePurl, isGoModule, latestUrl, moduleInfo } from "../../importers/go-mod.js";
 import { observedTags } from "../../importers/container-tags.js";
@@ -50,6 +51,10 @@ function packageName({ namespace, name }: Component) {
   return namespace ? `${namespace}/${name}` : name;
 }
 
+function helmRepository({ type, namespace }: Component): string | undefined {
+  return type === "generic" ? /^helm-chart\/([^/]+)$/u.exec(namespace ?? "")?.[1] : undefined;
+}
+
 function endpoints(component: Component): string[] {
   const pkg = packageName(component);
   switch (component.type) {
@@ -77,8 +82,11 @@ function endpoints(component: Component): string[] {
         : [];
     case "maven":
       return component.namespace ? [metadataUrl(component.namespace, component.name)] : [];
-    default:
-      return [];
+    default: {
+      const repository = helmRepository(component);
+      const index = repository && helmIndexUrl(repository);
+      return index ? [index] : [];
+    }
   }
 }
 
@@ -186,6 +194,11 @@ function release(component: Component, captures: ReadonlyMap<string, Capture>, r
       ? [...captures.values()].find((item) => item.url.endsWith("/@latest") && goCaptureModule(item.url, component))
       : undefined);
   if (!capture) return;
+  const repository = helmRepository(component);
+  if (repository) {
+    const [chart] = readHelmIndex(repository, [component.name], capture.body);
+    return chart?.newest && { version: chart.newest.version, retired: chart.affected === "all" };
+  }
   const pkg = packageName(component);
   if (component.type === "docker") {
     if ((capture.finalUrl ?? capture.url) !== url) return;
