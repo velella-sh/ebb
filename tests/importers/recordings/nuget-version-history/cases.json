@@ -1,0 +1,59 @@
+{
+  "cases": [
+    {
+      "purl": "pkg:nuget/Microsoft.IdentityModel.Clients.ActiveDirectory",
+      "version": "5.3.0",
+      "rules": [
+        "dotnet.package.microsoft-identitymodel-clients-activedirectory.f88b6d9577d3.deprecated"
+      ]
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.IdentityModel.Clients.ActiveDirectory",
+      "version": "5.3.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:nuget/NEST",
+      "version": "7.17.5",
+      "rules": [
+        "dotnet.package.nest.deprecated-7-17-5"
+      ]
+    },
+    {
+      "purl": "pkg:nuget/NEST",
+      "version": "7.17.4",
+      "rules": []
+    },
+    {
+      "purl": "pkg:nuget/xunit",
+      "version": "2.9.3",
+      "rules": [
+        "dotnet.package.xunit.deprecated"
+      ]
+    },
+    {
+      "purl": "pkg:nuget/xunit",
+      "version": "2.9.4",
+      "rules": []
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.AspNetCore.Mvc",
+      "version": "2.0.4",
+      "rules": [
+        "dotnet.package.microsoft-aspnetcore-mvc.40feb4131c82.deprecated-1-0-0"
+      ]
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.AspNetCore.Mvc",
+      "version": "2.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.AspNetCore.Mvc",
+      "version": "2.2.0",
+      "rules": [
+        "dotnet.package.microsoft-aspnetcore-mvc.40feb4131c82.deprecated-2-2-0"
+      ]
+    }
+  ]
+}
