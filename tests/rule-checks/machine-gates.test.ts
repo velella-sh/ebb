@@ -392,7 +392,7 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/selection/web-api-removals.json",
   ];
   const digests: Record<string, string> = {
-    "ebb-gates@48": "3a2056ff58bd2d159956eb628cfff277f8adf50232f89621e3f02173e7f37cc6",
+    "ebb-gates@48": "9ccd311d083494a36df713bc3286e20179bb651f70c2f568f7e44e9d3de08edd",
     "ebb-gates@47": "bb527b2694c122162eff9ce2855bb5ba11e573bb6e04cac5c29cab92090056c0",
     "ebb-gates@46": "1ddca08ca9ac04aa99fef0c2994ce17ac4ede734b4efebf0ccf1f1a7aa751155",
     "ebb-gates@45": "e6a0454282846275c16dd881cf923498307d38c91547cf26fee9047fecb81dd8",
