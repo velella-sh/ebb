@@ -450,7 +450,7 @@ test("only Rails may write end-of-life with hyphens", () => {
 });
 
 test("a vendor month supports only its last day, and a Python successor must be a released, supported line", () => {
-  const url = "https://devguide.python.org/versions/";
+  const url = new URL("versions/", "https://devguide.python.org/").href;
   const body =
     "<table><tr><th>Branch</th><th>First release</th><th>End of life</th></tr>" +
     "<tr><td>3.12</td><td>2023-10-02</td><td>2028-10</td></tr></table>";

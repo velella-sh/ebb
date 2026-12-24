@@ -4415,13 +4415,6 @@
       "severity": "low",
       "replacement": "A supported Python release",
       "deadline": "2031-10-31",
-      "releaseDate": "2026-10-09",
-      "x-release-line": {
-        "releaseDate": {
-          "source": "https://peps.python.org/api/release-cycle.json",
-          "pointer": "/3.15/first_release"
-        }
-      },
       "sources": [
         {
           "title": "Status of Python versions",
@@ -4481,18 +4474,17 @@
             "at": "2026-12-06",
             "tool": "review-trail@e6b47f7"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@50" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@50" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@50" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@50" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@50" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@50" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@50" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@50" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@50" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-24", "tool": "ebb-gates@50" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@50" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates-authority@15" }
+          { "check": "schema", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {
