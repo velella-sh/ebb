@@ -88,6 +88,27 @@ test("a withdrawal needs two different days and identical successful claim failu
   assert.equal(withdrawalAttempt({ ...npmRule, deadline: oldDay }, second, attempt, day).retired, false);
 });
 
+test("a Packagist withdrawal needs the flag gone from Composer metadata on two days", () => {
+  const record = "https://repo.packagist.org/p2/a/demo.json";
+  const rule = {
+    ...npmRule,
+    purl: "pkg:composer/a/demo",
+    vers: "vers:composer/*",
+    sources: [
+      { title: "page", url: "https://packagist.org/packages/a/demo", accessedAt: oldDay },
+      { title: "metadata", url: record, accessedAt: oldDay },
+    ],
+  };
+  const body = (abandoned?: string) => JSON.stringify({ packages: { "a/demo": [{ version: "1.0.0", abandoned }] } });
+  const second = captureBody(record, body(), day);
+  const { attempt } = withdrawalAttempt(rule, captureBody(record, body(), oldDay), undefined, oldDay);
+  assert.equal(withdrawalAttempt(rule, second, attempt, day).retired, true);
+  for (const other of [body("a/other"), "{}"])
+    assert.equal(withdrawalAttempt(rule, captureBody(record, other, day), attempt, day).retired, false);
+  const cited = { ...rule, sources: [...rule.sources, { title: "vendor", url, accessedAt: oldDay }] };
+  assert.equal(withdrawalAttempt(cited, second, undefined, day).attempt.withdrawal, undefined);
+});
+
 test("refresh persists passing gates and preserves rule data when source evidence fails", async () => {
   const root = await mkdtemp(join(tmpdir(), "ebb-reverify-"));
   try {

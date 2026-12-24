@@ -42,13 +42,42 @@ function withdrawnNpmClaim(rule: RegistryV2Rule, observation: Capture): boolean 
   }
 }
 
+const packagistUrl = (pkg: string) => `https://repo.packagist.org/p2/${pkg}.json`;
+
+/** Packagist withdrew "abandoned" when no tagged release in its Composer metadata carries the flag. */
+function withdrawnComposerClaim(rule: RegistryV2Rule, observation: Capture): boolean {
+  if (rule.event !== "deprecated" || rule.deadline || rule.releaseLineDeadlines || rule.vers !== "vers:composer/*")
+    return false;
+  const { type, name, namespace } = parsePurl(rule.purl);
+  const pkg = `${namespace}/${name}`;
+  // Every cited source must be Packagist's own record of this flag, or other evidence could still hold it.
+  const records = [packagistUrl(pkg), `https://packagist.org/packages/${pkg}`];
+  if (
+    type !== "composer" ||
+    observation.url !== records[0] ||
+    !rule.sources.some(({ url }) => url === observation.url) ||
+    !rule.sources.every(({ url }) => records.includes(url)) ||
+    new URL(observation.finalUrl ?? observation.url).href !== new URL(observation.url).href
+  )
+    return false;
+  try {
+    const releases = JSON.parse(observation.body).packages?.[pkg] as { abandoned?: unknown }[] | undefined;
+    return !!releases?.length && releases.every((release) => !release.abandoned);
+  } catch {
+    return false;
+  }
+}
+
+const withdrawnClaim = (rule: RegistryV2Rule, observation: Capture) =>
+  withdrawnNpmClaim(rule, observation) || withdrawnComposerClaim(rule, observation);
+
 export function withdrawalAttempt(
   rule: RegistryV2Rule,
   observation: Capture | undefined,
   prior: Attempt | undefined,
   day: string,
 ) {
-  const withdrawal = observation && withdrawnNpmClaim(rule, observation) ? observation.sha256 : undefined;
+  const withdrawal = observation && withdrawnClaim(rule, observation) ? observation.sha256 : undefined;
   const retired = !!withdrawal && prior?.withdrawal === withdrawal && prior.day < day;
   return { attempt: { day, ...(withdrawal ? { withdrawal } : {}) }, retired };
 }
@@ -125,7 +154,7 @@ export async function verifiedRetirements(
       "utf8",
     );
     const withdrawn =
-      proof.kind === "declaration" ? declarationWithdrawn(rule, body) : withdrawnNpmClaim(rule, { ...proof, body });
+      proof.kind === "declaration" ? declarationWithdrawn(rule, body) : withdrawnClaim(rule, { ...proof, body });
     if (createHash("sha256").update(body).digest("hex") === proof.sha256 && withdrawn) verified.add(rule.id);
   }
   return verified;

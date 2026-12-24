@@ -139,7 +139,9 @@ async function run() {
     const action = values.transitions ? "transition" : "reverify";
     const live = await Promise.all(rule.sources.map(({ url }) => observe(url)));
     const priorAttempt = prior[rule.id];
-    const { attempt, retired } = withdrawalAttempt(rule, live[0], priorAttempt, day);
+    // Packagist rules may cite the package page first; its Composer metadata is the record that can withdraw.
+    const record = live.find((capture) => capture?.url.startsWith("https://repo.packagist.org/p2/")) ?? live[0];
+    const { attempt, retired } = withdrawalAttempt(rule, record, priorAttempt, day);
     if (!values.transitions) state[rule.id] = attempt;
     const history = Object.hasOwn(backfill, rule.id);
     if (live.some((capture) => !capture)) {
@@ -197,11 +199,11 @@ async function run() {
       !values.transitions &&
       retired &&
       priorAttempt &&
-      live[0] &&
+      record &&
       gates.some(({ entry }) => entry.check === "claim-on-source" && entry.result === "fail") &&
       removed.length < limitFor("removed", size)
     ) {
-      removed.push({ rule, name, previous: priorAttempt, capture: live[0] });
+      removed.push({ rule, name, previous: priorAttempt, capture: record });
       records.push({ id: rule.id, reviewDue, action: "retire", result: "eligible", gates, backfill: history });
       continue;
     }
