@@ -121,4 +121,4 @@ When run with `--format json`, the combined report preserves all original scanne
 ## Automated Verification in CI
 
 The integration between Trivy, Grype, and Ebb is continuously verified against pinned container image digests in GitHub Actions:
-- See the automated workflow: [.github/workflows/scanner-e2e.yml](https://github.com/velella-sh/ebb/blob/main/.github/workflows/scanner-e2e.yml)
+- See the automated workflow: [.github/workflows/e2e.yml](https://github.com/velella-sh/ebb/blob/main/.github/workflows/e2e.yml)

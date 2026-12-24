@@ -5,7 +5,7 @@ import type { RegistryV2Rule } from "../../src/registry.js";
 import type { SupportContextClaim } from "../../src/support-context.js";
 import type { Report } from "../../tools/accuracy/compare.js";
 import type { DraftDiff } from "../../tools/importers/diff.js";
-import { accuracyCounts, accuracyRegression } from "../../tools/safety/accuracy.js";
+import { accuracyRegressions } from "../../tools/safety/accuracy.js";
 import { quarantine } from "../../tools/safety/anomaly.js";
 import { budget, limitFor, policy } from "../../tools/safety/budget.js";
 import { readCalendars } from "../../tools/importers/managed-calendars.js";
@@ -15,17 +15,18 @@ import { compareCanary } from "../../tools/safety/canary.js";
 import { type SafetySummary, renderSafety, verifyPublishedCounts } from "../../tools/safety/summary.js";
 import { nextSwitch, type ImporterSwitch } from "../../tools/safety/switches.js";
 
-test("the accuracy gate fails for one lost agreement or one new disagreement", () => {
-  const baseline = JSON.parse(readFileSync("metrics/accuracy/2026-12.json", "utf8")) as Report;
-  const index = baseline.rows.findIndex(({ outcome }) => outcome === "agree");
-  assert.ok(index >= 0);
-  const candidate = structuredClone(baseline);
-  assert.equal(accuracyRegression(accuracyCounts(baseline), accuracyCounts(candidate)), false);
-  candidate.rows[index]!.outcome = "missing in Ebb";
-  assert.equal(accuracyRegression(accuracyCounts(baseline), accuracyCounts(candidate)), true);
-  candidate.rows[index]!.outcome = "differ";
-  candidate.rows.push(baseline.rows[index]!);
-  assert.equal(accuracyRegression(accuracyCounts(baseline), accuracyCounts(candidate)), true);
+test("the accuracy gate fails for one lost agreement or one new disagreement, unless accepted", () => {
+  const { rows } = JSON.parse(readFileSync("metrics/accuracy/2026-12.json", "utf8")) as Report;
+  const index = rows.findIndex(({ outcome }) => outcome === "agree");
+  const { product, cycle, field } = rows[index]!;
+  const key = `${product} ${cycle} ${field}`;
+  const candidate = structuredClone(rows);
+  assert.deepEqual(accuracyRegressions(rows, candidate), []);
+  candidate[index]!.outcome = "missing in Ebb";
+  assert.deepEqual(accuracyRegressions(rows, candidate), [key]);
+  assert.deepEqual(accuracyRegressions(rows, candidate, new Set([key])), []);
+  const added = { ...candidate[index]!, cycle: "new", outcome: "differ" as const };
+  assert.deepEqual(accuracyRegressions(rows, [...rows, added]), [`${product} new ${field}`]);
 });
 
 test("per-kind budgets enforce the count and share, in id order across runs", () => {

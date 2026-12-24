@@ -3,7 +3,7 @@ import { appendFile, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { type Report, summarize } from "../accuracy/compare.js";
+import { type Report, type Row, summarize } from "../accuracy/compare.js";
 import { git } from "./git.js";
 
 export function accuracyCounts(report: Report) {
@@ -11,36 +11,41 @@ export function accuracyCounts(report: Report) {
   return { agreements: counts.agree + counts["agree at coarser precision"], disagreements: counts.differ };
 }
 
-type AccuracyCounts = ReturnType<typeof accuracyCounts>;
+const rowKey = ({ product, cycle, field }: Pick<Row, "product" | "cycle" | "field">) => `${product} ${cycle} ${field}`;
+const agrees = (outcome: string | undefined) => outcome === "agree" || outcome === "agree at coarser precision";
 
-export function accuracyRegression(before: AccuracyCounts, after: AccuracyCounts): boolean {
-  return after.agreements < before.agreements || after.disagreements > before.disagreements;
+/** Rows that stopped agreeing or newly differ. Totals are not compared, so a fix cannot hide a new error. */
+export function accuracyRegressions(before: Row[], after: Row[], accepted: ReadonlySet<string> = new Set()) {
+  const old = new Map(before.map((row) => [rowKey(row), row.outcome]));
+  const now = new Map(after.map((row) => [rowKey(row), row.outcome]));
+  const lost = before.filter((row) => agrees(row.outcome) && !agrees(now.get(rowKey(row))));
+  const added = after.filter((row) => {
+    const previous = old.get(rowKey(row));
+    return row.outcome === "differ" && previous !== "differ" && !agrees(previous);
+  });
+  return [...lost, ...added].map(rowKey).filter((key) => !accepted.has(key));
 }
 
 export function recordedBenchmark(ref: string) {
-  const path = git(["ls-tree", "--name-only", `${ref}:metrics/accuracy`])
-    .split("\n")
+  const files = git(["ls-tree", "--name-only", `${ref}:metrics/accuracy`]).split("\n");
+  const path = files
     .filter((name) => /^20\d\d-\d\d(?:-\d\d)?\.json$/u.test(name))
-    .sort()
+    // A monthly name sorts before the dated snapshots of the same month.
+    .sort((a, b) => a.replace(".json", "-00").localeCompare(b.replace(".json", "-00")))
     .at(-1);
   if (!path) throw new Error(`No recorded accuracy benchmark at ${ref}`);
   const report = JSON.parse(git(["show", `${ref}:metrics/accuracy/${path}`])) as Report;
   const snapshot = git(["show", `${ref}:metrics/accuracy/endoflife-${basename(path)}`]);
-  const files = git(["ls-tree", "--name-only", `${ref}:metrics/accuracy`]).split("\n");
-  const baseline = files.includes("gate-baseline.json")
-    ? (JSON.parse(git(["show", `${ref}:metrics/accuracy/gate-baseline.json`])) as {
-        benchmark: string;
-        agreements: number;
-        disagreements: number;
-      })
-    : undefined;
-  const counts =
-    baseline?.benchmark === path
-      ? { agreements: baseline.agreements, disagreements: baseline.disagreements }
-      : accuracyCounts(report);
-  if (!Object.values(counts).every((count) => Number.isSafeInteger(count) && count >= 0))
-    throw new Error("Invalid recorded accuracy counts.");
-  return { path, report, snapshot, counts };
+  // One file per accepted row, so two data pull requests never edit the same line.
+  const names = files.includes("accepted")
+    ? git(["ls-tree", "--name-only", `${ref}:metrics/accuracy/accepted`]).split("\n")
+    : [];
+  const accepted = new Set(
+    names
+      .filter((name) => name.endsWith(".json"))
+      .map((name) => rowKey(JSON.parse(git(["show", `${ref}:metrics/accuracy/accepted/${name}`])) as Row)),
+  );
+  return { path, report, snapshot, accepted, counts: accuracyCounts(report) };
 }
 
 export async function checkAccuracy(ref: string, summaryPath?: string) {
@@ -58,12 +63,14 @@ export async function checkAccuracy(ref: string, summaryPath?: string) {
     const before = baseline.counts;
     const after = accuracyCounts(candidate);
     const result = `### Accuracy benchmark\n\n| | Agreements | Disagreements |\n| --- | ---: | ---: |\n| Baseline (${baseline.path}) | ${before.agreements} | ${before.disagreements} |\n| Candidate | ${after.agreements} | ${after.disagreements} |\n`;
-    if (summaryPath) await appendFile(summaryPath, `\n${result}`);
-    process.stdout.write(result);
+    const regressions = accuracyRegressions(baseline.report.rows, candidate.rows, baseline.accepted);
+    const listed = regressions.map((key) => `- ${key}\n`).join("");
+    if (summaryPath) await appendFile(summaryPath, `\n${result}${listed}`);
+    process.stdout.write(result + listed);
     return {
       before,
       after,
-      passed: !accuracyRegression(before, after),
+      passed: regressions.length === 0,
     };
   } finally {
     await rm(temp, { recursive: true, force: true });
