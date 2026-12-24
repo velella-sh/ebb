@@ -82,7 +82,15 @@ export async function runCheckAll({
             results: [],
             summary: {
               total: 0,
-              byStatus: { ok: 0, deprecated: 0, unsupported: 0, "end-of-life": 0, removed: 0, scheduled: 0 },
+              byStatus: {
+                ok: 0,
+                deprecated: 0,
+                unsupported: 0,
+                "end-of-life": 0,
+                removed: 0,
+                scheduled: 0,
+                "no-data": 0,
+              },
               byEvent: { deprecated: 0, unsupported: 0, "end-of-life": 0, removed: 0, scheduled: 0 },
               errors: 0,
             },
@@ -103,7 +111,15 @@ export async function runCheckAll({
             results: [],
             summary: {
               total: 0,
-              byStatus: { ok: 0, deprecated: 0, unsupported: 0, "end-of-life": 0, removed: 0, scheduled: 0 },
+              byStatus: {
+                ok: 0,
+                deprecated: 0,
+                unsupported: 0,
+                "end-of-life": 0,
+                removed: 0,
+                scheduled: 0,
+                "no-data": 0,
+              },
               byEvent: { deprecated: 0, unsupported: 0, "end-of-life": 0, removed: 0, scheduled: 0 },
               errors: 0,
             },

@@ -20,7 +20,7 @@
     "version": { "$ref": "#/$defs/nonEmpty" },
     "asOf": { "$ref": "#/$defs/date" },
     "coverage": {
-      "description": "none when no rule is known for the component identity, so an ok status is missing coverage and not evidence of support. Omitted when the component has rules.",
+      "description": "none when no rule is known for the component identity; status is then no-data, which is not evidence of support. Omitted when the component has rules.",
       "const": "none"
     },
     "extendedSupportUntil": {
@@ -34,7 +34,7 @@
   },
   "allOf": [
     {
-      "if": { "properties": { "status": { "const": "ok" } }, "required": ["status"] },
+      "if": { "properties": { "status": { "enum": ["ok", "no-data"] } }, "required": ["status"] },
       "then": { "properties": { "matches": { "type": "array", "maxItems": 0 } } },
       "else": { "properties": { "matches": { "type": "array", "minItems": 1 } } }
     }
@@ -43,7 +43,7 @@
     "nonEmpty": { "type": "string", "minLength": 1, "pattern": "\\S" },
     "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "status": {
-      "enum": ["ok", "deprecated", "unsupported", "end-of-life", "removed", "scheduled"]
+      "enum": ["ok", "deprecated", "unsupported", "end-of-life", "removed", "scheduled", "no-data"]
     },
     "event": {
       "enum": ["deprecated", "unsupported", "end-of-life", "removed", "scheduled"]

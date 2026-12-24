@@ -7,7 +7,7 @@ import { readJson } from "../schemas/fixtures.js";
 
 const AS_OF = "2026-04-01";
 /** The frozen status set. Adding, renaming or removing a value must change this list on purpose. */
-const FROZEN = ["ok", "deprecated", "unsupported", "end-of-life", "removed", "scheduled"];
+const FROZEN = ["ok", "deprecated", "unsupported", "end-of-life", "removed", "scheduled", "no-data"];
 
 test("the check status set is frozen across the types, the schema and the docs", async () => {
   assert.deepEqual([...resultStatuses], FROZEN);
@@ -27,7 +27,7 @@ test("affected, not-affected and no-data are distinct outcomes", () => {
   assert.deepEqual([notAffected.status, notAffected.matches, "coverage" in notAffected], ["ok", [], false]);
 
   const noData = check("pkg:npm/ebb-spec-unknown-example", "1.0.0", AS_OF);
-  assert.deepEqual([noData.status, noData.matches, noData.coverage], ["ok", [], "none"]);
+  assert.deepEqual([noData.status, noData.matches, noData.coverage], ["no-data", [], "none"]);
 });
 
 test("a versionless check reports no-data for an unknown component and never ok", () => {
@@ -40,5 +40,6 @@ test("the result schema accepts coverage none and rejects other values", async (
   const base = { schemaVersion: 1, matches: [], version: "1.0.0" };
   assert.ok(validate({ ...base, status: "ok", coverage: "none" }), JSON.stringify(validate.errors));
   assert.ok(validate({ ...base, status: "ok" }));
+  assert.ok(validate({ ...base, status: "no-data", coverage: "none" }), JSON.stringify(validate.errors));
   assert.equal(validate({ ...base, status: "ok", coverage: "known" }), false);
 });

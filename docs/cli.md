@@ -541,6 +541,8 @@ ebb mcp --self-test
   - `end-of-life`: Fails on end-of-life, removed, or error.
   - `error`: Fails only on parse/lookup errors.
   - `none`: Always exits with code 0 on findings.
+
+  A component with no rules reports `no-data`, which ranks with `ok` and [does not fail](/decisions/0013-no-data-exit-code/) these thresholds.
 - `--no-color` / `NO_COLOR`: Disables ANSI colors, conforming to the [NO_COLOR specification](https://no-color.org/).
 - `--color`: Forces colored output.
 - `--no-hint`: Deprecated (no-op).
@@ -560,7 +562,7 @@ Existing exit codes are unchanged. See [Ebb error codes](/errors/) for the cause
 
 | Exit code | Meaning | Description |
 |-----------|---------|-------------|
-| `0` | Success | Verdict is `ok`, all batch components passed within `--fail-on` threshold, or query succeeded. |
+| `0` | Success | Verdict is `ok` or `no-data`, all batch components passed within `--fail-on` threshold, or query succeeded. |
 | `1` | Finding or operational failure | A lifecycle finding meets the threshold, or an operation such as update, cache maintenance, or MCP self-test fails. |
 | `2` | Error | CLI error (invalid argument, malformed PURL, or missing input). |
 

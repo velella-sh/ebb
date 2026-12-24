@@ -51,7 +51,9 @@ export function measure(checkPackage: typeof check) {
     const { status, matches } = checkPackage(purl, version, { asOf: "2026-12-19" });
     const ids = matches.map((match) => match.ruleId);
     if (!expected) negatives++;
-    if (expected ? status === "ok" || !ids.includes(expected) : status !== "ok" || ids.length) {
+    if (
+      expected ? status === "ok" || !ids.includes(expected) : (status !== "ok" && status !== "no-data") || ids.length
+    ) {
       failures.push({ ...query, status, ids });
     }
   }

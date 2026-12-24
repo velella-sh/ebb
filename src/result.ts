@@ -21,19 +21,27 @@ import type { SupportContextReport } from "./support-context.js";
 /** Schema version for the v1 result model (#110). Never bump without a decision record. */
 export const RESULT_SCHEMA_VERSION = 1 as const;
 
-export const resultStatuses = ["ok", "deprecated", "unsupported", "end-of-life", "removed", "scheduled"] as const;
+export const resultStatuses = [
+  "ok",
+  "deprecated",
+  "unsupported",
+  "end-of-life",
+  "removed",
+  "scheduled",
+  "no-data",
+] as const;
 
 /**
- * A lifecycle verdict, or `ok` when no rule matches.
+ * A lifecycle verdict, `ok` when no rule matches a known component, or `no-data` when the component has no rules.
  * @deprecated Use CheckStatus from `@velella/ebb` instead.
  */
 export type ResultStatus = (typeof resultStatuses)[number];
 
 /**
- * The event on a matching rule (every status except `ok`).
+ * The event on a matching rule (every status except `ok` and `no-data`).
  * @deprecated Use CheckEvent from `@velella/ebb` instead.
  */
-export type ResultEvent = Exclude<ResultStatus, "ok">;
+export type ResultEvent = Exclude<ResultStatus, "ok" | "no-data">;
 
 /**
  * One rule that matched a checked component version.
@@ -144,12 +152,13 @@ export interface Result {
    */
   schemaVersion: typeof RESULT_SCHEMA_VERSION;
   /**
-   * Primary verdict (`"ok"` when no rule matches; otherwise the most serious matching event).
+   * Primary verdict (the most serious matching event; with no match, `"ok"` for a known component and
+   * `"no-data"` for one with no rules).
    * @stable
    */
   status: ResultStatus;
   /**
-   * Matching rules ordered by event seriousness then earliest date. Empty when `status` is `"ok"`.
+   * Matching rules ordered by event seriousness then earliest date. Empty when `status` is `"ok"` or `"no-data"`.
    * @stable
    */
   matches: ResultMatch[];
@@ -170,9 +179,8 @@ export interface Result {
    */
   extendedSupportUntil?: string;
   /**
-   * `"none"` when no rule is known for the component identity at any version, so `"ok"` is
-   * missing coverage and not evidence of support. Omitted when the component has rules; an
-   * `"ok"` result without it is a known component with no rule for this version.
+   * `"none"` when no rule is known for the component identity at any version. `status` is then
+   * `"no-data"`, which is missing coverage and not evidence of support. Omitted when the component has rules.
    * @experimental
    */
   coverage?: "none";

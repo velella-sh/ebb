@@ -36,7 +36,7 @@ test("checkAll evaluates a CycloneDX component list preserving order and summary
   assert.equal(results.length, bom.components.length);
   assert.deepEqual(
     results.map((entry) => entry.status),
-    ["ok", "deprecated", "end-of-life", "unsupported", "scheduled", "deprecated", "ok"],
+    ["ok", "deprecated", "end-of-life", "unsupported", "scheduled", "deprecated", "no-data"],
   );
   // Duplicate request@2.88.2 component reuses the cached result object.
   assert.equal(results[1], results[5]);
@@ -44,7 +44,8 @@ test("checkAll evaluates a CycloneDX component list preserving order and summary
   assert.equal(summary.total, 7);
   assert.equal(summary.errors, 0);
   assert.deepEqual(summary.byStatus, {
-    ok: 2,
+    ok: 1,
+    "no-data": 1,
     deprecated: 2,
     unsupported: 1,
     "end-of-life": 1,

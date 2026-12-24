@@ -83,6 +83,8 @@ test("behaviour cases match the component and source rule contracts", async () =
       let expectedStatus = expectedLookupStatus;
       if (extendedSupportUntil && AS_OF >= extendedSupportUntil) expectedStatus = "end-of-life";
       else if (extendedSupportUntil && expectedStatus === "end-of-life") expectedStatus = "unsupported";
+      // A case with no rules is `no-data` when the component is unknown altogether.
+      if (expectedIds.length === 0 && checked.coverage === "none") expectedStatus = "no-data";
 
       if (sortedIds(checkIds).join("\n") !== sortedIds(expectedIds).join("\n")) {
         differences.push(`${label}: rules check=[${formatIds(checkIds)}] case=[${formatIds(expectedIds)}]`);
@@ -97,9 +99,9 @@ test("behaviour cases match the component and source rule contracts", async () =
       try {
         lookup = await lookupProduct(item.purl, item.version);
       } catch (error) {
-        // check returns ok for packages with no registry entry; lookup cannot resolve them.
+        // check returns no-data for packages with no registry entry; lookup cannot resolve them.
         if (error instanceof LookupError && /Unknown product/.test(error.message)) {
-          if (checked.status !== "ok" || checkIds.length !== 0) {
+          if (checked.status !== "no-data" || checkIds.length !== 0) {
             differences.push(
               `${label}: lookup unknown product, but check returned status=${checked.status} rules=[${formatIds(checkIds)}]`,
             );

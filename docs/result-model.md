@@ -18,12 +18,12 @@ Stability tags on `CheckResult` and `CheckMatch` match the JSDoc annotations in 
 | Field | Type | Stability | Meaning |
 | --- | --- | --- | --- |
 | `schemaVersion` | `1` | `@stable` | Fixed version number of this result model (`RESULT_SCHEMA_VERSION`). |
-| `status` | `"ok" \| "deprecated" \| "unsupported" \| "end-of-life" \| "removed" \| "scheduled"` | `@stable` | Primary verdict. `"ok"` when no rule matches; otherwise the most serious matching event (short names; see mapping below). |
+| `status` | `"ok" \| "deprecated" \| "unsupported" \| "end-of-life" \| "removed" \| "scheduled" \| "no-data"` | `@stable` | Primary verdict. With no matching rule, `"ok"` for a known component and `"no-data"` for one with no rules; otherwise the most serious matching event (short names; see mapping below). |
 | `matches` | `CheckMatch[]` | `@stable` | Every matching rule, ordered by event seriousness then earliest date. Empty when `status` is `"ok"`. |
 | `version` | `string` | `@stable` | The version argument exactly as passed to `check` (not normalised). |
 | `asOf` | `string` (optional) | `@experimental` | The day `daysLeft` is measured from (`YYYY-MM-DD`), when supplied. Omitted for the two-argument call. |
 | `extendedSupportUntil` | `string` (optional) | `@experimental` | Date (`YYYY-MM-DD`) when extended or commercial support ends, when the component has extended support. |
-| `coverage` | `"none"` (optional) | `@experimental` | `"none"` when no rule is known for the component identity at any version, so `"ok"` is missing coverage and not evidence of support. Omitted when the component has rules. |
+| `coverage` | `"none"` (optional) | `@experimental` | `"none"` when no rule is known for the component identity at any version, so `status` is `"no-data"`, which is not evidence of support. Omitted when the component has rules. |
 | `unmaintainedEvidence` | `UnmaintainedEvidence[]` (optional) | `@experimental` | Source-backed maintenance observations for this package. |
 | `runtimeSupport` | `RuntimeSupport` (optional) | `@experimental` | Latest release and runtime sources on the observation day. |
 | `runtimeStatus` | `string` (optional) | `@experimental` | Whether a declared runtime line was still supported. |
@@ -111,13 +111,13 @@ Known component with no rule for the version (`check("pkg:github/nodejs/node", "
 }
 ```
 
-Unknown component (`check("pkg:npm/this-package-is-not-in-ebb", "1.2.3")`) is `no-data`: the same `"ok"` status, plus `coverage: "none"`:
+Unknown component (`check("pkg:npm/this-package-is-not-in-ebb", "1.2.3")`) is `status: "no-data"` with `coverage: "none"`:
 
 <!-- example: output result.v1.schema.json -->
 ```json
 {
   "schemaVersion": 1,
-  "status": "ok",
+  "status": "no-data",
   "matches": [],
   "version": "1.2.3",
   "coverage": "none"
@@ -126,17 +126,17 @@ Unknown component (`check("pkg:npm/this-package-is-not-in-ebb", "1.2.3")`) is `n
 
 ## Status contract
 
-`check()` returns one of six `status` values. This set is frozen: a value is never renamed, and a meaning changes only after a release that announces it. [ELF-MATCH-07](https://velella.sh/ebb/spec/matching/#elf-match-07) defines the three outcomes a consumer reports.
+`check()` returns one of seven `status` values. This set is frozen: a value is never renamed, and a meaning changes only after a release that announces it. [ELF-MATCH-07](https://velella.sh/ebb/spec/matching/#elf-match-07) defines the three outcomes a consumer reports.
 
 | Outcome | `status` | `matches` | `coverage` | Message to show |
 | --- | --- | --- | --- | --- |
 | `affected` | `deprecated`, `unsupported`, `end-of-life`, `removed` or `scheduled` | One or more | Omitted | The status and the matching rules' events and dates. |
 | `not-affected` | `ok` | Empty | Omitted | The component has rules and none matches this version. This is not a statement of support. |
-| `no-data` | `ok` | Empty | `"none"` | Ebb has no rules for this component. This is not evidence of support. |
+| `no-data` | `no-data` | Empty | `"none"` | Ebb has no rules for this component. This is not evidence of support. |
 
-Without a version, `check()` returns `status: "no-data"` for a component with no rules, and `"version-dependent"` when a version is needed to decide. These statuses belong to the `VersionlessCheckResult` library response, not to the JSON result.
+Without a version, `check()` also returns `"version-dependent"` when a version is needed to decide. That status belongs to the `VersionlessCheckResult` library response, not to the JSON result.
 
-**Announcement.** Release 0.2.4 adds `coverage` and keeps the meaning of every `status`. From 0.3.0, a component with no rules is planned to return `status: "no-data"` in the versioned result too. Until then, read `coverage` to tell `no-data` from `not-affected`; an `"ok"` result must not be presented as support when `coverage` is `"none"`.
+**Announcement.** Release 0.2.4 added `coverage` and announced that a component with no rules would return `status: "no-data"`. It now does: code that treats `status !== "ok"` as a finding must also exclude `"no-data"`. The CLI [exits 0](/decisions/0013-no-data-exit-code/) for it.
 
 ## Field reference: `CheckResult`
 
@@ -155,8 +155,8 @@ Example:
 ### `status`
 
 - **Stability:** `@stable`
-- **Type:** `"ok" | "deprecated" | "unsupported" | "end-of-life" | "removed" | "scheduled"` (required)
-- **Meaning:** Primary verdict for the checked version. Always `"ok"` if and only if `matches` is empty; otherwise equals the `event` of the first element in `matches` (most serious event according to `lifecycleEventPrecedence`: `end-of-life`, `removed`, `unsupported`, `deprecated`, `scheduled`).
+- **Type:** `"ok" | "deprecated" | "unsupported" | "end-of-life" | "removed" | "scheduled" | "no-data"` (required)
+- **Meaning:** Primary verdict for the checked version. `"ok"` or `"no-data"` if and only if `matches` is empty (`"no-data"` when the component has no rules); otherwise equals the `event` of the first element in `matches` (most serious event according to `lifecycleEventPrecedence`: `end-of-life`, `removed`, `unsupported`, `deprecated`, `scheduled`).
 
 Example:
 
@@ -168,7 +168,7 @@ Example:
 
 - **Stability:** `@stable`
 - **Type:** `CheckMatch[]` (required)
-- **Meaning:** Every active rule whose version range contains the input `version`, ordered by event seriousness first and earliest `date` second (undated rules sort after dated ones; ties preserve registry rule order). Empty (`[]`) when `status` is `"ok"`.
+- **Meaning:** Every active rule whose version range contains the input `version`, ordered by event seriousness first and earliest `date` second (undated rules sort after dated ones; ties preserve registry rule order). Empty (`[]`) when `status` is `"ok"` or `"no-data"`.
 
 Example:
 
@@ -359,7 +359,7 @@ Example:
 
 - **Stability:** `@experimental`
 - **Type:** `"none"` (optional)
-- **Meaning:** Present only when `status` is `"ok"` and no rule is known for the component identity at any version (the `no-data` outcome). Omitted for a known component, whether or not a rule matches this version.
+- **Meaning:** Present only when `status` is `"no-data"`: no rule is known for the component identity at any version. Omitted for a known component, whether or not a rule matches this version.
 
 Example:
 

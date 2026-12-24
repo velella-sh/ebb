@@ -15,7 +15,9 @@ const input = ["pkg:npm/request", "request", "pkg:", "pkg:npm/ebb-no-such-produc
 const version = "2.88.2";
 
 function verdict(result: CheckResult): string {
-  return result.status === "ok" && result.matches.length === 0 ? "OK verdict with no matches" : "Matched verdict";
+  return result.status === "no-data" && result.matches.length === 0
+    ? "no-data verdict with no matches"
+    : "Matched verdict";
 }
 
 const lookups = {

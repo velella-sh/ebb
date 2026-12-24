@@ -16,6 +16,7 @@ test("checkAll returns zeroed summary counts for an empty input", () => {
       "end-of-life": 0,
       removed: 0,
       scheduled: 0,
+      "no-data": 0,
     },
     byEvent: {
       deprecated: 0,
@@ -52,6 +53,7 @@ test("checkAll summarizes counts per status and per event on a mixed batch inclu
     "end-of-life": 2,
     removed: 1,
     scheduled: 1,
+    "no-data": 0,
   });
 
   // node-sass@9.0.0 matches both end-of-life and deprecated rules, while status keeps only the primary verdict.

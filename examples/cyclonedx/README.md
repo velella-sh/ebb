@@ -51,7 +51,7 @@ const items = bom.components
 const result = checkAll(items);
 
 console.log(`Evaluated ${result.summary.total} components.`);
-for (const match of result.results.filter(r => r.status !== "ok")) {
+for (const match of result.results.filter(r => r.status !== "ok" && r.status !== "no-data")) {
   console.log(`Component status: ${match.status}`);
 }
 ```

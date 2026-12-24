@@ -38,7 +38,7 @@ const items = Object.entries(deps).map(([name, verRange]) => ({
 
 const result = checkAll(items);
 
-for (const finding of result.results.filter(r => r.status !== "ok")) {
+for (const finding of result.results.filter(r => r.status !== "ok" && r.status !== "no-data")) {
   console.log(`Warning: ${finding.purl} is ${finding.status}`);
 }
 ```

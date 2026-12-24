@@ -22,7 +22,7 @@ The primary package entry point `@velella/ebb` exports:
 ```typescript
 import { check, checkAll, rulesFor, replacementFor } from "@velella/ebb";
 import { parsePurl } from "@velella/ebb/purl";
-import { bundledRules } from "@velella/ebb/bundled-rules";
+import { bundledRules } from "@velella/ebb/registry";
 ```
 
 ### 1. `check(purlOrName: string, version: string, asOf?: string): CheckResult`
@@ -44,7 +44,7 @@ const report = checkAll([
   { purl: "pkg:npm/request", version: "2.88.2" },
   { purl: "pkg:generic/nodejs", version: "24.0.0" }
 ]);
-console.log(report.summary.byStatus); // { ok: 1, deprecated: 1, unsupported: 0, "end-of-life": 0, removed: 0, scheduled: 0 }
+console.log(report.summary.byStatus); // { ok: 1, deprecated: 1, unsupported: 0, "end-of-life": 0, removed: 0, scheduled: 0, "no-data": 0 }
 ```
 
 ### 3. `rulesFor(purl: string, options?: RulesForOptions): Rule[]`
@@ -77,9 +77,9 @@ console.log(parsed.name); // "core"
 ```
 
 ### 6. `bundledRules(): Promise<RegistryV2Rule[]>`
-Asynchronously retrieves all bundled rules from `@velella/ebb/bundled-rules`.
+Asynchronously retrieves all bundled rules from `@velella/ebb/registry`.
 ```typescript
-import { bundledRules } from "@velella/ebb/bundled-rules";
+import { bundledRules } from "@velella/ebb/registry";
 
 const all = await bundledRules();
 console.log(all.length >= 300); // true
@@ -217,6 +217,10 @@ export interface CheckResult {
 }
 ```
 
+### `VersionlessCheckResult`
+
+Returned when neither the caller nor the PURL supplies a version. The `version` field is `null`. A lifecycle verdict includes only universally applicable rules in `matches`. The `version-dependent` verdict includes `candidateRuleIds` with an empty `matches` array. The `no-data` verdict indicates that no component rules are available. The optional `asOf` field is the UTC reference day.
+
 ### `CheckStatus`
 Primary verdict union for a checked component:
 ```ts
@@ -226,7 +230,8 @@ export type CheckStatus =
   | "unsupported"
   | "end-of-life"
   | "removed"
-  | "scheduled";
+  | "scheduled"
+  | "no-data";
 ```
 
 ### `CheckMatch`
@@ -325,6 +330,7 @@ Scoped instance interface returned by `createEbb`:
 export interface EbbInstance {
   readonly loadedEcosystems: readonly string[];
   check(purlOrName: string, version: string, asOf?: string): CheckResult;
+  check(purlOrName: string, version?: string, options?: CheckOptions): CheckResult | VersionlessCheckResult;
   checkAll(items: Iterable<CheckAllItem>): CheckAllResult;
   replacementFor(purl: string, version: string): string | null;
   rulesFor(purl: string, options?: RulesForOptions): Rule[];
@@ -340,14 +346,16 @@ This document provides a concise reference for all public functions and types ex
 
 ## Main Entry Points
 
-### `check(purlOrName, version, asOf?)`
-Judges a package at `version` against the active lifecycle rules without network access.
+### `check(purlOrName, version?, options?)`
+Checks a package against the active lifecycle rules without network access.
 
 - **Parameters:**
   - `purlOrName`: A valid Package URL (e.g. `pkg:npm/left-pad`) or a recognized product name (e.g. `node`).
-  - `version`: The version string to evaluate.
-  - `asOf` *(optional)*: A target date (`YYYY-MM-DD`) to evaluate future or past status.
-- **Returns:** [`CheckResult`](../TYPES.md#checkresult)
+  - `version` *(optional)*: The version to evaluate. An explicit version overrides a version in the PURL.
+  - `options` *(optional)*: `{ asOf?: string }` with a UTC reference day (`YYYY-MM-DD`) for deadlines. Pass `undefined` for `version` to use the PURL's version with these options.
+- **Returns:** [`CheckResult`](../TYPES.md#checkresult) when a version is available, or [`VersionlessCheckResult`](../TYPES.md#versionlesscheckresult) when it is unknown.
+
+The root, browser, and scoped `createEbb()` checks all support an embedded or unknown version. For example, `check("pkg:npm/request@2.88.2")` checks that release, and `check("pkg:npm/request")` reports the package-wide deprecation. If only version-specific rules exist, the verdict is `version-dependent`. If no component rules exist, the verdict is `no-data`.
 
 ### `checkAll(items)`
 Batch evaluation of multiple package URLs and versions.
@@ -382,7 +390,7 @@ Factory to create an isolated Ebb instance containing lifecycle rules for specif
 Example:
 ```ts
 import { createEbb } from "@velella/ebb";
-import npmRules from "@velella/ebb/data/npm";
+import npmRules from "@velella/ebb/data/ecosystems/npm";
 
 const ebb = createEbb({ ecosystems: [npmRules] });
 const result = ebb.check("pkg:npm/request", "2.88.2");
@@ -416,12 +424,12 @@ Ebb utilizes on-demand lazy loading:
 
 ## Subpath Exports
 
-- `@velella/ebb/data/<ecosystem>`: Standalone static data modules for each of the 28 ecosystems (e.g. `@velella/ebb/data/npm`, `@velella/ebb/data/python`). Exports `rules`, `data`, and `ecosystem`. Supports full bundler tree-shaking.
+- `@velella/ebb/data/ecosystems/<ecosystem>`: Standalone static data modules for each of the 28 ecosystems (e.g. `@velella/ebb/data/ecosystems/npm`, `@velella/ebb/data/ecosystems/python`). Exports `rules`, `data`, and `ecosystem`. Supports full bundler tree-shaking.
 - `@velella/ebb/data/load`: Lazy loading and preloading primitives (`loadEcosystem`, `loadEcosystemSync`, `preload`, `purlToEcosystems`).
 - `@velella/ebb/create`: Scoped instance factory (`createEbb`).
 - `@velella/ebb/api`: Static JSON API client helpers (`fetchRule`, `fetchComponent`, `purlToApiPath`). See [Static API Reference](../static-api.md).
 - `@velella/ebb/purl`: Package URL parser and normalizer (`parsePurl`, `normalizePurl`).
-- `@velella/ebb/vers`: Native VERS range evaluator (`parseVers`, `satisfiesVers`).
+- `@velella/ebb/purl`: Native VERS range evaluator (`parseVers`, `satisfiesVers`).
 - `@velella/ebb/errors`: Error taxonomy and stable error codes (`EbbErrorCode`).
 
 

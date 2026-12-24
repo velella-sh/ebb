@@ -59,7 +59,7 @@ export interface Finding {
 }
 const usage = "https://github.com/velella-sh/ebb/tree/main/action#usage";
 const maxSummaryBytes = 1024 * 1024;
-const levels: Record<string, number> = { ok: 0, scheduled: 1, deprecated: 2, unsupported: 3, "end-of-life": 4, removed: 5, error: 6 };
+const levels: Record<string, number> = { "no-data": 0, ok: 0, scheduled: 1, deprecated: 2, unsupported: 3, "end-of-life": 4, removed: 5, error: 6 };
 
 function annotationText(text: unknown): string {
   return String(text).replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");

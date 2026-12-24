@@ -70,7 +70,7 @@ test("an exceptional Maven-form PURL reads its Android registry; an unidentified
     assert.deepEqual(BUNDLED_ECOSYSTEMS.filter(isEcosystemLoaded), ["android"]);
 
     configureActiveData({ pinnedVersion: "bundled" });
-    assert.equal(check("pkg:generic/ebb-unknown-component", "1.0.0").status, "ok");
+    assert.equal(check("pkg:generic/ebb-unknown-component", "1.0.0").status, "no-data");
     assert.deepEqual(BUNDLED_ECOSYSTEMS.filter(isEcosystemLoaded), BUNDLED_ECOSYSTEMS);
   } finally {
     configureActiveData({});

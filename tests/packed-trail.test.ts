@@ -440,7 +440,7 @@ test("the packed reader preserves the verdicts and evidence of all refresh paths
     assert.equal(api.check(transition.purl, "2.0.0").status, "ok");
     assert.equal(api.check(drift.purl, "1.0.0").matches[0]?.date, drift.deadline);
     assert.equal(api.sourcesOf(healed.id).sources[0]?.url, source.url);
-    assert.equal(api.check("pkg:npm/lifecycle-retired-fixture", "1.0.0").status, "ok");
+    assert.equal(api.check("pkg:npm/lifecycle-retired-fixture", "1.0.0").status, "no-data");
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }

@@ -76,7 +76,7 @@ for (const [purl, version, coverage] of [
 ] as const) {
   const sdk = check(purl, version, { asOf });
   assert.deepEqual(cli(purl, version), sdk);
-  assert.equal(sdk.status, "ok");
+  assert.equal(sdk.status, coverage ? "no-data" : "ok");
   assert.equal(sdk.coverage, coverage);
   assert.equal(sdk.matches.length, 0);
 }

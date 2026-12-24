@@ -162,6 +162,7 @@ describe("GitHub Action summaries", () => {
         "| Status | Count |",
         "| --- | ---: |",
         "| **Total Checked** | 0 |",
+        "| no-data | 0 |",
         "| ok | 0 |",
         "| scheduled | 0 |",
         "| deprecated | 0 |",

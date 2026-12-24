@@ -170,7 +170,7 @@ export function asOf(date: string, options?: AsOfOptions): AsOfClient {
     const ordered = orderMatches(matches);
     const extRule = matching.find((rule) => rule.event === "end-of-extended-support");
     const extendedSupportUntil = extRule?.deadline;
-    let status = statusFromMatches(ordered);
+    let status: CheckResult["status"] = candidates.length === 0 ? "no-data" : statusFromMatches(ordered);
     if (extendedSupportUntil) {
       if (date >= extendedSupportUntil) {
         status = "end-of-life";
@@ -187,6 +187,7 @@ export function asOf(date: string, options?: AsOfOptions): AsOfClient {
       version,
       asOf: date,
       ...(extendedSupportUntil !== undefined ? { extendedSupportUntil } : {}),
+      ...(candidates.length === 0 ? { coverage: "none" as const } : {}),
     };
   }
 

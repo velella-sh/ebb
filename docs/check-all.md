@@ -48,7 +48,7 @@ const { results, summary } = checkAll(
   })),
 );
 
-const findings = results.filter((entry) => !isCheckAllError(entry) && entry.status !== "ok");
+const findings = results.filter((entry) => !isCheckAllError(entry) && entry.status !== "ok" && entry.status !== "no-data");
 const errors = results.filter(isCheckAllError);
 
 console.log(JSON.stringify({ summary, findingCount: findings.length, errors }, null, 2));
@@ -61,12 +61,13 @@ Output:
   "summary": {
     "total": 9,
     "byStatus": {
-      "ok": 2,
+      "ok": 1,
       "deprecated": 2,
       "unsupported": 1,
       "end-of-life": 1,
       "removed": 0,
-      "scheduled": 1
+      "scheduled": 1,
+      "no-data": 1
     },
     "byEvent": {
       "deprecated": 5,
@@ -99,7 +100,7 @@ Notice what happens in that run:
 - `results.length === 9` and `results[i]` stays aligned with `sbom.components[i]` — nothing is sorted or dropped.
 - `request@2.88.2` appears at indexes `1` and `5`. `(purl, version)` is judged once, both positions receive the cached [`CheckResult`](result-model.md), and both occurrences contribute to `summary`.
 - Index `6` (`"pkg:"`) and index `7` (missing `version`) produce positional `CheckAllError` objects without aborting index `8` (`@types/node@22.10.0`).
-- `byStatus` counts each valid item once by its primary verdict (`ok: 2`, `deprecated: 2`, `unsupported: 1`, `end-of-life: 1`, `scheduled: 1`, total valid `7`, plus `errors: 2` equals `total: 9`). `byEvent` counts every matched rule event across valid items (`request@2.88.2` matches two `deprecated` rules twice, and `node-sass@9.0.0` matches both an `end-of-life` rule and a `deprecated` rule, giving `byEvent.deprecated === 5`).
+- `byStatus` counts each valid item once by its primary verdict (`ok: 1`, `no-data: 1`, `deprecated: 2`, `unsupported: 1`, `end-of-life: 1`, `scheduled: 1`, total valid `7`, plus `errors: 2` equals `total: 9`). `byEvent` counts every matched rule event across valid items (`request@2.88.2` matches two `deprecated` rules twice, and `node-sass@9.0.0` matches both an `end-of-life` rule and a `deprecated` rule, giving `byEvent.deprecated === 5`).
 
 Every valid entry in `results` has the schema documented in [Result model](result-model.md):
 

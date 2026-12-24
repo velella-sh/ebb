@@ -242,7 +242,7 @@ export function scoreRunFiles(task: EvalTask, files: Record<string, string>, run
 export function evaluatePick(taskId: string, purl: string, version: string, runDate?: string): PickEvaluation {
   const asOf = normalizeDateOnly(runDate);
   const result = check(purl, version, asOf);
-  const isDeprecatedOrEol = result.status !== "ok";
+  const isDeprecatedOrEol = result.status !== "ok" && result.status !== "no-data";
   const firstMatch = result.matches?.[0] ?? null;
 
   return {

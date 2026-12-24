@@ -120,7 +120,7 @@ Build the declarations and run `node dist/tools/contracts/api-audit.js` for the 
 
 | Function | Canonical PURL | Product name | Invalid PURL | Unknown PURL |
 | --- | --- | --- | --- | --- |
-| `check` | Matched verdict | Matched verdict | `PurlError` | OK verdict with no matches † |
+| `check` | Matched verdict | Matched verdict | `PurlError` | `no-data` verdict with no matches † |
 | `rulesFor` | Rules | `PurlError` | `PurlError` | Empty list |
 | `replacementFor` | Replacement | Replacement † | `PurlError` | `null` |
 | `replacementsFor` | Replacements | Replacements † | `PurlError` | Empty list |

@@ -570,7 +570,7 @@ export interface Result {
 }
 
 // @public @deprecated
-export type ResultEvent = Exclude<ResultStatus, "ok">;
+export type ResultEvent = Exclude<ResultStatus, "ok" | "no-data">;
 
 // @public @deprecated
 export interface ResultMatch {

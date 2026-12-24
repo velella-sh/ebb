@@ -83,7 +83,7 @@ export function evaluateDockerfile(dockerfilePath: string) {
     dockerfilePath,
     total: baseImages.length,
     results,
-    findings: results.filter((r) => r.status !== "ok"),
+    findings: results.filter((r) => r.status !== "ok" && r.status !== "no-data"),
   };
 }
 
@@ -97,7 +97,7 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(__filename)) {
 
   console.log(`Evaluated ${report.total} base image instruction(s):`);
   for (const item of report.results) {
-    const symbol = item.status === "ok" ? "✓" : "✖";
+    const symbol = item.status === "ok" ? "✓" : item.status === "no-data" ? "?" : "✖";
     console.log(`  ${symbol} ${item.image}:${item.tag} -> ${item.status}`);
   }
 

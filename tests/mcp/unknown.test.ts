@@ -45,9 +45,9 @@ describe("MCP separate no rule known from supported", () => {
     const unknownResult = unknownResp.result as McpToolResult;
     assert.equal(unknownResult.isError, false);
 
-    // Structured content uses distinct status "unknown" and gives ecosystem coverage
+    // Structured content uses distinct status "no-data" and gives ecosystem coverage
     const unknownStructured = unknownResult.structuredContent as Record<string, unknown>;
-    assert.equal(unknownStructured.status, "unknown");
+    assert.equal(unknownStructured.status, "no-data");
     assert.ok(typeof unknownStructured.message === "string");
     assert.match(unknownStructured.message as string, /no rule for this component.*not proof of support/i);
     assert.equal(unknownStructured.ecosystem, "npm");

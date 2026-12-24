@@ -45,7 +45,7 @@ function row(repository: string, count: number, event: "deprecated" | "scheduled
       })),
       summary: {
         total: count,
-        byStatus: { ok: 0, deprecated: 0, unsupported: 0, "end-of-life": 0, removed: 0, scheduled: 0 },
+        byStatus: { ok: 0, deprecated: 0, unsupported: 0, "end-of-life": 0, removed: 0, scheduled: 0, "no-data": 0 },
         byEvent: { deprecated: 0, unsupported: 0, "end-of-life": 0, removed: 0, scheduled: 0 },
         errors: 0,
       },

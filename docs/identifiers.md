@@ -63,9 +63,9 @@ Call `check(purl, version, "2026-12-19")`. The route shows whether the match car
 | `pkg:generic/google-gke` | `1.23.0` | `end-of-life` | direct |
 | `pkg:generic/google-kubernetes-engine` | `1.23.0` | `end-of-life` | alias |
 | `pkg:generic/kubernetes/extensions/Ingress` | `1.0.0-beta.1` | `removed` | direct |
-| `pkg:generic/kubernetes/extensions/ingress` | `1.0.0-beta.1` | `ok` | coverage none |
+| `pkg:generic/kubernetes/extensions/ingress` | `1.0.0-beta.1` | `no-data` | coverage none |
 | `pkg:generic/ubuntu` | `18.04` | `end-of-life` | direct |
-| `pkg:generic/linux/ubuntu` | `18.04` | `ok` | coverage none |
+| `pkg:generic/linux/ubuntu` | `18.04` | `no-data` | coverage none |
 
 ## Cloud SDKs and platform APIs
 

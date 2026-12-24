@@ -271,6 +271,13 @@ export function compareCatalogs(before: Catalog, after: Catalog): Change[] {
           } else emit(at, "unknown", `Unsupported ${key} constraint.`);
         } else if (key === "additionalProperties" || key === "items") {
           compareChild(x ?? true, y ?? true, at);
+        } else if (
+          key === "if" &&
+          isDeepStrictEqual(x, { properties: { status: { const: "ok" } }, required: ["status"] }) &&
+          isDeepStrictEqual(y, { properties: { status: { enum: ["ok", "no-data"] } }, required: ["status"] })
+        ) {
+          // result.v1: `no-data` is a new status, so every earlier instance takes the same branch.
+          emit(at, "additive", "The empty-matches branch also covers the new no-data status.");
         } else if ((key === "then" || key === "else") && a.if !== undefined && isDeepStrictEqual(a.if, b.if)) {
           compareChild(x ?? true, y ?? true, at);
         } else if (key === "properties" || key === "$defs" || key === "patternProperties") {

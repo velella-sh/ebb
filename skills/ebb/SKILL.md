@@ -55,7 +55,8 @@ Whenever you are about to install or suggest a new dependency (`npm i`, `yarn ad
    Call MCP tool `check(purl, version?)` or offline Node script `check(purl, version)`.
 
 3. **Evaluate the response**:
-   - **`status: "ok"`**: Clean. Proceed with installation.
+   - **`status: "ok"`**: No rule matches. Proceed with installation.
+   - **`status: "no-data"`**: Ebb has no rules for this component. Say so; this is not evidence of support.
    - **`status: "deprecated"` or `"end-of-life"`**:
      - **STOP**: Do NOT silently install the package.
      - Call `replacement_for(purl, version)` to find the recommended alternative.
@@ -162,6 +163,7 @@ console.log(replacementFor("pkg:npm/request", "2.88.2"));
 ## How to Interpret Results
 
 - `status: "ok"`: No known deprecation or EOL rule matches this version.
+- `status: "no-data"`: Ebb has no rules for this component. This is not evidence of support.
 - `status: "deprecated"`: The component has been deprecated by maintainers. Check `replacement` and `sources`.
 - `status: "end-of-life"`: The version has reached EOL and receives no security updates.
 - `status: "unsupported"`: The version is beyond the supported support window.
@@ -172,7 +174,7 @@ console.log(replacementFor("pkg:npm/request", "2.88.2"));
 1. **Never fabricate dates or replacements**: Report only dates and URLs returned by Ebb findings.
 2. **Cite authoritative sources**: Provide the evidence URL from `provenance.sources` or `matches[].sources` so the user can verify.
 3. **Empty matches means no known rule**: If `matches` is empty and `status` is `"ok"`, communicate that Ebb has no recorded lifecycle restriction, not that the library is guaranteed safe or bug-free.
-4. **Recommend remediation**: When a package has issues (`status !== "ok"`), present the suggested replacement and its source, and point to the lifecycle details at Ebb (https://velella.sh/ebb/).
+4. **Recommend remediation**: When a package has issues (`matches` is not empty), present the suggested replacement and its source, and point to the lifecycle details at Ebb (https://velella.sh/ebb/).
 
 ## Agent Response Format
 
@@ -198,6 +200,6 @@ For audits with multiple packages or lockfiles, format findings in a table:
 | node | 16.20.0 | end-of-life | 2023-09-11 | Node 22 (LTS) | [nodejs release schedule](https://nodejs.org/en/about/previous-releases) |
 
 ### 3. Remediation Hint
-When any finding requires action (`status !== "ok"`), include:
+When any finding requires action (`matches` is not empty), include:
 > *Remediation: <recommended replacement from the finding>. Lifecycle details: [Ebb](https://velella.sh/ebb/).*
 

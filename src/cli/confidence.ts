@@ -9,7 +9,8 @@ const CONFIDENCE_RANKS: Record<string, number> = {
 };
 
 export function filterResultByMinConfidence(result: CheckResult, minConfidence?: string): CheckResult {
-  if (!minConfidence) return result;
+  // Nothing to filter: keep `no-data` instead of turning it into `ok`.
+  if (!minConfidence || result.matches.length === 0) return result;
   const minRank = CONFIDENCE_RANKS[minConfidence.toLowerCase()] ?? 1;
   const filteredMatches = result.matches.filter((m) => (CONFIDENCE_RANKS[m.confidence ?? "likely"] ?? 1) >= minRank);
   if (filteredMatches.length === 0) {
@@ -35,6 +36,7 @@ export function filterCheckAllByMinConfidence(outcome: CheckAllResult, minConfid
     "end-of-life": 0,
     removed: 0,
     scheduled: 0,
+    "no-data": 0,
   };
   const byEvent: Record<string, number> = {
     deprecated: 0,

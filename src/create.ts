@@ -307,7 +307,7 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
       schemaVersion: RESULT_SCHEMA_VERSION,
       ...checkUnmaintained(evidence, matching, effectiveAsOf),
       ...checkRuntimeSupport(runtime, effectiveAsOf),
-      status: statusFromMatches(matches),
+      status: candidates.length === 0 ? "no-data" : statusFromMatches(matches),
       matches,
       version,
       ...(effectiveAsOf !== undefined ? { asOf: effectiveAsOf } : {}),

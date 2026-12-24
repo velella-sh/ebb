@@ -3,7 +3,6 @@ import { asOf, check } from "../../index.js";
 import { formatCheckResult, toolError, withLifecycleFields } from "../format.js";
 import type { McpTool, McpToolResult } from "../types.js";
 import { isIsoDate } from "../../registry.js";
-import { resolveCandidateRules } from "../../check-core.js";
 import { purlToEcosystems } from "../../data/load.js";
 import { loadDataFileSync } from "../../data-source.js";
 
@@ -130,44 +129,23 @@ export const checkTool: McpTool = {
       const rawResult = asOfArg ? asOf(asOfArg).check(purl, version) : check(purl, version);
       const result = formatCheckResult(rawResult);
 
-      let isUnknown = false;
-      let ecoInfo = { ecosystem: "unknown", count: 0 };
-      if (rawResult.matches.length === 0) {
-        try {
-          const candidates = resolveCandidateRules(purl);
-          if (candidates.length === 0) {
-            isUnknown = true;
-            ecoInfo = getEcosystemRuleCount(purl);
-          }
-        } catch {
-          // Keep standard result
-        }
-      }
-
-      if (isUnknown) {
+      if (rawResult.status === "no-data") {
+        const ecoInfo = getEcosystemRuleCount(purl);
         const unknownMessage = `Ebb has no rule for this component (${purl}). This is not proof of support. Ebb knows ${ecoInfo.count} rules for the ${ecoInfo.ecosystem} ecosystem.`;
-        const structured = {
-          ...result,
-          status: "unknown",
-          message: unknownMessage,
-          ecosystem: ecoInfo.ecosystem,
-          ecosystemRules: ecoInfo.count,
-        };
-        const textPayload = {
+        const payload = {
           ...result,
           message: unknownMessage,
           ecosystem: ecoInfo.ecosystem,
           ecosystemRules: ecoInfo.count,
         };
-
         return {
           content: [
             {
               type: "text",
-              text: JSON.stringify(textPayload, null, 2),
+              text: JSON.stringify(payload, null, 2),
             },
           ],
-          structuredContent: withLifecycleFields(structured),
+          structuredContent: withLifecycleFields(payload),
           isError: false,
         };
       }

@@ -1,6 +1,5 @@
 import type { CheckResult, CheckMatch } from "../../check.js";
 import type { CheckAllResult, CheckAllItem } from "../../check-all.js";
-import { isCpeInput } from "../../cpe.js";
 import type { Forecast } from "../../forecast.js";
 import type { RegistryV2Rule } from "../../registry.js";
 import type { RecentResult } from "../../recent.js";
@@ -27,10 +26,10 @@ export function formatCheckText(
   const c = options?.colors ?? createColors(false);
   const lines: string[] = [];
 
-  if (result.status === "ok") {
+  if (result.status === "ok" || result.status === "no-data") {
     lines.push(
-      result.coverage === "none" && isCpeInput(purl)
-        ? `${purl}@${version}: no-data`
+      result.status === "no-data"
+        ? `${c.yellow("?")} ${purl}@${version}: no-data\n  Ebb has no lifecycle data for this component. This is not evidence of support.`
         : `${c.green("✓")} ${purl}@${version} is ok`,
     );
     if (options?.dataStatus) {
@@ -125,6 +124,8 @@ export function formatCheckAllText(
 
       if (checkRes.status === "ok") {
         lines.push(`${c.green("✓")} ${label}: ok`);
+      } else if (checkRes.status === "no-data") {
+        lines.push(`${c.yellow("?")} ${label}: no-data`);
       } else {
         const icon = checkRes.status === "scheduled" ? c.yellow("⚠") : c.red("✖");
         const ruleIds = checkRes.matches.map((m: CheckMatch) => m.ruleId).join(", ");
@@ -168,6 +169,9 @@ export function formatCheckAllText(
 
   lines.push(`\nSummary (${outcome.summary.total} total):`);
   lines.push(`  ok:          ${outcome.summary.byStatus.ok}`);
+  if (outcome.summary.byStatus["no-data"] > 0) {
+    lines.push(`  no-data:     ${outcome.summary.byStatus["no-data"]}`);
+  }
   if (outcome.summary.byStatus.deprecated > 0) {
     lines.push(`  deprecated:  ${outcome.summary.byStatus.deprecated}`);
   }

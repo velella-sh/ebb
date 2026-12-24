@@ -110,9 +110,9 @@ test("offing contract: ecosystem subpaths support modular loading with createEbb
   const pyRes = scoped.check("pkg:pypi/pep8", "1.7.1");
   assert.equal(pyRes.status, "deprecated");
 
-  // Cargo package not loaded in this scoped instance => returns ok
+  // Cargo package not loaded in this scoped instance => no-data
   const cargoRes = scoped.check("pkg:cargo/failure", "0.1.8");
-  assert.equal(cargoRes.status, "ok");
+  assert.equal(cargoRes.status, "no-data");
   assert.equal(cargoRes.matches.length, 0);
 });
 

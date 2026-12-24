@@ -54,7 +54,7 @@
             "required": ["status", "matches"],
             "additionalProperties": false,
             "properties": {
-              "status": { "enum": ["ok", "deprecated", "removed", "end-of-life", "unsupported", "scheduled"] },
+              "status": { "enum": ["ok", "deprecated", "removed", "end-of-life", "unsupported", "scheduled", "no-data"] },
               "coverage": { "const": "none" },
               "matches": {
                 "type": "array",

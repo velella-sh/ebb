@@ -34,10 +34,10 @@ test("fromLookupProduct equals check and passes result.v1 schema on every case i
       try {
         old = await lookupProduct(item.purl, item.version);
       } catch (error) {
-        // Unknown products throw LookupError in lookupProduct whereas check returns ok with empty matches.
+        // Unknown products throw LookupError in lookupProduct whereas check returns no-data with empty matches.
         if (error instanceof LookupError && /Unknown product/.test(error.message)) {
           const direct = check(item.purl, item.version);
-          assert.equal(direct.status, "ok", `${label}: unknown product must be ok in check`);
+          assert.equal(direct.status, "no-data", `${label}: unknown product must be no-data in check`);
           assert.deepEqual(direct.matches, []);
           continue;
         }
