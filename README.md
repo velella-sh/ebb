@@ -171,10 +171,6 @@ The legacy keys `pkg:generic/nodejs` and `pkg:generic/python` still work. Start 
 
 Agents often suggest packages and runtimes that are already dead. Ebb lets them check first.
 
-[![ebb MCP server](https://glama.ai/mcp/servers/velella-sh/ebb/badges/score.svg)](https://glama.ai/mcp/servers/velella-sh/ebb)
-
-Browse the tools and check the quality score on the [Glama listing](https://glama.ai/mcp/servers/velella-sh/ebb).
-
 ```bash
 claude mcp add ebb -- npx -y @velella/ebb mcp
 ```
