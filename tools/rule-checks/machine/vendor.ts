@@ -157,6 +157,34 @@ const alpinePolicy = "https://alpinelinux.org/releases/";
 const redisPolicy = "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/";
 const phpPolicy = "https://www.php.net/supported-versions.php";
 const phpRetired = "https://www.php.net/eol.php";
+const pythonVersions = "https://devguide.python.org/versions/";
+const cpython = "pkg:github/python/cpython";
+
+const lastDayOfMonth = (month: string) =>
+  new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 0)).toISOString().slice(0, 10);
+
+// The devguide lists a released line with an exact first release day and an end-of-life month.
+function supportedPythonLine(
+  rule: RegistryV2Rule,
+  range: string,
+  today: string,
+  captures: ReadonlyMap<string, Capture>,
+) {
+  const [, line, minor, next] = /^vers:pypi\/>=(3\.(\d+))\|<3\.(\d+)$/u.exec(range) ?? [];
+  const page = citedCapture(rule, pythonVersions, captures, true);
+  if (!page || !line || Number(next) !== Number(minor) + 1) return false;
+  const cell = (header: string) => exactTableCell(page.body, rule.id, "Branch", header, line)?.dates;
+  const released = cell("First release");
+  const end = cell("End of life");
+  return (
+    released?.length === 1 &&
+    released[0]!.precision === "day" &&
+    released[0]!.iso <= today &&
+    end?.length === 1 &&
+    end[0]!.precision === "month" &&
+    lastDayOfMonth(end[0]!.iso) >= today
+  );
+}
 
 function citedCapture(rule: RegistryV2Rule, url: string, captures: ReadonlyMap<string, Capture>, historical = false) {
   const citation = rule.sources.find((source) => source.url === url);
@@ -442,6 +470,7 @@ export function documentedVendorSuccessor(
   today: string,
   captures: ReadonlyMap<string, Capture>,
 ) {
+  if (rule.purl === cpython && purl === cpython && range) return supportedPythonLine(rule, range, today, captures);
   if (webApiClaim(rule, captures))
     return rule.replacements?.some((target) => target.purl === purl && target.vers === range) ?? false;
   if (extensionClaim(rule, captures))
@@ -657,7 +686,15 @@ export function vendorClaim(
         const deadline = match.target.releaseLine
           ? rule.releaseLineDeadlines?.[match.target.releaseLine]
           : rule.deadline;
-        const date = isIsoDate(deadline) && match.dates?.length === 1 && match.dates[0]?.iso === deadline;
+        const written = match.dates?.length === 1 ? match.dates[0]! : undefined;
+        // A vendor month supports only the last day of the month the rule itself records.
+        const date =
+          isIsoDate(deadline) &&
+          (written?.iso === deadline ||
+            (!match.target.releaseLine &&
+              written?.precision === "month" &&
+              written.iso === rule.endOfLifeMonth &&
+              deadline === lastDayOfMonth(written.iso)));
         found.push({
           target: match.target,
           block,

@@ -448,3 +448,42 @@ test("only Rails may write end-of-life with hyphens", () => {
   assert.equal(claimFor("pkg:gem/rails").date, true);
   assert.ok(claimFor("pkg:gem/other").reason);
 });
+
+test("a vendor month supports only its last day, and a Python successor must be a released, supported line", () => {
+  const url = "https://devguide.python.org/versions/";
+  const body =
+    "<table><tr><th>Branch</th><th>First release</th><th>End of life</th></tr>" +
+    "<tr><td>3.12</td><td>2023-10-02</td><td>2028-10</td></tr></table>";
+  const rule = {
+    id: "python.runtime.eol-3.11",
+    purl: "pkg:github/python/cpython",
+    vers: "vers:pypi/>=3.11|<3.12",
+    event: "scheduled-end-of-life",
+    provenance: {},
+    sources: [{ url }],
+  } as unknown as RegistryV2Rule;
+  const captures = new Map([[url, { url, body, sha256: "", at: "2026-12-24" }]]);
+  const next = (range: string, today: string) => documentedVendorSuccessor(rule, rule.purl, range, today, captures);
+  assert.equal(next("vers:pypi/>=3.12|<3.13", "2026-12-24"), true);
+  assert.equal(next("vers:pypi/>=3.12|<3.13", "2028-11-01"), false);
+  assert.equal(next("vers:pypi/>=3.12|<3.13", "2023-10-01"), false);
+  assert.equal(next("vers:pypi/>=3.13|<3.14", "2026-12-24"), false);
+  assert.equal(next("vers:pypi/>=3.12|<3.14", "2026-12-24"), false);
+
+  const dated = { ...rule, id: "x", vers: "vers:pypi/>=3.12|<3.13", endOfLifeMonth: "2028-10" };
+  const locators = {
+    [url]: [
+      {
+        kind: "html-table" as const,
+        lineHeader: "Branch",
+        dateHeader: "End of life",
+        targets: [{ ruleId: "x", line: "3.12" }],
+      },
+    ],
+  };
+  const date = (deadline: string, endOfLifeMonth?: string) =>
+    vendorClaim({ ...dated, deadline, endOfLifeMonth } as RegistryV2Rule, locators, captures).date;
+  assert.equal(date("2028-10-31", "2028-10"), true);
+  assert.equal(date("2028-10-30", "2028-10"), false);
+  assert.equal(date("2028-10-31"), false);
+});
