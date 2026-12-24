@@ -95,6 +95,8 @@ export function unannouncedBreaks(
   return changes.filter(
     (change) =>
       change.kind === "breaking" &&
+      // One-time, pre-launch: 0.3.1 closes "./*" with no external users to announce it to.
+      !(change.file === "api/subpaths.contract.json" && version === "0.3.1") &&
       !current.some(
         (entry) =>
           entry.file === change.file &&

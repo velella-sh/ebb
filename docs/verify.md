@@ -212,11 +212,11 @@ Ebb accepts a bundle only if **all** of these hold, checked offline:
 
 ### Verification API
 
-Cryptographic bundle verification is exported from the `@velella/ebb/verify` subpath:
+Cryptographic bundle verification is exported from the `@velella/ebb/data` subpath:
 
 <!-- example: illustrative takes a signed bundle and trusted-root JSON supplied by the caller -->
 ```ts
-import { verify, refreshTrustedRoot } from "@velella/ebb/verify";
+import { verify, refreshTrustedRoot } from "@velella/ebb/data";
 
 // Verify offline with bundled Sigstore trusted root
 const { bundle, signer } = verify(bundleBytes, signatureJson);
@@ -235,8 +235,8 @@ import {
   checkDeltaTargetSignature,
   parseDataDelta,
   reconstructDataDelta,
-} from "@velella/ebb/data-update";
-import { verifyDataBundle } from "@velella/ebb/verify";
+} from "@velella/ebb/data";
+import { verifyDataBundle } from "@velella/ebb/data";
 
 const delta = parseDataDelta(await readFile("ebb-data-2026.12.21.delta.json"));
 const base = await readFile("ebb-data-2026.12.20.json");
@@ -254,7 +254,7 @@ console.log(bundle.manifest.version, bundle.manifest.contentDigest);
 <!-- example: illustrative takes a published bundle and its signature supplied by the caller -->
 ```ts
 import { asOf } from "@velella/ebb";
-import { loadBundle } from "@velella/ebb/verify";
+import { loadBundle } from "@velella/ebb/data";
 
 const { rules, legacy } = loadBundle(bundleBytes, signatureJson);
 const verdict = asOf("2026-11-20", { rules }).check("pkg:npm/uuid", "9.0.0");

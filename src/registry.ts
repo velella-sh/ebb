@@ -1008,7 +1008,6 @@ export function clearRegistryCache(): void {
 /**
  * Validates a v2 registry and throws one error that lists every problem found.
  * Reuses previously validated results across repeated calls for the same object or string.
- * @deprecated Import from `@velella/ebb` instead; subpath imports will be removed in 1.0.
  */
 export function validateRegistryV2(value: unknown): RegistryV2 {
   if (typeof value === "string") {

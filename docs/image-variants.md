@@ -11,7 +11,7 @@ For `FROM node:22`, the bundled snapshot maps the tag to Debian 12 (Bookworm). T
 
 ```js
 import { check } from "@velella/ebb";
-import { baseImageOf } from "@velella/ebb/image-variants";
+import { baseImageOf } from "@velella/ebb/compat";
 const base = baseImageOf("pkg:docker/library/node", "22");
 if (base.status === "known") {
   const { matches } = check(base.purl, base.version);
@@ -26,7 +26,7 @@ Use `codename("ubuntu", "noble")` for Ubuntu 24.04 and `codenamesOf("nodejs-lts"
 Use `nextCodename("debian", "bookworm")` to find the release that follows a base distribution codename. A known result carries the successor's `codename`, `version`, `releasedAt` (the UTC day of its initial release) and the vendor `source` with its `accessedAt` day:
 
 ```js
-import { nextCodename } from "@velella/ebb/image-variants";
+import { nextCodename } from "@velella/ebb/compat";
 const next = nextCodename("debian", "bookworm");
 if (next.status === "known") console.log(next.codename, next.version, next.releasedAt); // trixie 13 2025-08-09
 ```

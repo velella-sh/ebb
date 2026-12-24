@@ -11,8 +11,8 @@ Ebb provides two synchronous, offline helpers on top of its active-data index:
 - [`replacementFor(purl, version)`](https://github.com/velella-sh/ebb/blob/main/src/replacement.ts) evaluates `purl` at `version` through [`check`](https://github.com/velella-sh/ebb/blob/main/src/check.ts) and returns the highest-precedence suggested replacement, returning a normalised PURL when a rule names a package replacement.
 
 ```ts
-import { rulesFor } from "@velella/ebb/rules-for";
-import { replacementFor } from "@velella/ebb/replacement";
+import { rulesFor } from "@velella/ebb";
+import { replacementFor } from "@velella/ebb";
 ```
 
 > [!TIP]
@@ -27,7 +27,7 @@ By design, neither function reads arbitrary project files or accesses the networ
 The example below looks up `pkg:npm/@angular/core` (whose rules are stored newest-first in `registry/npm.json`) and also filters to `"end-of-support"`:
 
 ```ts
-import { rulesFor } from "@velella/ebb/rules-for";
+import { rulesFor } from "@velella/ebb";
 
 const all = rulesFor("pkg:npm/@angular/core");
 const unsupported = rulesFor("pkg:npm/@angular/core", { event: "end-of-support" });
@@ -92,7 +92,7 @@ Output:
 - When no rule matches, or when the matching rules omit a replacement, it returns `null` (never `""`) without throwing.
 
 ```ts
-import { replacementFor } from "@velella/ebb/replacement";
+import { replacementFor } from "@velella/ebb";
 
 console.log(
   JSON.stringify(
@@ -127,12 +127,12 @@ Output:
 
 | Symbol | Module | Role |
 | --- | --- | --- |
-| `rulesFor(purl, options?)` | `@velella/ebb/rules-for` | Returns `Rule[]` sorted oldest-first by range start, then by `rule.id`, optionally filtered by `options.event`. |
-| `replacementFor(purl, version)` | `@velella/ebb/replacement` | Returns the normalised replacement PURL or guidance string for the highest-precedence match, or `null`. |
-| `Rule` | `@velella/ebb/rules-for` | Alias of `RegistryV2Rule`. |
-| `RuleEvent` | `@velella/ebb/rules-for` | Allowed `{ event }` values: `"deprecated"`, `"end-of-support"`, `"end-of-life"`, `"removed"`, `"scheduled-end-of-life"`, `"end-of-active-support"`, `"end-of-extended-support"`. |
-| `RulesForOptions` | `@velella/ebb/rules-for` | `{ event?: RuleEvent }` |
-| `RulesForError` | `@velella/ebb/rules-for` | Thrown when `options.event` is not a valid lifecycle event. |
+| `rulesFor(purl, options?)` | `@velella/ebb` | Returns `Rule[]` sorted oldest-first by range start, then by `rule.id`, optionally filtered by `options.event`. |
+| `replacementFor(purl, version)` | `@velella/ebb` | Returns the normalised replacement PURL or guidance string for the highest-precedence match, or `null`. |
+| `Rule` | `@velella/ebb` | Alias of `RegistryV2Rule`. |
+| `RuleEvent` | `@velella/ebb` | Allowed `{ event }` values: `"deprecated"`, `"end-of-support"`, `"end-of-life"`, `"removed"`, `"scheduled-end-of-life"`, `"end-of-active-support"`, `"end-of-extended-support"`. |
+| `RulesForOptions` | `@velella/ebb` | `{ event?: RuleEvent }` |
+| `RulesForError` | `@velella/ebb/errors` | Thrown when `options.event` is not a valid lifecycle event. |
 
 ### Error behavior
 

@@ -2,27 +2,13 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, relative, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { buildDataBundle, serializeDataBundle } from "../../src/data-bundle.js";
 import { cliGoldens } from "../../tools/testing/refresh-cli-golden.js";
 import { packageTarball } from "../package-tarball.js";
 
 const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
-
-async function collectJsModules(rootDir: string, currentDir = rootDir): Promise<string[]> {
-  const entries = await readdir(currentDir, { withFileTypes: true });
-  const modules: string[] = [];
-  for (const entry of entries) {
-    const fullPath = join(currentDir, entry.name);
-    if (entry.isDirectory()) {
-      modules.push(...(await collectJsModules(rootDir, fullPath)));
-    } else if (entry.isFile() && entry.name.endsWith(".js")) {
-      modules.push(relative(rootDir, fullPath).replaceAll("\\", "/").slice(0, -".js".length));
-    }
-  }
-  return modules.sort();
-}
 
 test("every exported entry point installs and loads cleanly from a packed tarball", async () => {
   const repoRoot = resolve(".");
@@ -63,15 +49,6 @@ test("every exported entry point installs and loads cleanly from a packed tarbal
     const registryPaths = (await readdir(registryDir)).filter((name) => name.endsWith(".json"));
     registryPaths.push(...(await readdir(join(registryDir, "tables"))).map((name) => `tables/${name}`));
     assert.ok(registryPaths.includes("github-actions-shas.json"), "the tarball ships the GitHub Actions SHA map");
-    const privatePrefixes = Object.entries(exports)
-      .filter(([name, value]) => name.endsWith("*") && value === null)
-      .map(([name]) => name.slice(0, -1));
-    const subpaths = (await collectJsModules(installedDistSrc)).filter((name) => {
-      const path = `./${name}`;
-      // Explicit exports are exercised separately below. The catch-all applies to the remaining public files.
-      return !Object.hasOwn(exports, path) && !privatePrefixes.some((prefix) => path.startsWith(prefix));
-    });
-    assert.ok(subpaths.length >= 40, `expected >= 40 dist/src subpaths in tarball, found ${subpaths.length}`);
 
     const verifyScript = join(appDir, "verify.mjs");
     const imageVectors = JSON.parse(await readFile(join(repoRoot, "conformance/vectors/image-variants.json"), "utf8"));
@@ -284,7 +261,7 @@ const compat = await import("@velella/ebb/compat");
 assert.equal(compat.firstSupporting("pkg:pypi/django", "pkg:generic/python", "3.13").version, "2.0a1");
 assert.equal(compat.supports("pkg:npm/next", "12.0.0", "pkg:generic/nodejs", "16.20.0").row.kind, "declared");
 
-const { updateData } = await import("@velella/ebb/data-update");
+const { updateData } = await import("@velella/ebb/data");
 const update = await updateData({
   from: "snapshot.json",
   cacheDirectory: "snapshot-cache",
@@ -294,7 +271,7 @@ assert.equal(update.status, "updated");
 assert.ok(update.rules.npm.after > 0);
 assert.ok(!Object.hasOwn(update.rules, "github-actions-shas"));
 
-const images = await import("@velella/ebb/image-variants");
+const images = await import("@velella/ebb/compat");
 assert.equal(images.baseImageOf("pkg:docker/library/node", "22").purl, "pkg:generic/debian");
 const nextBase = images.nextCodename("debian", "bookworm");
 assert.equal(nextBase.status, "known");
@@ -306,7 +283,7 @@ for (const { family, name, version } of ${JSON.stringify(imageVectors.codenames)
   assert.equal(images.codename(family, name)?.version ?? null, version, name);
 }
 
-const releases = await import("@velella/ebb/release-metadata");
+const releases = await import("@velella/ebb/compat");
 for (const { purl, version, asOf, expected } of ${JSON.stringify(releaseVectors.cases)}) {
   const actual = releases.releaseMetadata(purl, version, { asOf });
   if (!expected) {
@@ -348,28 +325,17 @@ for (const [path, target] of ${JSON.stringify(explicitSubpaths)}) {
   const options = typeof target === "string" && target.endsWith(".json") ? { with: { type: "json" } } : undefined;
   assert.equal(typeof await import(\`@velella/ebb/\${path.slice(2)}\`, options), "object", path);
 }
-const subpaths = JSON.parse(process.env.EBB_SUBPATHS);
-for (const subpath of subpaths) {
-  const mod = await import(\`@velella/ebb/\${subpath}\`);
-  assert.equal(typeof mod, "object", \`expected object module for \${subpath}\`);
-  assert.notEqual(mod, null, \`expected non-null module for \${subpath}\`);
-  if (subpath.startsWith("data/ecosystems/")) {
-    const alias = subpath.replace("data/ecosystems/", "data/");
-    assert.equal(await import(\`@velella/ebb/\${alias}\`), mod, alias);
-  }
+for (const path of ["check", "vers", "data-source", "data/npm", "entry/purl", "dist/src/check.js"]) {
+  await assert.rejects(() => import("@velella/ebb/" + path), { code: "ERR_PACKAGE_PATH_NOT_EXPORTED" }, path);
 }
-console.log(JSON.stringify({ verifiedSubpaths: subpaths.length }));
 `,
       "utf8",
     );
 
-    const verifyStdout = execFileSync(process.execPath, [verifyScript], {
+    execFileSync(process.execPath, [verifyScript], {
       cwd: appDir,
-      encoding: "utf8",
-      env: { ...process.env, EBB_DATA_DIR: join(tempRoot, "data"), EBB_SUBPATHS: JSON.stringify(subpaths) },
+      env: { ...process.env, EBB_DATA_DIR: join(tempRoot, "data") },
     });
-    const parsed = JSON.parse(verifyStdout) as { verifiedSubpaths: number };
-    assert.equal(parsed.verifiedSubpaths, subpaths.length);
     cliGoldens(join(installedDistSrc, "bin.js"));
   } finally {
     await rm(tempRoot, { recursive: true, force: true });
