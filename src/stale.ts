@@ -27,8 +27,6 @@ export const DEFAULT_STALE_SOON_DAYS = 30;
 /** Marker embedded in the weekly GitHub issue so the workflow updates one issue, not many. */
 export const STALE_ISSUE_MARKER = "<!-- ebb-stale-rules -->";
 
-export const STALE_ISSUE_LABELS = ["good first issue", "type: task", "area: data", "lane: free-agent"] as const;
-
 const MS_PER_DAY = 86_400_000;
 
 /** Filters and age thresholds for reviewing evidence freshness. */
@@ -172,10 +170,6 @@ export function parseDaySpan(value: string | number, label: string, asOf?: strin
       throw new EbbError("invalid-date", `Unsupported time unit in ${label} "${value}".`);
   }
 }
-
-/** Alias used by some callers/tests. */
-export const parseDurationDays = (value: string | number, label: string, asOf?: string): number =>
-  parseDaySpan(value, label, asOf).days;
 
 function utcToday(clock: () => Date): string {
   return clock().toISOString().slice(0, 10);
@@ -381,11 +375,6 @@ export function stale(options: StaleOptions = {}): StaleResult {
 /** Title for the single weekly maintainer issue. */
 export function formatStaleIssueTitle(result: StaleResult): string {
   return `Stale lifecycle rules as of ${result.asOf}`;
-}
-
-/** Convenience title when only the day is known. */
-export function staleIssueTitle(asOf: string): string {
-  return `Stale lifecycle rules as of ${asOf}`;
 }
 
 /** Plain-text summary for CLI and logs. */

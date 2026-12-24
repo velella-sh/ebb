@@ -1,7 +1,7 @@
 import { upcoming } from "../../index.js";
 import type { McpResource, McpResourceResult } from "../types.js";
 
-export interface UpcomingEvent {
+interface UpcomingEvent {
   ruleId: string;
   purl: string;
   event: string;

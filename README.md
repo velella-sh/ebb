@@ -218,10 +218,14 @@ Also available without installing anything: the [static JSON API](docs/static-ap
 - **Evidence, not opinion.** Every rule cites a vendor announcement, release schedule or registry flag, never a blog post. See [writing a rule](docs/RULES.md).
 - **Standard identifiers.** [Package URLs](https://github.com/package-url/purl-spec) and [VERS](docs/vers.md) ranges, passing the official test suites.
 - **Verifiable releases.** Data bundles are signed with Sigstore Cosign and verified offline. See [Verify this release](docs/verify.md).
-- **Measured in public.** Precision is the share of sampled rules that were independently confirmed; unverified rules count against it. See the [method and results](docs/accuracy.md) and the [comparison with other databases](docs/compare.md).
+- **Measured in public.** A weekly audit reports how many sampled rules could be checked and how many of those were right. See the [method and results](docs/accuracy.md) and the [comparison with other databases](docs/compare.md).
+
+<!-- precision:start -->
+Audit 2026-12-21: [coverage](docs/accuracy.md#coverage) 25.0% (498/1990) of sampled rules could be checked · [correctness](docs/accuracy.md#correctness) 92.0% (458/498) of checked rules were right.
+<!-- precision:end -->
 
 <!-- numbers:start -->
-Data 2026.12.19 · 3064 rules · 28 registries · 2052 components · 34.0% sampled precision · 89.0% date agreement · 1.1 MiB packed
+Data 2026.12.19 · 3064 rules · 28 registries · 2052 components · 89.0% date agreement · 1.1 MiB packed
 <!-- numbers:end -->
 
 ## An open format

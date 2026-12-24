@@ -11,23 +11,52 @@ import { verifyVendor } from "./verify-vendor.js";
 import { verifyFramework } from "./verify-frameworks.js";
 import { verifyModels } from "./verify-models.js";
 
+/** checked = confirmed + disagreed. Reads only fields that every recorded audit has. */
+export function checkCounts(groups: { size: number; disagreements: string[]; unverified: string[] }[]) {
+  let sampled = 0,
+    confirmed = 0,
+    disagreed = 0;
+  for (const g of groups) {
+    sampled += g.size;
+    confirmed += g.size - g.disagreements.length - g.unverified.length;
+    disagreed += g.disagreements.length;
+  }
+  const checked = confirmed + disagreed;
+  return {
+    sampled,
+    checked,
+    confirmed,
+    disagreed,
+    coverage: sampled ? checked / sampled : null,
+    correctness: checked ? confirmed / checked : null,
+  };
+}
 export function summarize(importer: string, population: number, results: Map<string, Verdict>) {
   const ids = [...results.keys()],
     size = ids.length;
   const matching = (value: Verdict) => ids.filter((id) => results.get(id) === value);
   const successes = matching("agree").length;
+  const disagreements = matching("disagree"),
+    unverified = matching("unverified");
   return {
+    ...checkCounts([{ size, disagreements, unverified }]),
     importer,
     population,
     ids,
     size,
     precision: size ? successes / size : 0,
     interval: size ? interval(successes, size) : [0, 1],
-    disagreements: matching("disagree"),
-    unverified: matching("unverified"),
+    disagreements,
+    unverified,
   };
 }
-export type Report = { baseline?: Report; date: string; seed: string; groups: ReturnType<typeof summarize>[] };
+export type Report = {
+  baseline?: Report;
+  date: string;
+  seed: string;
+  totals?: ReturnType<typeof checkCounts>;
+  groups: ReturnType<typeof summarize>[];
+};
 
 export interface EvidenceSampleCase {
   id: string;
@@ -165,6 +194,7 @@ async function run() {
       summarize(g.importer, g.population, new Map(g.rules.map((r) => [r.id, results.get(r.id)!]))),
     ),
   };
+  report.totals = checkCounts(report.groups);
   const file = recheck ? "recheck-0.2.7" : date;
   if (recheck) {
     const baseline: Report = JSON.parse(await readFile(dir + "/2026-12-19.json", "utf8"));

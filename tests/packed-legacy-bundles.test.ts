@@ -17,8 +17,8 @@ import assert from "node:assert/strict";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { asOf, check } from "@velella/ebb";
-import { loadBundle } from "@velella/ebb/verify";
-import { BUNDLE_FILE, SIGNATURE_FILE, cachedBundleDirectory, configureActiveData } from "@velella/ebb/data-source";
+import { loadBundle } from "@velella/ebb/data";
+import { BUNDLE_FILE, SIGNATURE_FILE, cachedBundleDirectory, configureActiveData } from "@velella/ebb/data";
 
 const [fixtures, cache] = process.argv.slice(2);
 const expected = JSON.parse(readFileSync(join(fixtures, "expected.json"), "utf8"));

@@ -16,7 +16,7 @@ test("packed buildDataBundle defaults to v2 and omits the registered retirements
     assert.equal(existsSync(join(pkg, "schemas", schema + ".v1.schema.json")), false);
   const consumer = `
     import assert from "node:assert/strict";
-    import * as api from "@velella/ebb/data-bundle";
+    import * as api from "@velella/ebb/data";
     assert.equal("DATA_BUNDLE_V1_SCHEMA_VERSION" in api,false);
     assert.deepEqual(api.SUPPORTED_BUNDLE_SCHEMA_VERSIONS,["ebb.data-bundle.v2"]);
     assert.equal(api.DATA_BUNDLE_SCHEMA_VERSION,api.DATA_BUNDLE_V2_SCHEMA_VERSION);

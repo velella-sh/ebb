@@ -209,7 +209,7 @@ describe("MCP packed tarball stdio", () => {
           [
             "--input-type=module",
             "-e",
-            'import { predictEol } from "@velella/ebb/predict"; console.log(JSON.stringify(predictEol(process.argv[1], process.argv[2])));',
+            'import { predictEol } from "@velella/ebb/forecast"; console.log(JSON.stringify(predictEol(process.argv[1], process.argv[2])));',
             go,
             version,
           ],

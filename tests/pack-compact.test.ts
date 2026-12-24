@@ -49,7 +49,7 @@ const expected = JSON.parse(readFileSync("expected.json", "utf8"));
 const hash = createHash("sha256");
 function add(value) { hash.update(JSON.stringify(value)).update("\\n"); }
 for (const name of Object.keys(expected)) {
-  const { data } = await import("@velella/ebb/data/" + name);
+  const { data } = await import("@velella/ebb/data/ecosystems/" + name);
   assert.deepEqual(data, expected[name], name);
   for (const { id, purl } of data.rules) {
     add(ebb.sourcesOf(id));

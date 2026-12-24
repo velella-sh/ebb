@@ -1,0 +1,109 @@
+{
+  "cases": [
+    {
+      "purl": "pkg:pypi/urllib3",
+      "version": "1.26.20",
+      "rules": [
+        "python.package.urllib3.end-of-support-1.26"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/urllib3",
+      "version": "2.0.7",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/urllib3",
+      "version": "2.8.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/requests",
+      "version": "2.34.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/click",
+      "version": "8.2.2",
+      "rules": [
+        "python.package.click.yanked-8-2-2"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/click",
+      "version": "8.2.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/pip",
+      "version": "20.0",
+      "rules": [
+        "python.package.pip.yanked-20-0"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pip",
+      "version": "20.3.2",
+      "rules": [
+        "python.package.pip.yanked-20-3-2"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pip",
+      "version": "21.2",
+      "rules": [
+        "python.package.pip.yanked-21-2"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pip",
+      "version": "21.3",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/requests",
+      "version": "2.32.0",
+      "rules": [
+        "python.package.requests.yanked-2-32-0"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/requests",
+      "version": "2.32.1",
+      "rules": [
+        "python.package.requests.yanked-2-32-1"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/requests",
+      "version": "2.32.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/urllib3",
+      "version": "1.25",
+      "rules": [
+        "python.package.urllib3.yanked-1-25"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/urllib3",
+      "version": "1.25.1",
+      "rules": [
+        "python.package.urllib3.yanked-1-25-1"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/urllib3",
+      "version": "2.0.0",
+      "rules": [
+        "python.package.urllib3.yanked-2-0-0"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/urllib3",
+      "version": "2.0.2",
+      "rules": []
+    }
+  ]
+}

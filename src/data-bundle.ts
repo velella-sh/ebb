@@ -141,7 +141,6 @@ async function readJson(root: string, path: string): Promise<Record<string, unkn
 
 /**
  * Builds the data bundle from `registry/`: every registry validated, every file digested, nothing time-dependent.
- * @deprecated Import from `@velella/ebb` instead; subpath imports will be removed in 1.0.
  */
 export async function buildDataBundle(options: BuildOptions): Promise<DataBundle> {
   if (options.format !== undefined && options.format !== "v2")

@@ -162,7 +162,6 @@ export function dataStatus(options?: DataStatusOptions | Date): DataStatus {
 
 /**
  * Which lifecycle data is active, and how old it is. Reads local files only.
- * @deprecated Import from `@velella/ebb` instead; subpath imports will be removed in 1.0.
  */
 export async function getDataStatus(now: Date = new Date()): Promise<DataStatus> {
   return dataStatus({ now });

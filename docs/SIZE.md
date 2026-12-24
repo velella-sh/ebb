@@ -11,7 +11,7 @@ The npm package has no runtime dependencies. Its byte limits grow with the numbe
 
 The largest registry-flag rule measured 94,376 bytes and the largest vendor-page rule measured 6,674 bytes. Individual rule limits are 100,000 and 8,000 bytes respectively. CI applies both the per-rule limits and the staged npm package limits.
 
-Consumers can import `@velella/ebb/data/<ecosystem>` to bundle a single ecosystem. See the [dated performance measurements](/benchmarks/) for application bundle sizes and timings.
+Consumers can import `@velella/ebb/data/ecosystems/<ecosystem>` to bundle a single ecosystem. See the [dated performance measurements](/benchmarks/) for application bundle sizes and timings.
 
 ## How Size Is Measured
 
@@ -27,7 +27,7 @@ The published [`@velella/ebb@0.2.2` tarball](https://registry.npmjs.org/@velella
 
 ## Registry format in 0.2.5
 
-Starting in 0.2.5, the ecosystem documents under `registry/*.json` in the npm package use a compact representation. For the full registry shape, import `data` or `rules` from `@velella/ebb/data/<ecosystem>`. The package root continues to return the same results. The repository registry files, static API, and signed data releases keep the full format.
+Starting in 0.2.5, the ecosystem documents under `registry/*.json` in the npm package use a compact representation. For the full registry shape, import `data` or `rules` from `@velella/ebb/data/ecosystems/<ecosystem>`. The package root continues to return the same results. The repository registry files, static API, and signed data releases keep the full format.
 
 `npm run size` measured the same staged package with the full and the compact format, using the registry that stores canonical PURLs:
 

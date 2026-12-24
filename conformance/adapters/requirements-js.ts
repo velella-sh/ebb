@@ -1,7 +1,7 @@
 import { createInterface } from "node:readline";
 import { type CompatibilityTable, createCompatibilityReader } from "@velella/ebb/compat";
 import { createEbb } from "@velella/ebb/create";
-import { baseImageOf } from "@velella/ebb/image-variants";
+import { baseImageOf } from "@velella/ebb/compat";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 
 interface Vector {

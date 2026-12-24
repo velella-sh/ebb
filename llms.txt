@@ -5,7 +5,7 @@
 Ebb provides an authoritative, zero-dependency registry and API for detecting deprecated, unsupported, and end-of-life software components across packages, runtimes, container base images, and GitHub Actions.
 
 <!-- numbers:start -->
-Data 2026.12.19 · 3064 rules · 28 registries · 2052 components · 34.0% sampled precision · 89.0% date agreement · 1.1 MiB packed
+Data 2026.12.19 · 3064 rules · 28 registries · 2052 components · 89.0% date agreement · 1.1 MiB packed
 <!-- numbers:end -->
 
 ## When to Use Ebb (Guidance for AI Agents)
@@ -22,7 +22,7 @@ The primary package entry point `@velella/ebb` exports:
 ```typescript
 import { check, checkAll, rulesFor, replacementFor } from "@velella/ebb";
 import { parsePurl } from "@velella/ebb/purl";
-import { bundledRules } from "@velella/ebb/bundled-rules";
+import { bundledRules } from "@velella/ebb/registry";
 ```
 
 ### 1. `check(purlOrName: string, version: string, asOf?: string): CheckResult`
@@ -77,9 +77,9 @@ console.log(parsed.name); // "core"
 ```
 
 ### 6. `bundledRules(): Promise<RegistryV2Rule[]>`
-Asynchronously retrieves all bundled rules from `@velella/ebb/bundled-rules`.
+Asynchronously retrieves all bundled rules from `@velella/ebb/registry`.
 ```typescript
-import { bundledRules } from "@velella/ebb/bundled-rules";
+import { bundledRules } from "@velella/ebb/registry";
 
 const all = await bundledRules();
 console.log(all.length >= 300); // true

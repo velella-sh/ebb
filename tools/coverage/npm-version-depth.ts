@@ -31,8 +31,12 @@ async function main(args: string[]): Promise<void> {
     readNpmVersionDepthSelection(NPM_VERSION_DEPTH_SELECTION_PATH),
     readNpmVersionDepthBaseline(NPM_VERSION_DEPTH_BASELINE_PATH),
     readNpmVersionDepthSnapshots(NPM_VERSION_DEPTH_SNAPSHOTS_PATH),
-    readFile("registry/npm.json", "utf8").then((text) => JSON.parse(text) as RegistryV2),
-    readFile("cases/npm.json", "utf8").then((text) => (JSON.parse(text) as { cases: NpmVersionDepthCase[] }).cases),
+    readFile("tests/importers/recordings/npm-version-depth/registry.json", "utf8").then(
+      (text) => JSON.parse(text) as RegistryV2,
+    ),
+    readFile("tests/importers/recordings/npm-version-depth/cases.json", "utf8").then(
+      (text) => (JSON.parse(text) as { cases: NpmVersionDepthCase[] }).cases,
+    ),
   ]);
   const recording = await readRecording(NPM_VERSION_DEPTH_RECORDING_PATH);
   const context = replayContext(recording);

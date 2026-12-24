@@ -1,7 +1,7 @@
 import { PurlError } from "../purl.js";
 import { type EolPrediction, predictEol } from "../predict.js";
 import { VersError } from "../vers.js";
-import { type JsonRecord, type SbomRelease, isRecord, profilePrefix } from "./model.js";
+import { type SbomRelease, isRecord, profilePrefix } from "./model.js";
 
 /** Name of the CycloneDX property and the `profile` member of the SPDX statements that carry a prediction. */
 export const predictionProfile = `${profilePrefix}prediction`;
@@ -77,5 +77,3 @@ export function predictionFromStatement(value: unknown): EolPrediction | undefin
     return undefined;
   }
 }
-
-export type { JsonRecord };

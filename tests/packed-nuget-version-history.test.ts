@@ -83,13 +83,7 @@ const cases = [
     "dotnet.package.xunit.deprecated",
   ),
   observe("xunit-3.0.0-neighbor-clear", "negative", check("pkg:nuget/xunit", "3.0.0"), "ok", null),
-  observe(
-    "mvc-1.0.0-rc2-final-observed-not-promoted",
-    "uncertain",
-    check("pkg:nuget/Microsoft.AspNetCore.Mvc", "1.0.0-rc2-final"),
-    "ok",
-    null,
-  ),
+  observe("synthetic-unpromoted", "uncertain", synthetic.check("pkg:nuget/Unpromoted", "1.0.0"), "ok", null),
   observe(
     "synthetic-1.0.0-alternate-a",
     "positive",

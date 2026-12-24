@@ -138,7 +138,7 @@ fields. `check()` returns the runtime's lifecycle verdict.
 ```js
 import assert from "node:assert/strict";
 import { check, rulesFor } from "@velella/ebb";
-import { versContains } from "@velella/ebb/vers";
+import { versContains } from "@velella/ebb/purl";
 
 for (const [purl, target, ruleId] of [
   ["pkg:generic/java", "17.0.0", "java.api.nashorn.removed"],
