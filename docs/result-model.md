@@ -136,7 +136,7 @@ Unknown component (`check("pkg:npm/this-package-is-not-in-ebb", "1.2.3")`) is `s
 
 Without a version, `check()` also returns `"version-dependent"` when a version is needed to decide. That status belongs to the `VersionlessCheckResult` library response, not to the JSON result.
 
-**Announcement.** Release 0.2.4 added `coverage` and announced that a component with no rules would return `status: "no-data"`. It now does: code that treats `status !== "ok"` as a finding must also exclude `"no-data"`. The CLI [exits 0](/decisions/0013-no-data-exit-code/) for it.
+**Announcement.** Release 0.2.4 added `coverage` and announced that a component with no rules would return `status: "no-data"`. It now does: code that treats `status !== "ok"` as a finding must also exclude `"no-data"`. The CLI [exits 0](https://github.com/velella-sh/ebb/blob/main/records/decisions/0013-no-data-exit-code.md) for it.
 
 ## Field reference: `CheckResult`
 

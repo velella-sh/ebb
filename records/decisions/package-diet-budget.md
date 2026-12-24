@@ -1,10 +1,3 @@
----
-title: npm package size budgets
-description: The measured npm package footprint and its packed and unpacked budgets.
-layout: doc
-permalink: /decisions/package-diet-budget/
----
-
 # npm package size budgets
 
 | Artifact | Packed bytes | Unpacked bytes | Files |
@@ -18,7 +11,7 @@ Ebb ships one physical copy of the 26 ecosystem registries. Small JavaScript mod
 
 The alternative generated the package's JSON from the existing ecosystem modules during staging. It needs to reproduce every registry document and replace the old modules with JSON imports to keep one physical copy. The chosen design keeps the repository registry as the source for both subpaths and removes the duplicated generated rule text from the source tree.
 
-Staging minifies eligible registry files without changing their JSON values. The npm prediction table also ships in the signed dataset, so its original bytes are preserved. The data-release workflow signs its own artifacts independently of npm staging. Release packaging also omits three schemas used by repository tools. The [package inventory](/size/#package-contents) records the consumer for each shipped top-level path.
+Staging minifies eligible registry files without changing their JSON values. The npm prediction table also ships in the signed dataset, so its original bytes are preserved. The data-release workflow signs its own artifacts independently of npm staging. Release packaging also omits three schemas used by repository tools. The [package inventory](https://velella.sh/ebb/size/#package-contents) records the consumer for each shipped top-level path.
 
 | Runtime using the tarball | Source JSON imports | JSON generated from the old modules |
 | --- | --- | --- |

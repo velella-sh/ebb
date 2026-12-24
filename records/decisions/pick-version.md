@@ -1,9 +1,4 @@
----
-title: "Which version should I install"
-description: "supportedVersions names the release lines a component's rules already cover and recommends one only when its end date is far enough ahead."
-layout: doc
-permalink: /decisions/pick-version/
----
+# Which version should I install
 
 Status: accepted
 

@@ -1,9 +1,4 @@
----
-title: "0006 — Ship lifecycle data as a versioned, content-addressed bundle"
-description: "Lifecycle data can be published and consumed separately from the package release as a **data bundle**, one JSON document of type ebb.data-bundle.v2 (schema)."
-layout: doc
-permalink: /decisions/0006-data-bundle/
----
+# 0006 — Ship lifecycle data as a versioned, content-addressed bundle
 
 Status: accepted
 

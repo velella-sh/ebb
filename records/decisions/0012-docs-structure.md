@@ -1,23 +1,16 @@
----
-title: 0012 · Group documentation by reader task
-description: Primary guides, redirects, and the documentation map for Ebb.
-layout: doc
-permalink: /decisions/0012-docs-structure/
----
-
 ## Reader tasks
 
 | Task | Start here |
 | --- | --- |
-| Install Ebb | [Quickstart](../QUICKSTART.md) |
-| Check a dependency | [Command-line guide](../cli.md) |
-| Batch check an SBOM | [SBOM enrichment](../sbom.md) |
-| Add a lifecycle check to CI | [GitHub Action quickstart](../QUICKSTART.md#5-github-action-quickstart) |
-| Use Ebb with an agent | [MCP server](../mcp.md) |
-| Verify published data | [Verify an Ebb release](../verify.md) |
-| Declare a project's lifecycle | [Lifecycle declaration file](../lifecycle-file.md) |
-| Read the standard | [Ebb Lifecycle Format](../spec/README.md) |
-| Contribute a rule | [Writing a rule](../RULES.md) |
+| Install Ebb | [Quickstart](../../docs/QUICKSTART.md) |
+| Check a dependency | [Command-line guide](../../docs/cli.md) |
+| Batch check an SBOM | [SBOM enrichment](../../docs/sbom.md) |
+| Add a lifecycle check to CI | [GitHub Action quickstart](../../docs/QUICKSTART.md#5-github-action-quickstart) |
+| Use Ebb with an agent | [MCP server](../../docs/mcp.md) |
+| Verify published data | [Verify an Ebb release](../../docs/verify.md) |
+| Declare a project's lifecycle | [Lifecycle declaration file](../../docs/lifecycle-file.md) |
+| Read the standard | [Ebb Lifecycle Format](../../docs/spec/README.md) |
+| Contribute a rule | [Writing a rule](../../docs/RULES.md) |
 
 Use five navigation groups. **Start** covers installation, runtimes, readers and errors. **Check dependencies** covers the CLI, API, batches, inventories, recommendations and dates. **Integrate** covers CI, agents, offline use and feeds. **Use and verify data** covers releases, freshness, accuracy and coverage. **Standard and contribute** covers declarations, the specification and contributor guides. This page links the publications outside the main navigation.
 
@@ -25,18 +18,18 @@ Use five navigation groups. **Start** covers installation, runtimes, readers and
 
 | Old documents | Current guide |
 | --- | --- |
-| Trust and verification | [Verify an Ebb release](../verify.md) |
-| Browser, Bun, Deno and Edge | [Ebb runtimes](../runtimes.md) |
-| Fixed-date evaluation | [Deadlines and fixed-date checks](../upcoming.md#evaluate-at-a-fixed-date) |
-| Calendar subscriptions and monthly deadlines | [Upcoming lifecycle deadlines](../upcoming.md) |
-| Stale rule review | [Data freshness](../freshness.md#stale-rule-review) |
-| Coverage inventories | [Coverage methods](../coverage.md#coverage-inventories) |
+| Trust and verification | [Verify an Ebb release](../../docs/verify.md) |
+| Browser, Bun, Deno and Edge | [Ebb runtimes](../../docs/runtimes.md) |
+| Fixed-date evaluation | [Deadlines and fixed-date checks](../../docs/upcoming.md#evaluate-at-a-fixed-date) |
+| Calendar subscriptions and monthly deadlines | [Upcoming lifecycle deadlines](../../docs/upcoming.md) |
+| Stale rule review | [Data freshness](../../docs/freshness.md#stale-rule-review) |
+| Coverage inventories | [Coverage methods](../../docs/coverage.md#coverage-inventories) |
 
 Mizzen emits the compatibility redirects from the site configuration. Individual month pages keep their existing addresses. The data bundle page documents bundle contents, formats and attribution. Operational material moved to the verification and freshness guides.
 
 ## Boundaries
 
-The specification and its proposals retain their own change process and addresses. The format references stay available for their additional field descriptions, examples and matching guidance. Scorecard guidance remains independent. The generated coverage report, datasets and API routes keep their own build and publication process. Historical reports, integrations, decision records and the API reference keep their published routes.
+The specification and its proposals retain their own change process and addresses. The format references stay available for their additional field descriptions, examples and matching guidance. Scorecard guidance remains independent. The generated coverage report, datasets and API routes keep their own build and publication process. Historical reports, integrations and the API reference keep their published routes. Decision and release verification records live in `records/`, outside the site.
 
 The baseline from commit [2156bf4](https://github.com/velella-sh/ebb/tree/2156bf4/docs) has 136 Markdown sources, 81 navigation links and 129 public documentation addresses. This includes six implicit routes. Of these addresses, 48 fall outside the original navigation. Templates and the unpublished launch draft are excluded from the route count. The permalink fixture records the complete baseline.
 
@@ -133,19 +126,6 @@ templates intentionally repeat headings.
 | dataset.md | Kept in Use and verify data · [/dataset/](/dataset/) |
 | deadlines.md | Rule audit · [/deadline-coverage/](/deadline-coverage/) |
 | deadlines.md (original calendar) | Merged into [/upcoming/#deadlines-by-month](/upcoming/#deadlines-by-month) |
-| decisions/0004-registry-v2.md | Reached from this map · [/decisions/0004-registry-v2/](/decisions/0004-registry-v2/) |
-| decisions/0005-lifecycle-importers.md | Reached from this map · [/decisions/0005-lifecycle-importers/](/decisions/0005-lifecycle-importers/) |
-| decisions/0006-data-bundle.md | Reached from this map · [/decisions/0006-data-bundle/](/decisions/0006-data-bundle/) |
-| decisions/0010-scheduled-end-of-life.md | Reached from this map · [/decisions/0010-scheduled-end-of-life/](/decisions/0010-scheduled-end-of-life/) |
-| decisions/0011-check-incomplete-purls.md | Reached from this map · [/decisions/0011-check-incomplete-purls/](/decisions/0011-check-incomplete-purls/) |
-| decisions/compatibility-size-budget.md | Reached from this map · [/decisions/compatibility-size-budget/](/decisions/compatibility-size-budget/) |
-| decisions/conformance-size-budget.md | Reached from this map · [/decisions/conformance-size-budget/](/decisions/conformance-size-budget/) |
-| decisions/infrastructure-size-budget.md | Reached from this map · [/decisions/infrastructure-size-budget/](/decisions/infrastructure-size-budget/) |
-| decisions/lifecycle-badge-size-budget.md | Reached from this map · [/decisions/lifecycle-badge-size-budget/](/decisions/lifecycle-badge-size-budget/) |
-| decisions/package-diet-budget.md | Reached from this map · [/decisions/package-diet-budget/](/decisions/package-diet-budget/) |
-| decisions/pick-version.md | Reached from this map · [/decisions/pick-version/](/decisions/pick-version/) |
-| decisions/purl-alias-size-budget.md | Reached from this map · [/decisions/purl-alias-size-budget/](/decisions/purl-alias-size-budget/) |
-| decisions/successor-data-budget.md | Reached from this map · [/decisions/successor-data-budget/](/decisions/successor-data-budget/) |
 | declared-badge.md | Reached from this map · [/declared-badge/](/declared-badge/) |
 | declared.md | Kept in Standard and contribute · [/declared/](/declared/) |
 | demo/agent-session/README.md | Reached from this map · [/demo/agent-session/](/demo/agent-session/) |
@@ -250,21 +230,12 @@ templates intentionally repeat headings.
 | vers.md | Reached from this map · [/vers/](/vers/) |
 | automated-merge-threat-model.md | Reached from this map · [/automated-merge-threat-model/](/automated-merge-threat-model/) |
 | ci-surface-migration.md | Reached from this map · [/ci-surface-migration/](/ci-surface-migration/) · [xeol](/ci-surface-migration/#xeol-replacement-workflow) · [pre-commit](/ci-surface-migration/#pre-commit-hooks) |
-| decisions/0012-docs-structure.md | Kept in Standard and contribute · [/decisions/0012-docs-structure/](/decisions/0012-docs-structure/) |
-| decisions/0013-no-data-exit-code.md | Reached from this map · [/decisions/0013-no-data-exit-code/](/decisions/0013-no-data-exit-code/) |
-| decisions/0014-range-verdicts.md | Reached from this map · [/decisions/0014-range-verdicts/](/decisions/0014-range-verdicts/) |
-| decisions/runtime-baseline-0.2.7.md | Reached from this map · [/decisions/runtime-baseline-0.2.7/](/decisions/runtime-baseline-0.2.7/) |
-| decisions/thin-registries.md | Reached from this map · [/decisions/thin-registries/](/decisions/thin-registries/) |
 | formats/release-history.v1.md | Reached from this map · [/formats/release-history/](/formats/release-history/) |
 | formats/release-metadata.v1.md | Reached from this map · [/formats/release-metadata/](/formats/release-metadata/) |
 | helm-charts.md | Kept in Standard and contribute · [/helm-charts/](/helm-charts/) |
 | pep440.md | Kept in Check dependencies · [/pep440/](/pep440/) |
 | read-cle-openeox.md | Reached from this map · [/read-cle-openeox/](/read-cle-openeox/) |
 | depth-review.md | [Depth-first roadmap review](/depth-review/) from the release checklist |
-| release-verification-0.2.2.md | Reached from this map · [/release-verification/0.2.2/](/release-verification/0.2.2/) |
-| release-verification-0.2.3.md | Reached from this map · [/release-verification/0.2.3/](/release-verification/0.2.3/) |
-| release-verification-0.2.4.md | Reached from this map · [/release-verification/0.2.4/](/release-verification/0.2.4/) |
-| release-verification-0.2.5.md | Reached from this map · [/release-verification/0.2.5/](/release-verification/0.2.5/) |
 | repo-scan-report.md | Kept in Use and verify data · [/repo-scan-report/](/repo-scan-report/) |
 | spec/proposals/0008-calendar-days.md | Reached from this map · [/spec/proposals/0008-calendar-days/](/spec/proposals/0008-calendar-days/) |
 | spec/proposals/0009-reader-verification.md | Reached from this map · [/spec/proposals/0009-reader-verification/](/spec/proposals/0009-reader-verification/) |

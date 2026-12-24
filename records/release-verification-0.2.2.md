@@ -1,9 +1,4 @@
----
-title: Ebb 0.2.2 release verification
-description: Public acceptance evidence for the Ebb 0.2.2 software release.
-layout: doc
-permalink: /release-verification/0.2.2/
----
+# Ebb 0.2.2 release verification
 
 Evidence collected on 2026-12-07 for [release checklist #1611](https://github.com/velella-sh/ebb/issues/1611). The software release is public. Acceptance remains open while the checks listed below are incomplete. The earlier [0.2.1 release checklist](https://github.com/velella-sh/ebb/issues/989) is also open.
 

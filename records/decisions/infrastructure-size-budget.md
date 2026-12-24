@@ -1,9 +1,4 @@
----
-title: Packed size budget for infrastructure data
-description: Why the npm tarball limit increased for the infrastructure registry.
-layout: doc
-permalink: /decisions/infrastructure-size-budget/
----
+# Packed size budget for infrastructure data
 
 The infrastructure registry ships as canonical JSON for Node and as a generated module for browser, edge, and per-ecosystem imports. The 22 source-backed rules add roughly 4.8 KB to the compressed npm tarball. The baseline packed size was 549,479 bytes in CI. With infrastructure data, a local build measured 554,252 bytes.
 

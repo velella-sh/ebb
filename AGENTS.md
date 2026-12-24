@@ -10,7 +10,8 @@ Ebb is an open dataset of software lifecycle rules plus a small TypeScript reade
 - `tools/` groups scripts by purpose. Keep entry points in subfolders such as `rules/`, `build/` and `release/`. Update callers and `metrics/tools/inventory.json` together.
 - `metrics/<topic>/<name>.json` uses lowercase names and the `schemaVersion`, `measuredAt`, `commit` header. Follow [the metrics format](metrics/README.md) and record moves in `metrics/renames.json`.
 - `tests/`: Automated test suite (unit, property, conformance, and consumer contracts).
-- `docs/`: Technical documentation, decision records, and API reference.
+- `docs/`: User documentation and API reference, published to the site.
+- `records/`: Decision and release verification records, not published.
 
 ## Commands
 

@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { registryRules } from "../../tools/rules/rule-cases.js";
 
 test("each thin registry has one dated vendor scope decision", async () => {
-  const page = await readFile("docs/decisions/thin-registries.md", "utf8");
+  const page = await readFile("records/decisions/thin-registries.md", "utf8");
   const rows = new Map<string, { rules: number; purls: number }>();
   for (const match of page.matchAll(
     /^\| `([\w-]+)` \| (\d+) \| (\d+) \| (?:complete|merge|retire) \| .+ \| .*https:\/\/.+ \| \d{4}-\d{2}-\d{2} \|$/gmu,

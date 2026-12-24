@@ -1,9 +1,4 @@
----
-title: "0014 — A declared version range gets its own verdict"
-description: "checkRange() judges a VERS range and answers affected, partly-affected, unaffected or no-data."
-layout: doc
-permalink: /decisions/0014-range-verdicts/
----
+# 0014 — A declared version range gets its own verdict
 
 Status: accepted
 

@@ -542,7 +542,7 @@ ebb mcp --self-test
   - `error`: Fails only on parse/lookup errors.
   - `none`: Always exits with code 0 on findings.
 
-  A component with no rules reports `no-data`, which ranks with `ok` and [does not fail](/decisions/0013-no-data-exit-code/) these thresholds.
+  A component with no rules reports `no-data`, which ranks with `ok` and [does not fail](https://github.com/velella-sh/ebb/blob/main/records/decisions/0013-no-data-exit-code.md) these thresholds.
 - `--no-color` / `NO_COLOR`: Disables ANSI colors, conforming to the [NO_COLOR specification](https://no-color.org/).
 - `--color`: Forces colored output.
 - `--no-hint`: Deprecated (no-op).

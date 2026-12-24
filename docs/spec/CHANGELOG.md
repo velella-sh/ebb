@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-25 · Upgrade paths and support optimizer removed
+
+The `ebb.upgrade-paths.v1` and `ebb.support-optimizer.v1` profiles, their schemas, `upgradePaths()` and `optimizeSupport()` are no longer part of Ebb as of 0.3.1. The entries below record their history.
+
 ## 2026-12-23 · Decision diff
 
 The [decision-diff contract](https://velella.sh/ebb/spec/decision-diff/) adds the `ebb.decision-diff.v1` profile, its [JSON Schema](https://velella.sh/ebb/schemas/decision-diff.v1.schema.json), `decisionDiff()`, `ebb decision-diff` and the `decision_diff` MCP tool for separating the effect of elapsed time from revised evidence across two snapshots. The existing data diff and readers are unchanged.

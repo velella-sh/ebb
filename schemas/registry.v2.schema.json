@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/velella-sh/ebb/schemas/registry.v2.schema.json",
   "title": "Ebb lifecycle registry v2",
-  "description": "Reviewed lifecycle rules keyed by Package URL (PURL) and version range (VERS), with provenance. See docs/decisions/0004-registry-v2.md.",
+  "description": "Reviewed lifecycle rules keyed by Package URL (PURL) and version range (VERS), with provenance. See records/decisions/0004-registry-v2.md.",
   "type": "object",
   "required": ["schemaVersion", "ecosystem", "rules"],
   "additionalProperties": false,
