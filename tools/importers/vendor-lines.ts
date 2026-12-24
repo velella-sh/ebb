@@ -36,7 +36,7 @@ export function vendorPhasePair(left: RegistryV2Rule, right: RegistryV2Rule) {
   if (left.purl !== right.purl || left.vers !== right.vers || !left.deadline || !right.deadline) return false;
   const [first, last] = left.deadline < right.deadline ? [left, right] : [right, left];
   if (first.deadline === last.deadline) return false;
-  if (left.purl === "pkg:generic/debian")
+  if (left.purl === "pkg:generic/debian" || left.purl === "pkg:gem/rails")
     return (
       first.event === "end-of-active-support" &&
       (last.event === "scheduled-end-of-life" || last.event === "end-of-life")

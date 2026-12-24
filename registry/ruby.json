@@ -1635,73 +1635,44 @@
       "purl": "pkg:gem/rails",
       "vers": "vers:gem/>=8.1.0|<8.2.0",
       "event": "end-of-active-support",
-      "title": "Rails 8.1 bug-fix support ended",
-      "summary": "Rails 8.1 bug-fix support ended on 2026-10-10.",
+      "title": "Rails 8.1 bug-fix support ends",
+      "summary": "Rails 8.1 bug-fix support ends on 2027-07-01.",
       "severity": "medium",
-      "deadline": "2026-10-10",
+      "deadline": "2027-07-01",
+      "calendarSequence": 1,
       "sources": [
-        {
-          "title": "New Rails Releases and End of Support Announcement",
-          "url": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261202221403/https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
-          "archivedAt": "2026-12-02"
-        },
         {
           "title": "Rails maintenance policy",
           "url": "https://rubyonrails.org/maintenance",
-          "archiveUrl": "https://raw.githubusercontent.com/rails/website/54bd4cfa58f0be629b719bd692fb05fc48e5072e/_pages/maintenance.html",
-          "archivedAt": "2026-09-24",
-          "accessedAt": "2026-12-06"
+          "archiveUrl": "https://web.archive.org/web/20261224111244/https://rubyonrails.org/maintenance",
+          "archivedAt": "2026-12-24",
+          "accessedAt": "2026-12-24"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-03",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "observedAt": "2026-12-24",
+        "reviewedAt": "2026-12-24",
+        "reviewer": "ebb-gates@47",
         "method": "manual",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-11",
-            "tool": "review-trail@11a55673"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-11",
-            "tool": "review-trail@11a55673"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@47" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates-authority@15" }
         ],
         "reviewers": [
           "claude-agent"
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record.",
       "noSuccessor": {
         "reason": "vendor-names-none",

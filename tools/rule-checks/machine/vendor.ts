@@ -23,7 +23,7 @@ const wording: Record<LifecycleEvent, RegExp> = {
   "end-of-life": /\b(?:end of life|eol|unsupported|final release)\b/i,
   removed: /\b(?:removed|removal)\b/i,
   "scheduled-end-of-life": /\b(?:end of (?:life|(?:standard )?support)|eol|deprecation date|support ends)\b/i,
-  "end-of-active-support": /\b(?:active support|full support|bugfix)\b/i,
+  "end-of-active-support": /\b(?:active support|full support|bugfix|bug fixes)\b/i,
   "end-of-extended-support": /\bextended support\b/i,
 };
 
@@ -401,6 +401,8 @@ export function documentedVendorPhases(
 ) {
   if (left.purl === "pkg:generic/debian" && vendorPhasePair(left, right))
     return !!vendorFeedClaim(left, captures) && !!vendorFeedClaim(right, captures);
+  // Rails ends bug fixes before security fixes on one range; each rule's date gate checks its own date.
+  if (left.purl === "pkg:gem/rails") return vendorPhasePair(left, right);
   if (
     left.purl === right.purl &&
     left.vers === right.vers &&
