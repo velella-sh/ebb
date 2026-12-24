@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-24",
+  "commit": "93f4e7ca44f1cb5eedf66db67266ea213a3a0387",
+  "discovered": 13007,
+  "excluded": {
+    "below-floor": 11,
+    "downloads-unavailable": 3883,
+    "no-importer": 414,
+    "out-of-scope": 27
+  },
+  "routed": 8672,
+  "committed": {
+    "outcomes": {
+      "drafted": 59,
+      "no-event": 6533,
+      "pending": 2080
+    },
+    "pendingByImporter": {
+      "github-actions-runtime": 104,
+      "go-2": 67,
+      "java-2": 516,
+      "npm-deprecated": 37,
+      "pypi-status": 7,
+      "rust-2": 1349
+    }
+  },
+  "replay": {
+    "source": "https://github.com/velella-sh/ebb/actions/runs/51585910205",
+    "note": "Manual dispatch, so the weekly job does not consume it.",
+    "importers": [
+      "dart-1",
+      "dotnet-2",
+      "github-actions-runtime",
+      "go-2",
+      "java-2",
+      "npm-deprecated",
+      "php-2",
+      "pypi-status",
+      "rust-2"
+    ],
+    "outcomes": {
+      "drafted": 666,
+      "no-event": 7275,
+      "pending": 731
+    },
+    "pendingByImporter": {
+      "github-actions-runtime": 104,
+      "go-2": 67,
+      "java-2": 516,
+      "npm-deprecated": 37,
+      "pypi-status": 7
+    }
+  },
+  "drops": [
+    {
+      "stage": "draft",
+      "importer": "rust-2",
+      "cause": "The scheduled run failed on a non-canonical VERS for pest-derive, so no outcome was uploaded.",
+      "run": "https://github.com/velella-sh/ebb/actions/runs/50805617157",
+      "fix": "452c7439ff7b6b57ea17f162e78fd11206c0b6c1"
+    },
+    {
+      "stage": "draft",
+      "importer": "java-2",
+      "cause": "The coordinates are not found on Maven Central. They stay pending until three failed days, then count as failing.",
+      "fix": "The note is kept as the reason and failing packages are not sent again."
+    },
+    {
+      "stage": "selection",
+      "importer": "all",
+      "cause": "Packages already answered with no-event were sent again every week.",
+      "fix": "Only pending and drafted packages are sent."
+    }
+  ]
+}
