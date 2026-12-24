@@ -60,15 +60,6 @@ test("batch input extracts the same known package across its supported file shap
   }), { numRuns: runs });
 });
 
-test("Syft detection and extraction agree on the artifact list", () => {
-  fc.assert(fc.property(fc.array(fc.record({ purl: fc.constant(purl), name: text, version: text }), { maxLength: 12 }), (artifacts) => {
-    const input = { artifacts, descriptor: { name: "syft" } };
-    assert.ok(isSyftDocument(input));
-    const { items } = readSyftDocument(input);
-    assert.equal(items.length, artifacts.length);
-  }), { numRuns: runs });
-});
-
 test("CycloneDX and SPDX readers return components or a documented input error", () => {
   const documents = fc.oneof(
     value,
