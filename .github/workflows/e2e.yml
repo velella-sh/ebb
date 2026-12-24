@@ -1,6 +1,6 @@
 name: E2E
 
-# The pre-commit, scanner, Renovate and monitoring integration tests, in one job on pull requests.
+# The scanner, Renovate and monitoring integration tests, in one job on pull requests.
 
 on:
   pull_request:
@@ -44,62 +44,6 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-
-      - name: Install pinned pre-commit
-        run: python -m pip install --require-hashes -r .github/requirements/pre-commit.txt
-
-      - name: Test pre-commit hook in clean repository
-        run: |
-          set -e
-          # Pre-commit clones the hook repository before packing it. Seed that clone with
-          # this build's compiled files so the test also works before the npm release.
-          HOOK_REPO=$(mktemp -d)
-          git clone --quiet "$GITHUB_WORKSPACE" "$HOOK_REPO"
-          cp -R "$GITHUB_WORKSPACE/dist" "$HOOK_REPO/dist"
-          cp "$GITHUB_WORKSPACE"/registry/*.json "$HOOK_REPO/registry/"
-          git -C "$HOOK_REPO" add -f dist registry/*.json
-          git -C "$HOOK_REPO" -c user.name="Ebb E2E Test" -c user.email="test@velella.sh" \
-            commit --quiet -m "Package the workflow build"
-          HOOK_COMMIT=$(git -C "$HOOK_REPO" rev-parse HEAD)
-
-          CLEAN_REPO=$(mktemp -d)
-          echo "Setting up clean consuming repo at $CLEAN_REPO"
-          cd "$CLEAN_REPO"
-
-          git init
-          git config user.name "Ebb E2E Test"
-          git config user.email "test@velella.sh"
-
-          cat <<EOF > .pre-commit-config.yaml
-          repos:
-            - repo: $HOOK_REPO
-              rev: $HOOK_COMMIT
-              hooks:
-                - id: ebb-sbom
-                  additional_dependencies: []
-                - id: ebb-purls
-                  additional_dependencies: []
-          EOF
-
-          # Verify failing commit
-          cp "$GITHUB_WORKSPACE/examples/pre-commit/sbom-fail.json" ./sbom.json
-          git add .pre-commit-config.yaml sbom.json
-          echo "Running pre-commit on failing SBOM (expecting exit code 1)..."
-          if pre-commit run --all-files; then
-            echo "Expected pre-commit to fail on sbom-fail.json, but it passed!"
-            exit 1
-          else
-            echo "Pre-commit correctly failed on end-of-life finding."
-          fi
-
-          # Verify passing commit
-          cp "$GITHUB_WORKSPACE/examples/pre-commit/sbom-pass.json" ./sbom.json
-          cp "$GITHUB_WORKSPACE/examples/pre-commit/.ebb-purls" ./.ebb-purls
-          git add sbom.json .ebb-purls
-          echo "Running pre-commit on passing SBOM..."
-          pre-commit run --all-files
-          git commit -m "chore: add dependencies verified by ebb pre-commit"
-          echo "Passing commit succeeded."
 
       - name: Install pinned Trivy v0.77.0 with checksums
         run: |

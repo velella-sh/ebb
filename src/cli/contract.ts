@@ -28,8 +28,6 @@ type Handler = (context: CommandContext) => number | Promise<number>;
 
 interface Command {
   load: () => Promise<Handler>;
-  aliases?: readonly string[];
-  deprecated?: { replacement: string; announcedIn: string; removeIn: string };
   verdict?: true;
   json?: string;
   subcommands?: Readonly<Record<string, { json?: string; verdict?: true }>>;
@@ -50,7 +48,6 @@ export const commands: Readonly<Record<string, Command>> = {
   },
   replacement: {
     load: async () => (await import("./commands/replacement.js")).runReplacement,
-    aliases: ["replace"],
     verdict: true,
     json: "cli-output.v1#/$defs/replacement",
   },
@@ -80,7 +77,6 @@ export const commands: Readonly<Record<string, Command>> = {
   },
   sources: {
     load: async () => (await import("./commands/sources.js")).runSources,
-    aliases: ["sources-of"],
     json: "cli-output.v1#/$defs/sources",
   },
   verify: { load: async () => (await import("./commands/verify.js")).runVerify, json: "cli-output.v1#/$defs/verify" },
@@ -96,7 +92,6 @@ export const commands: Readonly<Record<string, Command>> = {
   },
   "data-status": {
     load: async () => (await import("./commands/data-status.js")).runDataStatus,
-    aliases: ["status", "freshness"],
     verdict: true,
     json: "cli-output.v1#/$defs/data-status",
   },
@@ -119,21 +114,7 @@ export const commands: Readonly<Record<string, Command>> = {
   mcp: { load: async () => (await import("./commands/mcp.js")).runMcp, verdict: true },
 };
 
-const retiringAliases = new Set(["replace", "sources-of", "status", "freshness"]);
-const dispatch = new Map(
-  Object.entries(commands).flatMap(([name, command]) => [
-    [name, command] as const,
-    ...(command.aliases ?? []).map(
-      (alias) =>
-        [
-          alias,
-          !retiringAliases.has(alias)
-            ? command
-            : { ...command, deprecated: { replacement: name, announcedIn: "0.2.7", removeIn: "0.4.0" } },
-        ] as const,
-    ),
-  ]),
-);
+const dispatch = new Map(Object.entries(commands));
 
 export function findCommand(name: string): Command | undefined {
   if (name.toLowerCase().startsWith("pkg:") || name.includes("/")) return commands.check;

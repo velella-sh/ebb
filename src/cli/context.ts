@@ -24,8 +24,6 @@ export const commandOptions = {
   event: { type: "string" },
   signature: { type: "string" },
   "fail-on": { type: "string" },
-  "fail-on-eol-found": { type: "boolean", default: false },
-  lookahead: { type: "string" },
   "min-confidence": { type: "string" },
   check: { type: "boolean", default: false },
   rollback: { type: "boolean", default: false },
@@ -82,7 +80,7 @@ export interface CommandContext {
   >["values"];
   io: CliIo;
   json: boolean;
-  format: "text" | "markdown" | "json" | "ical" | "openmetrics" | "xeol-json";
+  format: "text" | "markdown" | "json" | "ical" | "openmetrics";
   enableColor: boolean;
   colors: ReturnType<typeof createColors>;
   noHint: boolean;

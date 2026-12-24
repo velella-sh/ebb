@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "no
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { describe, it } from "node:test";
-import { formatAnnotation, formatSummary, runAction, shouldFail } from "../action/main.js";
+import { formatAnnotation, formatSummary, runAction } from "../action/main.js";
 
 function createMockIo() {
   let stdoutData = "";
@@ -35,15 +35,6 @@ function createMockIo() {
 }
 
 describe("GitHub Action (action/main.ts)", () => {
-  it("computes shouldFail according to severity threshold", () => {
-    assert.equal(shouldFail("ok", "deprecated"), false);
-    assert.equal(shouldFail("scheduled", "deprecated"), false);
-    assert.equal(shouldFail("scheduled", "scheduled"), true);
-    assert.equal(shouldFail("deprecated", "deprecated"), true);
-    assert.equal(shouldFail("deprecated", "unsupported"), false);
-    assert.equal(shouldFail("deprecated", "none"), false);
-  });
-
   it("formats GitHub Workflow annotations correctly", () => {
     const errAnnotation = formatAnnotation(
       "deprecated",
@@ -83,7 +74,6 @@ describe("GitHub Action (action/main.ts)", () => {
     const code = runAction(
       {
         INPUT_PURLS: "pkg:npm/axios@1.6.0\npkg:docker/library/node@24.0.0",
-        INPUT_FAIL_ON: "deprecated",
         GITHUB_STEP_SUMMARY: summaryPath,
       },
       mock.io,
@@ -98,19 +88,18 @@ describe("GitHub Action (action/main.ts)", () => {
     unlinkSync(summaryPath);
   });
 
-  it("detects deprecated packages, emits annotation, and fails on threshold", () => {
+  it("detects deprecated packages, emits annotation, and does not block", () => {
     const summaryPath = resolve(tmpdir(), `summary-${Date.now()}-${Math.random().toString(36).slice(2)}.md`);
     const mock = createMockIo();
     const code = runAction(
       {
         INPUT_PURLS: "pkg:npm/request@2.88.2",
-        INPUT_FAIL_ON: "deprecated",
         GITHUB_STEP_SUMMARY: summaryPath,
       },
       mock.io,
     );
 
-    assert.equal(code, 1);
+    assert.equal(code, 0);
     // Emits workflow annotation
     assert.ok(mock.stdout.includes("::error title=Ebb Lifecycle Finding::"));
     assert.ok(mock.stdout.includes("pkg:npm/request@2.88.2"));
@@ -136,22 +125,6 @@ describe("GitHub Action (action/main.ts)", () => {
     const summary = readFileSync(summaryPath, "utf8");
     assert.match(summary, /Ebb SBOM enrichment/);
     assert.match(summary, /Components enriched: [1-9]/);
-  });
-
-  it("respects fail-on none for findings", () => {
-    const mock = createMockIo();
-    const code = runAction(
-      {
-        INPUT_PURLS: "pkg:npm/request@2.88.2",
-        INPUT_FAIL_ON: "none",
-      },
-      mock.io,
-    );
-
-    // Code is 0 because fail-on is none
-    assert.equal(code, 0);
-    // Annotation is still emitted
-    assert.ok(mock.stdout.includes("::error title=Ebb Lifecycle Finding::"));
   });
 
   it("disables remediation hint when INPUT_NO_HINT=true", () => {
@@ -254,7 +227,7 @@ describe("GitHub Action summaries", () => {
     for (const fixture of fixtures) {
       const mock = createMockIo();
       writeFileSync(path, JSON.stringify({ bomFormat: "CycloneDX", components: fixture.components }));
-      assert.equal(runAction({ INPUT_FILE: path, INPUT_FAIL_ON: "end-of-life" }, mock.io), 0, fixture.repository);
+      assert.equal(runAction({ INPUT_FILE: path }, mock.io), 0, fixture.repository);
     }
 
     const unmappedMock = createMockIo();
@@ -272,7 +245,7 @@ describe("GitHub Action summaries", () => {
         ],
       }),
     );
-    assert.equal(runAction({ INPUT_FILE: path, INPUT_FAIL_ON: "end-of-life" }, unmappedMock.io), 1);
+    assert.equal(runAction({ INPUT_FILE: path }, unmappedMock.io), 0);
     assert.match(unmappedMock.stdout, /Provide a verified release version for this pinned Action/u);
   });
 

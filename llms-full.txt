@@ -1,6 +1,6 @@
 # Ebb
 
-> The open almanac of software end-of-life and deprecations.
+> The open almanac of software end-of-life. Dates, replacements and sources for packages, runtimes and actions. Offline, for tools and AI agents.
 
 Ebb provides an authoritative, zero-dependency registry and API for detecting deprecated, unsupported, and end-of-life software components across packages, runtimes, container base images, and GitHub Actions.
 
@@ -22,7 +22,7 @@ The primary package entry point `@velella/ebb` exports:
 ```typescript
 import { check, checkAll, rulesFor, replacementFor } from "@velella/ebb";
 import { parsePurl } from "@velella/ebb/purl";
-import { bundledRules } from "@velella/ebb/bundled-rules";
+import { bundledRules } from "@velella/ebb/registry";
 ```
 
 ### 1. `check(purlOrName: string, version: string, asOf?: string): CheckResult`
@@ -77,9 +77,9 @@ console.log(parsed.name); // "core"
 ```
 
 ### 6. `bundledRules(): Promise<RegistryV2Rule[]>`
-Asynchronously retrieves all bundled rules from `@velella/ebb/bundled-rules`.
+Asynchronously retrieves all bundled rules from `@velella/ebb/registry`.
 ```typescript
-import { bundledRules } from "@velella/ebb/bundled-rules";
+import { bundledRules } from "@velella/ebb/registry";
 
 const all = await bundledRules();
 console.log(all.length >= 300); // true
@@ -390,7 +390,7 @@ Factory to create an isolated Ebb instance containing lifecycle rules for specif
 Example:
 ```ts
 import { createEbb } from "@velella/ebb";
-import npmRules from "@velella/ebb/data/npm";
+import npmRules from "@velella/ebb/data/ecosystems/npm";
 
 const ebb = createEbb({ ecosystems: [npmRules] });
 const result = ebb.check("pkg:npm/request", "2.88.2");
@@ -424,12 +424,12 @@ Ebb utilizes on-demand lazy loading:
 
 ## Subpath Exports
 
-- `@velella/ebb/data/<ecosystem>`: Standalone static data modules for each of the 28 ecosystems (e.g. `@velella/ebb/data/npm`, `@velella/ebb/data/python`). Exports `rules`, `data`, and `ecosystem`. Supports full bundler tree-shaking.
+- `@velella/ebb/data/ecosystems/<ecosystem>`: Standalone static data modules for each of the 28 ecosystems (e.g. `@velella/ebb/data/ecosystems/npm`, `@velella/ebb/data/ecosystems/python`). Exports `rules`, `data`, and `ecosystem`. Supports full bundler tree-shaking.
 - `@velella/ebb/data/load`: Lazy loading and preloading primitives (`loadEcosystem`, `loadEcosystemSync`, `preload`, `purlToEcosystems`).
 - `@velella/ebb/create`: Scoped instance factory (`createEbb`).
 - `@velella/ebb/api`: Static JSON API client helpers (`fetchRule`, `fetchComponent`, `purlToApiPath`). See [Static API Reference](../static-api.md).
 - `@velella/ebb/purl`: Package URL parser and normalizer (`parsePurl`, `normalizePurl`).
-- `@velella/ebb/vers`: Native VERS range evaluator (`parseVers`, `satisfiesVers`).
+- `@velella/ebb/purl`: Native VERS range evaluator (`parseVers`, `satisfiesVers`).
 - `@velella/ebb/errors`: Error taxonomy and stable error codes (`EbbErrorCode`).
 
 

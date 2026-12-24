@@ -32,8 +32,6 @@ export async function standaloneValidators() {
     validateDatabaseDriverCompatibility: SchemaValidator;
     validateKubernetesCompatibility: SchemaValidator;
     validateGpuCompatibility: SchemaValidator;
-    validateSupportOptimizer: SchemaValidator;
-    validateUpgradePaths: SchemaValidator;
     validateDecisionDiff: SchemaValidator;
   };
 }

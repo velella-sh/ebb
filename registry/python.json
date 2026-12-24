@@ -20621,46 +20621,101 @@
         {
           "title": "click PyPI Simple API file list",
           "url": "https://pypi.org/simple/click/",
-          "accessedAt": "2026-12-22",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/0ba49b60ff771348a0bd95b1ec459df3e4ca2d9535063eb2281ec1eeb2f24ba4",
-          "archivedAt": "2026-12-22"
+          "accessedAt": "2026-12-24",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6cfedd5ebe49780f70f53eddc0b69d05c781d85/importer-evidence/registries-rest/2026-12-24/0ba49b60ff771348a0bd95b1ec459df3e4ca2d9535063eb2281ec1eeb2f24ba4",
+          "archivedAt": "2026-12-24"
         },
         {
           "title": "PyPI file yanking (PEP 592)",
           "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
-          "accessedAt": "2026-12-22",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
-          "archivedAt": "2026-12-22"
+          "accessedAt": "2026-12-24",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6cfedd5ebe49780f70f53eddc0b69d05c781d85/importer-evidence/registries-rest/2026-12-24/95ea816514d506bab329c8d41e440e93e9b0ee74453249426055005d82b5ddbc",
+          "archivedAt": "2026-12-24"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-22",
-        "reviewedAt": "2026-12-22",
-        "reviewer": "ebb-gates@38",
+        "reviewedAt": "2026-12-24",
+        "reviewer": "ebb-gates@48",
         "reviewers": [
           "ebb-importer"
         ],
         "method": "imported",
         "importer": "pypi-yanked",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates-authority@15"
+          }
         ]
       },
       "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://pypi.org/simple/click/",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
@@ -20684,46 +20739,101 @@
         {
           "title": "pip PyPI Simple API file list",
           "url": "https://pypi.org/simple/pip/",
-          "accessedAt": "2026-12-22",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/fdc85ce877f2b12a73f803c04120222dcbb1101089d9dd0cb0bd78d8dc47e86c",
-          "archivedAt": "2026-12-22"
+          "accessedAt": "2026-12-24",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6cfedd5ebe49780f70f53eddc0b69d05c781d85/importer-evidence/registries-rest/2026-12-24/fdc85ce877f2b12a73f803c04120222dcbb1101089d9dd0cb0bd78d8dc47e86c",
+          "archivedAt": "2026-12-24"
         },
         {
           "title": "PyPI file yanking (PEP 592)",
           "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
-          "accessedAt": "2026-12-22",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
-          "archivedAt": "2026-12-22"
+          "accessedAt": "2026-12-24",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6cfedd5ebe49780f70f53eddc0b69d05c781d85/importer-evidence/registries-rest/2026-12-24/95ea816514d506bab329c8d41e440e93e9b0ee74453249426055005d82b5ddbc",
+          "archivedAt": "2026-12-24"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-22",
-        "reviewedAt": "2026-12-22",
-        "reviewer": "ebb-gates@38",
+        "reviewedAt": "2026-12-24",
+        "reviewer": "ebb-gates@48",
         "reviewers": [
           "ebb-importer"
         ],
         "method": "imported",
         "importer": "pypi-yanked",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates-authority@15"
+          }
         ]
       },
       "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://pypi.org/simple/pip/",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
@@ -20747,46 +20857,101 @@
         {
           "title": "pip PyPI Simple API file list",
           "url": "https://pypi.org/simple/pip/",
-          "accessedAt": "2026-12-22",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/fdc85ce877f2b12a73f803c04120222dcbb1101089d9dd0cb0bd78d8dc47e86c",
-          "archivedAt": "2026-12-22"
+          "accessedAt": "2026-12-24",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6cfedd5ebe49780f70f53eddc0b69d05c781d85/importer-evidence/registries-rest/2026-12-24/fdc85ce877f2b12a73f803c04120222dcbb1101089d9dd0cb0bd78d8dc47e86c",
+          "archivedAt": "2026-12-24"
         },
         {
           "title": "PyPI file yanking (PEP 592)",
           "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
-          "accessedAt": "2026-12-22",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
-          "archivedAt": "2026-12-22"
+          "accessedAt": "2026-12-24",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6cfedd5ebe49780f70f53eddc0b69d05c781d85/importer-evidence/registries-rest/2026-12-24/95ea816514d506bab329c8d41e440e93e9b0ee74453249426055005d82b5ddbc",
+          "archivedAt": "2026-12-24"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-22",
-        "reviewedAt": "2026-12-22",
-        "reviewer": "ebb-gates@38",
+        "reviewedAt": "2026-12-24",
+        "reviewer": "ebb-gates@48",
         "reviewers": [
           "ebb-importer"
         ],
         "method": "imported",
         "importer": "pypi-yanked",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates-authority@15"
+          }
         ]
       },
       "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://pypi.org/simple/pip/",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
@@ -20810,46 +20975,101 @@
         {
           "title": "pip PyPI Simple API file list",
           "url": "https://pypi.org/simple/pip/",
-          "accessedAt": "2026-12-22",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/fdc85ce877f2b12a73f803c04120222dcbb1101089d9dd0cb0bd78d8dc47e86c",
-          "archivedAt": "2026-12-22"
+          "accessedAt": "2026-12-24",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6cfedd5ebe49780f70f53eddc0b69d05c781d85/importer-evidence/registries-rest/2026-12-24/fdc85ce877f2b12a73f803c04120222dcbb1101089d9dd0cb0bd78d8dc47e86c",
+          "archivedAt": "2026-12-24"
         },
         {
           "title": "PyPI file yanking (PEP 592)",
           "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
-          "accessedAt": "2026-12-22",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
-          "archivedAt": "2026-12-22"
+          "accessedAt": "2026-12-24",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6cfedd5ebe49780f70f53eddc0b69d05c781d85/importer-evidence/registries-rest/2026-12-24/95ea816514d506bab329c8d41e440e93e9b0ee74453249426055005d82b5ddbc",
+          "archivedAt": "2026-12-24"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-22",
-        "reviewedAt": "2026-12-22",
-        "reviewer": "ebb-gates@38",
+        "reviewedAt": "2026-12-24",
+        "reviewer": "ebb-gates@48",
         "reviewers": [
           "ebb-importer"
         ],
         "method": "imported",
         "importer": "pypi-yanked",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates-authority@15"
+          }
         ]
       },
       "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://pypi.org/simple/pip/",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
@@ -20873,46 +21093,101 @@
         {
           "title": "requests PyPI Simple API file list",
           "url": "https://pypi.org/simple/requests/",
-          "accessedAt": "2026-12-22",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/10134c88be5b9cf099b4b23c758c26a85f47097243c082f126019f1b3dbbf654",
-          "archivedAt": "2026-12-22"
+          "accessedAt": "2026-12-24",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6cfedd5ebe49780f70f53eddc0b69d05c781d85/importer-evidence/registries-rest/2026-12-24/10134c88be5b9cf099b4b23c758c26a85f47097243c082f126019f1b3dbbf654",
+          "archivedAt": "2026-12-24"
         },
         {
           "title": "PyPI file yanking (PEP 592)",
           "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
-          "accessedAt": "2026-12-22",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
-          "archivedAt": "2026-12-22"
+          "accessedAt": "2026-12-24",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6cfedd5ebe49780f70f53eddc0b69d05c781d85/importer-evidence/registries-rest/2026-12-24/95ea816514d506bab329c8d41e440e93e9b0ee74453249426055005d82b5ddbc",
+          "archivedAt": "2026-12-24"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-22",
-        "reviewedAt": "2026-12-22",
-        "reviewer": "ebb-gates@38",
+        "reviewedAt": "2026-12-24",
+        "reviewer": "ebb-gates@48",
         "reviewers": [
           "ebb-importer"
         ],
         "method": "imported",
         "importer": "pypi-yanked",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates-authority@15"
+          }
         ]
       },
       "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://pypi.org/simple/requests/",
-        "checkedAt": "2026-12-22"
+        "checkedAt": "2026-12-24"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
@@ -21165,6 +21440,121 @@
         "reason": "vendor-gives-no-date",
         "source": "https://pypi.org/simple/urllib3/",
         "checkedAt": "2026-12-22"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/simple/urllib3/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the yanked file flags for this release."
+      }
+    },
+    {
+      "id": "python.package.urllib3.yanked-2-0-1",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/urllib3",
+      "vers": "vers:pypi/2.0.1",
+      "event": "removed",
+      "title": "urllib3 2.0.1 is yanked on PyPI",
+      "summary": "PyPI marks all files for urllib3 2.0.1 as yanked. Reasons given: \"Truncated response bodies when streaming a large compressed body. Upgrade to at least 2.0.2 (See: https://github.com/urllib3/urllib3/issues/3009)\".",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "urllib3 PyPI Simple API file list",
+          "url": "https://pypi.org/simple/urllib3/",
+          "accessedAt": "2026-12-24",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6cfedd5ebe49780f70f53eddc0b69d05c781d85/importer-evidence/registries-rest/2026-12-24/71a02a2ae97a88c48c126f7a46391ce66cbfe53d01778ff2eeec7f0dfac6dffe",
+          "archivedAt": "2026-12-24"
+        },
+        {
+          "title": "PyPI file yanking (PEP 592)",
+          "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+          "accessedAt": "2026-12-24",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6cfedd5ebe49780f70f53eddc0b69d05c781d85/importer-evidence/registries-rest/2026-12-24/95ea816514d506bab329c8d41e440e93e9b0ee74453249426055005d82b5ddbc",
+          "archivedAt": "2026-12-24"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-24",
+        "reviewedAt": "2026-12-24",
+        "reviewer": "ebb-gates@48",
+        "method": "imported",
+        "importer": "pypi-yanked",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@48"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/urllib3/",
+        "checkedAt": "2026-12-24"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",

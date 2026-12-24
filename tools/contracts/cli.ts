@@ -6,18 +6,15 @@ export function cliContract(
   dispatch: typeof cliDispatch = cliDispatch,
   defaults = outputDefaults,
 ) {
-  const main = Object.entries(dispatch.commands).flatMap(([name, { aliases, verdict, json, subcommands }]) =>
-    [name, ...(aliases ?? [])].map((alias) => [
-      alias,
-      {
-        parser: "main",
-        ...(alias !== name && { deprecated: dispatch.findCommand(alias)?.deprecated }),
-        exitCodes: verdict ? [0, 1, 2] : [0, 2],
-        ...(json && { json }),
-        ...(subcommands && { subcommands }),
-      },
-    ]),
-  );
+  const main = Object.entries(dispatch.commands).map(([name, { verdict, json, subcommands }]) => [
+    name,
+    {
+      parser: "main",
+      exitCodes: verdict ? [0, 1, 2] : [0, 2],
+      ...(json && { json }),
+      ...(subcommands && { subcommands }),
+    },
+  ]);
   const standalone = Object.entries(dispatch.standaloneCommands).map(([name, { load: _load, ...contract }]) => [
     name,
     contract,

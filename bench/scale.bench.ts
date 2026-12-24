@@ -35,7 +35,7 @@ if (scenario === "coldStart") {
   assert.equal(summary.total, 2000);
   assert.equal(summary.errors, 0);
   assert.equal(results.length, 2000);
-  assert.ok(results.slice(1000).every(({ status, matches }) => status === "ok" && matches.length === 0));
+  assert.ok(results.slice(1000).every(({ status, matches }) => status === "no-data" && matches.length === 0));
 } else if (scenario === "rulesFor") {
   assert.equal(ebb.rulesFor(purl).length, 1);
 }

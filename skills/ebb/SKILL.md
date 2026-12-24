@@ -90,7 +90,6 @@ When writing or reviewing CI configurations (`.github/workflows/*.yml`):
      - name: Verify dependencies with Ebb
        uses: velella-sh/ebb@v0.2.0 # or @main
        with:
-         fail-on: deprecated # scheduled | deprecated | unsupported | end-of-life | removed | error
      ```
 
 ## Verification Methods

@@ -10,7 +10,6 @@ import { readSbom } from "../dist/src/sbom/index.js";
 import { declarationStructure } from "../dist/src/validate/declaration.js";
 import { standaloneValidators } from "../dist/src/validate/issues.js";
 import { declarationSemantics } from "../dist/src/validate/semantic.js";
-import { isSyftDocument, readSyftDocument } from "../dist/src/xeol/index.js";
 import { runs } from "./runs.ts";
 
 const value = fc.jsonValue({ maxDepth: 4 });
@@ -58,15 +57,6 @@ test("batch input extracts the same known package across its supported file shap
       assert.ok(items.every((item) => typeof item.purl === "string" && typeof item.version === "string"));
     }
     assert.ok(Array.isArray(parseCheckAllInput(arbitraryText)));
-  }), { numRuns: runs });
-});
-
-test("Syft detection and extraction agree on the artifact list", () => {
-  fc.assert(fc.property(fc.array(fc.record({ purl: fc.constant(purl), name: text, version: text }), { maxLength: 12 }), (artifacts) => {
-    const input = { artifacts, descriptor: { name: "syft" } };
-    assert.ok(isSyftDocument(input));
-    const { items } = readSyftDocument(input);
-    assert.equal(items.length, artifacts.length);
   }), { numRuns: runs });
 });
 

@@ -57,6 +57,26 @@
         }
       }
     },
+    "waivers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["file", "pointer", "version", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "file": {
+            "anyOf": [
+              { "enum": ["api/cli.contract.json", "api/mcp.contract.json", "api/subpaths.contract.json"] },
+              { "$ref": "#/$defs/schemaPath" }
+            ]
+          },
+          "pointer": { "type": "string", "pattern": "^(?:/(?:[^~/]|~[01])*)*$" },
+          "version": { "$ref": "#/$defs/version" },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
     "frozen": {
       "type": "array",
       "uniqueItems": true,
