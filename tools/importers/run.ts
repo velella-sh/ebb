@@ -188,9 +188,15 @@ export async function execute(
     }
     return drafts;
   }
-  const githubToken = ["declared", "actions-archived", "container-tags", "runner-images", "terraform-1"].includes(
-    importer.id,
-  )
+  const githubToken = [
+    "declared",
+    "actions-archived",
+    "rubygems-archived",
+    "swiftpm-archived",
+    "container-tags",
+    "runner-images",
+    "terraform-1",
+  ].includes(importer.id)
     ? (process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN)
     : undefined;
   const pypi = importer.id === "pypi-status" || importer.id === "pypi-inactive" || importer.id === "pypi-yanked";

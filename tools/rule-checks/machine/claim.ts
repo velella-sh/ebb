@@ -13,6 +13,7 @@ import { simpleUrl } from "../../importers/pypi.js";
 import { cargoIndexDocument, cargoIndexUrl, isCanonicalCargoVersion } from "../../importers/rust-2.js";
 import { rustSecUnmaintained, rustSecUrl } from "../../importers/rustsec.js";
 import { milestones } from "../../rules/lifecycle-declaration.js";
+import { ALL_VERSIONS, gemRepository, repositoryApiUrl, swiftRepository } from "../../importers/repository-archived.js";
 import type { RuleKind } from "../gates.js";
 import { mavenInventory, nugetInventory } from "./successor.js";
 import { registrationUrl } from "../../importers/nuget-deprecation.js";
@@ -35,6 +36,9 @@ function provider(url: string) {
     const source = new URL(url);
     if (source.protocol !== "https:" || source.port || source.username || source.password) return;
     if (source.hostname === "registry.npmjs.org") return "npm";
+    if (source.hostname === "rubygems.org" && /^\/api\/v1\/gems\/[^/]+\.json$/u.test(source.pathname)) return "gem";
+    if (source.hostname === "api.github.com" && /^\/repos\/[\w.-]+\/[\w.-]+$/u.test(source.pathname))
+      return "github-repository";
     if (source.hostname === "pypi.org" && /^\/(?:simple\/[^/]+\/|pypi\/[^/]+\/json)$/.test(source.pathname))
       return "pypi";
     if (source.hostname === "api.nuget.org" && source.pathname.startsWith("/v3/registration5-gz-semver2/"))
@@ -56,7 +60,10 @@ function provider(url: string) {
 }
 
 export function ruleKind(rule: RegistryV2Rule, references: readonly ClaimReference[]): RuleKind {
-  return references.length || rule.sources.some(({ url }) => provider(url)) ? "registry-flag" : "vendor-page";
+  // A repository archive flag speaks for gem and Swift rules only; other GitHub rules keep their vendor claim.
+  const flag = ({ url }: { url: string }) =>
+    provider(url) && (provider(url) !== "github-repository" || /^pkg:(?:gem|swift)\//u.test(rule.purl));
+  return references.length || rule.sources.some(flag) ? "registry-flag" : "vendor-page";
 }
 
 // Text formats get a narrowly scoped JSON projection. The SHA-256 always covers the original bytes.
@@ -120,10 +127,33 @@ function readFlag(rule: RegistryV2Rule, url: string, pointer: string, document: 
     return;
   }
   if (registry === "declaration") return readDeclaration(rule, document, pointer);
+  if (registry === "github-repository") {
+    const repository = document as { full_name?: unknown };
+    if (typeof repository?.full_name !== "string" || (type !== "gem" && type !== "swift")) return;
+    const fullName = repository.full_name.toLowerCase();
+    const own =
+      type === "swift"
+        ? swiftRepository(pkg) === fullName
+        : gemRepository(name, { source_code_uri: `https://github.com/${fullName}` })?.repository === fullName;
+    return own &&
+      url === repositoryApiUrl(fullName) &&
+      pointer === "/archived" &&
+      json(document, pointer) === true &&
+      rule.event === "end-of-life" &&
+      rule.vers === ALL_VERSIONS[type]
+      ? "all"
+      : undefined;
+  }
   if (registry !== type) return;
   const value = json(document, pointer);
   const source = new URL(url);
   switch (registry) {
+    case "gem": {
+      // The gem's metadata only binds it to a repository; the archive flag is a second, required reference.
+      const declared = gemRepository(name, document as Parameters<typeof gemRepository>[1]);
+      if (!declared || declared.pointer !== pointer || source.pathname !== `/api/v1/gems/${name}.json`) return;
+      return rule.sources.some((cited) => cited.url === repositoryApiUrl(declared.repository)) ? "all" : undefined;
+    }
     case "hackage": {
       const entry = value as { "deprecated-package"?: unknown; "in-favour-of"?: unknown } | undefined;
       const declared = entry?.["in-favour-of"];
@@ -364,6 +394,9 @@ export function registryClaim(
       else if (supported === "exact-range") exactRange = true;
       else for (const version of supported) versions.add(version);
     }
+    const { type } = parsePurl(rule.purl);
+    if ((type === "gem" || type === "swift") && !references.some(({ url }) => provider(url) === "github-repository"))
+      return { reason: "No recorded repository archive flag", packageWide: false };
     const range = parseVers(rule.vers);
     validateVersVersions(range);
     if (!packageWide && !exactRange) {
@@ -417,6 +450,8 @@ export function recordedClaimPointers(url: string, body: string): string[] {
       )
       .sort();
   }
+  if (registry === "github-repository") return (document as { archived?: unknown })?.archived ? ["/archived"] : [];
+  if (registry === "gem") return ["/source_code_uri", "/homepage_uri"];
   if (registry === "hackage") return Array.isArray(document) ? document.map((_, index) => `/${index}`) : [];
   const pointers: string[] = [];
   const visit = (value: unknown, path: string, key: string) => {

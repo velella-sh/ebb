@@ -3,6 +3,7 @@ import { pathToFileURL } from "node:url";
 import { writeFile } from "node:fs/promises";
 import { readFile } from "node:fs/promises";
 import { archivedActionsImporter } from "./actions-archived.js";
+import { readSelection, repositoryArchivedImporter } from "./repository-archived.js";
 import { cleImporter } from "./cle.js";
 import { androidTargetSdkImporter } from "./android-1.js";
 import { ciImagesImporter } from "./ci-images-1.js";
@@ -88,6 +89,8 @@ const debianSupportDepthSelection = await readDebianSupportDepthSelection();
 const pypiYankedSelection = await readPypiYankedSelection();
 const nugetVersionHistorySelection = await readNugetVersionHistorySelection();
 const rhelAppstreamsSelection = await readRhelAppstreamsSelection();
+const gemSelection = await readSelection("gem");
+const swiftSelection = await readSelection("swift");
 const distroSelection = JSON.parse(
   await readFile("tools/importers/selection/distro-top.json", "utf8"),
 ) as DistroSelection;
@@ -145,6 +148,8 @@ const implementations: readonly RegisteredImporter[] = [
   rhelAppstreamsImporter(rhelAppstreamsSelection),
   pythonReleaseCycleImporter,
   archivedActionsImporter,
+  repositoryArchivedImporter("gem", gemSelection.packages),
+  repositoryArchivedImporter("swift", swiftSelection.packages),
   runnerImagesImporter,
   rubyMaintenanceImporter,
   pythonCompatibilityImporter(pythonCompatibilitySelection),
@@ -177,6 +182,16 @@ const policies: Record<string, Policy> = {
   "actions-archived": {
     freshnessDays: 30,
     candidateSource: "selection/actions-top.json",
+    kind: "registry-flag",
+  },
+  "rubygems-archived": {
+    freshnessDays: 30,
+    candidateSource: "selection/rubygems-archived.json",
+    kind: "registry-flag",
+  },
+  "swiftpm-archived": {
+    freshnessDays: 30,
+    candidateSource: "selection/swiftpm-archived.json",
     kind: "registry-flag",
   },
   "android-1": {
