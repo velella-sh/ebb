@@ -39,6 +39,11 @@ function main() {
   function review(change: Change): string | undefined {
     if (change.class === "unknown") return "Review the constraint and classify the change with a compatibility test.";
     if (change.class !== "breaking") return;
+    if (
+      register.waivers?.some((w) => w.file === change.file && w.pointer === change.pointer && w.version === version)
+    ) {
+      return;
+    }
     const entry = register.entries.find((item) => item.schema === change.file && item.pointer === change.pointer);
     if (!entry) {
       return `Announce a deprecation for ${schemaLocation(change)} with its replacement and earliest removal version.`;

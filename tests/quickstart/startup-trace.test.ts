@@ -52,7 +52,7 @@ test("one npm check excludes unrelated registry files and command modules", () =
 
   assert.ok(
     !trace.some((record) =>
-      /\/src\/(?:as-of\.js|bridge\/|check-all\.js|conformance\/|data-update\.js|diff\.js|forecast\.js|mcp\/|predict\.js|sbom\/|xeol\/)/u.test(
+      /\/src\/(?:as-of\.js|bridge\/|check-all\.js|conformance\/|data-update\.js|diff\.js|forecast\.js|mcp\/|predict\.js|sbom\/)/u.test(
         record,
       ),
     ),

@@ -23,8 +23,6 @@ ajv.addSchema(JSON.parse(await readFile("schemas/javascript-compatibility.v1.sch
 ajv.addSchema(JSON.parse(await readFile("schemas/database-driver-compatibility.v1.schema.json", "utf8")));
 ajv.addSchema(JSON.parse(await readFile("schemas/kubernetes-compatibility.v1.schema.json", "utf8")));
 ajv.addSchema(JSON.parse(await readFile("schemas/gpu-compatibility.v1.schema.json", "utf8")));
-ajv.addSchema(JSON.parse(await readFile("schemas/support-optimizer.v1.schema.json", "utf8")));
-ajv.addSchema(JSON.parse(await readFile("schemas/upgrade-paths.v1.schema.json", "utf8")));
 ajv.addSchema(JSON.parse(await readFile("schemas/decision-diff.v1.schema.json", "utf8")));
 const contents = standaloneCode(ajv, {
   validate: "https://velella.sh/ebb/schemas/lifecycle/document.schema.json",
@@ -39,8 +37,6 @@ const contents = standaloneCode(ajv, {
   validateDatabaseDriverCompatibility: "https://velella.sh/ebb/schemas/database-driver-compatibility.v1.schema.json",
   validateKubernetesCompatibility: "https://velella.sh/ebb/schemas/kubernetes-compatibility.v1.schema.json",
   validateGpuCompatibility: "https://velella.sh/ebb/schemas/gpu-compatibility.v1.schema.json",
-  validateSupportOptimizer: "https://velella.sh/ebb/schemas/support-optimizer.v1.schema.json",
-  validateUpgradePaths: "https://velella.sh/ebb/schemas/upgrade-paths.v1.schema.json",
   validateDecisionDiff: "https://github.com/velella-sh/ebb/schemas/decision-diff.v1.schema.json",
 });
 const result = await build({

@@ -135,7 +135,6 @@ jobs:
         env:
           EBB_ACTION_REF: ${{ needs.verify.outputs.tag }}
           INPUT_PURLS: pkg:npm/request@2.88.2
-          INPUT_FAIL_ON: none
         run: |
           cd "$RUNNER_TEMP"
           node --experimental-strip-types "$GITHUB_WORKSPACE/release-action/action/main.ts"

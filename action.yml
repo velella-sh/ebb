@@ -26,10 +26,6 @@ inputs:
     description: 'Reference date (YYYY-MM-DD) for daysLeft calculation'
     required: false
     default: ''
-  fail-on:
-    description: 'Deprecated, to be removed in 0.4.0 (migration guide: https://velella.sh/ebb/ci-surface-migration/#github-action-fail-on). Status threshold to fail on (scheduled, deprecated, unsupported, end-of-life, removed, error). When unset the threshold is deprecated.'
-    required: false
-    default: ''
   no-hint:
     description: 'Deprecated (no-op).'
     required: false
@@ -52,7 +48,6 @@ runs:
         INPUT_SBOM: ${{ inputs.sbom }}
         INPUT_SBOM_OUTPUT: ${{ inputs.sbom-output }}
         INPUT_AS_OF: ${{ inputs.as-of }}
-        INPUT_FAIL_ON: ${{ inputs.fail-on }}
         INPUT_NO_HINT: ${{ inputs.no-hint }}
         EBB_ACTION_REF: ${{ github.action_ref }}
         ACTION_PATH: ${{ github.action_path }}

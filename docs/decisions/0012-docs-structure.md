@@ -76,8 +76,6 @@ templates intentionally repeat headings.
 - [/spec/database-driver-compatibility/](/spec/database-driver-compatibility/)
 - [/spec/gpu-compatibility/](/spec/gpu-compatibility/)
 - [/spec/kubernetes-compatibility/](/spec/kubernetes-compatibility/)
-- [/spec/support-optimizer/](/spec/support-optimizer/)
-- [/spec/upgrade-paths/](/spec/upgrade-paths/)
 - [/spec/decision-diff/](/spec/decision-diff/)
 - [/spec/npm-version-depth/](/spec/npm-version-depth/)
 - [/spec/pypi-yanked/](/spec/pypi-yanked/)
@@ -163,7 +161,6 @@ templates intentionally repeat headings.
 | formats/image-variants.v1.md | Reached from this map · [/formats/image-variants-v1/](/formats/image-variants-v1/) |
 | formats/prediction.v1.md | Reached from this map · [/formats/prediction.v1/](/formats/prediction.v1/) |
 | freshness.md | Kept in Use and verify data · [/freshness/](/freshness/) |
-| from-xeol.md | Reached from this map · [/from-xeol/](/from-xeol/) |
 | gaps.md | Reached from this map · [/gaps/](/gaps/) |
 | go.md | Reached from this map · [/go/](/go/) |
 | identifiers.md | Reached from this map · [/identifiers/](/identifiers/) |
@@ -185,7 +182,6 @@ templates intentionally repeat headings.
 | offline.md | Kept in Integrate · [/offline/](/offline/) |
 | openeox.md | Reached from this map · [/openeox/](/openeox/) |
 | pick-version.md | Kept in Check dependencies · [/pick-version/](/pick-version/) |
-| pre-commit.md | Reached from this map · [/pre-commit/](/pre-commit/) |
 | predict.md | Reached from this map · [/predict/](/predict/) |
 | products/by-ecosystem.md | Reached from this map · [/products/by-ecosystem/](/products/by-ecosystem/) |
 | products/by-status.md | Reached from this map · [/products/by-status/](/products/by-status/) |
@@ -253,7 +249,7 @@ templates intentionally repeat headings.
 | verify.md | Kept in Use and verify data · [/verify/](/verify/) |
 | vers.md | Reached from this map · [/vers/](/vers/) |
 | automated-merge-threat-model.md | Reached from this map · [/automated-merge-threat-model/](/automated-merge-threat-model/) |
-| ci-surface-migration.md | Reached from this map · [/ci-surface-migration/](/ci-surface-migration/) |
+| ci-surface-migration.md | Reached from this map · [/ci-surface-migration/](/ci-surface-migration/) · [xeol](/ci-surface-migration/#xeol-replacement-workflow) · [pre-commit](/ci-surface-migration/#pre-commit-hooks) |
 | decisions/0012-docs-structure.md | Kept in Standard and contribute · [/decisions/0012-docs-structure/](/decisions/0012-docs-structure/) |
 | decisions/runtime-baseline-0.2.7.md | Reached from this map · [/decisions/runtime-baseline-0.2.7/](/decisions/runtime-baseline-0.2.7/) |
 | decisions/thin-registries.md | Reached from this map · [/decisions/thin-registries/](/decisions/thin-registries/) |

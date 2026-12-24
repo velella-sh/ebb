@@ -50,21 +50,18 @@ jobs:
           purls: |
             pkg:npm/axios@1.6.0
             pkg:generic/node@24.0.0
-          fail-on: deprecated
 
       - name: Run Ebb Action with Warning Only (Scheduled)
         uses: ./
         with:
           purls: |
             pkg:generic/node@22.0.0
-          fail-on: deprecated
 
-      - name: Run Ebb Action with Warning Only (fail-on none)
+      - name: Run Ebb Action with Deprecated Finding
         uses: ./
         with:
           purls: |
             pkg:npm/request@2.88.2
-          fail-on: none
 
   public-tags:
     name: Public Ebb action tags (no checkout)
@@ -196,7 +193,6 @@ jobs:
         uses: velella-sh/ebb@3eb47461c19755e87830ccb2c60f421c52004f10 # v0.2.6
         with:
           file: outside.cdx.json
-          fail-on: end-of-life
       - name: Compare with the matching canary
         env:
           GH_TOKEN: ${{ github.token }}

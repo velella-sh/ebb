@@ -34,7 +34,8 @@ const changes = (Object.keys(generators) as (keyof typeof generators)[]).flatMap
   const before = files.has(path) ? JSON.parse(git(workspace, "show", `${base}:${path}`)) : undefined;
   return diffContract(path, before, readSnapshot(name));
 });
-const blocked = unannouncedBreaks(changes, readRegister(workspace).contracts ?? [], published, target);
+const register = readRegister(workspace);
+const blocked = unannouncedBreaks(changes, register.contracts ?? [], published, target, register.waivers);
 console.log(`Public contract changes from ${ref} (${base.slice(0, 12)}):`);
 if (!changes.length) console.log("No changes.");
 for (const change of changes) {

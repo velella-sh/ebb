@@ -56,8 +56,6 @@ The Lifecycle Format has no version number. Producers and consumers MUST NOT ide
 | [GPU compatibility](https://velella.sh/ebb/spec/gpu-compatibility/) | Additive offline framework, CUDA and NVIDIA driver compatibility contract |
 | [Database driver compatibility](https://velella.sh/ebb/spec/database-driver-compatibility/) | Additive offline joint database driver, server and runtime compatibility contract |
 | [Kubernetes compatibility](https://velella.sh/ebb/spec/kubernetes-compatibility/) | Additive offline directional Kubernetes version skew contract |
-| [Support optimizer](https://velella.sh/ebb/spec/support-optimizer/) | Additive offline ranking of compatible version tuples by guaranteed shared support |
-| [Upgrade paths](https://velella.sh/ebb/spec/upgrade-paths/) | Additive offline evidence-backed routes between two compatible version tuples |
 | [Decision diff](https://velella.sh/ebb/spec/decision-diff/) | Additive offline explanation of whether elapsed time or revised evidence changed a verdict |
 | [npm version depth](https://velella.sh/ebb/spec/npm-version-depth/) | Version-level npm deprecation ranges, immutable corrections and fixed-cohort coverage |
 | [PyPI yanked releases](https://velella.sh/ebb/spec/pypi-yanked/) | Complete PyPI file withdrawal snapshots, reinstatements, preserved reasons and fixed-cohort coverage |
