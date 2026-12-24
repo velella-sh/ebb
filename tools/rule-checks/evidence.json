@@ -12837,8 +12837,8 @@
     },
     {
       "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
-      "sha256": "43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
-      "at": "2026-12-22"
+      "sha256": "95ea816514d506bab329c8d41e440e93e9b0ee74453249426055005d82b5ddbc",
+      "at": "2026-12-24"
     },
     {
       "url": "https://packaging.python.org/en/latest/specifications/project-status-markers/",
@@ -27503,6 +27503,36 @@
       "at": "2026-12-09",
       "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/ff98caebf7baa9f6adaa1836aeb46e1bae134dc2dfb0aea9e9ca02f971d1676e.snapshot",
       "sha256": "ff98caebf7baa9f6adaa1836aeb46e1bae134dc2dfb0aea9e9ca02f971d1676e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/e6cfedd5ebe49780f70f53eddc0b69d05c781d85/importer-evidence/registries-rest/2026-12-24/0ba49b60ff771348a0bd95b1ec459df3e4ca2d9535063eb2281ec1eeb2f24ba4",
+      "sha256": "0ba49b60ff771348a0bd95b1ec459df3e4ca2d9535063eb2281ec1eeb2f24ba4",
+      "at": "2026-12-24",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6cfedd5ebe49780f70f53eddc0b69d05c781d85/importer-evidence/registries-rest/2026-12-24/0ba49b60ff771348a0bd95b1ec459df3e4ca2d9535063eb2281ec1eeb2f24ba4"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/e6cfedd5ebe49780f70f53eddc0b69d05c781d85/importer-evidence/registries-rest/2026-12-24/10134c88be5b9cf099b4b23c758c26a85f47097243c082f126019f1b3dbbf654",
+      "sha256": "10134c88be5b9cf099b4b23c758c26a85f47097243c082f126019f1b3dbbf654",
+      "at": "2026-12-24",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6cfedd5ebe49780f70f53eddc0b69d05c781d85/importer-evidence/registries-rest/2026-12-24/10134c88be5b9cf099b4b23c758c26a85f47097243c082f126019f1b3dbbf654"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/e6cfedd5ebe49780f70f53eddc0b69d05c781d85/importer-evidence/registries-rest/2026-12-24/71a02a2ae97a88c48c126f7a46391ce66cbfe53d01778ff2eeec7f0dfac6dffe",
+      "sha256": "71a02a2ae97a88c48c126f7a46391ce66cbfe53d01778ff2eeec7f0dfac6dffe",
+      "at": "2026-12-24",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6cfedd5ebe49780f70f53eddc0b69d05c781d85/importer-evidence/registries-rest/2026-12-24/71a02a2ae97a88c48c126f7a46391ce66cbfe53d01778ff2eeec7f0dfac6dffe"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/e6cfedd5ebe49780f70f53eddc0b69d05c781d85/importer-evidence/registries-rest/2026-12-24/95ea816514d506bab329c8d41e440e93e9b0ee74453249426055005d82b5ddbc",
+      "sha256": "95ea816514d506bab329c8d41e440e93e9b0ee74453249426055005d82b5ddbc",
+      "at": "2026-12-24",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6cfedd5ebe49780f70f53eddc0b69d05c781d85/importer-evidence/registries-rest/2026-12-24/95ea816514d506bab329c8d41e440e93e9b0ee74453249426055005d82b5ddbc"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/e6cfedd5ebe49780f70f53eddc0b69d05c781d85/importer-evidence/registries-rest/2026-12-24/fdc85ce877f2b12a73f803c04120222dcbb1101089d9dd0cb0bd78d8dc47e86c",
+      "sha256": "fdc85ce877f2b12a73f803c04120222dcbb1101089d9dd0cb0bd78d8dc47e86c",
+      "at": "2026-12-24",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6cfedd5ebe49780f70f53eddc0b69d05c781d85/importer-evidence/registries-rest/2026-12-24/fdc85ce877f2b12a73f803c04120222dcbb1101089d9dd0cb0bd78d8dc47e86c"
     },
     {
       "url": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/01f1eb64630673b487a4f5ad5e4fba2267810b2009ab7f6d9ecaf1731703cb00-9343149d1efc07fdd4298802f6a48cb5402fe28a509fab73dfef79047b5294b9",
@@ -263355,6 +263385,18 @@
         "url": "https://pypi.org/simple/urllib3/",
         "sha256": "71a02a2ae97a88c48c126f7a46391ce66cbfe53d01778ff2eeec7f0dfac6dffe",
         "pointer": "/files/149/yanked"
+      }
+    ],
+    "python.package.urllib3.yanked-2-0-1": [
+      {
+        "url": "https://pypi.org/simple/urllib3/",
+        "sha256": "71a02a2ae97a88c48c126f7a46391ce66cbfe53d01778ff2eeec7f0dfac6dffe",
+        "pointer": "/files/150/yanked"
+      },
+      {
+        "url": "https://pypi.org/simple/urllib3/",
+        "sha256": "71a02a2ae97a88c48c126f7a46391ce66cbfe53d01778ff2eeec7f0dfac6dffe",
+        "pointer": "/files/151/yanked"
       }
     ],
     "python.package.verspec.archived": [
