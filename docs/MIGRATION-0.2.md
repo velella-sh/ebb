@@ -22,9 +22,9 @@ Ebb 0.2.0 establishes the stable Core API, zero runtime dependencies, multi-runt
    - All primary functions and types are exported directly from `@velella/ebb`. Deep subpath imports (such as `@velella/ebb/check.js`) are deprecated.
 2. **Zero Runtime Dependencies:**
    - Ebb has completely eliminated external runtime dependencies (`dependencies: {}`).
-   - Signature verification previously requiring `@sigstore/*` or external crypto wrappers now runs purely on standard `node:crypto` via `@velella/ebb/verify`.
+   - Signature verification previously requiring `@sigstore/*` or external crypto wrappers now runs purely on standard `node:crypto` via `@velella/ebb/data`.
 3. **Modular Ecosystem Subpaths & Scoped Instances:**
-   - Rather than loading the entire registry into memory, applications can import specific ecosystem data modules (`@velella/ebb/data/<ecosystem>`) and initialize lightweight instances via `createEbb({ ecosystems: [...] })`.
+   - Rather than loading the entire registry into memory, applications can import specific ecosystem data modules (`@velella/ebb/data/ecosystems/<ecosystem>`) and initialize lightweight instances via `createEbb({ ecosystems: [...] })`.
 4. **Lazy Data Loading:**
    - The root `@velella/ebb` entry point loads ecosystem data on first lookup. See the [Node.js measurements](https://velella.sh/ebb/benchmarks/).
    - For long-running servers and background workers, an explicit `preload()` function is provided to warm up data caches ahead of time.
@@ -111,7 +111,7 @@ import { verifyDataBundle } from "@velella/ebb";
 ```
 <!-- example: illustrative requires bundle bytes, detached signature, and verifier options from the caller -->
 ```ts
-import { verifyArtifactSignature, verifyDataBundle } from "@velella/ebb/verify";
+import { verifyArtifactSignature, verifyDataBundle } from "@velella/ebb/data";
 
 // Runs with zero external dependencies via standard node:crypto
 const verified = verifyDataBundle(bundleBytes, signatureJson, options);
@@ -126,8 +126,8 @@ If your tool (such as a CI scanner) detects specific language manifests in a rep
 
 ```ts
 import { createEbb } from "@velella/ebb/create";
-import npmModule from "@velella/ebb/data/npm";
-import pythonModule from "@velella/ebb/data/python";
+import npmModule from "@velella/ebb/data/ecosystems/npm";
+import pythonModule from "@velella/ebb/data/ecosystems/python";
 
 // Instantiate a scoped scanner with only npm and python data
 const ebb = createEbb({ ecosystems: [npmModule, pythonModule] });
