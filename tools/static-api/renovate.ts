@@ -4,7 +4,7 @@
  * Each feed contains `releases` ([{ version, isDeprecated }]) plus `homepage` and `sourceUrl`.
  */
 
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 import { purlToApiPath } from "../../src/api.js";
@@ -192,23 +192,23 @@ export async function writeRenovateFeeds(options: WriteRenovateFeedsOptions): Pr
 
     const relativePath = renovateFeedPath(identity);
     const fullPath = join(options.outDir, relativePath);
-    await mkdir(dirname(fullPath), { recursive: true });
-    await writeFile(fullPath, feedJson, "utf8");
+    mkdirSync(dirname(fullPath), { recursive: true });
+    writeFileSync(fullPath, feedJson, "utf8");
 
     // Also support percent-encoded alias if namespace contains @ (e.g. %40angular)
     if (relativePath.includes("/@")) {
       const encodedRelPath = relativePath.replace("/@", "/%40");
       const encodedFilePath = join(options.outDir, encodedRelPath);
-      await mkdir(dirname(encodedFilePath), { recursive: true });
-      await writeFile(encodedFilePath, feedJson, "utf8");
+      mkdirSync(dirname(encodedFilePath), { recursive: true });
+      writeFileSync(encodedFilePath, feedJson, "utf8");
     }
 
     // Also support unnamespaced alias for library images like docker/library/node.json -> docker/node.json
     if (relativePath.includes("/library/")) {
       const shortRelPath = relativePath.replace("/library/", "/");
       const shortFilePath = join(options.outDir, shortRelPath);
-      await mkdir(dirname(shortFilePath), { recursive: true });
-      await writeFile(shortFilePath, feedJson, "utf8");
+      mkdirSync(dirname(shortFilePath), { recursive: true });
+      writeFileSync(shortFilePath, feedJson, "utf8");
     }
 
     const deprecatedCount = releases.filter((r) => r.isDeprecated).length;

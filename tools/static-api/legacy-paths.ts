@@ -1,5 +1,5 @@
-import { existsSync } from "node:fs";
-import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { purlToApiPath } from "../../src/api.js";
 import { canonicalByLegacy } from "../importers/canonical.js";
@@ -30,8 +30,8 @@ export async function writeLegacyPaths(outDir: string, baseUrl: string): Promise
 
     const document = JSON.parse(await readFile(source, "utf8")) as Record<string, unknown>;
     const target = join(outDir, legacyPath);
-    await mkdir(dirname(target), { recursive: true });
-    await writeFile(
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(
       target,
       JSON.stringify(
         { ...document, canonical: { purl: canonical, path: canonicalPath, url: `${baseUrl}/${canonicalPath}` } },
@@ -46,8 +46,8 @@ export async function writeLegacyPaths(outDir: string, baseUrl: string): Promise
       const from = join(outDir, prefix, swapExtension(canonicalPath, extension));
       if (!existsSync(from)) continue;
       const to = join(outDir, prefix, swapExtension(legacyPath, extension));
-      await mkdir(dirname(to), { recursive: true });
-      await copyFile(from, to);
+      mkdirSync(dirname(to), { recursive: true });
+      copyFileSync(from, to);
       written.push(`${prefix}${swapExtension(legacyPath, extension)}`);
     }
   }

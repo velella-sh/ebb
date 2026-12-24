@@ -124,9 +124,13 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
       process.exitCode = runTests([...args.slice(1), ...flags, ...parallel, ...serial]);
     } else {
       const shard = process.env.EBB_TEST_SHARD;
-      const selected = shard
-        ? shardTests(parallel, shard, JSON.parse(readFileSync("tools/testing/durations.json", "utf8")))
-        : parallel;
+      const recorded = (): Record<string, number> => JSON.parse(readFileSync("tools/testing/durations.json", "utf8"));
+      let selected = shard ? shardTests(parallel, shard, recorded()) : parallel;
+      // Local shortcut: skip files recorded at 30 seconds or more. CI still runs everything.
+      if (args[1] === "--fast") {
+        const seconds = recorded();
+        selected = selected.filter((file) => (seconds[file] ?? 1) < 30);
+      }
       // Visible in the job log, so a shard that silently runs everything is noticed.
       console.log(`Test shard ${shard ?? "all"}: ${selected.length} of ${parallel.length} parallel files`);
       // The two serial files stay together on the first shard. An empty list would make node discover every test.

@@ -3,7 +3,7 @@
  * component that still has a deadline on or after the data date.
  */
 
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 import { purlToApiPath } from "../../src/api.js";
@@ -46,8 +46,8 @@ function aggregateWindow(reference: string): { asOf: string; within: number } {
 
 async function writeFeed(outDir: string, relativePath: string, body: string): Promise<void> {
   const file = join(outDir, relativePath);
-  await mkdir(dirname(file), { recursive: true });
-  await writeFile(file, body, "utf8");
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, body, "utf8");
 }
 
 /**

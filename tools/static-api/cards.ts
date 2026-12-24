@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { existsSync } from "node:fs";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import type { ReleaseLine } from "../../src/pick-version.js";
 import { type EolPrediction, isDatedEnd } from "../../src/predict.js";
@@ -111,8 +111,8 @@ export async function writeTimelineCard(options: CardOptions): Promise<CardIndex
   const bytes = Buffer.byteLength(svg);
   if (bytes > CARD_MAX_BYTES) throw new Error(`Timeline card ${path} exceeds ${CARD_MAX_BYTES} bytes: ${bytes}`);
   const file = join(options.outDir, path);
-  await mkdir(dirname(file), { recursive: true });
-  await writeFile(file, svg, "utf8");
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, svg, "utf8");
   return { path, sha256: createHash("sha256").update(svg).digest("hex"), bytes };
 }
 

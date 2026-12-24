@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { purlToApiPath } from "../../src/api.js";
 import { parsePurl } from "../../src/purl.js";
@@ -35,8 +35,8 @@ export async function writeDeclaredBadges(outDir: string, entries: readonly Decl
     json: JSON.stringify(declaredBadgeEndpoint(entry), null, 2),
   }));
   for (const { base, svg, json } of assets) {
-    await mkdir(dirname(base), { recursive: true });
-    await writeFile(`${base}.svg`, svg, "utf8");
-    await writeFile(`${base}.json`, `${json}\n`, "utf8");
+    mkdirSync(dirname(base), { recursive: true });
+    writeFileSync(`${base}.svg`, svg, "utf8");
+    writeFileSync(`${base}.json`, `${json}\n`, "utf8");
   }
 }

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { existsSync } from "node:fs";
-import { copyFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { readdir, readFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { gzipSync } from "node:zlib";
 
@@ -94,8 +94,8 @@ interface InterchangeIndexEntry {
 async function writeInterchange(outDir: string, path: string, document: unknown): Promise<InterchangeIndexEntry> {
   const file = join(outDir, path);
   const json = JSON.stringify(sortKeys(document), null, 2);
-  await mkdir(dirname(file), { recursive: true });
-  await writeFile(file, json, "utf8");
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, json, "utf8");
   return { path, sha256: sha256Hex(json) };
 }
 
@@ -249,15 +249,15 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
   const dataVersion = maxDataDate.replace(/-/g, ".");
 
   // Ensure output directory exists
-  await mkdir(outDir, { recursive: true });
+  mkdirSync(outDir, { recursive: true });
   await writeDeclaredBadges(outDir, declarations);
 
   const aliasesPath = join(registryDir, "aliases.json");
-  if (existsSync(aliasesPath)) await copyFile(aliasesPath, join(outDir, "aliases.json"));
+  if (existsSync(aliasesPath)) copyFileSync(aliasesPath, join(outDir, "aliases.json"));
 
   // Copy published JSON Schemas to /schemas/
   const schemasDir = join(outDir, "schemas");
-  await mkdir(schemasDir, { recursive: true });
+  mkdirSync(schemasDir, { recursive: true });
   const schemaFilesToCopy = [
     "static-api.v1.schema.json",
     "rule.v2.schema.json",
@@ -273,7 +273,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
   for (const schemaFile of schemaFilesToCopy) {
     try {
       const content = await readFile(join(root, "schemas", schemaFile), "utf8");
-      await writeFile(join(schemasDir, schemaFile), content, "utf8");
+      writeFileSync(join(schemasDir, schemaFile), content, "utf8");
     } catch {
       // Ignore if missing in tests
     }
@@ -290,9 +290,9 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
     );
     if (tables.length) {
       const compatDir = join(outDir, "compat");
-      await mkdir(compatDir, { recursive: true });
+      mkdirSync(compatDir, { recursive: true });
       for (const { name } of tables) {
-        await copyFile(join(tablesDir, name), join(compatDir, name.replace(/\.compat\.json$/, ".json")));
+        copyFileSync(join(tablesDir, name), join(compatDir, name.replace(/\.compat\.json$/, ".json")));
       }
     }
   }
@@ -303,7 +303,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
       const source = join(tablesDir, path);
       if (!existsSync(source)) return [];
       const bytes = await readFile(source);
-      await writeFile(join(outDir, path), bytes);
+      writeFileSync(join(outDir, path), bytes);
       const key = name === "image-variants" ? "imageVariants" : name === "release-metadata" ? "releaseMetadata" : name;
       return [[key, { path, sha256: sha256Hex(bytes) }]] as const;
     }),
@@ -351,7 +351,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
       }
     }
     predictionIndex = { path: "predictions.json", sha256: sha256Hex(bytes), dataVersion };
-    await writeFile(join(outDir, predictionIndex.path), bytes);
+    writeFileSync(join(outDir, predictionIndex.path), bytes);
   }
 
   const cardEvidence = await loadCardEvidence(root);
@@ -468,15 +468,15 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
     const compHash = sha256Hex(compJson);
 
     const fullFilePath = join(outDir, relPath);
-    await mkdir(dirname(fullFilePath), { recursive: true });
-    await writeFile(fullFilePath, compJson, "utf8");
+    mkdirSync(dirname(fullFilePath), { recursive: true });
+    writeFileSync(fullFilePath, compJson, "utf8");
 
     // Also support percent-encoded alias if namespace contains @ (e.g. %40angular)
     if (relPath.includes("/@")) {
       const encodedRelPath = relPath.replace("/@", "/%40");
       const encodedFilePath = join(outDir, encodedRelPath);
-      await mkdir(dirname(encodedFilePath), { recursive: true });
-      await writeFile(encodedFilePath, compJson, "utf8");
+      mkdirSync(dirname(encodedFilePath), { recursive: true });
+      writeFileSync(encodedFilePath, compJson, "utf8");
     }
 
     // Interchange exports preserve stated milestones. API rule results use the
@@ -559,12 +559,12 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
     };
 
     const ecoJson = JSON.stringify(sortKeys(ecoDoc), null, 2);
-    await writeFile(join(outDir, `${ecoName}.json`), ecoJson, "utf8");
+    writeFileSync(join(outDir, `${ecoName}.json`), ecoJson, "utf8");
 
     // Also in ecosystems/ subdirectory
     const ecoSubdir = join(outDir, "ecosystems");
-    await mkdir(ecoSubdir, { recursive: true });
-    await writeFile(join(ecoSubdir, `${ecoName}.json`), ecoJson, "utf8");
+    mkdirSync(ecoSubdir, { recursive: true });
+    writeFileSync(join(ecoSubdir, `${ecoName}.json`), ecoJson, "utf8");
 
     ecosystemsSummary.push({
       name: ecoName,
@@ -586,7 +586,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
     ecosystemsCount: ecosystemsSummary.length,
     ecosystems: ecosystemsSummary,
   };
-  await writeFile(join(outDir, "ecosystems.json"), JSON.stringify(sortKeys(ecosystemsDoc), null, 2), "utf8");
+  writeFileSync(join(outDir, "ecosystems.json"), JSON.stringify(sortKeys(ecosystemsDoc), null, 2), "utf8");
 
   // 4. Generate all.json and compute its gzip size
   const sortedAllRules = [...allRules].sort((a, b) => a.id.localeCompare(b.id));
@@ -608,7 +608,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
     gzipBytes: allGzip.length,
   };
   const finalAllJson = JSON.stringify(sortKeys(allWithGzip));
-  await writeFile(join(outDir, "all.json"), finalAllJson, "utf8");
+  writeFileSync(join(outDir, "all.json"), finalAllJson, "utf8");
 
   // 5. Generate index.json
   let latestReviewDate = "1970-01-01";
@@ -644,7 +644,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
   };
   const indexJson = JSON.stringify(indexDoc);
   const indexGzip = gzipSync(Buffer.from(indexJson, "utf8"));
-  await writeFile(join(outDir, "index.json"), indexJson, "utf8");
+  writeFileSync(join(outDir, "index.json"), indexJson, "utf8");
 
   // 6. Generate upcoming.json
   const upcomingRules: Array<{
@@ -690,7 +690,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
     count: upcomingRules.length,
     upcoming: upcomingRules,
   };
-  await writeFile(join(outDir, "upcoming.json"), JSON.stringify(sortKeys(upcomingDoc), null, 2), "utf8");
+  writeFileSync(join(outDir, "upcoming.json"), JSON.stringify(sortKeys(upcomingDoc), null, 2), "utf8");
 
   // 7. Generate recent.json
   const recentRules: Array<{
@@ -738,7 +738,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
     count: recentRules.length,
     recent: recentRules,
   };
-  await writeFile(join(outDir, "recent.json"), JSON.stringify(sortKeys(recentDoc), null, 2), "utf8");
+  writeFileSync(join(outDir, "recent.json"), JSON.stringify(sortKeys(recentDoc), null, 2), "utf8");
 
   // 7b. Generate releases.json (Sub-issue 5)
   const changelogPath = join(root, "DATA-CHANGELOG.md");
@@ -809,7 +809,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
     count: releasesList.length,
     releases: releasesList,
   };
-  await writeFile(join(outDir, "releases.json"), JSON.stringify(sortKeys(releasesDoc), null, 2), "utf8");
+  writeFileSync(join(outDir, "releases.json"), JSON.stringify(sortKeys(releasesDoc), null, 2), "utf8");
 
   // 8. Generate search-index.json (prefix search index) with budget check and splitting
   const searchBudget = options.searchBudget ?? pkgJson.ebb?.staticApiBudgets?.searchGzip ?? 25 * 1024;
@@ -849,7 +849,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
   if (searchGzip.length > searchBudget) {
     // Split search index by first letter when exceeding budget
     const splitDir = join(outDir, "search-index");
-    await mkdir(splitDir, { recursive: true });
+    mkdirSync(splitDir, { recursive: true });
     const partitions: Record<string, typeof nameSearchItems> = {};
     for (const item of nameSearchItems) {
       const letter = (item.name[0] ?? "_").toLowerCase();
@@ -883,7 +883,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
         items: group,
         prefixes: partPrefixes,
       };
-      await writeFile(join(splitDir, `${letter}.json`), JSON.stringify(sortKeys(partDoc)), "utf8");
+      writeFileSync(join(splitDir, `${letter}.json`), JSON.stringify(sortKeys(partDoc)), "utf8");
       partitionMap[letter] = `search-index/${letter}.json`;
     }
 
@@ -895,14 +895,14 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
       split: true,
       partitions: partitionMap,
     };
-    await writeFile(join(outDir, "search-index.json"), JSON.stringify(sortKeys(splitIndexDoc), null, 2), "utf8");
+    writeFileSync(join(outDir, "search-index.json"), JSON.stringify(sortKeys(splitIndexDoc), null, 2), "utf8");
   } else {
-    await writeFile(join(outDir, "search-index.json"), searchJson, "utf8");
+    writeFileSync(join(outDir, "search-index.json"), searchJson, "utf8");
   }
 
   // 9. Generate rules/<rule-id>.json files
   const rulesDir = join(outDir, "rules");
-  await mkdir(rulesDir, { recursive: true });
+  mkdirSync(rulesDir, { recursive: true });
   for (const rule of allRules) {
     const encodedId = encodeURIComponent(rule.id);
     const ruleDoc = {
@@ -913,9 +913,9 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
       rule,
     };
     const ruleJson = JSON.stringify(sortKeys(ruleDoc), null, 2);
-    await writeFile(join(rulesDir, `${encodedId}.json`), ruleJson, "utf8");
+    writeFileSync(join(rulesDir, `${encodedId}.json`), ruleJson, "utf8");
     if (encodedId !== rule.id && !rule.id.includes("/")) {
-      await writeFile(join(rulesDir, `${rule.id}.json`), ruleJson, "utf8");
+      writeFileSync(join(rulesDir, `${rule.id}.json`), ruleJson, "utf8");
     }
   }
 
@@ -936,11 +936,11 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
     },
   };
   const metaJson = JSON.stringify(sortKeys(metaDoc), null, 2);
-  await writeFile(join(outDir, "meta.json"), metaJson, "utf8");
+  writeFileSync(join(outDir, "meta.json"), metaJson, "utf8");
 
   // 11. Generate openapi.json (Sub-issue 5)
   const openApiDoc = await generateOpenApi({ root, baseUrl, version });
-  await writeFile(join(outDir, "openapi.json"), JSON.stringify(sortKeys(openApiDoc), null, 2), "utf8");
+  writeFileSync(join(outDir, "openapi.json"), JSON.stringify(sortKeys(openApiDoc), null, 2), "utf8");
 
   // 12. Generate 404.json for unknown components/rules (Sub-issue 6)
   const notFoundDoc = {
@@ -949,11 +949,11 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
     error: "Not Found",
     message: "Component or rule not found. A 404 does not mean supported; it means Ebb has no lifecycle data for it.",
   };
-  await writeFile(join(outDir, "404.json"), JSON.stringify(sortKeys(notFoundDoc), null, 2), "utf8");
+  writeFileSync(join(outDir, "404.json"), JSON.stringify(sortKeys(notFoundDoc), null, 2), "utf8");
 
   // 13. Generate sources/<rule-id>.json files
   const sourcesDir = join(outDir, "sources");
-  await mkdir(sourcesDir, { recursive: true });
+  mkdirSync(sourcesDir, { recursive: true });
   for (const rule of allRules) {
     const res = sourcesOf(rule.id, { rules: allRules });
     const ruleSourcesDoc = {
@@ -963,7 +963,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
       generatedAt: createdAt,
       ...res,
     };
-    await writeFile(join(sourcesDir, `${rule.id}.json`), JSON.stringify(sortKeys(ruleSourcesDoc), null, 2), "utf8");
+    writeFileSync(join(sourcesDir, `${rule.id}.json`), JSON.stringify(sortKeys(ruleSourcesDoc), null, 2), "utf8");
   }
 
   return {
