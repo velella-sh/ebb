@@ -220,7 +220,7 @@ Also available without installing anything: the [static JSON API](docs/static-ap
 - **Measured in public.** A weekly audit reports how many sampled rules could be checked and how many of those were right. See the [method and results](docs/accuracy.md) and the [comparison with other databases](docs/compare.md).
 
 <!-- precision:start -->
-Audit 2026-12-21: [coverage](docs/accuracy.md#coverage) 25.0% (498/1990) of sampled rules could be checked · [correctness](docs/accuracy.md#correctness) 92.0% (458/498) of checked rules were right.
+Audit 2026-12-24: [coverage](docs/accuracy.md#coverage) 81.3% (1673/2059) of sampled rules could be checked · [correctness](docs/accuracy.md#correctness) 99.1% (1658/1673) of checked rules were right.
 <!-- precision:end -->
 
 <!-- numbers:start -->

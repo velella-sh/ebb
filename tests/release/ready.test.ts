@@ -63,14 +63,16 @@ test("each failed condition blocks the release and names its reason", () => {
   }
 });
 
-test("only 0.3.0 accepts quarantines and switched-off importers, never a stale summary", () => {
-  const safety = { ...ready.safety!, quarantines: 2, importersOff: 3 };
-  const condition = (patch: Partial<ReadinessInput>) =>
-    evaluate({ ...ready, safety, ...patch }).conditions.find((c) => c.id === "safety-checks")!;
-  assert.equal(condition({ version: "0.3.0" }).ok, true);
-  assert.match(condition({ version: "0.3.0" }).detail, /2 quarantines, 3 importers switched off/);
-  assert.equal(condition({ version: "0.3.1" }).ok, false);
-  assert.equal(condition({ version: "0.3.0", safety: { ...safety, weekEnding: "2026-01-01" } }).ok, false);
+test("quarantines, switched-off importers and a stale summary each block the release", () => {
+  const condition = (patch: Partial<typeof ready.safety>) =>
+    evaluate({ ...ready, version: "0.3.0", safety: { ...ready.safety!, ...patch } }).conditions.find(
+      (c) => c.id === "safety-checks",
+    )!;
+  assert.equal(condition({}).ok, true);
+  assert.match(condition({ quarantines: 2, importersOff: 3 }).detail, /2 quarantines, 3 importers switched off/);
+  assert.equal(condition({ quarantines: 2 }).ok, false);
+  assert.equal(condition({ importersOff: 3 }).ok, false);
+  assert.equal(condition({ weekEnding: "2026-01-01" }).ok, false);
 });
 
 test("unreadable facts never count as passing", () => {

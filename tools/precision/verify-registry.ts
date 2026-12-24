@@ -37,6 +37,12 @@ function versions(rule: Rule, rows: Flag[]): Verdict {
     : "disagree";
 }
 
+function removed(rule: Rule, rows: { version: string; gone: boolean }[]): Verdict {
+  const selected = rows.filter((row) => versContains(rule.vers, row.version));
+  if (!selected.length || rule.replacement) return "unverified";
+  return rule.event === "removed" && selected.every((row) => row.gone) ? "agree" : "disagree";
+}
+
 export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | undefined> {
   // Select an independent verifier without changing the sampling cohort.
   const type = rule.purl.slice(4).split("/")[0]!;
@@ -91,16 +97,21 @@ export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | 
       const rows = Object.entries<{ deprecated?: string }>(data.versions).map(([version, { deprecated }]) => {
         const message = deprecated?.trim() ?? "";
         const successor = message.match(
-          /(?:use|moved to|renamed to|replaced by)\s+[`'"]?((?:@[\w.-]+\/)?[\w-]+(?:\.[\w-]+)*)/i,
+          /\b(?:use|moved to|renamed to|replaced by)\s+[`'"]?((?:@[\w.-]+\/)?[\w-]+(?:\.[\w-]+)*)/i,
         )?.[1];
         return {
           version,
           flag: !!message,
           ended: /no longer (?:supported|maintained)/i.test(message),
           successor:
-            owner === "npm-deprecated" && successor && !/^(the|a|an|this|instead|version)$/i.test(successor)
-              ? successor
-              : undefined,
+            owner !== "npm-deprecated" ||
+            !successor ||
+            /^(the|a|an|this|instead|version|it|your|import|require)$/i.test(successor)
+              ? undefined
+              : // "use X or similar" names X; a rule may quote the whole phrase.
+                rule.replacement === successor + " or similar"
+                ? rule.replacement
+                : successor,
         };
       });
       if (rule.replacement && rows.every((r) => !r.successor)) return "unverified";
@@ -187,6 +198,17 @@ export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | 
       return agrees && rule.event === "deprecated" && !rule.replacement ? "agree" : "disagree";
     }
     case "rust-2": {
+      if (source.startsWith("https://index.crates.io/")) {
+        const rows = (await read(source))
+          .trim()
+          .split("\n")
+          .map((line) => JSON.parse(line) as { name: string; vers: string; yanked: boolean })
+          .filter((row) => row.name === name);
+        return removed(
+          rule,
+          rows.map((row) => ({ version: row.vers, gone: row.yanked })),
+        );
+      }
       const id = source.match(/RUSTSEC-\d+-\d+/)?.[0];
       if (!id) return "unverified";
       const page = await read("https://rustsec.org/advisories/" + id + ".html");
@@ -194,6 +216,45 @@ export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | 
       if (rule.replacement && !page.includes(rule.replacement)) return "disagree";
       return compare("vers:cargo/*", rule.replacement);
     }
+    case "pypi-yanked": {
+      const { releases } = JSON.parse(await read("https://pypi.org/pypi/" + name + "/json")) as {
+        releases: Record<string, { yanked: boolean }[]>;
+      };
+      return removed(
+        rule,
+        Object.entries(releases)
+          .filter(([, files]) => files.length)
+          .map(([version, files]) => ({ version, gone: files.every((file) => file.yanked) })),
+      );
+    }
+    case "hackage-deprecations": {
+      // Version-level preferences live in another document; only whole-package claims are read here.
+      if (rule.vers !== "vers:intdot/*") return "unverified";
+      const list = JSON.parse(await read("https://hackage.haskell.org/packages/deprecated.json")) as {
+        "deprecated-package": string;
+        "in-favour-of": string[];
+      }[];
+      const entry = list.find((item) => item["deprecated-package"] === name);
+      if (!entry) return "disagree";
+      const successors = entry["in-favour-of"].map((other) => "pkg:hackage/" + other);
+      // Several listed successors name no single one, so a rule that picks none is still right.
+      const only = successors.length === 1 ? successors[0] : undefined;
+      return compare("vers:intdot/*", successors.find((other) => other === rule.replacement) ?? only);
+    }
+    case "dotnet-1": {
+      if (!source.endsWith("/releases-index.json")) return "unverified";
+      const channel = rule.vers.match(/>=(\d+\.\d+)\.0\|/)?.[1];
+      const rows = (JSON.parse(await read(source)) as { "releases-index": Record<string, string>[] })["releases-index"];
+      const row = rows.find((item) => item["channel-version"] === channel);
+      if (!row?.["eol-date"] || rule.event !== "end-of-support") return "unverified";
+      // The advised line must still be a supported long-term one.
+      const advised = rule.replacement?.match(/^\.NET (\d+) \(LTS\)/)?.[1];
+      const next = rows.find((item) => item["channel-version"] === advised + ".0");
+      if (rule.replacement && (next?.["release-type"] !== "lts" || next["support-phase"] !== "active"))
+        return "unverified";
+      return row["eol-date"] === rule.deadline ? "agree" : "disagree";
+    }
+    case "maven-relocations":
     case "java-2": {
       if (!source.startsWith("https://repo1.maven.org/")) return "unverified";
       const root = source.replace("repo1.maven.org", "repo.maven.apache.org").replace(/[^/]+\/[^/]+$/, "");
