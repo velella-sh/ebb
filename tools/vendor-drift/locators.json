@@ -3290,6 +3290,16 @@
   "https://web.archive.org/web/20261224111244/https://rubyonrails.org/maintenance": [
     {
       "kind": "text-near",
+      "pattern": "Minor releases will receive security fixes .{0,400}?{line} - Supported until ([A-Za-z]+ \\d{1,2}, \\d{4})",
+      "targets": [
+        {
+          "ruleId": "ruby.gem.rails-8.0.scheduled-end-of-life",
+          "line": "8.0.x"
+        }
+      ]
+    },
+    {
+      "kind": "text-near",
       "pattern": "Minor releases will receive bug fixes .{0,400}?{line} - Supported until ([A-Za-z]+ \\d{1,2}, \\d{4})",
       "targets": [
         {

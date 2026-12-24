@@ -650,7 +650,10 @@ export function vendorClaim(
           nodeSchedule && match.dates?.length === 1
             ? `${match.target.line} | End of life: ${match.dates[0]!.iso}`
             : match.block;
-        if (!block || !wording[rule.event].test(block)) continue;
+        if (!block) continue;
+        // The Rails security policy writes "end-of-life".
+        const prose = rule.purl === "pkg:gem/rails" ? block.replaceAll("end-of-life", "end of life") : block;
+        if (!wording[rule.event].test(prose)) continue;
         const deadline = match.target.releaseLine
           ? rule.releaseLineDeadlines?.[match.target.releaseLine]
           : rule.deadline;

@@ -426,3 +426,25 @@ test("an Azure Pipelines macOS image successor must be a listed image row", () =
   assert.equal(next("vers:intdot/16"), false);
   assert.equal(next("vers:intdot/13"), false);
 });
+
+test("only Rails may write end-of-life with hyphens", () => {
+  const url = "https://example.com/policy";
+  const page = captures(capture(url, "<p>It will reach its end-of-life. 8.0.x - Supported until January 31, 2027</p>"));
+  const locators = {
+    [url]: [
+      {
+        kind: "text-near" as const,
+        pattern: "It will reach .{0,100}?{line} - Supported until ([A-Za-z]+ \\d{1,2}, \\d{4})",
+        targets: [{ ruleId: "fixture.rule", line: "8.0.x" }],
+      },
+    ],
+  };
+  const claimFor = (purl: string) =>
+    vendorClaim(
+      rule(purl, "vers:gem/>=8.0.0|<8.1.0", "scheduled-end-of-life", [url], { deadline: "2027-01-31" }),
+      locators,
+      page,
+    );
+  assert.equal(claimFor("pkg:gem/rails").date, true);
+  assert.ok(claimFor("pkg:gem/other").reason);
+});

@@ -35,8 +35,17 @@ export function vendorLineRule(
 export function vendorPhasePair(left: RegistryV2Rule, right: RegistryV2Rule) {
   if (left.purl !== right.purl || left.vers !== right.vers || !left.deadline || !right.deadline) return false;
   const [first, last] = left.deadline < right.deadline ? [left, right] : [right, left];
+  // Rails can end bug fixes and security fixes on the same day, as it did for 8.0.
+  if (left.purl === "pkg:gem/rails") {
+    const [active, security] = left.event === "end-of-active-support" ? [left, right] : [right, left];
+    return (
+      active.event === "end-of-active-support" &&
+      (security.event === "scheduled-end-of-life" || security.event === "end-of-life") &&
+      active.deadline! <= security.deadline!
+    );
+  }
   if (first.deadline === last.deadline) return false;
-  if (left.purl === "pkg:generic/debian" || left.purl === "pkg:gem/rails")
+  if (left.purl === "pkg:generic/debian")
     return (
       first.event === "end-of-active-support" &&
       (last.event === "scheduled-end-of-life" || last.event === "end-of-life")
