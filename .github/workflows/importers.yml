@@ -125,6 +125,7 @@ jobs:
           {"importer":"pypi-yanked","ecosystem":"python"},
           {"importer":"python-release-cycle","ecosystem":"python"},
           {"importer":"ruby-1","ecosystem":"ruby"},
+          {"importer":"rubygems-archived","ecosystem":"ruby"},
           {"importer":"rust-1","ecosystem":"rust"},
           {"importer":"rust-2","ecosystem":"rust"},
           {"importer":"rustsec","ecosystem":"rust"},
@@ -132,6 +133,7 @@ jobs:
           {"importer":"serverless-2","ecosystem":"serverless"},
           {"importer":"shell-1","ecosystem":"shell"},
           {"importer":"swift-1","ecosystem":"swift"},
+          {"importer":"swiftpm-archived","ecosystem":"swift"},
           {"importer":"terraform-1","ecosystem":"terraform"}
           ]}') }}
     steps:
@@ -199,7 +201,7 @@ jobs:
           || github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
         env:
           IMPORTER: ${{ matrix.importer }}
-          GH_TOKEN: ${{ contains(fromJSON('["actions-archived","container-tags","runner-images","terraform-1"]'), matrix.importer) && github.token || '' }}
+          GH_TOKEN: ${{ contains(fromJSON('["actions-archived","rubygems-archived","swiftpm-archived","container-tags","runner-images","terraform-1"]'), matrix.importer) && github.token || '' }}
           PYPI_RANKED: ${{ vars.EBB_PYPI_RANKED }}
           HELM_CHART: ${{ (!inputs.registry-scope || inputs.registry-scope == 'weekly') && inputs.helm-chart || '' }}
         run: |
@@ -440,8 +442,8 @@ jobs:
           "helm-deprecated", "managed-aws-database", "managed-aws-kubernetes", "managed-azure-database", "managed-azure-kubernetes",
           "managed-google-database", "managed-google-kubernetes", "managed-heroku-database", "nodejs-schedule", "npm-deprecated", "npm-deprecated-versions", "npm-version-depth", "osv",
           "php-1", "php-2", "pypi-inactive", "pypi-status", "pypi-yanked", "python-release-cycle",
-          "ruby-1", "rust-1", "rust-2", "rustsec", "serverless-1", "serverless-2", "shell-1",
-          "swift-1", "terraform-1",
+          "ruby-1", "rubygems-archived", "rust-1", "rust-2", "rustsec", "serverless-1", "serverless-2", "shell-1",
+          "swift-1", "swiftpm-archived", "terraform-1",
           "distro-alpine", "debian-support-depth", "distro-debian", "distro-ubuntu", "vendor-rhel", "vendor-sles", "vendor-rds-postgres"
           ]}') }}
     uses: ./.github/workflows/_importer.yml
@@ -493,11 +495,13 @@ jobs:
           - pypi-status
           - python-release-cycle
           - ruby-1
+          - rubygems-archived
           - rust-1
           - serverless-1
           - serverless-2
           - shell-1
           - swift-1
+          - swiftpm-archived
           - terraform-1
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
