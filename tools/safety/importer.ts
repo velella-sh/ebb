@@ -7,10 +7,17 @@ import { validateRegistryV2, type RegistryV2 } from "../../src/registry.js";
 import { alignAdoptedDrafts, readOwnership } from "../importers/adopt.js";
 import { retainedRule } from "../importers/overlap-policy.js";
 import { vendorFeeds } from "../rule-checks/machine/vendor-feed.js";
-import { diffDrafts, loadAcknowledged } from "../importers/diff.js";
+import { diffDrafts, loadAcknowledged, type DraftDiff } from "../importers/diff.js";
 import type { DraftRegistry } from "../importers/types.js";
 import { promoteDrafts, renderPromotion } from "../importers/promote.js";
-import { detectAnomalies, quarantine, sourceHash, type QuarantineEvent } from "./anomaly.js";
+import {
+  detectAnomalies,
+  quarantine,
+  sourceHash,
+  type QuarantineEvent,
+  changeSignatures,
+  type Pending,
+} from "./anomaly.js";
 import { registryRules } from "../rules/rule-cases.js";
 import { prepareRegistryEvidence } from "./registry-evidence.js";
 import { prepareNpmEvidence } from "./npm-evidence.js";
@@ -30,12 +37,29 @@ import { nextSwitch, type ImporterSwitch } from "./switches.js";
 export interface SafetyState {
   version: number;
   lastRun: number;
-  pending?: { hash: string; confirmed: boolean };
+  pending?: Pending;
   resumeAfterFailures?: { added?: string; changed?: string };
   events: { at: string; run: string; event: QuarantineEvent; hash?: string; reasons: string[] }[];
 }
 
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
+
+function onlyChanges(diff: DraftDiff, only: Set<string>): DraftDiff {
+  const keep = <T extends { id: string }>(items: T[]) => items.filter(({ id }) => only.has(id));
+  return {
+    ...diff,
+    added: keep(diff.added),
+    changed: keep(diff.changed),
+    removed: keep(diff.removed),
+    ...(diff.supportContext && {
+      supportContext: {
+        ...diff.supportContext,
+        added: keep(diff.supportContext.added),
+        changed: keep(diff.supportContext.changed),
+      },
+    }),
+  };
+}
 
 export function planImporter(
   registry: RegistryV2,
@@ -45,14 +69,18 @@ export function planImporter(
   source?: string,
 ) {
   const diff = drafts ? diffDrafts(drafts, registry, acknowledged) : undefined;
-  const limited = diff ? budget(diff, registry.rules.length, state.resumeAfterFailures) : undefined;
+  const limit = (selected: NonNullable<typeof diff>) =>
+    budget(selected, registry.rules.length, state.resumeAfterFailures);
+  let limited = diff ? limit(diff) : undefined;
   const reasons = detectAnomalies(drafts, diff, registry.rules);
   const hash =
     drafts && (drafts.rules.length > 0 || drafts.supportContext?.claims.length)
       ? sourceHash(drafts, source)
       : undefined;
   const carried = !!limited && Object.values(limited.carried).some(Boolean);
-  return { diff, limited, reasons, hash, decision: quarantine(state.pending, hash, reasons, carried) };
+  const decision = quarantine(state.pending, hash, reasons, carried, diff ? changeSignatures(drafts!, diff) : {});
+  if (diff && decision.only) limited = limit(onlyChanges(diff, decision.only));
+  return { diff, limited, reasons, hash, decision };
 }
 
 function rollbackFor(importer: string) {
@@ -156,7 +184,9 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
     if (reportDispositions) {
       for (const id of plan.diff?.acknowledged ?? []) dispositions.set(id, { outcome: "acknowledged" });
       for (const { id } of [...(plan.diff?.added ?? []), ...(plan.diff?.changed ?? [])])
-        dispositions.set(id, { outcome: plan.decision.allow ? "carried" : "quarantined" });
+        dispositions.set(id, {
+          outcome: plan.decision.allow && (plan.decision.only?.has(id) ?? true) ? "carried" : "quarantined",
+        });
     }
     if (batch && plan.decision.allow) {
       const claimBatch = plan.limited?.supportContext;

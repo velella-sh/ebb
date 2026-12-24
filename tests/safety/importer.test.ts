@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { validateRegistryV2 } from "../../src/registry.js";
 import type { DraftRegistry } from "../../tools/importers/types.js";
-import { limitFor } from "../../tools/safety/budget.js";
+import { limitFor, policy } from "../../tools/safety/budget.js";
 import { planImporter, type SafetyState } from "../../tools/safety/importer.js";
 
 const idle: SafetyState = { version: 1, lastRun: 0, events: [] };
@@ -108,6 +108,22 @@ test("planImporter batches claims-only drafts and confirms an identical retry", 
   assert.equal(second.hash, first.hash);
   assert.equal(second.decision.allow, true);
   assert.deepEqual(second.decision.events, ["confirmed"]);
+});
+
+test("planImporter batches only the changes a moved source repeated", async () => {
+  const { registry, drafts } = await seededDrafts();
+  const base = drafts.rules[0]!;
+  const added = (index: number) => ({ ...base, id: `${base.id}.spike-${index}`, purl: `${base.purl}-${index}` });
+  const rules = Array.from({ length: policy.publisherPackages + 1 }, (_, index) => added(index));
+  const first = planImporter(registry, { ...drafts, rules }, idle);
+  assert.equal(first.decision.allow, false);
+
+  const moved = [...rules.slice(1), added(99)];
+  const second = planImporter(registry, { ...drafts, rules: moved }, { ...idle, pending: first.decision.pending! });
+  assert.equal(second.decision.allow, true);
+  assert.ok(second.limited!.batch.added.length > 0);
+  assert.ok(second.limited!.batch.added.every(({ id }) => second.decision.only!.has(id)));
+  assert.ok(!second.decision.only!.has(added(99).id));
 });
 
 // The entry point runs only as a script, so exercise it in a scratch checkout with real files.
