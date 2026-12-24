@@ -2,21 +2,9 @@ import { EbbError } from "../errors.js";
 import { parsePurl, purlIdentity } from "../purl.js";
 import { isIsoDate, SCHEMES_BY_PURL_TYPE } from "../registry.js";
 import { parseVers, validateVersVersions, versContains, versionScheme, type VersRange } from "../vers.js";
+import { coversAfter } from "../vers/covers.js";
 import { type Declaration, declarationIssue, https, milestoneNames } from "./declaration.js";
 import type { Issue } from "./issues.js";
-
-/** Determine whether a VERS range covers an open interval immediately after the boundary. */
-function coversAfter(range: VersRange, compare: (a: string, b: string) => number, boundary?: string): boolean {
-  let covered: boolean | undefined;
-  for (const { comparator, version } of range.constraints) {
-    if (comparator === "=" || comparator === "!=") continue;
-    const lower = comparator.startsWith(">");
-    covered ??= !lower;
-    if (boundary === undefined || compare(version, boundary) > 0) break;
-    covered = lower;
-  }
-  return covered ?? range.constraints.every(({ comparator }) => comparator === "!=");
-}
 
 export function declarationRangesOverlap(first: VersRange, second: VersRange): boolean {
   const scheme = versionScheme(first.scheme);

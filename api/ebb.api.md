@@ -83,6 +83,9 @@ export interface CheckOptions {
 }
 
 // @public
+export function checkRange(purlOrName: string, range: string, options?: CheckOptions): RangeCheckResult;
+
+// @public
 export type CheckResult = Result;
 
 // @public
@@ -397,6 +400,24 @@ export interface Provenance {
 //
 // @public
 export type ProvenanceMethod = (typeof provenanceMethods)[number];
+
+// @public
+export interface RangeCheckResult {
+    asOf?: string;
+    coverage?: "none";
+    matches: RangeMatch[];
+    range: string;
+    schemaVersion: CheckResult["schemaVersion"];
+    status: RangeStatus;
+}
+
+// @public
+export type RangeMatch = CheckMatch & {
+    overlap: "full" | "partial";
+};
+
+// @public
+export type RangeStatus = "affected" | "partly-affected" | "unaffected" | "no-data";
 
 // @public
 export function recent(options?: RecentOptions): RecentResult;

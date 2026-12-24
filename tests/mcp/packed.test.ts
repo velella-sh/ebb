@@ -201,6 +201,45 @@ describe("MCP packed tarball stdio", () => {
         matches: payload.matches.map((match) => ({ ...match, deadline: match.date })),
       });
 
+      // One declared range gets one answer from the installed library, CLI and MCP tool.
+      const range = "vers:npm/>=2.0.0|<3.0.0";
+      const libraryRange = JSON.parse(
+        execFileSync(
+          process.execPath,
+          [
+            "--input-type=module",
+            "-e",
+            'import { checkRange } from "@velella/ebb"; console.log(JSON.stringify(checkRange("pkg:npm/request", process.argv[1])));',
+            range,
+          ],
+          { cwd: appDir, encoding: "utf8" },
+        ),
+      );
+      assert.equal(libraryRange.status, "affected");
+      const cliRange = execFileSync(binEbb, ["check", "pkg:npm/request", range, "--fail-on", "never", "--json"], {
+        cwd: appDir,
+        encoding: "utf8",
+      });
+      assert.deepEqual(JSON.parse(cliRange), libraryRange);
+      session.write({
+        jsonrpc: "2.0",
+        id: "range",
+        method: "tools/call",
+        params: { name: "check", arguments: { purl: "pkg:npm/request", version: range } },
+      });
+      const mcpRange = (await session.waitForResponse("range")) as {
+        result: {
+          isError: boolean;
+          structuredContent: { status: string; matches: { ruleId: string; overlap: string }[] };
+        };
+      };
+      assert.equal(mcpRange.result.isError, false);
+      const verdict = ({ status, matches }: { status: string; matches: { ruleId: string; overlap: string }[] }) => ({
+        status,
+        matches: matches.map(({ ruleId, overlap }) => ({ ruleId, overlap })),
+      });
+      assert.deepEqual(verdict(mcpRange.result.structuredContent), verdict(libraryRange));
+
       const go = "pkg:generic/golang";
       const version = "1.26.0";
       const installedPrediction = JSON.parse(

@@ -54,7 +54,7 @@ What that check **does not** promise:
 
 | Entry point | Classification | Locked by `api/ebb.api.md` | Exports & notes |
 | --- | --- | --- | --- |
-| `@velella/ebb` | Root public API (ESM only; `require` throws ESM-only error) | Yes | Runtime: `asOf`, `check`, `checkAll`, `createEbb`, `decisionDiff`, `preload`, `recent`, `replacementFor`, `replacementsFor`, `rulesFor`, `sourcesOf`, `stale`, `supportedVersions`, `timeline`, `toICal`, `upcoming`. Public types are listed in the [API report](https://github.com/velella-sh/ebb/blob/main/api/ebb.api.md). |
+| `@velella/ebb` | Root public API (ESM only; `require` throws ESM-only error) | Yes | Runtime: `asOf`, `check`, `checkAll`, `checkRange`, `createEbb`, `decisionDiff`, `preload`, `recent`, `replacementFor`, `replacementsFor`, `rulesFor`, `sourcesOf`, `stale`, `supportedVersions`, `timeline`, `toICal`, `upcoming`. Public types are listed in the [API report](https://github.com/velella-sh/ebb/blob/main/api/ebb.api.md). |
 | `@velella/ebb/package.json` | Package metadata | No | Static JSON [`package.json`](https://github.com/velella-sh/ebb/blob/main/package.json) via `"./package.json"`. |
 
 ## Official entry points

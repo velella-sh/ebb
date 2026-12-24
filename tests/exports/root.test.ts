@@ -39,6 +39,7 @@ test("root entry exports only the public functions at runtime", () => {
     "asOf",
     "check",
     "checkAll",
+    "checkRange",
     "createEbb",
     "decisionDiff",
     "preload",

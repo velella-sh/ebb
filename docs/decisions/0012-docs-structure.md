@@ -252,6 +252,7 @@ templates intentionally repeat headings.
 | ci-surface-migration.md | Reached from this map · [/ci-surface-migration/](/ci-surface-migration/) · [xeol](/ci-surface-migration/#xeol-replacement-workflow) · [pre-commit](/ci-surface-migration/#pre-commit-hooks) |
 | decisions/0012-docs-structure.md | Kept in Standard and contribute · [/decisions/0012-docs-structure/](/decisions/0012-docs-structure/) |
 | decisions/0013-no-data-exit-code.md | Reached from this map · [/decisions/0013-no-data-exit-code/](/decisions/0013-no-data-exit-code/) |
+| decisions/0014-range-verdicts.md | Reached from this map · [/decisions/0014-range-verdicts/](/decisions/0014-range-verdicts/) |
 | decisions/runtime-baseline-0.2.7.md | Reached from this map · [/decisions/runtime-baseline-0.2.7/](/decisions/runtime-baseline-0.2.7/) |
 | decisions/thin-registries.md | Reached from this map · [/decisions/thin-registries/](/decisions/thin-registries/) |
 | formats/release-history.v1.md | Reached from this map · [/formats/release-history/](/formats/release-history/) |

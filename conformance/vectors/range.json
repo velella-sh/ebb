@@ -1,0 +1,206 @@
+[
+  {
+    "id": "npm-caret-inside",
+    "purl": "pkg:npm/example",
+    "range": "vers:npm/>=1.2.3|<2.0.0",
+    "rules": [
+      "vers:npm/<2.0.0"
+    ],
+    "expected": {
+      "status": "affected",
+      "overlaps": [
+        "full"
+      ]
+    }
+  },
+  {
+    "id": "npm-straddles-upper-bound",
+    "purl": "pkg:npm/example",
+    "range": "vers:npm/>=1.0.0|<3.0.0",
+    "rules": [
+      "vers:npm/<2.0.0"
+    ],
+    "expected": {
+      "status": "partly-affected",
+      "overlaps": [
+        "partial"
+      ]
+    }
+  },
+  {
+    "id": "npm-outside",
+    "purl": "pkg:npm/example",
+    "range": "vers:npm/>=2.0.0|<3.0.0",
+    "rules": [
+      "vers:npm/<2.0.0"
+    ],
+    "expected": {
+      "status": "unaffected",
+      "overlaps": []
+    }
+  },
+  {
+    "id": "npm-inclusive-end-touches-exclusive-bound",
+    "purl": "pkg:npm/example",
+    "range": "vers:npm/>=1.0.0|<=2.0.0",
+    "rules": [
+      "vers:npm/<2.0.0"
+    ],
+    "expected": {
+      "status": "partly-affected",
+      "overlaps": [
+        "partial"
+      ]
+    }
+  },
+  {
+    "id": "adjacent-rules-cover-the-range",
+    "purl": "pkg:npm/example",
+    "range": "vers:npm/>=1.0.0|<3.0.0",
+    "rules": [
+      "vers:npm/<2.0.0",
+      "vers:npm/>=2.0.0|<3.0.0"
+    ],
+    "expected": {
+      "status": "affected",
+      "overlaps": [
+        "partial",
+        "partial"
+      ]
+    }
+  },
+  {
+    "id": "gap-between-rules",
+    "purl": "pkg:npm/example",
+    "range": "vers:npm/>=1.0.0|<3.0.0",
+    "rules": [
+      "vers:npm/<2.0.0",
+      "vers:npm/>2.0.0|<3.0.0"
+    ],
+    "expected": {
+      "status": "partly-affected",
+      "overlaps": [
+        "partial",
+        "partial"
+      ]
+    }
+  },
+  {
+    "id": "disjoint-declared-range",
+    "purl": "pkg:npm/example",
+    "range": "vers:npm/>=1.0.0|<1.5.0|>=3.0.0|<4.0.0",
+    "rules": [
+      "vers:npm/<2.0.0"
+    ],
+    "expected": {
+      "status": "partly-affected",
+      "overlaps": [
+        "partial"
+      ]
+    }
+  },
+  {
+    "id": "rule-for-every-version",
+    "purl": "pkg:npm/example",
+    "range": "vers:npm/*",
+    "rules": [
+      "vers:npm/*"
+    ],
+    "expected": {
+      "status": "affected",
+      "overlaps": [
+        "full"
+      ]
+    }
+  },
+  {
+    "id": "any-version-against-bounded-rule",
+    "purl": "pkg:npm/example",
+    "range": "vers:npm/*",
+    "rules": [
+      "vers:npm/<2.0.0"
+    ],
+    "expected": {
+      "status": "partly-affected",
+      "overlaps": [
+        "partial"
+      ]
+    }
+  },
+  {
+    "id": "exact-version",
+    "purl": "pkg:npm/example",
+    "range": "vers:npm/1.5.0",
+    "rules": [
+      "vers:npm/<2.0.0"
+    ],
+    "expected": {
+      "status": "affected",
+      "overlaps": [
+        "full"
+      ]
+    }
+  },
+  {
+    "id": "excluded-version",
+    "purl": "pkg:npm/example",
+    "range": "vers:npm/>=1.0.0|!=1.5.0|<2.0.0",
+    "rules": [
+      "vers:npm/1.5.0"
+    ],
+    "expected": {
+      "status": "unaffected",
+      "overlaps": []
+    }
+  },
+  {
+    "id": "pypi-compatible-release",
+    "purl": "pkg:pypi/example",
+    "range": "vers:pypi/>=1.4|<2",
+    "rules": [
+      "vers:pypi/<1.5"
+    ],
+    "expected": {
+      "status": "partly-affected",
+      "overlaps": [
+        "partial"
+      ]
+    }
+  },
+  {
+    "id": "maven-bracket-range",
+    "purl": "pkg:maven/org.example/example",
+    "range": "vers:maven/>=1.0|<2.0",
+    "rules": [
+      "vers:maven/<2.0"
+    ],
+    "expected": {
+      "status": "affected",
+      "overlaps": [
+        "full"
+      ]
+    }
+  },
+  {
+    "id": "no-rule",
+    "purl": "pkg:npm/example",
+    "range": "vers:npm/>=1.0.0",
+    "rules": [],
+    "expected": {
+      "status": "no-data",
+      "overlaps": []
+    }
+  },
+  {
+    "id": "scheme-not-comparable",
+    "purl": "pkg:npm/example",
+    "range": "vers:pypi/>=1.0",
+    "rules": [
+      "vers:npm/<2.0.0"
+    ],
+    "expected": {
+      "status": "no-data",
+      "overlaps": []
+    }
+  }
+]

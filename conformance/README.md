@@ -85,6 +85,10 @@ EBB_OFFLINE=1 ebb conformance consumer --profiles signed-distribution --vectors 
 
 `vectors/pep440-specifiers.json` is a standalone suite for matching a Python version against a PEP 440 specifier set. It has a `reference` object naming the `packaging` release and a `vectors` array. Each vector supplies a `version` and a `specifier`, and `expected` is `true`, `false`, or `"invalid"` when the reference rejects the specifier. A version that is not valid PEP 440 matches nothing. The suite does not use the adapter protocol. Call your matcher once per vector and compare the three outcomes. [The PEP 440 page](https://velella.sh/ebb/pep440/) has a runnable script for the Ebb package.
 
+## Version range vectors
+
+`vectors/range.json` is a standalone suite for judging a declared VERS range against lifecycle rules. Each vector gives a synthetic `purl`, a declared `range` and the `vers` of each rule on that package. `expected.status` is `affected` when the rules together cover the whole range, `partly-affected` when they cover some of it, `unaffected` when they cover none of it, and `no-data` when there is no rule or a rule orders versions differently from the range. `expected.overlaps` lists, for each matching rule, whether it covers the range alone (`full`) or not (`partial`). The suite does not use the adapter protocol.
+
 ## Requirement coverage
 
 The release archive includes `requirements.json`. It lists every requirement's chapter, normative sentences, vectors, and named tests. Publication requirements cite their CI checks with reasons. In a source checkout, `npm run build` then `node dist/tools/spec/requirements.js` regenerates the map.

@@ -1,5 +1,5 @@
 import { EbbError } from "../../errors.js";
-import { asOf, check } from "../../index.js";
+import { asOf, check, checkRange, type CheckResult } from "../../index.js";
 import { formatCheckResult, toolError, withLifecycleFields } from "../format.js";
 import type { McpTool, McpToolResult } from "../types.js";
 import { isIsoDate } from "../../registry.js";
@@ -57,7 +57,8 @@ export const checkTool: McpTool = {
         },
         version: {
           type: "string",
-          description: "Version string to check (e.g. '2.88.2'). If omitted, version embedded in the PURL is used.",
+          description:
+            "Version (e.g. '2.88.2') or VERS range (e.g. 'vers:npm/>=2.0.0|<3.0.0') to check. If omitted, version embedded in the PURL is used.",
         },
         as_of: {
           type: "string",
@@ -76,6 +77,7 @@ export const checkTool: McpTool = {
         schemaVersion: { type: "number" },
         status: { type: "string" },
         version: { type: "string" },
+        range: { type: "string" },
         purl: { type: "string" },
         asOf: { type: "string" },
         sourceUrls: { type: "array", items: { type: "string" } },
@@ -126,6 +128,17 @@ export const checkTool: McpTool = {
     }
 
     try {
+      if (version.startsWith("vers:")) {
+        // A range result differs from a version result only in its status values, which formatting keeps as is.
+        const judged = checkRange(purl, version, asOfArg ? { asOf: asOfArg } : {});
+        const range = formatCheckResult(judged as unknown as CheckResult);
+        return {
+          content: [{ type: "text", text: JSON.stringify(range, null, 2) }],
+          structuredContent: { ...withLifecycleFields(range) },
+          isError: false,
+        };
+      }
+
       const rawResult = asOfArg ? asOf(asOfArg).check(purl, version) : check(purl, version);
       const result = formatCheckResult(rawResult);
 

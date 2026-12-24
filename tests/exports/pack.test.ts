@@ -99,6 +99,7 @@ assert.deepEqual(Object.keys(root).sort(), [
   "asOf",
   "check",
   "checkAll",
+  "checkRange",
   "createEbb",
   "decisionDiff",
   "preload",

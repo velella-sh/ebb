@@ -101,6 +101,13 @@ export function check(
 }
 
 export {
+  type RangeCheckResult,
+  type RangeMatch,
+  type RangeStatus,
+  checkRange,
+} from "./check-core.js";
+
+export {
   type CheckAllEntry,
   type CheckAllError,
   type CheckAllErrorCode,
