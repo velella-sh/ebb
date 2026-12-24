@@ -38,6 +38,27 @@ test("only importer evidence closes a gap, replay is idempotent and failure coun
   assert.deepEqual(additionalNames(importer, apply([], result, [], day)), []);
   assert.equal(weeklyOutcomes("2026-12-21", result, []).closed, 0);
 });
+test("a replayed run closes gaps with evidence, stops resending them and a second run changes nothing", () => {
+  const initial = apply(candidates, [], [], day);
+  const run = "https://github.com/velella-sh/ebb/actions/runs/1";
+  const observed = observe(
+    {
+      importer,
+      observedAt: day,
+      observedPurls: ["pkg:pypi/two"],
+      rules: [{ purl: "pkg:pypi/one" } as never],
+      notes: ["Skipped three: HTTP 404"],
+    },
+    initial,
+    run,
+  );
+  const first = apply(candidates, initial, [observed], day);
+  assert.equal(first.find((row) => row.name === "two")?.run, run);
+  assert.equal(first.find((row) => row.name === "three")?.reason, "Skipped three: HTTP 404");
+  assert.deepEqual(additionalNames(importer, first), ["four", "one", "three"]);
+  assert.deepEqual(apply(candidates, first, [observed], day), first);
+});
+
 test("committed active lists replay manifest thresholds and published counts", (t) => {
   const tracked = readCandidates();
   assert.ok(tracked.length);
