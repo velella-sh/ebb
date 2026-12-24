@@ -846,7 +846,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade Microsoft.Extensions.DependencyInjection",
+            "instructions": "NuGet marks this range deprecated under the .NET Package Deprecation effort, which covers versions that are out of support (dotnet/announcements#217). Move every PackageReference or central PackageVersion for Microsoft.Extensions.DependencyInjection to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new Microsoft.Extensions.DependencyInjection versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-2-2-0",
@@ -954,7 +983,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade Microsoft.Extensions.DependencyInjection",
+            "instructions": "NuGet marks this range deprecated under the .NET Package Deprecation effort, which covers versions that are out of support (dotnet/announcements#217). Move every PackageReference or central PackageVersion for Microsoft.Extensions.DependencyInjection to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new Microsoft.Extensions.DependencyInjection versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.microsoft-extensions-dependencyinjection.23a9a6167075.deprecated-5-0-0",
@@ -1062,7 +1120,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade Microsoft.Extensions.DependencyInjection",
+            "instructions": "NuGet marks this range deprecated under the .NET Package Deprecation effort, which covers versions that are out of support (dotnet/announcements#217). Move every PackageReference or central PackageVersion for Microsoft.Extensions.DependencyInjection to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new Microsoft.Extensions.DependencyInjection versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.microsoft-extensions-logging.7f417e2c22ac.deprecated-1-0-0",
@@ -1170,7 +1257,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade Microsoft.Extensions.Logging",
+            "instructions": "NuGet marks this range deprecated under the .NET Package Deprecation effort, which covers versions that are out of support (dotnet/announcements#217). Move every PackageReference or central PackageVersion for Microsoft.Extensions.Logging to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new Microsoft.Extensions.Logging versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.microsoft-extensions-logging.7f417e2c22ac.deprecated-2-2-0",
@@ -1278,7 +1394,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade Microsoft.Extensions.Logging",
+            "instructions": "NuGet marks this range deprecated under the .NET Package Deprecation effort, which covers versions that are out of support (dotnet/announcements#217). Move every PackageReference or central PackageVersion for Microsoft.Extensions.Logging to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new Microsoft.Extensions.Logging versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.microsoft-extensions-logging.7f417e2c22ac.deprecated-5-0-0",
@@ -1386,7 +1531,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade Microsoft.Extensions.Logging",
+            "instructions": "NuGet marks this range deprecated under the .NET Package Deprecation effort, which covers versions that are out of support (dotnet/announcements#217). Move every PackageReference or central PackageVersion for Microsoft.Extensions.Logging to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new Microsoft.Extensions.Logging versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.system-text-json.98f20d83bd44.deprecated-4-6-0",
@@ -1494,7 +1668,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade System.Text.Json",
+            "instructions": "NuGet marks this range legacy: it targets out-of-support .NET versions. Move every PackageReference or central PackageVersion for System.Text.Json to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new System.Text.Json versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.system-text-json.98f20d83bd44.deprecated-5-0-0",
@@ -1602,7 +1805,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade System.Text.Json",
+            "instructions": "NuGet marks this range deprecated under the .NET Package Deprecation effort, which covers versions that are out of support (dotnet/announcements#217). Move every PackageReference or central PackageVersion for System.Text.Json to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new System.Text.Json versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.system-text-json.98f20d83bd44.deprecated-6-0-0",
@@ -1710,7 +1942,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade System.Text.Json",
+            "instructions": "NuGet marks this range legacy under .NET package deprecation (dotnet/core#10347). Move every PackageReference or central PackageVersion for System.Text.Json to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new System.Text.Json versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.microsoft-bcl-asyncinterfaces.113dc8f8f3a9.deprecated-5-0-0",
@@ -1818,7 +2079,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade Microsoft.Bcl.AsyncInterfaces",
+            "instructions": "NuGet marks this range deprecated under the .NET Package Deprecation effort, which covers versions that are out of support (dotnet/announcements#217). Move every PackageReference or central PackageVersion for Microsoft.Bcl.AsyncInterfaces to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new Microsoft.Bcl.AsyncInterfaces versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.microsoft-identitymodel-abstractions.8fc9fd241090.deprecated-6-18-0",
@@ -1931,7 +2221,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade Microsoft.IdentityModel.Abstractions",
+            "instructions": "NuGet marks this range legacy and asks for the latest release (https://aka.ms/IdentityModel/LTS). Move every PackageReference or central PackageVersion for Microsoft.IdentityModel.Abstractions to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new Microsoft.IdentityModel.Abstractions versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.microsoft-identitymodel-abstractions.8fc9fd241090.deprecated-8-0-0",
@@ -2044,7 +2363,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade Microsoft.IdentityModel.Abstractions",
+            "instructions": "NuGet marks this range legacy and asks for the latest release (https://aka.ms/IdentityModel/LTS). Move every PackageReference or central PackageVersion for Microsoft.IdentityModel.Abstractions to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new Microsoft.IdentityModel.Abstractions versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.microsoft-identity-client.046de1b1ce16.deprecated-2-6-1",
@@ -2181,7 +2529,37 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them.",
+          "Upgrade Microsoft.Identity.Client and Microsoft.Identity.Client.Extensions.Msal together when the project references both."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade Microsoft.Identity.Client",
+            "instructions": "NuGet marks this range legacy and asks you to move to the latest Microsoft.Identity.Client (https://aka.ms/msal/LTS). Move every PackageReference or central PackageVersion for Microsoft.Identity.Client to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new Microsoft.Identity.Client versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.microsoft-identity-client.046de1b1ce16.deprecated-4-61-2",
@@ -2289,7 +2667,37 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them.",
+          "Upgrade Microsoft.Identity.Client and Microsoft.Identity.Client.Extensions.Msal together when the project references both."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade Microsoft.Identity.Client",
+            "instructions": "NuGet deprecated this range because an API comment links to a mistyped non-Microsoft URL, which risks typosquatting and is flagged by antivirus tools. Move every PackageReference or central PackageVersion for Microsoft.Identity.Client to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new Microsoft.Identity.Client versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.system-diagnostics-eventlog.e4bb896f8e89.deprecated-5-0-0",
@@ -2397,7 +2805,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade System.Diagnostics.EventLog",
+            "instructions": "NuGet marks this range deprecated under the .NET Package Deprecation effort, which covers versions that are out of support (dotnet/announcements#217). Move every PackageReference or central PackageVersion for System.Diagnostics.EventLog to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new System.Diagnostics.EventLog versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.system-drawing-common.06dd626113d0.deprecated-5-0-0",
@@ -2505,7 +2942,37 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them.",
+          "System.Drawing.Common supports only Windows from version 6, so projects running it on Linux or macOS need another imaging library (https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/6.0/system-drawing-common-windows-only)."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade System.Drawing.Common",
+            "instructions": "NuGet marks this range deprecated under the .NET Package Deprecation effort, which covers versions that are out of support (dotnet/announcements#217). Move every PackageReference or central PackageVersion for System.Drawing.Common to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new System.Drawing.Common versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.microsoft-extensions-http.becfab65ecb3.deprecated-2-2-0",
@@ -2613,7 +3080,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade Microsoft.Extensions.Http",
+            "instructions": "NuGet marks this range deprecated under the .NET Package Deprecation effort, which covers versions that are out of support (dotnet/announcements#217). Move every PackageReference or central PackageVersion for Microsoft.Extensions.Http to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new Microsoft.Extensions.Http versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.microsoft-extensions-http.becfab65ecb3.deprecated-5-0-0",
@@ -2721,7 +3217,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade Microsoft.Extensions.Http",
+            "instructions": "NuGet marks this range deprecated under the .NET Package Deprecation effort, which covers versions that are out of support (dotnet/announcements#217). Move every PackageReference or central PackageVersion for Microsoft.Extensions.Http to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new Microsoft.Extensions.Http versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.microsoft-entityframeworkcore.62ae2bf0805b.deprecated-1-0-0",
@@ -2829,7 +3354,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade Microsoft.EntityFrameworkCore",
+            "instructions": "NuGet marks this range deprecated under the .NET Package Deprecation effort, which covers versions that are out of support (dotnet/announcements#217). Move every PackageReference or central PackageVersion for Microsoft.EntityFrameworkCore to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new Microsoft.EntityFrameworkCore versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.microsoft-entityframeworkcore.62ae2bf0805b.deprecated-2-2-0",
@@ -2937,7 +3491,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade Microsoft.EntityFrameworkCore",
+            "instructions": "NuGet marks this range deprecated under the .NET Package Deprecation effort, which covers versions that are out of support (dotnet/announcements#217). Move every PackageReference or central PackageVersion for Microsoft.EntityFrameworkCore to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new Microsoft.EntityFrameworkCore versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.microsoft-entityframeworkcore.62ae2bf0805b.deprecated-5-0-0",
@@ -3045,7 +3628,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade Microsoft.EntityFrameworkCore",
+            "instructions": "NuGet marks this range deprecated under the .NET Package Deprecation effort, which covers versions that are out of support (dotnet/announcements#217). Move every PackageReference or central PackageVersion for Microsoft.EntityFrameworkCore to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new Microsoft.EntityFrameworkCore versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.microsoft-win32-systemevents.f15c1ab3d70b.deprecated-5-0-0",
@@ -3153,7 +3765,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade Microsoft.Win32.SystemEvents",
+            "instructions": "NuGet marks this range deprecated under the .NET Package Deprecation effort, which covers versions that are out of support (dotnet/announcements#217). Move every PackageReference or central PackageVersion for Microsoft.Win32.SystemEvents to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new Microsoft.Win32.SystemEvents versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.system-security-cryptography-pkcs.689a7bc51623.deprecated-5-0-0",
@@ -3261,7 +3902,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade System.Security.Cryptography.Pkcs",
+            "instructions": "NuGet marks this range deprecated under the .NET Package Deprecation effort, which covers versions that are out of support (dotnet/announcements#217). Move every PackageReference or central PackageVersion for System.Security.Cryptography.Pkcs to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new System.Security.Cryptography.Pkcs versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.system-windows-extensions.e3acf3aea872.deprecated-5-0-0",
@@ -3369,7 +4039,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade System.Windows.Extensions",
+            "instructions": "NuGet marks this range deprecated under the .NET Package Deprecation effort, which covers versions that are out of support (dotnet/announcements#217). Move every PackageReference or central PackageVersion for System.Windows.Extensions to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new System.Windows.Extensions versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.azure-identity.fa3afd2fb0df.deprecated-1-0-0",
@@ -3477,7 +4176,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade Azure.Identity",
+            "instructions": "NuGet deprecated this range for a vulnerability rated moderate. Move every PackageReference or central PackageVersion for Azure.Identity to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new Azure.Identity versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.azure-identity.fa3afd2fb0df.deprecated-1-11-4",
@@ -3585,7 +4313,36 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade Azure.Identity",
+            "instructions": "NuGet deprecated this range because it depends on a deprecated Microsoft.Identity.Client. Move every PackageReference or central PackageVersion for Azure.Identity to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new Azure.Identity versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.microsoft-identity-client-extensions-msal.42bdcceb4af1.deprecated-2-9-14",
@@ -3715,7 +4472,37 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them.",
+          "Upgrade Microsoft.Identity.Client and Microsoft.Identity.Client.Extensions.Msal together when the project references both."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade Microsoft.Identity.Client.Extensions.Msal",
+            "instructions": "NuGet marks this range legacy and asks you to move to the latest Microsoft.Identity.Client (https://aka.ms/msal/LTS). Move every PackageReference or central PackageVersion for Microsoft.Identity.Client.Extensions.Msal to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new Microsoft.Identity.Client.Extensions.Msal versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.microsoft-identity-client-extensions-msal.42bdcceb4af1.deprecated-4-61-2",
@@ -3823,7 +4610,37 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "migration": {
+        "constraints": [
+          "Keep the current target frameworks unless the chosen release no longer supports one of them.",
+          "Upgrade Microsoft.Identity.Client and Microsoft.Identity.Client.Extensions.Msal together when the project references both."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade Microsoft.Identity.Client.Extensions.Msal",
+            "instructions": "NuGet deprecated this range because it depends on a deprecated Microsoft.Identity.Client. Move every PackageReference or central PackageVersion for Microsoft.Identity.Client.Extensions.Msal to a release that NuGet does not mark deprecated and that supports your target frameworks. If the package is only transitive, upgrade the direct dependency that brings it in.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Review breaking changes",
+            "instructions": "Read the release notes between the old and new Microsoft.Identity.Client.Extensions.Msal versions and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.microsoft-extensions-hosting.5d9856210b9d.deprecated-2-2-0",

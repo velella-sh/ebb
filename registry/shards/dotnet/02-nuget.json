@@ -1076,7 +1076,43 @@
           "vers": "vers:nuget/>=10.0.0|<11.0.0-0",
           "note": "Microsoft lists EF Core 10.0 as the oldest supported stable release, supported until November 10, 2028. It targets .NET 10. EF Core 8.0 and 9.0 end on 2026-11-10."
         }
-      ]
+      ],
+      "migration": {
+        "constraints": [
+          "EF Core 8.0 is out of support. EF Core 10.0 targets .NET 10, so the project must move to .NET 10 or later with it.",
+          "Keep all Microsoft.EntityFrameworkCore packages, providers and the dotnet-ef tool on the same major version."
+        ],
+        "steps": [
+          {
+            "id": "retarget",
+            "title": "Target .NET 10",
+            "instructions": "Set the target framework to net10.0 or later in every project that references EF Core.",
+            "targets": "declaration"
+          },
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade EF Core",
+            "instructions": "Move Microsoft.EntityFrameworkCore, its provider packages and design tools to 10.0.x.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Apply breaking changes",
+            "instructions": "Work through the EF Core breaking-change pages for every major version after 8.0 and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     },
     {
       "id": "dotnet.package.microsoft-entityframeworkcore.end-of-support-9.0",
@@ -1209,7 +1245,43 @@
           "vers": "vers:nuget/>=10.0.0|<11.0.0-0",
           "note": "Microsoft lists EF Core 10.0 as the oldest supported stable release, supported until November 10, 2028. It targets .NET 10. EF Core 8.0 and 9.0 end on 2026-11-10."
         }
-      ]
+      ],
+      "migration": {
+        "constraints": [
+          "EF Core 9.0 is out of support. EF Core 10.0 targets .NET 10, so the project must move to .NET 10 or later with it.",
+          "Keep all Microsoft.EntityFrameworkCore packages, providers and the dotnet-ef tool on the same major version."
+        ],
+        "steps": [
+          {
+            "id": "retarget",
+            "title": "Target .NET 10",
+            "instructions": "Set the target framework to net10.0 or later in every project that references EF Core.",
+            "targets": "declaration"
+          },
+          {
+            "id": "upgrade-reference",
+            "title": "Upgrade EF Core",
+            "instructions": "Move Microsoft.EntityFrameworkCore, its provider packages and design tools to 10.0.x.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-changes",
+            "title": "Apply breaking changes",
+            "instructions": "Work through the EF Core breaking-change pages for every major version after 9.0 and update the reported usages.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet list package --deprecated --include-transitive",
+            "purpose": "Confirm no direct or transitive package is still marked deprecated."
+          },
+          {
+            "command": "dotnet test",
+            "purpose": "Run the repository tests."
+          }
+        ]
+      }
     }
   ]
 }
