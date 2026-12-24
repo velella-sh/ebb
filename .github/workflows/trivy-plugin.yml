@@ -43,9 +43,13 @@ jobs:
       - name: Build plugin archive and checksum
         run: |
           set -euo pipefail
-          mkdir "$RUNNER_TEMP/trivy-release"
+          mkdir "$RUNNER_TEMP/trivy-release" "$RUNNER_TEMP/trivy-plugin"
+          cp integrations/trivy/ebb.mts integrations/trivy/plugin.yaml "$RUNNER_TEMP/trivy-plugin/"
+          version=$(jq -er .version package.json)
+          sed -i -E "s#@velella/ebb@[0-9]+\.[0-9]+\.[0-9]+#@velella/ebb@$version#" "$RUNNER_TEMP/trivy-plugin/ebb.mts"
+          sed -i -E "s#^version: .*#version: \"$version\"#" "$RUNNER_TEMP/trivy-plugin/plugin.yaml"
           tar --sort=name --mtime="@$(git show -s --format=%ct)" --owner=0 --group=0 --numeric-owner \
-            -cf - -C integrations/trivy ebb.mts plugin.yaml | gzip -n \
+            -cf - -C "$RUNNER_TEMP/trivy-plugin" ebb.mts plugin.yaml | gzip -n \
             > "$RUNNER_TEMP/trivy-release/ebb-trivy-plugin.tar.gz"
           cd "$RUNNER_TEMP/trivy-release"
           sha256sum ebb-trivy-plugin.tar.gz > ebb-trivy-plugin.tar.gz.sha256
@@ -76,6 +80,9 @@ jobs:
           PATH="$stub:$PATH" EBB_BIN="node $GITHUB_WORKSPACE/dist/src/bin.js" \
             "$trivy_bin" ebb image alpine:3.14 > plugin-result.txt
           grep -F 'end-of-life' plugin-result.txt
+          EBB_BIN="node $GITHUB_WORKSPACE/dist/src/bin.js" \
+            trivy ebb tests/fixtures/trivy/image-report.json > plugin-report.txt
+          grep -F 'end-of-life' plugin-report.txt
 
       - name: Attest plugin assets
         if: github.event_name != 'workflow_dispatch'
@@ -97,3 +104,14 @@ jobs:
           done
           gh release upload "$RELEASE_TAG" ebb-trivy-plugin.tar.gz*.sigstore.json --clobber
           gh release upload "$RELEASE_TAG" ebb-trivy-plugin.tar.gz ebb-trivy-plugin.tar.gz.sha256 --clobber
+
+      - name: Install from the public release URL on a clean plugin home
+        if: startsWith(github.ref, 'refs/tags/v') && github.event_name != 'workflow_dispatch'
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$RUNNER_TEMP/clean-home"
+          trivy plugin install "https://github.com/$GITHUB_REPOSITORY/releases/download/$RELEASE_TAG/ebb-trivy-plugin.tar.gz"
+          trivy ebb tests/fixtures/trivy/image-report.json > public-result.txt
+          grep -F 'end-of-life' public-result.txt
