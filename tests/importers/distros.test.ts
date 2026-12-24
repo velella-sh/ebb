@@ -179,6 +179,7 @@ test("vendor phase pairs require distinct ordered deadlines for the same range",
   };
   const last = { ...first, event: "end-of-life" as const, deadline: "2027-01-01" };
   assert.ok(vendorPhasePair(last, first));
+  assert.ok(vendorPhasePair({ ...first, purl: "pkg:gem/rails" }, { ...last, purl: "pkg:gem/rails" }));
   assert.ok(!vendorPhasePair(first, { ...last, deadline: first.deadline }));
   const purl = "pkg:generic/aws-rds/postgres";
   assert.ok(
