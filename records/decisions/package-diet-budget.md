@@ -24,3 +24,17 @@ Staging minifies eligible registry files without changing their JSON values. The
 The registry component of the minification saved 946,788 unpacked bytes. Excluding the three tool schemas removed 8,812 bytes. Replacing the large generated ecosystem modules with import wrappers saved about 2.96 MB unpacked. The exact combined savings include a small change in package metadata.
 
 The limits reserve about 40,000 bytes packed and 480,000 bytes unpacked above the measured candidate for ordinary changes to rules and documentation. The versioned npm release workflow checks the registry's file count and unpacked bytes against the exact tarball it tested, and writes the measurements to the release summary.
+
+## Fixed targets replaced
+
+The 550,000 packed and 4,500,000 unpacked byte targets applied to the dataset of the time. The published 0.2.2 tarball already exceeded both, and the registry has grown since. [Scaled budgets](https://github.com/velella-sh/ebb/pull/1975) replaced them: each limit is a fixed overhead plus an allowance per rule, with a hard cap. The current values are in [package size](https://velella.sh/ebb/size/) and `ebb.npmSize` in `package.json`.
+
+The published 0.3.0 tarball fits the scaled budgets:
+
+| Measure | Published | Budget |
+| --- | ---: | ---: |
+| Packed bytes | 1,467,020 | 2,493,520 |
+| Unpacked bytes | 14,989,808 | 25,426,300 |
+| Files | 615 | None |
+
+The budget, export, subpath and offline tests from tag `v0.3.0` passed against the tarball downloaded from npm. Its unpacked bytes and file count match the registry metadata. This closes the package size acceptance in [#1433](https://github.com/velella-sh/ebb/issues/1433).
