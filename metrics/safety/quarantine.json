@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 51331474529,
+  "lastRun": 51585910205,
   "events": [
     {
       "at": "2026-12-23T16:34:49.434Z",
@@ -12,6 +12,22 @@
       "reasons": [
         "source failure"
       ]
+    },
+    {
+      "at": "2026-12-24T16:31:34.921Z",
+      "run": "51585910205",
+      "event": "held",
+      "hash": "75e98908865c90fdbb525292abfa1c3780bb398414c292549de60b5babd614be",
+      "reasons": [
+        "event share shifted: deprecated",
+        "event share shifted: removed",
+        "publisher spike: api.osv.dev",
+        "publisher spike: index.crates.io"
+      ]
     }
-  ]
+  ],
+  "pending": {
+    "hash": "75e98908865c90fdbb525292abfa1c3780bb398414c292549de60b5babd614be",
+    "confirmed": false
+  }
 }
