@@ -2797,6 +2797,120 @@
         "primary": "pkg:gem/rails"
       },
       "confidence": "confirmed"
+    },
+    {
+      "id": "ruby.gem.htmlentities.repository-archived",
+      "ecosystem": "ruby",
+      "purl": "pkg:gem/htmlentities",
+      "vers": "vers:gem/*",
+      "event": "end-of-life",
+      "title": "htmlentities has an archived source repository",
+      "summary": "The owner archived threedaymonk/htmlentities, the repository htmlentities is published from. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/threedaymonk/htmlentities",
+        "checkedAt": "2026-12-24"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://api.github.com/repos/threedaymonk/htmlentities"
+      },
+      "sources": [
+        {
+          "title": "GitHub archived flag: threedaymonk/htmlentities",
+          "url": "https://api.github.com/repos/threedaymonk/htmlentities",
+          "accessedAt": "2026-12-24",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/32785046fd36687a99630a5a023c20a3de05304c/importer-evidence/registries-rest/2026-12-24/e90b803d44f051bb99c6651fe98e2515e268e1006484a1d9332c5f2810e6007a",
+          "archivedAt": "2026-12-24"
+        },
+        {
+          "title": "RubyGems metadata: htmlentities",
+          "url": "https://rubygems.org/api/v1/gems/htmlentities.json",
+          "accessedAt": "2026-12-24",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/32785046fd36687a99630a5a023c20a3de05304c/importer-evidence/registries-rest/2026-12-24/db3148f7cf59930adfc6b0cb5e216dbc4ffbb71914be164d63a0a1742105f1c6",
+          "archivedAt": "2026-12-24"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-24",
+        "reviewedAt": "2026-12-24",
+        "reviewer": "ebb-gates@51",
+        "method": "imported",
+        "importer": "rubygems-archived",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@51" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@51" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@51" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@51" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@51" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@51" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@51" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@51" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@51" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@51" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates-authority@15" }
+        ]
+      }
+    },
+    {
+      "id": "ruby.gem.xcpretty-travis-formatter.repository-archived",
+      "ecosystem": "ruby",
+      "purl": "pkg:gem/xcpretty-travis-formatter",
+      "vers": "vers:gem/*",
+      "event": "end-of-life",
+      "title": "xcpretty-travis-formatter has an archived source repository",
+      "summary": "The owner archived kattrali/xcpretty-travis-formatter, the repository xcpretty-travis-formatter is published from. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/kattrali/xcpretty-travis-formatter",
+        "checkedAt": "2026-12-24"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://api.github.com/repos/kattrali/xcpretty-travis-formatter"
+      },
+      "sources": [
+        {
+          "title": "GitHub archived flag: kattrali/xcpretty-travis-formatter",
+          "url": "https://api.github.com/repos/kattrali/xcpretty-travis-formatter",
+          "accessedAt": "2026-12-24",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/32785046fd36687a99630a5a023c20a3de05304c/importer-evidence/registries-rest/2026-12-24/6c06ba8318092f66988b999dce86913d2f9d13a1bab0a4c1127498fef0a57047",
+          "archivedAt": "2026-12-24"
+        },
+        {
+          "title": "RubyGems metadata: xcpretty-travis-formatter",
+          "url": "https://rubygems.org/api/v1/gems/xcpretty-travis-formatter.json",
+          "accessedAt": "2026-12-24",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/32785046fd36687a99630a5a023c20a3de05304c/importer-evidence/registries-rest/2026-12-24/cd7055cb2bf50a8ca8b48a51568b2f4cd4feaec03c6666e05b312e5a9ca8d461",
+          "archivedAt": "2026-12-24"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-24",
+        "reviewedAt": "2026-12-24",
+        "reviewer": "ebb-gates@51",
+        "method": "imported",
+        "importer": "rubygems-archived",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@51" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@51" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@51" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@51" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@51" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@51" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@51" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@51" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@51" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates@51" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates-authority@15" }
+        ]
+      }
     }
   ]
 }
