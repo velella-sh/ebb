@@ -1097,6 +1097,31 @@
       "purl": "pkg:pypi/urllib3",
       "version": "2.0.2",
       "rules": []
+    },
+    {
+      "purl": "pkg:pypi/click",
+      "version": "0.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/pip",
+      "version": "0.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/requests",
+      "version": "0.2.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/urllib3",
+      "version": "2.0.1",
+      "rules": ["python.package.urllib3.yanked-2-0-1"]
+    },
+    {
+      "purl": "pkg:pypi/urllib3",
+      "version": "0.3",
+      "rules": []
     }
   ]
 }
