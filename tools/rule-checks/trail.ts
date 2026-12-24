@@ -37,9 +37,15 @@ function withoutVerification(rule: RegistryV2Rule) {
   return { ...rest, provenance };
 }
 
+// Migration guidance is outside the claim (docs/RULES.md), so editing it keeps the existing verification.
+function claim(rule: RegistryV2Rule) {
+  const { migration: _migration, ...rest } = withoutChecks(rule);
+  return rest;
+}
+
 export function isAuxiliaryReviewChange(before: RuleChange["before"], rule: RegistryV2Rule): boolean {
   const prior = before as unknown as RegistryV2Rule | undefined;
-  if (!prior || !isDeepStrictEqual(withoutChecks(prior), withoutChecks(rule))) return false;
+  if (!prior || !isDeepStrictEqual(claim(prior), claim(rule))) return false;
   const entries = (value: RegistryV2Rule) => (value.provenance.checks ?? []).filter(({ tool }) => isMachineTool(tool));
   return isDeepStrictEqual(entries(prior), entries(rule));
 }
