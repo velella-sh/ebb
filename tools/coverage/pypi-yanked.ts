@@ -29,8 +29,12 @@ async function main(args: string[]): Promise<void> {
     readPypiYankedSelection(PYPI_YANKED_SELECTION_PATH),
     readPypiYankedBaseline(PYPI_YANKED_BASELINE_PATH),
     readPypiYankedSnapshots(PYPI_YANKED_SNAPSHOTS_PATH),
-    readFile("registry/python.json", "utf8").then((text) => JSON.parse(text) as RegistryV2),
-    readFile("cases/python.json", "utf8").then((text) => (JSON.parse(text) as { cases: PypiYankedCase[] }).cases),
+    readFile("tests/importers/recordings/pypi-yanked/registry.json", "utf8").then(
+      (text) => JSON.parse(text) as RegistryV2,
+    ),
+    readFile("tests/importers/recordings/pypi-yanked/cases.json", "utf8").then(
+      (text) => (JSON.parse(text) as { cases: PypiYankedCase[] }).cases,
+    ),
   ]);
   const recording = await readRecording(PYPI_YANKED_RECORDING_PATH);
   for (const input of selection.inputs) {

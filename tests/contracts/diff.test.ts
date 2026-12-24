@@ -125,3 +125,11 @@ test("a waiver covers only its own pointer in its own release", () => {
   assert.deepEqual(unannouncedBreaks(removal, [], new Map(), "0.3.1", waivers), []);
   assert.equal(unannouncedBreaks(removal, [], new Map(), "0.3.2", waivers).length, 1);
 });
+
+test("only the 0.3.1 subpath closure skips the announcement", () => {
+  const change = { pointer: "/exports/.~1*", kind: "breaking" as const, summary: "Removed" };
+  const subpaths = { ...change, file: "api/subpaths.contract.json" };
+  const cli = { ...change, file: "api/cli.contract.json" };
+  assert.deepEqual(unannouncedBreaks([subpaths, cli], [], new Map(), "0.3.1"), [cli]);
+  assert.deepEqual(unannouncedBreaks([subpaths], [], new Map(), "0.3.2"), [subpaths]);
+});

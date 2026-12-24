@@ -1,11 +1,11 @@
 import { createInterface } from "node:readline";
 import { asOf, check } from "@velella/ebb";
-import type { EolPrediction } from "@velella/ebb/predict";
+import type { EolPrediction } from "@velella/ebb/forecast";
 import { purlToEcosystems, setDataLoader } from "@velella/ebb/data/load";
 import { normalizePurl, purlIdentity } from "@velella/ebb/purl";
-import { predictionForVersion } from "@velella/ebb/predict";
+import { predictionForVersion } from "@velella/ebb/forecast";
 import { lifecycleEventPrecedence, REGISTRY_V2_SCHEMA_VERSION, type RegistryV2, type RegistryV2Rule } from "@velella/ebb/registry";
-import { VersError } from "@velella/ebb/vers";
+import { VersError } from "@velella/ebb/purl";
 
 interface Request {
   rules: RegistryV2Rule[];

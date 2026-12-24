@@ -63,7 +63,7 @@ You can adjust the freshness threshold to match your team's compliance window:
 
 3. **Programmatic option:**
    ```ts
-   import { dataStatus } from "@velella/ebb/data-status";
+   import { dataStatus } from "@velella/ebb/data";
 
    const status = dataStatus({ maxAgeDays: 14 });
    if (status.stale) {
@@ -265,7 +265,7 @@ The shields endpoint file is `stale-rules.json` (produced by `npm run badges`).
 
 ## What you can rely on
 
-- **Reading data never uses the network.** Loading rules, looking up a purl, and verifying a bundle read local files only. The only function that connects to anything is `updateData()` (`@velella/ebb/data-update`), and it runs only when the caller calls it.
+- **Reading data never uses the network.** Loading rules, looking up a purl, and verifying a bundle read local files only. The only function that connects to anything is `updateData()` (`@velella/ebb/data`), and it runs only when the caller calls it.
 - **Downloaded data is verified before it is used, every time it is loaded.** If it cannot be verified, Ebb uses the data shipped with the installed package and says why. It never loads data it could not verify.
 - **The age of the evidence is visible.** `getDataStatus()` reports which data is active, where it came from, and how old it is, and marks it stale after 30 days.
 - **The data version can be pinned** for reproducible results.
@@ -275,9 +275,9 @@ The shields endpoint file is `stale-rules.json` (produced by `npm run badges`).
 
 <!-- example: network downloads signed data releases -->
 ```ts
-import { updateData } from "@velella/ebb/data-update";
-import { configureActiveData, getActiveData } from "@velella/ebb/data-source";
-import { getDataStatus } from "@velella/ebb/data-status";
+import { updateData } from "@velella/ebb/data";
+import { configureActiveData, getActiveData } from "@velella/ebb/data";
+import { getDataStatus } from "@velella/ebb/data";
 
 await updateData();                                  // fetch and verify the newest signed bundle
 await updateData({ version: "2026.10.01" });         // fetch exactly that bundle, without making it active
@@ -353,7 +353,7 @@ Ebb separates software release lifecycles from data releases. You do not need to
 
 <!-- example: network downloads signed data before checking and rolling back -->
 ```ts
-import { update, rollback } from "@velella/ebb/data-update";
+import { update, rollback } from "@velella/ebb/data";
 
 // Fetch the newest verified data release
 const result = await update();

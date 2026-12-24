@@ -427,6 +427,5 @@ export async function update(options: DataUpdateOptions = {}): Promise<DataUpdat
 
 /**
  * Backward compatibility alias for {@link update}.
- * @deprecated Import from `@velella/ebb` instead; subpath imports will be removed in 1.0.
  */
 export const updateData = update;

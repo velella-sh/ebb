@@ -11,10 +11,8 @@ import { EbbError } from "./errors.js";
 import { sameRuleIdentity } from "./purl-alias.js";
 import { parsePurl, purlIdentity } from "./purl.js";
 import { isIsoDate, type LifecycleEvent, type RegistryV2Rule } from "./registry.js";
-import { addDays, addMonths, parseWithinWindow, UpcomingError } from "./upcoming.js";
+import { addDays, addMonths, parseWithinWindow } from "./upcoming.js";
 import { versContains } from "./vers.js";
-
-export { UpcomingError as RecentError };
 
 /** One lifecycle event within the requested recent window. */
 export interface RecentItem {

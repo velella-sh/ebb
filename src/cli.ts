@@ -12,7 +12,6 @@ import { findCommand, standaloneCommands } from "./cli/contract.js";
 
 export type { CliIo } from "./cli/context.js";
 export { extractPurlAndVersion, parseCheckAllInput } from "./cli/input.js";
-export { shouldFail } from "./cli/severity.js";
 
 export async function runCli(
   args: string[],

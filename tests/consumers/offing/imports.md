@@ -12,7 +12,7 @@ This table documents every import Offing uses from `@velella/ebb` across its det
 | `bundledRules` | `@velella/ebb` | `src/rules/bundle.ts` | In-memory access to all bundled lifecycle rules |
 | `createEbb` | `@velella/ebb/create` | `src/engine/factory.ts` | Scoped instance evaluation loading only detected ecosystems |
 | `data/<ecosystem>` | `@velella/ebb/data/*` | `src/detectors/*` | Subpath data loading for individual ecosystems |
-| `verifyArtifactSignature` | `@velella/ebb/verify` | `src/rules/trust.ts` | Cryptographic signature verification using built-in node:crypto |
+| `verifyArtifactSignature` | `@velella/ebb/data` | `src/rules/trust.ts` | Cryptographic signature verification using built-in node:crypto |
 | `check`, `checkAll` | `@velella/ebb/browser` | `src/client/web.ts` | Browser runtime evaluation without Node.js dependencies |
 | `check`, `checkAll` | `@velella/ebb/edge` | `src/workers/edge.ts` | Cloudflare Workers / Vercel Edge runtime evaluation |
 

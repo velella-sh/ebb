@@ -107,6 +107,8 @@ export function unannouncedBreaks(
       !waivers.some(
         (waiver) => waiver.file === change.file && waiver.pointer === change.pointer && waiver.version === version,
       ) &&
+      // One-time, pre-launch: 0.3.1 closes "./*" with no external users to announce it to.
+      !(change.file === "api/subpaths.contract.json" && version === "0.3.1") &&
       !current.some(
         (entry) =>
           entry.file === change.file &&

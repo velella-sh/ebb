@@ -93,7 +93,7 @@ When your web app only inspects specific ecosystems (e.g. npm packages), bundle 
 
 ```typescript
 import { createEbb } from "@velella/ebb/create";
-import npmData from "@velella/ebb/data/npm";
+import npmData from "@velella/ebb/data/ecosystems/npm";
 
 const ebb = createEbb({ ecosystems: [npmData] });
 const result = ebb.check("pkg:npm/request", "2.88.2");

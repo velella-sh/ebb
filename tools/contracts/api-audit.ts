@@ -23,8 +23,8 @@ export function packageDeclarations(root: string): Record<string, string> {
   // pick-version is an internal declaration behind the public supportedVersions export.
   return Object.fromEntries(
     entryPoints.map((entry) => [
-      entry,
-      resolve(root, exports[entry]?.types ?? exports["./*"]!.types.replaceAll("*", () => entry.slice(2))),
+      entry, // Audited by module, not by export path: grouped entry points re-export several modules.
+      resolve(root, entry === "." ? exports["."]!.types : `./dist/src/${entry.slice(2)}.d.ts`),
     ]),
   );
 }

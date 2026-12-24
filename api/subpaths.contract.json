@@ -9,57 +9,30 @@
       "worker": "./dist/src/browser.js",
       "workerd": "./dist/src/browser.js"
     },
-    "./*": {
-      "default": "./dist/src/*.js",
-      "import": "./dist/src/*.js",
-      "types": "./dist/src/*.d.ts"
+    "./api": {
+      "default": "./dist/src/api.js",
+      "import": "./dist/src/api.js",
+      "types": "./dist/src/api.d.ts"
     },
     "./browser": {
       "default": "./dist/src/browser.js",
       "import": "./dist/src/browser.js",
       "types": "./dist/src/browser.d.ts"
     },
-    "./cle": {
-      "default": "./dist/src/cle/index.js",
-      "import": "./dist/src/cle/index.js",
-      "types": "./dist/src/cle/index.d.ts"
-    },
-    "./cli/commands/*": null,
-    "./cli/confidence": null,
-    "./cli/context": null,
-    "./cli/input": null,
-    "./cli/severity": null,
-    "./cli/stdin": null,
     "./compat": {
-      "default": "./dist/src/compat.js",
-      "import": "./dist/src/compat.js",
-      "types": "./dist/src/compat.d.ts"
+      "default": "./dist/src/entry/compat.js",
+      "import": "./dist/src/entry/compat.js",
+      "types": "./dist/src/entry/compat.d.ts"
     },
     "./create": {
       "default": "./dist/src/create.js",
       "import": "./dist/src/create.js",
       "types": "./dist/src/create.d.ts"
     },
-    "./data-update": {
-      "default": "./dist/src/data-update.js",
-      "import": "./dist/src/data-update.js",
-      "types": "./dist/src/data-update.d.ts"
-    },
-    "./data-update/*": null,
-    "./data/*": {
-      "default": "./dist/src/data/ecosystems/*.js",
-      "import": "./dist/src/data/ecosystems/*.js",
-      "types": "./dist/src/data/ecosystems/*.d.ts"
-    },
-    "./data/bundled-data": {
-      "default": "./dist/src/data/bundled-data.js",
-      "import": "./dist/src/data/bundled-data.js",
-      "types": "./dist/src/data/bundled-data.d.ts"
-    },
-    "./data/bundled-loader": {
-      "default": "./dist/src/data/bundled-loader.js",
-      "import": "./dist/src/data/bundled-loader.js",
-      "types": "./dist/src/data/bundled-loader.d.ts"
+    "./data": {
+      "default": "./dist/src/entry/data.js",
+      "import": "./dist/src/entry/data.js",
+      "types": "./dist/src/entry/data.d.ts"
     },
     "./data/ecosystems": {
       "default": "./dist/src/data/ecosystems.js",
@@ -76,54 +49,57 @@
       "import": "./dist/src/data/load.js",
       "types": "./dist/src/data/load.d.ts"
     },
-    "./data/loader": {
-      "default": "./dist/src/data/loader.js",
-      "import": "./dist/src/data/loader.js",
-      "types": "./dist/src/data/loader.d.ts"
-    },
     "./diff": {
       "default": "./dist/src/diff.js",
       "import": "./dist/src/diff.js",
       "types": "./dist/src/diff.d.ts"
+    },
+    "./domain": {
+      "default": "./dist/src/domain.js",
+      "import": "./dist/src/domain.js",
+      "types": "./dist/src/domain.d.ts"
     },
     "./edge": {
       "default": "./dist/src/browser.js",
       "import": "./dist/src/browser.js",
       "types": "./dist/src/browser.d.ts"
     },
-    "./image-variants": {
-      "default": "./dist/src/image-variants.js",
-      "import": "./dist/src/image-variants.js",
-      "types": "./dist/src/image-variants.d.ts"
+    "./errors": {
+      "default": "./dist/src/entry/errors.js",
+      "import": "./dist/src/entry/errors.js",
+      "types": "./dist/src/entry/errors.d.ts"
+    },
+    "./forecast": {
+      "default": "./dist/src/entry/forecast.js",
+      "import": "./dist/src/entry/forecast.js",
+      "types": "./dist/src/entry/forecast.d.ts"
+    },
+    "./lookup": {
+      "default": "./dist/src/lookup.js",
+      "import": "./dist/src/lookup.js",
+      "types": "./dist/src/lookup.d.ts"
     },
     "./mcp": {
       "default": "./dist/src/mcp/index.js",
       "import": "./dist/src/mcp/index.js",
       "types": "./dist/src/mcp/index.d.ts"
     },
-    "./mcp/*": null,
-    "./openeox": {
-      "default": "./dist/src/openeox/index.js",
-      "import": "./dist/src/openeox/index.js",
-      "types": "./dist/src/openeox/index.d.ts"
-    },
     "./package.json": "./package.json",
-    "./pick-version": null,
-    "./predict": {
-      "default": "./dist/src/predict.js",
-      "import": "./dist/src/predict.js",
-      "types": "./dist/src/predict.d.ts"
+    "./purl": {
+      "default": "./dist/src/entry/purl.js",
+      "import": "./dist/src/entry/purl.js",
+      "types": "./dist/src/entry/purl.d.ts"
+    },
+    "./registry": {
+      "default": "./dist/src/entry/registry.js",
+      "import": "./dist/src/entry/registry.js",
+      "types": "./dist/src/entry/registry.d.ts"
     },
     "./registry/*": "./registry/*",
     "./sbom": {
-      "default": "./dist/src/sbom/index.js",
-      "import": "./dist/src/sbom/index.js",
-      "types": "./dist/src/sbom/index.d.ts"
-    },
-    "./verify": {
-      "default": "./dist/src/verify.js",
-      "import": "./dist/src/verify.js",
-      "types": "./dist/src/verify.d.ts"
+      "default": "./dist/src/entry/sbom.js",
+      "import": "./dist/src/entry/sbom.js",
+      "types": "./dist/src/entry/sbom.d.ts"
     }
   },
   "names": {
@@ -154,36 +130,6 @@
       "fetchUpcoming": true,
       "purlToApiPath": true
     },
-    "./as-of": {
-      "applyAsOf": true,
-      "asOf": true
-    },
-    "./bin": {
-      "MIN_NODE_MAJOR": true,
-      "ensureNodeMeetsEngines": true,
-      "nodeMajor": true,
-      "readEnginesNodeRequirement": true,
-      "unsupportedNodeMessage": true
-    },
-    "./bridge/grype": {
-      "readGrypeReport": true,
-      "readSyftReport": true
-    },
-    "./bridge/index": {
-      "formatBridgeMarkdown": true,
-      "mergeBridgeReport": true,
-      "readGrypeReport": true,
-      "readSyftReport": true,
-      "readTrivyReport": true
-    },
-    "./bridge/merge": {
-      "formatBridgeMarkdown": true,
-      "mergeBridgeReport": true
-    },
-    "./bridge/trivy": {
-      "readTrivyReport": true
-    },
-    "./bridge/types": {},
     "./browser": {
       "BUNDLED_ECOSYSTEMS": true,
       "DEFAULT_STATIC_API_BASE_URL": true,
@@ -207,395 +153,109 @@
       "supportedVersions": true,
       "toICal": true
     },
-    "./bundled-rules": {
-      "bundledRules": true
-    },
-    "./cache-lock": {
-      "CacheLockError": true,
-      "DEFAULT_LOCK_TIMEOUT_MS": true,
-      "TEN_MINUTES_MS": true,
-      "acquireCacheLock": true,
-      "cacheLockPath": true,
-      "withCacheLock": true
-    },
-    "./cache-paths": {
-      "defaultCacheDirectory": true
-    },
-    "./check": {
-      "CheckError": true,
-      "check": true,
-      "checkCandidates": true,
-      "checkReferenceDay": true,
-      "checkWithoutVersion": true,
-      "endOfLifeMonthFromRule": true,
-      "normalizeVersionInput": true,
-      "orderMatches": true,
-      "resolveAllRulesForIdentity": true,
-      "resolveCandidateRules": true,
-      "resolveVersionForCheck": true,
-      "ruleMatchesVersion": true,
-      "rulesIndex": true,
-      "statusFromMatches": true,
-      "supportContextSnapshot": true,
-      "versionForCheck": true
-    },
-    "./check-all": {
-      "checkAll": true,
-      "checkAllWith": true,
-      "isCheckAllError": true
-    },
-    "./check-all-core": {
-      "checkAll": true,
-      "checkAllWith": true,
-      "isCheckAllError": true
-    },
-    "./check-core": {
-      "CheckError": true,
-      "check": true,
-      "checkCandidates": true,
-      "checkReferenceDay": true,
-      "checkWithoutVersion": true,
-      "endOfLifeMonthFromRule": true,
-      "normalizeVersionInput": true,
-      "orderMatches": true,
-      "resolveAllRulesForIdentity": true,
-      "resolveCandidateRules": true,
-      "resolveVersionForCheck": true,
-      "ruleMatchesVersion": true,
-      "rulesIndex": true,
-      "statusFromMatches": true,
-      "supportContextSnapshot": true,
-      "versionForCheck": true
-    },
-    "./cle": {
-      "LifecycleDocumentError": true,
-      "readCle": true
-    },
-    "./cle/index": {
-      "LifecycleDocumentError": true,
-      "readCle": true
-    },
-    "./cli": {
-      "extractPurlAndVersion": true,
-      "parseCheckAllInput": true,
-      "runCli": true,
-      "shouldFail": true,
-      "startCli": true
-    },
-    "./cli/cache": {
-      "looksLikeEbbCache": true,
-      "runCache": true
-    },
-    "./cli/contract": {
-      "commands": true,
-      "findCommand": true,
-      "standaloneCommands": true
-    },
-    "./cli/errors": {
-      "wantsJson": true,
-      "writeCliError": true
-    },
-    "./cli/format/color": {
-      "createColors": true,
-      "isColorSupported": true
-    },
-    "./cli/format/index": {
-      "createColors": true,
-      "escapeOpenMetricsLabel": true,
-      "formatCheckAllMarkdown": true,
-      "formatCheckAllOpenMetrics": true,
-      "formatCheckAllText": true,
-      "formatCheckMarkdown": true,
-      "formatCheckText": true,
-      "formatForecastMarkdown": true,
-      "formatForecastText": true,
-      "formatRecentMarkdown": true,
-      "formatRecentText": true,
-      "formatReplacementMarkdown": true,
-      "formatReplacementText": true,
-      "formatRulesMarkdown": true,
-      "formatRulesText": true,
-      "formatSourcesMarkdown": true,
-      "formatSourcesText": true,
-      "formatStaleMarkdown": true,
-      "formatUpcomingMarkdown": true,
-      "formatUpcomingOpenMetrics": true,
-      "formatUpcomingText": true,
-      "formatVersionsMarkdown": true,
-      "formatVersionsText": true,
-      "isColorSupported": true
-    },
-    "./cli/format/markdown": {
-      "formatCheckAllMarkdown": true,
-      "formatCheckMarkdown": true,
-      "formatForecastMarkdown": true,
-      "formatRecentMarkdown": true,
-      "formatReplacementMarkdown": true,
-      "formatRulesMarkdown": true,
-      "formatStaleMarkdown": true,
-      "formatUpcomingMarkdown": true
-    },
-    "./cli/format/openmetrics": {
-      "escapeOpenMetricsLabel": true,
-      "formatCheckAllOpenMetrics": true,
-      "formatUpcomingOpenMetrics": true
-    },
-    "./cli/format/sources": {
-      "formatSourcesMarkdown": true,
-      "formatSourcesText": true
-    },
-    "./cli/format/text": {
-      "formatCheckAllText": true,
-      "formatCheckText": true,
-      "formatForecastText": true,
-      "formatRecentText": true,
-      "formatReplacementText": true,
-      "formatRulesText": true,
-      "formatUpcomingText": true
-    },
-    "./cli/format/versions": {
-      "formatVersionsMarkdown": true,
-      "formatVersionsText": true
-    },
-    "./cli/help": {
-      "HELP_TEXT": true
-    },
-    "./cli/mcp-config": {
-      "MCP_PRINT_CONFIG_AGENTS": true,
-      "getMcpAgentConfig": true,
-      "printMcpConfig": true
-    },
-    "./cli/release-log": {
-      "runReleaseLog": true
-    },
     "./compat": {
+      "baseImageOf": true,
       "bundledCompatibilityTables": true,
+      "codename": true,
+      "codenamesOf": true,
       "createCompatibilityReader": true,
+      "daysBetween": true,
       "documentedSupport": true,
       "firstSupporting": true,
+      "nextCodename": true,
+      "releaseMetadata": true,
       "replayEvidence": true,
       "requirementsOf": true,
       "resolveBundledEvidence": true,
       "resolveEvidence": true,
       "supports": true
     },
-    "./confidence": {
-      "CONFIDENCE_LEVELS": true,
-      "confidenceOf": true,
-      "gateConfidence": true,
-      "isOfficialSource": true
-    },
-    "./conformance/cli": {
-      "runConformance": true
-    },
-    "./conformance/consumer": {
-      "runConsumer": true
-    },
-    "./conformance/producer": {
-      "checkProducer": true,
-      "producerIssues": true
-    },
-    "./consequences": {
-      "evaluateRuleConsequences": true,
-      "legacyCheckMilestone": true,
-      "legacyConsequenceMilestones": true,
-      "mapLegacyCheckEvent": true,
-      "milestoneBounds": true,
-      "sortConsequenceMilestones": true,
-      "summarizeConsequenceOperations": true
-    },
-    "./countdown": {
-      "COUNTDOWN_BAR_WIDTH": true,
-      "COUNTDOWN_MAX_TICKS": true,
-      "COUNTDOWN_TICK_MS": true,
-      "COUNTDOWN_WINDOW_DAYS": true,
-      "COUNTDOWN_WINDOW_MONTHS": true,
-      "DEFAULT_COUNTDOWN_LIMIT": true,
-      "buildCountdownRows": true,
-      "buildCountdownRowsFromUpcoming": true,
-      "countdownColor": true,
-      "formatCountdown": true,
-      "renderCountdown": true,
-      "renderCountdownJson": true,
-      "runCountdown": true
-    },
-    "./cpe": {
-      "cpeFields": true,
-      "isCpeInput": true,
-      "resolveCpe": true
-    },
-    "./cpe-alias-data": {
-      "cpeAliases": true
-    },
     "./create": {
       "createEbb": true
     },
-    "./data-bundle": {
+    "./data": {
+      "ACTIVE_FILE": true,
       "BUNDLED_ECOSYSTEMS": true,
+      "BUNDLE_FILE": true,
+      "CacheLockError": true,
       "DATA_BUNDLE_SCHEMA_VERSION": true,
       "DATA_BUNDLE_V2_SCHEMA_VERSION": true,
-      "DATA_SIGNER": true,
-      "DataBundleError": true,
-      "LEGACY_BUNDLE_BEFORE": true,
-      "REQUIRED_BUNDLE_PATHS": true,
-      "SUPPORTED_BUNDLE_SCHEMA_VERSIONS": true,
-      "buildDataBundle": true,
-      "bundleVersion": true,
-      "canonicalJson": true,
-      "checkRollbackGuard": true,
-      "compareBundleVersions": true,
-      "compressBundle": true,
-      "computeContentDigest": true,
-      "dataBundleIntegrityProblems": true,
-      "dataBundleShapeProblems": true,
-      "decompressBundle": true,
-      "isLegacyBundle": true,
-      "normalizeLegacyBundle": true,
-      "serializeDataBundle": true,
-      "sha256Hex": true
-    },
-    "./data-release-log": {
-      "RELEASE_LOG_GENESIS": true,
-      "RELEASE_LOG_SCHEMA": true,
-      "ReleaseLogError": true,
-      "appendReleaseLog": true,
-      "entryHash": true,
-      "extendsReleaseLog": true,
-      "serializeReleaseLog": true,
-      "verifyReleaseLog": true
-    },
-    "./data-signature": {
-      "DataSignatureError": true,
-      "TrustedRoot": true,
-      "getTrustedRoot": true,
-      "refreshTrustedRoot": true,
-      "resetTrustedRoot": true,
-      "verifyArtifactSignature": true
-    },
-    "./data-source": {
-      "ACTIVE_FILE": true,
-      "BUNDLE_FILE": true,
-      "DataPinError": true,
-      "REGISTRY_DIGEST_WIDTH": true,
-      "SIGNATURE_FILE": true,
-      "cachedBundleDirectory": true,
-      "configureActiveData": true,
-      "defaultCacheDirectory": true,
-      "getActiveData": true,
-      "getActiveDataSync": true,
-      "hasLoadedBundledRule": true,
-      "loadDataFile": true,
-      "loadDataFileSync": true,
-      "readPackedRoutes": true,
-      "resolveActiveData": true,
-      "resolveActiveDataSync": true,
-      "reviewedThrough": true,
-      "routeIdsDigest": true,
-      "verifyDataArtifact": true,
-      "verifyDataBundle": true
-    },
-    "./data-status": {
-      "DATA_STATUS_SCHEMA_VERSION": true,
-      "STALE_AFTER_DAYS": true,
-      "dataInfoFrom": true,
-      "dataStatus": true,
-      "dataStatusFrom": true,
-      "getDataStatus": true
-    },
-    "./data-update": {
-      "CacheLockError": true,
       "DATA_DELTA_SCHEMA_VERSION": true,
+      "DATA_SIGNER": true,
+      "DATA_STATUS_SCHEMA_VERSION": true,
       "DATA_UPDATE_SCHEMA_VERSION": true,
       "DEFAULT_RELEASES_URL": true,
+      "DataBundleError": true,
       "DataDeltaError": true,
+      "DataPinError": true,
+      "DataSignatureError": true,
       "DataUpdateError": true,
+      "LEGACY_BUNDLE_BEFORE": true,
       "MAXIMUM_DELTA_BYTES": true,
       "MAX_DELTA_MEMORY_BYTES": true,
       "MAX_DELTA_OPERATIONS": true,
       "MAX_DELTA_OUTPUT_BYTES": true,
       "PREVIOUS_FILE": true,
+      "REGISTRY_DIGEST_WIDTH": true,
       "RELEASES_ETAG_FILE": true,
+      "REQUIRED_BUNDLE_PATHS": true,
       "ReleaseLogError": true,
+      "SIGNATURE_FILE": true,
+      "STALE_AFTER_DAYS": true,
+      "SUPPORTED_BUNDLE_SCHEMA_VERSIONS": true,
+      "TrustedRoot": true,
+      "buildDataBundle": true,
+      "bundleVersion": true,
       "cacheLockPath": true,
+      "cachedBundleDirectory": true,
+      "canonicalJson": true,
       "checkDeltaTargetSignature": true,
+      "checkRollbackGuard": true,
       "compareBundleVersions": true,
+      "compressBundle": true,
+      "computeContentDigest": true,
+      "configureActiveData": true,
       "createDataDelta": true,
+      "dataBundleIntegrityProblems": true,
+      "dataBundleShapeProblems": true,
+      "dataInfoFrom": true,
+      "dataStatus": true,
+      "dataStatusFrom": true,
+      "decompressBundle": true,
+      "defaultCacheDirectory": true,
       "deltaBaseMatches": true,
+      "getActiveData": true,
+      "getActiveDataSync": true,
+      "getDataStatus": true,
+      "getTrustedRoot": true,
+      "hasLoadedBundledRule": true,
+      "isLegacyBundle": true,
       "latestDataRelease": true,
+      "loadBundle": true,
+      "loadDataFile": true,
+      "loadDataFileSync": true,
+      "normalizeLegacyBundle": true,
       "parseDataDelta": true,
+      "readPackedRoutes": true,
       "reconstructDataDelta": true,
+      "refreshTrustedRoot": true,
+      "resetTrustedRoot": true,
+      "resolveActiveData": true,
+      "resolveActiveDataSync": true,
+      "reviewedThrough": true,
       "rollback": true,
+      "routeIdsDigest": true,
+      "serializeDataBundle": true,
       "serializeDataDelta": true,
+      "sha256Hex": true,
       "update": true,
       "updateData": true,
       "validateDataDeltaManifest": true,
+      "verify": true,
+      "verifyArtifactSignature": true,
+      "verifyDataArtifact": true,
+      "verifyDataBundle": true,
       "writeAtomically": true
-    },
-    "./data/ai-models": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/android": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/bundled-data": {
-      "BUNDLED_DATA": true
-    },
-    "./data/bundled-loader": {
-      "createBundledLoader": true
-    },
-    "./data/ci-images": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/container": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/cpp": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/dart": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/database": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/deno": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/distro": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/dotnet": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
     },
     "./data/ecosystems": {
       "BUNDLED_ECOSYSTEMS": true
@@ -783,57 +443,6 @@
       "ecosystem": true,
       "rules": true
     },
-    "./data/elixir": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/github-actions": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/go": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/haskell": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/helm-charts": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/index": {
-      "ecosystems": true
-    },
-    "./data/infrastructure": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/java": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/kubernetes": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
     "./data/load": {
       "BUNDLED_ECOSYSTEMS": true,
       "clearLoadedEcosystems": true,
@@ -848,86 +457,6 @@
       "ruleEcosystems": true,
       "setDataLoader": true,
       "setNodeLoaderProvider": true
-    },
-    "./data/loader": {
-      "createFetchLoader": true,
-      "createJsonLoader": true
-    },
-    "./data/nodejs": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/npm": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/osv": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/php": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/python": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/ruby": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/rust": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/scala": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/serverless": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/shell": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/swift": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./data/terraform": {
-      "data": true,
-      "default": true,
-      "ecosystem": true,
-      "rules": true
-    },
-    "./decision-diff": {
-      "decisionDiff": true,
-      "formatDecisionDiffText": true
     },
     "./diff": {
       "DATA_DIFF_SCHEMA_VERSION": true,
@@ -974,75 +503,40 @@
     "./errors": {
       "EBB_ERROR_CODES": true,
       "EbbError": true,
+      "RulesForError": true,
       "docsLink": true,
       "errorDetails": true,
-      "errorText": true
-    },
-    "./evidence-gates": {
-      "authorityTool": true,
-      "commonGates": true,
-      "evidenceGateNames": true,
-      "gateVersion": true,
-      "previousGateVersions": true
-    },
-    "./export/cle": {
-      "CLE_SCHEMA": true,
-      "exportActiveCle": true,
-      "exportCle": true
-    },
-    "./export/ical": {
-      "escapeICalText": true,
-      "foldICalLine": true,
-      "latestReview": true,
-      "toICal": true
+      "errorText": true,
+      "isCheckAllError": true
     },
     "./forecast": {
+      "COUNTDOWN_BAR_WIDTH": true,
+      "COUNTDOWN_MAX_TICKS": true,
+      "COUNTDOWN_TICK_MS": true,
+      "COUNTDOWN_WINDOW_DAYS": true,
+      "COUNTDOWN_WINDOW_MONTHS": true,
+      "DEFAULT_COUNTDOWN_LIMIT": true,
       "DEFAULT_FORECAST_MONTHS": true,
       "MAX_FORECAST_MONTHS": true,
       "addDays": true,
       "addMonths": true,
-      "buildForecast": true,
-      "renderForecastText": true
-    },
-    "./image-variants": {
-      "baseImageOf": true,
-      "codename": true,
-      "codenamesOf": true,
-      "nextCodename": true
-    },
-    "./index": {
+      "applyAsOf": true,
+      "applyMinSupport": true,
       "asOf": true,
-      "check": true,
-      "checkAll": true,
-      "createEbb": true,
-      "decisionDiff": true,
-      "preload": true,
-      "recent": true,
-      "replacementFor": true,
-      "replacementsFor": true,
-      "rulesFor": true,
-      "sourcesOf": true,
-      "stale": true,
-      "supportedVersions": true,
-      "timeline": true,
-      "toICal": true,
-      "upcoming": true
-    },
-    "./index-build": {
-      "buildProductPurlIndex": true,
-      "buildPurlIndex": true,
-      "lookupByPurl": true
-    },
-    "./lifecycle-docs": {
-      "LifecycleDocumentError": true,
-      "componentIdentity": true,
-      "draftRule": true,
-      "finishRead": true,
-      "isRecord": true,
-      "isUtcTimestamp": true,
-      "parseJsonInput": true,
-      "pointerOf": true,
-      "readerOptions": true
+      "buildCountdownRows": true,
+      "buildCountdownRowsFromUpcoming": true,
+      "buildForecast": true,
+      "countdownColor": true,
+      "formatCountdown": true,
+      "isDatedEnd": true,
+      "parseMinSupportDays": true,
+      "predictEol": true,
+      "predictionForVersion": true,
+      "predictions": true,
+      "renderCountdown": true,
+      "renderCountdownJson": true,
+      "renderForecastText": true,
+      "runCountdown": true
     },
     "./lookup": {
       "LOOKUP_SCHEMA_VERSION": true,
@@ -1069,91 +563,62 @@
       "upcomingResource": true,
       "upcomingTool": true
     },
-    "./min-support": {
-      "applyMinSupport": true,
-      "parseMinSupportDays": true
-    },
-    "./openeox": {
-      "LifecycleDocumentError": true,
-      "readOpenEox": true
-    },
-    "./openeox/index": {
-      "LifecycleDocumentError": true,
-      "readOpenEox": true
-    },
-    "./package-files": {
-      "findPackageFile": true,
-      "findPackageFileSync": true
-    },
     "./package.json": {
       "default": true
     },
-    "./packed/compact-registry": {
-      "decodeRegistry": true,
-      "decodeRegistryRule": true
-    },
-    "./packed/packed-index": {
-      "readPackedIndex": true
-    },
-    "./packed/verdict-rules": {
-      "fullRule": true,
-      "ruleEvidence": true,
-      "verdictReaders": true
-    },
-    "./predict": {
-      "isDatedEnd": true,
-      "predictEol": true,
-      "predictionForVersion": true,
-      "predictions": true
-    },
-    "./product-name": {
-      "PRODUCT_ALIASES": true,
-      "normalizeProductKey": true,
-      "productNameQuery": true,
-      "productVersionScopeCount": true,
-      "productsFromRules": true,
-      "rankProductsForName": true
-    },
     "./purl": {
       "PurlError": true,
+      "SUPPORTED_SCHEMES": true,
       "SUPPORT_CONTEXT_QUALIFIER_KEYS": true,
+      "VersError": true,
+      "createCanonicalAliases": true,
       "formatPurl": true,
+      "formatVers": true,
+      "hasVersionScheme": true,
+      "intdotScheme": true,
       "normalizePurl": true,
+      "normalizeVers": true,
       "parsePurl": true,
+      "parseVers": true,
+      "parseVersLenient": true,
+      "pep440Matches": true,
+      "pep440Scheme": true,
       "purlIdentity": true,
-      "supportContextQualifiers": true
-    },
-    "./purl-alias": {
-      "genericRuleAlias": true,
-      "registeredRuleAlias": true,
-      "sameRuleIdentity": true
-    },
-    "./purl-alias-data": {
-      "createCanonicalAliases": true
-    },
-    "./recent": {
-      "RecentError": true,
-      "computeSinceDate": true,
-      "recent": true
+      "registerVersionScheme": true,
+      "supportContextQualifiers": true,
+      "validateVersVersions": true,
+      "versContains": true,
+      "versionScheme": true
     },
     "./registry": {
       "DEFAULT_MAX_REVIEW_AGE_DAYS": true,
       "REGISTRY_V2_SCHEMA_VERSION": true,
+      "RegistryValidationError": true,
       "SCHEMES_BY_PURL_TYPE": true,
+      "bundledRules": true,
       "clearRegistryCache": true,
       "deadlineForVersion": true,
+      "decodeRegistry": true,
+      "decodeRegistryRule": true,
+      "defaultRuleFiles": true,
       "isBrowserSymbolRule": true,
       "isCalendarSequence": true,
       "isComponentRule": true,
       "isIsoDate": true,
+      "isMigrationGuidance": true,
+      "isRegistryFile": true,
       "isSourceUsageRule": true,
+      "isUsageMatcher": true,
       "legacyRule": true,
       "lifecycleEventPrecedence": true,
       "lifecycleEvents": true,
+      "lintRuleFiles": true,
       "loadRegistryRules": true,
       "provenanceMethods": true,
       "registryV2Issues": true,
+      "renderRuleLintText": true,
       "staleRules": true,
+      "validateRegistry": true,
       "validateRegistryV2": true,
       "withoutSymbolRules": true
     },
@@ -1295,299 +760,17 @@
     "./registry/terraform.json": {
       "default": true
     },
-    "./release-history": {
-      "releaseHistoryFor": true
-    },
-    "./release-metadata": {
-      "daysBetween": true,
-      "releaseMetadata": true
-    },
-    "./relocation": {
-      "followRelocations": true
-    },
-    "./replacement": {
-      "formatReplacement": true,
-      "replacementFor": true,
-      "replacementsFor": true
-    },
-    "./replacement-core": {
-      "formatReplacement": true,
-      "replacementFor": true,
-      "replacementsFor": true
-    },
-    "./required": {
-      "required": true
-    },
-    "./result": {
-      "RESULT_SCHEMA_VERSION": true,
-      "daysLeft": true,
-      "resultStatuses": true
-    },
-    "./result-compat": {
-      "fromLookupProduct": true
-    },
-    "./rule-guards": {
-      "RegistryValidationError": true,
-      "isMigrationGuidance": true,
-      "isUsageMatcher": true,
-      "validateRegistry": true
-    },
-    "./rule-lint": {
-      "defaultRuleFiles": true,
-      "isRegistryFile": true,
-      "lintRuleFiles": true,
-      "renderRuleLintText": true
-    },
-    "./rule-versions": {
-      "jdkRuleVersion": true,
-      "kubernetesRuleVersion": true,
-      "releaseLineFromVers": true,
-      "ruleCoversLineRange": true
-    },
-    "./rules-for": {
-      "RulesForError": true,
-      "rulesFor": true
-    },
-    "./rules-for-core": {
-      "RulesForError": true,
-      "rulesFor": true
-    },
     "./sbom": {
+      "CLE_SCHEMA": true,
+      "LifecycleDocumentError": true,
       "checkSbom": true,
       "detectSbom": true,
       "enrichSbom": true,
+      "exportActiveCle": true,
+      "exportCle": true,
+      "readCle": true,
+      "readOpenEox": true,
       "readSbom": true
-    },
-    "./sbom/check": {
-      "checkSbom": true
-    },
-    "./sbom/cyclonedx": {
-      "enrichCycloneDx": true
-    },
-    "./sbom/detect": {
-      "detectSbom": true
-    },
-    "./sbom/index": {
-      "checkSbom": true,
-      "detectSbom": true,
-      "enrichSbom": true,
-      "readSbom": true
-    },
-    "./sbom/model": {
-      "enrichmentRelease": true,
-      "evidenceComment": true,
-      "evidenceFor": true,
-      "isEbbReference": true,
-      "isRecord": true,
-      "isSupportDeadline": true,
-      "previousValue": true,
-      "profilePrefix": true,
-      "records": true,
-      "releaseOf": true,
-      "ruleUrlPrefix": true,
-      "spdxHasType": true
-    },
-    "./sbom/predictions": {
-      "isPredictionStatement": true,
-      "predictionFor": true,
-      "predictionFromProperty": true,
-      "predictionFromStatement": true,
-      "predictionProfile": true,
-      "predictionStatement": true
-    },
-    "./sbom/read": {
-      "readSbom": true
-    },
-    "./sbom/spdx": {
-      "enrichSpdx": true,
-      "spdxPackageIdentity": true
-    },
-    "./sbom/spdx-annotations": {
-      "annotatePredictionSpdx2": true,
-      "annotateSpdx2": true,
-      "spdx3Annotations": true
-    },
-    "./site-routes": {
-      "bundledRouteIds": true,
-      "canonicalRuleUrl": true,
-      "deriveRuleSlug": true,
-      "routeIdsDigest": true,
-      "unpackRuleRoutes": true
-    },
-    "./sources-of": {
-      "sourcesOf": true
-    },
-    "./stale": {
-      "DEFAULT_STALE_SOON_DAYS": true,
-      "STALE_ISSUE_LABELS": true,
-      "STALE_ISSUE_MARKER": true,
-      "STALE_SCHEMA_VERSION": true,
-      "formatStaleIssueBody": true,
-      "formatStaleIssueTitle": true,
-      "formatStaleText": true,
-      "parseDaySpan": true,
-      "parseDurationDays": true,
-      "stale": true,
-      "staleBadgeEndpoint": true,
-      "staleIssueTitle": true,
-      "staleOn": true
-    },
-    "./successor-text": {
-      "classifySuccessor": true,
-      "hasUnstructuredNamedSuccessor": true,
-      "successorKinds": true
-    },
-    "./support-context": {
-      "SUPPORT_CONTEXT_LAYERS": true,
-      "SUPPORT_CONTEXT_STATUSES": true,
-      "clearSupportContextCache": true,
-      "normalizeSupportContext": true,
-      "resolveSupportContext": true,
-      "supportContextCacheKey": true
-    },
-    "./timeline": {
-      "timeline": true
-    },
-    "./upcoming": {
-      "UpcomingError": true,
-      "addDays": true,
-      "addMonths": true,
-      "parseWithinWindow": true,
-      "upcoming": true
-    },
-    "./validate/cli": {
-      "runValidate": true
-    },
-    "./validate/declaration": {
-      "DeclarationError": true,
-      "declarationIssue": true,
-      "declarationReference": true,
-      "declarationSchemaId": true,
-      "declarationStructure": true,
-      "expandDeclaration": true,
-      "https": true,
-      "manifestComponent": true,
-      "milestoneNames": true
-    },
-    "./validate/discover": {
-      "discover": true,
-      "locate": true,
-      "readSource": true
-    },
-    "./validate/issues": {
-      "errorPointer": true,
-      "pointerSegment": true,
-      "standaloneValidators": true
-    },
-    "./validate/locations": {
-      "SourceError": true,
-      "jsonSource": true,
-      "sourceLine": true
-    },
-    "./validate/report": {
-      "validationReport": true
-    },
-    "./validate/semantic": {
-      "declarationRangesOverlap": true,
-      "declarationSemantics": true
-    },
-    "./validate/toml": {
-      "tomlSource": true
-    },
-    "./verify": {
-      "DataSignatureError": true,
-      "getTrustedRoot": true,
-      "loadBundle": true,
-      "refreshTrustedRoot": true,
-      "resetTrustedRoot": true,
-      "verify": true,
-      "verifyArtifactSignature": true,
-      "verifyDataBundle": true
-    },
-    "./verify/index": {
-      "DataSignatureError": true,
-      "getTrustedRoot": true,
-      "loadBundle": true,
-      "refreshTrustedRoot": true,
-      "resetTrustedRoot": true,
-      "verify": true,
-      "verifyArtifactSignature": true,
-      "verifyDataBundle": true
-    },
-    "./vers": {
-      "SUPPORTED_SCHEMES": true,
-      "VersError": true,
-      "formatVers": true,
-      "hasVersionScheme": true,
-      "intdotScheme": true,
-      "normalizeVers": true,
-      "parseVers": true,
-      "parseVersLenient": true,
-      "registerVersionScheme": true,
-      "validateVersVersions": true,
-      "versContains": true,
-      "versionScheme": true
-    },
-    "./vers/apk": {
-      "apkScheme": true
-    },
-    "./vers/compile": {
-      "COMPILED_VERS_RANGE": true,
-      "compileRuleVers": true,
-      "compileRulesVers": true,
-      "getCompiledVers": true
-    },
-    "./vers/deb": {
-      "debScheme": true
-    },
-    "./vers/errors": {
-      "VersError": true
-    },
-    "./vers/gem": {
-      "gemScheme": true
-    },
-    "./vers/index": {
-      "COMPILED_VERS_RANGE": true,
-      "SUPPORTED_SCHEMES": true,
-      "VersError": true,
-      "compileRuleVers": true,
-      "compileRulesVers": true,
-      "formatVers": true,
-      "getCompiledVers": true,
-      "hasVersionScheme": true,
-      "intdotScheme": true,
-      "normalizeVers": true,
-      "parseVers": true,
-      "parseVersLenient": true,
-      "registerVersionScheme": true,
-      "validateVersVersions": true,
-      "versContains": true,
-      "versionScheme": true
-    },
-    "./vers/maven": {
-      "mavenScheme": true
-    },
-    "./vers/nuget": {
-      "nugetScheme": true
-    },
-    "./vers/pep440": {
-      "pep440Matches": true,
-      "pep440Scheme": true
-    },
-    "./vers/rpm": {
-      "rpmScheme": true
-    },
-    "./vers/schemes": {
-      "SUPPORTED_SCHEMES": true,
-      "intdotScheme": true
-    },
-    "./vers/semver": {
-      "compareStrictSemver": true,
-      "isValidStrictSemver": true,
-      "semverScheme": true
-    },
-    "./version": {
-      "VERSION": true
     }
   }
 }

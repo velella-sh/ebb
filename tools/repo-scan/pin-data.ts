@@ -8,7 +8,7 @@ if (!pinnedVersion) throw new Error("A repository scan requires a pinned Ebb dat
 const entry = process.argv[1];
 if (!entry) throw new Error("A repository scan requires the Ebb entry point in process.argv");
 const resolve = createRequire(realpathSync(entry)).resolve;
-const { configureActiveData } = (await import(pathToFileURL(resolve("@velella/ebb/data-source")).href)) as {
+const { configureActiveData } = (await import(pathToFileURL(resolve("@velella/ebb/data")).href)) as {
   configureActiveData(options: { pinnedVersion: string }): void;
 };
 configureActiveData({ pinnedVersion });

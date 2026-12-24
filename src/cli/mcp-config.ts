@@ -9,7 +9,7 @@ export const MCP_PRINT_CONFIG_AGENTS = [
   "zed",
 ] as const;
 
-export type McpPrintConfigAgent = (typeof MCP_PRINT_CONFIG_AGENTS)[number];
+type McpPrintConfigAgent = (typeof MCP_PRINT_CONFIG_AGENTS)[number];
 
 const NPX_ARGS = ["-y", "@velella/ebb", "mcp"] as const;
 

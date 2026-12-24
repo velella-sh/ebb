@@ -50,7 +50,7 @@ Keep each registration, including input and structured output schemas. The [live
 
 ## [Package imports](subpaths.contract.json)
 
-Keep all 231 resolved paths and their named exports. Preserve null exclusions and the ESM-only root. The [packed import test](../tests/contracts/subpaths.test.ts) checks all paths. The [0.1.0 list](../tests/exports/legacy.test.ts) retains its existing 1.0 window wherever it intersects these groups.
+0.3.1 keeps only the [official entry points](../docs/API-STABILITY.md#official-entry-points). Preserve the ESM-only root. The [packed import test](../tests/contracts/subpaths.test.ts) checks all paths.
 
 | Imports | Overlap and maintenance evidence |
 | --- | --- |

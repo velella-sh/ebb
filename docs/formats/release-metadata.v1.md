@@ -7,7 +7,7 @@ permalink: /formats/release-metadata/
 
 # Release metadata (`ebb.release-metadata.v1`)
 
-`registry/tables/release-metadata.json` records when covered npm and PyPI versions were first published. The static API serves the same bytes at `/release-metadata.json`, and `@velella/ebb/release-metadata` reads them offline, so both surfaces agree. Every field is optional for a consumer: a package or version the table does not cover is `unknown`, never estimated.
+`registry/tables/release-metadata.json` records when covered npm and PyPI versions were first published. The static API serves the same bytes at `/release-metadata.json`, and `@velella/ebb/compat` reads them offline, so both surfaces agree. Every field is optional for a consumer: a package or version the table does not cover is `unknown`, never estimated.
 
 <!-- example: output release-metadata.v1.schema.json -->
 ```json
@@ -41,7 +41,7 @@ permalink: /formats/release-metadata/
 ## Reading it
 
 ```ts
-import { releaseMetadata } from "@velella/ebb/release-metadata";
+import { releaseMetadata } from "@velella/ebb/compat";
 
 releaseMetadata("pkg:npm/left-pad", "1.3.0", { asOf: "2026-12-13" });
 // { status: "known", releasedAt: "2018-04-09", ageDays: 3170, source, usage }

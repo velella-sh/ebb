@@ -301,8 +301,10 @@ test("coverage shows new unique facts, unresolved records, freshness and precisi
     snapshots.push(snapshotPypiYankedProject(entry.name, body, recording.recordedAt));
   }
   const [registry, cases] = await Promise.all([
-    readJson<{ rules: [] }>("registry/python.json"),
-    readJson<{ cases: { purl: string; version: string; rules: string[] }[] }>("cases/python.json"),
+    readJson<{ rules: [] }>("tests/importers/recordings/pypi-yanked/registry.json"),
+    readJson<{ cases: { purl: string; version: string; rules: string[] }[] }>(
+      "tests/importers/recordings/pypi-yanked/cases.json",
+    ),
   ]);
   const report = pypiYankedCoverageReport({
     selection,

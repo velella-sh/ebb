@@ -45,50 +45,40 @@
       "import": "./dist/src/browser.js",
       "default": "./dist/src/browser.js"
     },
-    "./predict": {
-      "types": "./dist/src/predict.d.ts",
-      "import": "./dist/src/predict.js",
-      "default": "./dist/src/predict.js"
-    },
-    "./image-variants": {
-      "types": "./dist/src/image-variants.d.ts",
-      "import": "./dist/src/image-variants.js",
-      "default": "./dist/src/image-variants.js"
-    },
-    "./verify": {
-      "types": "./dist/src/verify.d.ts",
-      "import": "./dist/src/verify.js",
-      "default": "./dist/src/verify.js"
+    "./create": {
+      "types": "./dist/src/create.d.ts",
+      "import": "./dist/src/create.js",
+      "default": "./dist/src/create.js"
     },
     "./diff": {
       "types": "./dist/src/diff.d.ts",
       "import": "./dist/src/diff.js",
       "default": "./dist/src/diff.js"
     },
-    "./data-update": {
-      "types": "./dist/src/data-update.d.ts",
-      "import": "./dist/src/data-update.js",
-      "default": "./dist/src/data-update.js"
+    "./mcp": {
+      "types": "./dist/src/mcp/index.d.ts",
+      "import": "./dist/src/mcp/index.js",
+      "default": "./dist/src/mcp/index.js"
     },
-    "./data/loader": {
-      "types": "./dist/src/data/loader.d.ts",
-      "import": "./dist/src/data/loader.js",
-      "default": "./dist/src/data/loader.js"
+    "./api": {
+      "types": "./dist/src/api.d.ts",
+      "import": "./dist/src/api.js",
+      "default": "./dist/src/api.js"
+    },
+    "./purl": {
+      "types": "./dist/src/entry/purl.d.ts",
+      "import": "./dist/src/entry/purl.js",
+      "default": "./dist/src/entry/purl.js"
+    },
+    "./data": {
+      "types": "./dist/src/entry/data.d.ts",
+      "import": "./dist/src/entry/data.js",
+      "default": "./dist/src/entry/data.js"
     },
     "./data/load": {
       "types": "./dist/src/data/load.d.ts",
       "import": "./dist/src/data/load.js",
       "default": "./dist/src/data/load.js"
-    },
-    "./data/bundled-data": {
-      "types": "./dist/src/data/bundled-data.d.ts",
-      "import": "./dist/src/data/bundled-data.js",
-      "default": "./dist/src/data/bundled-data.js"
-    },
-    "./data/bundled-loader": {
-      "types": "./dist/src/data/bundled-loader.d.ts",
-      "import": "./dist/src/data/bundled-loader.js",
-      "default": "./dist/src/data/bundled-loader.js"
     },
     "./data/ecosystems": {
       "types": "./dist/src/data/ecosystems.d.ts",
@@ -100,55 +90,41 @@
       "import": "./dist/src/data/ecosystems/*.js",
       "default": "./dist/src/data/ecosystems/*.js"
     },
-    "./data/*": {
-      "types": "./dist/src/data/ecosystems/*.d.ts",
-      "import": "./dist/src/data/ecosystems/*.js",
-      "default": "./dist/src/data/ecosystems/*.js"
+    "./forecast": {
+      "types": "./dist/src/entry/forecast.d.ts",
+      "import": "./dist/src/entry/forecast.js",
+      "default": "./dist/src/entry/forecast.js"
     },
-    "./create": {
-      "types": "./dist/src/create.d.ts",
-      "import": "./dist/src/create.js",
-      "default": "./dist/src/create.js"
+    "./registry": {
+      "types": "./dist/src/entry/registry.d.ts",
+      "import": "./dist/src/entry/registry.js",
+      "default": "./dist/src/entry/registry.js"
     },
     "./registry/*": "./registry/*",
-    "./compat": {
-      "types": "./dist/src/compat.d.ts",
-      "import": "./dist/src/compat.js",
-      "default": "./dist/src/compat.js"
-    },
     "./sbom": {
-      "types": "./dist/src/sbom/index.d.ts",
-      "import": "./dist/src/sbom/index.js",
-      "default": "./dist/src/sbom/index.js"
+      "types": "./dist/src/entry/sbom.d.ts",
+      "import": "./dist/src/entry/sbom.js",
+      "default": "./dist/src/entry/sbom.js"
     },
-    "./cle": {
-      "types": "./dist/src/cle/index.d.ts",
-      "import": "./dist/src/cle/index.js",
-      "default": "./dist/src/cle/index.js"
+    "./compat": {
+      "types": "./dist/src/entry/compat.d.ts",
+      "import": "./dist/src/entry/compat.js",
+      "default": "./dist/src/entry/compat.js"
     },
-    "./openeox": {
-      "types": "./dist/src/openeox/index.d.ts",
-      "import": "./dist/src/openeox/index.js",
-      "default": "./dist/src/openeox/index.js"
+    "./lookup": {
+      "types": "./dist/src/lookup.d.ts",
+      "import": "./dist/src/lookup.js",
+      "default": "./dist/src/lookup.js"
     },
-    "./mcp": {
-      "types": "./dist/src/mcp/index.d.ts",
-      "import": "./dist/src/mcp/index.js",
-      "default": "./dist/src/mcp/index.js"
+    "./domain": {
+      "types": "./dist/src/domain.d.ts",
+      "import": "./dist/src/domain.js",
+      "default": "./dist/src/domain.js"
     },
-    "./mcp/*": null,
-    "./pick-version": null,
-    "./cli/commands/*": null,
-    "./cli/confidence": null,
-    "./cli/context": null,
-    "./cli/input": null,
-    "./cli/severity": null,
-    "./cli/stdin": null,
-    "./data-update/*": null,
-    "./*": {
-      "types": "./dist/src/*.d.ts",
-      "import": "./dist/src/*.js",
-      "default": "./dist/src/*.js"
+    "./errors": {
+      "types": "./dist/src/entry/errors.d.ts",
+      "import": "./dist/src/entry/errors.js",
+      "default": "./dist/src/entry/errors.js"
     },
     "./package.json": "./package.json"
   },

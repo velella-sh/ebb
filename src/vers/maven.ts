@@ -245,7 +245,6 @@ function parse(input: string): ListItem {
 
 /**
  * Maven ComparableVersion ordering for Java and Kotlin artifacts.
- * @deprecated Import from `@velella/ebb` instead; subpath imports will be removed in 1.0.
  */
 export const mavenScheme: VersionScheme = {
   names: ["maven"],

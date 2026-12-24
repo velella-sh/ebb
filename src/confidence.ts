@@ -10,8 +10,6 @@ import type { RegistryV2Rule } from "./registry.js";
  */
 export type RuleConfidence = "confirmed" | "likely" | "tentative";
 
-export const CONFIDENCE_LEVELS: readonly RuleConfidence[] = ["confirmed", "likely", "tentative"] as const;
-
 const SECONDARY_AGGREGATOR_DOMAINS = new Set(["endoflife.date", "wikipedia.org", "repology.org", "wikidata.org"]);
 
 /**

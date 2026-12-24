@@ -1,7 +1,7 @@
 import { createInterface } from "node:readline";
 import { setDataLoader } from "@velella/ebb/data/load";
 import { REGISTRY_V2_SCHEMA_VERSION, type RegistryV2Rule } from "@velella/ebb/registry";
-import { enrichSbom } from "@velella/ebb/sbom/index";
+import { enrichSbom } from "@velella/ebb/sbom";
 
 const namespace = "ebb:lifecycle:";
 
