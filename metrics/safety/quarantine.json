@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 51331474529,
+  "lastRun": 51585910205,
   "events": [
     {
       "at": "2026-12-23T15:54:43.276Z",
@@ -13,10 +13,28 @@
       "reasons": [
         "publisher spike: library"
       ]
+    },
+    {
+      "at": "2026-12-24T15:59:37.737Z",
+      "run": "51585910205",
+      "event": "dropped",
+      "hash": "7da611009da2c00dfdcf0e12cb0c0c2a41673350e669c74ddac305f33c2c9b3f",
+      "reasons": [
+        "publisher spike: library"
+      ]
+    },
+    {
+      "at": "2026-12-24T15:59:37.737Z",
+      "run": "51585910205",
+      "event": "held",
+      "hash": "7da611009da2c00dfdcf0e12cb0c0c2a41673350e669c74ddac305f33c2c9b3f",
+      "reasons": [
+        "publisher spike: library"
+      ]
     }
   ],
   "pending": {
-    "hash": "e1bba9bea325b03d2f15a0d211e2ebfdfbf9ff0e012106de922e026b84b12cd9",
+    "hash": "7da611009da2c00dfdcf0e12cb0c0c2a41673350e669c74ddac305f33c2c9b3f",
     "confirmed": false
   }
 }
