@@ -22,7 +22,7 @@ const wording: Record<LifecycleEvent, RegExp> = {
   "end-of-support": /\b(?:end of (?:standard )?support|no longer supported|support ended)\b/i,
   "end-of-life": /\b(?:end of life|eol|unsupported|final release)\b/i,
   removed: /\b(?:removed|removal)\b/i,
-  "scheduled-end-of-life": /\b(?:end of (?:life|(?:standard )?support)|eol|deprecation date|support ends)\b/i,
+  "scheduled-end-of-life": /\b(?:end[ -]of[ -](?:life|(?:standard )?support)|eol|deprecation date|support ends)\b/i,
   "end-of-active-support": /\b(?:active support|full support|bugfix|bug fixes)\b/i,
   "end-of-extended-support": /\bextended support\b/i,
 };
