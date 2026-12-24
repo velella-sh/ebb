@@ -93,7 +93,7 @@ export function buildXeolDocument(
     }
 
     // Include matches for components with non-ok status or matched rules
-    if (entry.status !== "ok" || (entry.matches && entry.matches.length > 0)) {
+    if ((entry.status !== "ok" && entry.status !== "no-data") || (entry.matches && entry.matches.length > 0)) {
       const matchEntries = entry.matches && entry.matches.length > 0 ? entry.matches : [undefined];
 
       for (const m of matchEntries) {

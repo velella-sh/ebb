@@ -140,7 +140,7 @@ test("canonical and legacy PURLs report equivalent direct and batch results", as
     ]).results,
     [direct, expected],
   );
-  assert.equal(check("pkg:github/nodejs/unknown", version).status, "ok");
+  assert.equal(check("pkg:github/nodejs/unknown", version).status, "no-data");
   const instance = createEbb({ ecosystems: [rulesFor(alias)] });
   assert.deepEqual(instance.rulesFor(alias), instance.rulesFor(legacy));
   assert.equal(instance.check(legacy, version).matches[0]?.matchedVia, "alias");

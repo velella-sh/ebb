@@ -201,4 +201,4 @@ Ebb's `--format xeol-json` emits the exact top-level document structure defined 
 When comparing results between xeol and Ebb on sample images (such as `alpine:3.14` or multi-ecosystem containers):
 - **Data Source Authority**: Xeol scraped endoflife.date API entries directly. Ebb uses vendor-authoritative lifecycle rules, which may report more precise minor/patch lifecycle dates.
 - **Evaluation Date Reference**: Xeol evaluated against current system wall time unless `--lookahead` was supplied. Ebb allows reproducible `--as-of` pinning.
-- **Unknown Components**: Syft catalogers identify more modern ecosystem packages than xeol's frozen cataloger; packages unrecognized by Ebb's rules produce a clean `ok` or positional error rather than crashing.
+- **Unknown Components**: Syft catalogers identify more modern ecosystem packages than xeol's frozen cataloger; packages unrecognized by Ebb's rules produce `no-data` or a positional error rather than crashing.

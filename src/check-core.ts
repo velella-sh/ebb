@@ -535,7 +535,7 @@ export function checkWithoutVersion(
  * Uses the same verified download-or-bundled set as lookup once that data is active.
  * Keeps every candidate whose version range contains the normalised version,
  * ordered by event seriousness then deadline.
- * Unknown purls and known packages with no matching rule return `status: "ok"` and
+ * Known packages with no matching rule return `status: "ok"` and unknown purls `status: "no-data"`, both with
  * `matches: []`. Unknown or ambiguous product names throw {@link CheckError}.
  * The result keeps the original `version`. Pass `asOf` (`YYYY-MM-DD`) to measure
  * `daysLeft` on each match; omit it to keep the two-argument contract (`daysLeft` is then
@@ -571,7 +571,7 @@ export function check(
   const matches = orderMatches(
     matchingRules.map((rule) => toCheckMatch(rule, deadlineForVersion(rule, normalised) ?? null, asOf, matchedVia)),
   );
-  let status = statusFromMatches(matches);
+  let status: CheckStatus = candidates.length === 0 ? "no-data" : statusFromMatches(matches);
   if (extendedSupportUntil) {
     if (asOf !== undefined) {
       if (asOf >= extendedSupportUntil) {

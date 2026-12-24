@@ -131,7 +131,7 @@ export function evaluateWorkflow(workflowPath: string) {
     workflowPath,
     total: actions.length,
     results,
-    findings: results.filter((r) => r.status !== "ok"),
+    findings: results.filter((r) => r.status !== "ok" && r.status !== "no-data"),
   };
 }
 
@@ -145,7 +145,7 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(__filename)) {
 
   console.log(`Evaluated ${report.total} action reference(s):`);
   for (const item of report.results) {
-    const symbol = item.status === "ok" ? "✓" : "✖";
+    const symbol = item.status === "ok" ? "✓" : item.status === "no-data" ? "?" : "✖";
     console.log(`  ${symbol} line ${item.line}: ${item.action}@${item.ref} -> ${item.status}`);
   }
 

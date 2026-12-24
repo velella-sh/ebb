@@ -55,12 +55,12 @@ test("verified retirement samples remain pending while their evidence and exact 
     assert.equal(client.check(purl, "1.0.0").status, "end-of-life", purl);
     assert.equal(client.rulesFor(purl)[0]?.noDeadline?.reason, "vendor-gives-no-date", purl);
   }
-  assert.equal(client.check("pkg:github/actions/checkout", "6.0.0").status, "ok");
+  assert.equal(client.check("pkg:github/actions/checkout", "6.0.0").status, "no-data");
   assert.equal(client.rulesFor("pkg:generic/github-runner/ubuntu-18.04")[0]?.deadline, "2023-04-03");
   assert.equal(client.rulesFor("pkg:generic/github-runner/macos-11")[0]?.deadline, "2024-06-28");
   assert.equal(client.check("pkg:generic/github-runner/ubuntu-20.04", "1").status, "removed");
   assert.equal(client.check("pkg:generic/github-runner/ubuntu-22.04", "1").status, "scheduled");
-  assert.equal(client.check("pkg:generic/github-runner/ubuntu-24.04", "1").status, "ok");
+  assert.equal(client.check("pkg:generic/github-runner/ubuntu-24.04", "1").status, "no-data");
   assert.equal(client.rulesFor("pkg:generic/github-runner/macos-13")[0]?.deadline, "2025-12-08");
   assert.equal(client.rulesFor("pkg:generic/github-runner/macos-13-large").length, 0);
 });

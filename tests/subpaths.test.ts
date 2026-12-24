@@ -40,9 +40,9 @@ test("createEbb factory creates isolated instance loading only requested ecosyst
   assert.equal(npmRes.status, "deprecated");
   assert.ok(npmRes.matches.length > 0);
 
-  // Python package is not loaded in this instance -> status: ok
+  // Python package is not loaded in this instance -> status: no-data
   const pyRes = npmEbb.check("pkg:pypi/requests", "2.28.0");
-  assert.equal(pyRes.status, "ok");
+  assert.equal(pyRes.status, "no-data");
   assert.equal(pyRes.matches.length, 0);
 
   // rulesFor on npm package vs python package
@@ -60,7 +60,7 @@ test("createEbb factory creates isolated instance loading only requested ecosyst
   ]);
   assert.equal(batch.summary.total, 2);
   assert.equal(batch.summary.byStatus.deprecated, 1);
-  assert.equal(batch.summary.byStatus.ok, 1);
+  assert.equal(batch.summary.byStatus["no-data"], 1);
 });
 
 test("createEbb accepts imported data modules directly", async () => {
@@ -74,7 +74,7 @@ test("createEbb accepts imported data modules directly", async () => {
   assert.equal(multiEbb.check("pkg:pypi/argparse", "1.4.0").status, "end-of-life");
 
   // Rust / cargo is NOT included
-  assert.equal(multiEbb.check("pkg:cargo/rand", "0.3.0").status, "ok");
+  assert.equal(multiEbb.check("pkg:cargo/rand", "0.3.0").status, "no-data");
 });
 
 test("root exports continue loading all data", () => {

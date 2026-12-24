@@ -33,7 +33,7 @@ test("the packed package returns Helm chart verdicts, ranges and evidence, and k
     });
     assert.match(table, /loki-stack@2\.10\.3` \| deprecated \| vers:semver\/\*/);
     assert.match(table, /k8s-monitoring@4\.6\.2` \| ok /);
-    assert.match(table, /loki@7\.7\.0` \| ok \(undeclared\)/);
+    assert.match(table, /loki@7\.7\.0` \| no-data \(undeclared\)/);
     assert.match(table, /helm-repository\/stable@1\.0\.0` \| end-of-life .* 2020-11-13/);
   } finally {
     rmSync(temp, { recursive: true, force: true });

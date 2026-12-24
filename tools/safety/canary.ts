@@ -161,6 +161,10 @@ export function preservesVectors(before: unknown, after: unknown) {
     ) {
       rest.expected = { ...rest.expected, coverage: "none" };
     }
+    // Announced in 0.2.4: a component with no rules now answers no-data instead of ok.
+    if (rest.expected?.status === "ok" && rest.expected.coverage === "none" && next.expected?.status === "no-data") {
+      rest.expected = { ...rest.expected, status: "no-data" };
+    }
     return (
       nextId === id &&
       isDeepStrictEqual(rest, next) &&

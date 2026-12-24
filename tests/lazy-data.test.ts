@@ -120,9 +120,9 @@ test("concurrent first calls execute safely and return consistent results", asyn
   assert.equal(results[0]?.status, "deprecated");
   assert.equal(results[1]?.status, "deprecated");
   assert.equal(results[2]?.status, "end-of-life");
-  assert.equal(results[3]?.status, "ok");
-  assert.equal(results[4]?.status, "ok");
-  assert.equal(results[5]?.status, "ok");
+  assert.equal(results[3]?.status, "no-data");
+  assert.equal(results[4]?.status, "no-data");
+  assert.equal(results[5]?.status, "no-data");
 });
 
 test("lazy loading produces results 100% identical to preloaded eager loading", async () => {

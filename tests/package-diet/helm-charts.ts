@@ -19,7 +19,7 @@ type Result = { status: string; matches: Match[]; coverage?: string };
 type Case = {
   purl: string;
   version: string;
-  status: "deprecated" | "end-of-life" | "ok";
+  status: "deprecated" | "end-of-life" | "ok" | "no-data";
   declared: boolean;
   vers?: string;
   deadline?: string;
@@ -77,8 +77,8 @@ const cases: Case[] = [
     deadline: "2020-11-13",
     source: notice,
   },
-  { purl: chart + "loki", version: "7.7.0", status: "ok", declared: false },
-  { purl: "pkg:generic/helm-chart/unlisted/example", version: "1.0.0", status: "ok", declared: false },
+  { purl: chart + "loki", version: "7.7.0", status: "no-data", declared: false },
+  { purl: "pkg:generic/helm-chart/unlisted/example", version: "1.0.0", status: "no-data", declared: false },
 ];
 
 console.log("| Chart and version | Verdict | Affected range | Deadline | Evidence |");

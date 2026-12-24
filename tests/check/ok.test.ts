@@ -6,11 +6,11 @@ import { RESULT_SCHEMA_VERSION } from "../../src/result.js";
 /** Fixed calendar day so daysLeft stays clock-free in tests. */
 const AS_OF = "2026-04-01";
 
-test("an unknown package is ok with an empty match list", () => {
+test("an unknown package is no-data with an empty match list", () => {
   const result = check("pkg:npm/this-package-is-not-in-ebb", "1.2.3", AS_OF);
   assert.deepEqual(result, {
     schemaVersion: RESULT_SCHEMA_VERSION,
-    status: "ok",
+    status: "no-data",
     matches: [],
     version: "1.2.3",
     asOf: AS_OF,

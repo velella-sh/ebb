@@ -100,5 +100,5 @@ test("check sees a rule that exists only in downloaded active data", async () =>
 
   configureActiveData({});
   assert.deepEqual(resolveCandidateRules(probePurl), []);
-  assert.equal(check(probePurl, "1.0.0", AS_OF).status, "ok");
+  assert.equal(check(probePurl, "1.0.0", AS_OF).status, "no-data");
 });

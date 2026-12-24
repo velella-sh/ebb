@@ -31,7 +31,7 @@ assert.deepEqual(matches(aliasVerdict), matches(purlVerdict));
 assert.ok(aliasVerdict.matches.every(match => match.matchedVia === "alias"));
 assert.deepEqual(check(wildcard, version), aliasVerdict);
 assert.deepEqual(matches(check(cpe, "24.11.0")), matches(check(purl, "24.11.0")));
-const noData = { schemaVersion: 1, status: "ok", version, matches: [], coverage: "none" };
+const noData = { schemaVersion: 1, status: "no-data", version, matches: [], coverage: "none" };
 assert.deepEqual(check(unknown), noData);
 assert.deepEqual(check(malformed, version), noData);
 assert.equal(check(malformed).status, "no-data");

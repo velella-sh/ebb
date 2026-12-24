@@ -58,7 +58,7 @@ for (const [component, version, status, date, id, url, gap, gapVersion] of sampl
   assert.deepEqual(result.matches.map(m => [m.ruleId, m.date]), [[id, date]], component);
   assert.ok(result.matches[0].sources.some(s => s.url === url && s.archiveUrl && s.accessedAt), id);
   const uncovered = check("pkg:" + gap, gapVersion, "2026-12-19");
-  assert.deepEqual([uncovered.status, uncovered.coverage, uncovered.matches], ["ok", "none", []], gap);
+  assert.deepEqual([uncovered.status, uncovered.coverage, uncovered.matches], ["no-data", "none", []], gap);
 }
 assert.equal(check("pkg:npm/request", "2.88.2").status, "deprecated");
 `;

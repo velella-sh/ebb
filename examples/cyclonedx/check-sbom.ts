@@ -59,7 +59,7 @@ export function evaluateCycloneDxSbom(bomPath: string) {
       name: items[idx]!.name,
       version: items[idx]!.version,
     }))
-    .filter((res) => res.status !== "ok");
+    .filter((res) => res.status !== "ok" && res.status !== "no-data");
 
   return {
     bomFormat: bom.bomFormat,

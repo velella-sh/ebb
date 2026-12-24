@@ -256,7 +256,8 @@ No. All active rules are bundled directly into the package. Ebb executes complet
 :::
 
 :::details{summary="What do the lifecycle statuses mean?"}
-- **`ok`**: The component version is currently maintained and supported.
+- **`ok`**: Ebb has rules for the component and none matches this version.
+- **`no-data`**: Ebb has no rules for the component. This is not evidence of support.
 - **`scheduled`**: A future end-of-life or deprecation date has been announced.
 - **`deprecated`**: The author or registry has declared the package deprecated.
 - **`unsupported`**: Maintenance, bug fixes, and security patches have ceased.

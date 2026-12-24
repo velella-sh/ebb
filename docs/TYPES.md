@@ -37,7 +37,8 @@ export type CheckStatus =
   | "unsupported"
   | "end-of-life"
   | "removed"
-  | "scheduled";
+  | "scheduled"
+  | "no-data";
 ```
 
 ### `CheckMatch`

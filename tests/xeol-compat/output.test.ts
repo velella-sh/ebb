@@ -114,7 +114,7 @@ describe("xeol-compat-3: Write xeol-shaped JSON output", () => {
     ],
     summary: {
       total: 3,
-      byStatus: { ok: 0, deprecated: 0, unsupported: 0, "end-of-life": 3, removed: 0, scheduled: 0 },
+      byStatus: { ok: 0, deprecated: 0, unsupported: 0, "end-of-life": 3, removed: 0, scheduled: 0, "no-data": 0 },
       byEvent: { deprecated: 0, unsupported: 0, "end-of-life": 3, removed: 0, scheduled: 0 },
       errors: 0,
     },
@@ -195,7 +195,7 @@ describe("xeol-compat-3: Write xeol-shaped JSON output", () => {
       ],
       summary: {
         total: 1,
-        byStatus: { ok: 1, deprecated: 0, unsupported: 0, "end-of-life": 0, removed: 0, scheduled: 0 },
+        byStatus: { ok: 1, deprecated: 0, unsupported: 0, "end-of-life": 0, removed: 0, scheduled: 0, "no-data": 0 },
         byEvent: { deprecated: 0, unsupported: 0, "end-of-life": 0, removed: 0, scheduled: 0 },
         errors: 0,
       },

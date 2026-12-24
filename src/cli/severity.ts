@@ -1,5 +1,6 @@
 export const SEVERITY_LEVELS: Record<string, number> = {
   ok: 0,
+  "no-data": 0,
   scheduled: 1,
   deprecated: 2,
   unsupported: 3,

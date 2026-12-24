@@ -44,7 +44,7 @@ const report = checkAll([
   { purl: "pkg:npm/request", version: "2.88.2" },
   { purl: "pkg:generic/nodejs", version: "24.0.0" }
 ]);
-console.log(report.summary.byStatus); // { ok: 1, deprecated: 1, unsupported: 0, "end-of-life": 0, removed: 0, scheduled: 0 }
+console.log(report.summary.byStatus); // { ok: 1, deprecated: 1, unsupported: 0, "end-of-life": 0, removed: 0, scheduled: 0, "no-data": 0 }
 ```
 
 ### 3. `rulesFor(purl: string, options?: RulesForOptions): Rule[]`

@@ -45,7 +45,7 @@ export function inspectPackageJson(filePath: string) {
         version: original.version,
       };
     })
-    .filter((res) => res.status !== "ok");
+    .filter((res) => res.status !== "ok" && res.status !== "no-data");
 
   return {
     packageJson: pkg,
@@ -65,6 +65,7 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(__filename)) {
 
   console.log(`Scanned ${total} dependencies:`);
   console.log(`  - Ok: ${evaluation.summary.byStatus.ok ?? 0}`);
+  console.log(`  - No data: ${evaluation.summary.byStatus["no-data"] ?? 0}`);
   console.log(`  - Deprecated: ${evaluation.summary.byStatus.deprecated ?? 0}`);
   console.log(`  - Unsupported: ${evaluation.summary.byStatus.unsupported ?? 0}`);
   console.log(`  - End of life: ${evaluation.summary.byStatus["end-of-life"] ?? 0}`);

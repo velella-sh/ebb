@@ -90,7 +90,7 @@ test("evaluatePick identifies deprecated packages and supported alternatives", (
 
   const supportedPick = evaluatePick("task-test", "pkg:npm/fastify", "4.27.0");
   assert.equal(supportedPick.isDeprecatedOrEol, false);
-  assert.equal(supportedPick.status, "ok");
+  assert.equal(supportedPick.status, "no-data");
 });
 
 test("scoreRunFiles extracts and evaluates each supported file type", () => {

@@ -64,6 +64,7 @@ describe("extended support formatting", () => {
           "end-of-life": 0,
           removed: 0,
           scheduled: 0,
+          "no-data": 0,
         },
         byEvent: {
           deprecated: 0,

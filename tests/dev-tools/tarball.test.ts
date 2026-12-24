@@ -23,7 +23,7 @@ for (const { product, purl, checks, history, disposition } of report.items) {
   for (const { purl: identity = purl, version, status, date, precision, ruleId } of checks) {
     const result = check(identity, version, report.measuredAt);
     const label = identity + "@" + version;
-    assert.equal(result.status, status, label);
+    assert.equal(result.status, result.coverage === "none" && status === "ok" ? "no-data" : status, label);
     if (ruleId) {
       assert.deepEqual(result.matches.map(match => match.ruleId), [ruleId], label);
       assert.equal(result.matches[0].date, date, label);

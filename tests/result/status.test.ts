@@ -11,6 +11,7 @@ const expectedStatuses = [
   "end-of-life",
   "removed",
   "scheduled",
+  "no-data",
 ] as const satisfies readonly ResultStatus[];
 
 test("resultStatuses lists each status once, in the stable order", () => {
@@ -26,6 +27,7 @@ test("each ResultStatus is a member of the exported enum", () => {
     "end-of-life": true,
     removed: true,
     scheduled: true,
+    "no-data": true,
   };
   for (const status of expectedStatuses) {
     assert.equal(byValue[status], true);

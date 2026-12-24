@@ -59,7 +59,7 @@ export interface Finding {
 }
 const usage = "https://github.com/velella-sh/ebb/tree/main/action#usage";
 const maxSummaryBytes = 1024 * 1024;
-const levels: Record<string, number> = { ok: 0, scheduled: 1, deprecated: 2, unsupported: 3, "end-of-life": 4, removed: 5, error: 6 };
+const levels: Record<string, number> = { "no-data": 0, ok: 0, scheduled: 1, deprecated: 2, unsupported: 3, "end-of-life": 4, removed: 5, error: 6 };
 
 export function shouldFail(status: string, threshold = "deprecated"): boolean {
   return threshold !== "none" && threshold !== "never" && (levels[status] ?? 6) >= (levels[threshold] ?? 2);

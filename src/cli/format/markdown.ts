@@ -1,6 +1,5 @@
 import type { CheckResult, CheckMatch } from "../../check.js";
 import type { CheckAllResult, CheckAllItem } from "../../check-all.js";
-import { isCpeInput } from "../../cpe.js";
 import type { Forecast } from "../../forecast.js";
 import type { RegistryV2Rule } from "../../registry.js";
 import type { RecentResult } from "../../recent.js";
@@ -20,6 +19,8 @@ function statusEmoji(status: string): string {
   switch (status) {
     case "ok":
       return "✅ ok";
+    case "no-data":
+      return "❔ no-data";
     case "scheduled":
       return "⚠️ scheduled";
     case "deprecated":
@@ -44,10 +45,10 @@ export function formatCheckMarkdown(
   const lines: string[] = [];
   lines.push(`### Ebb Lifecycle Check: \`${purl}@${version}\`\n`);
 
-  if (result.status === "ok") {
+  if (result.status === "ok" || result.status === "no-data") {
     lines.push(
-      result.coverage === "none" && isCpeInput(purl)
-        ? `\`${purl}@${version}\` has no lifecycle data.\n`
+      result.status === "no-data"
+        ? `❔ \`${purl}@${version}\`: no-data. Ebb has no lifecycle data for this component. This is not evidence of support.\n`
         : `✅ \`${purl}@${version}\` is supported and has no known end-of-life or deprecation findings.\n`,
     );
     if (options?.dataStatus) {
@@ -123,6 +124,9 @@ export function formatCheckAllMarkdown(
   lines.push("| :--- | :--- |");
   lines.push(`| **Total Checked** | ${outcome.summary.total} |`);
   lines.push(`| ✅ **ok** | ${outcome.summary.byStatus.ok} |`);
+  if (outcome.summary.byStatus["no-data"] > 0) {
+    lines.push(`| ❔ **no-data** | ${outcome.summary.byStatus["no-data"]} |`);
+  }
   if (outcome.summary.byStatus.scheduled > 0) {
     lines.push(`| ⚠️ **scheduled** | ${outcome.summary.byStatus.scheduled} |`);
   }
@@ -169,7 +173,7 @@ export function formatCheckAllMarkdown(
         ruleId: "-",
         source: res.message,
       });
-    } else if ("status" in res && res.status !== "ok") {
+    } else if ("status" in res && res.status !== "ok" && res.status !== "no-data") {
       const checkRes = res as CheckResult;
       for (const m of checkRes.matches as CheckMatch[]) {
         const dateStr = m.date ? ` (${m.datePrecision === "month" ? m.date.slice(0, 7) : m.date})` : "";
