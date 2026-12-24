@@ -4,7 +4,7 @@ import { fingerprint, supportContextClaimSignature, type DraftDiff } from "../im
 import type { DraftRegistry } from "../importers/types.js";
 import { policy } from "./budget.js";
 
-type Pending = { hash: string; confirmed: boolean };
+export type Pending = { hash: string; confirmed: boolean; items?: Record<string, string> };
 export type QuarantineEvent = "held" | "confirmed" | "dropped";
 
 export function sourceHash(drafts: DraftRegistry, source?: string): string {
@@ -22,6 +22,18 @@ export function sourceHash(drafts: DraftRegistry, source?: string): string {
         .sort(([a], [b]) => a!.localeCompare(b!, "en")),
     );
   return createHash("sha256").update(JSON.stringify(parts)).digest("hex");
+}
+
+/** One signature per proposed change, so a moving source can confirm the changes that stayed. */
+export function changeSignatures(drafts: DraftRegistry, diff: DraftDiff): Record<string, string> {
+  const proposed = new Map(drafts.rules.map((rule) => [rule.id, rule]));
+  return Object.fromEntries([
+    ...[...diff.added, ...diff.changed].map(({ id }) => [id, fingerprint(proposed.get(id)!)]),
+    ...diff.removed.map(({ id }) => [id, "removed"]),
+    ...[...(diff.supportContext?.added ?? []), ...(diff.supportContext?.changed ?? []).map(({ after }) => after)].map(
+      (claim) => [claim.id, supportContextClaimSignature(claim)],
+    ),
+  ]);
 }
 
 export function detectAnomalies(
@@ -68,16 +80,31 @@ export function detectAnomalies(
   ].sort();
 }
 
-export function quarantine(prior: Pending | undefined, hash: string | undefined, reasons: string[], carried: boolean) {
+export function quarantine(
+  prior: Pending | undefined,
+  hash: string | undefined,
+  reasons: string[],
+  carried: boolean,
+  items: Record<string, string> = {},
+) {
   const events: QuarantineEvent[] = [];
+  if (hash && prior && prior.hash !== hash && reasons.length) {
+    // The source moved on, but what two runs read identically is still confirmed.
+    const only = new Set(Object.keys(items).filter((id) => prior.items?.[id] === items[id]));
+    if (only.size) {
+      events.push("confirmed");
+      if (only.size < Object.keys(items).length) events.push("held");
+      return { events, allow: true, only, pending: { hash, confirmed: false, items } };
+    }
+  }
   if (prior && prior.hash !== hash) events.push("dropped");
   // An empty or failed source can never confirm removals, even on consecutive runs.
   if (!hash) return { events: [...events, "held" as const], allow: false };
   if (prior?.hash === hash) {
     if (!prior.confirmed) events.push("confirmed");
-    return { events, allow: true, ...(carried && { pending: { hash, confirmed: true } }) };
+    return { events, allow: true, ...(carried && { pending: { hash, confirmed: true, items } }) };
   }
   if (reasons.length)
-    return { events: [...events, "held" as const], allow: false, pending: { hash, confirmed: false } };
+    return { events: [...events, "held" as const], allow: false, pending: { hash, confirmed: false, items } };
   return { events, allow: true };
 }

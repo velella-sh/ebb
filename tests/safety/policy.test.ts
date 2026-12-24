@@ -103,6 +103,21 @@ test("quarantine admits the same source on the second run, carries confirmation,
   }
 });
 
+test("a moving source confirms only the changes two runs read identically", () => {
+  const spike = ["publisher spike"];
+  const first = quarantine(undefined, "a", spike, false, { same: "1", moved: "1" });
+  const second = quarantine(first.pending, "b", spike, false, { same: "1", moved: "2", fresh: "1" });
+  assert.equal(second.allow, true);
+  assert.deepEqual([...second.only!], ["same"]);
+  assert.deepEqual(second.events, ["confirmed", "held"]);
+  const third = quarantine(second.pending, "c", spike, false, { moved: "2", fresh: "1" });
+  assert.deepEqual([...third.only!], ["moved", "fresh"]);
+  assert.deepEqual(third.events, ["confirmed"]);
+  const unrelated = quarantine(first.pending, "b", spike, false, { fresh: "1" });
+  assert.deepEqual([unrelated.allow, unrelated.events], [false, ["dropped", "held"]]);
+  assert.equal(quarantine(first.pending, undefined, ["source failure"], false, { same: "1" }).allow, false);
+});
+
 test("three failures pause an importer, two clean dry runs resume it, and a rollback pauses it immediately", () => {
   const day = "2026-12-08";
   let state: ImporterSwitch | undefined;
