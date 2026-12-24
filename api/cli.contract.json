@@ -119,20 +119,6 @@
       "json": "cli-output.v1#/$defs/forecast",
       "parser": "main"
     },
-    "freshness": {
-      "deprecated": {
-        "announcedIn": "0.2.7",
-        "removeIn": "0.4.0",
-        "replacement": "data-status"
-      },
-      "exitCodes": [
-        0,
-        1,
-        2
-      ],
-      "json": "cli-output.v1#/$defs/data-status",
-      "parser": "main"
-    },
     "help": {
       "exitCodes": [
         0,
@@ -163,20 +149,6 @@
         2
       ],
       "json": "cli-output.v1#/$defs/release-log",
-      "parser": "main"
-    },
-    "replace": {
-      "deprecated": {
-        "announcedIn": "0.2.7",
-        "removeIn": "0.4.0",
-        "replacement": "replacement"
-      },
-      "exitCodes": [
-        0,
-        1,
-        2
-      ],
-      "json": "cli-output.v1#/$defs/replacement",
       "parser": "main"
     },
     "replacement": {
@@ -228,19 +200,6 @@
       "json": "cli-output.v1#/$defs/sources",
       "parser": "main"
     },
-    "sources-of": {
-      "deprecated": {
-        "announcedIn": "0.2.7",
-        "removeIn": "0.4.0",
-        "replacement": "sources"
-      },
-      "exitCodes": [
-        0,
-        2
-      ],
-      "json": "cli-output.v1#/$defs/sources",
-      "parser": "main"
-    },
     "stale": {
       "exitCodes": [
         0,
@@ -248,20 +207,6 @@
         2
       ],
       "json": "cli-output.v1#/$defs/stale",
-      "parser": "main"
-    },
-    "status": {
-      "deprecated": {
-        "announcedIn": "0.2.7",
-        "removeIn": "0.4.0",
-        "replacement": "data-status"
-      },
-      "exitCodes": [
-        0,
-        1,
-        2
-      ],
-      "json": "cli-output.v1#/$defs/data-status",
       "parser": "main"
     },
     "timeline": {
@@ -377,10 +322,6 @@
     "fail-on": {
       "type": "string"
     },
-    "fail-on-eol-found": {
-      "default": false,
-      "type": "boolean"
-    },
     "fail-within": {
       "type": "string"
     },
@@ -408,9 +349,6 @@
     "json": {
       "default": false,
       "type": "boolean"
-    },
-    "lookahead": {
-      "type": "string"
     },
     "lts-only": {
       "default": false,

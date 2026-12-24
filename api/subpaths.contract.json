@@ -133,7 +133,6 @@
       "checkAll": true,
       "createEbb": true,
       "decisionDiff": true,
-      "optimizeSupport": true,
       "preload": true,
       "recent": true,
       "replacementFor": true,
@@ -144,8 +143,7 @@
       "supportedVersions": true,
       "timeline": true,
       "toICal": true,
-      "upcoming": true,
-      "upgradePaths": true
+      "upcoming": true
     },
     "./api": {
       "DEFAULT_STATIC_API_BASE_URL": true,
@@ -288,10 +286,6 @@
       "looksLikeEbbCache": true,
       "runCache": true
     },
-    "./cli/ci-notices": {
-      "CI_MIGRATION_GUIDE": true,
-      "ciNotice": true
-    },
     "./cli/contract": {
       "commands": true,
       "findCommand": true,
@@ -329,7 +323,6 @@
       "formatUpcomingText": true,
       "formatVersionsMarkdown": true,
       "formatVersionsText": true,
-      "formatXeolJson": true,
       "isColorSupported": true
     },
     "./cli/format/markdown": {
@@ -363,9 +356,6 @@
     "./cli/format/versions": {
       "formatVersionsMarkdown": true,
       "formatVersionsText": true
-    },
-    "./cli/format/xeol": {
-      "formatXeolJson": true
     },
     "./cli/help": {
       "HELP_TEXT": true
@@ -1026,7 +1016,6 @@
       "checkAll": true,
       "createEbb": true,
       "decisionDiff": true,
-      "optimizeSupport": true,
       "preload": true,
       "recent": true,
       "replacementFor": true,
@@ -1037,8 +1026,7 @@
       "supportedVersions": true,
       "timeline": true,
       "toICal": true,
-      "upcoming": true,
-      "upgradePaths": true
+      "upcoming": true
     },
     "./index-build": {
       "buildProductPurlIndex": true,
@@ -1457,9 +1445,6 @@
       "resolveSupportContext": true,
       "supportContextCacheKey": true
     },
-    "./support-optimizer": {
-      "optimizeSupport": true
-    },
     "./timeline": {
       "timeline": true
     },
@@ -1469,9 +1454,6 @@
       "addMonths": true,
       "parseWithinWindow": true,
       "upcoming": true
-    },
-    "./upgrade-paths": {
-      "upgradePaths": true
     },
     "./validate/cli": {
       "runValidate": true
@@ -1606,34 +1588,6 @@
     },
     "./version": {
       "VERSION": true
-    },
-    "./xeol/index": {
-      "XEOL_EXIT_CLEAN": true,
-      "XEOL_EXIT_EOL_FOUND": true,
-      "XEOL_EXIT_INVALID_INPUT": true,
-      "buildXeolDocument": true,
-      "determineExitCode": true,
-      "formatXeolJson": true,
-      "isSyftDocument": true,
-      "mapFailOption": true,
-      "mapLookahead": true,
-      "readSyftDocument": true
-    },
-    "./xeol/options": {
-      "XEOL_EXIT_CLEAN": true,
-      "XEOL_EXIT_EOL_FOUND": true,
-      "XEOL_EXIT_INVALID_INPUT": true,
-      "determineExitCode": true,
-      "mapFailOption": true,
-      "mapLookahead": true
-    },
-    "./xeol/output": {
-      "buildXeolDocument": true,
-      "formatXeolJson": true
-    },
-    "./xeol/syft": {
-      "isSyftDocument": true,
-      "readSyftDocument": true
     }
   }
 }

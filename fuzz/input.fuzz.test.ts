@@ -10,7 +10,6 @@ import { readSbom } from "../dist/src/sbom/index.js";
 import { declarationStructure } from "../dist/src/validate/declaration.js";
 import { standaloneValidators } from "../dist/src/validate/issues.js";
 import { declarationSemantics } from "../dist/src/validate/semantic.js";
-import { isSyftDocument, readSyftDocument } from "../dist/src/xeol/index.js";
 import { runs } from "./runs.ts";
 
 const value = fc.jsonValue({ maxDepth: 4 });

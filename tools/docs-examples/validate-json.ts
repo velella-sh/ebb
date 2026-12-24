@@ -17,8 +17,6 @@ const knownVersions: Record<string, string> = {
   "ebb.database-driver-compatibility.v1": "database-driver-compatibility.v1.schema.json",
   "ebb.kubernetes-compatibility.v1": "kubernetes-compatibility.v1.schema.json",
   "ebb.gpu-compatibility.v1": "gpu-compatibility.v1.schema.json",
-  "ebb.support-optimizer.v1": "support-optimizer.v1.schema.json",
-  "ebb.upgrade-paths.v1": "upgrade-paths.v1.schema.json",
   "ebb.decision-diff.v1": "decision-diff.v1.schema.json",
   "ebb.data-bundle.v2": "data-bundle.v2.schema.json",
   "ebb.image-variants.v1": "image-variants.v1.schema.json",

@@ -98,8 +98,14 @@ test("the v1 announcement covers the v1 identifier only", () => {
 });
 
 test("announcing CLI aliases preserves the freeze until the published removal window", () => {
-  const entries = readRegister(process.cwd()).contracts?.filter((e) => e.file === file) ?? [];
-  assert.equal(entries.length, 4);
+  const entries = ["replace", "sources-of"].map((alias) => ({
+    file,
+    pointer: "/commands/" + alias,
+    description: "CLI alias " + alias,
+    replacement: "the canonical command",
+    announcedIn: "0.2.7",
+    removeIn: "0.4.0",
+  }));
   for (const entry of entries) {
     const alias = entry.pointer.slice("/commands/".length);
     const command = { parser: "main" };
@@ -111,4 +117,11 @@ test("announcing CLI aliases preserves the freeze until the published removal wi
     assert.equal(unannouncedBreaks(removal, entries, published, "0.3.0").length, 1);
     assert.deepEqual(unannouncedBreaks(removal, entries, published, "0.4.0"), []);
   }
+});
+
+test("a waiver covers only its own pointer in its own release", () => {
+  const removal = diffContract(file, { commands: { gone: {} } }, { commands: {} });
+  const waivers = [{ file, pointer: "/commands/gone", version: "0.3.1", reason: "approved" }];
+  assert.deepEqual(unannouncedBreaks(removal, [], new Map(), "0.3.1", waivers), []);
+  assert.equal(unannouncedBreaks(removal, [], new Map(), "0.3.2", waivers).length, 1);
 });

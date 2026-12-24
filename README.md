@@ -9,9 +9,8 @@
 
 <p align="center">
   <strong>Nothing ships forever. Everything ebbs.</strong><br>
-  Know what ends. Decide what's next.<br>
-  The open software lifecycle decision engine, for developers and AI agents.<br>
-  Offline, zero dependencies, every rule backed by a source.
+  The open almanac of software end-of-life.<br>
+  Dates, replacements and sources for packages, runtimes and actions. Offline, for tools and AI agents.
 </p>
 
 <p align="center">
@@ -136,7 +135,7 @@ npx @velella/ebb replacement pkg:npm/request 2.88.2
 | `validate`, `conformance` | Check lifecycle declarations and Lifecycle Format readers |
 | `mcp` | Serve AI agents |
 
-Output formats: `text`, `markdown`, `json`, `ical`, `openmetrics` and `xeol-json`. Exit codes: `0` success, `1` policy threshold met, `2` bad input. Full reference: [CLI documentation](docs/cli.md).
+Output formats: `text`, `markdown`, `json`, `ical` and `openmetrics`. Exit codes: `0` success, `1` policy threshold met, `2` bad input. Full reference: [CLI documentation](docs/cli.md).
 
 </details>
 
@@ -209,7 +208,7 @@ The [GitHub Action](action/README.md) writes a job summary with deadlines, repla
 npx @velella/ebb sbom enrich bom.json --out bom.enriched.json
 ```
 
-Ready-made [examples](examples): GitHub Actions, pre-commit, Dockerfile, `package.json`, CycloneDX, scanners, Prometheus, Grafana, Cloudflare and Vercel workers, browser, Deno, Bun and a static API.
+Ready-made [examples](examples): GitHub Actions, Dockerfile, `package.json`, CycloneDX, scanners, Prometheus, Grafana, Cloudflare and Vercel workers, browser, Deno, Bun and a static API.
 
 Also available without installing anything: the [static JSON API](docs/static-api.md) and [embeddable release-line cards](docs/cards.md).
 
@@ -239,7 +238,6 @@ Ebb is also a specification. The [Lifecycle Format](docs/spec/README.md) has [sc
 - **Agents**: [MCP Server](docs/mcp.md) · [Agent Skills](docs/skills.md) · [Agent Demo](docs/demo/agent.md) · [Evaluations Report](docs/agent-evals.md)
 - **Runtimes**: [Node.js](docs/QUICKSTART.md) · [Browsers](docs/runtimes.md#browser) · [Edge / Workers](docs/runtimes.md#edge-and-workers) · [Deno](docs/runtimes.md#deno-and-jsr) · [Bun](docs/runtimes.md#bun)
 - **Reference**: [Result Model](docs/result-model.md) · [Batch Checking](docs/check-all.md) · [Evidence Sources](docs/sources-of.md) · [Confidence Levels](docs/confidence.md) · [API Stability](docs/API-STABILITY.md) · [Data Changelog](DATA-CHANGELOG.md)
-- **Migrating**: [From xeol](docs/from-xeol.md) · [Deprecated CI entry points](docs/ci-surface-migration.md) (the Action `fail-on` input, pre-commit hooks and xeol replacement workflow)
 
 ## Contributing
 

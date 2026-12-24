@@ -61,10 +61,6 @@ const usage = "https://github.com/velella-sh/ebb/tree/main/action#usage";
 const maxSummaryBytes = 1024 * 1024;
 const levels: Record<string, number> = { ok: 0, scheduled: 1, deprecated: 2, unsupported: 3, "end-of-life": 4, removed: 5, error: 6 };
 
-export function shouldFail(status: string, threshold = "deprecated"): boolean {
-  return threshold !== "none" && threshold !== "never" && (levels[status] ?? 6) >= (levels[threshold] ?? 2);
-}
-
 function annotationText(text: unknown): string {
   return String(text).replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");
 }
@@ -100,9 +96,6 @@ function evidence(url: string | undefined): string {
   }
   return "–";
 }
-
-const migrationGuide = "https://velella.sh/ebb/ci-surface-migration/";
-const failOnNotice = `::warning title=Ebb fail-on Deprecated::The fail-on input is deprecated and will be removed in 0.4.0. Apply your own gate to CLI or MCP verdicts. Migration guide: ${migrationGuide}#github-action-fail-on`;
 
 function writeSummary(summaryFile: string | undefined, text: string): void {
   if (!summaryFile) return;
@@ -261,8 +254,6 @@ export function runAction(env: Env = process.env, io: Io = { stdout: process.std
   const sbom = (env.INPUT_SBOM || "").trim();
   const sbomOutput = (env.INPUT_SBOM_OUTPUT || "").trim();
   const asOf = (env.INPUT_AS_OF || "").trim();
-  const failOnInput = (env.INPUT_FAIL_ON || "").trim();
-  const failOn = (failOnInput || "deprecated").toLowerCase();
 
   if (sbom && (purls || file)) return fail(env, io, "Use 'sbom' separately from 'purls' or 'file'.", "Choose one input mode.");
   if (!sbom && sbomOutput) return fail(env, io, "'sbom-output' requires 'sbom'.", "Provide an SBOM to enrich.");
@@ -307,8 +298,6 @@ export function runAction(env: Env = process.env, io: Io = { stdout: process.std
     io.stdout.write("::warning title=Ebb Data Stale::Lifecycle data is stale. Consider updating or pinning.\n");
   }
 
-  if (failOnInput) io.stdout.write(`${failOnNotice}\n`);
-
   const annotated = new Set<string>();
   for (const finding of findings) {
     // One annotation per component and verdict. The summary contains the individual rules.
@@ -324,10 +313,8 @@ export function runAction(env: Env = process.env, io: Io = { stdout: process.std
   }
 
   const statuses: Record<string, number> = { ...outcome.summary.byStatus, error: outcome.summary.errors };
-  const worstStatus = Object.keys(levels).reverse().find((status) => (statuses[status] ?? 0) > 0) ?? "ok";
-  const exitCode = shouldFail(worstStatus, failOn) ? 1 : 0;
   writeReport(env, {
-    exitCode,
+    exitCode: 0,
     components: outcome.summary.total,
     statuses,
     cliMs,
@@ -335,7 +322,7 @@ export function runAction(env: Env = process.env, io: Io = { stdout: process.std
     summaryFormatVersion: 1,
     unresolvedActionRefs: findings.filter((finding) => finding.knownSha).length,
   });
-  return exitCode;
+  return 0;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

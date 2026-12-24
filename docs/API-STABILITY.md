@@ -9,14 +9,7 @@ permalink: /api-stability/
 
 Ebb 0.2.7 deprecates four CLI aliases. Update scripts before 0.4.0 by replacing only the command name. Keep the arguments, flags and exit-code handling unchanged.
 
-| Old invocation | Supported invocation |
-| --- | --- |
-| `ebb replace pkg:npm/request@2.88.2` | `ebb replacement pkg:npm/request@2.88.2` |
-| `ebb sources-of npm.package.request.deprecated` | `ebb sources npm.package.request.deprecated` |
-| `ebb status --json` | `ebb data-status --json` |
-| `ebb freshness --max-age 7` | `ebb data-status --max-age 7` |
-
-Until removal, completed alias queries print a migration notice on stderr. Stdout, verdicts and JSON input errors keep their existing formats. The [surface review](https://github.com/velella-sh/ebb/blob/main/api/surfaces.md) records the decisions for CLI, MCP, outputs and package imports.
+Ebb 0.3.1 removes the `replace`, `sources-of`, `status` and `freshness` aliases. Use `replacement`, `sources` and `data-status`. The [surface review](https://github.com/velella-sh/ebb/blob/main/api/surfaces.md) records the decisions for CLI, MCP, outputs and package imports.
 
 ## V1 retirement
 
@@ -61,7 +54,7 @@ What that check **does not** promise:
 
 | Entry point | Classification | Locked by `api/ebb.api.md` | Exports & notes |
 | --- | --- | --- | --- |
-| `@velella/ebb` | Root public API (ESM only; `require` throws ESM-only error) | Yes | Runtime: `asOf`, `check`, `checkAll`, `createEbb`, `decisionDiff`, `optimizeSupport`, `preload`, `recent`, `replacementFor`, `replacementsFor`, `rulesFor`, `sourcesOf`, `stale`, `supportedVersions`, `timeline`, `toICal`, `upcoming`, `upgradePaths`. Public types are listed in the [API report](https://github.com/velella-sh/ebb/blob/main/api/ebb.api.md). |
+| `@velella/ebb` | Root public API (ESM only; `require` throws ESM-only error) | Yes | Runtime: `asOf`, `check`, `checkAll`, `createEbb`, `decisionDiff`, `preload`, `recent`, `replacementFor`, `replacementsFor`, `rulesFor`, `sourcesOf`, `stale`, `supportedVersions`, `timeline`, `toICal`, `upcoming`. Public types are listed in the [API report](https://github.com/velella-sh/ebb/blob/main/api/ebb.api.md). |
 | `@velella/ebb/package.json` | Package metadata | No | Static JSON [`package.json`](https://github.com/velella-sh/ebb/blob/main/package.json) via `"./package.json"`. |
 | `@velella/ebb/verify` | Zero-dependency verification entry point | No | Runtime: `loadBundle`, `verifyDataBundle`, `verifyArtifactSignature`, `verifyReleaseLog`. Native `node:crypto` implementation. |
 | `@velella/ebb/create` | Factory entry point | No | Runtime: `createEbb`. Scoped instance factory. |

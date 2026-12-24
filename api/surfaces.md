@@ -1,5 +1,7 @@
 # Public surface review for 0.2.7
 
+**Superseded in part for 0.3.1** ([velella-sh/ebb#2961](https://github.com/velella-sh/ebb/issues/2961)): the four CLI aliases, `optimizeSupport`, `upgradePaths`, the xeol output, the pre-commit hooks and the Action `fail-on` input are removed without a deprecation period. The decisions below record the 0.2.7 review.
+
 The owner delegated the decisions for [#2413](https://github.com/velella-sh/ebb/issues/2413). Keep every entry below callable in 0.2.7. Announce four CLI aliases for removal in 0.4.0. Preserve prior notices, including the [CI migration window](../docs/ci-surface-migration.md) and [legacy import commitments](../docs/API-STABILITY.md). The baseline is main at `faaf1434`, after the announced v1 removals.
 
 ## Evidence and scope

@@ -28,6 +28,7 @@ interface Register {
   entries: Deprecation[];
   contracts?: (Omit<Deprecation, "schema"> & { file: string })[];
   surfaces?: SurfaceDeprecation[];
+  waivers?: { file: string; pointer: string; version: string; reason: string }[];
   frozen: string[];
 }
 

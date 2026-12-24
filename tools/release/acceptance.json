@@ -53,8 +53,7 @@
         "--test",
         "dist/tests/exports/pack.test.js",
         "dist/tests/packed-trail.test.js",
-        "dist/tests/packed-check-statuses.test.js",
-        "dist/tests/packed-ci-surfaces.test.js"
+        "dist/tests/packed-check-statuses.test.js"
       ]
     },
     {
@@ -210,13 +209,7 @@
     {
       "key": "surface-prune",
       "epic": 2442,
-      "run": [
-        "node",
-        "--test",
-        "dist/tests/contracts/*.test.js",
-        "dist/tests/packed-ci-surfaces.test.js",
-        "dist/tests/exports/deprecations.test.js"
-      ]
+      "run": ["node", "--test", "dist/tests/contracts/*.test.js", "dist/tests/exports/deprecations.test.js"]
     },
     {
       "key": "docs-debt",
@@ -377,16 +370,6 @@
       "key": "npm-version-depth-6",
       "epic": 2615,
       "run": ["node", "--test", "dist/tests/packed-npm-version-depth.test.js"]
-    },
-    {
-      "key": "support-optimizer-8",
-      "epic": 2613,
-      "run": ["node", "--test", "dist/tests/packed-support-optimizer.test.js"]
-    },
-    {
-      "key": "upgrade-paths-8",
-      "epic": 2614,
-      "run": ["node", "--test", "dist/tests/packed-upgrade-paths.test.js"]
     },
     {
       "key": "pypi-yanked-5",

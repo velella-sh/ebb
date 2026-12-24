@@ -111,7 +111,6 @@ jobs:
         uses: ./ebb
         with:
           file: ${{ inputs.force-failure && 'canary-missing.cdx.json' || 'canary.cdx.json' }}
-          fail-on: end-of-life
       - name: Record outcomes
         if: ${{ !cancelled() }}
         env:

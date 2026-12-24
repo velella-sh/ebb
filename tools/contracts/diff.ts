@@ -17,6 +17,14 @@ interface Announcement {
   replacement: string;
 }
 
+/** A removal the owners approved without a deprecation period, valid for one release only. */
+export interface Waiver {
+  file: string;
+  pointer: string;
+  version: string;
+  reason: string;
+}
+
 const escape = (name: string) => name.replaceAll("~", "~0").replaceAll("/", "~1");
 const record = (value: unknown): Record<string, unknown> | undefined =>
   value !== null && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : undefined;
@@ -91,10 +99,14 @@ export function unannouncedBreaks(
   current: readonly Announcement[],
   published: ReadonlyMap<string, readonly Announcement[]>,
   version: string,
+  waivers: readonly Waiver[] = [],
 ): Change[] {
   return changes.filter(
     (change) =>
       change.kind === "breaking" &&
+      !waivers.some(
+        (waiver) => waiver.file === change.file && waiver.pointer === change.pointer && waiver.version === version,
+      ) &&
       !current.some(
         (entry) =>
           entry.file === change.file &&

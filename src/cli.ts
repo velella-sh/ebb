@@ -90,13 +90,13 @@ export async function runCli(
     format = "json";
   } else if (values.format) {
     const f = String(values.format).toLowerCase();
-    if (f === "json" || f === "markdown" || f === "text" || f === "ical" || f === "openmetrics" || f === "xeol-json") {
+    if (f === "json" || f === "markdown" || f === "text" || f === "ical" || f === "openmetrics") {
       format = f;
     } else {
       return inputError(
         "internal",
         `Invalid format "${values.format}".`,
-        "Select text, markdown, json, ical, openmetrics, or xeol-json.",
+        "Select text, markdown, json, ical, or openmetrics.",
       );
     }
   }
@@ -177,15 +177,7 @@ export async function runCli(
 
     const command = findCommand(first);
     if (!command) return inputError("internal", `Unknown command "${first}".`, 'Run "ebb --help" for usage.');
-    const exit = await (await command.load())(context);
-    // Keep structured input errors parseable as one JSON document on stderr.
-    if (command.deprecated && exit !== 2) {
-      const { replacement, removeIn } = command.deprecated;
-      io.stderr.write(
-        `Notice: ebb ${first} is deprecated and will be removed in ${removeIn}. Use ebb ${replacement} instead.\n`,
-      );
-    }
-    return exit;
+    return await (await command.load())(context);
   } catch (err) {
     return fail(err, 2);
   } finally {

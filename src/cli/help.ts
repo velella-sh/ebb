@@ -39,7 +39,7 @@ Conformance and integrations
   ebb mcp --self-test                        Verify MCP data load with one known check
 
 Options:
-  --format <text|markdown|json|xeol-json|ical|openmetrics> Output format (default: text)
+  --format <text|markdown|json|ical|openmetrics> Output format (default: text)
   --json                        Shortcut for --format json where supported
                                 For validate, use --format json
   --as-of <YYYY-MM-DD>          Reference date for time-travel lifecycle evaluation (UTC)
@@ -53,8 +53,6 @@ Options:
   --ecosystem <name>            Filter by ecosystem (e.g. npm, python)
   --purl <purl>                 Filter by package URL
   --fail-on <threshold>         Fail threshold: scheduled, deprecated, unsupported, end-of-life, removed, error, none (default: deprecated)
-  --fail-on-eol-found           Xeol-compatible failure flag (alias for --fail-on end-of-life)
-  --lookahead <span|days>       Xeol-compatible lookahead window (none, 1d, 1w, 1m, 1y)
   --min-confidence <level>      Filter by minimum confidence: tentative, likely, confirmed
   --event <name>                Filter rules by event (rules command only)
   --signature <file>            Explicit signature file path (default: <file>.sigstore.json)
