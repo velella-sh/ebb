@@ -8372,32 +8372,35 @@
       "id": "npm.package.koa-router.deprecated",
       "ecosystem": "npm",
       "purl": "pkg:npm/koa-router",
-      "vers": "vers:npm/*",
+      "vers": "vers:npm/1.0.0|1.0.1|1.1.1|1.1.2|1.2.2|1.2.3|1.3.3|1.4.3|1.5.3|1.5.4|1.5.5|1.6.0|1.6.1|2.0.0|2.0.1|2.1.0|2.2.0|2.3.0|2.3.1|2.3.2|2.3.3|2.4.0|2.4.1|2.4.3|2.4.4|3.0.0|3.0.1|3.0.2|3.1.0|3.1.1|3.1.2|3.1.3|3.1.4|3.2.0|3.2.1|3.2.2|3.2.3|3.3.0|3.3.1|3.4.0|3.5.0|3.6.0|3.7.0|3.8.0|4.0.0|4.0.1|4.1.0|4.2.0|4.3.0|4.3.1|4.3.2|5.0.0|5.0.1|5.1.0|5.1.1|5.1.2|5.2.0|5.2.1|5.2.2|5.2.3|5.3.0|5.4.0|5.4.1|5.4.2|6.0.0|6.0.1|6.1.0|6.2.0|7.0.0|7.0.1|7.1.0|7.1.1|7.2.0|7.2.1|7.3.0|7.4.0|8.0.0-alpha.1|8.0.6|8.0.7|8.0.8|9.0.1|9.1.0|9.4.0|10.0.0|10.1.1|11.0.0|11.0.1|11.0.2|12.0.0|12.0.1|13.0.1|13.1.1|14.0.0",
       "event": "deprecated",
       "title": "koa-router is deprecated",
       "summary": "npm marks koa-router as deprecated: \"Please use @koa/router instead, starting from v9!\"",
       "severity": "medium",
       "replacement": "@koa/router",
+      "requires": {
+        "node": "18.0.0"
+      },
       "sources": [
-        {
-          "title": "koa-router on npm",
-          "url": "https://www.npmjs.com/package/koa-router",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20250803151323/https://www.npmjs.com/package/koa-router",
-          "archivedAt": "2025-08-03"
-        },
         {
           "title": "koa-router registry metadata",
           "url": "https://registry.npmjs.org/koa-router/latest",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/koa-router/latest",
-          "archivedAt": "2026-10-19"
+          "accessedAt": "2026-12-24",
+          "archiveUrl": "https://web.archive.org/web/20261224215546/https://registry.npmjs.org/koa-router/latest",
+          "archivedAt": "2026-12-24"
+        },
+        {
+          "title": "koa-router package metadata",
+          "url": "https://registry.npmjs.org/koa-router",
+          "accessedAt": "2026-12-24",
+          "archiveUrl": "https://web.archive.org/web/20261224215557/https://registry.npmjs.org/koa-router",
+          "archivedAt": "2026-12-24"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-24",
+        "reviewer": "ebb-gates@51",
         "reviewers": [
           "arminazimi",
           "codex-agent",
@@ -8409,74 +8412,68 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@51"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@0.2.1"
-          },
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@51"
           },
           {
             "check": "source-reachable",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@51"
           },
           {
             "check": "archive-verified",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@51"
           },
           {
             "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@51"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@51"
           },
           {
             "check": "range-sane",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@51"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@51"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@51"
           },
           {
             "check": "successor-valid",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates@51"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-24",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -8538,11 +8535,12 @@
           "purl": "pkg:npm/%40koa/router",
           "name": "@koa/router",
           "kind": "successor",
-          "vers": "vers:npm/>=12.0.0"
+          "vers": "vers:npm/>=15.7.2",
+          "note": "npm deprecates every release before 15.7.2 for a middleware bypass."
         }
       ],
       "confidence": "confirmed",
-      "confidenceNote": "npm notice covers all versions and gives no day. Human review pending.",
+      "confidenceNote": "npm notice covers every published version and gives no day.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/koa-router/latest",
@@ -8550,7 +8548,7 @@
       },
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
+        "note": "The npm registry is the sole publisher of this deprecation flag; the latest manifest and the package metadata are two views of the same record."
       }
     },
     {
