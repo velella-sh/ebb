@@ -47,55 +47,57 @@ The coverage percentage is the covered count divided by the flagged count. It is
 
 <!-- coverage:begin -->
 
-Week of 2026-12-14 · Reference date 2026-12-17 UTC · [Signed data 2026.12.04](https://github.com/velella-sh/ebb/releases/tag/data-v2026.12.04)
+Week of 2026-12-21 · Reference date 2026-12-24 UTC · [Signed data 2026.12.19](https://github.com/velella-sh/ebb/releases/tag/data-v2026.12.19)
 
-**922 rules · 445 components · 303 recorded gaps**
+**3064 rules · 2052 components · 26 recorded gaps**
 
-Evidence comprises 608 unique primary URLs. Archived evidence was recorded for 464 of them. 922 rules have a dated review at this reference date.
+Evidence comprises 3244 unique primary URLs. Archived evidence was recorded for 3112 of them. 3064 rules have a dated review at this reference date.
 
-- runtime-line: 66
-- text-successor: 226
-- stale-rule: 4
+- runtime-line: 19
+- text-successor: 0
+- stale-rule: 0
 - dead-source: 0
 - requested-product: 0
 - flagged-top-package: 7
 
-Source lock SHA-256 `a196a7d7dd7734b931e49a8933d95467ef93c4cb030a295af5c946139de657ae`. [Coverage inputs at this checkout](https://github.com/velella-sh/ebb/tree/d83a08f440bfff6b6ec3215fa33e03fb001d4925/tools/coverage/expected).
+Source lock SHA-256 `8cc61077c2dc1fec1c3fe537bb869d93566117e4db0ba0c819fbecbef096032a`. [Coverage inputs at this checkout](https://github.com/velella-sh/ebb/tree/190eb19fc1a8374dd485db8dd07127f6e98d4282/tools/coverage/expected).
 
 ## Ecosystems
 
 | Ecosystem | Components | Rules | Events | Future dated | Confidence | Median review days (dated rules) | Source statuses | Archived URLs / primary URLs |
 | --- | ---: | ---: | --- | ---: | --- | --- | --- | ---: |
-| android | 2 | 6 | deprecated 3, end-of-support 1, scheduled-end-of-life 2 | 2 | tentative 6 | 19 (6) | ok 2 | 2 / 2 |
-| ci-images | 3 | 5 | removed 3, scheduled-end-of-life 2 | 1 | tentative 5 | 19 (5) | ok 3 | 3 / 3 |
-| container | 27 | 57 | deprecated 2, end-of-active-support 2, end-of-extended-support 13, end-of-life 27, end-of-support 1, scheduled-end-of-life 12 | 25 | tentative 57 | 19 (57) | ok 31, unknown 32 | 34 / 63 |
-| cpp | 4 | 5 | deprecated 3, removed 2 | 0 | tentative 5 | 59 (5) | ok 8 | 8 / 8 |
-| dart | 2 | 15 | deprecated 1, end-of-support 14 | 0 | tentative 15 | 19 (15) | ok 5 | 5 / 5 |
-| database | 13 | 51 | end-of-extended-support 1, end-of-life 26, end-of-support 19, scheduled-end-of-life 5 | 6 | tentative 51 | 19 (51) | ok 17, unknown 7 | 24 / 24 |
-| deno | 2 | 8 | end-of-life 4, end-of-support 3, scheduled-end-of-life 1 | 1 | tentative 8 | 19 (8) | ok 5, unknown 1 | 5 / 6 |
-| dotnet | 7 | 23 | deprecated 5, end-of-support 15, removed 1, scheduled-end-of-life 2 | 2 | tentative 23 | 19 (23) | ok 8, unknown 7 | 8 / 15 |
-| elixir | 3 | 5 | deprecated 1, end-of-life 4 | 0 | tentative 5 | 19 (5) | ok 8 | 8 / 8 |
-| github-actions | 40 | 54 | deprecated 2, end-of-support 45, removed 7 | 0 | tentative 54 | 32 (54) | ok 27, unknown 62 | 27 / 89 |
-| go | 7 | 14 | deprecated 7, end-of-support 6, removed 1 | 0 | tentative 14 | 19 (14) | ok 8, unknown 2 | 8 / 10 |
-| infrastructure | 7 | 22 | end-of-active-support 3, end-of-support 7, scheduled-end-of-life 12 | 12 | likely 22 | 19 (22) | unknown 11 | 0 / 11 |
-| java | 6 | 30 | deprecated 3, end-of-extended-support 15, end-of-life 1, end-of-support 9, removed 1, scheduled-end-of-life 1 | 4 | tentative 30 | 20 (30) | ok 9, unknown 3 | 9 / 12 |
-| kubernetes | 48 | 80 | end-of-life 16, end-of-support 8, removed 50, scheduled-end-of-life 6 | 4 | tentative 80 | 19 (80) | ok 15 | 15 / 15 |
-| nodejs | 1 | 83 | deprecated 25, end-of-life 7, removed 47, scheduled-end-of-life 4 | 4 | tentative 83 | 57 (83) | ok 4 | 4 / 4 |
-| npm | 81 | 90 | deprecated 71, end-of-life 9, end-of-support 7, scheduled-end-of-life 3 | 2 | tentative 90 | 61 (90) | ok 89, unknown 82 | 157 / 171 |
-| osv | 2 | 2 | deprecated 2 | 0 | tentative 2 | 51 (2) | ok 4 | 4 / 4 |
-| php | 7 | 25 | deprecated 5, end-of-active-support 5, end-of-life 7, end-of-support 2, scheduled-end-of-life 6 | 8 | tentative 25 | 19 (25) | ok 17, unknown 1 | 17 / 18 |
-| python | 42 | 138 | deprecated 40, end-of-active-support 2, end-of-life 38, end-of-support 1, removed 51, scheduled-end-of-life 6 | 6 | tentative 138 | 57 (138) | ok 64, unknown 26 | 81 / 90 |
-| ruby | 3 | 19 | end-of-active-support 2, end-of-life 14, removed 1, scheduled-end-of-life 2 | 2 | tentative 19 | 19 (19) | ok 6 | 6 / 6 |
-| rust | 5 | 6 | deprecated 4, end-of-support 2 | 0 | tentative 6 | 61 (6) | ok 6 | 6 / 6 |
-| scala | 2 | 3 | end-of-life 2, end-of-support 1 | 0 | tentative 3 | 19 (3) | ok 5 | 5 / 5 |
-| serverless | 127 | 138 | deprecated 3, end-of-life 71, end-of-support 41, scheduled-end-of-life 23 | 23 | tentative 138 | 19 (138) | ok 10, unknown 4 | 10 / 14 |
-| shell | 1 | 7 | end-of-life 7 | 0 | likely 2, tentative 5 | 19 (7) | ok 1 | 1 / 1 |
-| swift | 2 | 3 | end-of-support 3 | 0 | tentative 3 | 19 (3) | ok 3 | 3 / 3 |
-| terraform | 4 | 33 | deprecated 1, end-of-life 7, end-of-support 24, removed 1 | 0 | likely 10, tentative 23 | 19 (33) | ok 17, unknown 15 | 31 / 32 |
+| android | 2 | 7 | deprecated 3, end-of-support 2, scheduled-end-of-life 2 | 2 | tentative 7 | 18 (7) | ok 2 | 2 / 2 |
+| ci-images | 3 | 5 | removed 4, scheduled-end-of-life 1 | 1 | confirmed 1, tentative 4 | 26 (5) | ok 3, unknown 2 | 5 / 5 |
+| container | 29 | 94 | deprecated 2, end-of-active-support 3, end-of-extended-support 13, end-of-life 36, end-of-support 7, scheduled-end-of-life 33 | 48 | confirmed 25, tentative 69 | 19 (94) | ok 29, unknown 62 | 89 / 91 |
+| cpp | 6 | 8 | deprecated 5, removed 3 | 0 | tentative 8 | 18 (8) | ok 8, unknown 4 | 9 / 12 |
+| dart | 2 | 15 | deprecated 1, end-of-support 14 | 0 | tentative 15 | 17 (15) | ok 5, unknown 8 | 5 / 13 |
+| database | 15 | 196 | deprecated 1, end-of-active-support 1, end-of-extended-support 19, end-of-life 37, end-of-support 56, scheduled-end-of-life 82 | 103 | confirmed 126, tentative 70 | 12 (196) | ok 17, unknown 16 | 33 / 33 |
+| deno | 2 | 8 | end-of-life 4, end-of-support 3, scheduled-end-of-life 1 | 1 | tentative 8 | 19.5 (8) | ok 5, unknown 1 | 5 / 6 |
+| distro | 40 | 119 | end-of-life 19, scheduled-end-of-life 100 | 100 | confirmed 119 | 8 (119) | unknown 104 | 104 / 104 |
+| dotnet | 592 | 828 | deprecated 805, end-of-support 20, removed 1, scheduled-end-of-life 2 | 2 | confirmed 791, tentative 37 | 15 (828) | ok 6, unknown 1236 | 1241 / 1242 |
+| elixir | 3 | 7 | deprecated 1, end-of-life 6 | 0 | tentative 7 | 18 (7) | ok 8, unknown 3 | 8 / 11 |
+| github-actions | 106 | 120 | deprecated 2, end-of-life 48, end-of-support 45, removed 19, scheduled-end-of-life 6 | 6 | tentative 120 | 18 (120) | ok 27, unknown 184 | 146 / 211 |
+| go | 196 | 209 | deprecated 202, end-of-support 6, removed 1 | 0 | confirmed 195, tentative 14 | 15 (209) | ok 8, unknown 206 | 213 / 214 |
+| helm-charts | 40 | 40 | deprecated 40 | 0 | confirmed 2, tentative 38 | 19 (40) | unknown 56 | 43 / 56 |
+| infrastructure | 7 | 22 | end-of-active-support 3, end-of-support 7, scheduled-end-of-life 12 | 12 | tentative 22 | 18 (22) | unknown 13 | 13 / 13 |
+| java | 9 | 52 | deprecated 5, end-of-extended-support 15, end-of-life 1, end-of-support 9, removed 21, scheduled-end-of-life 1 | 4 | confirmed 2, tentative 50 | 18 (52) | ok 9, unknown 31 | 39 / 40 |
+| kubernetes | 202 | 254 | end-of-extended-support 13, end-of-life 17, end-of-support 11, removed 204, scheduled-end-of-life 9 | 21 | confirmed 207, tentative 47 | 15 (254) | ok 15, unknown 165 | 180 / 180 |
+| nodejs | 1 | 83 | deprecated 25, end-of-life 7, removed 47, scheduled-end-of-life 4 | 4 | confirmed 8, tentative 75 | 18 (83) | ok 6, unknown 4 | 10 / 10 |
+| npm | 303 | 324 | deprecated 305, end-of-life 9, end-of-support 8, scheduled-end-of-life 2 | 2 | confirmed 238, tentative 86 | 15 (324) | ok 78, unknown 337 | 397 / 415 |
+| osv | 2 | 2 | deprecated 2 | 0 | tentative 2 | 18 (2) | ok 4 | 4 / 4 |
+| php | 252 | 270 | deprecated 250, end-of-active-support 5, end-of-life 7, end-of-support 2, scheduled-end-of-life 6 | 8 | confirmed 250, tentative 20 | 15 (270) | ok 13, unknown 275 | 277 / 288 |
+| python | 91 | 187 | deprecated 67, end-of-active-support 2, end-of-life 60, end-of-support 1, removed 51, scheduled-end-of-life 6 | 6 | confirmed 47, tentative 140 | 18 (187) | ok 63, unknown 126 | 186 / 189 |
+| ruby | 3 | 19 | end-of-active-support 2, end-of-life 14, removed 1, scheduled-end-of-life 2 | 2 | confirmed 12, tentative 7 | 12 (19) | ok 6, unknown 11 | 17 / 17 |
+| rust | 9 | 11 | deprecated 8, end-of-support 3 | 0 | confirmed 4, tentative 7 | 18 (11) | ok 6, unknown 11 | 17 / 17 |
+| scala | 2 | 9 | end-of-life 2, end-of-support 6, scheduled-end-of-life 1 | 1 | tentative 9 | 18 (9) | ok 4, unknown 9 | 13 / 13 |
+| serverless | 127 | 138 | deprecated 5, end-of-life 71, end-of-support 42, scheduled-end-of-life 20 | 23 | confirmed 112, tentative 26 | 15 (138) | ok 10, unknown 19 | 28 / 29 |
+| shell | 1 | 8 | end-of-life 7, scheduled-end-of-life 1 | 1 | tentative 8 | 18 (8) | ok 1, unknown 1 | 1 / 2 |
+| swift | 3 | 6 | end-of-support 6 | 0 | tentative 6 | 18 (6) | ok 3, unknown 3 | 6 / 6 |
+| terraform | 6 | 23 | deprecated 3, end-of-support 16, removed 4 | 0 | tentative 23 | 26 (23) | ok 13, unknown 26 | 39 / 39 |
 
 ## endoflife.date identifier overlap
 
-Ebb maps **34 of 211** endoflife.date products with a published PURL. The response was recorded on 2026-12-16.
+Ebb maps **43 of 303** endoflife.date products with a published PURL. The response was recorded on 2026-12-22.
 
 Products without a published PURL cannot be mapped. An unmapped product appears once under each PURL type it publishes.
 
@@ -108,17 +110,16 @@ Products without a published PURL cannot be mapped. An unmapped product appears 
 | composer | 17 |
 | deb | 14 |
 | docker | 63 |
-| gem | 1 |
 | generic | 8 |
-| github | 127 |
-| golang | 8 |
+| github | 238 |
+| golang | 7 |
 | hex | 1 |
-| maven | 27 |
-| npm | 23 |
-| nuget | 4 |
+| maven | 25 |
+| npm | 18 |
+| nuget | 1 |
 | oci | 23 |
 | pypi | 4 |
-| rpm | 16 |
+| rpm | 15 |
 | scoop | 2 |
 | swid | 1 |
 | winget | 4 |
@@ -136,10 +137,10 @@ Candidate observations from 2026-12-09. Coverage is calculated for the observed 
 
 | Registry | Observation scope | Packages checked | Candidates | Rules | Candidates covered |
 | --- | --- | ---: | ---: | ---: | ---: |
-| dotnet | Two catalog pages with registration and download confirmation, plus packed acceptance package | 1919 | 23 | 0 | 0 (0%) |
-| php | Complete Packagist abandonment list with official lifetime download totals | 49770 | 2879 | 5 | 5 (0.17%) |
-| go | 3,000 ranked modules and two explicit requirement levels | 4166 | 313 | 6 | 6 (1.92%) |
-| rust | Complete pinned RustSec advisory set with crates.io confirmation | 271 | 257 | 4 | 4 (1.56%) |
+| dotnet | Two catalog pages with registration and download confirmation, plus packed acceptance package | 1919 | 23 | 1 | 1 (4.35%) |
+| php | Complete Packagist abandonment list with official lifetime download totals | 49770 | 2879 | 248 | 248 (8.61%) |
+| go | 3,000 ranked modules and two explicit requirement levels | 4166 | 313 | 200 | 194 (61.98%) |
+| rust | Complete pinned RustSec advisory set with crates.io confirmation | 271 | 257 | 8 | 8 (3.11%) |
 
 ## Recorded weekly trend
 
@@ -148,6 +149,7 @@ Candidate observations from 2026-12-09. Coverage is calculated for the observed 
 | 2026-11-23 | 2026.11.11 | 782 | 416 | 733 | Included |
 | 2026-11-30 | 2026.11.11 | 782 | 416 | 754 | Included |
 | 2026-12-14 | 2026.12.04 | 922 | 445 | 303 | Included |
+| 2026-12-21 | 2026.12.19 | 3064 | 2052 | 26 | Included |
 
 <!-- coverage:end -->
 
