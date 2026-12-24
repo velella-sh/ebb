@@ -1,6 +1,6 @@
 import { assemble, shardPath } from "../build/registry-shards.js";
 // Pull-request helper: finds the registry rules a diff touches, lints the changed registry files, and checks the
-// behaviour cases (cases/*.json) those rules can change. `.github/workflows/rules.yml` runs it with --summary, so the
+// behaviour cases (cases/*.json) those rules can change. The `Registry gates` check runs it on the diff, so the
 // pull request shows what was checked and a rule that breaks fails the job with that rule named. With --all it lints
 // every registry and checks every case.
 

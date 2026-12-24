@@ -1178,7 +1178,6 @@
     {
       "path": "tools/docs/badges.ts",
       "callers": [
-        ".github/workflows/badges.yml",
         "package.json#badges",
         "tests/badges.test.ts",
         "tools/docs/declared-badge.ts"
@@ -4914,7 +4913,6 @@
       "callers": [
         ".github/workflows/archive-sources.yml",
         ".github/workflows/ci.yml",
-        ".github/workflows/rules.yml",
         "docs/verify.md",
         "package.json#check",
         "package.json#lint:rules",
@@ -4973,7 +4971,6 @@
       "path": "tools/rules/review-trail.ts",
       "callers": [
         ".github/workflows/review-trail.yml",
-        ".github/workflows/rules.yml",
         "CONTRIBUTING.md",
         "docs/RULES.md",
         "tests/review-trail/write.test.ts",
@@ -4987,7 +4984,6 @@
     {
       "path": "tools/rules/rule-cases.ts",
       "callers": [
-        ".github/workflows/rules.yml",
         "tests/changed-rules.test.ts",
         "tests/check/cases.test.ts",
         "tests/gaps-to-rules/tarball.test.ts",
@@ -5125,7 +5121,6 @@
         ".github/workflows/data-release.yml",
         ".github/workflows/data-revert.yml",
         ".github/workflows/new-rule-check.yml",
-        ".github/workflows/schema-evolution.yml",
         "tests/data-release-workflow.test.ts",
         "tools/contrib/verify.ts",
         "tools/issue-to-rule/verify.ts",
@@ -5729,7 +5724,6 @@
     {
       "path": "tools/sources/archive-reference.ts",
       "callers": [
-        ".github/workflows/rules.yml",
         "tests/changed-rules.test.ts",
         "tests/deadline-audit/verified-dates.test.ts",
         "tests/gaps-to-rules/stale.test.ts",
@@ -5882,7 +5876,6 @@
     {
       "path": "tools/sources/source-independence.ts",
       "callers": [
-        ".github/workflows/rules.yml",
         "tests/changed-rules.test.ts",
         "tests/rule-checks/machine-gates.test.ts",
         "tests/source-independence/independence.test.ts",
@@ -5994,6 +5987,7 @@
       "path": "tools/static-api/index.ts",
       "callers": [
         ".github/workflows/deploy-site.yml",
+        ".github/workflows/e2e.yml",
         ".github/workflows/renovate-e2e.yml",
         "package.json#build:static-api",
         "tests/examples.test.ts"

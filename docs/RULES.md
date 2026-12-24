@@ -76,7 +76,7 @@ $ npm run lint\:rules   # every registry: schema, dates, source URLs, duplicate 
 $ npm run check        # formatting and the whole test suite
 :::
 
-In a pull request, [`rules.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/rules.yml) lints only the changed registry files and checks only the cases the changed rules can affect, and the job summary names each changed rule.
+In a pull request, the [`Registry gates` check](https://github.com/velella-sh/ebb/blob/main/.github/workflows/new-rule-check.yml) lints only the changed registry files and checks only the cases the changed rules can affect, and the job summary names each changed rule.
 
 ### 5. Open the pull request
 
