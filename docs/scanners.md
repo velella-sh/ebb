@@ -17,15 +17,20 @@ Ebb does not modify or drop any scanner findings; it extracts package identifier
 
 ### 1. Trivy plugin (one-command run)
 
-Install the pre-packaged Trivy plugin and run it against any container image:
+Install the pre-packaged Trivy plugin and run it against a container image or a saved report. The plugin needs Node.js 22.6 or later on `PATH`. The install URL works from the first release after 0.3.0; earlier releases carry no plugin archive.
 
 <!-- example: network runs an external scanner with its own image or database download -->
 ```bash
 # Install plugin from release asset archive
-trivy plugin install https://github.com/velella-sh/ebb/releases/download/v0.2.1/ebb-trivy-plugin.tar.gz
+trivy plugin install https://github.com/velella-sh/ebb/releases/latest/download/ebb-trivy-plugin.tar.gz
 
 # Scan container image for vulnerabilities and lifecycle status
 trivy ebb image alpine:3.14
+
+# Or read a report Trivy already wrote, or take Trivy's own output
+trivy image alpine:3.14 --format json --list-all-pkgs --output report.json
+trivy ebb report.json
+trivy image alpine:3.14 --format json --list-all-pkgs --output plugin=ebb
 ```
 
 ### 2. Grype pipeline (standard pipe)
@@ -64,7 +69,7 @@ syft alpine:3.14 -o json | ebb bridge grype -
 - **Plugin specification**: [Trivy Plugin Documentation](https://aquasecurity.github.io/trivy/v0.60/docs/advanced/plugins/)
 - **Manifest (`plugin.yaml`)**: Declares plugin metadata, target execution platforms, and entry point binary scripts.
 - **Installation**: `trivy plugin install <repo-url-or-archive-url>`. Trivy downloads and unpacks the archive into `$XDG_DATA_HOME/trivy/plugins/<name>`.
-- **Execution & arguments**: When invoking `trivy <plugin-name> [subcommand] [flags]`, Trivy forwards all trailing arguments directly to the configured executable script without running its own scanning engine. The Ebb wrapper runs `trivy "$@" --format json --list-all-pkgs` and pipes the output into `ebb bridge trivy -`.
+- **Execution & arguments**: When invoking `trivy <plugin-name> [subcommand] [flags]`, Trivy forwards all trailing arguments directly to the configured executable script without running its own scanning engine. The Ebb wrapper runs `trivy "$@" --format json --list-all-pkgs` and pipes the output into `ebb bridge trivy -`. When the first argument is a `.json` file or `-`, or there are no arguments, the wrapper skips the scan and passes the report and any `ebb` flags to `ebb bridge trivy`.
 
 ---
 
