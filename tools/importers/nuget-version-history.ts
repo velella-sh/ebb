@@ -554,6 +554,8 @@ export function nugetVersionHistoryImporter(options: NugetVersionHistoryOptions 
         }
         snapshots.set(id.toLowerCase(), snapshot);
         if (snapshot.entries.length) observed.add(snapshot.purl);
+        // Drop unclaimed packages now: a bootstrap scan of every changed package does not fit in memory.
+        if (!snapshot.entries.some((entry) => entry.reasons.length)) snapshots.delete(id.toLowerCase());
       }
       // Keep only packages with an outstanding claim. A later catalog change refetches a dropped package.
       for (const [key, snapshot] of snapshots)
