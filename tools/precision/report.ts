@@ -10,6 +10,7 @@ import { verifyScattered } from "./verify-scattered.js";
 import { verifyVendor } from "./verify-vendor.js";
 import { verifyFramework } from "./verify-frameworks.js";
 import { verifyModels } from "./verify-models.js";
+import { shape, verifyManual } from "./verify-manual.js";
 
 /** checked = confirmed + disagreed. Reads only fields that every recorded audit has. */
 export function checkCounts(groups: { size: number; disagreements: string[]; unverified: string[] }[]) {
@@ -133,28 +134,27 @@ export async function history(): Promise<Report[]> {
     }),
   );
 }
-async function read(url: string) {
+async function read(url: string, attempt = 0): Promise<string> {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 7000);
+  // Archived copies are served far more slowly than the vendors' own pages.
+  const timeout = setTimeout(() => controller.abort(), url.startsWith("https://web.archive.org/") ? 30_000 : 7000);
   try {
     const response = await fetch(url, { signal: controller.signal });
+    // The web archive limits bursts, and many rules cite it at once.
+    if (response.status === 429 && attempt < 4) {
+      await new Promise((resume) => setTimeout(resume, 5000 * 2 ** attempt));
+      return read(url, attempt + 1);
+    }
     if (!response.ok || Number(response.headers.get("content-length")) > 16_777_216) throw Error("Unavailable");
     return await response.text();
   } finally {
     clearTimeout(timeout);
   }
 }
-async function run() {
-  const date = new Date().toISOString().slice(0, 10);
-  const seed = "ebb-precision-" + Math.floor((Date.parse(date) - 4 * 86400000) / 604800000);
-  await mkdir(dir, { recursive: true });
-  const recheck = process.argv[2] === "--recheck";
-  if (!recheck && (await history()).some((r) => r.seed === seed)) return;
+async function verify(rules: Awaited<ReturnType<typeof registryRules>>) {
   const archive = new Map<string, string>();
   const evidence = JSON.parse(await readFile("tools/rule-checks/evidence.json", "utf8"));
-  const rules = await registryRules(".");
-  const groups = sample(rules, seed);
-  const urls = new Set(groups.flatMap((g) => g.rules.flatMap((r) => r.sources.flatMap((s) => [s.url, s.archiveUrl]))));
+  const urls = new Set(rules.flatMap((r) => r.sources.flatMap((s) => [s.url, s.archiveUrl])));
   for (const { url, body, sha256 } of evidence.captures) {
     if (!urls.has(url) || !/^[a-f0-9]{64}$/.test(sha256)) continue;
     archive.set(url, body ?? gunzipSync(await readFile("tools/rule-checks/captures/" + sha256 + ".gz")).toString());
@@ -167,7 +167,7 @@ async function run() {
     requests.set(url, response);
     return response;
   };
-  const queue = groups.flatMap((g) => g.rules);
+  const queue = [...rules];
   const results = new Map<string, Verdict>();
   await Promise.all(
     Array.from({ length: 12 }, async () => {
@@ -179,6 +179,7 @@ async function run() {
               (await verifyFramework(rule, read)) ??
               (await verifyScattered(rule, cached)) ??
               (await verifyModels(rule, read)) ??
+              (await verifyManual(rule, cached)) ??
               (await verifyVendor(rule, archive, cached)),
           );
         } catch {
@@ -187,6 +188,32 @@ async function run() {
       }
     }),
   );
+  return results;
+}
+/** Replays the hand-written rules of an earlier report on the same ids, to show what a verifier change checks. */
+async function replayManual(file: string) {
+  const before = (JSON.parse(await readFile(file, "utf8")) as Report).groups.find((g) => g.importer === "manual")!;
+  const rules = (await registryRules(".")).filter((rule) => before.ids.includes(rule.id));
+  const results = await verify(rules);
+  const after = summarize("manual", before.population, results);
+  // Why each rule the earlier report could not check had no verifier: the shape of its source.
+  const shapes: Record<string, string[]> = {};
+  for (const rule of rules.filter((r) => before.unverified.includes(r.id))) (shapes[shape(rule)] ??= []).push(rule.id);
+  const date = new Date().toISOString().slice(0, 10);
+  await writeFile(
+    dir + "/manual-" + date + ".json",
+    JSON.stringify(metric({ date, replays: file, before: checkCounts([before]), after, shapes }), null, 2) + "\n",
+  );
+}
+async function run() {
+  if (process.argv[2] === "--manual") return replayManual(process.argv[3]!);
+  const date = new Date().toISOString().slice(0, 10);
+  const seed = "ebb-precision-" + Math.floor((Date.parse(date) - 4 * 86400000) / 604800000);
+  await mkdir(dir, { recursive: true });
+  const recheck = process.argv[2] === "--recheck";
+  if (!recheck && (await history()).some((r) => r.seed === seed)) return;
+  const groups = sample(await registryRules("."), seed);
+  const results = await verify(groups.flatMap((g) => g.rules));
   const report: Report = {
     date,
     seed,

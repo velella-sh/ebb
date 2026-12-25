@@ -4,8 +4,9 @@ import { tmpdir } from "node:os";
 import { join, delimiter, resolve } from "node:path";
 import { test, after, before, describe } from "node:test";
 import { type RegistryV2Rule } from "../src/registry.js";
-import { captureBody, evidenceReader, verifyRefresh } from "../tools/sources/refresh-evidence.js";
+import { captureBody, evidenceReader, liveUnderArchives, verifyRefresh } from "../tools/sources/refresh-evidence.js";
 import { withdrawalAttempt } from "../tools/sources/refresh-retirement.js";
+import { deadlineQueue } from "../tools/rules/deadline-queue.js";
 import { selectReviews } from "../tools/sources/reverify.js";
 import { gateVersion } from "../tools/rule-checks/gates.js";
 import { spawnSync } from "node:child_process";
@@ -59,6 +60,34 @@ test("reverification advances past same-day results and retries unpublished chan
   assert.deepEqual(selectReviews(entries, withdrawal, day, 1), [second]);
   assert.deepEqual(selectReviews(entries, withdrawal, tomorrow, 1), [first]);
   assert.deepEqual(selectReviews(entries, withdrawal, tomorrow, 1, false), [first]);
+});
+
+test("the deadline queue lists dates within 90 days with their oldest confirmation", () => {
+  const rule = (deadline: string, accessedAt: string): RegistryV2Rule => ({
+    ...npmRule,
+    id: deadline,
+    deadline,
+    sources: [{ ...npmRule.sources[0]!, accessedAt }],
+  });
+  const queue = deadlineQueue(
+    [rule("2027-03-09", day), rule("2026-12-09", "2026-09-09"), rule("2027-03-10", day), rule("2026-12-08", day)],
+    day,
+  );
+  assert.deepEqual(queue, [
+    { id: "2026-12-09", deadline: "2026-12-09", lastConfirmed: "2026-09-09", confirmed: false },
+    { id: "2027-03-09", deadline: "2027-03-09", lastConfirmed: day, confirmed: true },
+  ]);
+});
+
+test("publisher parsers read the live body, never the old archive, during reverification", () => {
+  const archived = captureBody(archiveUrl, "old", oldDay);
+  const live = captureBody(url, "new", day);
+  const captures = new Map([
+    [url, live],
+    [archiveUrl, archived],
+  ]);
+  assert.equal(liveUnderArchives(npmRule, captures).get(archiveUrl)?.body, "new");
+  assert.equal(liveUnderArchives(npmRule, new Map([[archiveUrl, archived]])).has(archiveUrl), false);
 });
 
 test("PyPI evidence replay requests the official JSON status representation", async () => {
@@ -249,6 +278,18 @@ globalThis.fetch = async (input) => {
     [url]: { body: npmBody("Use another package") },
     [replayUrl]: { body: npmBody("Use another package") },
   };
+
+  test("a due deadline whose source was removed is reported as unconfirmed", async () => {
+    const sources = [{ ...npmRule.sources[0]!, accessedAt: "2026-09-01" }];
+    const rule: RegistryV2Rule = { ...npmRule, deadline: "2027-01-15", sources };
+    const root = await workspace([rule]);
+    const run = reverify(root, ["--out", "out/report.json", "--day", day], {});
+    assert.equal(run.status, 0, run.stderr);
+    const [entry] = (await report(root)).unconfirmed;
+    assert.equal(entry.id, rule.id);
+    assert.equal(entry.result, "heal");
+    assert.match(entry.reason, /removed or unreadable: https:\/\/registry\.npmjs\.org\/ebb-refresh-fixture/u);
+  });
 
   test("invalid arguments are rejected before any evidence is read", async () => {
     const root = await workspace();
