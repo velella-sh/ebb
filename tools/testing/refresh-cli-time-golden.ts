@@ -29,14 +29,15 @@ export const GOLDEN_COMMANDS: GoldenCommand[] = [
     args: ["forecast", "--as-of", "2026-04-01", "--months", "6", "--ecosystem", "nodejs", "--json"],
     outputFile: "forecast.json",
   },
+  // One ecosystem the distro importers never write to, so their merges do not move these fixtures.
   {
     name: "recent (text)",
-    args: ["recent", "--as-of", "2026-04-01", "--within", "90d", "--no-color"],
+    args: ["recent", "--as-of", "2026-04-01", "--within", "90d", "--ecosystem", "database", "--no-color"],
     outputFile: "recent.txt",
   },
   {
     name: "recent (json)",
-    args: ["recent", "--as-of", "2026-04-01", "--within", "90d", "--json"],
+    args: ["recent", "--as-of", "2026-04-01", "--within", "90d", "--ecosystem", "database", "--json"],
     outputFile: "recent.json",
   },
   {
