@@ -5,7 +5,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { purlIdentity } from "../../src/purl.js";
 import { versContains } from "../../src/vers.js";
 import {
   buildExpectedLibraries,
@@ -64,10 +63,13 @@ test("writeExpectedLibraries reproduces the committed library lists", async (t) 
 });
 
 test("lineVersFor builds package-registry line ranges", () => {
-  assert.equal(lineVersFor("npm", "22.x"), "vers:npm/>=22.0.0|<23.0.0");
-  assert.equal(lineVersFor("npm", "0.85"), "vers:npm/>=0.85.0|<0.86.0");
-  assert.equal(lineVersFor("pypi", "1.10"), "vers:pypi/>=1.10|<1.11");
-  assert.equal(lineVersFor("maven", "3.5"), "vers:maven/>=3.5.0|<3.6.0");
+  assert.equal(lineVersFor("npm", "22.x"), "vers:npm/>=22.0.0|<23.0.0-0");
+  assert.equal(lineVersFor("npm", "0.85"), "vers:npm/>=0.85.0|<0.86.0-0");
+  assert.equal(lineVersFor("pypi", "1.10"), "vers:pypi/>=1.10|<1.11.dev0");
+  assert.equal(lineVersFor("maven", "3.5"), "vers:maven/>=3.5.0|<3.6.0-alpha");
+  assert.equal(lineVersFor("gem", "6.0"), "vers:gem/>=6.0.0|<6.1.0.a");
+  assert.equal(lineVersFor("composer", "10.0"), "vers:composer/>=10.0.0|<10.1.0-0");
+  assert.equal(lineVersFor("nuget", "3.5"), "vers:nuget/>=3.5.0|<3.6.0-0");
   assert.throws(() => lineVersFor("docker", "1.0"), /Unsupported library ecosystem/u);
   assert.throws(() => lineVersFor("npm", "next"), /Unsupported release line/u);
 });
@@ -95,39 +97,41 @@ test("measureLineRecall counts covered lines and classifies missing lines", () =
     reviewedAt: "2026-12-25",
     sources: [{ title: "fixture", url: "https://example.com/demo", accessedAt: "2026-12-25" }],
     lines: [
-      { id: "1.x", sampleVersion: "1.5.0", lineVers: "vers:npm/>=1.0.0|<2.0.0" },
-      { id: "2.x", sampleVersion: "2.1.0", lineVers: "vers:npm/>=2.0.0|<3.0.0" },
-      { id: "3.x", sampleVersion: "3.0.0", lineVers: "vers:npm/>=3.0.0|<4.0.0" },
-      { id: "4.x", sampleVersion: "4.2.0", lineVers: "vers:npm/>=4.0.0|<5.0.0" },
-      { id: "5.x", sampleVersion: "5.0.0", lineVers: "vers:npm/>=5.0.0|<6.0.0" },
+      { id: "1.x", sampleVersion: "1.5.0", lineVers: "vers:npm/>=1.0.0|<2.0.0-0" },
+      { id: "2.x", sampleVersion: "2.1.0", lineVers: "vers:npm/>=2.0.0|<3.0.0-0" },
+      { id: "3.x", sampleVersion: "3.0.0", lineVers: "vers:npm/>=3.0.0|<4.0.0-0" },
+      { id: "4.x", sampleVersion: "4.2.0", lineVers: "vers:npm/>=4.0.0|<5.0.0-0" },
+      { id: "5.x", sampleVersion: "5.0.0", lineVers: "vers:npm/>=5.0.0|<6.0.0-0" },
     ],
   };
   const rules = [
     rule("line-1", { ecosystem: "npm", purl: "pkg:npm/demo", vers: "vers:npm/>=1.0.0-0|<2.0.0-0" }),
     rule("exact-3", { ecosystem: "npm", purl: "pkg:npm/demo", vers: "vers:npm/3.0.0" }),
-    rule("image-4", { ecosystem: "container", purl: "pkg:docker/library/demo", vers: "vers:semver/>=4.0.0|<4.5.0" }),
+    rule("image-4", { ecosystem: "container", purl: "pkg:docker/library/demo", vers: "vers:semver/>=4.0.0|<5.0.0" }),
+    rule("partial-5", { ecosystem: "npm", purl: "pkg:npm/demo", vers: "vers:npm/>=5.0.0|<5.5.0" }),
   ];
   const report = measureLineRecall([library], cohort, rules, "2026-12-25", "a".repeat(40));
   assert.equal(report.asOf, "2026-12-25");
   assert.equal(report.week, "2026-12-21");
   assert.equal(report.commit, "a".repeat(40));
   assert.deepEqual(report.cohort, { libraries: 1, lines: 5 });
-  assert.equal(report.covered, 3);
-  assert.equal(report.gaps, 2);
-  assert.equal(report.recall, 3 / 5);
+  assert.equal(report.covered, 2);
+  assert.equal(report.gaps, 3);
+  assert.equal(report.recall, 2 / 5);
   assert.deepEqual(report.byReason, {
     "no-official-policy": 1,
     "unclear-source": 0,
-    "not-yet-imported": 1,
+    "not-yet-imported": 2,
   });
   assert.deepEqual(
     report.items.map(({ line, reason }) => [line, reason]),
     [
       ["2.x", "no-official-policy"],
+      ["3.x", "not-yet-imported"],
       ["5.x", "not-yet-imported"],
     ],
   );
-  assert.match(formatLineRecallText(report), /3 of 5 lines covered \(60\.0%\); 2 gaps/u);
+  assert.match(formatLineRecallText(report), /2 of 5 lines covered \(40\.0%\); 3 gaps/u);
 
   const missing: LibraryCohort = { ...cohort, gaps: {} };
   assert.throws(
@@ -178,23 +182,33 @@ test("the line recall CLI writes the weekly metric and validates arguments", asy
 test("invalid line recall history is rejected", async (t) => {
   const directory = await mkdtemp(join(tmpdir(), "ebb-line-recall-bad-"));
   t.after(() => rm(directory, { recursive: true, force: true }));
+  const file = join(directory, "2026-12-21.json");
+  const snapshot = {
+    schemaVersion: "ebb.metrics.v1",
+    measuredAt: "2026-12-25",
+    commit: "a".repeat(40),
+    checkout: "b".repeat(40),
+    asOf: "2026-12-25",
+    week: "2026-12-21",
+    cohort: { libraries: 1, lines: 1 },
+    covered: 0,
+    gaps: 1,
+    recall: 0,
+    byReason: { "no-official-policy": 1, "unclear-source": 0, "not-yet-imported": 0 },
+    items: [
+      { library: "demo", purl: "pkg:npm/demo", line: "1.x", sampleVersion: "1.0.0", reason: "no-official-policy" },
+    ],
+  };
   await writeFile(
-    join(directory, "2026-12-21.json"),
+    file,
     JSON.stringify({
-      schemaVersion: "ebb.metrics.v1",
-      measuredAt: "2026-12-25",
-      commit: "a".repeat(40),
-      asOf: "2026-12-25",
-      week: "2026-12-21",
-      cohort: { libraries: 1, lines: 1 },
-      covered: 0,
-      gaps: 1,
-      recall: 0,
-      byReason: { "no-official-policy": 1, "unclear-source": 0, "not-yet-imported": 0 },
+      ...snapshot,
       items: [{ library: "demo", purl: "pkg:npm/demo", line: "1.x", sampleVersion: "1.0.0", reason: "wrong" }],
     }),
   );
   await assert.rejects(loadLineRecallWeeks(directory), /Invalid line recall gap/u);
+  await writeFile(file, JSON.stringify({ ...snapshot, checkout: "not-a-commit" }));
+  await assert.rejects(loadLineRecallWeeks(directory), /Invalid line recall metric/u);
 });
 
 test("the live measurement has one outcome for every expected library line", async () => {
@@ -205,17 +219,21 @@ test("the live measurement has one outcome for every expected library line", asy
   ]);
   const report = measureLineRecall(libraries, cohort, rules, "2026-12-25", "a".repeat(40));
   assert.equal(report.cohort.libraries, cohort.libraries.length);
-  assert.equal(report.covered + report.gaps, report.cohort.lines);
-  const gaps = new Map(report.items.map((item) => [`${item.library}/${item.line}`, item]));
-  assert.equal(gaps.size, report.items.length);
-  for (const library of libraries) {
-    const identities = new Set(library.purls.map((purl) => purlIdentity(purl)));
-    const matching = rules.filter((rule) => identities.has(purlIdentity(rule.purl)));
-    for (const line of library.lines) {
-      const gap = gaps.get(`${library.library}/${line.id}`);
-      const covered = matching.some((rule) => versContains(rule.vers, line.sampleVersion));
-      if (covered) assert.equal(gap, undefined, `${library.library}/${line.id}`);
-      else assert.ok(gap, `${library.library}/${line.id}`);
-    }
+  const expected = new Map(
+    libraries.flatMap((library) =>
+      library.lines.map((line) => [`${library.library}/${line.id}`, { library, line }] as const),
+    ),
+  );
+  assert.equal(report.cohort.lines, expected.size);
+  assert.equal(report.covered + report.gaps, expected.size);
+  assert.equal(report.items.length, report.gaps);
+  for (const item of report.items) {
+    const entry = expected.get(`${item.library}/${item.line}`);
+    assert.ok(entry, `${item.library}/${item.line}`);
+    assert.equal(item.purl, entry.library.purl);
+    assert.equal(item.sampleVersion, entry.line.sampleVersion);
+    assert.ok((GAP_REASONS as readonly string[]).includes(item.reason));
   }
+  assert.equal(report.covered, expected.size - report.items.length);
+  assert.ok(report.covered > 0 && report.gaps > 0);
 });

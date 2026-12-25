@@ -15,6 +15,7 @@ import { parseArgs } from "node:util";
 
 import { purlIdentity } from "../../src/purl.js";
 import { isComponentRule, isIsoDate, type RegistryV2Rule } from "../../src/registry.js";
+import { ruleCoversLineRange } from "../../src/rule-versions.js";
 import { versContains } from "../../src/vers.js";
 import { metric } from "../metrics/header.js";
 import { loadRegistries } from "../sources/check-sources.js";
@@ -116,22 +117,41 @@ function ecosystemOf(purl: string): string {
   return match[1];
 }
 
-export function lineVersFor(ecosystem: string, id: string): string {
-  const supported = new Set(["npm", "pypi", "maven", "nuget", "gem", "composer"]);
-  if (!supported.has(ecosystem)) throw new Error(`Unsupported library ecosystem ${ecosystem}.`);
+const LIBRARY_ECOSYSTEMS = new Set(["npm", "pypi", "maven", "nuget", "gem", "composer"]);
+// Registry rules put prerelease markers on the upper bound; match that convention so line ranges overlap.
+const UPPER_BOUND_MARKERS: Record<string, string> = {
+  npm: "-0",
+  pypi: ".dev0",
+  maven: "-alpha",
+  nuget: "-0",
+  gem: ".a",
+  composer: "-0",
+  semver: "-0",
+};
+
+function lineVersForScheme(scheme: string, id: string): string | undefined {
+  const marker = UPPER_BOUND_MARKERS[scheme];
+  if (!marker) return undefined;
   const match = /^(\d+)\.(\d+|x)$/u.exec(id);
-  if (!match?.[1] || !match[2]) throw new Error(`Unsupported release line ${id}.`);
+  if (!match?.[1] || !match[2]) return undefined;
   const major = Number(match[1]);
-  const twoPart = ecosystem === "pypi";
-  if (match[2] === "x") {
-    const lower = twoPart ? `${major}` : `${major}.0.0`;
-    const upper = twoPart ? `${major + 1}` : `${major + 1}.0.0`;
-    return `vers:${ecosystem}/>=${lower}|<${upper}`;
-  }
-  const minor = Number(match[2]);
-  const lower = twoPart ? `${major}.${minor}` : `${major}.${minor}.0`;
-  const upper = twoPart ? `${major}.${minor + 1}` : `${major}.${minor + 1}.0`;
-  return `vers:${ecosystem}/>=${lower}|<${upper}`;
+  const twoPart = scheme === "pypi";
+  const bound = (majorPart: number, minorPart?: number) =>
+    twoPart
+      ? minorPart === undefined
+        ? `${majorPart}`
+        : `${majorPart}.${minorPart}`
+      : `${majorPart}.${minorPart ?? 0}.0`;
+  const lower = match[2] === "x" ? bound(major) : bound(major, Number(match[2]));
+  const upper = match[2] === "x" ? bound(major + 1) : bound(major, Number(match[2]) + 1);
+  return `vers:${scheme}/>=${lower}|<${upper}${marker}`;
+}
+
+export function lineVersFor(ecosystem: string, id: string): string {
+  if (!LIBRARY_ECOSYSTEMS.has(ecosystem)) throw new Error(`Unsupported library ecosystem ${ecosystem}.`);
+  const vers = lineVersForScheme(ecosystem, id);
+  if (!vers) throw new Error(`Unsupported release line ${id}.`);
+  return vers;
 }
 
 export async function loadPublicationHistory(root = ROOT): Promise<PublicationHistory> {
@@ -310,9 +330,13 @@ export async function loadLineRecallRules(root = ROOT): Promise<RegistryV2Rule[]
   return registries.flatMap(({ registry }) => registry.rules).filter(isComponentRule);
 }
 
-function coversSample(rule: RegistryV2Rule, sampleVersion: string): boolean {
+function coversLine(rule: RegistryV2Rule, line: ExpectedLibraryLine): boolean {
   try {
-    return versContains(rule.vers, sampleVersion);
+    const scheme = /^vers:([^/]+)\//u.exec(rule.vers)?.[1];
+    const lineScheme = /^vers:([^/]+)\//u.exec(line.lineVers)?.[1];
+    if (!scheme || !lineScheme) return false;
+    const range = scheme === lineScheme ? line.lineVers : lineVersForScheme(scheme, line.id);
+    return range !== undefined && ruleCoversLineRange(rule.vers, range);
   } catch {
     return false;
   }
@@ -337,7 +361,7 @@ export function measureLineRecall(
     const reasons = cohort.gaps[library.library];
     for (const line of library.lines) {
       lines += 1;
-      if (matching.some((rule) => coversSample(rule, line.sampleVersion))) {
+      if (matching.some((rule) => coversLine(rule, line))) {
         covered += 1;
         continue;
       }
@@ -390,6 +414,8 @@ function validateLineRecallMetric(value: unknown, name: string, expectedWeek?: s
     (expectedWeek !== undefined && report.week !== expectedWeek) ||
     typeof report.commit !== "string" ||
     !/^[a-f0-9]{40}$/u.test(report.commit) ||
+    typeof report.checkout !== "string" ||
+    !/^[a-f0-9]{40}$/u.test(report.checkout) ||
     !report.cohort ||
     typeof report.cohort.libraries !== "number" ||
     typeof report.cohort.lines !== "number" ||
