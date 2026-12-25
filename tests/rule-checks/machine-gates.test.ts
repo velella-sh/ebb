@@ -125,7 +125,7 @@ test("the versioned map covers both rule kinds and dated claims", () => {
     "no-duplicate",
     "successor-valid",
   ];
-  assert.equal(gateVersion, "ebb-gates@58");
+  assert.equal(gateVersion, "ebb-gates@59");
   for (const kind of Object.keys(gateSets) as (keyof typeof gateSets)[]) {
     assert.deepEqual(requiredGates(kind, {}), undated);
     assert.deepEqual(requiredGates(kind, { deadline: at }), [...undated, "date-on-source"]);
@@ -396,6 +396,7 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/support-policies.ts",
   ];
   const digests: Record<string, string> = {
+    "ebb-gates@59": "ed422f8721d7d2467fa0545891ec76b20de59cde2e048da8d7ec60821f2aef2d",
     "ebb-gates@58": "d536dad390f9b03ce10d886003b9aab2ff6229c8029140442060acc6ca026c75",
     "ebb-gates@57": "92b72f4188bd303782c15b53ae6cb6bf2105cd289315a061b426724e802b81b2",
     "ebb-gates@56": "6bc99213c0bbf62b6b05dad83bc9522114f51a4bdd88006d2321a53af546ffaa",
@@ -915,4 +916,25 @@ test("replays the recorded Docker, managed Kubernetes and removed feature-gate e
   const featureGate = rules.find(({ id }) => id === "kubernetes.feature-gate.admissionwebhookmatchconditions.removed")!;
   const wrongDay = evaluate({ ...featureGate, deadline: "2025-04-24" }, true);
   assert.equal(wrongDay.find(({ entry }) => entry.check === "date-on-source")?.entry.result, "fail");
+});
+
+test("source rules for different APIs in one release are neither duplicates nor conflicts", async () => {
+  const removed = (id: string, symbol: string): RegistryV2Rule => ({
+    ...rule(),
+    id,
+    usageScope: "source",
+    usage: [{ kind: "symbol", language: "python", module: "locale", symbol, shape: "reference" }],
+  });
+  const first = removed("first", "format");
+  const results = async (other: RegistryV2Rule) =>
+    Object.fromEntries(
+      (await machineGates(process.cwd(), [first, other], at))(first, false).map(({ entry }) => [
+        entry.check,
+        entry.result,
+      ]),
+    );
+  const distinct = await results({ ...removed("second", "resetlocale"), deadline: "2030-01-01" });
+  assert.equal(distinct["no-duplicate"], "pass");
+  assert.equal(distinct["no-conflict"], "pass");
+  assert.equal((await results(removed("second", "format")))["no-duplicate"], "fail");
 });
