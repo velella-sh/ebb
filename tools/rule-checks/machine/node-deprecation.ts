@@ -8,7 +8,7 @@ const RELEASES = "https://nodejs.org/download/release/index.json";
 
 const text = (html: string) =>
   html
-    .replace(/<[^>]*>/gu, "")
+    .replace(/<[^>]*>?/gu, "")
     .replace(/\s+/gu, " ")
     .trim();
 
