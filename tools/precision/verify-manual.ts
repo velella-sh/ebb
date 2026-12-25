@@ -126,7 +126,7 @@ export function kubernetesRemoval(rule: Rule, guide: string): string | undefined
   const [, group, kind] = rule.purl.match(/^pkg:generic\/kubernetes\/([^/]+)\/(\w+)$/) ?? [];
   const api = rule.title.match(new RegExp(`${group?.replaceAll(".", "\\.")}/(v\\d+(?:alpha|beta)\\d+)`));
   if (!kind || !api) return;
-  const prose = guide.replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+  const prose = text(parse(guide)).replace(/\s+/g, " ");
   const claims = prose.matchAll(
     /The ([^:]{1,120}?) API versions? of ([\w, ]{1,200}?) (?:is|are) no longer served as of v1\.(\d+)/g,
   );
@@ -279,7 +279,8 @@ async function table(rule: Rule, read: Read): Promise<Answer> {
   const release = line(rule);
   if (!release || !rule.deadline) return;
   for (const page of tables) {
-    if (rule.purl !== page.purl || !page.event.test(rule.event) || !cited(rule, new RegExp(`^${page.url}$`))) continue;
+    if (rule.purl !== page.purl || !page.event.test(rule.event) || !rule.sources.some((s) => s.url === page.url))
+      continue;
     const answer = await vendor(rule, page.url, read, (body) => {
       const cell = column(body, page.heading(rule), (cells) => cells[0]?.match(page.label)?.[1] === release);
       // "08-May-2022" and "6 Dec 2021 (5 years ago)" are both one date.
