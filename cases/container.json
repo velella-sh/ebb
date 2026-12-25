@@ -123,7 +123,7 @@
     {
       "purl": "pkg:generic/alpine",
       "version": "3.25",
-      "rules": []
+      "rules": ["container.host-alpine.eol-3.25"]
     },
     {
       "purl": "pkg:docker/library/node",
@@ -1425,6 +1425,16 @@
     {
       "purl": "pkg:docker/library/elasticsearch",
       "version": "0.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/alpine",
+      "version": "3.25.0",
+      "rules": ["container.host-alpine.eol-3.25"]
+    },
+    {
+      "purl": "pkg:generic/alpine",
+      "version": "3.26.0",
       "rules": []
     }
   ]
