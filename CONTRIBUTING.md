@@ -6,6 +6,7 @@ Most contributions are one of these:
 
 - **A new rule**, meaning a deprecation, end of support, end of life, or removal that an authoritative source announces. Follow [docs/RULES.md](docs/RULES.md).
 - **A correction** to an existing rule: a wrong version range, a moved source, a date that changed. Update the rule, its `sources[].accessedAt`, and its `provenance.reviewedAt`.
+- **A library API removal** in React, Django, pandas or a new library. Follow [library API removals](docs/library-api-removals.md).
 - **An importer** that drafts rules from a machine-readable source. See [docs/IMPORTERS.md](docs/IMPORTERS.md).
 - **Library code**, such as purl and VERS handling or data loading and verification.
 

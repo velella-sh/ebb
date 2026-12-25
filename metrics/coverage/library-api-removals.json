@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-25",
+  "commit": "4321544e25fc27ff54735e20c7d2411c767eb87f",
+  "items": [
+    {
+      "project": "React",
+      "announcedIn": [
+        "https://raw.githubusercontent.com/facebook/react/599f5cd016e136d27f191af4312be13d20284397/CHANGELOG.md"
+      ],
+      "precision": "CHANGELOG.md names each removed API and dates the release to the day.",
+      "limits": "Only React 19.0.0 is reviewed.",
+      "rules": [
+        {
+          "id": "npm.symbol.react-dom.19.removed",
+          "version": "19.0.0",
+          "symbols": 4
+        },
+        {
+          "id": "npm.symbol.react.19.removed",
+          "version": "19.0.0",
+          "symbols": 1
+        }
+      ],
+      "excluded": [
+        "propTypes, defaultProps, legacy context, string refs and module pattern factories: not importable symbols.",
+        "react-dom/test-utils: the source does not name the removed utilities.",
+        "react-test-renderer/shallow and UMD builds: no symbol to report."
+      ]
+    },
+    {
+      "project": "Django",
+      "announcedIn": [
+        "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/4.0.txt",
+        "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/5.0.txt",
+        "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/5.1.txt",
+        "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/6.0.txt"
+      ],
+      "precision": "The 'Features removed in X' section of each release note, dated to the day.",
+      "limits": "Releases 4.0 to 6.0 are reviewed.",
+      "rules": [
+        {
+          "id": "python.symbol.django.4.0.removed",
+          "version": "4.0",
+          "symbols": 13
+        },
+        {
+          "id": "python.symbol.django.5.0.removed",
+          "version": "5.0",
+          "symbols": 8
+        },
+        {
+          "id": "python.symbol.django.5.1.removed",
+          "version": "5.1",
+          "symbols": 4
+        },
+        {
+          "id": "python.symbol.django.6.0.removed",
+          "version": "6.0",
+          "symbols": 4
+        }
+      ],
+      "excluded": [
+        "Settings, template tags and filters, arguments and methods: an import cannot identify them.",
+        "NullBooleanField, contrib.postgres JSONField and CI fields: still supported in historical migrations.",
+        "DEFAULT_FILE_STORAGE and other removed settings: not symbols."
+      ]
+    },
+    {
+      "project": "pandas",
+      "announcedIn": [
+        "https://raw.githubusercontent.com/pandas-dev/pandas/366ccdfcd8ed1e5543bfb6d4ee0c9bc519898670/doc/source/whatsnew/v2.0.0.rst",
+        "https://raw.githubusercontent.com/pandas-dev/pandas/366ccdfcd8ed1e5543bfb6d4ee0c9bc519898670/doc/source/whatsnew/v3.0.0.rst"
+      ],
+      "precision": "The whatsnew file of each major release, dated to the day.",
+      "limits": "Releases 2.0.0 and 3.0.0 are reviewed.",
+      "rules": [
+        {
+          "id": "python.symbol.pandas.2.0.removed",
+          "version": "2.0.0",
+          "symbols": 4
+        },
+        {
+          "id": "python.symbol.pandas.3.0.removed",
+          "version": "3.0.0",
+          "symbols": 2
+        }
+      ],
+      "excluded": [
+        "DataFrame.append, iteritems, applymap and other instance methods: an import cannot identify the receiver.",
+        "Removed keywords and behaviour changes: not symbols."
+      ]
+    }
+  ]
+}

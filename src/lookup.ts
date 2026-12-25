@@ -14,7 +14,13 @@ import { normalizeProductKey, productNameQuery, productsFromRules, rankProductsF
 import type { ProductRecord } from "./product-name.js";
 import { required } from "./required.js";
 import { releaseHistoryFor, type ProductReleaseHistory } from "./release-history.js";
-import { deadlineForVersion, isComponentRule, lifecycleEventPrecedence, validateRegistryV2 } from "./registry.js";
+import {
+  deadlineForVersion,
+  isComponentRule,
+  isSourceUsageRule,
+  lifecycleEventPrecedence,
+  validateRegistryV2,
+} from "./registry.js";
 import type { LifecycleEvent, RegistryV2Rule } from "./registry.js";
 import { compileRulesVers, getCompiledVers } from "./vers/compile.js";
 import { versContains } from "./vers.js";
@@ -75,7 +81,8 @@ function loadLookupData(): Promise<LookupData> {
       compileRulesVers(parsedRules);
       rules.push(...parsedRules);
     }
-    const products = productsFromRules(rules);
+    // A rule that describes source usage says nothing about the package, so it names no product on its own.
+    const products = productsFromRules(rules.filter((rule) => !isSourceUsageRule(rule)));
     return {
       rules,
       rulesByIdentity: buildPurlIndex(rules),

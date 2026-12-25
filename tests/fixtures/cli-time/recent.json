@@ -2,7 +2,7 @@
   "asOf": "2026-04-01",
   "within": "90d",
   "since": "2026-01-01",
-  "count": 57,
+  "count": 58,
   "items": [
     {
       "ruleId": "container.alpine.eol-3.20-and-older",
@@ -1269,6 +1269,28 @@
         }
       ],
       "reviewedAt": "2026-12-06"
+    },
+    {
+      "ruleId": "python.symbol.pandas.3.0.removed",
+      "purl": "pkg:pypi/pandas",
+      "ecosystem": "python",
+      "event": "removed",
+      "title": "pandas 3.0 removes deprecated APIs",
+      "severity": "high",
+      "deadline": "2026-01-21",
+      "daysAgo": 70,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "What's new in pandas 3.0.0",
+          "url": "https://raw.githubusercontent.com/pandas-dev/pandas/366ccdfcd8ed1e5543bfb6d4ee0c9bc519898670/doc/source/whatsnew/v3.0.0.rst",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/pandas-dev/pandas/366ccdfcd8ed1e5543bfb6d4ee0c9bc519898670/doc/source/whatsnew/v3.0.0.rst",
+          "archivedAt": "2026-01-21"
+        }
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "ruleId": "kubernetes.managed.google-gke.1.31.0.standard",

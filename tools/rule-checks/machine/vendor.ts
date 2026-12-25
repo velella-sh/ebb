@@ -1,4 +1,5 @@
 import { extensionClaim } from "../../importers/browser-extensions.js";
+import { libraryApiClaim } from "../../importers/library-api-removals.js";
 import { webApiClaim } from "../../importers/web-api-removals.js";
 import { monthEnd } from "../../importers/managed-calendars.js";
 import { parsePurl } from "../../../src/purl.js";
@@ -473,7 +474,7 @@ export function documentedVendorSuccessor(
   captures: ReadonlyMap<string, Capture>,
 ) {
   if (rule.purl === cpython && purl === cpython && range) return supportedPythonLine(rule, range, today, captures);
-  if (webApiClaim(rule, captures))
+  if (webApiClaim(rule, captures) || libraryApiClaim(rule, captures))
     return rule.replacements?.some((target) => target.purl === purl && target.vers === range) ?? false;
   if (extensionClaim(rule, captures))
     return rule.replacements?.some((target) => target.purl === purl && target.vers === range) ?? false;
@@ -709,6 +710,7 @@ export function vendorClaim(
   const typed =
     extensionClaim(rule, captures) ??
     webApiClaim(rule, captures) ??
+    libraryApiClaim(rule, captures) ??
     kubernetesApiClaim(rule, captures) ??
     kubernetesFeatureGateClaim(rule, captures) ??
     angularSupportClaim(rule, captures) ??
