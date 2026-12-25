@@ -2,7 +2,7 @@
   "asOf": "2026-04-01",
   "within": "90d",
   "since": "2026-01-01",
-  "count": 56,
+  "count": 57,
   "items": [
     {
       "ruleId": "container.alpine.eol-3.20-and-older",
@@ -1217,6 +1217,29 @@
         }
       ],
       "reviewedAt": "2026-12-20"
+    },
+    {
+      "ruleId": "php.framework.symfony.symfony.symfony.7.3.support",
+      "purl": "pkg:composer/symfony/symfony",
+      "ecosystem": "php",
+      "event": "end-of-support",
+      "title": "symfony/symfony 7.3 upstream security support ended",
+      "severity": "high",
+      "deadline": "2026-01-31",
+      "daysAgo": 60,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Symfony 7.3 release status JSON",
+          "url": "https://symfony.com/releases/7.3.json",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/708baf657c383d7d01477461900f5e906db0e965/importer-evidence/vendor-feeds/2026-12-25/ba7f4b8075ab64cff86f17f8013e738b1269a4e9f31ce92215f36f0f71e3df3d-a1e0e83947de4908837ae0f08f2fc44bf00e5176a21b46bd38fada9e99fcedd6",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "reviewedAt": "2026-12-25",
+      "datePrecision": "month"
     },
     {
       "ruleId": "scala.runtime.eos-3.7",

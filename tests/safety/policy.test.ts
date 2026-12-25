@@ -177,6 +177,22 @@ test("a verified past-dated vendor addition needs an explicit verdict case", () 
   assert.equal(compare([updated]), true);
 });
 
+test("a verified end of life with a passed vendor date needs an explicit verdict case", () => {
+  const php = JSON.parse(readFileSync("registry/php.json", "utf8")) as { rules: RegistryV2Rule[] };
+  const rule = php.rules.find(({ id }) => id === "php.drupal.end-of-life-10");
+  assert.ok(rule);
+  const query = { purl: rule.purl, version: "10.6.0", rules: [] };
+  const updated = { ...query, rules: [rule.id] };
+  const compare = (candidate: RegistryV2Rule, recorded = [updated], date = "2026-12-25") =>
+    compareCanary([], [candidate], [query], [], date, new Set(), recorded).passed;
+  assert.equal(compare(rule), true);
+  assert.equal(compare(rule, []), false);
+  assert.equal(compare(rule, [updated], "2026-12-10"), false);
+  const { deadline: _, ...undated } = rule;
+  assert.equal(compare(undated as RegistryV2Rule), false);
+  assert.equal(compare({ ...rule, provenance: { ...rule.provenance, reviewer: "unreviewed" } }), false);
+});
+
 test("a new Cloud SQL deprecation requires a matching future vendor date and preserves earlier findings", async () => {
   const db = JSON.parse(readFileSync("registry/database.json", "utf8")) as { rules: RegistryV2Rule[] };
   const rule = db.rules.find((r) => r.id === "database.managed.google-cloud-sql-postgresql.13.0.0.deprecated")!;

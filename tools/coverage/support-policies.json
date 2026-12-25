@@ -1,0 +1,1293 @@
+{
+  "schemaVersion": "ebb.support-policies.v1",
+  "products": {
+    "rails": {
+      "purl": "pkg:gem/rails",
+      "officialPolicy": true,
+      "accessedAt": "2026-12-25",
+      "sources": [
+        "https://rubyonrails.org/maintenance",
+        "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
+        "https://github.com/rails/rails/blob/v7.1.0/guides/source/maintenance_policy.md"
+      ],
+      "lines": {
+        "0.5": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "0.6": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "0.7": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "0.8": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "0.9": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "0.10": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "0.11": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "0.12": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "0.13": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "0.14": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "1.0": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "1.1": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "1.2": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "2.0": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "2.1": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "2.2": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "2.3": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "3.0": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "3.1": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "3.2": {
+          "status": "ended",
+          "end": null
+        },
+        "4.0": {
+          "status": "ended",
+          "end": null
+        },
+        "4.1": {
+          "status": "ended",
+          "end": null
+        },
+        "4.2": {
+          "status": "ended",
+          "end": null
+        },
+        "5.0": {
+          "status": "ended",
+          "end": null
+        },
+        "5.1": {
+          "status": "ended",
+          "end": null
+        },
+        "5.2": {
+          "status": "ended",
+          "end": null
+        },
+        "6.0": {
+          "status": "ended",
+          "end": null
+        },
+        "6.1": {
+          "status": "ended",
+          "end": null
+        },
+        "7.0": {
+          "status": "ended",
+          "end": null
+        },
+        "7.1": {
+          "status": "ended",
+          "end": null
+        },
+        "7.2": {
+          "status": "ended",
+          "end": "2026-08-09"
+        },
+        "8.0": {
+          "status": "supported",
+          "end": "2027-01-31"
+        },
+        "8.1": {
+          "status": "supported",
+          "end": "2027-10-10"
+        }
+      }
+    },
+    "laravel": {
+      "purl": "pkg:composer/laravel/framework",
+      "officialPolicy": true,
+      "accessedAt": "2026-12-25",
+      "sources": [
+        "https://laravel.com/docs/13.x/releases",
+        "https://github.com/laravel/docs/blob/9.x/releases.md",
+        "https://github.com/laravel/docs/blob/5.8/releases.md"
+      ],
+      "lines": {
+        "3.0": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "3.1": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "3.2": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "4.0": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "4.1": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "4.2": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.0": {
+          "status": "ended",
+          "end": "2016-02-04"
+        },
+        "5.1": {
+          "status": "ended",
+          "end": "2018-06-09"
+        },
+        "5.2": {
+          "status": "ended",
+          "end": "2016-12-21"
+        },
+        "5.3": {
+          "status": "ended",
+          "end": "2017-08-23"
+        },
+        "5.4": {
+          "status": "ended",
+          "end": "2018-01-24"
+        },
+        "5.5": {
+          "status": "ended",
+          "end": "2020-08-30"
+        },
+        "5.6": {
+          "status": "ended",
+          "end": "2019-02-07"
+        },
+        "5.7": {
+          "status": "ended",
+          "end": "2019-09-04"
+        },
+        "5.8": {
+          "status": "ended",
+          "end": "2020-02-26"
+        },
+        "6.x": {
+          "status": "ended",
+          "end": "2022-09-06"
+        },
+        "7.x": {
+          "status": "ended",
+          "end": "2021-03-03"
+        },
+        "8.x": {
+          "status": "ended",
+          "end": "2023-01-24"
+        },
+        "9.x": {
+          "status": "ended",
+          "end": "2024-02-06"
+        },
+        "10.x": {
+          "status": "ended",
+          "end": "2025-02-04"
+        },
+        "11.x": {
+          "status": "ended",
+          "end": "2026-03-12"
+        },
+        "12.x": {
+          "status": "supported",
+          "end": "2027-02-24"
+        },
+        "13.x": {
+          "status": "supported",
+          "end": "2028-03-17"
+        }
+      }
+    },
+    "symfony": {
+      "purl": "pkg:composer/symfony/symfony",
+      "officialPolicy": true,
+      "accessedAt": "2026-12-25",
+      "sources": ["https://symfony.com/releases"],
+      "lines": {
+        "1.4": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "2.0": {
+          "status": "ended",
+          "end": "2013-09"
+        },
+        "2.1": {
+          "status": "ended",
+          "end": "2013-11"
+        },
+        "2.2": {
+          "status": "ended",
+          "end": "2014-05"
+        },
+        "2.3": {
+          "status": "ended",
+          "end": "2017-05"
+        },
+        "2.4": {
+          "status": "ended",
+          "end": "2015-01"
+        },
+        "2.5": {
+          "status": "ended",
+          "end": "2015-07"
+        },
+        "2.6": {
+          "status": "ended",
+          "end": "2016-01"
+        },
+        "2.7": {
+          "status": "ended",
+          "end": "2019-05"
+        },
+        "2.8": {
+          "status": "ended",
+          "end": "2019-11"
+        },
+        "3.0": {
+          "status": "ended",
+          "end": "2017-01"
+        },
+        "3.1": {
+          "status": "ended",
+          "end": "2017-07"
+        },
+        "3.2": {
+          "status": "ended",
+          "end": "2018-01"
+        },
+        "3.3": {
+          "status": "ended",
+          "end": "2018-07"
+        },
+        "3.4": {
+          "status": "ended",
+          "end": "2021-11"
+        },
+        "4.0": {
+          "status": "ended",
+          "end": "2019-01"
+        },
+        "4.1": {
+          "status": "ended",
+          "end": "2019-07"
+        },
+        "4.2": {
+          "status": "ended",
+          "end": "2020-01"
+        },
+        "4.3": {
+          "status": "ended",
+          "end": "2020-07"
+        },
+        "4.4": {
+          "status": "ended",
+          "end": "2023-11"
+        },
+        "5.0": {
+          "status": "ended",
+          "end": "2020-07"
+        },
+        "5.1": {
+          "status": "ended",
+          "end": "2021-01"
+        },
+        "5.2": {
+          "status": "ended",
+          "end": "2021-07"
+        },
+        "5.3": {
+          "status": "ended",
+          "end": "2022-01"
+        },
+        "5.4": {
+          "status": "supported",
+          "end": "2029-02"
+        },
+        "6.0": {
+          "status": "ended",
+          "end": "2023-01"
+        },
+        "6.1": {
+          "status": "ended",
+          "end": "2023-01"
+        },
+        "6.2": {
+          "status": "ended",
+          "end": "2023-07"
+        },
+        "6.3": {
+          "status": "ended",
+          "end": "2024-01"
+        },
+        "6.4": {
+          "status": "supported",
+          "end": "2027-11"
+        },
+        "7.0": {
+          "status": "ended",
+          "end": "2024-07"
+        },
+        "7.1": {
+          "status": "ended",
+          "end": "2025-01"
+        },
+        "7.2": {
+          "status": "ended",
+          "end": "2025-07"
+        },
+        "7.3": {
+          "status": "ended",
+          "end": "2026-01"
+        },
+        "7.4": {
+          "status": "supported",
+          "end": "2029-11"
+        },
+        "8.0": {
+          "status": "ended",
+          "end": "2026-07"
+        },
+        "8.1": {
+          "status": "supported",
+          "end": "2027-01"
+        },
+        "8.2": {
+          "status": "supported",
+          "end": "2027-07"
+        }
+      }
+    },
+    "drupal": {
+      "purl": "pkg:composer/drupal/core",
+      "officialPolicy": true,
+      "accessedAt": "2026-12-25",
+      "sources": ["https://www.drupal.org/about/core/policies/core-release-cycles/schedule"],
+      "lines": {
+        "1.0": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "2.0": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "3.0": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "4.0": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "4.1": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "4.2": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "4.3": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "4.4": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "4.5": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "4.6": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "4.7": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.0": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.1": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.2": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.3": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.4": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.5": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.6": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.7": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.8": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.9": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.10": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.11": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.12": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.13": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.14": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.15": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.16": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.17": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.18": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.19": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.20": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.21": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.22": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "5.23": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "6.0": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.1": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.2": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.3": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.4": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.5": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.6": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.7": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.8": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.9": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.10": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.11": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.12": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.13": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.14": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.15": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.16": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.17": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.18": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.19": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.20": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.21": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.22": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.23": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.24": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.25": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.26": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.27": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.28": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.29": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.30": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.31": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.32": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.33": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.34": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.35": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.36": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.37": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "6.38": {
+          "status": "ended",
+          "end": "2016-02-24"
+        },
+        "7.0": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.1": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.2": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.3": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.4": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.5": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.6": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.7": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.8": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.9": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.10": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.11": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.12": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.13": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.14": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.15": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.16": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.17": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.18": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.19": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.20": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.21": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.22": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.23": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.24": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.25": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.26": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.27": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.28": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.29": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.30": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.31": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.32": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.33": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.34": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.35": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.36": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.37": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.38": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.39": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.40": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.41": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.42": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.43": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.44": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.50": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.51": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.52": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.53": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.54": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.55": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.56": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.57": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.58": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.59": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.60": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.61": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.62": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.63": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.64": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.65": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.66": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.67": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.68": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.69": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.70": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.71": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.72": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.73": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.74": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.75": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.76": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.77": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.78": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.79": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.80": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.81": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.82": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.83": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.84": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.85": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.86": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.87": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.88": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.89": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.90": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.91": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.92": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.93": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.94": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.95": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.96": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.97": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.98": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.99": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.100": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.101": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.102": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "7.103": {
+          "status": "ended",
+          "end": "2025-01-05"
+        },
+        "8.0": {
+          "status": "ended",
+          "end": "2021-11-17"
+        },
+        "8.1": {
+          "status": "ended",
+          "end": "2021-11-17"
+        },
+        "8.2": {
+          "status": "ended",
+          "end": "2021-11-17"
+        },
+        "8.3": {
+          "status": "ended",
+          "end": "2021-11-17"
+        },
+        "8.4": {
+          "status": "ended",
+          "end": "2021-11-17"
+        },
+        "8.5": {
+          "status": "ended",
+          "end": "2021-11-17"
+        },
+        "8.6": {
+          "status": "ended",
+          "end": "2021-11-17"
+        },
+        "8.7": {
+          "status": "ended",
+          "end": "2021-11-17"
+        },
+        "8.8": {
+          "status": "ended",
+          "end": "2021-11-17"
+        },
+        "8.9": {
+          "status": "ended",
+          "end": "2021-11-17"
+        },
+        "9.0": {
+          "status": "ended",
+          "end": "2023-11-01"
+        },
+        "9.1": {
+          "status": "ended",
+          "end": "2023-11-01"
+        },
+        "9.2": {
+          "status": "ended",
+          "end": "2023-11-01"
+        },
+        "9.3": {
+          "status": "ended",
+          "end": "2023-11-01"
+        },
+        "9.4": {
+          "status": "ended",
+          "end": "2023-11-01"
+        },
+        "9.5": {
+          "status": "ended",
+          "end": "2023-11-01"
+        },
+        "10.0": {
+          "status": "ended",
+          "end": "2026-12-11"
+        },
+        "10.1": {
+          "status": "ended",
+          "end": "2026-12-11"
+        },
+        "10.2": {
+          "status": "ended",
+          "end": "2026-12-11"
+        },
+        "10.3": {
+          "status": "ended",
+          "end": "2026-12-11"
+        },
+        "10.4": {
+          "status": "ended",
+          "end": "2026-12-11"
+        },
+        "10.5": {
+          "status": "ended",
+          "end": "2026-12-11"
+        },
+        "10.6": {
+          "status": "ended",
+          "end": "2026-12-11"
+        },
+        "11.0": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "11.1": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "11.2": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "11.3": {
+          "status": "no-stated-end",
+          "end": null
+        },
+        "11.4": {
+          "status": "supported",
+          "end": "2027-04-21"
+        },
+        "11.5": {
+          "status": "supported",
+          "end": "2027-08-18"
+        },
+        "12.0": {
+          "status": "supported",
+          "end": "2027-08-18"
+        }
+      }
+    },
+    "phpunit": {
+      "purl": "pkg:composer/phpunit/phpunit",
+      "officialPolicy": true,
+      "accessedAt": "2026-12-25",
+      "sources": ["https://phpunit.de/supported-versions.html"],
+      "lines": {
+        "1": {
+          "status": "ended",
+          "end": "2007-05-13"
+        },
+        "2": {
+          "status": "ended",
+          "end": "2006-05-31"
+        },
+        "3": {
+          "status": "ended",
+          "end": "2014-10-17"
+        },
+        "4": {
+          "status": "ended",
+          "end": "2017-02-03"
+        },
+        "5": {
+          "status": "ended",
+          "end": "2018-02-02"
+        },
+        "6": {
+          "status": "ended",
+          "end": "2019-02-01"
+        },
+        "7": {
+          "status": "ended",
+          "end": "2020-02-07"
+        },
+        "8": {
+          "status": "supported",
+          "end": null
+        },
+        "9": {
+          "status": "supported",
+          "end": null
+        },
+        "10": {
+          "status": "supported",
+          "end": null
+        },
+        "11": {
+          "status": "supported",
+          "end": null
+        },
+        "12": {
+          "status": "supported",
+          "end": null
+        },
+        "13": {
+          "status": "supported",
+          "end": null
+        }
+      }
+    }
+  }
+}
