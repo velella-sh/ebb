@@ -93,7 +93,12 @@
           "kind": "github-repository",
           "title": "GitHub repository metadata",
           "url": "https://github.com/left-pad/left-pad",
-          "expected": "left-pad/left-pad",
+          "declared": "git+ssh://git@github.com/stevemao/left-pad.git",
+          "manifest": {
+            "name": "left-pad",
+            "url": "https://github.com/left-pad/left-pad/blob/2fca6157fcca165438e0f9495cf0e5a4e6f71349/package.json",
+            "accessedAt": "2026-12-25"
+          },
           "data": {
             "full_name": "left-pad/left-pad",
             "archived": true
@@ -290,7 +295,12 @@
           "kind": "github-repository",
           "title": "GitHub repository metadata",
           "url": "https://github.com/doctrine/cache",
-          "expected": "doctrine/cache",
+          "declared": "https://github.com/doctrine/cache.git",
+          "manifest": {
+            "name": "doctrine/cache",
+            "url": "https://github.com/doctrine/cache/blob/e0a9919443c1e918251c23b65eddd9a66fafacb3/composer.json",
+            "accessedAt": "2026-12-25"
+          },
           "data": {
             "full_name": "doctrine/cache",
             "archived": false
@@ -312,7 +322,6 @@
           "kind": "github-repository",
           "title": "GitHub repository metadata",
           "url": "https://github.com/golang/dep",
-          "expected": "golang/dep",
           "data": {
             "full_name": "golang/dep",
             "archived": true
@@ -443,7 +452,6 @@
           "kind": "github-repository",
           "title": "GitHub repository metadata",
           "url": "https://github.com/actions-rs/cargo",
-          "expected": "actions-rs/cargo",
           "data": {
             "full_name": "actions-rs/cargo",
             "archived": true

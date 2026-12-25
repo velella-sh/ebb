@@ -606,7 +606,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   main(process.argv.slice(2)).then(
     (code) => process.exit(code),
     (error: unknown) => {
-      process.stderr.write(`${(error as Error).message}\n`);
+      const { message } = error as Error;
+      process.stderr.write(`${message}\n`);
+      // The annotation is all that pipeline repair reads of a failed job.
+      if (process.env.GITHUB_ACTIONS)
+        process.stdout.write(
+          `::error::${message.replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A")}\n`,
+        );
       process.exit(1);
     },
   );

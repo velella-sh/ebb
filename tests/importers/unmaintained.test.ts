@@ -3,13 +3,22 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { registryV2Issues, type RegistryV2, validateRegistryV2 } from "../../src/registry.js";
 import { producerIssues } from "../../src/conformance/producer.js";
-import { normalizeObservations, type UnmaintainedCapture } from "../../tools/importers/unmaintained.js";
+import {
+  normalizeObservations,
+  type RepositoryLink,
+  type UnmaintainedCapture,
+  verifiedRepository,
+} from "../../tools/importers/unmaintained.js";
 
 test("ELF-COMPONENT-05: reviewed observations replay against the published registry envelopes", async () => {
   const capture: UnmaintainedCapture = JSON.parse(
     readFileSync("importer-evidence/unmaintained/2026-12-20.json", "utf8"),
   );
-  const { registries, unavailable } = normalizeObservations(capture);
+  const { registries, unavailable, unverified } = normalizeObservations(capture);
+  assert.deepEqual(
+    unverified.map(({ purl }) => purl),
+    ["pkg:npm/left-pad"],
+  );
   for (const [ecosystem, rows] of registries) {
     const registry = validateRegistryV2(readFileSync(`registry/${ecosystem}.json`, "utf8"));
     assert.deepEqual(registry.unmaintained, rows, ecosystem);
@@ -48,4 +57,12 @@ test("ELF-COMPONENT-06: an inclusive threshold uses UTC publication days and req
   assert.equal(signal.kind, "publication-inactive");
   signal.thresholdDays += 1;
   assert.ok(registryV2Issues(invalid).some((issue) => issue.includes("threshold")));
+});
+
+test("repository links: every labelled hard case resolves as expected, and uncertain ones stay unknown", () => {
+  const cases: (RepositoryLink & { kind: string; purl: string; fullName: string; expected: string | null })[] =
+    JSON.parse(readFileSync("tests/fixtures/repository-links.json", "utf8"));
+  for (const { kind, purl, fullName, expected, ...link } of cases) {
+    assert.equal(verifiedRepository(purl, fullName, link) ?? null, expected, `${kind}: ${purl}`);
+  }
 });

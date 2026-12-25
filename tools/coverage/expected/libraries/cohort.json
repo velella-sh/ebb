@@ -57,8 +57,8 @@
       }
     },
     "drupal": {
-      "reason": "not-yet-imported",
-      "note": "The core release schedule and the 10.5-and-older image rule cover earlier lines; the remaining lines are not imported for the composer package yet."
+      "reason": "no-official-policy",
+      "note": "The core release schedule states no end for these lines. See tools/coverage/support-policies.json."
     },
     "eslint": {
       "reason": "no-official-policy",
@@ -81,8 +81,8 @@
       "note": "The release list records publications without line support ends."
     },
     "laravel": {
-      "reason": "not-yet-imported",
-      "note": "Laravel publishes a release support policy; the remaining lines are not imported yet."
+      "reason": "no-official-policy",
+      "note": "Laravel published no dated support window before 5.0. See tools/coverage/support-policies.json."
     },
     "nextjs": {
       "reason": "unclear-source",
@@ -96,8 +96,8 @@
       "note": "The registry cites npm publication metadata only; no official release-line support policy is recorded."
     },
     "rails": {
-      "reason": "unclear-source",
-      "note": "The maintenance policy describes current branches; the older lines have no individual end source."
+      "reason": "no-official-policy",
+      "note": "No official statement covers the lines before 3.2. See tools/coverage/support-policies.json."
     },
     "react-native": {
       "reason": "unclear-source",

@@ -88,7 +88,6 @@ jobs:
           {"importer":"database-1","ecosystem":"database"},
           {"importer":"database-2","ecosystem":"database"},
           {"importer":"dotnet-1","ecosystem":"dotnet"},
-          {"importer":"dotnet-2","ecosystem":"dotnet"},
           {"importer":"nuget-version-history","ecosystem":"dotnet"},
           {"importer":"endoflife-date","ecosystem":"container"},
           {"importer":"actions-archived","ecosystem":"github-actions"},
@@ -119,9 +118,6 @@ jobs:
           {"importer":"npm-version-depth","ecosystem":"npm"},
           {"importer":"osv","ecosystem":"osv"},
           {"importer":"php-1","ecosystem":"php"},
-          {"importer":"php-2","ecosystem":"php"},
-          {"importer":"pypi-inactive","ecosystem":"python"},
-          {"importer":"pypi-status","ecosystem":"python"},
           {"importer":"pypi-yanked","ecosystem":"python"},
           {"importer":"python-release-cycle","ecosystem":"python"},
           {"importer":"ruby-1","ecosystem":"ruby"},
@@ -136,7 +132,7 @@ jobs:
           {"importer":"swiftpm-archived","ecosystem":"swift"},
           {"importer":"terraform-1","ecosystem":"terraform"}
           ]}') }}
-    steps:
+    steps: &draft-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
@@ -373,6 +369,25 @@ jobs:
             drafts.json
           if-no-files-found: error
 
+  # The importers that take over an hour each. A second wave, so their scans do not delay the other proposals.
+  # See metrics/importers/.
+  draft-long:
+    if: ${{ (!inputs.registry-scope || inputs.registry-scope == 'weekly') && !inputs.npm-only && !inputs.coverage-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
+    name: draft (${{ matrix.importer }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include: [
+          {"importer":"dotnet-2","ecosystem":"dotnet"},
+          {"importer":"php-2","ecosystem":"php"},
+          {"importer":"pypi-inactive","ecosystem":"python"},
+          {"importer":"pypi-status","ecosystem":"python"}]
+    steps: *draft-steps
+
   managed-parser-failures:
     needs: draft
     if: >-
@@ -436,18 +451,18 @@ jobs:
           && '{"importer":["kubernetes-gates","helm-deprecated"]}'
           || '{"importer":[
           "ci-images-1", "cle", "container-official-images", "container-tags", "cpp-1",
-          "dart-1", "database-1", "database-2", "dotnet-1", "dotnet-2", "nuget-version-history",
+          "dart-1", "database-1", "database-2", "dotnet-1", "nuget-version-history",
           "endoflife-date", "actions-archived", "github-actions-runtime", "runner-images", "go-1",
           "go-2", "java-1", "java-2", "kubernetes-1", "kubernetes-gates",
           "helm-deprecated", "managed-aws-database", "managed-aws-kubernetes", "managed-azure-database", "managed-azure-kubernetes",
           "managed-google-database", "managed-google-kubernetes", "managed-heroku-database", "nodejs-schedule", "npm-deprecated", "npm-deprecated-versions", "npm-version-depth", "osv",
-          "php-1", "php-2", "pypi-inactive", "pypi-status", "pypi-yanked", "python-release-cycle",
+          "php-1", "pypi-yanked", "python-release-cycle",
           "ruby-1", "rubygems-archived", "rust-1", "rust-2", "rustsec", "serverless-1", "serverless-2", "shell-1",
           "swift-1", "swiftpm-archived", "terraform-1",
           "distro-alpine", "debian-support-depth", "distro-debian", "distro-ubuntu", "vendor-rhel", "vendor-sles", "vendor-rds-postgres"
           ]}') }}
     uses: ./.github/workflows/_importer.yml
-    with:
+    with: &propose-with
       importer: ${{ matrix.importer }}
       observation: safety-observation-${{ matrix.importer }}
       allow-missing: true
@@ -459,10 +474,27 @@ jobs:
       candidates-only: ${{ inputs.helm-chart != '' }}
     secrets: inherit
 
+  # Runs after the first wave: proposals stay one at a time.
+  propose-long:
+    name: propose (${{ matrix.importer }})
+    needs: [draft-long, propose]
+    if: ${{ !cancelled() && needs.draft-long.result != 'skipped' }}
+    permissions:
+      contents: write
+      pull-requests: write
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        importer: [dotnet-2, php-2, pypi-inactive, pypi-status]
+    uses: ./.github/workflows/_importer.yml
+    with: *propose-with
+    secrets: inherit
+
   candidates:
-    if: ${{ (!inputs.registry-scope || inputs.registry-scope == 'weekly') && !inputs.npm-only && !inputs.k8s-helm-only && !inputs.helm-chart && github.ref != 'refs/heads/main' }}
+    if: ${{ !cancelled() && (!inputs.registry-scope || inputs.registry-scope == 'weekly') && !inputs.npm-only && !inputs.k8s-helm-only && !inputs.helm-chart && github.ref != 'refs/heads/main' }}
     name: candidates (${{ matrix.importer }})
-    needs: draft
+    needs: [draft, draft-long]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -529,9 +561,9 @@ jobs:
         run: node dist/tools/importers/candidate-issues.js drafts.json --max-open 10
 
   disagreements:
-    if: ${{ (!inputs.registry-scope || inputs.registry-scope == 'weekly') && !inputs.npm-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
+    if: ${{ !cancelled() && (!inputs.registry-scope || inputs.registry-scope == 'weekly') && !inputs.npm-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
     name: source disagreements
-    needs: draft
+    needs: [draft, draft-long]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

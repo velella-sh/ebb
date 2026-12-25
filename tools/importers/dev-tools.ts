@@ -232,15 +232,20 @@ export function devToolDrafts(url: string, body: string, asOf: string, read: (ur
         );
     }
   } else if (url === s.drupal.url) {
-    for (const [, date, line] of text.matchAll(/([A-Z][a-z]+ \d{1,2}, \d{4}) End of life for Drupal ([89])\./gu)) {
-      const day = evidenceDates(date!)[0]?.iso;
+    const ended = [...text.matchAll(/([A-Z][a-z]+ \d{1,2}, \d{4}) End[ -]of[ -]life for Drupal ([6-9])\./giu)].map(
+      ([, date, line]) => [date!, line!] as const,
+    );
+    // The major version table pairs a release date with an end-of-life date.
+    const table = /Drupal (10) [A-Z][a-z]+ \d{1,2}, \d{4} ([A-Z][a-z]+ \d{1,2}, \d{4})/u.exec(text);
+    for (const [date, line] of [...ended, ...(table ? [[table[2]!, table[1]!] as const] : [])]) {
+      const day = evidenceDates(date)[0]?.iso;
       if (day)
         add(
           "drupal",
-          line!,
+          line,
           `The Drupal core release schedule marks major ${line} end-of-life on ${day}.`,
           day,
-          range(line!, nextLine(line!), "composer"),
+          range(line, nextLine(line), "composer"),
         );
     }
   } else if (url === s.magento.url) {

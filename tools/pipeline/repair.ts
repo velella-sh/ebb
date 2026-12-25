@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import { type FixExecutors, type FixRecord, applyFix, readCatalog } from "./fixes.js";
-import { type FailedJob, type RerunClient, ghRerunClient, planRerun } from "./rerun.js";
+import { type FailedJob, type RerunClient, classify, ghRerunClient, planRerun } from "./rerun.js";
 
 const exec = promisify(execFile);
 const gh = async (args: string[]) => (await exec("gh", args, { maxBuffer: 16 * 1024 * 1024 })).stdout;
@@ -44,13 +44,14 @@ export function ghExecutors(repository: string): FixExecutors {
         await gh(["cache", "delete", String(cache.id), "--repo", repository]);
     },
     async switchOff(importer, reason) {
+      const branch = `automation/switch-off-${importer}`;
+      // From main, so one importer's switch never rides on another's branch.
+      await exec("git", ["switch", "-C", branch, "main"]);
       const file = "tools/importers/switches.json";
       const switches = JSON.parse(await readFile(file, "utf8")) as Record<string, unknown>;
       const day = new Date().toISOString().slice(0, 10);
       switches[importer] = { status: "off", reason, day, failures: 0, cleanRuns: 0 };
       await writeFile(file, `${JSON.stringify(switches, null, 2)}\n`);
-      const branch = `automation/switch-off-${importer}`;
-      await exec("git", ["switch", "-C", branch]);
       await exec("git", ["add", file]);
       await exec("git", [
         "-c",
@@ -84,9 +85,11 @@ export interface RepairResult {
   outcome: "rerun" | "fixed" | "none";
   detail: string;
   records: FixRecord[];
+  /** Fixes that could not be applied; the other importers' fixes still ran. */
+  errors: string[];
 }
 
-/** Transient failures are rerun; a known failure gets its action and then a rerun; an unknown importer failure is switched off. */
+/** Each failed importer is judged alone: transient is rerun, known gets its action and a rerun, unknown is switched off. */
 export async function repair(
   client: RerunClient,
   executors: FixExecutors,
@@ -97,24 +100,41 @@ export async function repair(
   if (plan.rerun) {
     await client.sleep(plan.delayMs);
     await client.rerunFailedJobs(run.runId);
-    return { outcome: "rerun", detail: plan.reason, records: [] };
+    return { outcome: "rerun", detail: plan.reason, records: [], errors: [] };
   }
-  if (run.attempt > 2) return { outcome: "none", detail: plan.reason, records: [] };
+  if (run.attempt > 2) return { outcome: "none", detail: plan.reason, records: [], errors: [] };
   const catalog = await readCatalog();
   const records: FixRecord[] = [];
+  const errors: string[] = [];
+  // Another importer's failure must not get a transient one switched off.
+  const retry = planRerun(
+    jobs.filter((job) => importerOf(job) && classify(job).transient),
+    run.attempt,
+  );
   for (const job of jobs) {
     const importer = importerOf(job);
-    if (!importer) continue;
-    records.push(
-      await applyFix(catalog, executors, { workflow: run.workflow, runId: run.runId, importer, message: job.message }),
-    );
+    if (!importer || classify(job).transient) continue;
+    try {
+      records.push(
+        await applyFix(catalog, executors, {
+          workflow: run.workflow,
+          runId: run.runId,
+          importer,
+          message: job.message,
+        }),
+      );
+    } catch (error) {
+      errors.push(`${importer}: ${(error as Error).message}`);
+    }
   }
-  if (records.some(({ action }) => action !== "switch-off")) await client.rerunFailedJobs(run.runId);
+  if (retry.rerun) await client.sleep(retry.delayMs);
+  if (retry.rerun || records.some(({ action }) => action !== "switch-off")) await client.rerunFailedJobs(run.runId);
+  const detail = records.map(({ importer, failure, action }) => `${importer}: ${failure} -> ${action}`);
   return {
-    outcome: records.length ? "fixed" : "none",
-    detail:
-      records.map(({ importer, failure, action }) => `${importer}: ${failure} -> ${action}`).join("; ") || plan.reason,
+    outcome: records.length ? "fixed" : retry.rerun ? "rerun" : "none",
+    detail: [...detail, ...errors].join("; ") || plan.reason,
     records,
+    errors,
   };
 }
 
@@ -134,7 +154,7 @@ export async function main(argv: string[]): Promise<number> {
     await mkdir(dir, { recursive: true });
     await writeFile(`${dir}/fix.json`, `${JSON.stringify(result.records, null, 2)}\n`);
   }
-  return 0;
+  return result.errors.length ? 1 : 0;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

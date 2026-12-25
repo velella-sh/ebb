@@ -142,4 +142,8 @@ Migration guidance for the 50 most used rules adds constraints, steps and verifi
 
 The Electron and React Native release lines add 50 lifecycle rules. The gzipped all-rules response measures 685,249 bytes, so `ebb.staticApiBudgets.allGzip` rises from 683,000 to 692,000 bytes, generated site data measures 32,451,659 bytes, so `ebb.siteDataBudget` rises from 32,400,000 to 32,700,000 bytes, the combined Worker measures 681,909 gzip bytes, so its budget rises from 664 KiB to 680 KiB, and the isolated npm data bundle measures 1,130,887 bytes, so its budget rises from 1,025,000 to 1,160,000 bytes.
 
+The Rails, Laravel, Symfony, Drupal and PHPUnit release lines add their vendor-backed entries. The gzipped all-rules response measures 689,517 bytes, so `ebb.staticApiBudgets.allGzip` rises from 692,000 to 694,000 bytes, and generated site data measures 32,765,512 bytes, so `ebb.siteDataBudget` rises from 32,700,000 to 33,000,000 bytes.
+
 The NumPy, pandas, Ansible, Wagtail and Celery release-line rollout adds its rules and their review trails. Combined with the lines above, generated site data measures 32,853,748 bytes, so `ebb.siteDataBudget` rises from 32,700,000 to 33,000,000 bytes.
+
+Merging both rollouts, the gzipped all-rules response measures 699,439 bytes, so `ebb.staticApiBudgets.allGzip` rises from 694,000 to 704,000 bytes, and generated site data measures 33,167,601 bytes, so `ebb.siteDataBudget` rises from 33,000,000 to 33,300,000 bytes.

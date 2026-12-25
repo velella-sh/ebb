@@ -638,7 +638,7 @@
           }
         ]
       },
-      "note": "The core schedule dates Drupal 8 and 9 end-of-life. The baseline Docker image verdict ends Drupal 9 on the same day and has no finding for 10.6.",
+      "note": "The core schedule dates the end of life of Drupal 6 to 10. The Docker image verdict ends Drupal 9 on the same day and has no finding for 10.6.",
       "policySources": [
         "https://www.drupal.org/about/core/policies/core-release-cycles/schedule",
         "https://www.drupal.org/about/announcements/blog/drupal-9-is-end-of-life",
@@ -658,7 +658,7 @@
         },
         {
           "version": "10.6.0",
-          "status": "ok"
+          "status": "end-of-life", "ruleId": "php.drupal.end-of-life-10", "date": "2026-12-11"
         },
         {
           "version": "9.5.11",

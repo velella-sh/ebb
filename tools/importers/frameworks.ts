@@ -61,8 +61,47 @@ const railsPriorPolicy = raw(
   "Rails maintenance policy before 7.1 development",
   "rails/rails/1b455e2e9d6937d4107e19cb32e2f98aa08886b9/guides/source/maintenance_policy.md",
 );
+const railsGuide = (tag: string) =>
+  raw(`Rails ${tag} maintenance policy`, `rails/rails/v${tag}/guides/source/maintenance_policy.md`);
+const railsAnnouncement = source(
+  "Rails end-of-support announcement",
+  "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
+);
+const railsDropped = (
+  [
+    ["3.2", "4.2.0", "5.0.0"],
+    ["4.0", "4.1.0", "4.2.0"],
+    ["4.1", "4.2.0", "5.0.0"],
+    ["4.2", "5.2.0", "6.1.0"],
+    ["5.0", "5.0.0", "5.2.0"],
+    ["5.1", "5.2.0", "6.1.0"],
+    ["5.2", "6.1.0", "7.1.0"],
+  ] as const
+).map(([line, listed, dropped]) =>
+  railsLine(line, [railsGuide(dropped), railsGuide(listed)], (body) => {
+    const before = railsSeries(body(railsGuide(listed)));
+    const after = railsSeries(body(railsGuide(dropped)));
+    return before.includes(line) && after.length > 0 && !after.includes(line);
+  }),
+);
+const railsAnnounced = [
+  railsLine("6.1", [railsAnnouncement, railsGuide("7.1.0")], (body) => {
+    const supported = /the following versions are currently supported:(.+?)For more information/u.exec(
+      pageText(body(railsAnnouncement)),
+    )?.[1];
+    return (
+      railsSeries(body(railsGuide("7.1.0"))).includes("6.1") &&
+      !!supported?.includes("7.2.x") &&
+      !supported.includes("6.1")
+    );
+  }),
+  ...["7.0", "7.1"].map((line) =>
+    railsLine(line, [railsAnnouncement], (body) =>
+      pageText(body(railsAnnouncement)).includes("Rails 7.0 and 7.1 have reached their end-of-life"),
+    ),
+  ),
+];
 const railsGems = raw("Rails 6.0.0 gem specification", "rails/rails/v6.0.0/rails.gemspec");
-const symfonyPolicy = source("Symfony 7.2 release status JSON", "https://symfony.com/releases/7.2.json");
 const electronPolicy = source("Electron release schedule", "https://releases.electronjs.org/schedule");
 // [line, the official release post that declares it unsupported]; earlier and later lines have no such statement here.
 const reactNativeEnds = [
@@ -113,6 +152,57 @@ function severeRailsSeries(input: string) {
   const section = /\nSevere Security Issues\n-+\n([\s\S]+?)\nUnsupported Release Series\n/u.exec(input)?.[1];
   return section?.match(/\*\*Currently included series:\*\* ([^\n]+)/u)?.[1]?.match(/\d+\.\d+\.Z/gu);
 }
+
+function railsSeries(input: string) {
+  const listed = [...input.matchAll(/\*\*Currently included series:\*\* ([^\n]+)/gu)].at(-1)?.[1];
+  return [...(listed ?? "").matchAll(/(\d+\.\d+)\.z/giu)].map((match) => match[1]!);
+}
+
+function railsLine(line: string, evidence: Source[], ended: (body: Bodies) => boolean): Line {
+  return { line, primary: "rails", evidence, read: (body) => (ended(body) ? { members: ["rails"] } : undefined) };
+}
+
+/** The security date is the last cell of a release table row. */
+function laravelDeadline(policy: string, line: string) {
+  if (!policy.includes("| Security Fixes Until |")) return;
+  const row = policy.split("\n").find((text) => text.startsWith(`| ${line} |`) || text.startsWith(`| ${line} (LTS) |`));
+  const [date] = evidenceDates(row?.split("|").at(-2) ?? "");
+  return date?.precision === "day" ? date.iso : undefined;
+}
+
+function laravelLine(line: string, docs: string): Line {
+  const policy = raw(`Laravel ${docs} release support table`, `laravel/docs/${docs}/releases.md`);
+  return {
+    line,
+    primary: "laravel/framework",
+    evidence: [policy],
+    read(body) {
+      const deadline = laravelDeadline(body(policy), line);
+      if (deadline) return { deadline, members: ["laravel/framework"] };
+    },
+  };
+}
+
+function symfonyLine(line: string, manifest?: Source): Line {
+  const policy = source(`Symfony ${line} release status JSON`, `https://symfony.com/releases/${line}.json`);
+  return {
+    line,
+    primary: "symfony/symfony",
+    evidence: manifest ? [policy, manifest] : [policy],
+    read(body) {
+      const release = JSON.parse(body(policy)) as { version?: string; is_eoled?: boolean; eol?: string };
+      if (release.version !== line || release.is_eoled !== true || !release.eol) return;
+      const date = /^(0[1-9]|1[0-2])\/(\d{4})$/u.exec(release.eol);
+      const members = manifest ? composerMembers(body(manifest), "symfony/symfony", "symfony/") : ([] as string[]);
+      if (!date || (manifest && !members.length)) return;
+      const month = `${date[2]}-${date[1]}`;
+      const deadline = new Date(Date.UTC(Number(date[2]), Number(date[1]), 0)).toISOString().slice(0, 10);
+      return { deadline, month, members: ["symfony/symfony", ...members] };
+    },
+  };
+}
+
+const phpunitPolicy = source("PHPUnit supported versions", "https://phpunit.de/supported-versions.html");
 
 const laravelManifest = raw("Laravel 8.83.0 Composer manifest", "laravel/framework/v8.83.0/composer.json");
 const symfonyManifest = raw("Symfony 7.2.9 Composer manifest", "symfony/symfony/v7.2.9/composer.json");
@@ -242,6 +332,8 @@ const frameworks: Framework[] = [
           if (deadline && members.length) return { deadline, members: ["laravel/framework", ...members] };
         },
       },
+      ...["5.0", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "5.8"].map((line) => laravelLine(line, "5.8")),
+      ...["6", "7", "9"].map((line) => laravelLine(line, "9.x")),
     ],
   },
   {
@@ -279,6 +371,8 @@ const frameworks: Framework[] = [
           if (members.length) return { members: ["rails", ...members] };
         },
       },
+      ...railsDropped,
+      ...railsAnnounced,
     ],
   },
   {
@@ -289,23 +383,31 @@ const frameworks: Framework[] = [
     event: "end-of-support",
     program: "upstream security support",
     lines: [
-      {
-        line: "7.2",
-        primary: "symfony/symfony",
-        evidence: [symfonyPolicy, symfonyManifest],
-        read(body) {
-          const release = JSON.parse(body(symfonyPolicy)) as { version?: string; is_eoled?: boolean; eol?: string };
-          if (release.version !== "7.2" || release.is_eoled !== true || !release.eol) return;
-          const date = /^(0[1-9]|1[0-2])\/(\d{4})$/u.exec(release.eol);
-          const members = composerMembers(body(symfonyManifest), "symfony/symfony", "symfony/");
-          if (date && members.length) {
-            const month = `${date[2]}-${date[1]}`;
-            const deadline = new Date(Date.UTC(Number(date[2]), Number(date[1]), 0)).toISOString().slice(0, 10);
-            return { deadline, month, members: ["symfony/symfony", ...members] };
-          }
-        },
-      },
+      symfonyLine("7.2", symfonyManifest),
+      ...[
+        "2.0 2.1 2.2 2.3 2.4 2.5 2.6 2.7 2.8 3.0 3.1 3.2 3.3 3.4",
+        "4.0 4.1 4.2 4.3 4.4 5.0 5.1 5.2 5.3 6.0 6.1 6.2 6.3 7.0 7.1 7.3 8.0",
+      ]
+        .flatMap((lines) => lines.split(" "))
+        .map((line) => symfonyLine(line)),
     ],
+  },
+  {
+    name: "PHPUnit",
+    slug: "phpunit",
+    ecosystem: "php",
+    scheme: "composer",
+    event: "end-of-life",
+    program: "upstream support",
+    lines: ["1", "2", "3", "4", "5", "6", "7"].map((line) => ({
+      line,
+      primary: "phpunit/phpunit",
+      evidence: [phpunitPolicy],
+      read(body) {
+        const deadline = tableDay(body(phpunitPolicy), "Major Version", "End of Life", `PHPUnit ${line}`);
+        if (deadline) return { deadline, members: ["phpunit/phpunit"] };
+      },
+    })),
   },
   {
     name: "Electron",
