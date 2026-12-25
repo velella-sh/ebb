@@ -1,0 +1,1179 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-25",
+  "commit": "04215f83503ef27852015d571b9810b2fe907610",
+  "products": [
+    {
+      "purl": "pkg:pypi/numpy",
+      "product": "numpy",
+      "policy": {
+        "status": "no-official-policy",
+        "url": "https://numpy.org/neps/nep-0029-deprecation_policy.html",
+        "accessedAt": "2026-12-25"
+      },
+      "note": "NEP 29 and SPEC 0 tell downstream projects which versions to support; NumPy publishes no end date for its own lines.",
+      "lines": [
+        {
+          "line": "1.0",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.3",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.4",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.5",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.6",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.7",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.8",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.9",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.10",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.11",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.12",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.13",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.14",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.15",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.16",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.17",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.18",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.19",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.20",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.21",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.22",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.23",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.24",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.25",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.26",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "2.0",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "2.1",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "2.2",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "2.3",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "2.4",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "2.5",
+          "end": null,
+          "status": "no-official-policy"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pandas",
+      "product": "pandas",
+      "policy": {
+        "status": "no-official-policy",
+        "url": "https://pandas.pydata.org/docs/development/policies.html",
+        "accessedAt": "2026-12-25"
+      },
+      "note": "The version policy covers deprecation only and states no end of support for any line.",
+      "lines": [
+        {
+          "line": "0.1",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.2",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.3",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.4",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.5",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.6",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.7",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.8",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.9",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.10",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.11",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.12",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.13",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.14",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.15",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.16",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.17",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.18",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.19",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.20",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.21",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.22",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.23",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.24",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "0.25",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.0",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.1",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.2",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.3",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.4",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "1.5",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "2.0",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "2.1",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "2.2",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "2.3",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "3.0",
+          "end": null,
+          "status": "no-official-policy"
+        },
+        {
+          "line": "3.1",
+          "end": null,
+          "status": "no-official-policy"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/ansible",
+      "product": "ansible",
+      "policy": {
+        "status": "official",
+        "url": "https://docs.ansible.com/projects/ansible/latest/reference_appendices/release_and_maintenance.html",
+        "accessedAt": "2026-12-25"
+      },
+      "lines": [
+        {
+          "line": "1.0",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "1.1",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "1.2",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "1.3",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "1.4",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "1.5",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "1.6",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "1.7",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "1.8",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "1.9",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "2.0",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "2.1",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "2.2",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "2.3",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "2.4",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "2.5",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "2.6",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "2.7",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "2.8",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "2.9",
+          "end": "2022-05-23",
+          "status": "ended",
+          "ruleId": "python.package.ansible-2.9.eol"
+        },
+        {
+          "line": "2.10",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.ansible-2.10.eol"
+        },
+        {
+          "line": "3",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.ansible-3.eol"
+        },
+        {
+          "line": "4",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.ansible-4.eol"
+        },
+        {
+          "line": "5",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.ansible-5.eol"
+        },
+        {
+          "line": "6",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.ansible-6.eol"
+        },
+        {
+          "line": "7",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.ansible-7.eol"
+        },
+        {
+          "line": "8",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.ansible-8.eol"
+        },
+        {
+          "line": "9",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.ansible-9.eol"
+        },
+        {
+          "line": "10",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.ansible-10.eol"
+        },
+        {
+          "line": "11",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.ansible-11.eol"
+        },
+        {
+          "line": "12",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.ansible-12.eol"
+        },
+        {
+          "line": "13",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.ansible-13.eol"
+        },
+        {
+          "line": "14",
+          "end": "2026-12",
+          "status": "ending"
+        },
+        {
+          "line": "15",
+          "end": null,
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/ansible-base",
+      "product": "ansible-base",
+      "policy": {
+        "status": "official",
+        "url": "https://docs.ansible.com/projects/ansible/latest/reference_appendices/release_and_maintenance.html",
+        "accessedAt": "2026-12-25"
+      },
+      "lines": [
+        {
+          "line": "2.10",
+          "end": "2022-05-23",
+          "status": "ended",
+          "ruleId": "python.package.ansible-base-2.10.eol"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/ansible-core",
+      "product": "ansible-core",
+      "policy": {
+        "status": "official",
+        "url": "https://docs.ansible.com/projects/ansible/latest/reference_appendices/release_and_maintenance.html",
+        "accessedAt": "2026-12-25"
+      },
+      "lines": [
+        {
+          "line": "2.11",
+          "end": "2022-11-07",
+          "status": "ended",
+          "ruleId": "python.package.ansible-core-2.11.eol"
+        },
+        {
+          "line": "2.12",
+          "end": "2023-05-22",
+          "status": "ended",
+          "ruleId": "python.package.ansible-core-2.12.eol"
+        },
+        {
+          "line": "2.13",
+          "end": "2023-11-06",
+          "status": "ended",
+          "ruleId": "python.package.ansible-core-2.13.eol"
+        },
+        {
+          "line": "2.14",
+          "end": "2024-05-20",
+          "status": "ended",
+          "ruleId": "python.package.ansible-core-2.14.eol"
+        },
+        {
+          "line": "2.15",
+          "end": "2024-11",
+          "status": "ended",
+          "ruleId": "python.package.ansible-core-2.15.eol"
+        },
+        {
+          "line": "2.16",
+          "end": "2025-07",
+          "status": "ended",
+          "ruleId": "python.package.ansible-core-2.16.eol"
+        },
+        {
+          "line": "2.17",
+          "end": "2025-11",
+          "status": "ended",
+          "ruleId": "python.package.ansible-core-2.17.eol"
+        },
+        {
+          "line": "2.18",
+          "end": "2026-05",
+          "status": "ended",
+          "ruleId": "python.package.ansible-core-2.18.eol"
+        },
+        {
+          "line": "2.19",
+          "end": "2026-11",
+          "status": "ended",
+          "ruleId": "python.package.ansible-core-2.19.eol"
+        },
+        {
+          "line": "2.20",
+          "end": "2027-05",
+          "status": "supported"
+        },
+        {
+          "line": "2.21",
+          "end": "2027-11",
+          "status": "supported"
+        },
+        {
+          "line": "2.22",
+          "end": "2028-05",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/wagtail",
+      "product": "wagtail",
+      "policy": {
+        "status": "official",
+        "url": "https://github.com/wagtail/wagtail/wiki/Release-schedule",
+        "accessedAt": "2026-12-25"
+      },
+      "lines": [
+        {
+          "line": "0.1",
+          "end": "2014-03",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-0.1.end-of-support"
+        },
+        {
+          "line": "0.2",
+          "end": "2014-05",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-0.2.end-of-support"
+        },
+        {
+          "line": "0.3",
+          "end": "2014-07",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-0.3.end-of-support"
+        },
+        {
+          "line": "0.4",
+          "end": "2014-08",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-0.4.end-of-support"
+        },
+        {
+          "line": "0.5",
+          "end": "2014-09",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-0.5.end-of-support"
+        },
+        {
+          "line": "0.6",
+          "end": "2014-10",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-0.6.end-of-support"
+        },
+        {
+          "line": "0.7",
+          "end": "2014-11",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-0.7.end-of-support"
+        },
+        {
+          "line": "0.8",
+          "end": "2016-03",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-0.8.end-of-support"
+        },
+        {
+          "line": "1.0",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "1.1",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "1.2",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "1.3",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "1.4",
+          "end": "2016-12",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-1.4.end-of-support"
+        },
+        {
+          "line": "1.5",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "1.6",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "1.7",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "1.8",
+          "end": "2017-08",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-1.8.end-of-support"
+        },
+        {
+          "line": "1.9",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "1.10",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "1.11",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "1.12",
+          "end": "2018-11",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-1.12.end-of-support"
+        },
+        {
+          "line": "1.13",
+          "end": "2019-04",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-1.13.end-of-support"
+        },
+        {
+          "line": "2.0",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "2.1",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "2.2",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "2.3",
+          "end": "2020-02-01",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-2.3.end-of-support"
+        },
+        {
+          "line": "2.4",
+          "end": "2019-08-01",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-2.4.end-of-support"
+        },
+        {
+          "line": "2.5",
+          "end": "2019-11-06",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-2.5.end-of-support"
+        },
+        {
+          "line": "2.6",
+          "end": "2020-02-03",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-2.6.end-of-support"
+        },
+        {
+          "line": "2.7",
+          "end": "2021-02-03",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-2.7.end-of-support"
+        },
+        {
+          "line": "2.8",
+          "end": "2020-08-11",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-2.8.end-of-support"
+        },
+        {
+          "line": "2.9",
+          "end": "2020-11-02",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-2.9.end-of-support"
+        },
+        {
+          "line": "2.10",
+          "end": "2021-02-02",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-2.10.end-of-support"
+        },
+        {
+          "line": "2.11",
+          "end": "2022-02-01",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-2.11.end-of-support"
+        },
+        {
+          "line": "2.12",
+          "end": "2021-08-01",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-2.12.end-of-support"
+        },
+        {
+          "line": "2.13",
+          "end": "2021-11-04",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-2.13.end-of-support"
+        },
+        {
+          "line": "2.14",
+          "end": "2022-02-07",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-2.14.end-of-support"
+        },
+        {
+          "line": "2.15",
+          "end": "2023-02-01",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-2.15.end-of-support"
+        },
+        {
+          "line": "2.16",
+          "end": "2022-08-01",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-2.16.end-of-support"
+        },
+        {
+          "line": "3.0",
+          "end": "2022-11-01",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-3.0.end-of-support"
+        },
+        {
+          "line": "4.0",
+          "end": "2023-02-01",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-4.0.end-of-support"
+        },
+        {
+          "line": "4.1",
+          "end": "2024-02-01",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-4.1.end-of-support"
+        },
+        {
+          "line": "4.2",
+          "end": "2023-08-01",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-4.2.end-of-support"
+        },
+        {
+          "line": "5.0",
+          "end": "2023-11-01",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-5.0.end-of-support"
+        },
+        {
+          "line": "5.1",
+          "end": "2024-02-01",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-5.1.end-of-support"
+        },
+        {
+          "line": "5.2",
+          "end": "2025-05-06",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-5.2.end-of-support"
+        },
+        {
+          "line": "6.0",
+          "end": "2024-08-01",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-6.0.end-of-support"
+        },
+        {
+          "line": "6.1",
+          "end": "2024-11-01",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-6.1.end-of-support"
+        },
+        {
+          "line": "6.2",
+          "end": "2025-02-03",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-6.2.end-of-support"
+        },
+        {
+          "line": "6.3",
+          "end": "2026-05-01",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-6.3.end-of-support"
+        },
+        {
+          "line": "6.4",
+          "end": "2025-08-04",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-6.4.end-of-support"
+        },
+        {
+          "line": "7.0",
+          "end": "2026-11-02",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-7.0.end-of-support"
+        },
+        {
+          "line": "7.1",
+          "end": "2026-02-02",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-7.1.end-of-support"
+        },
+        {
+          "line": "7.2",
+          "end": "2026-05-04",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-7.2.end-of-support"
+        },
+        {
+          "line": "7.3",
+          "end": "2026-08-25",
+          "status": "ended",
+          "ruleId": "python.package.wagtail-7.3.end-of-support"
+        },
+        {
+          "line": "7.4",
+          "end": "2027-11-02",
+          "status": "supported"
+        },
+        {
+          "line": "8.0",
+          "end": "2027-02-02",
+          "status": "supported"
+        },
+        {
+          "line": "8.1",
+          "end": "2027-05-04",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/celery",
+      "product": "celery",
+      "policy": {
+        "status": "official",
+        "url": "https://raw.githubusercontent.com/celery/celery/3639a8ca3879c557f65c63dc8a1498b5b56ea5a5/SECURITY.md",
+        "accessedAt": "2026-12-25"
+      },
+      "lines": [
+        {
+          "line": "0.1",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-4-and-older.end-of-support"
+        },
+        {
+          "line": "0.2",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-4-and-older.end-of-support"
+        },
+        {
+          "line": "0.3",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-4-and-older.end-of-support"
+        },
+        {
+          "line": "0.4",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-4-and-older.end-of-support"
+        },
+        {
+          "line": "0.6",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-4-and-older.end-of-support"
+        },
+        {
+          "line": "0.8",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-4-and-older.end-of-support"
+        },
+        {
+          "line": "1.0",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-4-and-older.end-of-support"
+        },
+        {
+          "line": "2.0",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-4-and-older.end-of-support"
+        },
+        {
+          "line": "2.1",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-4-and-older.end-of-support"
+        },
+        {
+          "line": "2.2",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-4-and-older.end-of-support"
+        },
+        {
+          "line": "2.3",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-4-and-older.end-of-support"
+        },
+        {
+          "line": "2.4",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-4-and-older.end-of-support"
+        },
+        {
+          "line": "2.5",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-4-and-older.end-of-support"
+        },
+        {
+          "line": "3.0",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-4-and-older.end-of-support"
+        },
+        {
+          "line": "3.1",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-4-and-older.end-of-support"
+        },
+        {
+          "line": "4.0",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-4-and-older.end-of-support"
+        },
+        {
+          "line": "4.1",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-4-and-older.end-of-support"
+        },
+        {
+          "line": "4.2",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-4-and-older.end-of-support"
+        },
+        {
+          "line": "4.3",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-4-and-older.end-of-support"
+        },
+        {
+          "line": "4.4",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-4-and-older.end-of-support"
+        },
+        {
+          "line": "5.0",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "5.1",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-5.1.end-of-support"
+        },
+        {
+          "line": "5.2",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-5.2.end-of-support"
+        },
+        {
+          "line": "5.3",
+          "end": null,
+          "status": "ended",
+          "ruleId": "python.package.celery-5.3.end-of-support"
+        },
+        {
+          "line": "5.4",
+          "end": null,
+          "status": "supported"
+        },
+        {
+          "line": "5.5",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "5.6",
+          "end": null,
+          "status": "unclear-source"
+        },
+        {
+          "line": "5.7",
+          "end": null,
+          "status": "unclear-source"
+        }
+      ]
+    }
+  ]
+}

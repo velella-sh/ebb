@@ -886,5 +886,24 @@
       "command": "rustc --version",
       "url": "https://doc.rust-lang.org/rustc/command-line-arguments.html"
     }
+  },
+  "ansible": {
+    "majorFrom": 3,
+    "captures": [
+      {
+        "file": "pypi-ansible.json",
+        "url": "https://pypi.org/pypi/ansible/json",
+        "pattern": "\"(\\d+(?:\\.\\d+)+)\":\\s*\\[\\s*\\{"
+      }
+    ]
+  },
+  "wagtail": {
+    "captures": [
+      {
+        "file": "pypi-wagtail.json",
+        "url": "https://pypi.org/pypi/wagtail/json",
+        "pattern": "\"(\\d+(?:\\.\\d+)+)\":\\s*\\[\\s*\\{"
+      }
+    ]
   }
 }
