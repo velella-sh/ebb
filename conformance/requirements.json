@@ -283,6 +283,16 @@
           "roles": [
             "consumer"
           ]
+        },
+        {
+          "text": "A consumer that presents an observation MUST carry its kind, confidence and `observedAt` day and MUST NOT describe it as end of life.",
+          "keywords": [
+            "MUST",
+            "MUST NOT"
+          ],
+          "roles": [
+            "consumer"
+          ]
         }
       ],
       "vectors": [
@@ -324,6 +334,7 @@
         }
       ],
       "tests": [
+        "tests/conformance/maintenance-presentation.test.ts",
         "tests/packed-check-statuses.test.ts",
         "tests/site-data-signed.test.ts"
       ]
@@ -3133,6 +3144,50 @@
       "tests": []
     },
     {
+      "id": "ELF-SBOM-07",
+      "chapter": "mapping.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "An enricher MUST store each [maintenance observation](component-data.md#elf-component-05) that applies to a component unchanged.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "An observation MUST NOT write a lifecycle milestone, date, support level or rule reference.",
+          "keywords": [
+            "MUST NOT"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "cyclonedx-maintenance"
+        },
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "spdx-2-maintenance"
+        },
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "spdx-3-maintenance"
+        }
+      ],
+      "tests": [
+        "tests/conformance/maintenance-presentation.test.ts"
+      ]
+    },
+    {
       "id": "ELF-SCOPE-01",
       "chapter": "README.md",
       "roles": [
@@ -3446,8 +3501,8 @@
     }
   ],
   "totals": {
-    "ids": 65,
-    "keywords": 134,
+    "ids": 66,
+    "keywords": 138,
     "idsWithoutVectors": 0
   }
 }

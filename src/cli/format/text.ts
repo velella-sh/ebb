@@ -8,6 +8,7 @@ import type { DataStatus } from "../../data-status.js";
 import type { ReplacementDetails } from "../../replacement-core.js";
 import { canonicalRuleUrl } from "../../site-routes.js";
 import { createColors, type Colors } from "./color.js";
+import { maintenanceLines } from "./maintenance.js";
 
 export interface TextFormatOptions {
   colors?: Colors | undefined;
@@ -34,6 +35,7 @@ export function formatCheckText(
           : `${c.yellow("?")} ${purl}@${version}: no-data\n  Ebb has no lifecycle data for this component. This is not evidence of support.`
         : `${c.green("✓")} ${purl}@${version} is ok`,
     );
+    lines.push(...maintenanceLines(result.unmaintainedEvidence).map((line) => `  ${line}`));
     if (options?.dataStatus) {
       const s = options.dataStatus;
       lines.push(c.dim(`Data: ${s.source} (${s.version}), ${s.ageDays}d old (reviewed ${s.reviewedThrough})`));
@@ -50,6 +52,7 @@ export function formatCheckText(
 
   const icon = result.status === "scheduled" ? c.yellow("⚠") : c.red("✖");
   lines.push(`${icon} ${purl}@${version}: ${result.status}`);
+  lines.push(...maintenanceLines(result.unmaintainedEvidence).map((line) => `  ${line}`));
 
   if (result.extendedSupportUntil) {
     const extMatch = result.matches.find(
@@ -166,6 +169,7 @@ export function formatCheckAllText(
           lines.push(`    Source: ${matchWithSource.sources[0].url}`);
         }
       }
+      lines.push(...maintenanceLines(checkRes.unmaintainedEvidence).map((line) => `    ${line}`));
     }
   }
 

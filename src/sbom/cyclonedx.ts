@@ -14,6 +14,7 @@ import {
   previousValue,
   profilePrefix,
   records,
+  unmaintainedProfile,
 } from "./model.js";
 
 const endOfLife = "cdx:lifecycle:milestone:endOfLife";
@@ -46,7 +47,12 @@ function enrichComponent(
   ebb: SbomLifecycle | undefined,
   release: SbomRelease | undefined,
 ): void {
-  const evidence = evidenceFor(component, release, summary, ebb);
+  const { evidence, unmaintained } = evidenceFor(component, release, summary, ebb);
+  writeProperties(
+    component,
+    unmaintainedProfile,
+    unmaintained.map((item) => JSON.stringify(item)),
+  );
   const refs = records(component.externalReferences, "externalReferences");
   const profileRefs = refs.filter((ref) => ref.type === type);
   const old = profileRefs.filter((ref) => isEbbReference(ref.url, ref.comment));
@@ -110,12 +116,17 @@ function enrichComponent(
   component.externalReferences = [...retainedRefs, ...added, ...sources];
 }
 
+/** Replace every property of one Ebb-owned name, leaving the component untouched when there is nothing to do. */
+function writeProperties(component: JsonRecord, name: string, values: string[]): void {
+  const properties = records(component.properties, "properties");
+  const retained = properties.filter((property) => property.name !== name);
+  if (retained.length === properties.length && !values.length) return;
+  component.properties = [...retained, ...values.map((value) => ({ name, value }))];
+}
+
 function writePrediction(component: JsonRecord, prediction: PredictionWrite): void {
   if (prediction === undefined) return;
-  const properties = records(component.properties, "properties");
-  const retained = properties.filter((property) => property.name !== predictionProfile);
-  if (prediction) retained.push({ name: predictionProfile, value: JSON.stringify(prediction) });
-  if (retained.length !== properties.length || prediction) component.properties = retained;
+  writeProperties(component, predictionProfile, prediction ? [JSON.stringify(prediction)] : []);
 }
 
 export function enrichCycloneDx(document: JsonRecord, summary: SbomSummary, options: EnrichSbomOptions): void {

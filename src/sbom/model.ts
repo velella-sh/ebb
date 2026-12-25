@@ -3,6 +3,7 @@ import { check } from "../check.js";
 import { endOfLifeMonthFromRule, resolveCandidateRules } from "../check-core.js";
 import { resolveCpe } from "../cpe.js";
 import type { EbbInstance } from "../create.js";
+import type { UnmaintainedEvidence } from "../data-update/unmaintained.js";
 import type { ReplacementItem } from "../domain.js";
 import { PurlError, normalizePurl, parsePurl } from "../purl.js";
 import type { LifecycleEvent } from "../registry.js";
@@ -27,6 +28,7 @@ const commentPrefix = "Ebb lifecycle: ";
 const ownershipSeparator = "; Ebb fields: ";
 
 export const profilePrefix = "ebb:lifecycle:";
+export const unmaintainedProfile = `${profilePrefix}unmaintained`;
 
 export interface Evidence {
   ruleId: string;
@@ -116,11 +118,11 @@ export function evidenceFor(
   identity: SbomRelease | undefined,
   summary: SbomSummary,
   ebb: SbomLifecycle | undefined,
-): Evidence[] {
+): { evidence: Evidence[]; unmaintained: UnmaintainedEvidence[] } {
   if (identity) {
     const { canonical, release } = identity;
     try {
-      const matches = (ebb ? ebb.check(canonical, release) : check(canonical, release)).matches;
+      const { matches, unmaintainedEvidence = [] } = ebb ? ebb.check(canonical, release) : check(canonical, release);
       const rules = ebb ? ebb.rulesFor(canonical) : resolveCandidateRules(canonical);
       const raw = new Map(rules.map((rule) => [rule.id, rule]));
       const evidence = matches.flatMap((match): Evidence[] => {
@@ -152,14 +154,14 @@ export function evidenceFor(
       });
       summary.checked++;
       if (evidence.length) summary.enriched++;
-      return evidence;
+      return { evidence, unmaintained: unmaintainedEvidence };
     } catch (err) {
       if (!(err instanceof PurlError || err instanceof VersError)) throw err;
     }
   }
   const name = component.name;
   summary.notIdentified.push(typeof name === "string" ? name : "(unnamed component)");
-  return [];
+  return { evidence: [], unmaintained: [] };
 }
 
 export function isSupportDeadline(evidence: Evidence): boolean {
