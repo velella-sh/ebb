@@ -39,7 +39,8 @@ let vendorEvidence: ReturnType<typeof readGateEvidence> | undefined;
 
 async function replayVendorFeed(importer: import("../../tools/importers/types.js").Importer) {
   const { captures } = await (vendorEvidence ??= readGateEvidence(process.cwd()));
-  const recordedAt = "2026-12-20";
+  // React Native announcements were captured after the other vendor policies.
+  const recordedAt = importer.id === "framework-react-native" ? "2026-12-25" : "2026-12-20";
   const responses = importer.sources.map(({ url }) => {
     const capture = captures.find((item) => item.url === url);
     if (!capture) throw new Error(`The vendor source ${url} was not captured.`);

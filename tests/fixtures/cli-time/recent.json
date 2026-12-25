@@ -2,7 +2,7 @@
   "asOf": "2026-04-01",
   "within": "90d",
   "since": "2026-01-01",
-  "count": 54,
+  "count": 56,
   "items": [
     {
       "ruleId": "container.alpine.eol-3.20-and-older",
@@ -563,6 +563,28 @@
         }
       ],
       "reviewedAt": "2026-12-06"
+    },
+    {
+      "ruleId": "npm.framework.electron.electron.38.support",
+      "purl": "pkg:npm/electron",
+      "ecosystem": "npm",
+      "event": "end-of-life",
+      "title": "electron 38 upstream support ended",
+      "severity": "high",
+      "deadline": "2026-03-10",
+      "daysAgo": 22,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "ruleId": "ai-models.gemini-api.gemini-3-pro-preview.shutdown",
@@ -1288,6 +1310,28 @@
         }
       ],
       "reviewedAt": "2026-12-20"
+    },
+    {
+      "ruleId": "npm.framework.electron.electron.37.support",
+      "purl": "pkg:npm/electron",
+      "ecosystem": "npm",
+      "event": "end-of-life",
+      "title": "electron 37 upstream support ended",
+      "severity": "high",
+      "deadline": "2026-01-15",
+      "daysAgo": 76,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "ruleId": "ai-models.gemini-api.text-embedding-004.shutdown",
