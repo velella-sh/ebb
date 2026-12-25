@@ -1,4 +1,4 @@
-Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 53 events
+Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 54 events
 
 - 2026-04-01 (0d ago) [high] pkg:docker/library/alpine
     Rule: container.alpine.eol-3.20-and-older (end-of-life) - Alpine Linux image release lines 3.20 and older are end-of-life
@@ -126,6 +126,8 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 53 events
     Replacement: Valkey or Redis OSS 7.1 or later
 - 2026-01-31 (60d ago) [high] pkg:generic/rabbitmq
     Rule: infrastructure.server.rabbitmq.4.1 (end-of-support) - RabbitMQ 4.1 end of community support
+- 2026-01 [high] pkg:composer/symfony/symfony
+    Rule: php.framework.symfony.symfony.symfony.7.3.support (end-of-support) - symfony/symfony 7.3 upstream security support ended
 - 2026-01-22 (69d ago) [high] pkg:generic/scala
     Rule: scala.runtime.eos-3.7 (end-of-support) - Scala 3.7 no longer receives patches
     Replacement: Scala 3.3 LTS or Scala 3.9 LTS

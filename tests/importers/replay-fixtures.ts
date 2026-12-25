@@ -43,12 +43,15 @@ async function replayVendorFeed(importer: import("../../tools/importers/types.js
   const responses = importer.sources.map(({ url }) => {
     const capture = captures.find((item) => item.url === url);
     if (!capture) throw new Error(`The vendor source ${url} was not captured.`);
-    const archived = captures.find(
+    const archives = captures.filter(
       (item) =>
-        item.url.includes(`/importer-evidence/vendor-feeds/${recordedAt}/`) &&
         item.url.endsWith(`-${item.sha256}`) &&
         item.url.includes(`/${createHash("sha256").update(url).digest("hex")}-`),
     );
+    // Sources added after the recording day are archived once, under their own day.
+    const archived =
+      archives.find((item) => item.url.includes(`/importer-evidence/vendor-feeds/${recordedAt}/`)) ??
+      archives.find((item) => item.sha256 === capture.sha256);
     if (!archived) throw new Error(`The vendor source ${url} was not archived.`);
     return { url, body: archived.body, sha256: archived.sha256 };
   });

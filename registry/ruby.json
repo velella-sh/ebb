@@ -2906,6 +2906,640 @@
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-24", "tool": "ebb-gates-authority@15" }
         ]
       }
+    },
+    {
+      "id": "ruby.framework.rails.rails.3.2.support",
+      "ecosystem": "ruby",
+      "purl": "pkg:gem/rails",
+      "vers": "vers:gem/>=3.2.0|<3.3.0.a",
+      "event": "end-of-support",
+      "title": "rails 3.2 upstream security support ended",
+      "summary": "Rails 3.2 upstream security support has ended for this package.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/rails/rails/v5.0.0/guides/source/maintenance_policy.md",
+        "checkedAt": "2026-12-25"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/rails/rails/v5.0.0/guides/source/maintenance_policy.md"
+      },
+      "x-framework-family": {
+        "id": "rails",
+        "line": "3.2",
+        "primary": "pkg:gem/rails"
+      },
+      "sources": [
+        {
+          "title": "Rails 5.0.0 maintenance policy",
+          "url": "https://raw.githubusercontent.com/rails/rails/v5.0.0/guides/source/maintenance_policy.md",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/708baf657c383d7d01477461900f5e906db0e965/importer-evidence/vendor-feeds/2026-12-25/d6e1e03485405728dff329b5db4ceb542614b43443a732ed2a30dfd7fe3a80cd-1cf1b9193151863565771df71208099ebd178140a277edef2a27cb3553f88270",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "Rails 4.2.0 maintenance policy",
+          "url": "https://raw.githubusercontent.com/rails/rails/v4.2.0/guides/source/maintenance_policy.md",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/708baf657c383d7d01477461900f5e906db0e965/importer-evidence/vendor-feeds/2026-12-25/f536a941d54131246bfa7774b5ea765eda3545fdb46dae9e4c735b5ef52c401c-b500238194a81eed4ae2613a028af5f753f4656a1c5c936584c276087ac35bf1",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "framework-rails",
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ruby.framework.rails.rails.4.0.support",
+      "ecosystem": "ruby",
+      "purl": "pkg:gem/rails",
+      "vers": "vers:gem/>=4.0.0|<4.1.0.a",
+      "event": "end-of-support",
+      "title": "rails 4.0 upstream security support ended",
+      "summary": "Rails 4.0 upstream security support has ended for this package.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/rails/rails/v4.2.0/guides/source/maintenance_policy.md",
+        "checkedAt": "2026-12-25"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/rails/rails/v4.2.0/guides/source/maintenance_policy.md"
+      },
+      "x-framework-family": {
+        "id": "rails",
+        "line": "4.0",
+        "primary": "pkg:gem/rails"
+      },
+      "sources": [
+        {
+          "title": "Rails 4.2.0 maintenance policy",
+          "url": "https://raw.githubusercontent.com/rails/rails/v4.2.0/guides/source/maintenance_policy.md",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/708baf657c383d7d01477461900f5e906db0e965/importer-evidence/vendor-feeds/2026-12-25/f536a941d54131246bfa7774b5ea765eda3545fdb46dae9e4c735b5ef52c401c-b500238194a81eed4ae2613a028af5f753f4656a1c5c936584c276087ac35bf1",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "Rails 4.1.0 maintenance policy",
+          "url": "https://raw.githubusercontent.com/rails/rails/v4.1.0/guides/source/maintenance_policy.md",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/708baf657c383d7d01477461900f5e906db0e965/importer-evidence/vendor-feeds/2026-12-25/fdbc995ffe72525fcfd35a1fe04c27fd5f72caef00ed26e66255601f14e9b7fe-23c06e68a475cb63ae7b3c5c218fd157dbf400a96d16f16f45232c06491916f9",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "framework-rails",
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ruby.framework.rails.rails.4.1.support",
+      "ecosystem": "ruby",
+      "purl": "pkg:gem/rails",
+      "vers": "vers:gem/>=4.1.0|<4.2.0.a",
+      "event": "end-of-support",
+      "title": "rails 4.1 upstream security support ended",
+      "summary": "Rails 4.1 upstream security support has ended for this package.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/rails/rails/v5.0.0/guides/source/maintenance_policy.md",
+        "checkedAt": "2026-12-25"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/rails/rails/v5.0.0/guides/source/maintenance_policy.md"
+      },
+      "x-framework-family": {
+        "id": "rails",
+        "line": "4.1",
+        "primary": "pkg:gem/rails"
+      },
+      "sources": [
+        {
+          "title": "Rails 5.0.0 maintenance policy",
+          "url": "https://raw.githubusercontent.com/rails/rails/v5.0.0/guides/source/maintenance_policy.md",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/708baf657c383d7d01477461900f5e906db0e965/importer-evidence/vendor-feeds/2026-12-25/d6e1e03485405728dff329b5db4ceb542614b43443a732ed2a30dfd7fe3a80cd-1cf1b9193151863565771df71208099ebd178140a277edef2a27cb3553f88270",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "Rails 4.2.0 maintenance policy",
+          "url": "https://raw.githubusercontent.com/rails/rails/v4.2.0/guides/source/maintenance_policy.md",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/708baf657c383d7d01477461900f5e906db0e965/importer-evidence/vendor-feeds/2026-12-25/f536a941d54131246bfa7774b5ea765eda3545fdb46dae9e4c735b5ef52c401c-b500238194a81eed4ae2613a028af5f753f4656a1c5c936584c276087ac35bf1",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "framework-rails",
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ruby.framework.rails.rails.4.2.support",
+      "ecosystem": "ruby",
+      "purl": "pkg:gem/rails",
+      "vers": "vers:gem/>=4.2.0|<4.3.0.a",
+      "event": "end-of-support",
+      "title": "rails 4.2 upstream security support ended",
+      "summary": "Rails 4.2 upstream security support has ended for this package.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/rails/rails/v6.1.0/guides/source/maintenance_policy.md",
+        "checkedAt": "2026-12-25"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/rails/rails/v6.1.0/guides/source/maintenance_policy.md"
+      },
+      "x-framework-family": {
+        "id": "rails",
+        "line": "4.2",
+        "primary": "pkg:gem/rails"
+      },
+      "sources": [
+        {
+          "title": "Rails 6.1.0 maintenance policy",
+          "url": "https://raw.githubusercontent.com/rails/rails/v6.1.0/guides/source/maintenance_policy.md",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/708baf657c383d7d01477461900f5e906db0e965/importer-evidence/vendor-feeds/2026-12-25/398e4cc86e6d62d2a81f878dbf0b646cd4a69dff03b5c9a332a737a1cf76b7ad-d707499c713ca376e3fff4fd3623b4c987a1ce68c2239f9eff429dcb39871094",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "Rails 5.2.0 maintenance policy",
+          "url": "https://raw.githubusercontent.com/rails/rails/v5.2.0/guides/source/maintenance_policy.md",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/708baf657c383d7d01477461900f5e906db0e965/importer-evidence/vendor-feeds/2026-12-25/c461d307db7b1a7bbaeee9622a1e781af1b890af7fb02107186408783e124155-c54391ded0ea5f24ed161dbbc551748b84415b6c48583543d843eb583113bf2c",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "framework-rails",
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ruby.framework.rails.rails.5.0.support",
+      "ecosystem": "ruby",
+      "purl": "pkg:gem/rails",
+      "vers": "vers:gem/>=5.0.0|<5.1.0.a",
+      "event": "end-of-support",
+      "title": "rails 5.0 upstream security support ended",
+      "summary": "Rails 5.0 upstream security support has ended for this package.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/rails/rails/v5.2.0/guides/source/maintenance_policy.md",
+        "checkedAt": "2026-12-25"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/rails/rails/v5.2.0/guides/source/maintenance_policy.md"
+      },
+      "x-framework-family": {
+        "id": "rails",
+        "line": "5.0",
+        "primary": "pkg:gem/rails"
+      },
+      "sources": [
+        {
+          "title": "Rails 5.2.0 maintenance policy",
+          "url": "https://raw.githubusercontent.com/rails/rails/v5.2.0/guides/source/maintenance_policy.md",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/708baf657c383d7d01477461900f5e906db0e965/importer-evidence/vendor-feeds/2026-12-25/c461d307db7b1a7bbaeee9622a1e781af1b890af7fb02107186408783e124155-c54391ded0ea5f24ed161dbbc551748b84415b6c48583543d843eb583113bf2c",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "Rails 5.0.0 maintenance policy",
+          "url": "https://raw.githubusercontent.com/rails/rails/v5.0.0/guides/source/maintenance_policy.md",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/708baf657c383d7d01477461900f5e906db0e965/importer-evidence/vendor-feeds/2026-12-25/d6e1e03485405728dff329b5db4ceb542614b43443a732ed2a30dfd7fe3a80cd-1cf1b9193151863565771df71208099ebd178140a277edef2a27cb3553f88270",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "framework-rails",
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ruby.framework.rails.rails.5.1.support",
+      "ecosystem": "ruby",
+      "purl": "pkg:gem/rails",
+      "vers": "vers:gem/>=5.1.0|<5.2.0.a",
+      "event": "end-of-support",
+      "title": "rails 5.1 upstream security support ended",
+      "summary": "Rails 5.1 upstream security support has ended for this package.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/rails/rails/v6.1.0/guides/source/maintenance_policy.md",
+        "checkedAt": "2026-12-25"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/rails/rails/v6.1.0/guides/source/maintenance_policy.md"
+      },
+      "x-framework-family": {
+        "id": "rails",
+        "line": "5.1",
+        "primary": "pkg:gem/rails"
+      },
+      "sources": [
+        {
+          "title": "Rails 6.1.0 maintenance policy",
+          "url": "https://raw.githubusercontent.com/rails/rails/v6.1.0/guides/source/maintenance_policy.md",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/708baf657c383d7d01477461900f5e906db0e965/importer-evidence/vendor-feeds/2026-12-25/398e4cc86e6d62d2a81f878dbf0b646cd4a69dff03b5c9a332a737a1cf76b7ad-d707499c713ca376e3fff4fd3623b4c987a1ce68c2239f9eff429dcb39871094",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "Rails 5.2.0 maintenance policy",
+          "url": "https://raw.githubusercontent.com/rails/rails/v5.2.0/guides/source/maintenance_policy.md",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/708baf657c383d7d01477461900f5e906db0e965/importer-evidence/vendor-feeds/2026-12-25/c461d307db7b1a7bbaeee9622a1e781af1b890af7fb02107186408783e124155-c54391ded0ea5f24ed161dbbc551748b84415b6c48583543d843eb583113bf2c",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "framework-rails",
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ruby.framework.rails.rails.5.2.support",
+      "ecosystem": "ruby",
+      "purl": "pkg:gem/rails",
+      "vers": "vers:gem/>=5.2.0|<5.3.0.a",
+      "event": "end-of-support",
+      "title": "rails 5.2 upstream security support ended",
+      "summary": "Rails 5.2 upstream security support has ended for this package.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/rails/rails/v7.1.0/guides/source/maintenance_policy.md",
+        "checkedAt": "2026-12-25"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/rails/rails/v7.1.0/guides/source/maintenance_policy.md"
+      },
+      "x-framework-family": {
+        "id": "rails",
+        "line": "5.2",
+        "primary": "pkg:gem/rails"
+      },
+      "sources": [
+        {
+          "title": "Rails 7.1.0 maintenance policy",
+          "url": "https://raw.githubusercontent.com/rails/rails/v7.1.0/guides/source/maintenance_policy.md",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/708baf657c383d7d01477461900f5e906db0e965/importer-evidence/vendor-feeds/2026-12-25/64a98330292eab8357a64fef077167aafb104d2475b17c967824d15f30fd6e74-1255ddb45d34be803366df6cb2c8f822f79904054c26a59b541cc5889cbe3304",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "Rails 6.1.0 maintenance policy",
+          "url": "https://raw.githubusercontent.com/rails/rails/v6.1.0/guides/source/maintenance_policy.md",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/708baf657c383d7d01477461900f5e906db0e965/importer-evidence/vendor-feeds/2026-12-25/398e4cc86e6d62d2a81f878dbf0b646cd4a69dff03b5c9a332a737a1cf76b7ad-d707499c713ca376e3fff4fd3623b4c987a1ce68c2239f9eff429dcb39871094",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "framework-rails",
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ruby.framework.rails.rails.6.1.support",
+      "ecosystem": "ruby",
+      "purl": "pkg:gem/rails",
+      "vers": "vers:gem/>=6.1.0|<6.2.0.a",
+      "event": "end-of-support",
+      "title": "rails 6.1 upstream security support ended",
+      "summary": "Rails 6.1 upstream security support has ended for this package.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
+        "checkedAt": "2026-12-25"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement"
+      },
+      "x-framework-family": {
+        "id": "rails",
+        "line": "6.1",
+        "primary": "pkg:gem/rails"
+      },
+      "sources": [
+        {
+          "title": "Rails end-of-support announcement",
+          "url": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/708baf657c383d7d01477461900f5e906db0e965/importer-evidence/vendor-feeds/2026-12-25/ea81a66be146c19bead42f4a169dc9abf759e512a4794470361bb898aa10f228-b5ba6b8701f1f9caea795ca55d2b72753d2d628271a7c48432121da219d71119",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "Rails 7.1.0 maintenance policy",
+          "url": "https://raw.githubusercontent.com/rails/rails/v7.1.0/guides/source/maintenance_policy.md",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/708baf657c383d7d01477461900f5e906db0e965/importer-evidence/vendor-feeds/2026-12-25/64a98330292eab8357a64fef077167aafb104d2475b17c967824d15f30fd6e74-1255ddb45d34be803366df6cb2c8f822f79904054c26a59b541cc5889cbe3304",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "framework-rails",
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ruby.framework.rails.rails.7.0.support",
+      "ecosystem": "ruby",
+      "purl": "pkg:gem/rails",
+      "vers": "vers:gem/>=7.0.0|<7.1.0.a",
+      "event": "end-of-support",
+      "title": "rails 7.0 upstream security support ended",
+      "summary": "Rails 7.0 upstream security support has ended for this package.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
+        "checkedAt": "2026-12-25"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Rails project publishes the end-of-life dates for these gem release lines."
+      },
+      "x-framework-family": {
+        "id": "rails",
+        "line": "7.0",
+        "primary": "pkg:gem/rails"
+      },
+      "sources": [
+        {
+          "title": "Rails end-of-support announcement",
+          "url": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/708baf657c383d7d01477461900f5e906db0e965/importer-evidence/vendor-feeds/2026-12-25/ea81a66be146c19bead42f4a169dc9abf759e512a4794470361bb898aa10f228-b5ba6b8701f1f9caea795ca55d2b72753d2d628271a7c48432121da219d71119",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "framework-rails",
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ruby.framework.rails.rails.7.1.support",
+      "ecosystem": "ruby",
+      "purl": "pkg:gem/rails",
+      "vers": "vers:gem/>=7.1.0|<7.2.0.a",
+      "event": "end-of-support",
+      "title": "rails 7.1 upstream security support ended",
+      "summary": "Rails 7.1 upstream security support has ended for this package.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
+        "checkedAt": "2026-12-25"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Rails project publishes the end-of-life dates for these gem release lines."
+      },
+      "x-framework-family": {
+        "id": "rails",
+        "line": "7.1",
+        "primary": "pkg:gem/rails"
+      },
+      "sources": [
+        {
+          "title": "Rails end-of-support announcement",
+          "url": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/708baf657c383d7d01477461900f5e906db0e965/importer-evidence/vendor-feeds/2026-12-25/ea81a66be146c19bead42f4a169dc9abf759e512a4794470361bb898aa10f228-b5ba6b8701f1f9caea795ca55d2b72753d2d628271a7c48432121da219d71119",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "framework-rails",
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@53" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
     }
   ]
 }
