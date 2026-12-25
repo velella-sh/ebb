@@ -3877,6 +3877,30 @@
       "purl": "pkg:npm/react-native",
       "version": "0.87.0-beta.1",
       "rules": []
+    },
+    {
+      "purl": "pkg:npm/react-dom",
+      "version": "18.0.0",
+      "rules": [],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:npm/react-dom",
+      "version": "19.0.0",
+      "rules": ["npm.symbol.react-dom.19.removed"],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:npm/react",
+      "version": "18.0.0",
+      "rules": [],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:npm/react",
+      "version": "19.0.0",
+      "rules": ["npm.symbol.react.19.removed"],
+      "scope": "source"
     }
   ]
 }

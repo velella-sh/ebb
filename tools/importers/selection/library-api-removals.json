@@ -1,0 +1,503 @@
+{
+  "schemaVersion": "ebb.library-api-removals.selection.v1",
+  "sources": {
+    "react-changelog": {
+      "title": "React CHANGELOG",
+      "url": "https://raw.githubusercontent.com/facebook/react/599f5cd016e136d27f191af4312be13d20284397/CHANGELOG.md",
+      "date": "2026-12-24"
+    },
+    "django-3.0": {
+      "title": "Django 3.0 release notes",
+      "url": "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/3.0.txt",
+      "date": "2026-12-10"
+    },
+    "django-3.1": {
+      "title": "Django 3.1 release notes",
+      "url": "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/3.1.txt",
+      "date": "2026-12-10"
+    },
+    "django-4.0": {
+      "title": "Django 4.0 release notes",
+      "url": "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/4.0.txt",
+      "date": "2026-12-10"
+    },
+    "django-4.2": {
+      "title": "Django 4.2 release notes",
+      "url": "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/4.2.txt",
+      "date": "2026-12-10"
+    },
+    "django-5.0": {
+      "title": "Django 5.0 release notes",
+      "url": "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/5.0.txt",
+      "date": "2026-12-10"
+    },
+    "django-5.1": {
+      "title": "Django 5.1 release notes",
+      "url": "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/5.1.txt",
+      "date": "2026-12-10"
+    },
+    "django-6.0": {
+      "title": "Django 6.0 release notes",
+      "url": "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/6.0.txt",
+      "date": "2026-12-10"
+    },
+    "pandas-2.0.0": {
+      "title": "What's new in pandas 2.0.0",
+      "url": "https://raw.githubusercontent.com/pandas-dev/pandas/366ccdfcd8ed1e5543bfb6d4ee0c9bc519898670/doc/source/whatsnew/v2.0.0.rst",
+      "date": "2026-01-21"
+    },
+    "pandas-3.0.0": {
+      "title": "What's new in pandas 3.0.0",
+      "url": "https://raw.githubusercontent.com/pandas-dev/pandas/366ccdfcd8ed1e5543bfb6d4ee0c9bc519898670/doc/source/whatsnew/v3.0.0.rst",
+      "date": "2026-01-21"
+    }
+  },
+  "releases": [
+    {
+      "id": "npm.symbol.react-dom.19.removed",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/react-dom",
+      "vers": "vers:npm/>=19.0.0",
+      "title": "React DOM 19 removes render, hydrate, unmountComponentAtNode and findDOMNode",
+      "project": "React DOM",
+      "version": "19.0.0",
+      "source": "react-changelog",
+      "dateStatement": "## 19.0.0 (December 5, 2024)",
+      "symbols": [
+        {
+          "module": "react-dom",
+          "symbol": "render",
+          "shape": "call",
+          "quote": "* Removed: `ReactDOM`.`render`, `ReactDOM`.`hydrate`: These have been removed in favor of the concurrent equivalents: `ReactDOM`.`createRoot` and `ReactDOM.hydrateRoot`.",
+          "replacement": {
+            "text": "createRoot from react-dom/client",
+            "quote": "`ReactDOM`.`createRoot`"
+          }
+        },
+        {
+          "module": "react-dom",
+          "symbol": "hydrate",
+          "shape": "call",
+          "quote": "* Removed: `ReactDOM`.`render`, `ReactDOM`.`hydrate`: These have been removed in favor of the concurrent equivalents: `ReactDOM`.`createRoot` and `ReactDOM.hydrateRoot`.",
+          "replacement": {
+            "text": "hydrateRoot from react-dom/client",
+            "quote": "`ReactDOM.hydrateRoot`"
+          }
+        },
+        {
+          "module": "react-dom",
+          "symbol": "unmountComponentAtNode",
+          "shape": "call",
+          "quote": "* Removed: `unmountComponentAtNode`: Removed in favor of `root.unmount()`.",
+          "replacement": {
+            "text": "root.unmount()",
+            "quote": "`root.unmount()`"
+          }
+        },
+        {
+          "module": "react-dom",
+          "symbol": "findDOMNode",
+          "shape": "call",
+          "quote": "* Removed: `ReactDOM`.`findDOMNode`: You can replace `ReactDOM`.`findDOMNode` with DOM Refs.",
+          "replacement": {
+            "text": "DOM refs",
+            "quote": "DOM Refs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "npm.symbol.react.19.removed",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/react",
+      "vers": "vers:npm/>=19.0.0",
+      "title": "React 19 removes createFactory",
+      "project": "React",
+      "version": "19.0.0",
+      "source": "react-changelog",
+      "dateStatement": "## 19.0.0 (December 5, 2024)",
+      "symbols": [
+        {
+          "module": "react",
+          "symbol": "createFactory",
+          "shape": "call",
+          "quote": "* Removed: `React.createFactory`: Now that JSX is broadly supported, all `createFactory` usage can be migrated to JSX components.",
+          "replacement": {
+            "text": "JSX",
+            "quote": "JSX components"
+          }
+        }
+      ]
+    },
+    {
+      "id": "python.symbol.django.4.0.removed",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/django",
+      "vers": "vers:pypi/>=4.0",
+      "title": "Django 4.0 removes deprecated APIs",
+      "project": "Django",
+      "version": "4.0",
+      "source": "django-4.0",
+      "replacementSource": "django-3.0",
+      "dateStatement": "*December 7, 2021*",
+      "symbols": [
+        {
+          "module": "django.utils.encoding",
+          "symbol": "force_text",
+          "shape": "call",
+          "quote": "``django.utils.encoding.force_text()`` and ``smart_text()`` are removed.",
+          "replacement": {
+            "text": "django.utils.encoding.force_str",
+            "quote": "``force_str()``"
+          }
+        },
+        {
+          "module": "django.utils.encoding",
+          "symbol": "smart_text",
+          "shape": "call",
+          "quote": "``django.utils.encoding.force_text()`` and ``smart_text()`` are removed.",
+          "replacement": {
+            "text": "django.utils.encoding.smart_str",
+            "quote": "``smart_str()``"
+          }
+        },
+        {
+          "module": "django.utils.translation",
+          "symbol": "ugettext",
+          "shape": "call",
+          "quote": "``django.utils.translation.ugettext()``, ``ugettext_lazy()``, ``ugettext_noop()``, ``ungettext()``, and ``ungettext_lazy()`` are removed.",
+          "replacement": {
+            "text": "django.utils.translation.gettext",
+            "quote": "gettext"
+          }
+        },
+        {
+          "module": "django.utils.translation",
+          "symbol": "ugettext_lazy",
+          "shape": "call",
+          "quote": "``django.utils.translation.ugettext()``, ``ugettext_lazy()``, ``ugettext_noop()``, ``ungettext()``, and ``ungettext_lazy()`` are removed.",
+          "replacement": {
+            "text": "django.utils.translation.gettext_lazy",
+            "quote": "gettext_lazy"
+          }
+        },
+        {
+          "module": "django.utils.translation",
+          "symbol": "ugettext_noop",
+          "shape": "call",
+          "quote": "``django.utils.translation.ugettext()``, ``ugettext_lazy()``, ``ugettext_noop()``, ``ungettext()``, and ``ungettext_lazy()`` are removed.",
+          "replacement": {
+            "text": "django.utils.translation.gettext_noop",
+            "quote": "gettext_noop"
+          }
+        },
+        {
+          "module": "django.utils.translation",
+          "symbol": "ungettext",
+          "shape": "call",
+          "quote": "``django.utils.translation.ugettext()``, ``ugettext_lazy()``, ``ugettext_noop()``, ``ungettext()``, and ``ungettext_lazy()`` are removed.",
+          "replacement": {
+            "text": "django.utils.translation.ngettext",
+            "quote": "ngettext"
+          }
+        },
+        {
+          "module": "django.utils.translation",
+          "symbol": "ungettext_lazy",
+          "shape": "call",
+          "quote": "``django.utils.translation.ugettext()``, ``ugettext_lazy()``, ``ugettext_noop()``, ``ungettext()``, and ``ungettext_lazy()`` are removed.",
+          "replacement": {
+            "text": "django.utils.translation.ngettext_lazy",
+            "quote": "ngettext_lazy"
+          }
+        },
+        {
+          "module": "django.utils.http",
+          "symbol": "urlquote",
+          "shape": "call",
+          "quote": "``django.utils.http.urlquote()``, ``urlquote_plus()``, ``urlunquote()``, and ``urlunquote_plus()`` are removed.",
+          "replacement": {
+            "text": "urllib.parse.quote",
+            "quote": "urllib.parse.quote",
+            "purl": "pkg:generic/python-stdlib/urllib"
+          }
+        },
+        {
+          "module": "django.utils.http",
+          "symbol": "urlquote_plus",
+          "shape": "call",
+          "quote": "``django.utils.http.urlquote()``, ``urlquote_plus()``, ``urlunquote()``, and ``urlunquote_plus()`` are removed.",
+          "replacement": {
+            "text": "urllib.parse.quote_plus",
+            "quote": "urllib.parse.quote_plus",
+            "purl": "pkg:generic/python-stdlib/urllib"
+          }
+        },
+        {
+          "module": "django.utils.http",
+          "symbol": "urlunquote",
+          "shape": "call",
+          "quote": "``django.utils.http.urlquote()``, ``urlquote_plus()``, ``urlunquote()``, and ``urlunquote_plus()`` are removed.",
+          "replacement": {
+            "text": "urllib.parse.unquote",
+            "quote": "urllib.parse.unquote",
+            "purl": "pkg:generic/python-stdlib/urllib"
+          }
+        },
+        {
+          "module": "django.utils.http",
+          "symbol": "urlunquote_plus",
+          "shape": "call",
+          "quote": "``django.utils.http.urlquote()``, ``urlquote_plus()``, ``urlunquote()``, and ``urlunquote_plus()`` are removed.",
+          "replacement": {
+            "text": "urllib.parse.unquote_plus",
+            "quote": "urllib.parse.unquote_plus",
+            "purl": "pkg:generic/python-stdlib/urllib"
+          }
+        },
+        {
+          "module": "django.utils.text",
+          "symbol": "unescape_entities",
+          "shape": "call",
+          "quote": "``django.utils.text.unescape_entities()`` is removed.",
+          "replacement": {
+            "text": "html.unescape",
+            "quote": "html.unescape",
+            "purl": "pkg:generic/python-stdlib/html"
+          }
+        },
+        {
+          "module": "django.conf.urls",
+          "symbol": "url",
+          "shape": "call",
+          "quote": "``django.conf.urls.url()`` is removed."
+        }
+      ]
+    },
+    {
+      "id": "python.symbol.django.5.0.removed",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/django",
+      "vers": "vers:pypi/>=5.0",
+      "title": "Django 5.0 removes deprecated APIs",
+      "project": "Django",
+      "version": "5.0",
+      "source": "django-5.0",
+      "dateStatement": "*December 4, 2023*",
+      "symbols": [
+        {
+          "module": "django.utils",
+          "symbol": "baseconv",
+          "shape": "reference",
+          "quote": "The undocumented ``django.utils.baseconv`` module is removed."
+        },
+        {
+          "module": "django.utils",
+          "symbol": "datetime_safe",
+          "shape": "reference",
+          "quote": "The undocumented ``django.utils.datetime_safe`` module is removed."
+        },
+        {
+          "module": "django.utils.timezone",
+          "symbol": "utc",
+          "shape": "reference",
+          "quote": "The ``django.utils.timezone.utc`` alias to ``datetime.timezone.utc`` is removed.",
+          "replacement": {
+            "text": "datetime.timezone.utc",
+            "quote": "``datetime.timezone.utc``",
+            "purl": "pkg:generic/python-stdlib/datetime"
+          }
+        },
+        {
+          "module": "django.contrib.sessions.serializers",
+          "symbol": "PickleSerializer",
+          "shape": "reference",
+          "quote": "``django.contrib.sessions.serializers.PickleSerializer`` is removed."
+        },
+        {
+          "module": "django.contrib.gis.admin",
+          "symbol": "GeoModelAdmin",
+          "shape": "reference",
+          "quote": "The ``django.contrib.gis.admin.GeoModelAdmin`` and ``OSMGeoAdmin`` classes are removed."
+        },
+        {
+          "module": "django.contrib.gis.admin",
+          "symbol": "OSMGeoAdmin",
+          "shape": "reference",
+          "quote": "The ``django.contrib.gis.admin.GeoModelAdmin`` and ``OSMGeoAdmin`` classes are removed."
+        },
+        {
+          "module": "django.contrib.gis.admin",
+          "symbol": "OpenLayersWidget",
+          "shape": "reference",
+          "quote": "The ``django.contrib.gis.admin.OpenLayersWidget`` is removed."
+        },
+        {
+          "module": "django.contrib.auth.hashers",
+          "symbol": "CryptPasswordHasher",
+          "shape": "reference",
+          "quote": "The ``django.contrib.auth.hashers.CryptPasswordHasher`` is removed."
+        }
+      ]
+    },
+    {
+      "id": "python.symbol.django.5.1.removed",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/django",
+      "vers": "vers:pypi/>=5.1",
+      "title": "Django 5.1 removes deprecated APIs",
+      "project": "Django",
+      "version": "5.1",
+      "source": "django-5.1",
+      "dateStatement": "*August 7, 2024*",
+      "symbols": [
+        {
+          "module": "django.contrib.auth.hashers",
+          "symbol": "SHA1PasswordHasher",
+          "shape": "reference",
+          "quote": "``django.contrib.auth.hashers.SHA1PasswordHasher``, ``django.contrib.auth.hashers.UnsaltedSHA1PasswordHasher``, and ``django.contrib.auth.hashers.UnsaltedMD5PasswordHasher`` are removed."
+        },
+        {
+          "module": "django.contrib.auth.hashers",
+          "symbol": "UnsaltedSHA1PasswordHasher",
+          "shape": "reference",
+          "quote": "``django.contrib.auth.hashers.SHA1PasswordHasher``, ``django.contrib.auth.hashers.UnsaltedSHA1PasswordHasher``, and ``django.contrib.auth.hashers.UnsaltedMD5PasswordHasher`` are removed."
+        },
+        {
+          "module": "django.contrib.auth.hashers",
+          "symbol": "UnsaltedMD5PasswordHasher",
+          "shape": "reference",
+          "quote": "``django.contrib.auth.hashers.SHA1PasswordHasher``, ``django.contrib.auth.hashers.UnsaltedSHA1PasswordHasher``, and ``django.contrib.auth.hashers.UnsaltedMD5PasswordHasher`` are removed."
+        },
+        {
+          "module": "django.core.files.storage",
+          "symbol": "get_storage_class",
+          "shape": "call",
+          "quote": "The ``django.core.files.storage.get_storage_class()`` function is removed."
+        }
+      ]
+    },
+    {
+      "id": "python.symbol.django.6.0.removed",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/django",
+      "vers": "vers:pypi/>=6.0",
+      "title": "Django 6.0 removes deprecated APIs",
+      "project": "Django",
+      "version": "6.0",
+      "source": "django-6.0",
+      "replacementSource": "django-5.1",
+      "dateStatement": "*December 3, 2025*",
+      "symbols": [
+        {
+          "module": "django.forms.renderers",
+          "symbol": "DjangoDivFormRenderer",
+          "shape": "reference",
+          "quote": "The ``DjangoDivFormRenderer`` and ``Jinja2DivFormRenderer`` transitional form renderers are removed."
+        },
+        {
+          "module": "django.forms.renderers",
+          "symbol": "Jinja2DivFormRenderer",
+          "shape": "reference",
+          "quote": "The ``DjangoDivFormRenderer`` and ``Jinja2DivFormRenderer`` transitional form renderers are removed."
+        },
+        {
+          "module": "django.db.models.enums",
+          "symbol": "ChoicesMeta",
+          "shape": "reference",
+          "quote": "The ``ChoicesMeta`` alias to ``django.db.models.enums.ChoicesType`` is removed.",
+          "replacement": {
+            "text": "django.db.models.enums.ChoicesType",
+            "quote": "``django.db.models.enums.ChoicesType``"
+          }
+        },
+        {
+          "module": "django.utils.itercompat",
+          "symbol": "is_iterable",
+          "shape": "call",
+          "quote": "The undocumented ``django.utils.itercompat.is_iterable()`` function and the ``django.utils.itercompat`` module are removed.",
+          "replacement": {
+            "text": "isinstance(..., collections.abc.Iterable)",
+            "quote": "``isinstance(..., collections.abc.Iterable)``",
+            "purl": "pkg:generic/python-stdlib/collections"
+          }
+        }
+      ]
+    },
+    {
+      "id": "python.symbol.pandas.2.0.removed",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/pandas",
+      "vers": "vers:pypi/>=2.0.0",
+      "title": "pandas 2.0 removes deprecated APIs",
+      "project": "pandas",
+      "version": "2.0.0",
+      "source": "pandas-2.0.0",
+      "dateStatement": "What's new in 2.0.0 (April 3, 2023)",
+      "symbols": [
+        {
+          "module": "pandas",
+          "symbol": "Int64Index",
+          "shape": "reference",
+          "quote": "- Removed :class:`Int64Index`, :class:`UInt64Index` and :class:`Float64Index`."
+        },
+        {
+          "module": "pandas",
+          "symbol": "UInt64Index",
+          "shape": "reference",
+          "quote": "- Removed :class:`Int64Index`, :class:`UInt64Index` and :class:`Float64Index`."
+        },
+        {
+          "module": "pandas",
+          "symbol": "Float64Index",
+          "shape": "reference",
+          "quote": "- Removed :class:`Int64Index`, :class:`UInt64Index` and :class:`Float64Index`."
+        },
+        {
+          "module": "pandas.api.types",
+          "symbol": "is_categorical",
+          "shape": "call",
+          "quote": "- Removed deprecated :func:`pandas.api.types.is_categorical`; use :func:`pandas.api.types.is_categorical_dtype` instead",
+          "replacement": {
+            "text": "pandas.api.types.is_categorical_dtype",
+            "quote": ":func:`pandas.api.types.is_categorical_dtype`"
+          }
+        }
+      ]
+    },
+    {
+      "id": "python.symbol.pandas.3.0.removed",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/pandas",
+      "vers": "vers:pypi/>=3.0.0",
+      "title": "pandas 3.0 removes deprecated APIs",
+      "project": "pandas",
+      "version": "3.0.0",
+      "source": "pandas-3.0.0",
+      "dateStatement": "What's new in 3.0.0 (January 21, 2026)",
+      "symbols": [
+        {
+          "module": "pandas",
+          "symbol": "value_counts",
+          "shape": "call",
+          "quote": "- Removed ``pandas.value_counts``, use :meth:`Series.value_counts` instead",
+          "replacement": {
+            "text": "Series.value_counts",
+            "quote": ":meth:`Series.value_counts`"
+          }
+        },
+        {
+          "module": "pandas",
+          "symbol": "read_gbq",
+          "shape": "call",
+          "quote": "- Removed ``read_gbq`` and ``DataFrame.to_gbq``. Use ``pandas_gbq.read_gbq`` and ``pandas_gbq.to_gbq`` instead",
+          "replacement": {
+            "text": "pandas_gbq.read_gbq",
+            "quote": "``pandas_gbq.read_gbq``",
+            "purl": "pkg:pypi/pandas-gbq"
+          }
+        }
+      ]
+    }
+  ]
+}

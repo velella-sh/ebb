@@ -146,6 +146,8 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 62 events
 - 2026-01-22 (69d ago) [high] pkg:generic/scala
     Rule: scala.runtime.eos-3.7 (end-of-support) - Scala 3.7 no longer receives patches
     Replacement: Scala 3.3 LTS or Scala 3.9 LTS
+- 2026-01-21 (70d ago) [high] pkg:pypi/pandas
+    Rule: python.symbol.pandas.3.0.removed (removed) - pandas 3.0 removes deprecated APIs
 - 2026-01-16 (75d ago) [high] pkg:generic/google-gke
     Rule: kubernetes.managed.google-gke.1.31.0.standard (end-of-support) - Google Kubernetes Engine 1.31 reaches the end of standard support
     Replacement: Plan an upgrade to Google Kubernetes Engine 1.37.

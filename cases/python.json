@@ -1494,6 +1494,63 @@
       "rules": []
     },
     {
+      "purl": "pkg:pypi/django",
+      "version": "3.0.0",
+      "rules": [],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:pypi/django",
+      "version": "4.0",
+      "rules": ["python.symbol.django.4.0.removed"],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:pypi/django",
+      "version": "5.0",
+      "rules": ["python.symbol.django.4.0.removed", "python.symbol.django.5.0.removed"],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:pypi/django",
+      "version": "5.1",
+      "rules": [
+        "python.symbol.django.4.0.removed",
+        "python.symbol.django.5.0.removed",
+        "python.symbol.django.5.1.removed"
+      ],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:pypi/django",
+      "version": "6.0",
+      "rules": [
+        "python.symbol.django.4.0.removed",
+        "python.symbol.django.5.0.removed",
+        "python.symbol.django.5.1.removed",
+        "python.symbol.django.6.0.removed"
+      ],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:pypi/pandas",
+      "version": "1.0.0",
+      "rules": [],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:pypi/pandas",
+      "version": "2.0.0",
+      "rules": ["python.symbol.pandas.2.0.removed"],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:pypi/pandas",
+      "version": "3.0.0",
+      "rules": ["python.symbol.pandas.2.0.removed", "python.symbol.pandas.3.0.removed"],
+      "scope": "source"
+    },
+    {
       "purl": "pkg:github/python/cpython",
       "version": "3.10.99",
       "rules": [],
