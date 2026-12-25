@@ -108,7 +108,7 @@
     {
       "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
       "version": "7.0.20",
-      "rules": []
+      "rules": ["dotnet.package.microsoft-entityframeworkcore.end-of-support-7.0"]
     },
     {
       "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
@@ -412,22 +412,31 @@
     {
       "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
       "version": "2.0.3",
-      "rules": ["dotnet.package.microsoft-entityframeworkcore.62ae2bf0805b.deprecated-1-0-0"]
+      "rules": [
+        "dotnet.package.microsoft-entityframeworkcore.62ae2bf0805b.deprecated-1-0-0",
+        "dotnet.package.microsoft-entityframeworkcore.end-of-support-2.0"
+      ]
     },
     {
       "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
       "version": "2.1.0",
-      "rules": []
+      "rules": ["dotnet.package.microsoft-entityframeworkcore.end-of-support-2.1"]
     },
     {
       "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
       "version": "2.2.6",
-      "rules": ["dotnet.package.microsoft-entityframeworkcore.62ae2bf0805b.deprecated-2-2-0"]
+      "rules": [
+        "dotnet.package.microsoft-entityframeworkcore.62ae2bf0805b.deprecated-2-2-0",
+        "dotnet.package.microsoft-entityframeworkcore.end-of-support-2.2"
+      ]
     },
     {
       "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
       "version": "5.0.17",
-      "rules": ["dotnet.package.microsoft-entityframeworkcore.62ae2bf0805b.deprecated-5-0-0"]
+      "rules": [
+        "dotnet.package.microsoft-entityframeworkcore.62ae2bf0805b.deprecated-5-0-0",
+        "dotnet.package.microsoft-entityframeworkcore.end-of-support-5.0"
+      ]
     },
     {
       "purl": "pkg:nuget/Microsoft.Win32.SystemEvents",
@@ -7224,6 +7233,71 @@
       "purl": "pkg:nuget/System.Data.SqlClient",
       "version": "1.0.0-beta1",
       "rules": []
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+      "version": "0.9.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+      "version": "1.0.0",
+      "rules": [
+        "dotnet.package.microsoft-entityframeworkcore.62ae2bf0805b.deprecated-1-0-0",
+        "dotnet.package.microsoft-entityframeworkcore.end-of-support-1.0"
+      ]
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+      "version": "1.1.0",
+      "rules": [
+        "dotnet.package.microsoft-entityframeworkcore.62ae2bf0805b.deprecated-1-0-0",
+        "dotnet.package.microsoft-entityframeworkcore.end-of-support-1.1"
+      ]
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+      "version": "2.0.0",
+      "rules": [
+        "dotnet.package.microsoft-entityframeworkcore.62ae2bf0805b.deprecated-1-0-0",
+        "dotnet.package.microsoft-entityframeworkcore.end-of-support-2.0"
+      ]
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+      "version": "2.2.0",
+      "rules": [
+        "dotnet.package.microsoft-entityframeworkcore.62ae2bf0805b.deprecated-2-2-0",
+        "dotnet.package.microsoft-entityframeworkcore.end-of-support-2.2"
+      ]
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+      "version": "3.0.0",
+      "rules": ["dotnet.package.microsoft-entityframeworkcore.end-of-support-3.0"]
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+      "version": "3.1.0",
+      "rules": ["dotnet.package.microsoft-entityframeworkcore.end-of-support-3.1"]
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+      "version": "5.0.0",
+      "rules": [
+        "dotnet.package.microsoft-entityframeworkcore.62ae2bf0805b.deprecated-5-0-0",
+        "dotnet.package.microsoft-entityframeworkcore.end-of-support-5.0"
+      ]
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+      "version": "6.0.0",
+      "rules": ["dotnet.package.microsoft-entityframeworkcore.end-of-support-6.0"]
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+      "version": "7.0.0",
+      "rules": ["dotnet.package.microsoft-entityframeworkcore.end-of-support-7.0"]
     }
   ]
 }

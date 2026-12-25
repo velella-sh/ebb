@@ -377,6 +377,20 @@ function entityFrameworkSupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap
   };
 }
 
+// The EF Core table marks a finished line "Expired <date>" and uses no other end-of-support wording.
+function efCoreSupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  if (rule.purl !== "pkg:nuget/Microsoft.EntityFrameworkCore" || rule.event !== "end-of-support" || !rule.deadline)
+    return;
+  const [, major, minor, nextMajor, nextMinor] =
+    /^vers:nuget\/>=(\d+)\.(\d+)\.0\|<(\d+)\.(\d+)\.0-0$/u.exec(rule.vers) ?? [];
+  if (major === undefined || nextMajor !== major || Number(nextMinor) !== Number(minor) + 1) return;
+  const page = citedCapture(rule, "https://learn.microsoft.com/en-us/ef/core/what-is-new/", captures, true);
+  if (!page) return;
+  const row = exactTableCell(page.body, rule.id, "Release", "Supported until", `EF Core ${major}.${minor}`);
+  if (!row?.block?.includes("Supported until: Expired ") || row.dates?.length !== 1) return;
+  return { location: `${page.url}: ${row.block}`, date: row.dates[0]!.iso === rule.deadline, authoritative: true };
+}
+
 function phpSupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
   if (rule.purl !== "pkg:generic/php" || !rule.deadline) return;
   const branch = minorBranch(rule.vers);
@@ -652,6 +666,7 @@ export function vendorClaim(
     appServiceSupportClaim(rule, captures) ??
     dotnetSupportClaim(rule, captures) ??
     entityFrameworkSupportClaim(rule, captures) ??
+    efCoreSupportClaim(rule, captures) ??
     lambdaSupportClaim(rule, captures) ??
     googleFunctionsClaim(rule, captures) ??
     postgresSupportClaim(rule, captures) ??

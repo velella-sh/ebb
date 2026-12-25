@@ -4,17 +4,17 @@
   "commit": null,
   "at": "2026-12-19",
   "target": 798,
-  "baseline": 824,
+  "baseline": 834,
   "baselineCounts": {
     "existing-importer": 116,
     "machine-feed": 16,
-    "vendor-locator": 310,
+    "vendor-locator": 320,
     "no-automatable-source": 382
   },
   "counts": {
     "existing-importer": 57,
     "machine-feed": 10,
-    "vendor-locator": 308,
+    "vendor-locator": 318,
     "no-automatable-source": 381
   },
   "adopted": [
@@ -1719,6 +1719,76 @@
     },
     {
       "id": "dotnet.package.microsoft-entityframeworkcore.end-of-support-9.0",
+      "registry": "registry/dotnet.json",
+      "source": "https://learn.microsoft.com/en-us/ef/core/what-is-new/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "dotnet.package.microsoft-entityframeworkcore.end-of-support-1.0",
+      "registry": "registry/dotnet.json",
+      "source": "https://learn.microsoft.com/en-us/ef/core/what-is-new/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "dotnet.package.microsoft-entityframeworkcore.end-of-support-1.1",
+      "registry": "registry/dotnet.json",
+      "source": "https://learn.microsoft.com/en-us/ef/core/what-is-new/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "dotnet.package.microsoft-entityframeworkcore.end-of-support-2.0",
+      "registry": "registry/dotnet.json",
+      "source": "https://learn.microsoft.com/en-us/ef/core/what-is-new/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "dotnet.package.microsoft-entityframeworkcore.end-of-support-2.1",
+      "registry": "registry/dotnet.json",
+      "source": "https://learn.microsoft.com/en-us/ef/core/what-is-new/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "dotnet.package.microsoft-entityframeworkcore.end-of-support-2.2",
+      "registry": "registry/dotnet.json",
+      "source": "https://learn.microsoft.com/en-us/ef/core/what-is-new/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "dotnet.package.microsoft-entityframeworkcore.end-of-support-3.0",
+      "registry": "registry/dotnet.json",
+      "source": "https://learn.microsoft.com/en-us/ef/core/what-is-new/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "dotnet.package.microsoft-entityframeworkcore.end-of-support-3.1",
+      "registry": "registry/dotnet.json",
+      "source": "https://learn.microsoft.com/en-us/ef/core/what-is-new/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "dotnet.package.microsoft-entityframeworkcore.end-of-support-5.0",
+      "registry": "registry/dotnet.json",
+      "source": "https://learn.microsoft.com/en-us/ef/core/what-is-new/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "dotnet.package.microsoft-entityframeworkcore.end-of-support-6.0",
+      "registry": "registry/dotnet.json",
+      "source": "https://learn.microsoft.com/en-us/ef/core/what-is-new/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "dotnet.package.microsoft-entityframeworkcore.end-of-support-7.0",
       "registry": "registry/dotnet.json",
       "source": "https://learn.microsoft.com/en-us/ef/core/what-is-new/",
       "class": "vendor-locator",

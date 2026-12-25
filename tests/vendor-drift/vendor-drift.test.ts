@@ -111,11 +111,12 @@ test("each recorded official source produces one date per configured locator lin
   const recorded = new Map(captures.map(({ url, body }) => [url, body]));
   const snapshot = async (url: string) => {
     // The older table fixtures omit retired PHP and Temurin branches, month-only Cloud Run decommissions
-    // and the RDS PostgreSQL minor table.
+    // the RDS PostgreSQL minor table and ended EF Core lines.
     if (
       (url === "https://www.php.net/eol.php" ||
         url === "https://adoptium.net/support/" ||
         url === "https://cloud.google.com/functions/docs/runtime-support" ||
+        url === "https://learn.microsoft.com/en-us/ef/core/what-is-new/" ||
         url.endsWith("/postgresql-release-calendar.html")) &&
       recorded.has(url)
     )

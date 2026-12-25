@@ -27,6 +27,9 @@ test("each .NET component rule cites an authoritative source", async () => {
           "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md"
         )
           return true;
+        // The EF Core releases table is Microsoft's support policy for each line.
+        if (rule.event === "end-of-support" && source.url === "https://learn.microsoft.com/en-us/ef/core/what-is-new/")
+          return true;
         if (rule.purl.startsWith("pkg:nuget/")) {
           const id = rule.purl.slice("pkg:nuget/".length);
           const url = new URL(source.url);
