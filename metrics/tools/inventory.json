@@ -673,6 +673,15 @@
       "oneOff": false
     },
     {
+      "path": "tools/coverage/actions-ranking.ts",
+      "callers": [
+        "tests/rule-checks/actions-claim.test.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/coverage/actions.ts",
       "callers": [
         ".github/workflows/deploy-site.yml",
@@ -776,17 +785,20 @@
       "oneOff": false
     },
     {
-      "path": "tools/coverage/line-recall.ts",
-      "callers": [".github/workflows/coverage-report.yml", "tests/coverage-report/line-recall.test.ts"],
+      "path": "tools/coverage/k8s-helm-removals.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/k8s-helm-removals.test.ts"
+      ],
       "folder": "tools/coverage",
       "unused": false,
       "oneOff": false
     },
     {
-      "path": "tools/coverage/k8s-helm-removals.ts",
+      "path": "tools/coverage/line-recall.ts",
       "callers": [
-        "docs/IMPORTERS.md",
-        "tests/importers/k8s-helm-removals.test.ts"
+        ".github/workflows/coverage-report.yml",
+        "tests/coverage-report/line-recall.test.ts"
       ],
       "folder": "tools/coverage",
       "unused": false,
@@ -982,7 +994,9 @@
     },
     {
       "path": "tools/coverage/rolling-support-policies.ts",
-      "callers": ["tests/coverage-report/rolling-support-policies.test.ts"],
+      "callers": [
+        "tests/coverage-report/rolling-support-policies.test.ts"
+      ],
       "folder": "tools/coverage",
       "unused": false,
       "oneOff": false
@@ -1513,18 +1527,6 @@
         "tools/coverage/rank.ts",
         "tools/importers/disagreements.ts",
         "tools/importers/freshness.ts"
-      ],
-      "folder": "tools/importers",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/importers/repository-archived.ts",
-      "callers": [
-        "tests/importers/repository-archived.test.ts",
-        "tests/importers/replay-fixtures.ts",
-        "tools/importers/manifest.ts",
-        "tools/rule-checks/machine/claim.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -2463,6 +2465,17 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/library-api-removals.ts",
+      "callers": [
+        "tests/importers/library-api-removals.test.ts",
+        "docs/library-api-removals.md",
+        "tools/rule-checks/machine/vendor.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/managed-calendars.ts",
       "callers": [
         "tests/importers/managed-versions.test.ts",
@@ -3014,7 +3027,10 @@
     },
     {
       "path": "tools/importers/python-release-lines.ts",
-      "callers": ["tests/importers/python-release-lines.test.ts", "tools/importers/manifest.ts"],
+      "callers": [
+        "tests/importers/python-release-lines.test.ts",
+        "tools/importers/manifest.ts"
+      ],
       "folder": "tools/importers",
       "unused": false,
       "oneOff": false
@@ -3099,6 +3115,18 @@
       "callers": [
         "docs/formats/release-metadata.v1.md",
         "tests/release-metadata/release-metadata.test.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/repository-archived.ts",
+      "callers": [
+        "tests/importers/repository-archived.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/importers/manifest.ts",
+        "tools/rule-checks/machine/claim.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -3223,6 +3251,16 @@
         "tools/coverage/actions-archived.ts",
         "tools/importers/ci-images-1.ts",
         "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/runtime-api-removals.ts",
+      "callers": [
+        "tests/importers/runtime-api-removals.test.ts",
+        "tools/rule-checks/machine/vendor.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -3919,27 +3957,6 @@
       "oneOff": false
     },
     {
-      "path": "tools/importers/library-api-removals.ts",
-      "callers": [
-        "tests/importers/library-api-removals.test.ts",
-        "docs/library-api-removals.md",
-        "tools/rule-checks/machine/vendor.ts"
-      ],
-      "folder": "tools/importers",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/importers/runtime-api-removals.ts",
-      "callers": [
-        "tests/importers/runtime-api-removals.test.ts",
-        "tools/rule-checks/machine/vendor.ts"
-      ],
-      "folder": "tools/importers",
-      "unused": false,
-      "oneOff": false
-    },
-    {
       "path": "tools/importers/web-api-removals.ts",
       "callers": [
         "tests/importers/web-api-removals.test.ts",
@@ -4234,7 +4251,10 @@
     },
     {
       "path": "tools/precision/verify-manual.ts",
-      "callers": ["tests/precision/verify-manual.test.ts", "tools/precision/report.ts"],
+      "callers": [
+        "tests/precision/verify-manual.test.ts",
+        "tools/precision/report.ts"
+      ],
       "folder": "tools/precision",
       "unused": false,
       "oneOff": false
@@ -4782,6 +4802,17 @@
         "tools/rules/changed-rules.ts"
       ],
       "folder": "tools/rule-checks",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rule-checks/machine/actions.ts",
+      "callers": [
+        "tests/rule-checks/actions-claim.test.ts",
+        "tools/rule-checks/machine/run.ts",
+        "tools/rule-checks/machine/vendor.ts"
+      ],
+      "folder": "tools/rule-checks/machine",
       "unused": false,
       "oneOff": false
     },

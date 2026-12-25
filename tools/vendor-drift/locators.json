@@ -1617,6 +1617,10 @@
         {
           "ruleId": "github-actions.javascript-action.node12",
           "line": "Node12"
+        },
+        {
+          "ruleId": "github-actions.setup-php.node12",
+          "line": "Node12"
         }
       ]
     }
@@ -1680,6 +1684,18 @@
         },
         {
           "ruleId": "github-actions.codeql-action.node16",
+          "line": "Node16"
+        },
+        {
+          "ruleId": "github-actions.wrangler-action.node16",
+          "line": "Node16"
+        },
+        {
+          "ruleId": "github-actions.setup-php.node16",
+          "line": "Node16"
+        },
+        {
+          "ruleId": "github-actions.actions-gh-pages.node16",
           "line": "Node16"
         }
       ]
@@ -1850,6 +1866,50 @@
         },
         {
           "ruleId": "github-actions.bake-action.node20",
+          "line": "Node 20 is no longer available in GitHub Actions"
+        },
+        {
+          "ruleId": "github-actions.paths-filter.node20",
+          "line": "Node 20 is no longer available in GitHub Actions"
+        },
+        {
+          "ruleId": "github-actions.setup-gcloud.node20",
+          "line": "Node 20 is no longer available in GitHub Actions"
+        },
+        {
+          "ruleId": "github-actions.create-pull-request.node20",
+          "line": "Node 20 is no longer available in GitHub Actions"
+        },
+        {
+          "ruleId": "github-actions.git-auto-commit-action.node20",
+          "line": "Node 20 is no longer available in GitHub Actions"
+        },
+        {
+          "ruleId": "github-actions.wrangler-action.node20",
+          "line": "Node 20 is no longer available in GitHub Actions"
+        },
+        {
+          "ruleId": "github-actions.setup-php.node20",
+          "line": "Node 20 is no longer available in GitHub Actions"
+        },
+        {
+          "ruleId": "github-actions.actions-gh-pages.node20",
+          "line": "Node 20 is no longer available in GitHub Actions"
+        },
+        {
+          "ruleId": "github-actions.github-pages-deploy-action.node20",
+          "line": "Node 20 is no longer available in GitHub Actions"
+        },
+        {
+          "ruleId": "github-actions.ftp-deploy-action.node20",
+          "line": "Node 20 is no longer available in GitHub Actions"
+        },
+        {
+          "ruleId": "github-actions.github-profile-summary-cards.node20",
+          "line": "Node 20 is no longer available in GitHub Actions"
+        },
+        {
+          "ruleId": "github-actions.github-profile-3d-contrib.node20",
           "line": "Node 20 is no longer available in GitHub Actions"
         }
       ]

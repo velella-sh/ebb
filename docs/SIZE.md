@@ -152,3 +152,6 @@ Merging both rollouts, the gzipped all-rules response measures 699,439 bytes, so
 With the JVM and .NET cohort merged on top of the JavaScript, Python and framework cohorts, generated site data measures 33,667,351 bytes, so `ebb.siteDataBudget` rises from 33,300,000 to 34,000,000 bytes, the gzipped all-rules response measures 706,186 bytes, so `ebb.staticApiBudgets.allGzip` rises from 704,000 to 713,000 bytes, and the combined Worker measures 698,766 gzip bytes, so its budget rises from 680 KiB to 690 KiB.
 
 The 47 removed Node.js, Python and Java API rules raise the combined Worker to 708,132 gzip bytes, so its budget rises from 690 KiB to 712,000 bytes, and `ebb.staticApiBudgets.allGzip` rises from 713,000 to 720,000 bytes.
+
+The confirmed GitHub Actions rules, their evidence trails and 15 new Action rules raise the combined Worker to 715,068 gzip bytes, so its budget rises from 712,000 to 720,000 bytes.
+The same rules take the gzipped all-rules response to 727,370 bytes, so `ebb.staticApiBudgets.allGzip` rises from 720,000 to 730,000 bytes, and generated site data to 34,092,918 bytes, so `ebb.siteDataBudget` rises from 34,000,000 to 34,300,000 bytes.

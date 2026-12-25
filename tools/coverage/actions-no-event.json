@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-12-26",
+  "answers": {
+    "actions/typescript-action": "Template repository with no release tags.",
+    "appleboy/ssh-action": "Composite action, so no Node.js runtime applies.",
+    "diggerhq/digger": "Composite action, so no Node.js runtime applies.",
+    "gautamkrishnar/blog-post-workflow": "No major tag runs on a retired runtime.",
+    "google-github-actions/run-gemini-cli": "Composite action, so no Node.js runtime applies.",
+    "kucherenko/jscpd": "Composite action on the default branch.",
+    "lowlighter/metrics": "Composite action on the default branch.",
+    "mxschmitt/action-tmate": "Only v1.0.0 is an exact tag, so the runtime change between majors cannot be proven.",
+    "platane/snk": "Docker action, so no Node.js runtime applies.",
+    "pypa/cibuildwheel": "Composite action, so no Node.js runtime applies.",
+    "stepci/stepci": "Docker action, so no Node.js runtime applies.",
+    "subosito/flutter-action": "Composite action, so no Node.js runtime applies.",
+    "super-linter/super-linter": "Docker action, so no Node.js runtime applies.",
+    "tj-actions/changed-files": "Composite and Docker releases, so no Node.js runtime applies."
+  }
+}

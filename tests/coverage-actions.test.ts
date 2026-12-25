@@ -272,6 +272,8 @@ test("new node20 rules record the passed removal date as end-of-support", async 
     assert.ok(rule, id);
     assert.equal(rule.event, "end-of-support");
     assert.equal(rule.deadline, "2026-09-23");
+    // Rules that pass the evidence gates record the gate version as reviewer.
+    if (rule.provenance.reviewer.startsWith("ebb-gates@")) continue;
     // Rules reviewed for a successor or absence marker keep the new reviewer; the others stay as imported.
     const reviewed = rule.provenance.reviewer === "claude-agent";
     assert.ok(reviewed || rule.provenance.reviewer === "unreviewed", id);

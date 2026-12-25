@@ -1,0 +1,1941 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-25",
+  "commit": null,
+  "usageProxy": "repository stars",
+  "rules": {
+    "total": 135,
+    "confirmed": 84
+  },
+  "covered": [
+    {
+      "action": "actions/checkout",
+      "stars": 9096,
+      "rules": [
+        {
+          "id": "github-actions.checkout.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20261018163427/https://github.com/actions/checkout; No verified response for https://raw.githubusercontent.com/actions/checkout/08c6903cd8c0fde910a37f88322edcfb5dd907a8/action.yml; No verified response for https://raw.githubusercontent.com/actions/checkout/1e31de5234b9f8995739874a8ce0492dc87873e2/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/checkout",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "softprops/action-gh-release",
+      "stars": 5811,
+      "rules": [
+        {
+          "id": "github-actions.action-gh-release.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20260924222515/https://github.com/softprops/action-gh-release/releases/tag/v3.0.0; No verified response for https://raw.githubusercontent.com/softprops/action-gh-release/b4309332981a82ec1c5618f44dd2e27cc8bfbfda/action.yml; No verified response for https://raw.githubusercontent.com/softprops/action-gh-release/a6c7483a42ee9d5daced968f6c217562cd680f7f/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/softprops/action-gh-release",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/cache",
+      "stars": 5632,
+      "rules": [
+        {
+          "id": "github-actions.cache.node20",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20240110210537/https://github.com/actions/cache/blob/v3/action.yml; No verified response for https://web.archive.org/web/20260209010723/https://github.com/actions/cache/blob/v4/action.yml; No verified response for https://raw.githubusercontent.com/actions/cache/caa296126883cff596d87d8935842f9db880ef25/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/cache",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        },
+        {
+          "id": "github-actions.cache.service-v1-v2",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260520154203/https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/; No verified response for https://web.archive.org/web/20261110004300/https://github.blog/changelog/2024-12-05-notice-of-upcoming-releases-and-breaking-changes-for-github-actions/; No verified response for https://raw.githubusercontent.com/actions/cache/a7833574556fa59680c1b7cb190c1735db73ebf0/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/cache",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "docker/build-push-action",
+      "stars": 5454,
+      "rules": [
+        {
+          "id": "github-actions.build-push-action.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20261024002828/https://github.com/docker/build-push-action/releases/tag/v7.0.0; No verified response for https://raw.githubusercontent.com/docker/build-push-action/d08e5c354a6adb9ed34480a06d141179aa583294/action.yml; No verified response for https://raw.githubusercontent.com/docker/build-push-action/c382f710d39a5bb4e430307530a720f50c2d3318/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/docker/build-push-action",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "peaceiris/actions-gh-pages",
+      "stars": 5375,
+      "rules": [
+        {
+          "id": "github-actions.actions-gh-pages.node16",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260213155255/https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/; No verified response for https://raw.githubusercontent.com/peaceiris/actions-gh-pages/373f7f263a76c20808c831209c920827a82a2847/action.yml; No verified response for https://raw.githubusercontent.com/peaceiris/actions-gh-pages/de7ea6f8efb354206b205ef54722213d99067935/action.yml; No verified response for https://raw.githubusercontent.com/peaceiris/actions-gh-pages/4f9cc6602d3f66b9c108549d475ec49e8ef4d45e/action.yml; No verified response for https://raw.githubusercontent.com/peaceiris/actions-gh-pages/84c30a85c19949d7eee79c4ff27748b70285e453/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/peaceiris/actions-gh-pages",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        },
+        {
+          "id": "github-actions.actions-gh-pages.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://raw.githubusercontent.com/peaceiris/actions-gh-pages/4f9cc6602d3f66b9c108549d475ec49e8ef4d45e/action.yml; No verified response for https://raw.githubusercontent.com/peaceiris/actions-gh-pages/84c30a85c19949d7eee79c4ff27748b70285e453/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/peaceiris/actions-gh-pages",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "samkirkland/ftp-deploy-action",
+      "stars": 5358,
+      "rules": [
+        {
+          "id": "github-actions.ftp-deploy-action.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://raw.githubusercontent.com/samkirkland/ftp-deploy-action/fe9c9aad1198372d80a77c8dace63cbe48b69eac/action.yml; No verified response for https://raw.githubusercontent.com/samkirkland/ftp-deploy-action/3a9c65ae0fc12ac924ccef8afc26941cc43aad0b/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/samkirkland/ftp-deploy-action",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/github-script",
+      "stars": 5076,
+      "rules": [
+        {
+          "id": "github-actions.github-script.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20260305114524/https://github.com/actions/github-script/releases/tag/v8; No verified response for https://raw.githubusercontent.com/actions/github-script/ed597411d8f924073f98dfc5c65a23a2325f34cd/action.yml; No verified response for https://raw.githubusercontent.com/actions/github-script/e69ef5462fd455e02edcaf4dd7708eda96b9eda0/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/github-script",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/setup-node",
+      "stars": 5047,
+      "rules": [
+        {
+          "id": "github-actions.setup-node.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20261012080020/https://github.com/actions/setup-node; No verified response for https://raw.githubusercontent.com/actions/setup-node/a0853c24544627f65ddf259abe73b1d18a591444/action.yml; No verified response for https://raw.githubusercontent.com/actions/setup-node/8f152de45cc393bb48ce5d89d36b731f54556e65/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/setup-node",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "jamesives/github-pages-deploy-action",
+      "stars": 4608,
+      "rules": [
+        {
+          "id": "github-actions.github-pages-deploy-action.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://raw.githubusercontent.com/jamesives/github-pages-deploy-action/9d877eea73427180ae43cf98e8914934fe157a1a/action.yml; No verified response for https://raw.githubusercontent.com/jamesives/github-pages-deploy-action/d92aa235d04922e8f08b40ce78cc5442fcfbfa2f/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/jamesives/github-pages-deploy-action",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/upload-artifact",
+      "stars": 4289,
+      "rules": [
+        {
+          "id": "github-actions.upload-artifact.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://raw.githubusercontent.com/actions/upload-artifact/330a01c490aca151604b8cf639adc76d48f6c5d4/action.yml; No verified response for https://raw.githubusercontent.com/actions/upload-artifact/b7c566a772e6b6bfb58ed0dc250532a479d7789f/action.yml; No verified response for https://raw.githubusercontent.com/actions/upload-artifact/c7d193f32edcb7bfad88892161225aeda64e9392/action.yml; No verified response for https://raw.githubusercontent.com/actions/upload-artifact/b7c566a772e6b6bfb58ed0dc250532a479d7789f/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/upload-artifact",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        },
+        {
+          "id": "github-actions.upload-artifact.retired",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2024-04-16-deprecation-notice-v3-of-the-artifact-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261128234835/https://github.blog/changelog/2024-04-16-deprecation-notice-v3-of-the-artifact-actions/; No verified response for https://web.archive.org/web/20261110004300/https://github.blog/changelog/2024-12-05-notice-of-upcoming-releases-and-breaking-changes-for-github-actions/; No verified response for https://raw.githubusercontent.com/actions/upload-artifact/b7c566a772e6b6bfb58ed0dc250532a479d7789f/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/upload-artifact",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        },
+        {
+          "id": "github-actions.upload-artifact.v1-v2",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260713183406/https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/; No verified response for https://raw.githubusercontent.com/actions/upload-artifact/b7c566a772e6b6bfb58ed0dc250532a479d7789f/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/upload-artifact",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "vn7n24fzkq/github-profile-summary-cards",
+      "stars": 3723,
+      "rules": [
+        {
+          "id": "github-actions.github-profile-summary-cards.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://raw.githubusercontent.com/vn7n24fzkq/github-profile-summary-cards/5055b27ac896c627043ead432f9b2fa973aa2c80/action.yml; No verified response for https://raw.githubusercontent.com/vn7n24fzkq/github-profile-summary-cards/18a8966ec25b44760c06436d50b3209ac7093e18/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/vn7n24fzkq/github-profile-summary-cards",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "fastai/fastpages",
+      "stars": 3539,
+      "rules": [
+        {
+          "id": "github-actions.archived.fastai.fastpages",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/fastai/fastpages",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260624095307/https://github.com/fastai/fastpages; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/456669b69e2c3ff19428e0d3f307b758af0056e657f2c1b1dba37c47e3e56fb8",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "dorny/paths-filter",
+      "stars": 3428,
+      "rules": [
+        {
+          "id": "github-actions.paths-filter.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://raw.githubusercontent.com/dorny/paths-filter/9d7afb8d214ad99e78fbd4247752c4caed2b6e4c/action.yml; No verified response for https://raw.githubusercontent.com/dorny/paths-filter/0bc4621a3135347011ad047f9ecf449bf72ce2bd/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/dorny/paths-filter",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "shivammathur/setup-php",
+      "stars": 3289,
+      "rules": [
+        {
+          "id": "github-actions.setup-php.node12",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20250726114846/https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/; No verified response for https://raw.githubusercontent.com/shivammathur/setup-php/448bd61c6fe9db2113173467e4c22b87ddc2971a/action.yml; No verified response for https://raw.githubusercontent.com/shivammathur/setup-php/aa1fe473f9c687b6fb896056d771232c0bc41161/action.yml; No verified response for https://raw.githubusercontent.com/shivammathur/setup-php/accd6127cb78bee3e8082180cb391013d204ef9f/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/shivammathur/setup-php",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        },
+        {
+          "id": "github-actions.setup-php.node16",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260213155255/https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/; No verified response for https://raw.githubusercontent.com/shivammathur/setup-php/72ae4ccbe57f82bbe08411e84e2130bd4ba1c10f/action.yml; No verified response for https://raw.githubusercontent.com/shivammathur/setup-php/aa1fe473f9c687b6fb896056d771232c0bc41161/action.yml; No verified response for https://raw.githubusercontent.com/shivammathur/setup-php/7fdd3ece872ec7ec4c098ae5ab7637d5e0a96067/action.yml; No verified response for https://raw.githubusercontent.com/shivammathur/setup-php/accd6127cb78bee3e8082180cb391013d204ef9f/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/shivammathur/setup-php",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        },
+        {
+          "id": "github-actions.setup-php.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://raw.githubusercontent.com/shivammathur/setup-php/44454db4f0199b8b9685a5d763dc37cbf79108e1/action.yml; No verified response for https://raw.githubusercontent.com/shivammathur/setup-php/7fdd3ece872ec7ec4c098ae5ab7637d5e0a96067/action.yml; No verified response for https://raw.githubusercontent.com/shivammathur/setup-php/accd6127cb78bee3e8082180cb391013d204ef9f/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/shivammathur/setup-php",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "peter-evans/create-pull-request",
+      "stars": 2891,
+      "rules": [
+        {
+          "id": "github-actions.create-pull-request.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://raw.githubusercontent.com/peter-evans/create-pull-request/98357b18bf14b5342f975ff684046ec3b2a07725/action.yml; No verified response for https://raw.githubusercontent.com/peter-evans/create-pull-request/4320041ed380b20e97d388d56a7fb4f9b8c20e79/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/peter-evans/create-pull-request",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "stefanzweifel/git-auto-commit-action",
+      "stars": 2594,
+      "rules": [
+        {
+          "id": "github-actions.git-auto-commit-action.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://raw.githubusercontent.com/stefanzweifel/git-auto-commit-action/28e16e81777b558cc906c8750092100bbb34c5e3/action.yml; No verified response for https://raw.githubusercontent.com/stefanzweifel/git-auto-commit-action/3cc016cfc892e0844046da36fc68da4e525e081f/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/stefanzweifel/git-auto-commit-action",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/labeler",
+      "stars": 2529,
+      "rules": [
+        {
+          "id": "github-actions.labeler.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20261108221711/https://github.com/actions/labeler/releases/tag/v6.0.0; No verified response for https://raw.githubusercontent.com/actions/labeler/f1a63e87db0c6baf19c5713083f8d00d789ca184/action.yml; No verified response for https://raw.githubusercontent.com/actions/labeler/8558fd74291d67161a8a78ce36a881fa63b766a9/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/labeler",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/setup-python",
+      "stars": 2266,
+      "rules": [
+        {
+          "id": "github-actions.setup-python.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20261108221638/https://github.com/actions/setup-python/releases/tag/v6.0.0; No verified response for https://raw.githubusercontent.com/actions/setup-python/e797f83bcb11b83ae66e0230d6156d7c80228e7c/action.yml; No verified response for https://raw.githubusercontent.com/actions/setup-python/0a5c61591373683505ea898e09a3ea4f39ef2b9c/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/setup-python",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "cloudflare/wrangler-action",
+      "stars": 2052,
+      "rules": [
+        {
+          "id": "github-actions.wrangler-action.node16",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260213155255/https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/; No verified response for https://raw.githubusercontent.com/cloudflare/wrangler-action/20ea5060497220b70723b2c5fdf847822eaaa7fa/action.yml; No verified response for https://raw.githubusercontent.com/cloudflare/wrangler-action/5a6b8d26847f6ab196fd2441fc52dc87b72c1b99/action.yml; No verified response for https://raw.githubusercontent.com/cloudflare/wrangler-action/ebbaa1584979971c8614a24965b4405ff95890e0/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/cloudflare/wrangler-action",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        },
+        {
+          "id": "github-actions.wrangler-action.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://raw.githubusercontent.com/cloudflare/wrangler-action/da0e0dfe58b7a431659754fdf3f186c529afbe65/action.yml; No verified response for https://raw.githubusercontent.com/cloudflare/wrangler-action/5a6b8d26847f6ab196fd2441fc52dc87b72c1b99/action.yml; No verified response for https://raw.githubusercontent.com/cloudflare/wrangler-action/ebbaa1584979971c8614a24965b4405ff95890e0/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/cloudflare/wrangler-action",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/setup-java",
+      "stars": 2048,
+      "rules": [
+        {
+          "id": "github-actions.setup-java.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20261108221712/https://github.com/actions/setup-java/releases/tag/v5.0.0; No verified response for https://raw.githubusercontent.com/actions/setup-java/dded0888837ed1f317902acf8a20df0ad188d165/action.yml; No verified response for https://raw.githubusercontent.com/actions/setup-java/387ac29b308b003ca37ba93a6cab5eb57c8f5f93/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/setup-java",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/download-artifact",
+      "stars": 1947,
+      "rules": [
+        {
+          "id": "github-actions.download-artifact.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://raw.githubusercontent.com/actions/download-artifact/018cc2cf5baa6db3ef3c5f8a56943fffe632ef53/action.yml; No verified response for https://raw.githubusercontent.com/actions/download-artifact/37930b1c2abaa49bbe596cd826c3c89aef350131/action.yml; No verified response for https://raw.githubusercontent.com/actions/download-artifact/7a1cd3216ca9260cd8022db641d960b1db4d1be4/action.yml; No verified response for https://raw.githubusercontent.com/actions/download-artifact/37930b1c2abaa49bbe596cd826c3c89aef350131/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/download-artifact",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        },
+        {
+          "id": "github-actions.download-artifact.retired",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2024-04-16-deprecation-notice-v3-of-the-artifact-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261128234835/https://github.blog/changelog/2024-04-16-deprecation-notice-v3-of-the-artifact-actions/; No verified response for https://web.archive.org/web/20261110004300/https://github.blog/changelog/2024-12-05-notice-of-upcoming-releases-and-breaking-changes-for-github-actions/; No verified response for https://raw.githubusercontent.com/actions/download-artifact/37930b1c2abaa49bbe596cd826c3c89aef350131/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/download-artifact",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        },
+        {
+          "id": "github-actions.download-artifact.v1-v2",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260713183406/https://github.blog/changelog/2024-02-13-deprecation-notice-v1-and-v2-of-the-artifact-actions/; No verified response for https://raw.githubusercontent.com/actions/download-artifact/37930b1c2abaa49bbe596cd826c3c89aef350131/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/download-artifact",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "google-github-actions/setup-gcloud",
+      "stars": 1922,
+      "rules": [
+        {
+          "id": "github-actions.setup-gcloud.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://raw.githubusercontent.com/google-github-actions/setup-gcloud/26f734c2779b00b7dda794207734c511110a4368/action.yml; No verified response for https://raw.githubusercontent.com/google-github-actions/setup-gcloud/825196879a077b7efa50db2e88409f44de4635c2/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/google-github-actions/setup-gcloud",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "yoshi389111/github-profile-3d-contrib",
+      "stars": 1822,
+      "rules": [
+        {
+          "id": "github-actions.github-profile-3d-contrib.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://raw.githubusercontent.com/yoshi389111/github-profile-3d-contrib/be61993e25e0d8df2afaa52ed8a0451cae3b34fd/action.yml; No verified response for https://raw.githubusercontent.com/yoshi389111/github-profile-3d-contrib/208d8215bd117497a02c94f559f94474ba23819c/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/yoshi389111/github-profile-3d-contrib",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/setup-go",
+      "stars": 1790,
+      "rules": [
+        {
+          "id": "github-actions.setup-go.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20260730142034/https://github.com/actions/setup-go/releases/tag/v6.2.0; No verified response for https://raw.githubusercontent.com/actions/setup-go/7a3fe6cf4cb3a834922a1244abfce67bcef6a0c5/action.yml; No verified response for https://raw.githubusercontent.com/actions/setup-go/0c52d547c9bc32b1aa3301fd7a9cb496313a4491/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/setup-go",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/stale",
+      "stars": 1746,
+      "rules": [
+        {
+          "id": "github-actions.stale.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20261108221638/https://github.com/actions/stale/releases/tag/v10.0.0; No verified response for https://raw.githubusercontent.com/actions/stale/3a9db7e6a41a89f618792c92c0e97cc736e1b13f/action.yml; No verified response for https://raw.githubusercontent.com/actions/stale/28ca1036281a5e5922ead5184a1bbf96e5fc984e/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/stale",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "github/codeql-action",
+      "stars": 1697,
+      "rules": [
+        {
+          "id": "github-actions.codeql-action.node12",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20250726114846/https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/; No verified response for https://raw.githubusercontent.com/github/codeql-action/231aa2c8a89117b126725a0e11897209b7118144/init/action.yml; No verified response for https://raw.githubusercontent.com/github/codeql-action/231aa2c8a89117b126725a0e11897209b7118144/autobuild/action.yml; No verified response for https://raw.githubusercontent.com/github/codeql-action/231aa2c8a89117b126725a0e11897209b7118144/analyze/action.yml; No verified response for https://raw.githubusercontent.com/github/codeql-action/231aa2c8a89117b126725a0e11897209b7118144/upload-sarif/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/github/codeql-action",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        },
+        {
+          "id": "github-actions.codeql-action.node16",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260213155255/https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/; No verified response for https://web.archive.org/web/20241129005148/https://github.com/github/codeql-action/blob/v2/init/action.yml; No verified response for https://raw.githubusercontent.com/github/codeql-action/b8d3b6e8af63cde30bdc382c0bc28114f4346c88/autobuild/action.yml; No verified response for https://web.archive.org/web/20240906163904/https://github.com/github/codeql-action/blob/v2/analyze/action.yml; No verified response for https://raw.githubusercontent.com/github/codeql-action/b8d3b6e8af63cde30bdc382c0bc28114f4346c88/upload-sarif/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/github/codeql-action",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        },
+        {
+          "id": "github-actions.codeql-action.node20",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20240909224902/https://github.com/github/codeql-action/blob/v3/init/action.yml; No verified response for https://raw.githubusercontent.com/github/codeql-action/74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6/autobuild/action.yml; No verified response for https://web.archive.org/web/20260329043309/https://github.com/github/codeql-action/blob/v3/analyze/action.yml; No verified response for https://web.archive.org/web/20250421133557/https://github.com/github/codeql-action/blob/v3/upload-sarif/action.yml; No verified response for https://raw.githubusercontent.com/github/codeql-action/915412ff23e8b7659517e607487dbeae018f2934/init/action.yml; No verified response for https://raw.githubusercontent.com/github/codeql-action/915412ff23e8b7659517e607487dbeae018f2934/autobuild/action.yml; No verified response for https://raw.githubusercontent.com/github/codeql-action/915412ff23e8b7659517e607487dbeae018f2934/analyze/action.yml; No verified response for https://raw.githubusercontent.com/github/codeql-action/915412ff23e8b7659517e607487dbeae018f2934/upload-sarif/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/github/codeql-action",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "lost-pixel/lost-pixel",
+      "stars": 1681,
+      "rules": [
+        {
+          "id": "github-actions.archived.lost-pixel.lost-pixel",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/lost-pixel/lost-pixel",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260420010404/https://github.com/lost-pixel/lost-pixel; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/622cb42336917b346c2aeec9fc697166c44bcdfc8abd707c963cf14ad41983d6",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "hashicorp/setup-terraform",
+      "stars": 1599,
+      "rules": [
+        {
+          "id": "github-actions.setup-terraform.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20260429190128/https://github.com/hashicorp/setup-terraform/releases/tag/v4.0.0; No verified response for https://raw.githubusercontent.com/hashicorp/setup-terraform/5e8dbf3c6d9deaf4193ca7a8fb23f2ac83bb6c85/action.yml; No verified response for https://raw.githubusercontent.com/hashicorp/setup-terraform/a1502cd9e758c50496cc9ac5308c4843bcd56d36/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/hashicorp/setup-terraform",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "docker/login-action",
+      "stars": 1522,
+      "rules": [
+        {
+          "id": "github-actions.login-action.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20261024002826/https://github.com/docker/login-action/releases/tag/v4.0.0; No verified response for https://raw.githubusercontent.com/docker/login-action/b45d80f862d83dbcd57f89517bcf500b2ab88fb2/action.yml; No verified response for https://raw.githubusercontent.com/docker/login-action/343f7c4344506bcbf9b4de18042ae17996df046d/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/docker/login-action",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "docker/setup-buildx-action",
+      "stars": 1409,
+      "rules": [
+        {
+          "id": "github-actions.setup-buildx-action.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20261024002832/https://github.com/docker/setup-buildx-action/releases/tag/v4.0.0; No verified response for https://raw.githubusercontent.com/docker/setup-buildx-action/4d04d5d9486b7bd6fa91e7baf45bbb4f8b9deedd/action.yml; No verified response for https://raw.githubusercontent.com/docker/setup-buildx-action/f95db51fddba0c2d1ec667646a06c2ce06100226/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/docker/setup-buildx-action",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/create-release",
+      "stars": 1385,
+      "rules": [
+        {
+          "id": "github-actions.archived.actions.create-release",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/actions/create-release",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260721193621/https://github.com/actions/create-release; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/d8cebf90840fe685714451bc49a03f09dcc241f51ade49c02f76202a32754df9",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "irgolic/autopr",
+      "stars": 1376,
+      "rules": [
+        {
+          "id": "github-actions.archived.irgolic.autopr",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/irgolic/autopr",
+            "archive-verified": "No archive for https://github.com/irgolic/autopr; No archive for https://api.github.com/repos/irgolic/autopr",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/setup-dotnet",
+      "stars": 1224,
+      "rules": [
+        {
+          "id": "github-actions.setup-dotnet.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20261108221712/https://github.com/actions/setup-dotnet/releases/tag/v5.0.0; No verified response for https://raw.githubusercontent.com/actions/setup-dotnet/d4c94342e560b34958eacfc5d055d21461ed1c5d/action.yml; No verified response for https://raw.githubusercontent.com/actions/setup-dotnet/4d6c8fcf3c8f7a60068d26b594648e99df24cee3/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/setup-dotnet",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/javascript-action",
+      "stars": 1199,
+      "rules": [
+        {
+          "id": "github-actions.javascript-action.node12",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20250726114846/https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/; No verified response for https://raw.githubusercontent.com/actions/javascript-action/4be183afbd08ddadedcf09f17e8e112326894107/action.yml; No verified response for https://raw.githubusercontent.com/actions/javascript-action/4be183afbd08ddadedcf09f17e8e112326894107/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "docker/metadata-action",
+      "stars": 1166,
+      "rules": [
+        {
+          "id": "github-actions.metadata-action.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20261024002830/https://github.com/docker/metadata-action/releases/tag/v6.0.0; No verified response for https://raw.githubusercontent.com/docker/metadata-action/030e881283bb7a6894de51c315a6bfe6a94e05cf/action.yml; No verified response for https://raw.githubusercontent.com/docker/metadata-action/96383f45573cb7f253c731d3b3ab81c87ef81934/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/docker/metadata-action",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "jakejarvis/s3-sync-action",
+      "stars": 1079,
+      "rules": [
+        {
+          "id": "github-actions.archived.jakejarvis.s3-sync-action",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/jakejarvis/s3-sync-action",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261113105746/https://github.com/jakejarvis/s3-sync-action; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/6d1198033eeb7ab63387c73cb36676a9058692ffac171ef98cb104b8479c1430",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/deploy-pages",
+      "stars": 974,
+      "rules": [
+        {
+          "id": "github-actions.deploy-pages.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20260803184226/https://github.com/actions/deploy-pages/releases/tag/v5.0.0; No verified response for https://web.archive.org/web/20261126014658/https://github.blog/changelog/2024-12-05-deprecation-notice-github-pages-actions-to-require-artifacts-actions-v4-on-github-com/; No verified response for https://raw.githubusercontent.com/actions/deploy-pages/cd2ce8fcbc39b97be8ca5fce6e763baed58fa128/action.yml; No verified response for https://raw.githubusercontent.com/actions/deploy-pages/f33f41b675f0ab2dc5a6863c9a170fe83af3571e/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/deploy-pages",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/create-github-app-token",
+      "stars": 946,
+      "rules": [
+        {
+          "id": "github-actions.create-github-app-token.node20",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; Invalid archive timestamp or reference: https://web.archive.org/web/20261016000000/https://github.com/actions/create-github-app-token/releases/tag/v3.0.0",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/create-github-app-token",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/dependency-review-action",
+      "stars": 942,
+      "rules": [
+        {
+          "id": "github-actions.dependency-review-action.node16",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260213155255/https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/; No verified response for https://raw.githubusercontent.com/actions/dependency-review-action/cc4f6536e38d1126c5e3b0683d469a14f23bfea4/action.yml; No verified response for https://raw.githubusercontent.com/actions/dependency-review-action/bbc44d14a204704ccc493733616cd1e93a0321ec/action.yml; No verified response for https://raw.githubusercontent.com/actions/dependency-review-action/4901385134134e04cec5fbe5ddfe3b2c5bd5d976/action.yml; No verified response for https://raw.githubusercontent.com/actions/dependency-review-action/a1d282b36b6f3519aa1f3fc636f609c47dddb294/action.yml; No verified response for https://raw.githubusercontent.com/actions/dependency-review-action/30d582111533d59ab793fd9f971817241654f3ec/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/dependency-review-action",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        },
+        {
+          "id": "github-actions.dependency-review-action.node20",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20250710094135/https://github.com/actions/dependency-review-action/blob/v4/action.yml; No verified response for https://raw.githubusercontent.com/actions/dependency-review-action/bbc44d14a204704ccc493733616cd1e93a0321ec/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/dependency-review-action",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "astral-sh/setup-uv",
+      "stars": 940,
+      "rules": [
+        {
+          "id": "github-actions.setup-uv.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20251208052822/https://github.com/astral-sh/setup-uv/releases/tag/v7.0.0; No verified response for https://raw.githubusercontent.com/astral-sh/setup-uv/eb1897b8dc4b5d5bfe39a428a8f2304605e0983c/action.yml; No verified response for https://raw.githubusercontent.com/astral-sh/setup-uv/c7f87aa956e4c323abf06d5dec078e358f6b4d04/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/astral-sh/setup-uv",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/first-interaction",
+      "stars": 906,
+      "rules": [
+        {
+          "id": "github-actions.first-interaction.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20261108221711/https://github.com/actions/first-interaction/releases/tag/v3.0.0; No verified response for https://raw.githubusercontent.com/actions/first-interaction/753c925c8d1ac6fede23781875376600628d9b5d/action.yml; No verified response for https://raw.githubusercontent.com/actions/first-interaction/2d4393e6bc0e2efb2e48fba7e06819c3bf61ffc9/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/first-interaction",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "marvinpinto/action-automatic-releases",
+      "stars": 772,
+      "rules": [
+        {
+          "id": "github-actions.archived.marvinpinto.action-automatic-releases",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/marvinpinto/action-automatic-releases",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260312102433/https://github.com/marvinpinto/action-automatic-releases; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/c9060bfd7b9093d10016ad52314acfc56ffb81e2db21a3c5a85efe8819c1a68c",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "kxxt/chatgpt-action",
+      "stars": 761,
+      "rules": [
+        {
+          "id": "github-actions.archived.kxxt.chatgpt-action",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/kxxt/chatgpt-action",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260306033342/https://github.com/kxxt/chatgpt-action; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/0b4d794289824c8ebf787669fa4421eaee063e2a219c63bcebc145d7879681e7",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/add-to-project",
+      "stars": 727,
+      "rules": [
+        {
+          "id": "github-actions.add-to-project.node16",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260213155255/https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/; No verified response for https://raw.githubusercontent.com/actions/add-to-project/89cc223d97b334440ee14529f45a244674ca7df1/action.yml; No verified response for https://raw.githubusercontent.com/actions/add-to-project/31b3f3ccdc584546fc445612dec3f38ff5edb41c/action.yml; No verified response for https://raw.githubusercontent.com/actions/add-to-project/0609a2702eefb44781da00f8e04901d6e5cd2b92/action.yml; No verified response for https://raw.githubusercontent.com/actions/add-to-project/5afcf98fcd03f1c2f92c3c83f58ae24323cc57fd/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/add-to-project",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        },
+        {
+          "id": "github-actions.add-to-project.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://raw.githubusercontent.com/actions/add-to-project/0609a2702eefb44781da00f8e04901d6e5cd2b92/action.yml; No verified response for https://raw.githubusercontent.com/actions/add-to-project/2e5cc851ca7162e9eb510e6da6a5c64022e606a7/action.yml; No verified response for https://raw.githubusercontent.com/actions/add-to-project/244f685bbc3b7adfa8466e08b698b5577571133e/action.yml; No verified response for https://raw.githubusercontent.com/actions/add-to-project/5afcf98fcd03f1c2f92c3c83f58ae24323cc57fd/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/add-to-project",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/upload-release-asset",
+      "stars": 720,
+      "rules": [
+        {
+          "id": "github-actions.archived.actions.upload-release-asset",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/actions/upload-release-asset",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260420001217/https://github.com/actions/upload-release-asset; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/c75e8f4b57899bec9163c834fb0af51695d6b7de3a453567230e898744fa7a95; No verified response for https://web.archive.org/web/20260420001217/https://github.com/actions/upload-release-asset",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/softprops/action-gh-release"
+          }
+        }
+      ]
+    },
+    {
+      "action": "samuelmeuli/action-electron-builder",
+      "stars": 716,
+      "rules": [
+        {
+          "id": "github-actions.archived.samuelmeuli.action-electron-builder",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/samuelmeuli/action-electron-builder",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260325130828/https://github.com/samuelmeuli/action-electron-builder; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/bee7fdc79559aa71dd4a692faa02b7d14f46e5bf32f0718d1b779e42ba666cd5",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "cirrus-actions/rebase",
+      "stars": 705,
+      "rules": [
+        {
+          "id": "github-actions.archived.cirrus-actions.rebase",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/cirrus-actions/rebase",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260228004704/https://github.com/cirrus-actions/rebase; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/943b9fbd27fa7f3df2fe0f57b1e9076ffa564b1daeb9b11e253509ef2cfb7e86",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "gradle/gradle-build-action",
+      "stars": 682,
+      "rules": [
+        {
+          "id": "github-actions.archived.gradle.gradle-build-action",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/gradle/gradle-build-action",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260712024141/https://github.com/gradle/gradle-build-action; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/77ea5d7d76cb01332762b0476174abd9832c4c8b3ae1a80d1ace1282fdae0f67",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions-rs/cargo",
+      "stars": 644,
+      "rules": [
+        {
+          "id": "github-actions.archived.actions-rs.cargo",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/actions-rs/cargo",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261202060515/https://github.com/actions-rs/cargo; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/fde06179fde2586be4aaa997fd3ec41c00e0571070594b014acbc0c8e38c016e",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "8398a7/action-slack",
+      "stars": 615,
+      "rules": [
+        {
+          "id": "github-actions.archived.8398a7.action-slack",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/8398a7/action-slack",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260707133939/https://github.com/8398a7/action-slack; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/83a832b748d53de4685a3ea82717e12a69fb4a12811c746f6c3049ab64b965d5",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "sonarsource/sonarcloud-github-action",
+      "stars": 608,
+      "rules": [
+        {
+          "id": "github-actions.archived.sonarsource.sonarcloud-github-action",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/sonarsource/sonarcloud-github-action",
+            "archive-verified": "No archive for https://github.com/sonarsource/sonarcloud-github-action; No archive for https://api.github.com/repos/sonarsource/sonarcloud-github-action",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "docker/setup-qemu-action",
+      "stars": 607,
+      "rules": [
+        {
+          "id": "github-actions.setup-qemu-action.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20260705071439/https://github.com/docker/setup-qemu-action/releases/tag/v4.0.0; No verified response for https://raw.githubusercontent.com/docker/setup-qemu-action/ce360397dd3f832beb865e1373c09c0e9f86d70a/action.yml; No verified response for https://raw.githubusercontent.com/docker/setup-qemu-action/68827325e0b33c7199eb31dd4e31fbe9023e06e3/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/docker/setup-qemu-action",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions-rs/toolchain",
+      "stars": 606,
+      "rules": [
+        {
+          "id": "github-actions.archived.actions-rs.toolchain",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/actions-rs/toolchain",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261122223142/https://github.com/actions-rs/toolchain; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/324f9b8d72ac71079b46e902a3d3ad1de7273beceeedd8590736020e8679ffa2",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "tibdex/github-app-token",
+      "stars": 564,
+      "rules": [
+        {
+          "id": "github-actions.archived.tibdex.github-app-token",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/tibdex/github-app-token",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261103031330/https://github.com/tibdex/github-app-token; No archive for https://api.github.com/repos/tibdex/github-app-token; No archive for https://github.com/tibdex/github-app-token#readme",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/create-github-app-token"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/ai-inference",
+      "stars": 537,
+      "rules": [
+        {
+          "id": "github-actions.ai-inference.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://raw.githubusercontent.com/actions/ai-inference/b81b2afb8390ee6839b494a404766bef6493c7d9/action.yml; No verified response for https://raw.githubusercontent.com/actions/ai-inference/a7805884c80886efc241e94a5351df715968a0ad/action.yml; No verified response for https://raw.githubusercontent.com/actions/ai-inference/f347eae8ebabecb85d17f52960f909b8a4a8dad5/action.yml; No verified response for https://raw.githubusercontent.com/actions/ai-inference/c7105a4c1e9d7e35f7677b5e6f830f5d631ce76e/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/ai-inference",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "repo-sync/github-sync",
+      "stars": 448,
+      "rules": [
+        {
+          "id": "github-actions.archived.repo-sync.github-sync",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/repo-sync/github-sync",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260217022540/https://github.com/repo-sync/github-sync; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/84c5e55e361fd7830166017afc2d18c8488c623cfd52da3c20728849523ba238",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/delete-package-versions",
+      "stars": 443,
+      "rules": [
+        {
+          "id": "github-actions.delete-package-versions.node12",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20250726114846/https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/; No verified response for https://raw.githubusercontent.com/actions/delete-package-versions/000223ef3eaa3505c63d4c610f57ef103bcab46d/action.yml; No verified response for https://raw.githubusercontent.com/actions/delete-package-versions/e5bc658cc4c965c472efe991f8beea3981499c55/action.yml; No verified response for https://raw.githubusercontent.com/actions/delete-package-versions/a31a43afa6c2d3afdf8b5f1e311b2dc75585932e/action.yml; No verified response for https://raw.githubusercontent.com/actions/delete-package-versions/fc4c9fe9124691791f1856863589939fd5a1c071/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        },
+        {
+          "id": "github-actions.delete-package-versions.node16",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260213155255/https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/; No verified response for https://raw.githubusercontent.com/actions/delete-package-versions/0d39a63126868f5eefaa47169615edd3c0f61e20/action.yml; No verified response for https://raw.githubusercontent.com/actions/delete-package-versions/e5bc658cc4c965c472efe991f8beea3981499c55/action.yml; No verified response for https://raw.githubusercontent.com/actions/delete-package-versions/a31a43afa6c2d3afdf8b5f1e311b2dc75585932e/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        },
+        {
+          "id": "github-actions.delete-package-versions.node20",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://raw.githubusercontent.com/actions/delete-package-versions/e5bc658cc4c965c472efe991f8beea3981499c55/action.yml; No verified response for https://web.archive.org/web/20250427171951/https://github.com/actions/delete-package-versions/blob/main/action.yml; No verified response for https://raw.githubusercontent.com/actions/delete-package-versions/e5bc658cc4c965c472efe991f8beea3981499c55/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "contributor-assistant/github-action",
+      "stars": 350,
+      "rules": [
+        {
+          "id": "github-actions.archived.contributor-assistant.github-action",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/contributor-assistant/github-action",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260827184207/https://github.com/contributor-assistant/github-action; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/b9b999e8755efa3ed917ad0ca7018fa5a1cd002edf8cc7642bce535a6c2a28b7",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "repo-sync/pull-request",
+      "stars": 350,
+      "rules": [
+        {
+          "id": "github-actions.archived.repo-sync.pull-request",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/repo-sync/pull-request",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260202010048/https://github.com/repo-sync/pull-request; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/ff84c03756db12c5f64bde7c5577b6edb1650c9d9655db12ed55e249365133bb",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/hello-world-javascript-action",
+      "stars": 317,
+      "rules": [
+        {
+          "id": "github-actions.hello-world-javascript-action.node12",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20250726114846/https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/; No verified response for https://raw.githubusercontent.com/actions/hello-world-javascript-action/ae53f59fd519c0006ceb494ecbfed5f05d4151cf/action.yml; No verified response for https://raw.githubusercontent.com/actions/hello-world-javascript-action/ad41a6c27317e688719c813b0d6a25685a9bce54/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "docker/bake-action",
+      "stars": 306,
+      "rules": [
+        {
+          "id": "github-actions.bake-action.node20",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; Invalid archive timestamp or reference: https://web.archive.org/web/20261016000000/https://github.com/docker/bake-action/releases/tag/v7.0.0",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/docker/bake-action",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "reposaur/reposaur",
+      "stars": 287,
+      "rules": [
+        {
+          "id": "github-actions.archived.reposaur.reposaur",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/reposaur/reposaur",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260302125955/https://github.com/reposaur/reposaur; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/424f17d67dba454b8b8c0abe599bf91fc77a524fdc7c7afc74048e5825798877",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "gradle/wrapper-validation-action",
+      "stars": 276,
+      "rules": [
+        {
+          "id": "github-actions.archived.gradle.wrapper-validation-action",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/gradle/wrapper-validation-action",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260420000757/https://github.com/gradle/wrapper-validation-action; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/f9ae1b462efdb7680085edf5e3482c24f3971c2fda61630f2c064db67cbdc06d",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "teoxoy/profile-readme-stats",
+      "stars": 268,
+      "rules": [
+        {
+          "id": "github-actions.archived.teoxoy.profile-readme-stats",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/teoxoy/profile-readme-stats",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260223130957/https://github.com/teoxoy/profile-readme-stats; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/615c9da483f8e952cfffbfe45f69aa2cfe1f2bddad9bc2333e9bf6dac1a633da",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/configure-pages",
+      "stars": 259,
+      "rules": [
+        {
+          "id": "github-actions.configure-pages.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://web.archive.org/web/20261027183102/https://github.com/actions/configure-pages/releases/tag/v6.0.0; No verified response for https://web.archive.org/web/20261126014658/https://github.blog/changelog/2024-12-05-deprecation-notice-github-pages-actions-to-require-artifacts-actions-v4-on-github-com/; No verified response for https://raw.githubusercontent.com/actions/configure-pages/45bfe0192ca1faeb007ade9deae92b16b8254a0d/action.yml; No verified response for https://raw.githubusercontent.com/actions/configure-pages/983d7736d9b0ae728b81ab479565c72886d7745b/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/configure-pages",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "helaili/jekyll-action",
+      "stars": 247,
+      "rules": [
+        {
+          "id": "github-actions.archived.helaili.jekyll-action",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/helaili/jekyll-action",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260309173039/https://github.com/helaili/jekyll-action; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/f63facedbdcd794189c3e7351d4954806a0801e6bd23ddeedd8ebd63b0baee31",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "sparkfabrik/android-build-action",
+      "stars": 228,
+      "rules": [
+        {
+          "id": "github-actions.archived.sparkfabrik.android-build-action",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/sparkfabrik/android-build-action",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260227021506/https://github.com/sparkfabrik/android-build-action; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/7fd78f171a1b5584e5b955f72c1f4b00652c9ea5c9895fe7bfb908b5c56c2ee5",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "crazy-max/ghaction-docker-buildx",
+      "stars": 224,
+      "rules": [
+        {
+          "id": "github-actions.archived.crazy-max.ghaction-docker-buildx",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/crazy-max/ghaction-docker-buildx",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260302061207/https://github.com/crazy-max/ghaction-docker-buildx; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/b6156102c5cb934b14c81d86e74d8802ef9abf3246171a62852ee3ecf5f601e6",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "github/ai-moderator",
+      "stars": 215,
+      "rules": [
+        {
+          "id": "github-actions.archived.github.ai-moderator",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/github/ai-moderator",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260602060317/https://github.com/github/ai-moderator; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/ebfdcccaa722f318a6931bdb3a14dd7ffd493f23712dc779b6cf8a01185de3e7",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/attest",
+      "stars": 210,
+      "rules": [
+        {
+          "id": "github-actions.attest.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://raw.githubusercontent.com/actions/attest/ce27ba3b4a9a139d9a20a4a07d69fabb52f1e5bc/action.yml; No verified response for https://raw.githubusercontent.com/actions/attest/daf44fb950173508f38bd2406030372c1d1162b1/action.yml; No verified response for https://raw.githubusercontent.com/actions/attest/daf44fb950173508f38bd2406030372c1d1162b1/action.yml; No verified response for https://raw.githubusercontent.com/actions/attest/4cd38b497a0123730d9f9f4349bf29fd520207c5/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/attest",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "youyo/aws-cdk-github-actions",
+      "stars": 209,
+      "rules": [
+        {
+          "id": "github-actions.archived.youyo.aws-cdk-github-actions",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/youyo/aws-cdk-github-actions",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260511142345/https://github.com/youyo/aws-cdk-github-actions; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/e70e2b86c9ca81f09f0b92abdaaadfe2ec6384d8a54d3a89cb6e75dd834ecf70",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "rubilmax/foundry-gas-diff",
+      "stars": 207,
+      "rules": [
+        {
+          "id": "github-actions.archived.rubilmax.foundry-gas-diff",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/rubilmax/foundry-gas-diff",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260516031339/https://github.com/rubilmax/foundry-gas-diff; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/2b6971b30446bde7ac5fd26b70897f0ffecccce12711bf367efa7b6d779cf4d8",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "paambaati/codeclimate-action",
+      "stars": 206,
+      "rules": [
+        {
+          "id": "github-actions.archived.paambaati.codeclimate-action",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/paambaati/codeclimate-action",
+            "archive-verified": "No verified response for https://web.archive.org/web/20251219065553/https://github.com/paambaati/codeclimate-action; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/64551f674d08e3a7a8161a58f6154e4e399b6021b25f9d510481ff4ca109c693",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "brandedoutcast/publish-nuget",
+      "stars": 199,
+      "rules": [
+        {
+          "id": "github-actions.archived.brandedoutcast.publish-nuget",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/brandedoutcast/publish-nuget",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260514082140/https://github.com/brandedoutcast/publish-nuget; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/b0468c2fa3663f802129aaae462b8e12cbb7b72d7312dd73ee41a09263e18463",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "ilshidur/action-slack",
+      "stars": 195,
+      "rules": [
+        {
+          "id": "github-actions.archived.ilshidur.action-slack",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/ilshidur/action-slack",
+            "archive-verified": "No archive for https://github.com/ilshidur/action-slack; No archive for https://api.github.com/repos/ilshidur/action-slack",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "technote-space/get-diff-action",
+      "stars": 193,
+      "rules": [
+        {
+          "id": "github-actions.archived.technote-space.get-diff-action",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/technote-space/get-diff-action",
+            "archive-verified": "No verified response for https://web.archive.org/web/20240306022615/https://github.com/technote-space/get-diff-action; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/f3ebc0ad9b5bd8ac77d477653526a4a9d799625e2a2a12bee99a0d99749d60d4",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "stefanprodan/kube-tools",
+      "stars": 190,
+      "rules": [
+        {
+          "id": "github-actions.archived.stefanprodan.kube-tools",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/stefanprodan/kube-tools",
+            "archive-verified": "No verified response for https://web.archive.org/web/20220720041412/https://github.com/stefanprodan/kube-tools; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/52d65e5b8a9d3d787ac92e05915cd79a744009c2d214f169a994868401f63698",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "maxheld83/ghpages",
+      "stars": 180,
+      "rules": [
+        {
+          "id": "github-actions.archived.maxheld83.ghpages",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/maxheld83/ghpages",
+            "archive-verified": "No verified response for https://web.archive.org/web/20251214150339/https://github.com/maxheld83/ghpages; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/0d2412eb5b7e71718081418de050a9e1993a495ee2288d194357e0fcd0821cc2",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "verygoodopensource/very_good_coverage",
+      "stars": 168,
+      "rules": [
+        {
+          "id": "github-actions.archived.verygoodopensource.very-good-coverage.ac1e69a72dff",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/verygoodopensource/very_good_coverage",
+            "archive-verified": "No verified response for https://web.archive.org/web/20250923095344/https://github.com/verygoodopensource/very_good_coverage; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/04bb2408454f0f1af85f3331407d8fbd73e3e8978b3994baa6fc66107b1831c6",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "z0al/dependent-issues",
+      "stars": 167,
+      "rules": [
+        {
+          "id": "github-actions.archived.z0al.dependent-issues",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/z0al/dependent-issues",
+            "archive-verified": "No archive for https://github.com/z0al/dependent-issues; No archive for https://api.github.com/repos/z0al/dependent-issues",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "yeslayla/build-godot-action",
+      "stars": 164,
+      "rules": [
+        {
+          "id": "github-actions.archived.yeslayla.build-godot-action",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/yeslayla/build-godot-action",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260822002332/https://github.com/yeslayla/build-godot-action; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/58ffabda537b4cdf50554c128801f1e7646d7efdf7fa5b1ccffe3b8898371a47",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "schroedinger-hat/youtube-to-spotify",
+      "stars": 146,
+      "rules": [
+        {
+          "id": "github-actions.archived.schroedinger-hat.youtube-to-spotify",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/schroedinger-hat/youtube-to-spotify",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260311173836/https://github.com/schroedinger-hat/youtube-to-spotify; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/e3d72b998d8d5cfa1d40fc2647a155e2369e9b0a625af9bf69d100e11d86017a",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "jakejarvis/cloudflare-purge-action",
+      "stars": 145,
+      "rules": [
+        {
+          "id": "github-actions.archived.jakejarvis.cloudflare-purge-action",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/jakejarvis/cloudflare-purge-action",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260812132019/https://github.com/jakejarvis/cloudflare-purge-action; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/b610ed49fcb7af924f7179f93a4450be9432541a782b3b674ee76ab69d63ade9",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "technote-space/workflow-conclusion-action",
+      "stars": 144,
+      "rules": [
+        {
+          "id": "github-actions.archived.technote-space.workflow-conclusion-action",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/technote-space/workflow-conclusion-action",
+            "archive-verified": "No verified response for https://web.archive.org/web/20250610115820/https://github.com/technote-space/workflow-conclusion-action; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/41425046fc6004234a6aebb8b85949c1b61cd24895a443983e95abce12fbaee5",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "tibdex/autosquash",
+      "stars": 142,
+      "rules": [
+        {
+          "id": "github-actions.archived.tibdex.autosquash",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/tibdex/autosquash",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260331005555/https://github.com/tibdex/autosquash; No archive for https://api.github.com/repos/tibdex/autosquash; No archive for https://github.com/tibdex/autosquash#readme",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Successor pkg:github/tibdex/auto-update has no registry evidence"
+          }
+        }
+      ]
+    },
+    {
+      "action": "skx/github-action-publish-binaries",
+      "stars": 141,
+      "rules": [
+        {
+          "id": "github-actions.archived.skx.github-action-publish-binaries",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/skx/github-action-publish-binaries",
+            "archive-verified": "No archive for https://github.com/skx/github-action-publish-binaries; No archive for https://api.github.com/repos/skx/github-action-publish-binaries",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/publish-immutable-action",
+      "stars": 130,
+      "rules": [
+        {
+          "id": "github-actions.publish-immutable-action.node20",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://raw.githubusercontent.com/actions/publish-immutable-action/4bc8754ffc40f27910afb20287dbbbb675a4e978/action.yml; No verified response for https://raw.githubusercontent.com/actions/publish-immutable-action/ff725e43e879424753f2cd196efdb134e21ac491/action.yml; No verified response for https://raw.githubusercontent.com/actions/publish-immutable-action/4bc8754ffc40f27910afb20287dbbbb675a4e978/action.yml; No verified response for https://raw.githubusercontent.com/actions/publish-immutable-action/4bc8754ffc40f27910afb20287dbbbb675a4e978/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "cedrickring/golang-action",
+      "stars": 130,
+      "rules": [
+        {
+          "id": "github-actions.archived.cedrickring.golang-action",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/cedrickring/golang-action",
+            "archive-verified": "No verified response for https://web.archive.org/web/20251018151400/https://github.com/cedrickring/golang-action; No archive for https://api.github.com/repos/cedrickring/golang-action; No archive for https://github.com/cedrickring/golang-action#readme",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/setup-go"
+          }
+        }
+      ]
+    },
+    {
+      "action": "unsafecoerce/chatgpt-action",
+      "stars": 121,
+      "rules": [
+        {
+          "id": "github-actions.archived.unsafecoerce.chatgpt-action",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/unsafecoerce/chatgpt-action",
+            "archive-verified": "No verified response for https://web.archive.org/web/20250910193123/https://github.com/unsafecoerce/chatgpt-action; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/9be645286ec8779df2e35e404ed3e11cd94c3c60486769eb315ace1a5a999a91",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "grafana-cold-storage/k6-action",
+      "stars": 118,
+      "rules": [
+        {
+          "id": "github-actions.archived.grafana-cold-storage.k6-action",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/grafana-cold-storage/k6-action",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261104195547/https://github.com/grafana-cold-storage/k6-action; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/807a1493597550d03833ec885e6bd2a2616f67eba9f2e3c595f540714b31787c",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions-rs/grcov",
+      "stars": 106,
+      "rules": [
+        {
+          "id": "github-actions.archived.actions-rs.grcov",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/actions-rs/grcov",
+            "archive-verified": "No archive for https://github.com/actions-rs/grcov; No archive for https://api.github.com/repos/actions-rs/grcov",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "tencentcloudbase/cloudbase-action",
+      "stars": 106,
+      "rules": [
+        {
+          "id": "github-actions.archived.tencentcloudbase.cloudbase-action",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/tencentcloudbase/cloudbase-action",
+            "archive-verified": "No archive for https://github.com/tencentcloudbase/cloudbase-action; No archive for https://api.github.com/repos/tencentcloudbase/cloudbase-action",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "samuelmeuli/action-maven-publish",
+      "stars": 103,
+      "rules": [
+        {
+          "id": "github-actions.archived.samuelmeuli.action-maven-publish",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.com/samuelmeuli/action-maven-publish",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260311000514/https://github.com/samuelmeuli/action-maven-publish; No verified response for https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/9d12fe78f0d8c5c4b91622062369214c8df301cabde0be1fa0f77b7543cd833c",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/go-dependency-submission",
+      "stars": 92,
+      "rules": [
+        {
+          "id": "github-actions.go-dependency-submission.node16",
+          "confidence": "confirmed",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260213155255/https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/; No verified response for https://web.archive.org/web/20261205093245/https://raw.githubusercontent.com/actions/go-dependency-submission/v1/action.yml; No verified response for https://raw.githubusercontent.com/actions/go-dependency-submission/f35d5c9af13ce9cc32f7930b171e315e878f6921/action.yml; No verified response for https://raw.githubusercontent.com/actions/go-dependency-submission/1db3859355e9a6dcceb380cdb9e681f5456dde94/action.yml; No verified response for https://raw.githubusercontent.com/actions/go-dependency-submission/1694cb96294964b25b39ef4e8fa7430558d9bed9/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        },
+        {
+          "id": "github-actions.go-dependency-submission.node20",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://raw.githubusercontent.com/actions/go-dependency-submission/f35d5c9af13ce9cc32f7930b171e315e878f6921/action.yml; No verified response for https://raw.githubusercontent.com/actions/go-dependency-submission/d8e94db4b21a36970e655b4a264012637180f5fc/action.yml; No verified response for https://raw.githubusercontent.com/actions/go-dependency-submission/f35d5c9af13ce9cc32f7930b171e315e878f6921/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    },
+    {
+      "action": "actions/publish-action",
+      "stars": 62,
+      "rules": [
+        {
+          "id": "github-actions.publish-action.node12",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20250726114846/https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/; No verified response for https://raw.githubusercontent.com/actions/publish-action/63abd0d521e21329399edb30e8f577a7ab85443c/action.yml; No verified response for https://raw.githubusercontent.com/actions/publish-action/8bee35f27a4e7e9947706c00bee2badc69dd6585/action.yml; No archive for https://github.com/actions/publish-action/releases/tag/v0.4.0; No verified response for https://raw.githubusercontent.com/actions/publish-action/23f4c6f12633a2da8f44938b71fde9afec138fb4/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/publish-action",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        },
+        {
+          "id": "github-actions.publish-action.node16",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20260213155255/https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/; No verified response for https://raw.githubusercontent.com/actions/publish-action/8bee35f27a4e7e9947706c00bee2badc69dd6585/action.yml; No verified response for https://raw.githubusercontent.com/actions/publish-action/dca2315f75060c81e52b00dfc86b660107013642/action.yml; No verified response for https://raw.githubusercontent.com/actions/publish-action/f784495ce78a41bac4ed7e34a73f0034015764bb/action.yml; No archive for https://github.com/actions/publish-action/releases/tag/v0.4.0; No verified response for https://raw.githubusercontent.com/actions/publish-action/23f4c6f12633a2da8f44938b71fde9afec138fb4/action.yml",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/publish-action",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        },
+        {
+          "id": "github-actions.publish-action.node20",
+          "confidence": "tentative",
+          "missing": {
+            "source-reachable": "No successful recorded response for https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+            "archive-verified": "No verified response for https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/; No verified response for https://raw.githubusercontent.com/actions/publish-action/f784495ce78a41bac4ed7e34a73f0034015764bb/action.yml; No verified response for https://raw.githubusercontent.com/actions/publish-action/23f4c6f12633a2da8f44938b71fde9afec138fb4/action.yml; No archive for https://github.com/actions/publish-action/releases/tag/v0.4.0",
+            "claim-on-source": "No unambiguous archived vendor block establishes the event and affected range",
+            "successor-valid": "Newest successor release is unknown: pkg:github/actions/publish-action",
+            "date-on-source": "No matching claim was located for the deadline"
+          }
+        }
+      ]
+    }
+  ],
+  "uncovered": [
+    {
+      "action": "lowlighter/metrics",
+      "stars": 17566,
+      "noEvent": "Composite action on the default branch."
+    },
+    {
+      "action": "super-linter/super-linter",
+      "stars": 10711,
+      "noEvent": "Docker action, so no Node.js runtime applies."
+    },
+    {
+      "action": "kucherenko/jscpd",
+      "stars": 6747,
+      "noEvent": "Composite action on the default branch."
+    },
+    {
+      "action": "appleboy/ssh-action",
+      "stars": 6262,
+      "noEvent": "Composite action, so no Node.js runtime applies."
+    },
+    {
+      "action": "platane/snk",
+      "stars": 6245,
+      "noEvent": "Docker action, so no Node.js runtime applies."
+    },
+    {
+      "action": "diggerhq/digger",
+      "stars": 5125,
+      "noEvent": "Composite action, so no Node.js runtime applies."
+    },
+    {
+      "action": "mxschmitt/action-tmate",
+      "stars": 3597,
+      "noEvent": "Only v1.0.0 is an exact tag, so the runtime change between majors cannot be proven."
+    },
+    {
+      "action": "gautamkrishnar/blog-post-workflow",
+      "stars": 3463,
+      "noEvent": "No major tag runs on a retired runtime."
+    },
+    {
+      "action": "tj-actions/changed-files",
+      "stars": 2740,
+      "noEvent": "Composite and Docker releases, so no Node.js runtime applies."
+    },
+    {
+      "action": "subosito/flutter-action",
+      "stars": 2628,
+      "noEvent": "Composite action, so no Node.js runtime applies."
+    },
+    {
+      "action": "actions/typescript-action",
+      "stars": 2423,
+      "noEvent": "Template repository with no release tags."
+    },
+    {
+      "action": "pypa/cibuildwheel",
+      "stars": 2278,
+      "noEvent": "Composite action, so no Node.js runtime applies."
+    },
+    {
+      "action": "google-github-actions/run-gemini-cli",
+      "stars": 2172,
+      "noEvent": "Composite action, so no Node.js runtime applies."
+    },
+    {
+      "action": "stepci/stepci",
+      "stars": 1880,
+      "noEvent": "Docker action, so no Node.js runtime applies."
+    },
+    {
+      "action": "codecov/codecov-action",
+      "stars": 1723
+    },
+    {
+      "action": "openqodex/openqodex",
+      "stars": 1688
+    },
+    {
+      "action": "tauri-apps/tauri-action",
+      "stars": 1644
+    },
+    {
+      "action": "geekplux/markvis",
+      "stars": 1601
+    },
+    {
+      "action": "appleboy/scp-action",
+      "stars": 1586
+    },
+    {
+      "action": "calibreapp/image-actions",
+      "stars": 1577
+    },
+    {
+      "action": "peaceiris/actions-hugo",
+      "stars": 1575
+    },
+    {
+      "action": "aquasecurity/trivy-action",
+      "stars": 1511
+    },
+    {
+      "action": "webfactory/ssh-agent",
+      "stars": 1490
+    },
+    {
+      "action": "cypress-io/github-action",
+      "stars": 1468
+    },
+    {
+      "action": "xu-cheng/latex-action",
+      "stars": 1432
+    },
+    {
+      "action": "amannn/action-semantic-pull-request",
+      "stars": 1429
+    },
+    {
+      "action": "google-github-actions/auth",
+      "stars": 1429
+    },
+    {
+      "action": "githubnext/projections",
+      "stars": 1426
+    },
+    {
+      "action": "slackapi/slack-github-action",
+      "stars": 1368
+    },
+    {
+      "action": "pnpm/action-setup",
+      "stars": 1339
+    },
+    {
+      "action": "reactivecircus/android-emulator-runner",
+      "stars": 1327
+    },
+    {
+      "action": "step-security/harden-runner",
+      "stars": 1327
+    },
+    {
+      "action": "endbug/add-and-commit",
+      "stars": 1292
+    },
+    {
+      "action": "treosh/lighthouse-ci-action",
+      "stars": 1292
+    },
+    {
+      "action": "benchmark-action/github-action-benchmark",
+      "stars": 1276
+    },
+    {
+      "action": "peter-evans/repository-dispatch",
+      "stars": 1220
+    },
+    {
+      "action": "pypa/gh-action-pypi-publish",
+      "stars": 1201
+    },
+    {
+      "action": "dorny/test-reporter",
+      "stars": 1188
+    },
+    {
+      "action": "rtcamp/action-slack-notify",
+      "stars": 1186
+    },
+    {
+      "action": "abarichello/godot-ci",
+      "stars": 1173
+    },
+    {
+      "action": "game-ci/unity-builder",
+      "stars": 1123
+    },
+    {
+      "action": "secfoo-com/secfoo",
+      "stars": 1115
+    },
+    {
+      "action": "pipelab-org/pipelock",
+      "stars": 1070
+    },
+    {
+      "action": "actions/attest-build-provenance",
+      "stars": 1068
+    },
+    {
+      "action": "villesau/ai-codereviewer",
+      "stars": 1057
+    },
+    {
+      "action": "goreleaser/goreleaser-action",
+      "stars": 1040
+    },
+    {
+      "action": "expo/expo-github-action",
+      "stars": 1037
+    },
+    {
+      "action": "appleboy/telegram-action",
+      "stars": 1019
+    },
+    {
+      "action": "ruby/setup-ruby",
+      "stars": 1015
+    },
+    {
+      "action": "akhileshns/heroku-deploy",
+      "stars": 1008
+    }
+  ]
+}
