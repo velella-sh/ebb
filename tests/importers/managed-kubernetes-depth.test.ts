@@ -82,9 +82,15 @@ test("the recording replays to the checked-in registry and coverage without chan
   const result = await collect(await readRecording(resolve(RECORDING_PATH)), selection);
   assert.deepEqual(mergeClaims(current, result.claims, "replay"), current);
   const baseline = await json<{ eligibleKeys: string[]; coveredKeys: string[] }>(BASELINE_PATH);
-  assert.deepEqual([...result.keys].sort(), baseline.eligibleKeys);
   const report = coverageReport(selection, result, current, baseline, true) as unknown as Record<string, unknown>;
   const recorded = await json<Record<string, unknown>>(COVERAGE_PATH);
   assert.deepEqual(report.coverage, recorded.coverage);
   assert.deepEqual(report.uniqueVerifiedFacts, recorded.uniqueVerifiedFacts);
+
+  // A vendor lists new minors and drops old ones, so the page keys need not equal the frozen cohort.
+  const added = "pkg:generic/google-gke@9.99#rapid";
+  const moved = { ...result, keys: [...result.keys.slice(1), added] };
+  const next = coverageReport(selection, moved, current, baseline, true) as unknown as typeof report;
+  assert.deepEqual(next.coverage, recorded.coverage);
+  assert.ok((next.unresolved as { key: string }[]).some(({ key }) => key === added));
 });

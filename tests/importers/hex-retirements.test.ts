@@ -51,9 +51,11 @@ describe("Hex retirements", () => {
     }
     const baseline = await json<{ eligibleKeys: string[] }>(BASELINE_PATH);
     const { facts } = await collect(replayContext(recording), selection);
-    assert.deepEqual(baseline.eligibleKeys, facts.map(({ key }) => key).sort());
     const { coverage } = await json<{ coverage: { numerator: number; denominator: number } }>(COVERAGE_PATH);
-    assert.deepEqual([coverage.numerator, coverage.denominator], [facts.length, baseline.eligibleKeys.length]);
+    // Releases retired after the freeze are inventory: only the frozen cohort is counted.
+    const found = new Set(facts.map(({ key }) => key));
+    const covered = baseline.eligibleKeys.filter((key) => found.has(key)).length;
+    assert.deepEqual([coverage.numerator, coverage.denominator], [covered, baseline.eligibleKeys.length]);
   });
 
   it("replays to the checked-in claims twice", async () => {
