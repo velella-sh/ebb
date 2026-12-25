@@ -10,6 +10,7 @@ import { fromLookupProduct } from "../../src/result-compat.js";
 import { importers } from "../../tools/importers/index.js";
 import { auditManagedDuplicates, managedCoverage, replayManagedVendor } from "../../tools/coverage/managed-versions.js";
 import { exactScheduleDay, readCalendars, readManagedSchedules } from "../../tools/importers/managed-calendars.js";
+import { httpTransport, liveContext } from "../../tools/importers/kit/http.js";
 import { draftManagedRules, managedImporter } from "../../tools/importers/managed-draft.js";
 import { readRecording, replayContext } from "../../tools/importers/recording.js";
 import { runImporter } from "../../tools/importers/run.js";
@@ -86,6 +87,31 @@ for (const vendor of ["aws", "google", "azure"] as const) {
       );
   });
 }
+
+test("live reads ask for English, because a translated calendar fails the structure check", async () => {
+  const calendars = (await readCalendars()).filter(({ purl }) => purl === "pkg:generic/google-gke");
+  const english = replayContext(await readRecording("tests/importers/recordings/managed-google.json"));
+  const translated = await readFile("tests/fixtures/google-gke-release-schedule.zh-cn.html", "utf8");
+  await assert.rejects(
+    readManagedSchedules("google", { now: english.now, fetchText: async () => translated }, calendars),
+    /expected calendar table or product rows missing/,
+  );
+  // Google answers the Node default (`*`) with a translation for some requests.
+  const transport = httpTransport({
+    request: async (url, init) =>
+      new Response(
+        new Headers(init?.headers).get("accept-language") === "en"
+          ? await english.fetchText(String(url), { accept: "text/html" })
+          : translated,
+      ),
+  });
+  const [gke] = await readManagedSchedules(
+    "google",
+    liveContext(english.now, undefined, undefined, transport),
+    calendars,
+  );
+  assert.ok(gke!.rows.some(({ version }) => version === "1.31"));
+});
 
 test("Cloud SQL calendar rows can omit their closing tags", async () => {
   const calendars = await readCalendars();
