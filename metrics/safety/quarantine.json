@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 51585910205,
+  "lastRun": 51783994464,
   "events": [
     {
       "at": "2026-12-23T16:36:41.615Z",
@@ -26,6 +26,15 @@
   ],
   "pending": {
     "hash": "543a91890bffb00a12f15ccc84dc660bad0c52ef380f3ec0f9668c5fa51bf6a3",
-    "confirmed": true
+    "confirmed": true,
+    "items": {
+      "serverless.aws-lambda.dotnet8": "630c38e5f451f6ad",
+      "serverless.aws-lambda.dotnet9": "bb8a7b248e01032d",
+      "serverless.aws-lambda.nodejs16.x": "9b46f52c5628b0fd",
+      "serverless.aws-lambda.nodejs20.x": "3d07efa77661410f",
+      "serverless.aws-lambda.python3.10": "e73e5ae325f4ac01",
+      "serverless.aws-lambda.python3.9": "9fda823f9a4aa499",
+      "serverless.aws-lambda.ruby2.7": "478bb278f6c406d6"
+    }
   }
 }
