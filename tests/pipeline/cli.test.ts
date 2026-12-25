@@ -39,7 +39,7 @@ test("repair handles each failed matrix job and reruns only failed jobs once", (
   const { cwd, read, write, run } = pipeline(
     t,
     `
-"api repos/test/ebb/actions/runs/7/jobs?per_page=100") echo '${JSON.stringify({ jobs })}' ;;
+"api --paginate --slurp repos/test/ebb/actions/runs/7/jobs?per_page=100") echo '${JSON.stringify([{ jobs }])}' ;;
 "api repos/test/ebb/check-runs/0/annotations") echo '[{"message":"selection pin expired"}]' ;;
 "api repos/test/ebb/check-runs/1/annotations") echo '[{"message":"source moved"}]' ;;
 "api repos/test/ebb/check-runs/2/annotations") echo '[{"message":"cache is stale"}]' ;;
