@@ -1,4 +1,4 @@
-Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 57 events
+Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 61 events
 
 - 2026-04-01 (0d ago) [high] pkg:docker/library/alpine
     Rule: container.alpine.eol-3.20-and-older (end-of-life) - Alpine Linux image release lines 3.20 and older are end-of-life
@@ -38,6 +38,8 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 57 events
     Replacement: module.registerHooks()
 - 2026-03-30 (2d ago) [high] pkg:generic/aws-documentdb
     Rule: database.managed.aws-documentdb.3.6.standard (end-of-support) - Amazon DocumentDB 3.6 reaches the end of standard support
+- 2026-03-28 (4d ago) [high] pkg:maven/io.quarkus/quarkus-core
+    Rule: java.framework.quarkus.io.quarkus.quarkus-core.3.20.support (end-of-life) - Quarkus 3.20 reached end of life
 - 2026-03-26 (6d ago) [high] pkg:generic/openai-api/gpt-4-0125-preview
     Rule: ai-models.openai-api.gpt-4-0125-preview.shutdown (end-of-life) - gpt-4-0125-preview shutdown
     Replacement: gpt-4.1
@@ -50,6 +52,8 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 57 events
 - 2026-03-26 (6d ago) [high] pkg:generic/openai-api/gpt-4-turbo-preview
     Rule: ai-models.openai-api.gpt-4-turbo-preview.shutdown (end-of-life) - gpt-4-turbo-preview shutdown
     Replacement: gpt-4.1
+- 2026-03-25 (7d ago) [high] pkg:maven/io.quarkus/quarkus-core
+    Rule: java.framework.quarkus.io.quarkus.quarkus-core.3.32.support (end-of-life) - Quarkus 3.32 reached end of life
 - 2026-03-23 (9d ago) [medium] pkg:generic/amazon-eks
     Rule: kubernetes.amazon-eks.1-32 (end-of-support) - EKS 1.32 cluster is past end of standard support
     Replacement: Amazon EKS 1.35 or later
@@ -87,6 +91,8 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 57 events
 - 2026-02-28 (32d ago) [high] pkg:github/kubernetes/kubernetes
     Rule: kubernetes.release.end-of-life-1.32 (end-of-life) - Kubernetes 1.32 is end-of-life
     Replacement: Kubernetes 1.34 or later
+- 2026-02-26 (34d ago) [high] pkg:maven/io.quarkus/quarkus-core
+    Rule: java.framework.quarkus.io.quarkus.quarkus-core.3.31.support (end-of-life) - Quarkus 3.31 reached end of life
 - 2026-02-19 (41d ago) [high] pkg:generic/anthropic-api/claude-3-5-haiku-20241022
     Rule: ai-models.anthropic-api.claude-3-5-haiku-20241022.shutdown (end-of-life) - claude-3-5-haiku-20241022 shutdown
     Replacement: claude-haiku-4-5-20251001
@@ -133,6 +139,8 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 57 events
     Rule: infrastructure.server.rabbitmq.4.1 (end-of-support) - RabbitMQ 4.1 end of community support
 - 2026-01 [high] pkg:composer/symfony/symfony
     Rule: php.framework.symfony.symfony.symfony.7.3.support (end-of-support) - symfony/symfony 7.3 upstream security support ended
+- 2026-01-28 (63d ago) [high] pkg:maven/io.quarkus/quarkus-core
+    Rule: java.framework.quarkus.io.quarkus.quarkus-core.3.30.support (end-of-life) - Quarkus 3.30 reached end of life
 - 2026-01-22 (69d ago) [high] pkg:generic/scala
     Rule: scala.runtime.eos-3.7 (end-of-support) - Scala 3.7 no longer receives patches
     Replacement: Scala 3.3 LTS or Scala 3.9 LTS

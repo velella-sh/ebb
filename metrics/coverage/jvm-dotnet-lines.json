@@ -1,0 +1,759 @@
+{
+  "schemaVersion": "ebb.jvm-dotnet-lines.v1",
+  "measuredAt": "2026-12-25T00:00:00Z",
+  "commit": "04215f83503ef27852015d571b9810b2fe907610",
+  "products": [
+    {
+      "product": "spring-framework",
+      "purl": "pkg:maven/org.springframework/spring-core",
+      "policy": "https://api.spring.io/projects/spring-framework/generations",
+      "phase": "open-source support",
+      "lines": [
+        {
+          "line": "1.0",
+          "end": null
+        },
+        {
+          "line": "1.1",
+          "end": null
+        },
+        {
+          "line": "1.2",
+          "end": null
+        },
+        {
+          "line": "2.0",
+          "end": null
+        },
+        {
+          "line": "2.5",
+          "end": null
+        },
+        {
+          "line": "3.0",
+          "end": null
+        },
+        {
+          "line": "3.1",
+          "end": null
+        },
+        {
+          "line": "3.2",
+          "end": null
+        },
+        {
+          "line": "4.0",
+          "end": null
+        },
+        {
+          "line": "4.1",
+          "end": null
+        },
+        {
+          "line": "4.2",
+          "end": null
+        },
+        {
+          "line": "4.3",
+          "end": "2020-12-31"
+        },
+        {
+          "line": "5.0",
+          "end": "2020-12-31"
+        },
+        {
+          "line": "5.1",
+          "end": "2020-12-31"
+        },
+        {
+          "line": "5.2",
+          "end": "2021-12-31"
+        },
+        {
+          "line": "5.3",
+          "end": "2024-08-31"
+        },
+        {
+          "line": "6.0",
+          "end": "2024-06-30"
+        },
+        {
+          "line": "6.1",
+          "end": "2025-06-30"
+        },
+        {
+          "line": "6.2",
+          "end": "2026-06-30"
+        },
+        {
+          "line": "7.0",
+          "end": "2027-07-31"
+        },
+        {
+          "line": "7.1",
+          "end": "2027-12-31"
+        }
+      ],
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "product": "quarkus",
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "policy": "https://quarkus.io/eol/",
+      "phase": "community maintenance",
+      "lines": [
+        {
+          "line": "0.11",
+          "end": "2019-03-20"
+        },
+        {
+          "line": "0.12",
+          "end": "2019-04-08"
+        },
+        {
+          "line": "0.13",
+          "end": "2019-04-25"
+        },
+        {
+          "line": "0.14",
+          "end": "2019-05-14"
+        },
+        {
+          "line": "0.15",
+          "end": "2019-06-03"
+        },
+        {
+          "line": "0.16",
+          "end": "2019-06-19"
+        },
+        {
+          "line": "0.17",
+          "end": "2019-06-27"
+        },
+        {
+          "line": "0.18",
+          "end": "2019-07-10"
+        },
+        {
+          "line": "0.19",
+          "end": "2019-07-31"
+        },
+        {
+          "line": "0.20",
+          "end": "2019-08-15"
+        },
+        {
+          "line": "0.21",
+          "end": "2019-09-15"
+        },
+        {
+          "line": "0.22",
+          "end": "2019-09-25"
+        },
+        {
+          "line": "0.23",
+          "end": "2019-10-12"
+        },
+        {
+          "line": "0.24",
+          "end": "2019-10-16"
+        },
+        {
+          "line": "0.25",
+          "end": "2019-10-22"
+        },
+        {
+          "line": "0.26",
+          "end": "2019-10-30"
+        },
+        {
+          "line": "0.27",
+          "end": "2019-11-04"
+        },
+        {
+          "line": "0.28",
+          "end": "2019-11-25"
+        },
+        {
+          "line": "1.0",
+          "end": "2019-12-17"
+        },
+        {
+          "line": "1.1",
+          "end": "2020-01-23"
+        },
+        {
+          "line": "1.2",
+          "end": "2020-03-13"
+        },
+        {
+          "line": "1.3",
+          "end": "2020-04-24"
+        },
+        {
+          "line": "1.4",
+          "end": "2020-06-03"
+        },
+        {
+          "line": "1.5",
+          "end": "2020-07-08"
+        },
+        {
+          "line": "1.6",
+          "end": "2020-08-13"
+        },
+        {
+          "line": "1.7",
+          "end": "2020-09-15"
+        },
+        {
+          "line": "1.8",
+          "end": "2020-10-21"
+        },
+        {
+          "line": "1.9",
+          "end": "2020-11-24"
+        },
+        {
+          "line": "1.10",
+          "end": "2021-01-20"
+        },
+        {
+          "line": "1.11",
+          "end": "2021-02-23"
+        },
+        {
+          "line": "1.12",
+          "end": "2021-03-30"
+        },
+        {
+          "line": "1.13",
+          "end": "2021-06-30"
+        },
+        {
+          "line": "2.0",
+          "end": "2021-07-22"
+        },
+        {
+          "line": "2.1",
+          "end": "2021-08-26"
+        },
+        {
+          "line": "2.2",
+          "end": "2021-12-21"
+        },
+        {
+          "line": "2.3",
+          "end": "2021-10-20"
+        },
+        {
+          "line": "2.4",
+          "end": "2021-11-17"
+        },
+        {
+          "line": "2.5",
+          "end": "2021-12-17"
+        },
+        {
+          "line": "2.6",
+          "end": "2022-01-26"
+        },
+        {
+          "line": "2.7",
+          "end": "2022-05-30"
+        },
+        {
+          "line": "2.8",
+          "end": "2022-05-06"
+        },
+        {
+          "line": "2.9",
+          "end": "2022-06-15"
+        },
+        {
+          "line": "2.10",
+          "end": "2022-07-26"
+        },
+        {
+          "line": "2.11",
+          "end": "2022-08-24"
+        },
+        {
+          "line": "2.12",
+          "end": "2022-09-21"
+        },
+        {
+          "line": "2.13",
+          "end": "2022-11-07"
+        },
+        {
+          "line": "2.14",
+          "end": "2022-12-14"
+        },
+        {
+          "line": "2.15",
+          "end": "2023-01-25"
+        },
+        {
+          "line": "2.16",
+          "end": "2023-10-31"
+        },
+        {
+          "line": "3.0",
+          "end": "2023-05-31"
+        },
+        {
+          "line": "3.1",
+          "end": "2023-07-05"
+        },
+        {
+          "line": "3.2",
+          "end": "2024-07-05"
+        },
+        {
+          "line": "3.3",
+          "end": "2023-09-20"
+        },
+        {
+          "line": "3.4",
+          "end": "2023-10-25"
+        },
+        {
+          "line": "3.5",
+          "end": "2023-11-29"
+        },
+        {
+          "line": "3.6",
+          "end": "2024-01-31"
+        },
+        {
+          "line": "3.7",
+          "end": "2024-02-28"
+        },
+        {
+          "line": "3.8",
+          "end": "2025-02-28"
+        },
+        {
+          "line": "3.9",
+          "end": "2024-04-30"
+        },
+        {
+          "line": "3.10",
+          "end": "2024-05-29"
+        },
+        {
+          "line": "3.11",
+          "end": "2024-06-26"
+        },
+        {
+          "line": "3.12",
+          "end": "2024-07-31"
+        },
+        {
+          "line": "3.13",
+          "end": "2024-08-28"
+        },
+        {
+          "line": "3.14",
+          "end": "2024-09-25"
+        },
+        {
+          "line": "3.15",
+          "end": "2025-09-25"
+        },
+        {
+          "line": "3.16",
+          "end": "2024-11-27"
+        },
+        {
+          "line": "3.17",
+          "end": "2025-01-29"
+        },
+        {
+          "line": "3.18",
+          "end": "2025-02-26"
+        },
+        {
+          "line": "3.19",
+          "end": "2025-03-28"
+        },
+        {
+          "line": "3.20",
+          "end": "2026-03-28"
+        },
+        {
+          "line": "3.21",
+          "end": "2025-04-30"
+        },
+        {
+          "line": "3.22",
+          "end": "2025-05-28"
+        },
+        {
+          "line": "3.23",
+          "end": "2025-06-25"
+        },
+        {
+          "line": "3.24",
+          "end": "2025-07-30"
+        },
+        {
+          "line": "3.25",
+          "end": "2025-08-28"
+        },
+        {
+          "line": "3.26",
+          "end": "2025-09-24"
+        },
+        {
+          "line": "3.27",
+          "end": "2026-09-24"
+        },
+        {
+          "line": "3.28",
+          "end": "2025-10-29"
+        },
+        {
+          "line": "3.29",
+          "end": "2025-11-26"
+        },
+        {
+          "line": "3.30",
+          "end": "2026-01-28"
+        },
+        {
+          "line": "3.31",
+          "end": "2026-02-26"
+        },
+        {
+          "line": "3.32",
+          "end": "2026-03-25"
+        },
+        {
+          "line": "3.33",
+          "end": null
+        },
+        {
+          "line": "3.34",
+          "end": "2026-05-01"
+        },
+        {
+          "line": "3.35",
+          "end": "2026-05-27"
+        },
+        {
+          "line": "3.36",
+          "end": "2026-06-24"
+        },
+        {
+          "line": "3.37",
+          "end": "2026-07-29"
+        },
+        {
+          "line": "3.38",
+          "end": "2026-08-26"
+        },
+        {
+          "line": "3.39",
+          "end": "2026-09-30"
+        },
+        {
+          "line": "3.40",
+          "end": null
+        },
+        {
+          "line": "4.0",
+          "end": null
+        }
+      ],
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "product": "tomcat",
+      "purl": "pkg:maven/org.apache.tomcat/tomcat",
+      "policy": "https://tomcat.apache.org/whichversion.html",
+      "phase": "support",
+      "lines": [
+        {
+          "line": "3.0",
+          "end": null
+        },
+        {
+          "line": "3.1",
+          "end": null
+        },
+        {
+          "line": "3.2",
+          "end": null
+        },
+        {
+          "line": "3.3",
+          "end": "2004-03-09"
+        },
+        {
+          "line": "4.0",
+          "end": null
+        },
+        {
+          "line": "4.1",
+          "end": "2009-06-25"
+        },
+        {
+          "line": "5.0",
+          "end": null
+        },
+        {
+          "line": "5.5",
+          "end": null,
+          "stated": "2012-09-31",
+          "note": "The stated day does not exist."
+        },
+        {
+          "line": "6.0",
+          "end": "2016-12-31"
+        },
+        {
+          "line": "7.0",
+          "end": "2021-03-31"
+        },
+        {
+          "line": "8.0",
+          "end": "2018-06-30"
+        },
+        {
+          "line": "8.5",
+          "end": "2024-03-31"
+        },
+        {
+          "line": "9.0",
+          "end": "2027-03-31"
+        },
+        {
+          "line": "10.0",
+          "end": "2022-10-31"
+        },
+        {
+          "line": "10.1",
+          "end": null
+        },
+        {
+          "line": "11.0",
+          "end": null
+        }
+      ],
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "product": "ef-core",
+      "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+      "policy": "https://learn.microsoft.com/en-us/ef/core/what-is-new/",
+      "phase": "support",
+      "lines": [
+        {
+          "line": "1.0",
+          "end": "2019-06-27"
+        },
+        {
+          "line": "1.1",
+          "end": "2019-06-27"
+        },
+        {
+          "line": "2.0",
+          "end": "2018-10-01"
+        },
+        {
+          "line": "2.1",
+          "end": "2021-08-21"
+        },
+        {
+          "line": "2.2",
+          "end": "2019-12-23"
+        },
+        {
+          "line": "3.0",
+          "end": "2020-03-03"
+        },
+        {
+          "line": "3.1",
+          "end": "2022-12-13"
+        },
+        {
+          "line": "5.0",
+          "end": "2022-05-10"
+        },
+        {
+          "line": "6.0",
+          "end": "2024-11-12"
+        },
+        {
+          "line": "7.0",
+          "end": "2024-05-14"
+        },
+        {
+          "line": "8.0",
+          "end": "2026-11-10"
+        },
+        {
+          "line": "9.0",
+          "end": "2026-11-10"
+        },
+        {
+          "line": "10.0",
+          "end": "2028-11-10"
+        },
+        {
+          "line": "11.0",
+          "end": "2028-11-14"
+        }
+      ],
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "product": "hibernate",
+      "purl": "pkg:maven/org.hibernate.orm/hibernate-core",
+      "policy": "https://hibernate.org/support/maintenance-policy/",
+      "accessedAt": "2026-12-25",
+      "phase": "community maintenance",
+      "note": "The policy labels series end-of-life and states no end date, so no line has one. hibernate.org answered HTTP 526, so both pages were read from archive copies: https://web.archive.org/web/20260818233511/https://hibernate.org/support/maintenance-policy/ and https://web.archive.org/web/20261214225625/https://hibernate.org/orm/releases/. No rules until the live pages can be verified.",
+      "lines": [
+        {
+          "line": "1.0",
+          "end": null
+        },
+        {
+          "line": "1.1",
+          "end": null
+        },
+        {
+          "line": "1.2",
+          "end": null
+        },
+        {
+          "line": "2.0",
+          "end": null
+        },
+        {
+          "line": "2.1",
+          "end": null
+        },
+        {
+          "line": "3.0",
+          "end": null
+        },
+        {
+          "line": "3.1",
+          "end": null
+        },
+        {
+          "line": "3.2",
+          "end": null
+        },
+        {
+          "line": "3.3",
+          "end": null
+        },
+        {
+          "line": "3.5",
+          "end": null
+        },
+        {
+          "line": "3.6",
+          "end": null
+        },
+        {
+          "line": "4.0",
+          "end": null
+        },
+        {
+          "line": "4.1",
+          "end": null
+        },
+        {
+          "line": "4.2",
+          "end": null
+        },
+        {
+          "line": "4.3",
+          "end": null
+        },
+        {
+          "line": "5.0",
+          "end": null
+        },
+        {
+          "line": "5.1",
+          "end": null
+        },
+        {
+          "line": "5.2",
+          "end": null
+        },
+        {
+          "line": "5.3",
+          "end": null
+        },
+        {
+          "line": "5.4",
+          "end": null
+        },
+        {
+          "line": "5.5",
+          "end": null
+        },
+        {
+          "line": "5.6",
+          "end": null
+        },
+        {
+          "line": "6.0",
+          "end": null
+        },
+        {
+          "line": "6.1",
+          "end": null
+        },
+        {
+          "line": "6.2",
+          "end": null
+        },
+        {
+          "line": "6.3",
+          "end": null
+        },
+        {
+          "line": "6.4",
+          "end": null
+        },
+        {
+          "line": "6.5",
+          "end": null
+        },
+        {
+          "line": "6.6",
+          "end": null
+        },
+        {
+          "line": "7.0",
+          "end": null
+        },
+        {
+          "line": "7.1",
+          "end": null
+        },
+        {
+          "line": "7.2",
+          "end": null
+        },
+        {
+          "line": "7.3",
+          "end": null
+        },
+        {
+          "line": "7.4",
+          "end": null
+        }
+      ]
+    }
+  ]
+}

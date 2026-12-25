@@ -2,7 +2,7 @@
   "asOf": "2026-04-01",
   "within": "90d",
   "since": "2026-01-01",
-  "count": 57,
+  "count": 61,
   "items": [
     {
       "ruleId": "container.alpine.eol-3.20-and-older",
@@ -360,6 +360,28 @@
       "reviewedAt": "2026-12-20"
     },
     {
+      "ruleId": "java.framework.quarkus.io.quarkus.quarkus-core.3.20.support",
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "ecosystem": "java",
+      "event": "end-of-life",
+      "title": "Quarkus 3.20 reached end of life",
+      "severity": "high",
+      "deadline": "2026-03-28",
+      "daysAgo": 4,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Quarkus End-of-Life releases",
+          "url": "https://quarkus.io/eol/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://web.archive.org/web/20261225152325/https://quarkus.io/eol/",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "reviewedAt": "2026-12-25"
+    },
+    {
       "ruleId": "ai-models.openai-api.gpt-4-0125-preview.shutdown",
       "purl": "pkg:generic/openai-api/gpt-4-0125-preview",
       "ecosystem": "ai-models",
@@ -446,6 +468,28 @@
         }
       ],
       "reviewedAt": "2026-12-20"
+    },
+    {
+      "ruleId": "java.framework.quarkus.io.quarkus.quarkus-core.3.32.support",
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "ecosystem": "java",
+      "event": "end-of-life",
+      "title": "Quarkus 3.32 reached end of life",
+      "severity": "high",
+      "deadline": "2026-03-25",
+      "daysAgo": 7,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Quarkus End-of-Life releases",
+          "url": "https://quarkus.io/eol/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://web.archive.org/web/20261225152325/https://quarkus.io/eol/",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "ruleId": "kubernetes.amazon-eks.1-32",
@@ -797,6 +841,28 @@
         }
       ],
       "reviewedAt": "2026-12-06"
+    },
+    {
+      "ruleId": "java.framework.quarkus.io.quarkus.quarkus-core.3.31.support",
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "ecosystem": "java",
+      "event": "end-of-life",
+      "title": "Quarkus 3.31 reached end of life",
+      "severity": "high",
+      "deadline": "2026-02-26",
+      "daysAgo": 34,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Quarkus End-of-Life releases",
+          "url": "https://quarkus.io/eol/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://web.archive.org/web/20261225152325/https://quarkus.io/eol/",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "ruleId": "ai-models.anthropic-api.claude-3-5-haiku-20241022.shutdown",
@@ -1240,6 +1306,28 @@
       ],
       "reviewedAt": "2026-12-25",
       "datePrecision": "month"
+    },
+    {
+      "ruleId": "java.framework.quarkus.io.quarkus.quarkus-core.3.30.support",
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "ecosystem": "java",
+      "event": "end-of-life",
+      "title": "Quarkus 3.30 reached end of life",
+      "severity": "high",
+      "deadline": "2026-01-28",
+      "daysAgo": 63,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Quarkus End-of-Life releases",
+          "url": "https://quarkus.io/eol/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://web.archive.org/web/20261225152325/https://quarkus.io/eol/",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "ruleId": "scala.runtime.eos-3.7",
