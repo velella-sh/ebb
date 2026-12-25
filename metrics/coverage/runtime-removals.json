@@ -1,0 +1,2217 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-25",
+  "commit": null,
+  "items": [
+    {
+      "runtime": "nodejs",
+      "release": "v14.0.0",
+      "item": "DEP0001 http.OutgoingMessage.prototype.flush",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v8.0.0",
+      "item": "DEP0002 require('_linklist')",
+      "rules": [
+        "nodejs.module.linklist.removed"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v14.0.0",
+      "item": "DEP0003 _writableState.buffer",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v10.0.0",
+      "item": "DEP0004 CryptoStream.prototype.readyState",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v12.0.0",
+      "item": "DEP0006 child_process options.customFds",
+      "rules": [
+        "nodejs.symbol.child-process.customfds"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v9.0.0",
+      "item": "DEP0007 Replace cluster worker.suicide with worker.exitedAfterDisconnect",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v14.0.0",
+      "item": "DEP0009 crypto.pbkdf2 without digest",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v11.0.0",
+      "item": "DEP0010 crypto.createCredentials",
+      "rules": [
+        "nodejs.symbol.crypto.createcredentials"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v11.0.0",
+      "item": "DEP0011 crypto.Credentials",
+      "rules": [
+        "nodejs.symbol.crypto.credentials"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v9.0.0",
+      "item": "DEP0012 Domain.dispose",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v10.0.0",
+      "item": "DEP0013 fs asynchronous function without callback",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v8.0.0",
+      "item": "DEP0014 fs.read legacy String interface",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v8.0.0",
+      "item": "DEP0015 fs.readSync legacy String interface",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v14.0.0",
+      "item": "DEP0016 GLOBAL/root",
+      "rules": [
+        "nodejs.symbol.global-alias.removed"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v9.0.0",
+      "item": "DEP0017 Intl.v8BreakIterator",
+      "rules": [
+        "nodejs.symbol.intl.v8breakiterator"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v15.0.0",
+      "item": "DEP0018 Unhandled promise rejections",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v12.0.0",
+      "item": "DEP0019 require('.') resolved outside directory",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v15.0.0",
+      "item": "DEP0020 Server.connections",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v12.0.0",
+      "item": "DEP0021 Server.listenFD",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v14.0.0",
+      "item": "DEP0022 os.tmpDir()",
+      "rules": [
+        "nodejs.symbol.os.tmpdir"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v12.0.0",
+      "item": "DEP0023 os.getNetworkInterfaces()",
+      "rules": [
+        "nodejs.symbol.os.getnetworkinterfaces"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v9.0.0",
+      "item": "DEP0024 REPLServer.prototype.convertToContext()",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v12.0.0",
+      "item": "DEP0026 util.print()",
+      "rules": [
+        "nodejs.symbol.util.print"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v12.0.0",
+      "item": "DEP0027 util.puts()",
+      "rules": [
+        "nodejs.symbol.util.puts"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v12.0.0",
+      "item": "DEP0028 util.debug()",
+      "rules": [
+        "nodejs.symbol.util.debug"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v12.0.0",
+      "item": "DEP0029 util.error()",
+      "rules": [
+        "nodejs.symbol.util.error"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v25.0.0",
+      "item": "DEP0030 SlowBuffer",
+      "rules": [
+        "nodejs.symbol.slowbuffer"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "unreleased",
+      "item": "DEP0031 ecdh.setPublicKey()",
+      "excluded": "not removed in a released version yet"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v10.0.0",
+      "item": "DEP0041 NODE_REPL_HISTORY_FILE environment variable",
+      "excluded": "command line flag, environment variable or build option, outside source matchers"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v10.0.0",
+      "item": "DEP0042 tls.CryptoStream",
+      "rules": [
+        "nodejs.symbol.tls.cryptostream"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v24.0.0",
+      "item": "DEP0043 tls.SecurePair",
+      "rules": [
+        "nodejs.symbol.tls.securepair"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v23.0.0",
+      "item": "DEP0045 util.isBoolean()",
+      "rules": [
+        "nodejs.symbol.util.isstring"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v23.0.0",
+      "item": "DEP0046 util.isBuffer()",
+      "rules": [
+        "nodejs.symbol.util.isstring"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v23.0.0",
+      "item": "DEP0047 util.isDate()",
+      "rules": [
+        "nodejs.symbol.util.isstring"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v23.0.0",
+      "item": "DEP0048 util.isError()",
+      "rules": [
+        "nodejs.symbol.util.isstring"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v23.0.0",
+      "item": "DEP0049 util.isFunction()",
+      "rules": [
+        "nodejs.symbol.util.isstring"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v23.0.0",
+      "item": "DEP0050 util.isNull()",
+      "rules": [
+        "nodejs.symbol.util.isstring"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v23.0.0",
+      "item": "DEP0051 util.isNullOrUndefined()",
+      "rules": [
+        "nodejs.symbol.util.isstring"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v23.0.0",
+      "item": "DEP0052 util.isNumber()",
+      "rules": [
+        "nodejs.symbol.util.isstring"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v23.0.0",
+      "item": "DEP0053 util.isObject()",
+      "rules": [
+        "nodejs.symbol.util.isstring"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v23.0.0",
+      "item": "DEP0054 util.isPrimitive()",
+      "rules": [
+        "nodejs.symbol.util.isstring"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v23.0.0",
+      "item": "DEP0055 util.isRegExp()",
+      "rules": [
+        "nodejs.symbol.util.isstring"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v23.0.0",
+      "item": "DEP0056 util.isString()",
+      "rules": [
+        "nodejs.symbol.util.isstring"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v23.0.0",
+      "item": "DEP0057 util.isSymbol()",
+      "rules": [
+        "nodejs.symbol.util.isstring"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v23.0.0",
+      "item": "DEP0058 util.isUndefined()",
+      "rules": [
+        "nodejs.symbol.util.isstring"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v23.0.0",
+      "item": "DEP0059 util.log()",
+      "rules": [
+        "nodejs.symbol.util.log"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v11.0.0",
+      "item": "DEP0061 fs.SyncWriteStream",
+      "rules": [
+        "nodejs.symbol.fs.syncwritestream.removed"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v12.0.0",
+      "item": "DEP0062 node --debug",
+      "excluded": "command line flag, environment variable or build option, outside source matchers"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v26.0.0",
+      "item": "DEP0063 ServerResponse.prototype.writeHeader()",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v24.0.0",
+      "item": "DEP0064 tls.createSecurePair()",
+      "rules": [
+        "nodejs.symbol.tls.createsecurepair"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v10.0.0",
+      "item": "DEP0065 repl.REPL_MODE_MAGIC and NODE_REPL_MODE=magic",
+      "excluded": "command line flag, environment variable or build option, outside source matchers"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v24.0.0",
+      "item": "DEP0066 OutgoingMessage.prototype._headers, OutgoingMessage.prototype._headerNames",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v15.0.0",
+      "item": "DEP0068 node debug",
+      "excluded": "command line flag, environment variable or build option, outside source matchers"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v10.0.0",
+      "item": "DEP0069 vm.runInDebugContext(string)",
+      "rules": [
+        "nodejs.symbol.vm.runindebugcontext"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v9.0.0",
+      "item": "DEP0070 async_hooks.currentId()",
+      "rules": [
+        "nodejs.symbol.async-hooks.currentid"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v9.0.0",
+      "item": "DEP0071 async_hooks.triggerId()",
+      "rules": [
+        "nodejs.symbol.async-hooks.triggerid"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v9.0.0",
+      "item": "DEP0072 async_hooks.AsyncResource.triggerId()",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v10.0.0",
+      "item": "DEP0073 Several internal properties of net.Server",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v15.0.0",
+      "item": "DEP0074 REPLServer.bufferedCommand",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v15.0.0",
+      "item": "DEP0075 REPLServer.parseREPLKeyword()",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v18.0.0",
+      "item": "DEP0076 tls.parseCertString()",
+      "rules": [
+        "nodejs.symbol.tls.parsecertstring"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v25.0.0",
+      "item": "DEP0077 Module._debug()",
+      "rules": [
+        "nodejs.symbol.module.debug.removed"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v15.0.0",
+      "item": "DEP0078 REPLServer.turnOffEditorMode()",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v11.0.0",
+      "item": "DEP0079 Custom inspection function on objects via .inspect()",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v24.0.0",
+      "item": "DEP0081 fs.truncate() using a file descriptor",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v15.0.0",
+      "item": "DEP0082 REPLServer.prototype.memory()",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v10.0.0",
+      "item": "DEP0083 Disabling ECDH by setting ecdhCurve to false",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v12.0.0",
+      "item": "DEP0084 requiring bundled internal dependencies",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v10.0.0",
+      "item": "DEP0085 AsyncHooks sensitive API",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v10.0.0",
+      "item": "DEP0086 Remove runInAsyncIdScope",
+      "rules": [
+        "nodejs.symbol.async-hooks.runinasyncidscope.removed"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v11.0.0",
+      "item": "DEP0090 Invalid GCM authentication tag lengths",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v20.0.0",
+      "item": "DEP0091 crypto.DEFAULT_ENCODING",
+      "rules": [
+        "nodejs.symbol.crypto.default-encoding"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "unreleased",
+      "item": "DEP0093 crypto.fips is deprecated and replaced",
+      "excluded": "not removed in a released version yet"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v25.0.0",
+      "item": "DEP0094 Using assert.fail() with more than one argument",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v24.0.0",
+      "item": "DEP0095 timers.enroll()",
+      "rules": [
+        "nodejs.symbol.timers.enroll"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v24.0.0",
+      "item": "DEP0096 timers.unenroll()",
+      "rules": [
+        "nodejs.symbol.timers.unenroll"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "unreleased",
+      "item": "DEP0097 MakeCallback with domain property",
+      "excluded": "not removed in a released version yet"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v12.0.0",
+      "item": "DEP0098 AsyncHooks embedder AsyncResource.emitBefore and AsyncResource.emitAfter APIs",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v23.0.0",
+      "item": "DEP0100 process.assert()",
+      "rules": [
+        "nodejs.symbol.process.assert"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v10.0.0",
+      "item": "DEP0101 --with-lttng",
+      "excluded": "command line flag, environment variable or build option, outside source matchers"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v10.0.0",
+      "item": "DEP0102 Using noAssert in Buffer#(read|write) operations",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v11.0.0",
+      "item": "DEP0105 decipher.finaltol",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v22.0.0",
+      "item": "DEP0106 crypto.createCipher and crypto.createDecipher",
+      "rules": [
+        "nodejs.symbol.crypto.createcipher"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v11.0.0",
+      "item": "DEP0107 tls.convertNPNProtocols()",
+      "rules": [
+        "nodejs.symbol.tls.convertnpnprotocols"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v23.0.0",
+      "item": "DEP0108 zlib.bytesRead",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v16.0.0",
+      "item": "DEP0109 http, https, and tls support for invalid URLs",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v25.0.0",
+      "item": "DEP0112 dgram private APIs",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v12.0.0",
+      "item": "DEP0113 Cipher.setAuthTag(), Decipher.getAuthTag()",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v12.0.0",
+      "item": "DEP0114 crypto._toBuf()",
+      "rules": [
+        "nodejs.symbol.crypto.tobuf.removed"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v12.0.0",
+      "item": "DEP0117 Native crypto handles",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v25.0.0",
+      "item": "DEP0118 dns.lookup() support for a falsy host name",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v12.0.0",
+      "item": "DEP0120 Windows Performance Counter support",
+      "excluded": "command line flag, environment variable or build option, outside source matchers"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v24.0.0",
+      "item": "DEP0121 net._setSimultaneousAccepts()",
+      "rules": [
+        "nodejs.symbol.net.setsimultaneousaccepts"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v24.0.0",
+      "item": "DEP0122 tls Server.prototype.setOptions()",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v25.0.0",
+      "item": "DEP0123 setting the TLS ServerName to an IP address",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v15.0.0",
+      "item": "DEP0124 using REPLServer.rli",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v26.0.0",
+      "item": "DEP0125 require('node:_stream_wrap')",
+      "rules": [
+        "nodejs.module.stream-wrap.removed"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v24.0.0",
+      "item": "DEP0126 timers.active()",
+      "rules": [
+        "nodejs.symbol.timers.active"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v24.0.0",
+      "item": "DEP0127 timers._unrefActive()",
+      "rules": [
+        "nodejs.symbol.timers.unrefactive"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "unreleased",
+      "item": "DEP0128 modules with an invalid main entry and an index.js file",
+      "excluded": "not removed in a released version yet"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v25.0.0",
+      "item": "DEP0129 ChildProcess._channel",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v16.0.0",
+      "item": "DEP0130 Module.createRequireFromPath()",
+      "rules": [
+        "nodejs.symbol.module.createrequirefrompath"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v13.0.0",
+      "item": "DEP0131 Legacy HTTP parser",
+      "excluded": "command line flag, environment variable or build option, outside source matchers"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v25.0.0",
+      "item": "DEP0132 worker.terminate() with callback",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v25.0.0",
+      "item": "DEP0135 WriteStream.open() and ReadStream.open() are internal",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v25.0.0",
+      "item": "DEP0137 Closing fs.FileHandle on garbage collection",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v15.0.0",
+      "item": "DEP0143 Transform._transformState",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v25.0.0",
+      "item": "DEP0147 fs.rmdir(path, { recursive: true })",
+      "rules": [
+        "nodejs.symbol.fs.rmdir-recursive"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v17.0.0",
+      "item": "DEP0148 Folder mappings in \"exports\" (trailing \"/\")",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v19.0.0",
+      "item": "DEP0150 Changing the value of process.config",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v25.0.0",
+      "item": "DEP0152 Extension PerformanceEntry properties",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v18.0.0",
+      "item": "DEP0153 dns.lookup and dnsPromises.lookup options type coercion",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v25.0.0",
+      "item": "DEP0154 RSA-PSS generate key pair options",
+      "rules": [
+        "nodejs.symbol.crypto.rsa-pss-options"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "unreleased",
+      "item": "DEP0155 Trailing slashes in pattern specifier resolutions",
+      "excluded": "not removed in a released version yet"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v18.0.0",
+      "item": "DEP0157 Thenable support in streams",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v18.0.0",
+      "item": "DEP0159 ERR_INVALID_CALLBACK",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v25.0.0",
+      "item": "DEP0160 process.on('multipleResolves', handler)",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v19.0.0",
+      "item": "DEP0162 fs.write(), fs.writeFileSync() coercion to string",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v20.0.0",
+      "item": "DEP0164 process.exit(code), process.exitCode coercion to integer",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v23.0.0",
+      "item": "DEP0165 --trace-atomics-wait",
+      "excluded": "command line flag, environment variable or build option, outside source matchers"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "unreleased",
+      "item": "DEP0166 Double slashes in imports and exports targets",
+      "excluded": "not removed in a released version yet"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v25.0.0",
+      "item": "DEP0170 Invalid port when using url.parse()",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v25.0.0",
+      "item": "DEP0172 The asyncResource property of AsyncResource bound functions",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v25.0.0",
+      "item": "DEP0173 the assert.CallTracker class",
+      "rules": [
+        "nodejs.symbol.assert.calltracker"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v25.0.0",
+      "item": "DEP0176 fs.F_OK, fs.R_OK, fs.W_OK, fs.X_OK",
+      "rules": [
+        "nodejs.symbol.fs.access-constants"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v21.7.0, v20.12.0",
+      "item": "DEP0177 util.types.isWebAssemblyCompiledModule",
+      "rules": [
+        "nodejs.symbol.util.types.iswebassemblycompiledmodule.removed"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v24.0.0",
+      "item": "DEP0178 dirent.path",
+      "excluded": "instance member; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "unreleased",
+      "item": "DEP0179 Hash constructor",
+      "excluded": "not removed in a released version yet"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "unreleased",
+      "item": "DEP0180 fs.Stats constructor",
+      "excluded": "not removed in a released version yet"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "unreleased",
+      "item": "DEP0181 Hmac constructor",
+      "excluded": "not removed in a released version yet"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v26.0.0",
+      "item": "DEP0182 Short GCM authentication tags without explicit authTagLength",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "unreleased",
+      "item": "DEP0183 OpenSSL engine-based APIs",
+      "excluded": "not removed in a released version yet"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "unreleased",
+      "item": "DEP0184 Instantiating node:zlib classes without new",
+      "excluded": "not removed in a released version yet"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v25.0.0",
+      "item": "DEP0185 Instantiating node:repl classes without new",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "unreleased",
+      "item": "DEP0187 Passing invalid argument types to fs.existsSync",
+      "excluded": "not removed in a released version yet"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "unreleased",
+      "item": "DEP0192 require('node:_tls_common') and require('node:_tls_wrap')",
+      "excluded": "not removed in a released version yet"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v26.0.0",
+      "item": "DEP0193 require('node:_stream_*')",
+      "rules": [
+        "nodejs.module.stream-internals.removed"
+      ]
+    },
+    {
+      "runtime": "nodejs",
+      "release": "v24.2.0, v22.23.0",
+      "item": "DEP0194 HTTP/2 priority signaling",
+      "excluded": "behavior or argument-value change with no removed name to match"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "unreleased",
+      "item": "DEP0198 Creating SHAKE-128 and SHAKE-256 digests without an explicit options.outputLength",
+      "excluded": "not removed in a released version yet"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "unreleased",
+      "item": "DEP0203 Passing CryptoKey to node:crypto APIs",
+      "excluded": "not removed in a released version yet"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "unreleased",
+      "item": "DEP0204 KeyObject.from() with non-extractable CryptoKey",
+      "excluded": "not removed in a released version yet"
+    },
+    {
+      "runtime": "nodejs",
+      "release": "unreleased",
+      "item": "DEP0205 module.register()",
+      "excluded": "not removed in a released version yet"
+    },
+    {
+      "runtime": "python",
+      "release": "3.11",
+      "item": "asyncio.coroutine and CoroWrapper",
+      "rules": [
+        "python.symbol.asyncio.coroutine.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.11",
+      "item": "the binhex module",
+      "rules": [
+        "python.module.binhex.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.11",
+      "item": "the binascii hqx functions",
+      "rules": [
+        "python.symbol.binascii.hqx.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.11",
+      "item": "the gettext l*gettext and bind_textdomain_codeset functions",
+      "rules": [
+        "python.symbol.gettext.codeset.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.11",
+      "item": "inspect.getargspec, formatargspec and the Signature.from_* constructors",
+      "rules": [
+        "python.symbol.inspect.getargspec.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.11",
+      "item": "smtpd.MailmanProxy",
+      "rules": [
+        "python.symbol.smtpd.mailmanproxy.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.11",
+      "item": "asyncio create_datagram_endpoint reuse_address",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.11",
+      "item": "__getitem__ on DOMEventStream, FileWrapper, FileInput",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.11",
+      "item": "NullTranslations output_charset methods",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.11",
+      "item": "pathlib.PurePath.__class_getitem__",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.11",
+      "item": "TkappType.split",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.11",
+      "item": "float.__set_format__",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.11",
+      "item": "unittest discovery of namespace packages",
+      "excluded": "behavior change with no removed name to match"
+    },
+    {
+      "runtime": "python",
+      "release": "3.11",
+      "item": "distutils bdist_msi command",
+      "excluded": "command line, packaging or build change, outside source matchers"
+    },
+    {
+      "runtime": "python",
+      "release": "3.11",
+      "item": "--experimental-isolated-subinterpreters configure flag",
+      "excluded": "command line, packaging or build change, outside source matchers"
+    },
+    {
+      "runtime": "python",
+      "release": "3.11",
+      "item": "Tools/scripts Pynche",
+      "excluded": "command line, packaging or build change, outside source matchers"
+    },
+    {
+      "runtime": "python",
+      "release": "3.11",
+      "item": "Removed C APIs",
+      "excluded": "C API; Python source matchers do not read C extensions"
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "asynchat module",
+      "rules": [
+        "python.module.asynchat.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "asyncore module",
+      "rules": [
+        "python.module.asyncore.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "distutils package",
+      "rules": [
+        "python.module.distutils.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "smtpd module",
+      "rules": [
+        "python.module.smtpd.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "imp module, functions and constants",
+      "rules": [
+        "python.module.imp.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "configparser.SafeConfigParser",
+      "rules": [
+        "python.symbol.configparser.safeconfigparser"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "importlib.util.set_package",
+      "rules": [
+        "python.symbol.importlib.util.set-package"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "importlib.util.set_loader",
+      "rules": [
+        "python.symbol.importlib.util.set-loader"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "importlib.util.module_for_loader",
+      "rules": [
+        "python.symbol.importlib.util.module-for-loader"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "io.OpenWrapper",
+      "rules": [
+        "python.symbol.io.openwrapper"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "locale.format",
+      "rules": [
+        "python.symbol.locale.format"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "sqlite3.enable_shared_cache",
+      "rules": [
+        "python.symbol.sqlite3.enable-shared-cache"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "sqlite3.OptimizedUnicode",
+      "rules": [
+        "python.symbol.sqlite3.optimizedunicode"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "ssl.RAND_pseudo_bytes",
+      "rules": [
+        "python.symbol.ssl.rand-pseudo-bytes"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "ssl.match_hostname",
+      "rules": [
+        "python.symbol.ssl.match-hostname"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "ssl.wrap_socket",
+      "rules": [
+        "python.symbol.ssl.wrap-socket"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "unittest.TestCase method aliases and assertDictContainsSubset",
+      "rules": [
+        "python.symbol.unittest.removed-aliases"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "importlib.abc.Finder",
+      "rules": [
+        "python.symbol.importlib.abc.finder.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "pkgutil.ImpImporter and ImpLoader",
+      "rules": [
+        "python.symbol.pkgutil.impimporter.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "ftplib.FTP_TLS.ssl_version",
+      "rules": [
+        "python.symbol.ftplib.ssl-version.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "the keyfile, certfile and check_hostname parameters of ftplib, imaplib, poplib, smtplib and http.client",
+      "rules": [
+        "python.symbol.stdlib.keyfile-certfile.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "unittest._TextTestResult",
+      "rules": [
+        "python.symbol.unittest.texttestresult-alias.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "configparser ParsingError.filename and ConfigParser.readfp",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "gzip.GzipFile.filename",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "importlib module_repr",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "find_loader() and find_module() methods",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "unittest loadTestsFromModule use_load_tests",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "xml.etree.ElementTree.Element.copy",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "zipimport find_loader and find_module",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "smtplib starttls keyfile and certfile",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "enum EnumMeta.__getattr__",
+      "excluded": "behavior change with no removed name to match"
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "hashlib pure Python pbkdf2_hmac",
+      "excluded": "behavior change with no removed name to match"
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "webbrowser obsolete browser support",
+      "excluded": "behavior change with no removed name to match"
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "Jython compatibility hacks",
+      "excluded": "behavior change with no removed name to match"
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "ctypes _use_broken_old_ctypes_structure_semantics_",
+      "excluded": "behavior change with no removed name to match"
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "ensurepip bundled setuptools",
+      "excluded": "command line, packaging or build change, outside source matchers"
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "documentation suspicious rule",
+      "excluded": "command line, packaging or build change, outside source matchers"
+    },
+    {
+      "runtime": "python",
+      "release": "3.12",
+      "item": "Removed C APIs",
+      "excluded": "C API; Python source matchers do not read C extensions"
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "aifc module",
+      "rules": [
+        "python.module.aifc.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "audioop module",
+      "rules": [
+        "python.module.audioop.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "cgi module",
+      "rules": [
+        "python.module.cgi.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "cgitb module",
+      "rules": [
+        "python.module.cgitb.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "chunk module",
+      "rules": [
+        "python.module.chunk.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "crypt module",
+      "rules": [
+        "python.module.crypt.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "imghdr module",
+      "rules": [
+        "python.module.imghdr.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "mailcap module",
+      "rules": [
+        "python.module.mailcap.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "msilib module",
+      "rules": [
+        "python.module.msilib.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "nis module",
+      "rules": [
+        "python.module.nis.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "nntplib module",
+      "rules": [
+        "python.module.nntplib.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "ossaudiodev module",
+      "rules": [
+        "python.module.ossaudiodev.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "pipes module",
+      "rules": [
+        "python.module.pipes.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "sndhdr module",
+      "rules": [
+        "python.module.sndhdr.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "spwd module",
+      "rules": [
+        "python.module.spwd.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "sunau module",
+      "rules": [
+        "python.module.sunau.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "telnetlib module",
+      "rules": [
+        "python.module.telnetlib.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "uu module",
+      "rules": [
+        "python.module.uu.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "xdrlib module",
+      "rules": [
+        "python.module.xdrlib.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "lib2to3 module",
+      "rules": [
+        "python.module.lib2to3.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "locale.resetlocale",
+      "rules": [
+        "python.symbol.locale.resetlocale"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "unittest.findTestCases, makeSuite, getTestCaseNames",
+      "rules": [
+        "python.symbol.unittest.make-suite"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "urllib.request.urlopen cafile, capath, cadefault",
+      "rules": [
+        "python.symbol.urllib.request.urlopen-cafile"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "webbrowser.MacOSX",
+      "rules": [
+        "python.symbol.webbrowser.macosx"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "configparser.LegacyInterpolation",
+      "rules": [
+        "python.symbol.configparser.legacyinterpolation.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "opcode.is_pseudo, MIN_PSEUDO_OPCODE, MAX_PSEUDO_OPCODE and ENABLE_SPECIALIZATION",
+      "rules": [
+        "python.symbol.opcode.pseudo.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "re.template, re.TEMPLATE and re.T",
+      "rules": [
+        "python.symbol.re.template.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "the tkinter.tix module",
+      "rules": [
+        "python.module.tkinter.tix.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "the typing.io and typing.re namespaces",
+      "rules": [
+        "python.module.typing.io-re.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "turtle RawTurtle.settiltangle",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "unittest TestProgram.usageExit",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "importlib.metadata EntryPoint subscript access",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "webbrowser MacOSXOSAScript._name",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "chained classmethod descriptors",
+      "excluded": "behavior change with no removed name to match"
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "frame.clear on a suspended frame",
+      "excluded": "behavior change with no removed name to match"
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "pathlib.Path as context manager",
+      "excluded": "behavior change with no removed name to match"
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "TypedDict keyword argument syntax",
+      "excluded": "behavior change with no removed name to match"
+    },
+    {
+      "runtime": "python",
+      "release": "3.13",
+      "item": "Removed C APIs",
+      "excluded": "C API; Python source matchers do not read C extensions"
+    },
+    {
+      "runtime": "python",
+      "release": "3.14",
+      "item": "the type, choices and metavar parameters of argparse.BooleanOptionalAction",
+      "rules": [
+        "python.symbol.argparse.booleanoptionalaction-params.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.14",
+      "item": "ast.Bytes, Ellipsis, NameConstant, Num and Str",
+      "rules": [
+        "python.symbol.ast.constant-aliases.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.14",
+      "item": "the asyncio child watcher classes and functions",
+      "rules": [
+        "python.symbol.asyncio.child-watchers.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.14",
+      "item": "the isdst parameter of email.utils.localtime",
+      "rules": [
+        "python.symbol.email.utils.localtime-isdst.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.14",
+      "item": "importlib.abc.ResourceReader, Traversable and TraversableResources",
+      "rules": [
+        "python.symbol.importlib.abc.resources.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.14",
+      "item": "pkgutil.get_loader and find_loader",
+      "rules": [
+        "python.symbol.pkgutil.get-loader.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.14",
+      "item": "pty.master_open and slave_open",
+      "rules": [
+        "python.symbol.pty.master-open.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.14",
+      "item": "sqlite3.version and version_info",
+      "rules": [
+        "python.symbol.sqlite3.version.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.14",
+      "item": "urllib.parse.Quoter",
+      "rules": [
+        "python.symbol.urllib.parse.quoter.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.14",
+      "item": "urllib.request.URLopener and FancyURLopener",
+      "rules": [
+        "python.symbol.urllib.request.urlopener.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.14",
+      "item": "ast.Constant.n and .s",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.14",
+      "item": "asyncio AbstractEventLoopPolicy child watcher methods",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.14",
+      "item": "argparse nested argument groups",
+      "excluded": "behavior change with no removed name to match"
+    },
+    {
+      "runtime": "python",
+      "release": "3.14",
+      "item": "asyncio.get_event_loop implicit loop creation",
+      "excluded": "behavior change with no removed name to match"
+    },
+    {
+      "runtime": "python",
+      "release": "3.14",
+      "item": "itertools copy and pickle support",
+      "excluded": "behavior change with no removed name to match"
+    },
+    {
+      "runtime": "python",
+      "release": "3.14",
+      "item": "pathlib.Path extra keyword arguments",
+      "excluded": "behavior change with no removed name to match"
+    },
+    {
+      "runtime": "python",
+      "release": "3.14",
+      "item": "PurePath.relative_to extra positional arguments",
+      "excluded": "behavior change with no removed name to match"
+    },
+    {
+      "runtime": "python",
+      "release": "3.14",
+      "item": "sqlite3 named placeholders with a sequence",
+      "excluded": "behavior change with no removed name to match"
+    },
+    {
+      "runtime": "python",
+      "release": "3.14",
+      "item": "Removed C APIs",
+      "excluded": "C API; Python source matchers do not read C extensions"
+    },
+    {
+      "runtime": "python",
+      "release": "3.15",
+      "item": "ctypes.SetPointerType",
+      "rules": [
+        "python.symbol.ctypes.setpointertype.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.15",
+      "item": "glob.glob0 and glob1",
+      "rules": [
+        "python.symbol.glob.glob0.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.15",
+      "item": "http.server.CGIHTTPRequestHandler",
+      "rules": [
+        "python.symbol.http.server.cgihttprequesthandler.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.15",
+      "item": "the package parameter of importlib.resources.files",
+      "rules": [
+        "python.symbol.importlib.resources.files-package.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.15",
+      "item": "platform.java_ver",
+      "rules": [
+        "python.symbol.platform.java-ver.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.15",
+      "item": "the sre_compile, sre_constants and sre_parse modules",
+      "rules": [
+        "python.module.sre.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.15",
+      "item": "the check_home parameter of sysconfig.is_python_build",
+      "rules": [
+        "python.symbol.sysconfig.is-python-build-check-home.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.15",
+      "item": "typing.no_type_check_decorator",
+      "rules": [
+        "python.symbol.typing.no-type-check-decorator.removed"
+      ]
+    },
+    {
+      "runtime": "python",
+      "release": "3.15",
+      "item": "Loader.load_module",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.15",
+      "item": "pathlib.PurePath.is_reserved",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.15",
+      "item": "types.CodeType.co_lnotab",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.15",
+      "item": "wave getmark, setmark, getmarkers",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.15",
+      "item": "zipimporter.load_module",
+      "excluded": "instance member or method; a matcher cannot tell the receiver's type"
+    },
+    {
+      "runtime": "python",
+      "release": "3.15",
+      "item": "ast node constructor arguments",
+      "excluded": "behavior change with no removed name to match"
+    },
+    {
+      "runtime": "python",
+      "release": "3.15",
+      "item": "datetime.strptime day without year",
+      "excluded": "behavior change with no removed name to match"
+    },
+    {
+      "runtime": "python",
+      "release": "3.15",
+      "item": "threading.RLock extra arguments",
+      "excluded": "behavior change with no removed name to match"
+    },
+    {
+      "runtime": "python",
+      "release": "3.15",
+      "item": "typing.NamedTuple keyword syntax",
+      "excluded": "behavior change with no removed name to match"
+    },
+    {
+      "runtime": "python",
+      "release": "3.15",
+      "item": "typing.TypedDict without fields",
+      "excluded": "behavior change with no removed name to match"
+    },
+    {
+      "runtime": "python",
+      "release": "3.15",
+      "item": "collections.abc.ByteString",
+      "excluded": "only dropped from __all__; the name still resolves"
+    },
+    {
+      "runtime": "python",
+      "release": "3.15",
+      "item": "typing.ByteString",
+      "excluded": "only dropped from __all__; the name still resolves"
+    },
+    {
+      "runtime": "python",
+      "release": "3.15",
+      "item": "http.server --cgi flag",
+      "excluded": "command line, packaging or build change, outside source matchers"
+    },
+    {
+      "runtime": "python",
+      "release": "3.15",
+      "item": "Removed C APIs",
+      "excluded": "C API; Python source matchers do not read C extensions"
+    },
+    {
+      "runtime": "java",
+      "release": "9",
+      "item": "sun.misc.BASE64Encoder and BASE64Decoder",
+      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+    },
+    {
+      "runtime": "java",
+      "release": "9",
+      "item": "the com.sun.image.codec.jpeg package",
+      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+    },
+    {
+      "runtime": "java",
+      "release": "9",
+      "item": "LogManager and Pack200 property change listener methods",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "9",
+      "item": "sun.reflect.Reflection.getCallerClass(int)",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "9",
+      "item": "methods taking java.awt.peer types",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "9",
+      "item": "sun.misc.Unsafe",
+      "excluded": "not a removal from the supported API, or a tooling option"
+    },
+    {
+      "runtime": "java",
+      "release": "9",
+      "item": "java.awt.peer accessibility",
+      "excluded": "not a removal from the supported API, or a tooling option"
+    },
+    {
+      "runtime": "java",
+      "release": "9",
+      "item": "compact profile tool options",
+      "excluded": "not a removal from the supported API, or a tooling option"
+    },
+    {
+      "runtime": "java",
+      "release": "10",
+      "item": "com.sun.java.browser.plugin2.DOM and sun.plugin.dom.DOMObject",
+      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+    },
+    {
+      "runtime": "java",
+      "release": "11",
+      "item": "javax.security.auth.Policy",
+      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+    },
+    {
+      "runtime": "java",
+      "release": "11",
+      "item": "System and Runtime runFinalizersOnExit",
+      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+    },
+    {
+      "runtime": "java",
+      "release": "11",
+      "item": "SecurityManager check methods",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "11",
+      "item": "Thread.destroy()",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "11",
+      "item": "Thread.stop(Throwable)",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "11",
+      "item": "the javax.xml.bind (JAXB) module",
+      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+    },
+    {
+      "runtime": "java",
+      "release": "11",
+      "item": "the javax.xml.ws and javax.jws (JAX-WS) modules",
+      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+    },
+    {
+      "runtime": "java",
+      "release": "11",
+      "item": "the javax.activation module",
+      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+    },
+    {
+      "runtime": "java",
+      "release": "11",
+      "item": "the javax.annotation common annotations module",
+      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+    },
+    {
+      "runtime": "java",
+      "release": "11",
+      "item": "the CORBA modules",
+      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+    },
+    {
+      "runtime": "java",
+      "release": "11",
+      "item": "the java.transaction module's javax.transaction exceptions",
+      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+    },
+    {
+      "runtime": "java",
+      "release": "12",
+      "item": "finalize methods on file streams, Deflater, Inflater and ZipFile",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "13",
+      "item": "Runtime.traceInstructions and traceMethodCalls",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "14",
+      "item": "the java.security.acl package",
+      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+    },
+    {
+      "runtime": "java",
+      "release": "14",
+      "item": "java.util.jar.Pack200",
+      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+    },
+    {
+      "runtime": "java",
+      "release": "15",
+      "item": "Nashorn JavaScript engine",
+      "rules": [
+        "java.api.nashorn.removed"
+      ]
+    },
+    {
+      "runtime": "java",
+      "release": "15",
+      "item": "RMIConnectorServer.CREDENTIAL_TYPES",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "15",
+      "item": "ConstantBootstraps and Modifier constructors",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "16",
+      "item": "ToolProvider constructor",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "17",
+      "item": "the java.rmi.activation package",
+      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+    },
+    {
+      "runtime": "java",
+      "release": "18",
+      "item": "ICC_Profile, ColorModel and IndexColorModel finalize",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "21",
+      "item": "java.lang.Compiler",
+      "rules": [
+        "java.api.java-lang-compiler.removed"
+      ]
+    },
+    {
+      "runtime": "java",
+      "release": "21",
+      "item": "javax.management.remote.rmi.RMIIIOPServerImpl",
+      "rules": [
+        "java.api.rmiiiopserverimpl.removed"
+      ]
+    },
+    {
+      "runtime": "java",
+      "release": "21",
+      "item": "ThreadGroup.allowThreadSuspension",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "22",
+      "item": "Thread.countStackFrames",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "23",
+      "item": "the javax.management.loading MLet classes",
+      "rules": [
+        "java.api.mlet.removed"
+      ]
+    },
+    {
+      "runtime": "java",
+      "release": "23",
+      "item": "Thread and ThreadGroup resume, stop and suspend",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "24",
+      "item": "Window.warningString and Context.APPLET fields",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "25",
+      "item": "SynthLookAndFeel.load",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "25",
+      "item": "BasicSliderUI constructor",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "26",
+      "item": "the Applet API (java.applet, JApplet and AppletInitializer)",
+      "rules": [
+        "java.api.applet.removed"
+      ]
+    },
+    {
+      "runtime": "java",
+      "release": "26",
+      "item": "Thread.stop",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "26",
+      "item": "DatagramSocketImpl and MulticastSocket TTL and send methods",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "26",
+      "item": "javax.imageio finalize methods",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "26",
+      "item": "DescriptorSupport.toXMLString and constructor",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "26",
+      "item": "RepaintManager.addDirtyRegionException",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "26",
+      "item": "XMLParseException constructor",
+      "excluded": "instance method, field or constructor; a matcher cannot tell it from the remaining type"
+    },
+    {
+      "runtime": "java",
+      "release": "27",
+      "item": "none",
+      "excluded": "the JDK 27 guide lists no removed APIs"
+    }
+  ]
+}

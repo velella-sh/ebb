@@ -1,0 +1,745 @@
+{
+  "schemaVersion": "ebb.runtime-api-removals.selection.v1",
+  "sources": {
+    "node-deprecations": {
+      "title": "Node.js deprecations",
+      "url": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/api/deprecations.md",
+      "archiveUrl": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/api/deprecations.md",
+      "date": "2026-12-25"
+    },
+    "node-8": {
+      "title": "Node.js 8 changelog",
+      "url": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/changelogs/CHANGELOG_V8.md",
+      "archiveUrl": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/changelogs/CHANGELOG_V8.md",
+      "date": "2026-12-25"
+    },
+    "node-14": {
+      "title": "Node.js 14 changelog",
+      "url": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/changelogs/CHANGELOG_V14.md",
+      "archiveUrl": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/changelogs/CHANGELOG_V14.md",
+      "date": "2026-12-25"
+    },
+    "node-11": {
+      "title": "Node.js 11 changelog",
+      "url": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/changelogs/CHANGELOG_V11.md",
+      "archiveUrl": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/changelogs/CHANGELOG_V11.md",
+      "date": "2026-12-25"
+    },
+    "node-25": {
+      "title": "Node.js 25 changelog",
+      "url": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/changelogs/CHANGELOG_V25.md",
+      "archiveUrl": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/changelogs/CHANGELOG_V25.md",
+      "date": "2026-12-25"
+    },
+    "node-10": {
+      "title": "Node.js 10 changelog",
+      "url": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/changelogs/CHANGELOG_V10.md",
+      "archiveUrl": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/changelogs/CHANGELOG_V10.md",
+      "date": "2026-12-25"
+    },
+    "node-12": {
+      "title": "Node.js 12 changelog",
+      "url": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/changelogs/CHANGELOG_V12.md",
+      "archiveUrl": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/changelogs/CHANGELOG_V12.md",
+      "date": "2026-12-25"
+    },
+    "node-26": {
+      "title": "Node.js 26 changelog",
+      "url": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/changelogs/CHANGELOG_V26.md",
+      "archiveUrl": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/changelogs/CHANGELOG_V26.md",
+      "date": "2026-12-25"
+    },
+    "node-21": {
+      "title": "Node.js 21 changelog",
+      "url": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/changelogs/CHANGELOG_V21.md",
+      "archiveUrl": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/changelogs/CHANGELOG_V21.md",
+      "date": "2026-12-25"
+    },
+    "python-3.11": {
+      "title": "What's New in Python 3.11",
+      "url": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
+      "archiveUrl": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
+      "date": "2026-12-25"
+    },
+    "pep-3.11": {
+      "title": "Python 3.11 release schedule",
+      "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0664.rst",
+      "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0664.rst",
+      "date": "2026-12-25"
+    },
+    "python-3.12": {
+      "title": "What's New in Python 3.12",
+      "url": "https://raw.githubusercontent.com/python/cpython/096a7a6a5d7683234934428ed877ef5c360c3fa1/Doc/whatsnew/3.12.rst",
+      "archiveUrl": "https://raw.githubusercontent.com/python/cpython/096a7a6a5d7683234934428ed877ef5c360c3fa1/Doc/whatsnew/3.12.rst",
+      "date": "2026-12-25"
+    },
+    "pep-3.12": {
+      "title": "Python 3.12 release schedule",
+      "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0693.rst",
+      "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0693.rst",
+      "date": "2026-12-25"
+    },
+    "python-3.13": {
+      "title": "What's New in Python 3.13",
+      "url": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst",
+      "archiveUrl": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst",
+      "date": "2026-12-25"
+    },
+    "pep-3.13": {
+      "title": "Python 3.13 release schedule",
+      "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0719.rst",
+      "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0719.rst",
+      "date": "2026-12-25"
+    },
+    "python-3.14": {
+      "title": "What's New in Python 3.14",
+      "url": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
+      "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
+      "date": "2026-12-25"
+    },
+    "pep-3.14": {
+      "title": "Python 3.14 release schedule",
+      "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
+      "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
+      "date": "2026-12-25"
+    },
+    "python-3.15": {
+      "title": "What's New in Python 3.15",
+      "url": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+      "archiveUrl": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+      "date": "2026-12-25"
+    },
+    "pep-3.15": {
+      "title": "Python 3.15 release schedule",
+      "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
+      "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
+      "date": "2026-12-25"
+    },
+    "jdk-removed": {
+      "title": "JDK 26 Migration Guide: Removed APIs",
+      "url": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+      "archiveUrl": "https://web.archive.org/web/20261225175854id_/https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+      "date": "2026-12-25"
+    },
+    "jep-504": {
+      "title": "JEP 504: Remove the Applet API",
+      "url": "https://openjdk.org/jeps/504",
+      "archiveUrl": "https://web.archive.org/web/20260317155511id_/https://openjdk.org/jeps/504",
+      "date": "2026-03-17"
+    },
+    "jdk-21": {
+      "title": "JDK 21",
+      "url": "https://openjdk.org/projects/jdk/21/",
+      "archiveUrl": "https://web.archive.org/web/20261120223003id_/https://openjdk.org/projects/jdk/21/",
+      "date": "2026-11-20"
+    },
+    "jdk-23": {
+      "title": "JDK 23",
+      "url": "https://openjdk.org/projects/jdk/23/",
+      "archiveUrl": "https://web.archive.org/web/20261120223209id_/https://openjdk.org/projects/jdk/23/",
+      "date": "2026-11-20"
+    },
+    "jdk-26": {
+      "title": "JDK 26",
+      "url": "https://openjdk.org/projects/jdk/26/",
+      "archiveUrl": "https://web.archive.org/web/20261120223409id_/https://openjdk.org/projects/jdk/26/",
+      "date": "2026-11-20"
+    }
+  },
+  "releases": [
+    {
+      "id": "java.api.applet.removed",
+      "vers": "vers:semver/>=26.0.0",
+      "deadline": "2026-03-17",
+      "source": "jep-504",
+      "section": "We will remove the following elements",
+      "quotes": {
+        "java.applet.Applet": "java.applet.Applet",
+        "java.applet.AppletContext": "java.applet.AppletContext",
+        "java.applet.AppletStub": "java.applet.AppletStub",
+        "java.applet.AudioClip": "java.applet.AudioClip",
+        "java.beans.AppletInitializer": "java.beans.AppletInitializer",
+        "javax.swing.JApplet": "javax.swing.JApplet"
+      },
+      "dateSource": "jdk-26",
+      "dateStatement": "2026/03/17 General Availability"
+    },
+    {
+      "id": "java.api.java-lang-compiler.removed",
+      "vers": "vers:semver/>=21.0.0",
+      "deadline": "2023-09-19",
+      "source": "jdk-removed",
+      "section": "APIs Removed in Java SE 21",
+      "quotes": {
+        "java.lang.Compiler": "java.lang.Compiler"
+      },
+      "dateSource": "jdk-21",
+      "dateStatement": "2023/09/19 General Availability"
+    },
+    {
+      "id": "java.api.mlet.removed",
+      "vers": "vers:semver/>=23.0.0",
+      "deadline": "2024-09-17",
+      "source": "jdk-removed",
+      "section": "APIs Removed in Java SE 23",
+      "quotes": {
+        "javax.management.loading.MLet": "javax.management.loading.MLet",
+        "javax.management.loading.MLetContent": "javax.management.loading.MLetContent",
+        "javax.management.loading.MLetMBean": "javax.management.loading.MLetMBean",
+        "javax.management.loading.PrivateMLet": "javax.management.loading.PrivateMLet"
+      },
+      "dateSource": "jdk-23",
+      "dateStatement": "2024/09/17 General Availability"
+    },
+    {
+      "id": "java.api.rmiiiopserverimpl.removed",
+      "vers": "vers:semver/>=21.0.0",
+      "deadline": "2023-09-19",
+      "source": "jdk-removed",
+      "section": "APIs Removed in Java SE 21",
+      "quotes": {
+        "javax.management.remote.rmi.RMIIIOPServerImpl": "javax.management.remote.rmi.RMIIIOPServerImpl"
+      },
+      "dateSource": "jdk-21",
+      "dateStatement": "2023/09/19 General Availability"
+    },
+    {
+      "id": "nodejs.module.linklist.removed",
+      "vers": "vers:semver/>=8.0.0",
+      "deadline": "2017-05-30",
+      "source": "node-deprecations",
+      "section": "### DEP0002",
+      "quotes": {
+        "_linklist": "### DEP0002: `require('_linklist')`"
+      },
+      "dateSource": "node-8",
+      "dateStatement": "## 2017-05-30, Version 8.0.0 (Current), @jasnell"
+    },
+    {
+      "id": "nodejs.module.stream-internals.removed",
+      "vers": "vers:semver/>=26.0.0",
+      "deadline": "2026-05-05",
+      "source": "node-deprecations",
+      "section": "### DEP0193",
+      "quotes": {
+        "_stream_duplex": "The `node:_stream_duplex`, `node:_stream_passthrough`, `node:_stream_readable`, `node:_stream_transform`,",
+        "_stream_passthrough": "The `node:_stream_duplex`, `node:_stream_passthrough`, `node:_stream_readable`, `node:_stream_transform`,",
+        "_stream_readable": "The `node:_stream_duplex`, `node:_stream_passthrough`, `node:_stream_readable`, `node:_stream_transform`,",
+        "_stream_transform": "The `node:_stream_duplex`, `node:_stream_passthrough`, `node:_stream_readable`, `node:_stream_transform`,",
+        "_stream_writable": "`node:_stream_wrap` and `node:_stream_writable` modules are deprecated as they should be considered"
+      },
+      "dateSource": "node-26",
+      "dateStatement": "## 2026-05-05, Version 26.0.0 (Current), @RafaelGSS"
+    },
+    {
+      "id": "nodejs.module.stream-wrap.removed",
+      "vers": "vers:semver/>=26.0.0",
+      "deadline": "2026-05-05",
+      "source": "node-deprecations",
+      "section": "### DEP0125",
+      "quotes": {
+        "_stream_wrap": "### DEP0125: `require('node:_stream_wrap')`"
+      },
+      "dateSource": "node-26",
+      "dateStatement": "## 2026-05-05, Version 26.0.0 (Current), @RafaelGSS"
+    },
+    {
+      "id": "nodejs.symbol.async-hooks.runinasyncidscope.removed",
+      "vers": "vers:semver/>=10.0.0",
+      "deadline": "2018-04-24",
+      "source": "node-deprecations",
+      "section": "### DEP0086",
+      "quotes": {
+        "runInAsyncIdScope": "### DEP0086: Remove `runInAsyncIdScope`"
+      },
+      "dateSource": "node-10",
+      "dateStatement": "## 2018-04-24, Version 10.0.0 (Current), @jasnell"
+    },
+    {
+      "id": "nodejs.symbol.crypto.tobuf.removed",
+      "vers": "vers:semver/>=12.0.0",
+      "deadline": "2019-04-23",
+      "source": "node-deprecations",
+      "section": "### DEP0114",
+      "quotes": {
+        "_toBuf": "### DEP0114: `crypto._toBuf()`"
+      },
+      "dateSource": "node-12",
+      "dateStatement": "## 2019-04-23, Version 12.0.0 (Current), @BethGriggs"
+    },
+    {
+      "id": "nodejs.symbol.fs.syncwritestream.removed",
+      "vers": "vers:semver/>=11.0.0",
+      "deadline": "2018-10-23",
+      "source": "node-deprecations",
+      "section": "### DEP0061",
+      "quotes": {
+        "SyncWriteStream": "### DEP0061: `fs.SyncWriteStream`"
+      },
+      "dateSource": "node-11",
+      "dateStatement": "## 2018-10-23, Version 11.0.0 (Current), @jasnell"
+    },
+    {
+      "id": "nodejs.symbol.global-alias.removed",
+      "vers": "vers:semver/>=14.0.0",
+      "deadline": "2020-04-21",
+      "source": "node-deprecations",
+      "section": "### DEP0016",
+      "quotes": {
+        "GLOBAL": "### DEP0016: `GLOBAL`/`root`"
+      },
+      "dateSource": "node-14",
+      "dateStatement": "## 2020-04-21, Version 14.0.0 (Current), @BethGriggs"
+    },
+    {
+      "id": "nodejs.symbol.module.debug.removed",
+      "vers": "vers:semver/>=25.0.0",
+      "deadline": "2025-10-15",
+      "source": "node-deprecations",
+      "section": "### DEP0077",
+      "quotes": {
+        "_debug": "### DEP0077: `Module._debug()`"
+      },
+      "dateSource": "node-25",
+      "dateStatement": "## 2025-10-15, Version 25.0.0 (Current), @RafaelGSS"
+    },
+    {
+      "id": "nodejs.symbol.util.types.iswebassemblycompiledmodule.removed",
+      "vers": "vers:semver/>=20.12.0|<21.0.0|>=21.7.0",
+      "deadline": "2024-03-06",
+      "source": "node-deprecations",
+      "section": "### DEP0177",
+      "quotes": {
+        "types.isWebAssemblyCompiledModule": "### DEP0177: `util.types.isWebAssemblyCompiledModule`"
+      },
+      "dateSource": "node-21",
+      "dateStatement": "## 2024-03-06, Version 21.7.0 (Current), @RafaelGSS prepared by @marco-ippolito"
+    },
+    {
+      "id": "python.module.binhex.removed",
+      "vers": "vers:pypi/>=3.11",
+      "deadline": "2022-10-24",
+      "source": "python-3.11",
+      "quotes": {
+        "binhex": "* Removed the :mod:`!binhex` module, deprecated in Python 3.9."
+      },
+      "dateSource": "pep-3.11",
+      "dateStatement": "- 3.11.0 final: Monday, 2022-10-24"
+    },
+    {
+      "id": "python.module.sre.removed",
+      "vers": "vers:pypi/>=3.15",
+      "deadline": "2026-10-09",
+      "source": "python-3.15",
+      "quotes": {
+        "sre_compile": "* Removed :mod:`!sre_compile`, :mod:`!sre_constants` and :mod:`!sre_parse` modules.",
+        "sre_constants": "* Removed :mod:`!sre_compile`, :mod:`!sre_constants` and :mod:`!sre_parse` modules.",
+        "sre_parse": "* Removed :mod:`!sre_compile`, :mod:`!sre_constants` and :mod:`!sre_parse` modules."
+      },
+      "dateSource": "pep-3.15",
+      "dateStatement": "- 3.15.0 final: Friday, 2026-10-09"
+    },
+    {
+      "id": "python.module.tkinter.tix.removed",
+      "vers": "vers:pypi/>=3.13",
+      "deadline": "2024-10-07",
+      "source": "python-3.13",
+      "quotes": {
+        "tkinter.tix": "* Remove the :mod:`!tkinter.tix` module, deprecated in Python 3.6."
+      },
+      "dateSource": "pep-3.13",
+      "dateStatement": "- 3.13.0 final: Monday, 2024-10-07"
+    },
+    {
+      "id": "python.module.typing.io-re.removed",
+      "vers": "vers:pypi/>=3.13",
+      "deadline": "2024-10-07",
+      "source": "python-3.13",
+      "quotes": {
+        "typing.io": "* Remove the :mod:`!typing.io` and :mod:`!typing.re` namespaces,",
+        "typing.re": "* Remove the :mod:`!typing.io` and :mod:`!typing.re` namespaces,",
+        "io": "* Remove the :mod:`!typing.io` and :mod:`!typing.re` namespaces,",
+        "re": "* Remove the :mod:`!typing.io` and :mod:`!typing.re` namespaces,"
+      },
+      "dateSource": "pep-3.13",
+      "dateStatement": "- 3.13.0 final: Monday, 2024-10-07"
+    },
+    {
+      "id": "python.symbol.argparse.booleanoptionalaction-params.removed",
+      "vers": "vers:pypi/>=3.14",
+      "deadline": "2025-10-07",
+      "source": "python-3.14",
+      "quotes": {
+        "BooleanOptionalAction": "of :class:`!BooleanOptionalAction`."
+      },
+      "parameters": ["choices", "metavar", "type"],
+      "dateSource": "pep-3.14",
+      "dateStatement": "- 3.14.0 final: Tuesday, 2025-10-07"
+    },
+    {
+      "id": "python.symbol.ast.constant-aliases.removed",
+      "vers": "vers:pypi/>=3.14",
+      "deadline": "2025-10-07",
+      "source": "python-3.14",
+      "quotes": {
+        "Bytes": "* :class:`!Bytes`",
+        "Ellipsis": "* :class:`!Ellipsis`",
+        "NameConstant": "* :class:`!NameConstant`",
+        "Num": "* :class:`!Num`",
+        "Str": "* :class:`!Str`"
+      },
+      "dateSource": "pep-3.14",
+      "dateStatement": "- 3.14.0 final: Tuesday, 2025-10-07"
+    },
+    {
+      "id": "python.symbol.asyncio.child-watchers.removed",
+      "vers": "vers:pypi/>=3.14",
+      "deadline": "2025-10-07",
+      "source": "python-3.14",
+      "quotes": {
+        "AbstractChildWatcher": "* :class:`!AbstractChildWatcher`",
+        "FastChildWatcher": "* :class:`!FastChildWatcher`",
+        "MultiLoopChildWatcher": "* :class:`!MultiLoopChildWatcher`",
+        "PidfdChildWatcher": "* :class:`!PidfdChildWatcher`",
+        "SafeChildWatcher": "* :class:`!SafeChildWatcher`",
+        "ThreadedChildWatcher": "* :class:`!ThreadedChildWatcher`",
+        "get_child_watcher": "* :meth:`!AbstractEventLoopPolicy.get_child_watcher`",
+        "set_child_watcher": "* :meth:`!AbstractEventLoopPolicy.set_child_watcher`"
+      },
+      "dateSource": "pep-3.14",
+      "dateStatement": "- 3.14.0 final: Tuesday, 2025-10-07"
+    },
+    {
+      "id": "python.symbol.asyncio.coroutine.removed",
+      "vers": "vers:pypi/>=3.11",
+      "deadline": "2022-10-24",
+      "source": "python-3.11",
+      "quotes": {
+        "coroutine": "* Removed the :func:`!@asyncio.coroutine` :term:`decorator`",
+        "CoroWrapper": "* Removed :class:`!asyncio.coroutines.CoroWrapper` used for wrapping legacy"
+      },
+      "dateSource": "pep-3.11",
+      "dateStatement": "- 3.11.0 final: Monday, 2022-10-24"
+    },
+    {
+      "id": "python.symbol.binascii.hqx.removed",
+      "vers": "vers:pypi/>=3.11",
+      "deadline": "2022-10-24",
+      "source": "python-3.11",
+      "quotes": {
+        "a2b_hqx": "* :func:`!binascii.a2b_hqx`",
+        "b2a_hqx": "* :func:`!binascii.b2a_hqx`",
+        "rlecode_hqx": "* :func:`!binascii.rlecode_hqx`",
+        "rldecode_hqx": "* :func:`!binascii.rldecode_hqx`"
+      },
+      "dateSource": "pep-3.11",
+      "dateStatement": "- 3.11.0 final: Monday, 2022-10-24"
+    },
+    {
+      "id": "python.symbol.configparser.legacyinterpolation.removed",
+      "vers": "vers:pypi/>=3.13",
+      "deadline": "2024-10-07",
+      "source": "python-3.13",
+      "quotes": {
+        "LegacyInterpolation": "* Remove the undocumented :class:`!LegacyInterpolation` class,"
+      },
+      "dateSource": "pep-3.13",
+      "dateStatement": "- 3.13.0 final: Monday, 2024-10-07"
+    },
+    {
+      "id": "python.symbol.ctypes.setpointertype.removed",
+      "vers": "vers:pypi/>=3.15",
+      "deadline": "2026-10-09",
+      "source": "python-3.15",
+      "quotes": {
+        "SetPointerType": "* Removed the undocumented function :func:`!ctypes.SetPointerType`,"
+      },
+      "dateSource": "pep-3.15",
+      "dateStatement": "- 3.15.0 final: Friday, 2026-10-09"
+    },
+    {
+      "id": "python.symbol.email.utils.localtime-isdst.removed",
+      "vers": "vers:pypi/>=3.14",
+      "deadline": "2025-10-07",
+      "source": "python-3.14",
+      "quotes": {
+        "localtime": "* Remove :func:`email.utils.localtime`'s *isdst* parameter,"
+      },
+      "parameters": ["isdst"],
+      "dateSource": "pep-3.14",
+      "dateStatement": "- 3.14.0 final: Tuesday, 2025-10-07"
+    },
+    {
+      "id": "python.symbol.ftplib.ssl-version.removed",
+      "vers": "vers:pypi/>=3.12",
+      "deadline": "2023-10-02",
+      "source": "python-3.12",
+      "quotes": {
+        "FTP_TLS.ssl_version": "* Remove :mod:`ftplib`'s ``FTP_TLS.ssl_version`` class attribute: use the"
+      },
+      "dateSource": "pep-3.12",
+      "dateStatement": "- 3.12.0 final: Monday, 2023-10-02"
+    },
+    {
+      "id": "python.symbol.gettext.codeset.removed",
+      "vers": "vers:pypi/>=3.11",
+      "deadline": "2022-10-24",
+      "source": "python-3.11",
+      "quotes": {
+        "lgettext": ":func:`!lgettext`, :func:`!ldgettext`,",
+        "ldgettext": ":func:`!lgettext`, :func:`!ldgettext`,",
+        "lngettext": ":func:`!lngettext` and :func:`!ldngettext`.",
+        "ldngettext": ":func:`!lngettext` and :func:`!ldngettext`.",
+        "bind_textdomain_codeset": "Also removed the :func:`!bind_textdomain_codeset` function,",
+        "translation": "and the *codeset* parameter of :func:`!translation` and :func:`!install`,",
+        "install": "and the *codeset* parameter of :func:`!translation` and :func:`!install`,"
+      },
+      "parameters": ["codeset"],
+      "dateSource": "pep-3.11",
+      "dateStatement": "- 3.11.0 final: Monday, 2022-10-24"
+    },
+    {
+      "id": "python.symbol.glob.glob0.removed",
+      "vers": "vers:pypi/>=3.15",
+      "deadline": "2026-10-09",
+      "source": "python-3.15",
+      "quotes": {
+        "glob0": "* Removed the undocumented :func:`!glob.glob0` and :func:`!glob.glob1`",
+        "glob1": "* Removed the undocumented :func:`!glob.glob0` and :func:`!glob.glob1`"
+      },
+      "dateSource": "pep-3.15",
+      "dateStatement": "- 3.15.0 final: Friday, 2026-10-09"
+    },
+    {
+      "id": "python.symbol.http.server.cgihttprequesthandler.removed",
+      "vers": "vers:pypi/>=3.15",
+      "deadline": "2026-10-09",
+      "source": "python-3.15",
+      "quotes": {
+        "CGIHTTPRequestHandler": "* Removed the :class:`!CGIHTTPRequestHandler` class"
+      },
+      "dateSource": "pep-3.15",
+      "dateStatement": "- 3.15.0 final: Friday, 2026-10-09"
+    },
+    {
+      "id": "python.symbol.importlib.abc.finder.removed",
+      "vers": "vers:pypi/>=3.12",
+      "deadline": "2023-10-02",
+      "source": "python-3.12",
+      "quotes": {
+        "Finder": "* ``importlib.abc.Finder``, ``pkgutil.ImpImporter``, and ``pkgutil.ImpLoader``"
+      },
+      "dateSource": "pep-3.12",
+      "dateStatement": "- 3.12.0 final: Monday, 2023-10-02"
+    },
+    {
+      "id": "python.symbol.importlib.abc.resources.removed",
+      "vers": "vers:pypi/>=3.14",
+      "deadline": "2025-10-07",
+      "source": "python-3.14",
+      "quotes": {
+        "ResourceReader": "* :class:`!ResourceReader`",
+        "Traversable": "* :class:`!Traversable`",
+        "TraversableResources": "(use :class:`~importlib.resources.abc.TraversableResources`)"
+      },
+      "dateSource": "pep-3.14",
+      "dateStatement": "- 3.14.0 final: Tuesday, 2025-10-07"
+    },
+    {
+      "id": "python.symbol.importlib.resources.files-package.removed",
+      "vers": "vers:pypi/>=3.15",
+      "deadline": "2026-10-09",
+      "source": "python-3.15",
+      "quotes": {
+        "files": "from :func:`importlib.resources.files` function."
+      },
+      "parameters": ["package"],
+      "dateSource": "pep-3.15",
+      "dateStatement": "- 3.15.0 final: Friday, 2026-10-09"
+    },
+    {
+      "id": "python.symbol.inspect.getargspec.removed",
+      "vers": "vers:pypi/>=3.11",
+      "deadline": "2022-10-24",
+      "source": "python-3.11",
+      "quotes": {
+        "getargspec": "* The :func:`!getargspec` function, deprecated since Python 3.0;",
+        "formatargspec": "* The :func:`!formatargspec` function, deprecated since Python 3.5;",
+        "Signature.from_builtin": "* The undocumented :meth:`!Signature.from_builtin`",
+        "Signature.from_function": "and :meth:`!Signature.from_function` methods, deprecated since Python 3.5;"
+      },
+      "dateSource": "pep-3.11",
+      "dateStatement": "- 3.11.0 final: Monday, 2022-10-24"
+    },
+    {
+      "id": "python.symbol.opcode.pseudo.removed",
+      "vers": "vers:pypi/>=3.13",
+      "deadline": "2024-10-07",
+      "source": "python-3.13",
+      "quotes": {
+        "is_pseudo": "* Remove :func:`!opcode.is_pseudo`, :attr:`!opcode.MIN_PSEUDO_OPCODE`,",
+        "MIN_PSEUDO_OPCODE": "* Remove :func:`!opcode.is_pseudo`, :attr:`!opcode.MIN_PSEUDO_OPCODE`,",
+        "MAX_PSEUDO_OPCODE": "and :attr:`!opcode.MAX_PSEUDO_OPCODE`, which were added in Python 3.12,",
+        "ENABLE_SPECIALIZATION": "* Move :attr:`!opcode.ENABLE_SPECIALIZATION` to :attr:`!_opcode.ENABLE_SPECIALIZATION`."
+      },
+      "dateSource": "pep-3.13",
+      "dateStatement": "- 3.13.0 final: Monday, 2024-10-07"
+    },
+    {
+      "id": "python.symbol.pkgutil.get-loader.removed",
+      "vers": "vers:pypi/>=3.14",
+      "deadline": "2025-10-07",
+      "source": "python-3.14",
+      "quotes": {
+        "get_loader": "* Remove the :func:`!get_loader` and :func:`!find_loader` functions,",
+        "find_loader": "* Remove the :func:`!get_loader` and :func:`!find_loader` functions,"
+      },
+      "dateSource": "pep-3.14",
+      "dateStatement": "- 3.14.0 final: Tuesday, 2025-10-07"
+    },
+    {
+      "id": "python.symbol.pkgutil.impimporter.removed",
+      "vers": "vers:pypi/>=3.12",
+      "deadline": "2023-10-02",
+      "source": "python-3.12",
+      "quotes": {
+        "ImpImporter": "* ``importlib.abc.Finder``, ``pkgutil.ImpImporter``, and ``pkgutil.ImpLoader``",
+        "ImpLoader": "* ``importlib.abc.Finder``, ``pkgutil.ImpImporter``, and ``pkgutil.ImpLoader``"
+      },
+      "dateSource": "pep-3.12",
+      "dateStatement": "- 3.12.0 final: Monday, 2023-10-02"
+    },
+    {
+      "id": "python.symbol.platform.java-ver.removed",
+      "vers": "vers:pypi/>=3.15",
+      "deadline": "2026-10-09",
+      "source": "python-3.15",
+      "quotes": {
+        "java_ver": "* Removed the :func:`!platform.java_ver` function,"
+      },
+      "dateSource": "pep-3.15",
+      "dateStatement": "- 3.15.0 final: Friday, 2026-10-09"
+    },
+    {
+      "id": "python.symbol.pty.master-open.removed",
+      "vers": "vers:pypi/>=3.14",
+      "deadline": "2025-10-07",
+      "source": "python-3.14",
+      "quotes": {
+        "master_open": "* Remove the :func:`!master_open` and :func:`!slave_open` functions,",
+        "slave_open": "* Remove the :func:`!master_open` and :func:`!slave_open` functions,"
+      },
+      "dateSource": "pep-3.14",
+      "dateStatement": "- 3.14.0 final: Tuesday, 2025-10-07"
+    },
+    {
+      "id": "python.symbol.re.template.removed",
+      "vers": "vers:pypi/>=3.13",
+      "deadline": "2024-10-07",
+      "source": "python-3.13",
+      "quotes": {
+        "template": ":func:`!re.template` function and :attr:`!re.TEMPLATE` / :attr:`!re.T` flag.",
+        "TEMPLATE": ":func:`!re.template` function and :attr:`!re.TEMPLATE` / :attr:`!re.T` flag.",
+        "T": ":func:`!re.template` function and :attr:`!re.TEMPLATE` / :attr:`!re.T` flag."
+      },
+      "dateSource": "pep-3.13",
+      "dateStatement": "- 3.13.0 final: Monday, 2024-10-07"
+    },
+    {
+      "id": "python.symbol.smtpd.mailmanproxy.removed",
+      "vers": "vers:pypi/>=3.11",
+      "deadline": "2022-10-24",
+      "source": "python-3.11",
+      "quotes": {
+        "MailmanProxy": "* Removed the :class:`!MailmanProxy` class in the :mod:`smtpd` module,"
+      },
+      "dateSource": "pep-3.11",
+      "dateStatement": "- 3.11.0 final: Monday, 2022-10-24"
+    },
+    {
+      "id": "python.symbol.sqlite3.version.removed",
+      "vers": "vers:pypi/>=3.14",
+      "deadline": "2025-10-07",
+      "source": "python-3.14",
+      "quotes": {
+        "version": "* Remove :data:`!version` and :data:`!version_info` from",
+        "version_info": "* Remove :data:`!version` and :data:`!version_info` from"
+      },
+      "dateSource": "pep-3.14",
+      "dateStatement": "- 3.14.0 final: Tuesday, 2025-10-07"
+    },
+    {
+      "id": "python.symbol.stdlib.keyfile-certfile.removed",
+      "vers": "vers:pypi/>=3.12",
+      "deadline": "2023-10-02",
+      "source": "python-3.12",
+      "quotes": {
+        "ftplib": ":mod:`ftplib`, :mod:`imaplib`, :mod:`poplib` and :mod:`smtplib` modules,",
+        "imaplib": ":mod:`ftplib`, :mod:`imaplib`, :mod:`poplib` and :mod:`smtplib` modules,",
+        "poplib": ":mod:`ftplib`, :mod:`imaplib`, :mod:`poplib` and :mod:`smtplib` modules,",
+        "smtplib": ":mod:`ftplib`, :mod:`imaplib`, :mod:`poplib` and :mod:`smtplib` modules,",
+        "http.client": ":mod:`http.client` module,"
+      },
+      "parameters": ["cert_file", "certfile", "check_hostname", "key_file", "keyfile"],
+      "dateSource": "pep-3.12",
+      "dateStatement": "- 3.12.0 final: Monday, 2023-10-02"
+    },
+    {
+      "id": "python.symbol.sysconfig.is-python-build-check-home.removed",
+      "vers": "vers:pypi/>=3.15",
+      "deadline": "2026-10-09",
+      "source": "python-3.15",
+      "quotes": {
+        "is_python_build": "* Removed the *check_home* parameter of :func:`sysconfig.is_python_build`."
+      },
+      "parameters": ["check_home"],
+      "dateSource": "pep-3.15",
+      "dateStatement": "- 3.15.0 final: Friday, 2026-10-09"
+    },
+    {
+      "id": "python.symbol.typing.no-type-check-decorator.removed",
+      "vers": "vers:pypi/>=3.15",
+      "deadline": "2026-10-09",
+      "source": "python-3.15",
+      "quotes": {
+        "no_type_check_decorator": "* Deprecated :deco:`!typing.no_type_check_decorator` has been removed."
+      },
+      "dateSource": "pep-3.15",
+      "dateStatement": "- 3.15.0 final: Friday, 2026-10-09"
+    },
+    {
+      "id": "python.symbol.unittest.texttestresult-alias.removed",
+      "vers": "vers:pypi/>=3.12",
+      "deadline": "2023-10-02",
+      "source": "python-3.12",
+      "quotes": {
+        "_TextTestResult": "``_TextTestResult`` (deprecated in Python 3.2)."
+      },
+      "dateSource": "pep-3.12",
+      "dateStatement": "- 3.12.0 final: Monday, 2023-10-02"
+    },
+    {
+      "id": "python.symbol.urllib.parse.quoter.removed",
+      "vers": "vers:pypi/>=3.14",
+      "deadline": "2025-10-07",
+      "source": "python-3.14",
+      "quotes": {
+        "Quoter": "* Remove the :class:`!Quoter` class from :mod:`urllib.parse`,"
+      },
+      "dateSource": "pep-3.14",
+      "dateStatement": "- 3.14.0 final: Tuesday, 2025-10-07"
+    },
+    {
+      "id": "python.symbol.urllib.request.urlopener.removed",
+      "vers": "vers:pypi/>=3.14",
+      "deadline": "2025-10-07",
+      "source": "python-3.14",
+      "quotes": {
+        "URLopener": "* Remove the :class:`!URLopener` and :class:`!FancyURLopener` classes",
+        "FancyURLopener": "* Remove the :class:`!URLopener` and :class:`!FancyURLopener` classes"
+      },
+      "dateSource": "pep-3.14",
+      "dateStatement": "- 3.14.0 final: Tuesday, 2025-10-07"
+    }
+  ]
+}

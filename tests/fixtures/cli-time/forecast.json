@@ -20,6 +20,29 @@
       ]
     },
     {
+      "month": "2026-05",
+      "events": [
+        {
+          "date": "2026-05-05",
+          "ruleId": "nodejs.module.stream-internals.removed",
+          "ecosystem": "nodejs",
+          "title": "require('_stream_*') has been removed",
+          "severity": "high",
+          "source": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/api/deprecations.md",
+          "findings": []
+        },
+        {
+          "date": "2026-05-05",
+          "ruleId": "nodejs.module.stream-wrap.removed",
+          "ecosystem": "nodejs",
+          "title": "require('_stream_wrap') has been removed",
+          "severity": "high",
+          "source": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/api/deprecations.md",
+          "findings": []
+        }
+      ]
+    },
+    {
       "month": "2026-06",
       "events": [
         {
@@ -35,5 +58,5 @@
     }
   ],
   "affecting": 0,
-  "total": 2
+  "total": 4
 }

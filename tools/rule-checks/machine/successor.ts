@@ -340,6 +340,8 @@ export function successorGate(
       }
     }
     const identity = purlIdentity(component);
+    // A source rule removes an API, not its component: another API of the same component is a live successor.
+    if (rule.usageScope === "source" && identity === purlIdentity(rule.purl)) continue;
     const related = byPurl.get(identity) ?? [];
     if (supportedManaged(target)) continue;
     let newest: Release | undefined;
