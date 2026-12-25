@@ -88,6 +88,8 @@ jobs:
             --bundle "$release_dir/$bundle" --signature "$release_dir/$bundle.sigstore.json" \
             --historical-verifier "$RUNNER_TEMP/coverage-tools/node_modules/@velella/ebb" \
             --prior-history "$inputs/prior" --out "$RUNNER_TEMP/coverage" --write-docs "${args[@]}"
+          node dist/tools/coverage/line-recall.js --as-of "$COVERAGE_AS_OF" --checkout "$GITHUB_SHA" \
+            --out "$RUNNER_TEMP/coverage/line-recall"
           if [ -n "$ARCHIVE_MODE" ]; then
             node --experimental-strip-types tools/gap-discovery/inputs.ts "$inputs"
             node dist/tools/gap-discovery/weekly.js "$COVERAGE_AS_OF" "$inputs/results.jsonl" \
@@ -114,6 +116,13 @@ jobs:
         with:
           name: ebb-coverage-history
           path: ${{ runner.temp }}/coverage/history/
+          if-no-files-found: error
+          overwrite: true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.as_of))
+        with:
+          name: ebb-coverage-line-recall
+          path: ${{ runner.temp }}/coverage/line-recall/
           if-no-files-found: error
           overwrite: true
 
@@ -150,6 +159,12 @@ jobs:
           fi
           for week in "$artifacts/ebb-coverage-history/"*.json; do
             target="metrics/coverage/${week##*/}"
+            if [ ! -e "$target" ]; then cp "$week" "$target"; fi
+          done
+          mkdir -p metrics/coverage/line-recall
+          for week in "$artifacts/ebb-coverage-line-recall/"*.json; do
+            [ -e "$week" ] || continue
+            target="metrics/coverage/line-recall/${week##*/}"
             if [ ! -e "$target" ]; then cp "$week" "$target"; fi
           done
           git add -- docs/coverage-report.md docs/gaps.md docs/assets/coverage-card.svg metrics/coverage/

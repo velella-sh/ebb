@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "ebb.library-lines.v1",
+  "library": "spring-framework",
+  "purl": "pkg:maven/org.springframework/spring-aop",
+  "purls": [
+    "pkg:maven/org.springframework/spring-aop",
+    "pkg:maven/org.springframework/spring-beans",
+    "pkg:maven/org.springframework/spring-context",
+    "pkg:maven/org.springframework/spring-core",
+    "pkg:maven/org.springframework/spring-expression",
+    "pkg:maven/org.springframework/spring-jdbc",
+    "pkg:maven/org.springframework/spring-jms",
+    "pkg:maven/org.springframework/spring-messaging",
+    "pkg:maven/org.springframework/spring-orm",
+    "pkg:maven/org.springframework/spring-oxm",
+    "pkg:maven/org.springframework/spring-tx",
+    "pkg:maven/org.springframework/spring-web",
+    "pkg:maven/org.springframework/spring-webmvc",
+    "pkg:maven/org.springframework/spring-websocket"
+  ],
+  "ecosystem": "maven",
+  "reviewedAt": "2026-12-20",
+  "sources": [
+    {
+      "title": "Registry publication history for spring-framework",
+      "url": "https://github.com/spring-projects/spring-framework/tags",
+      "accessedAt": "2026-12-20"
+    }
+  ],
+  "lines": [
+    {
+      "id": "3.0",
+      "sampleVersion": "3.0.7.RELEASE",
+      "lineVers": "vers:maven/>=3.0.0|<3.1.0-alpha"
+    },
+    {
+      "id": "3.1",
+      "sampleVersion": "3.1.4.RELEASE",
+      "lineVers": "vers:maven/>=3.1.0|<3.2.0-alpha"
+    },
+    {
+      "id": "3.2",
+      "sampleVersion": "3.2.18.RELEASE",
+      "lineVers": "vers:maven/>=3.2.0|<3.3.0-alpha"
+    },
+    {
+      "id": "4.0",
+      "sampleVersion": "4.0.9.RELEASE",
+      "lineVers": "vers:maven/>=4.0.0|<4.1.0-alpha"
+    },
+    {
+      "id": "4.1",
+      "sampleVersion": "4.1.9.RELEASE",
+      "lineVers": "vers:maven/>=4.1.0|<4.2.0-alpha"
+    },
+    {
+      "id": "4.2",
+      "sampleVersion": "4.2.9.RELEASE",
+      "lineVers": "vers:maven/>=4.2.0|<4.3.0-alpha"
+    },
+    {
+      "id": "4.3",
+      "sampleVersion": "4.3.30.RELEASE",
+      "lineVers": "vers:maven/>=4.3.0|<4.4.0-alpha"
+    },
+    {
+      "id": "5.0",
+      "sampleVersion": "5.0.20.RELEASE",
+      "lineVers": "vers:maven/>=5.0.0|<5.1.0-alpha"
+    },
+    {
+      "id": "5.1",
+      "sampleVersion": "5.1.20.RELEASE",
+      "lineVers": "vers:maven/>=5.1.0|<5.2.0-alpha"
+    },
+    {
+      "id": "5.2",
+      "sampleVersion": "5.2.25.RELEASE",
+      "lineVers": "vers:maven/>=5.2.0|<5.3.0-alpha"
+    },
+    {
+      "id": "5.3",
+      "sampleVersion": "5.3.39",
+      "lineVers": "vers:maven/>=5.3.0|<5.4.0-alpha"
+    },
+    {
+      "id": "6.0",
+      "sampleVersion": "6.0.23",
+      "lineVers": "vers:maven/>=6.0.0|<6.1.0-alpha"
+    },
+    {
+      "id": "6.1",
+      "sampleVersion": "6.1.21",
+      "lineVers": "vers:maven/>=6.1.0|<6.2.0-alpha"
+    },
+    {
+      "id": "6.2",
+      "sampleVersion": "6.2.19",
+      "lineVers": "vers:maven/>=6.2.0|<6.3.0-alpha"
+    },
+    {
+      "id": "7.0",
+      "sampleVersion": "7.0.12",
+      "lineVers": "vers:maven/>=7.0.0|<7.1.0-alpha"
+    },
+    {
+      "id": "7.1",
+      "sampleVersion": "7.1.1",
+      "lineVers": "vers:maven/>=7.1.0|<7.2.0-alpha"
+    }
+  ]
+}
