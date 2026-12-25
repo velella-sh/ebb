@@ -49,7 +49,7 @@ export function line(rule: Rule) {
     return lower.join(".");
 }
 
-function column(body: string, heading: RegExp, row: (cells: string[]) => boolean): string | undefined {
+export function column(body: string, heading: RegExp, row: (cells: string[]) => boolean): string | undefined {
   for (const table of tables(body)) {
     const head = table.findIndex((cells) => cells.some((cell) => heading.test(cell)));
     if (head < 0) continue;
