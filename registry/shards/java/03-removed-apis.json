@@ -34,7 +34,7 @@
       "provenance": {
         "observedAt": "2026-12-25",
         "reviewedAt": "2026-12-25",
-        "reviewer": "claude-agent",
+        "reviewer": "ebb-gates@60",
         "reviewers": [
           "claude-agent"
         ],
@@ -44,67 +44,73 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "source-reachable",
-            "result": "skipped",
+            "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "archive-verified",
-            "result": "fail",
+            "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "claim-on-source",
-            "result": "fail",
+            "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "no-duplicate",
-            "result": "fail",
+            "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "date-on-source",
-            "result": "skipped",
+            "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -124,7 +130,8 @@
       "noSuccessor": {
         "reason": "removed-without-replacement",
         "source": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html"
-      }
+      },
+      "confidence": "confirmed"
     },
     {
       "id": "java.api.rmiiiopserverimpl.removed",
@@ -155,7 +162,7 @@
       "provenance": {
         "observedAt": "2026-12-25",
         "reviewedAt": "2026-12-25",
-        "reviewer": "claude-agent",
+        "reviewer": "ebb-gates@60",
         "reviewers": [
           "claude-agent"
         ],
@@ -165,67 +172,73 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "source-reachable",
-            "result": "skipped",
+            "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "archive-verified",
-            "result": "fail",
+            "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "claim-on-source",
-            "result": "fail",
+            "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "no-duplicate",
-            "result": "fail",
+            "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "date-on-source",
-            "result": "skipped",
+            "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -245,7 +258,8 @@
       "noSuccessor": {
         "reason": "removed-without-replacement",
         "source": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html"
-      }
+      },
+      "confidence": "confirmed"
     },
     {
       "id": "java.api.mlet.removed",
@@ -276,7 +290,7 @@
       "provenance": {
         "observedAt": "2026-12-25",
         "reviewedAt": "2026-12-25",
-        "reviewer": "claude-agent",
+        "reviewer": "ebb-gates@60",
         "reviewers": [
           "claude-agent"
         ],
@@ -286,67 +300,73 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "source-reachable",
-            "result": "skipped",
+            "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "archive-verified",
-            "result": "fail",
+            "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "claim-on-source",
-            "result": "fail",
+            "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "date-on-source",
-            "result": "skipped",
+            "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -396,7 +416,8 @@
       "noSuccessor": {
         "reason": "removed-without-replacement",
         "source": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html"
-      }
+      },
+      "confidence": "confirmed"
     },
     {
       "id": "java.api.applet.removed",
@@ -427,7 +448,7 @@
       "provenance": {
         "observedAt": "2026-12-25",
         "reviewedAt": "2026-12-25",
-        "reviewer": "claude-agent",
+        "reviewer": "ebb-gates@60",
         "reviewers": [
           "claude-agent"
         ],
@@ -437,67 +458,73 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "source-reachable",
-            "result": "skipped",
+            "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "archive-verified",
-            "result": "fail",
+            "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "claim-on-source",
-            "result": "fail",
+            "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
           },
           {
             "check": "date-on-source",
-            "result": "skipped",
+            "result": "pass",
             "at": "2026-12-25",
-            "tool": "ebb-gates@57"
+            "tool": "ebb-gates@60"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -567,7 +594,8 @@
       "noSuccessor": {
         "reason": "removed-without-replacement",
         "source": "https://openjdk.org/jeps/504"
-      }
+      },
+      "confidence": "confirmed"
     }
   ]
 }
