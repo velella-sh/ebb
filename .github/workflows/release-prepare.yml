@@ -120,6 +120,12 @@ jobs:
             : > "$RUNNER_TEMP/data-changelog.md"
           fi
           node dist/tools/release/prepare.js "$RUNNER_TEMP/notes.md" "$RUNNER_TEMP/pulls.json" "$RUNNER_TEMP/data-changelog.md" > "$RUNNER_TEMP/version"
+          # The runtime version, lockfile and version snapshots must move with the manifests.
+          node dist/tools/release/sync-patch-version.js
+          npm version "$(cat "$RUNNER_TEMP/version")" --no-git-tag-version --allow-same-version --ignore-scripts
+          npm run refresh:cli-time-golden
+          npm run refresh:cli-golden
+          UPDATE_EBB_ERROR_SNAPSHOTS=1 node --test dist/tests/errors/surfaces.test.js
       - name: Open the pull request and merge it through the required checks
         env:
           GH_TOKEN: ${{ github.token }}
