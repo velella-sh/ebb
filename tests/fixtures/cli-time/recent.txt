@@ -1,4 +1,4 @@
-Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 54 events
+Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 56 events
 
 - 2026-04-01 (0d ago) [high] pkg:docker/library/alpine
     Rule: container.alpine.eol-3.20-and-older (end-of-life) - Alpine Linux image release lines 3.20 and older are end-of-life
@@ -61,6 +61,8 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 54 events
     Replacement: Laravel 13
 - 2026-03-12 (20d ago) [medium] pkg:software-id/apache.org/maven
     Rule: java.cle.maven.21657.c027f04509365276 (removed) - Maven 3.9.13 is removed from ASF download servers
+- 2026-03-10 (22d ago) [high] pkg:npm/electron
+    Rule: npm.framework.electron.electron.38.support (end-of-life) - electron 38 upstream support ended
 - 2026-03-09 (23d ago) [high] pkg:generic/gemini-api/gemini-3-pro-preview
     Rule: ai-models.gemini-api.gemini-3-pro-preview.shutdown (end-of-life) - gemini-3-pro-preview shutdown
     Replacement: gemini-3.1-pro-preview
@@ -139,6 +141,8 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 54 events
     Replacement: gemini-nano-banana-3
 - 2026-01-15 (76d ago) [high] pkg:generic/elasticsearch
     Rule: database.server.elasticsearch.7.17 (end-of-support) - Elasticsearch 7.17 end of the Elastic Support Term
+- 2026-01-15 (76d ago) [high] pkg:npm/electron
+    Rule: npm.framework.electron.electron.37.support (end-of-life) - electron 37 upstream support ended
 - 2026-01-14 (77d ago) [high] pkg:generic/gemini-api/text-embedding-004
     Rule: ai-models.gemini-api.text-embedding-004.shutdown (end-of-life) - text-embedding-004 shutdown
     Replacement: gemini-embedding-2

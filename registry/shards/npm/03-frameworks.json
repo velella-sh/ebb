@@ -3457,6 +3457,5756 @@
         "primary": "pkg:npm/electron"
       },
       "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.electron.electron.10.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=10.0.0|<11.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 10 upstream support ended",
+      "summary": "Electron 10 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2021-05-24",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "10",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.11.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=11.0.0|<12.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 11 upstream support ended",
+      "summary": "Electron 11 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2021-08-31",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "11",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.12.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=12.0.0|<13.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 12 upstream support ended",
+      "summary": "Electron 12 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2021-11-15",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "12",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.13.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=13.0.0|<14.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 13 upstream support ended",
+      "summary": "Electron 13 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2022-02-01",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "13",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.14.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=14.0.0|<15.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 14 upstream support ended",
+      "summary": "Electron 14 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2022-03-29",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "14",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.15.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=15.0.0|<16.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 15 upstream support ended",
+      "summary": "Electron 15 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2022-05-24",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "15",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.16.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=16.0.0|<17.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 16 upstream support ended",
+      "summary": "Electron 16 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2022-05-24",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "16",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.17.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=17.0.0|<18.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 17 upstream support ended",
+      "summary": "Electron 17 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2022-08-01",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "17",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.18.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=18.0.0|<19.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 18 upstream support ended",
+      "summary": "Electron 18 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2022-09-27",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "18",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.19.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=19.0.0|<20.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 19 upstream support ended",
+      "summary": "Electron 19 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2022-11-30",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "19",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.2.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=2.0.0|<3.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 2 upstream support ended",
+      "summary": "Electron 2 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2019-04-23",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "2",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.20.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=20.0.0|<21.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 20 upstream support ended",
+      "summary": "Electron 20 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2023-02-08",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "20",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.21.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=21.0.0|<22.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 21 upstream support ended",
+      "summary": "Electron 21 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2023-04-04",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "21",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.22.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=22.0.0|<23.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 22 upstream support ended",
+      "summary": "Electron 22 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2023-10-09",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "22",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.23.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=23.0.0|<24.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 23 upstream support ended",
+      "summary": "Electron 23 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2023-08-16",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "23",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.24.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=24.0.0|<25.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 24 upstream support ended",
+      "summary": "Electron 24 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2023-10-11",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "24",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.25.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=25.0.0|<26.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 25 upstream support ended",
+      "summary": "Electron 25 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2023-12-05",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "25",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.26.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=26.0.0|<27.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 26 upstream support ended",
+      "summary": "Electron 26 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-02-19",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "26",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.27.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=27.0.0|<28.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 27 upstream support ended",
+      "summary": "Electron 27 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-04-16",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "27",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.28.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=28.0.0|<29.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 28 upstream support ended",
+      "summary": "Electron 28 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-06-10",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "28",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.29.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=29.0.0|<30.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 29 upstream support ended",
+      "summary": "Electron 29 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-19",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "29",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.3.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=3.0.0|<4.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 3 upstream support ended",
+      "summary": "Electron 3 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2019-07-30",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "3",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.31.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=31.0.0|<32.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 31 upstream support ended",
+      "summary": "Electron 31 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2025-01-14",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "31",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.32.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=32.0.0|<33.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 32 upstream support ended",
+      "summary": "Electron 32 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2025-03-03",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "32",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.33.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=33.0.0|<34.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 33 upstream support ended",
+      "summary": "Electron 33 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2025-04-28",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "33",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.34.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=34.0.0|<35.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 34 upstream support ended",
+      "summary": "Electron 34 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2025-06-23",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "34",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.35.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=35.0.0|<36.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 35 upstream support ended",
+      "summary": "Electron 35 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2025-09-02",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "35",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.36.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=36.0.0|<37.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 36 upstream support ended",
+      "summary": "Electron 36 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2025-10-27",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "36",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.37.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=37.0.0|<38.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 37 upstream support ended",
+      "summary": "Electron 37 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2026-01-15",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "37",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.38.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=38.0.0|<39.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 38 upstream support ended",
+      "summary": "Electron 38 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2026-03-10",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "38",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.39.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=39.0.0|<40.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 39 upstream support ended",
+      "summary": "Electron 39 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2026-05-05",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "39",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.4.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=4.0.0|<5.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 4 upstream support ended",
+      "summary": "Electron 4 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2019-10-21",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "4",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.40.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=40.0.0|<41.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 40 upstream support ended",
+      "summary": "Electron 40 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2026-07-01",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "40",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.41.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=41.0.0|<42.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 41 upstream support ended",
+      "summary": "Electron 41 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2026-08-24",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "41",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.5.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=5.0.0|<6.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 5 upstream support ended",
+      "summary": "Electron 5 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2020-02-03",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "5",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.6.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=6.0.0|<7.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 6 upstream support ended",
+      "summary": "Electron 6 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2020-05-18",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "6",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.7.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=7.0.0|<8.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 7 upstream support ended",
+      "summary": "Electron 7 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2020-08-25",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "7",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.8.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=8.0.0|<9.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 8 upstream support ended",
+      "summary": "Electron 8 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2020-11-18",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "8",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.electron.electron.9.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=9.0.0|<10.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 9 upstream support ended",
+      "summary": "Electron 9 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2021-03-03",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "9",
+        "primary": "pkg:npm/electron"
+      }
+    },
+    {
+      "id": "npm.framework.react-native.react-native.0.68.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/react-native",
+      "vers": "vers:npm/>=0.68.0|<0.69.0-0",
+      "event": "end-of-support",
+      "title": "react-native 0.68 release support ended",
+      "summary": "React Native 0.68 release support has ended for this package.",
+      "severity": "high",
+      "deadline": "2023-01-12",
+      "sources": [
+        {
+          "title": "React Native 0.68 end of support announcement",
+          "url": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2023-01-12-version-071.mdx",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/74fb819184d53dfaab469e820340a9007005e78d/importer-evidence/vendor-feeds/2026-12-25/762d226cdc2d1096c21cc33c4cbc2aaad9df55ed65a7845685ff43a1da4a312b-7f9c7e6a48ee02f1cda9650b40c99d47ae9ec45b0f98d54a7ba07f9553d39cd9",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-react-native",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2023-01-12-version-071.mdx"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The React Native project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "react-native",
+        "line": "0.68",
+        "primary": "pkg:npm/react-native"
+      }
+    },
+    {
+      "id": "npm.framework.react-native.react-native.0.69.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/react-native",
+      "vers": "vers:npm/>=0.69.0|<0.70.0-0",
+      "event": "end-of-support",
+      "title": "react-native 0.69 release support ended",
+      "summary": "React Native 0.69 release support has ended for this package.",
+      "severity": "high",
+      "deadline": "2023-06-21",
+      "sources": [
+        {
+          "title": "React Native 0.69 end of support announcement",
+          "url": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2023-06-21-0.72-metro-package-exports-symlinks.mdx",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/74fb819184d53dfaab469e820340a9007005e78d/importer-evidence/vendor-feeds/2026-12-25/858de1d3b0377dc73a74957dd548543daad12eeb745ce42c166dfcb4a36dfbd8-d1d5cf063cd214234722a89e90fbe7f0864f1e3161e202f5b9584137b40491d5",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-react-native",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2023-06-21-0.72-metro-package-exports-symlinks.mdx"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The React Native project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "react-native",
+        "line": "0.69",
+        "primary": "pkg:npm/react-native"
+      }
+    },
+    {
+      "id": "npm.framework.react-native.react-native.0.70.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/react-native",
+      "vers": "vers:npm/>=0.70.0|<0.71.0-0",
+      "event": "end-of-support",
+      "title": "react-native 0.70 release support ended",
+      "summary": "React Native 0.70 release support has ended for this package.",
+      "severity": "high",
+      "deadline": "2023-12-06",
+      "sources": [
+        {
+          "title": "React Native 0.70 end of support announcement",
+          "url": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2023-12-06-0.73-debugging-improvements-stable-symlinks.mdx",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/74fb819184d53dfaab469e820340a9007005e78d/importer-evidence/vendor-feeds/2026-12-25/9b415e7cc48dbe2d0c5d7ba66d2d90b2d3f969298e13ee7410d385a8bfac932f-c9d215fc8d9a99f4ee1c216b735fcc5a2e0015fc3c32afa61ea39d3c4bbc8a27",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-react-native",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2023-12-06-0.73-debugging-improvements-stable-symlinks.mdx"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The React Native project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "react-native",
+        "line": "0.70",
+        "primary": "pkg:npm/react-native"
+      }
+    },
+    {
+      "id": "npm.framework.react-native.react-native.0.71.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/react-native",
+      "vers": "vers:npm/>=0.71.0|<0.72.0-0",
+      "event": "end-of-support",
+      "title": "react-native 0.71 release support ended",
+      "summary": "React Native 0.71 release support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-04-22",
+      "sources": [
+        {
+          "title": "React Native 0.71 end of support announcement",
+          "url": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2024-04-22-release-0.74.mdx",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/74fb819184d53dfaab469e820340a9007005e78d/importer-evidence/vendor-feeds/2026-12-25/00cad625293b56f89bf02393bae21bf000b034539ff5d0b580cdb7d53ec21527-3aee6211c26bf28cd4f17ebb1f7be2bc0687918da064a7901ebd28190bc0a810",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-react-native",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2024-04-22-release-0.74.mdx"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The React Native project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "react-native",
+        "line": "0.71",
+        "primary": "pkg:npm/react-native"
+      }
+    },
+    {
+      "id": "npm.framework.react-native.react-native.0.72.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/react-native",
+      "vers": "vers:npm/>=0.72.0|<0.73.0-0",
+      "event": "end-of-support",
+      "title": "react-native 0.72 release support ended",
+      "summary": "React Native 0.72 release support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-14",
+      "sources": [
+        {
+          "title": "React Native 0.72 end of support announcement",
+          "url": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2024-08-12-release-0.75.mdx",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/74fb819184d53dfaab469e820340a9007005e78d/importer-evidence/vendor-feeds/2026-12-25/fe8a7892f751f46c6fa81d260ee625390abe0dfa4cb48c3226bdeb09dad53bfe-b98687ec5ef661d3510c7df4409a6544701ad276c858484bc43c1ee9d8b67186",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-react-native",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2024-08-12-release-0.75.mdx"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The React Native project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "react-native",
+        "line": "0.72",
+        "primary": "pkg:npm/react-native"
+      }
+    },
+    {
+      "id": "npm.framework.react-native.react-native.0.73.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/react-native",
+      "vers": "vers:npm/>=0.73.0|<0.74.0-0",
+      "event": "end-of-support",
+      "title": "react-native 0.73 release support ended",
+      "summary": "React Native 0.73 release support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-10-23",
+      "sources": [
+        {
+          "title": "React Native 0.73 end of support announcement",
+          "url": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2024-10-23-release-0.76-new-architecture.mdx",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/74fb819184d53dfaab469e820340a9007005e78d/importer-evidence/vendor-feeds/2026-12-25/a2932a0c1fdf20413d6fe21fb4abff7934cc112beb4fc62275f6ea9b77e88f42-9547ff8702bebeba20e37a16b837348192bf32d132a04de1cde1a550b4aac73a",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-react-native",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2024-10-23-release-0.76-new-architecture.mdx"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The React Native project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "react-native",
+        "line": "0.73",
+        "primary": "pkg:npm/react-native"
+      }
+    },
+    {
+      "id": "npm.framework.react-native.react-native.0.74.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/react-native",
+      "vers": "vers:npm/>=0.74.0|<0.75.0-0",
+      "event": "end-of-support",
+      "title": "react-native 0.74 release support ended",
+      "summary": "React Native 0.74 release support has ended for this package.",
+      "severity": "high",
+      "deadline": "2025-01-21",
+      "sources": [
+        {
+          "title": "React Native 0.74 end of support announcement",
+          "url": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2025-01-21-version-0.77.mdx",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/74fb819184d53dfaab469e820340a9007005e78d/importer-evidence/vendor-feeds/2026-12-25/a13231166afd03e40dad224ed84b10bcf5dea430152255eaffbf908e9dfc623b-a5e1936144c3ff12e309c601bb4db99ab10140b99ec23a2a8ee9a41b4e14ae4d",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-react-native",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2025-01-21-version-0.77.mdx"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The React Native project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "react-native",
+        "line": "0.74",
+        "primary": "pkg:npm/react-native"
+      }
+    },
+    {
+      "id": "npm.framework.react-native.react-native.0.75.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/react-native",
+      "vers": "vers:npm/>=0.75.0|<0.76.0-0",
+      "event": "end-of-support",
+      "title": "react-native 0.75 release support ended",
+      "summary": "React Native 0.75 release support has ended for this package.",
+      "severity": "high",
+      "deadline": "2025-02-19",
+      "sources": [
+        {
+          "title": "React Native 0.75 end of support announcement",
+          "url": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2025-02-19-react-native-0.78.mdx",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/74fb819184d53dfaab469e820340a9007005e78d/importer-evidence/vendor-feeds/2026-12-25/66bc9b31f8f289532857edfbd1283afdccd2ad131ed598ae79a4764cbed5f4c4-b327d18e898a6e33822f77b171afe46d2b46298a37997fb33b8ae0e4ea89e163",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-react-native",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2025-02-19-react-native-0.78.mdx"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The React Native project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "react-native",
+        "line": "0.75",
+        "primary": "pkg:npm/react-native"
+      }
+    },
+    {
+      "id": "npm.framework.react-native.react-native.0.76.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/react-native",
+      "vers": "vers:npm/>=0.76.0|<0.77.0-0",
+      "event": "end-of-support",
+      "title": "react-native 0.76 release support ended",
+      "summary": "React Native 0.76 release support has ended for this package.",
+      "severity": "high",
+      "deadline": "2025-04-08",
+      "sources": [
+        {
+          "title": "React Native 0.76 end of support announcement",
+          "url": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2025-04-08-react-native-0.79.mdx",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/74fb819184d53dfaab469e820340a9007005e78d/importer-evidence/vendor-feeds/2026-12-25/95cbbcabea5b6525825d57c2313efec7e82f7c7321edb87ad2346e33989193e6-ba64a437328907362355bf4b191dd2df167da21e69eea113b16403467cb95004",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-react-native",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2025-04-08-react-native-0.79.mdx"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The React Native project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "react-native",
+        "line": "0.76",
+        "primary": "pkg:npm/react-native"
+      }
+    },
+    {
+      "id": "npm.framework.react-native.react-native.0.85.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/react-native",
+      "vers": "vers:npm/>=0.85.0|<0.86.0-0",
+      "event": "end-of-support",
+      "title": "react-native 0.85 release support ended",
+      "summary": "React Native 0.85 release support has ended for this package.",
+      "severity": "high",
+      "deadline": "2026-10-19",
+      "sources": [
+        {
+          "title": "React Native 0.85 end of support announcement",
+          "url": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2026-10-19-react-native-0.88.mdx",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/74fb819184d53dfaab469e820340a9007005e78d/importer-evidence/vendor-feeds/2026-12-25/db3f5b806c3225ace4c1ce2678d92b60aa0247c4716134483d8ea06717abc129-3050102d23d6c6a78e5727ccf4e9d33ee094c83d4eeb71eedcc1e7a4354dd93b",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-react-native",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2026-10-19-react-native-0.88.mdx"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The React Native project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "react-native",
+        "line": "0.85",
+        "primary": "pkg:npm/react-native"
+      }
+    },
+    {
+      "id": "npm.framework.react-native.react-native.0.86.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/react-native",
+      "vers": "vers:npm/>=0.86.0|<0.87.0-0",
+      "event": "end-of-support",
+      "title": "react-native 0.86 release support ended",
+      "summary": "React Native 0.86 release support has ended for this package.",
+      "severity": "high",
+      "deadline": "2026-12-09",
+      "sources": [
+        {
+          "title": "React Native 0.86 end of support announcement",
+          "url": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2026-12-09-react-native-0.89.mdx",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/74fb819184d53dfaab469e820340a9007005e78d/importer-evidence/vendor-feeds/2026-12-25/05718d7debf12751e69d35806684c9d3b1b94018ecd739a8f2a83f760fef6fac-9c4e355fbf018574d7fa7f400f8d660ffd5cd06b379e0b04114dab7141427c9d",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@53",
+        "method": "imported",
+        "importer": "framework-react-native",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@53"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2026-12-09-react-native-0.89.mdx"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The React Native project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "react-native",
+        "line": "0.86",
+        "primary": "pkg:npm/react-native"
+      }
     }
   ],
   "unmaintained": [

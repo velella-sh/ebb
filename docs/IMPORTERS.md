@@ -200,6 +200,7 @@ History also covers products whose maintainers publish releases without a line r
 | `framework-phpunit` | `php` | Manual. PHPUnit's supported-versions table. | [Framework coverage inventory](../metrics/coverage/frameworks.json) |
 | `framework-quarkus` | `java` | Manual. Quarkus community end-of-life table and the 3.8.6.1 BOM. | [Framework coverage inventory](../metrics/coverage/frameworks.json) |
 | `framework-rails` | `ruby` | Manual. Rails maintenance policy editions, the end-of-support announcement, and the exact-version dependencies in the Rails 6.0.0 gemspec. | [Framework coverage inventory](../metrics/coverage/frameworks.json) |
+| `framework-react-native` | `npm` | Manual. The official release posts that declare each React Native line unsupported. | [Framework coverage inventory](../metrics/coverage/frameworks.json) |
 | `framework-spring-framework` | `java` | Manual. Spring Framework's open-source support announcement and the 5.3.39 and 6.0.23 BOMs. | [Framework coverage inventory](../metrics/coverage/frameworks.json) |
 | `framework-symfony` | `php` | Manual. Symfony release JSON for every ended branch, and the 7.2.9 manifest's `self.version` components for 7.2. | [Framework coverage inventory](../metrics/coverage/frameworks.json) |
 | `github-actions-runtime` | `github-actions` | Each action's own `action.yml` at its major tags: releases that run on a Node.js runtime GitHub has retired. | `tools/importers/github-actions-candidates.ts` |

@@ -1,0 +1,562 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-25",
+  "commit": "74fb819184d53dfaab469e820340a9007005e78d",
+  "items": [
+    {
+      "purl": "pkg:npm/%40angular/core",
+      "policy": "https://angular.dev/reference/releases",
+      "accessedAt": "2026-12-25",
+      "note": "Angular names v2 to v20 as no longer supported. Lines before v19 share one rule, dated by the end of v18; their own end days are not stated here.",
+      "lines": [
+        {
+          "line": "2",
+          "end": null,
+          "ruleId": "npm.package.angular.core.v18-and-older.end-of-support"
+        },
+        {
+          "line": "3",
+          "end": null,
+          "ruleId": "npm.package.angular.core.v18-and-older.end-of-support"
+        },
+        {
+          "line": "4",
+          "end": null,
+          "ruleId": "npm.package.angular.core.v18-and-older.end-of-support"
+        },
+        {
+          "line": "5",
+          "end": null,
+          "ruleId": "npm.package.angular.core.v18-and-older.end-of-support"
+        },
+        {
+          "line": "6",
+          "end": null,
+          "ruleId": "npm.package.angular.core.v18-and-older.end-of-support"
+        },
+        {
+          "line": "7",
+          "end": null,
+          "ruleId": "npm.package.angular.core.v18-and-older.end-of-support"
+        },
+        {
+          "line": "8",
+          "end": null,
+          "ruleId": "npm.package.angular.core.v18-and-older.end-of-support"
+        },
+        {
+          "line": "9",
+          "end": null,
+          "ruleId": "npm.package.angular.core.v18-and-older.end-of-support"
+        },
+        {
+          "line": "10",
+          "end": null,
+          "ruleId": "npm.package.angular.core.v18-and-older.end-of-support"
+        },
+        {
+          "line": "11",
+          "end": null,
+          "ruleId": "npm.package.angular.core.v18-and-older.end-of-support"
+        },
+        {
+          "line": "12",
+          "end": null,
+          "ruleId": "npm.package.angular.core.v18-and-older.end-of-support"
+        },
+        {
+          "line": "13",
+          "end": null,
+          "ruleId": "npm.package.angular.core.v18-and-older.end-of-support"
+        },
+        {
+          "line": "14",
+          "end": null,
+          "ruleId": "npm.package.angular.core.v18-and-older.end-of-support"
+        },
+        {
+          "line": "15",
+          "end": null,
+          "ruleId": "npm.package.angular.core.v18-and-older.end-of-support"
+        },
+        {
+          "line": "16",
+          "end": null,
+          "ruleId": "npm.package.angular.core.v18-and-older.end-of-support"
+        },
+        {
+          "line": "17",
+          "end": null,
+          "ruleId": "npm.package.angular.core.v18-and-older.end-of-support"
+        },
+        {
+          "line": "18",
+          "end": "2025-11-21",
+          "ruleId": "npm.package.angular.core.v18-and-older.end-of-support"
+        },
+        {
+          "line": "19",
+          "end": "2026-05-19",
+          "ruleId": "npm.package.angular.core.v19.end-of-support"
+        },
+        {
+          "line": "20",
+          "end": "2026-11-28",
+          "ruleId": "npm.package.angular.core.v20.scheduled-end-of-life"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/electron",
+      "policy": "https://releases.electronjs.org/schedule",
+      "accessedAt": "2026-12-25",
+      "note": "The schedule starts at 2.0.0; earlier versions have no stated end. Lines 43 and later had not ended on the access date.",
+      "lines": [
+        {
+          "line": "2",
+          "end": "2019-04-23",
+          "ruleId": "npm.framework.electron.electron.2.support"
+        },
+        {
+          "line": "3",
+          "end": "2019-07-30",
+          "ruleId": "npm.framework.electron.electron.3.support"
+        },
+        {
+          "line": "4",
+          "end": "2019-10-21",
+          "ruleId": "npm.framework.electron.electron.4.support"
+        },
+        {
+          "line": "5",
+          "end": "2020-02-03",
+          "ruleId": "npm.framework.electron.electron.5.support"
+        },
+        {
+          "line": "6",
+          "end": "2020-05-18",
+          "ruleId": "npm.framework.electron.electron.6.support"
+        },
+        {
+          "line": "7",
+          "end": "2020-08-25",
+          "ruleId": "npm.framework.electron.electron.7.support"
+        },
+        {
+          "line": "8",
+          "end": "2020-11-18",
+          "ruleId": "npm.framework.electron.electron.8.support"
+        },
+        {
+          "line": "9",
+          "end": "2021-03-03",
+          "ruleId": "npm.framework.electron.electron.9.support"
+        },
+        {
+          "line": "10",
+          "end": "2021-05-24",
+          "ruleId": "npm.framework.electron.electron.10.support"
+        },
+        {
+          "line": "11",
+          "end": "2021-08-31",
+          "ruleId": "npm.framework.electron.electron.11.support"
+        },
+        {
+          "line": "12",
+          "end": "2021-11-15",
+          "ruleId": "npm.framework.electron.electron.12.support"
+        },
+        {
+          "line": "13",
+          "end": "2022-02-01",
+          "ruleId": "npm.framework.electron.electron.13.support"
+        },
+        {
+          "line": "14",
+          "end": "2022-03-29",
+          "ruleId": "npm.framework.electron.electron.14.support"
+        },
+        {
+          "line": "15",
+          "end": "2022-05-24",
+          "ruleId": "npm.framework.electron.electron.15.support"
+        },
+        {
+          "line": "16",
+          "end": "2022-05-24",
+          "ruleId": "npm.framework.electron.electron.16.support"
+        },
+        {
+          "line": "17",
+          "end": "2022-08-01",
+          "ruleId": "npm.framework.electron.electron.17.support"
+        },
+        {
+          "line": "18",
+          "end": "2022-09-27",
+          "ruleId": "npm.framework.electron.electron.18.support"
+        },
+        {
+          "line": "19",
+          "end": "2022-11-30",
+          "ruleId": "npm.framework.electron.electron.19.support"
+        },
+        {
+          "line": "20",
+          "end": "2023-02-08",
+          "ruleId": "npm.framework.electron.electron.20.support"
+        },
+        {
+          "line": "21",
+          "end": "2023-04-04",
+          "ruleId": "npm.framework.electron.electron.21.support"
+        },
+        {
+          "line": "22",
+          "end": "2023-10-09",
+          "ruleId": "npm.framework.electron.electron.22.support"
+        },
+        {
+          "line": "23",
+          "end": "2023-08-16",
+          "ruleId": "npm.framework.electron.electron.23.support"
+        },
+        {
+          "line": "24",
+          "end": "2023-10-11",
+          "ruleId": "npm.framework.electron.electron.24.support"
+        },
+        {
+          "line": "25",
+          "end": "2023-12-05",
+          "ruleId": "npm.framework.electron.electron.25.support"
+        },
+        {
+          "line": "26",
+          "end": "2024-02-19",
+          "ruleId": "npm.framework.electron.electron.26.support"
+        },
+        {
+          "line": "27",
+          "end": "2024-04-16",
+          "ruleId": "npm.framework.electron.electron.27.support"
+        },
+        {
+          "line": "28",
+          "end": "2024-06-10",
+          "ruleId": "npm.framework.electron.electron.28.support"
+        },
+        {
+          "line": "29",
+          "end": "2024-08-19",
+          "ruleId": "npm.framework.electron.electron.29.support"
+        },
+        {
+          "line": "30",
+          "end": "2024-10-14",
+          "ruleId": "npm.framework.electron.electron.30.support"
+        },
+        {
+          "line": "31",
+          "end": "2025-01-14",
+          "ruleId": "npm.framework.electron.electron.31.support"
+        },
+        {
+          "line": "32",
+          "end": "2025-03-03",
+          "ruleId": "npm.framework.electron.electron.32.support"
+        },
+        {
+          "line": "33",
+          "end": "2025-04-28",
+          "ruleId": "npm.framework.electron.electron.33.support"
+        },
+        {
+          "line": "34",
+          "end": "2025-06-23",
+          "ruleId": "npm.framework.electron.electron.34.support"
+        },
+        {
+          "line": "35",
+          "end": "2025-09-02",
+          "ruleId": "npm.framework.electron.electron.35.support"
+        },
+        {
+          "line": "36",
+          "end": "2025-10-27",
+          "ruleId": "npm.framework.electron.electron.36.support"
+        },
+        {
+          "line": "37",
+          "end": "2026-01-15",
+          "ruleId": "npm.framework.electron.electron.37.support"
+        },
+        {
+          "line": "38",
+          "end": "2026-03-10",
+          "ruleId": "npm.framework.electron.electron.38.support"
+        },
+        {
+          "line": "39",
+          "end": "2026-05-05",
+          "ruleId": "npm.framework.electron.electron.39.support"
+        },
+        {
+          "line": "40",
+          "end": "2026-07-01",
+          "ruleId": "npm.framework.electron.electron.40.support"
+        },
+        {
+          "line": "41",
+          "end": "2026-08-24",
+          "ruleId": "npm.framework.electron.electron.41.support"
+        },
+        {
+          "line": "42",
+          "end": "2026-10-20",
+          "ruleId": "npm.framework.electron.electron.42.support"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/react-native",
+      "policy": "https://github.com/reactwg/react-native-releases/blob/main/docs/support.md",
+      "accessedAt": "2026-12-25",
+      "note": "Dates come from the release posts. Lines 0.77 to 0.84 share one rule dated by the end of 0.84. Lines 0.67 and older have no per-line statement in those posts. 0.87 and later were still supported.",
+      "lines": [
+        {
+          "line": "0.68",
+          "end": "2023-01-12",
+          "ruleId": "npm.framework.react-native.react-native.0.68.support"
+        },
+        {
+          "line": "0.69",
+          "end": "2023-06-21",
+          "ruleId": "npm.framework.react-native.react-native.0.69.support"
+        },
+        {
+          "line": "0.70",
+          "end": "2023-12-06",
+          "ruleId": "npm.framework.react-native.react-native.0.70.support"
+        },
+        {
+          "line": "0.71",
+          "end": "2024-04-22",
+          "ruleId": "npm.framework.react-native.react-native.0.71.support"
+        },
+        {
+          "line": "0.72",
+          "end": "2024-08-14",
+          "ruleId": "npm.framework.react-native.react-native.0.72.support"
+        },
+        {
+          "line": "0.73",
+          "end": "2024-10-23",
+          "ruleId": "npm.framework.react-native.react-native.0.73.support"
+        },
+        {
+          "line": "0.74",
+          "end": "2025-01-21",
+          "ruleId": "npm.framework.react-native.react-native.0.74.support"
+        },
+        {
+          "line": "0.75",
+          "end": "2025-02-19",
+          "ruleId": "npm.framework.react-native.react-native.0.75.support"
+        },
+        {
+          "line": "0.76",
+          "end": "2025-04-08",
+          "ruleId": "npm.framework.react-native.react-native.0.76.support"
+        },
+        {
+          "line": "0.77",
+          "end": null,
+          "ruleId": "npm.package.react-native.0.77-to-0.84.end-of-support"
+        },
+        {
+          "line": "0.78",
+          "end": null,
+          "ruleId": "npm.package.react-native.0.77-to-0.84.end-of-support"
+        },
+        {
+          "line": "0.79",
+          "end": null,
+          "ruleId": "npm.package.react-native.0.77-to-0.84.end-of-support"
+        },
+        {
+          "line": "0.80",
+          "end": null,
+          "ruleId": "npm.package.react-native.0.77-to-0.84.end-of-support"
+        },
+        {
+          "line": "0.81",
+          "end": null,
+          "ruleId": "npm.package.react-native.0.77-to-0.84.end-of-support"
+        },
+        {
+          "line": "0.82",
+          "end": null,
+          "ruleId": "npm.package.react-native.0.77-to-0.84.end-of-support"
+        },
+        {
+          "line": "0.83",
+          "end": null,
+          "ruleId": "npm.package.react-native.0.77-to-0.84.end-of-support"
+        },
+        {
+          "line": "0.84",
+          "end": "2026-08-11",
+          "ruleId": "npm.package.react-native.0.77-to-0.84.end-of-support"
+        },
+        {
+          "line": "0.85",
+          "end": "2026-10-19",
+          "ruleId": "npm.framework.react-native.react-native.0.85.support"
+        },
+        {
+          "line": "0.86",
+          "end": "2026-12-09",
+          "ruleId": "npm.framework.react-native.react-native.0.86.support"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/react",
+      "policy": null,
+      "answer": "no official policy",
+      "accessedAt": "2026-12-25",
+      "checked": [
+        "https://react.dev/community/versioning-policy",
+        "https://github.com/facebook/react/blob/main/SECURITY.md"
+      ],
+      "lines": [
+        {
+          "line": "0.2",
+          "end": null
+        },
+        {
+          "line": "0.3",
+          "end": null
+        },
+        {
+          "line": "0.5",
+          "end": null
+        },
+        {
+          "line": "0.6",
+          "end": null
+        },
+        {
+          "line": "0.7",
+          "end": null
+        },
+        {
+          "line": "0.8",
+          "end": null
+        },
+        {
+          "line": "0.9",
+          "end": null
+        },
+        {
+          "line": "0.10",
+          "end": null
+        },
+        {
+          "line": "0.11",
+          "end": null
+        },
+        {
+          "line": "0.12",
+          "end": null
+        },
+        {
+          "line": "0.13",
+          "end": null
+        },
+        {
+          "line": "0.14",
+          "end": null
+        },
+        {
+          "line": "15",
+          "end": null
+        },
+        {
+          "line": "16",
+          "end": null
+        },
+        {
+          "line": "17",
+          "end": null
+        },
+        {
+          "line": "18",
+          "end": null
+        },
+        {
+          "line": "19",
+          "end": null
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/%40nestjs/core",
+      "policy": null,
+      "answer": "no official policy",
+      "accessedAt": "2026-12-25",
+      "checked": [
+        "https://docs.nestjs.com/support",
+        "https://github.com/nestjs/nest/blob/master/SECURITY.md"
+      ],
+      "lines": [
+        {
+          "line": "2",
+          "end": null
+        },
+        {
+          "line": "3",
+          "end": null
+        },
+        {
+          "line": "4",
+          "end": null
+        },
+        {
+          "line": "5",
+          "end": null
+        },
+        {
+          "line": "6",
+          "end": null
+        },
+        {
+          "line": "7",
+          "end": null
+        },
+        {
+          "line": "8",
+          "end": null
+        },
+        {
+          "line": "9",
+          "end": null
+        },
+        {
+          "line": "10",
+          "end": null
+        },
+        {
+          "line": "11",
+          "end": null
+        },
+        {
+          "line": "12",
+          "end": null
+        }
+      ]
+    }
+  ]
+}
