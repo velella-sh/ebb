@@ -64,6 +64,20 @@ const railsPriorPolicy = raw(
 const railsGems = raw("Rails 6.0.0 gem specification", "rails/rails/v6.0.0/rails.gemspec");
 const symfonyPolicy = source("Symfony 7.2 release status JSON", "https://symfony.com/releases/7.2.json");
 const electronPolicy = source("Electron release schedule", "https://releases.electronjs.org/schedule");
+// [line, the official release post that declares it unsupported]; earlier and later lines have no such statement here.
+const reactNativeEnds = [
+  ["0.68", "2023-01-12-version-071.mdx"],
+  ["0.69", "2023-06-21-0.72-metro-package-exports-symlinks.mdx"],
+  ["0.70", "2023-12-06-0.73-debugging-improvements-stable-symlinks.mdx"],
+  ["0.71", "2024-04-22-release-0.74.mdx"],
+  ["0.72", "2024-08-12-release-0.75.mdx"],
+  ["0.73", "2024-10-23-release-0.76-new-architecture.mdx"],
+  ["0.74", "2025-01-21-version-0.77.mdx"],
+  ["0.75", "2025-02-19-react-native-0.78.mdx"],
+  ["0.76", "2025-04-08-react-native-0.79.mdx"],
+  ["0.85", "2026-10-19-react-native-0.88.mdx"],
+  ["0.86", "2026-12-09-react-native-0.89.mdx"],
+] as const;
 const quarkusPolicy = source("Quarkus community end-of-life releases", "https://quarkus.io/eol/");
 
 function tableDay(html: string, lineHeader: string, dateHeader: string, line: string) {
@@ -300,7 +314,7 @@ const frameworks: Framework[] = [
     scheme: "npm",
     event: "end-of-life",
     program: "upstream support",
-    lines: ["30", "42"].map((line) => ({
+    lines: Array.from({ length: 41 }, (_, index) => String(index + 2)).map((line) => ({
       line,
       primary: "electron",
       evidence: [electronPolicy],
@@ -309,6 +323,33 @@ const frameworks: Framework[] = [
         if (deadline) return { deadline, members: ["electron"] };
       },
     })),
+  },
+  {
+    name: "React Native",
+    slug: "react-native",
+    ecosystem: "npm",
+    scheme: "npm",
+    event: "end-of-support",
+    program: "release support",
+    lines: reactNativeEnds.map(([line, file]) => {
+      const post = raw(
+        `React Native ${line} end of support announcement`,
+        `facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/${file}`,
+      );
+      const unsupported = new RegExp(`(?<![\\d.])${line.replace(".", "\\.")}\\.x[^.]{0,30}\\bunsupported\\b`, "u");
+      return {
+        line,
+        primary: "react-native",
+        evidence: [post],
+        read(body) {
+          const text = body(post);
+          if (!unsupported.test(text)) return;
+          // The site publishes a post under its front matter date, or under the file name date without one.
+          const deadline = /^date: (\d{4}-\d{2}-\d{2})/mu.exec(text)?.[1] ?? file.slice(0, 10);
+          return { deadline, members: ["react-native"] };
+        },
+      };
+    }),
   },
   {
     name: "Quarkus",
@@ -383,7 +424,7 @@ export function frameworkRules(framework: Framework, body: Bodies, day: string, 
         ...(evidence.length === 1 && {
           singleSource: {
             reason: "sole-publisher" as const,
-            note: "The Electron project publishes the end-of-life dates for these npm release lines.",
+            note: `The ${framework.name} project publishes the end-of-life dates for these ${framework.scheme} release lines.`,
           },
         }),
         sources: evidence.map((item) => ({ ...item, accessedAt: day })),
