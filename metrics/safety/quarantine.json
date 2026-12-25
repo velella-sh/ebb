@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 51585910205,
+  "lastRun": 51783994464,
   "events": [
     {
       "at": "2026-12-23T15:56:21.725Z",
@@ -31,10 +31,22 @@
       "reasons": [
         "publisher spike: actions"
       ]
+    },
+    {
+      "at": "2026-12-25T17:10:36.814Z",
+      "run": "51783994464",
+      "event": "dropped",
+      "reasons": [
+        "source failure"
+      ]
+    },
+    {
+      "at": "2026-12-25T17:10:36.814Z",
+      "run": "51783994464",
+      "event": "held",
+      "reasons": [
+        "source failure"
+      ]
     }
-  ],
-  "pending": {
-    "hash": "bc1b0ec2bf0c7dad0c66dab46461d14505bf80522955204a44aac1afd7c78a65",
-    "confirmed": false
-  }
+  ]
 }
