@@ -131,3 +131,28 @@ test("the importer safety command processes an observation and records its decis
     await rm(state, { recursive: true, force: true });
   }
 });
+
+test("promotion declares the single source and absent successor on new host OS rules only", async () => {
+  const full = validateRegistryV2(await readFile("registry/container.json", "utf8"));
+  const reviewed = full.rules.find(({ id }) => id === "container.host-alpine.eol-3.23")!;
+  const { singleSource: _single, noSuccessor: _successor, replacements: _list, ...bare } = reviewed;
+  const added = { ...bare, id: "container.host-alpine.eol-9.9", vers: "vers:semver/>=9.9.0|<9.10.0" };
+  for (const importer of ["distro-alpine", "distro-ubuntu"]) {
+    const registry = { ...full, rules: full.rules.map((rule) => ({ ...rule })) };
+    const current = registry.rules.find(({ id }) => id === reviewed.id)!;
+    current.provenance = { ...current.provenance, importer };
+    const drafts = { importer, ecosystem: "container", observedAt: "2026-12-25", rules: [bare, added], notes: [] };
+    const seen = new Map<string, RegistryV2["rules"][number]>();
+    await promoteDrafts(".", registry, drafts, [bare.id, added.id], "2026-12-25", [], {
+      evidence: { captures: new Map(), cases: [] } as never,
+      async withCases(rules, _evaluate) {
+        for (const rule of rules) seen.set(rule.id, rule);
+        return (() => [{ entry: { tool: gateVersion, check: "schema", result: "fail" }, reason: "stop" }]) as never;
+      },
+    });
+    assert.equal(seen.get(added.id)?.singleSource?.note !== undefined, true);
+    assert.deepEqual(seen.get(added.id)?.noSuccessor, { reason: "vendor-names-none", source: added.sources[0]!.url });
+    assert.equal(seen.get(bare.id)?.singleSource, reviewed.singleSource);
+    assert.equal(seen.get(bare.id)?.noSuccessor, reviewed.noSuccessor);
+  }
+});
