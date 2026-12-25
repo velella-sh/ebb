@@ -1,0 +1,48 @@
+{
+  "releases": [
+    { "line": 1, "date": "2025-01-15" },
+    { "line": 2, "date": "2025-08-31" },
+    { "line": 3, "date": "2026-02-10" },
+    { "line": 5, "date": "2026-09-01" }
+  ],
+  "shapes": [
+    {
+      "shape": { "kind": "latest", "count": 2 },
+      "ends": [{ "line": 1, "date": "2026-02-10" }],
+      "positive": 1,
+      "negative": 3,
+      "ambiguous": 2
+    },
+    {
+      "shape": { "kind": "after-successor", "months": 6 },
+      "ends": [{ "line": 1, "date": "2026-02-28" }, { "line": 2, "date": "2026-08-10" }],
+      "positive": 1,
+      "negative": 5,
+      "ambiguous": 3
+    },
+    {
+      "shape": { "kind": "after-release", "months": 24 },
+      "ends": [
+        { "line": 1, "date": "2027-01-15" },
+        { "line": 2, "date": "2027-08-31" },
+        { "line": 3, "date": "2028-02-10" },
+        { "line": 5, "date": "2028-09-01" }
+      ],
+      "positive": 1,
+      "negative": 4,
+      "ambiguous": null
+    }
+  ],
+  "policies": [
+    {
+      "product": "eslint",
+      "page": "ESLint provides six months of limited support for the previous version.",
+      "dated": true
+    },
+    {
+      "product": "eslint",
+      "page": "ESLint typically supports the previous version for about six months.",
+      "dated": false
+    }
+  ]
+}

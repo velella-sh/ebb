@@ -93,6 +93,7 @@ jobs:
           {"importer":"actions-archived","ecosystem":"github-actions"},
           {"importer":"github-actions-runtime","ecosystem":"github-actions"},
           {"importer":"runner-images","ecosystem":"github-actions"},
+          {"importer":"support-policies","ecosystem":"npm"},
           {"importer":"go-1","ecosystem":"go"},
           {"importer":"go-2","ecosystem":"go"},
           {"importer":"java-1","ecosystem":"java"},
@@ -458,7 +459,7 @@ jobs:
           "managed-google-database", "managed-google-kubernetes", "managed-heroku-database", "nodejs-schedule", "npm-deprecated", "npm-deprecated-versions", "npm-version-depth", "osv",
           "php-1", "pypi-yanked", "python-release-cycle",
           "ruby-1", "rubygems-archived", "rust-1", "rust-2", "rustsec", "serverless-1", "serverless-2", "shell-1",
-          "swift-1", "swiftpm-archived", "terraform-1",
+          "swift-1", "swiftpm-archived", "terraform-1", "support-policies",
           "distro-alpine", "debian-support-depth", "distro-debian", "distro-ubuntu", "vendor-rhel", "vendor-sles", "vendor-rds-postgres"
           ]}') }}
     uses: ./.github/workflows/_importer.yml
@@ -535,6 +536,7 @@ jobs:
           - swift-1
           - swiftpm-archived
           - terraform-1
+          - support-policies
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:

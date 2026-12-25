@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-25",
+  "commit": "51040b0f4a163eaca457fec3f86eb366d7e5746d",
+  "declared": {
+    "products": [
+      "axios",
+      "nanoid",
+      "protobufjs",
+      "socket.io"
+    ],
+    "lineRules": 2,
+    "overlap": []
+  },
+  "items": [
+    {
+      "product": "eslint",
+      "shape": "after-successor",
+      "declaredLineRules": 0,
+      "otherLineRules": 0,
+      "derivedFromLine": 9
+    },
+    {
+      "product": "electron",
+      "shape": "latest",
+      "declaredLineRules": 0,
+      "otherLineRules": 41,
+      "derivedFromLine": 43
+    },
+    {
+      "product": "react-native",
+      "shape": "latest",
+      "declaredLineRules": 0,
+      "otherLineRules": 12,
+      "derivedFromLine": 87
+    }
+  ]
+}
