@@ -381,7 +381,7 @@ diff --git a/vers.go b/vers.go
 index d843af4..af34325 100644
 --- a/vers.go
 +++ b/vers.go
-@@ -99,0 +100,55 @@ func VersContains(value, version string) (bool, error) {
+@@ -99,0 +100,56 @@ func VersContains(value, version string) (bool, error) {
 +// versBeforeLowerBound reports whether version sorts before a finite lower bound
 +// of the range. A range without a finite lower bound, or an exact-build scheme
 +// without ordering, returns false.
@@ -419,6 +419,7 @@ index d843af4..af34325 100644
 +	if err != nil {
 +		return false, err
 +	}
++	// parseConstraints returns constraints ordered by version.
 +	var lower *constraint
 +	for i := range constraints {
 +		if constraints[i].op == "!=" {

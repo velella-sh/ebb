@@ -112,6 +112,26 @@ test("the oldest finished line across several rules sets the boundary with the r
   assert.deepEqual([pypiPrerelease.status, pypiPrerelease.reason], ["no-data", "before-oldest-line"]);
 });
 
+test("a scheme with ordered comparison applies the verdict to an exact-build finished line", () => {
+  const ebb = createEbb({
+    ecosystems: [
+      [
+        rule({
+          id: "example.apk",
+          ecosystem: "apk",
+          purl: "pkg:apk/alpine/apt",
+          vers: "vers:apk/2.9.16-r0",
+          event: "end-of-life",
+          deadline: "2025-05-01",
+        }),
+      ],
+    ],
+  });
+  const before = ebb.check("pkg:apk/alpine/apt", "2.9.15-r0");
+  assert.deepEqual([before.status, before.reason], ["no-data", "before-oldest-line"]);
+  assert.equal(ebb.check("pkg:apk/alpine/apt", "2.9.16-r0").status, "end-of-life");
+});
+
 test("asOf applies the older-line verdict using rules visible at the date", () => {
   const result = asOf(AS_OF).check("pkg:npm/electron", "29.0.0");
   assert.deepEqual([result.status, result.reason, result.matches], ["no-data", "before-oldest-line", []]);
