@@ -152,7 +152,8 @@ test("static API generation produces valid files matching JSON schema and size b
       const matching = rules.filter((rule) => versContains(rule.vers, affected));
       assert.ok(matching.some((rule) => rule.id === id));
       assert.deepEqual(Object.fromEntries(matching.map((rule) => [rule.event, rule.deadline])), phases);
-      assert.ok(!rules.some((rule) => versContains(rule.vers, neighbor)));
+      // Only this rule: a data refresh may give the next release line rules of its own.
+      assert.ok(!versContains(rules.find((rule) => rule.id === id)!.vers, neighbor));
     }
 
     const nodeDoc = JSON.parse(await readFile(join(tempDir, "github/nodejs/node.json"), "utf8"));

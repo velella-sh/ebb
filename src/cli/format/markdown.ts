@@ -8,6 +8,7 @@ import type { UpcomingResult } from "../../upcoming.js";
 import type { DataStatus } from "../../data-status.js";
 import type { ReplacementDetails } from "../../replacement-core.js";
 import { canonicalRuleUrl } from "../../site-routes.js";
+import { maintenanceLines } from "./maintenance.js";
 
 export interface MarkdownFormatOptions {
   noHint?: boolean | undefined;
@@ -53,6 +54,7 @@ export function formatCheckMarkdown(
           : `❔ \`${purl}@${version}\`: no-data. Ebb has no lifecycle data for this component. This is not evidence of support.\n`
         : `✅ \`${purl}@${version}\` is supported and has no known end-of-life or deprecation findings.\n`,
     );
+    for (const line of maintenanceLines(result.unmaintainedEvidence)) lines.push(`- ${line}`);
     if (options?.dataStatus) {
       const s = options.dataStatus;
       lines.push(
@@ -85,6 +87,9 @@ export function formatCheckMarkdown(
     const ruleStr = canonicalUrl ? `[${ruleId}](${canonicalUrl})` : ruleId;
     lines.push(`| ${statusStr} | ${eventStr} | ${confStr} | ${daysStr} | ${repStr} | ${ruleStr} |`);
   }
+
+  const maintenance = maintenanceLines(result.unmaintainedEvidence);
+  if (maintenance.length > 0) lines.push("", ...maintenance.map((line) => `- ${line}`));
 
   // Sources
   const allSources = result.matches.flatMap((m) => m.sources ?? []);
@@ -158,11 +163,15 @@ export function formatCheckAllMarkdown(
     ruleId: string;
     source: string;
   }> = [];
+  const maintenance: string[] = [];
 
   for (let i = 0; i < outcome.results.length; i++) {
     const res = outcome.results[i]!;
     const item = items[i];
     const label = item ? `${item.purl}@${item.version}` : `item ${i}`;
+    if (res.status !== "error") {
+      maintenance.push(...maintenanceLines(res.unmaintainedEvidence).map((line) => `- \`${label}\`: ${line}`));
+    }
 
     if ("status" in res && res.status === "error") {
       findings.push({
@@ -204,6 +213,8 @@ export function formatCheckAllMarkdown(
       );
     }
   }
+
+  if (maintenance.length > 0) lines.push("\n#### Maintenance signals\n", ...maintenance);
 
   if (options?.dataStatus) {
     const s = options.dataStatus;

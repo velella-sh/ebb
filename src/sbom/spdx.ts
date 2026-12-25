@@ -12,6 +12,7 @@ import {
   records,
   spdxHasType,
 } from "./model.js";
+import type { UnmaintainedEvidence } from "../data-update/unmaintained.js";
 import type { EnrichSbomOptions } from "./index.js";
 import { type PredictionWrite, predictionFor } from "./predictions.js";
 import { annotatePredictionSpdx2, annotateSpdx2, spdx3Annotations } from "./spdx-annotations.js";
@@ -54,7 +55,7 @@ function enrichPackage(
   summary: SbomSummary,
   spdx3: boolean,
   options: EnrichSbomOptions,
-): { evidence: Evidence[]; prediction: PredictionWrite } {
+): { evidence: Evidence[]; unmaintained: UnmaintainedEvidence[]; prediction: PredictionWrite } {
   const ebb = options.ebb;
   const refKey = spdx3 ? "externalRef" : "externalRefs";
   const refs = spdx3 ? jsonLdRecords(pkg[refKey], refKey) : records(pkg[refKey], refKey);
@@ -85,9 +86,9 @@ function enrichPackage(
           .map((ref) => ref.referenceLocator);
   }
   const release = enrichmentRelease(identity.purl, identity.version, cpes);
-  const evidence = evidenceFor(pkg, release, summary, ebb);
+  const { evidence, unmaintained } = evidenceFor(pkg, release, summary, ebb);
   const prediction = predictionFor(release, ebb !== undefined, options.predictions);
-  if (!old.length && !evidence.length) return { evidence, prediction };
+  if (!old.length && !evidence.length) return { evidence, unmaintained, prediction };
 
   const dateKey = spdx3 ? "validUntilTime" : "validUntilDate";
   const ownedDate = typeof pkg[dateKey] === "string" && old.some((ref) => previousValue(ref, dateKey) === pkg[dateKey]);
@@ -127,7 +128,7 @@ function enrichPackage(
   if (spdx3 && support !== undefined) pkg.supportLevel = support;
   else if (ownedSupport) delete pkg.supportLevel;
   pkg[refKey] = [...refs.filter((ref) => !old.includes(ref)), ...added];
-  return { evidence, prediction };
+  return { evidence, unmaintained, prediction };
 }
 
 export function enrichSpdx(
@@ -139,8 +140,8 @@ export function enrichSpdx(
 ): void {
   if (spdx3Version === undefined) {
     for (const pkg of records(document.packages, "packages")) {
-      const { evidence, prediction } = enrichPackage(pkg, summary, false, options);
-      annotateSpdx2(pkg, evidence, timestamp);
+      const { evidence, unmaintained, prediction } = enrichPackage(pkg, summary, false, options);
+      annotateSpdx2(pkg, evidence, unmaintained, timestamp);
       annotatePredictionSpdx2(pkg, prediction, timestamp);
     }
     return;
@@ -151,8 +152,8 @@ export function enrichSpdx(
   const annotations = spdx3Annotations(graph, spdx3Version, timestamp, options.predictions === true);
   for (const node of graph) {
     if (spdxHasType(node, "software_Package")) {
-      const { evidence, prediction } = enrichPackage(node, summary, true, options);
-      annotations.add(node, evidence, prediction);
+      const { evidence, unmaintained, prediction } = enrichPackage(node, summary, true, options);
+      annotations.add(node, evidence, unmaintained, prediction);
     }
   }
   const enrichedGraph = annotations.finish();

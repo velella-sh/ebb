@@ -1,9 +1,19 @@
 import { type PredictionWrite, isPredictionStatement, predictionStatement } from "./predictions.js";
-import { type Evidence, type JsonRecord, isRecord, profilePrefix, records, spdxHasType } from "./model.js";
+import type { UnmaintainedEvidence } from "../data-update/unmaintained.js";
+import {
+  type Evidence,
+  type JsonRecord,
+  isRecord,
+  profilePrefix,
+  records,
+  spdxHasType,
+  unmaintainedProfile,
+} from "./model.js";
 
 const author = "urn:ebb:lifecycle:annotator";
 const annotationPrefix = "urn:ebb:lifecycle:annotation:";
 const predictionPrefix = "urn:ebb:lifecycle:prediction:";
+const unmaintainedPrefix = "urn:ebb:lifecycle:unmaintained:";
 const spdx2Annotator = "Organization: Ebb";
 
 function statement({ ruleId, event, url, evidenceUrls, date, replacement }: Evidence): string {
@@ -14,14 +24,29 @@ function isStatement(value: unknown): value is string {
   return typeof value === "string" && value.startsWith(`{"profile":"${profilePrefix}",`);
 }
 
-export function annotateSpdx2(pkg: JsonRecord, evidence: Evidence[], timestamp: string): void {
-  if (pkg.annotations === undefined && !evidence.length) return;
+function maintenanceStatement(evidence: UnmaintainedEvidence): string {
+  return JSON.stringify({ profile: unmaintainedProfile, evidence });
+}
+
+function isMaintenanceStatement(value: unknown): value is string {
+  return typeof value === "string" && value.startsWith(`{"profile":"${unmaintainedProfile}",`);
+}
+
+export function annotateSpdx2(
+  pkg: JsonRecord,
+  evidence: Evidence[],
+  unmaintained: UnmaintainedEvidence[],
+  timestamp: string,
+): void {
+  if (pkg.annotations === undefined && !evidence.length && !unmaintained.length) return;
   const annotations = records(pkg.annotations, "annotations");
   const old = annotations.filter(
-    (entry) => entry.annotator === spdx2Annotator && entry.annotationType === "OTHER" && isStatement(entry.comment),
+    (entry) =>
+      entry.annotator === spdx2Annotator &&
+      entry.annotationType === "OTHER" &&
+      (isStatement(entry.comment) || isMaintenanceStatement(entry.comment)),
   );
-  const added = evidence.map((entry) => {
-    const comment = statement(entry);
+  const added = [...evidence.map(statement), ...unmaintained.map(maintenanceStatement)].map((comment) => {
     const previous = old.find((annotation) => annotation.comment === comment)?.annotationDate;
     return {
       annotationType: "OTHER",
@@ -104,16 +129,15 @@ export function spdx3Annotations(graph: JsonRecord[], version: string, timestamp
   const old = graph.filter(
     (entry) =>
       isOwnedAnnotation(entry, annotationPrefix, isStatement) ||
+      isOwnedAnnotation(entry, unmaintainedPrefix, isMaintenanceStatement) ||
       (predictions && isOwnedAnnotation(entry, predictionPrefix, isPredictionStatement)),
   );
   const annotations: JsonRecord[] = [];
   return {
-    add(pkg: JsonRecord, evidence: Evidence[], prediction?: PredictionWrite) {
+    add(pkg: JsonRecord, evidence: Evidence[], unmaintained: UnmaintainedEvidence[], prediction?: PredictionWrite) {
       const subject = pkg.spdxId;
       if (typeof subject !== "string" || !subject.includes(":")) return;
-      if (prediction) {
-        const spdxId = `${predictionPrefix}${encodeURIComponent(subject)}`;
-        const payload = predictionStatement(prediction);
+      const annotate = (spdxId: string, payload: string) => {
         const previous = old.find((annotation) => annotation.spdxId === spdxId && annotation.statement === payload);
         const created = isRecord(previous?.creationInfo) ? previous.creationInfo.created : undefined;
         annotations.push({
@@ -125,21 +149,15 @@ export function spdx3Annotations(graph: JsonRecord[], version: string, timestamp
           statement: payload,
           creationInfo: creationInfo(typeof created === "string" ? created : timestamp, version),
         });
-      }
+      };
+      const id = encodeURIComponent(subject);
+      if (prediction) annotate(`${predictionPrefix}${id}`, predictionStatement(prediction));
       for (const entry of evidence) {
-        const spdxId = `${annotationPrefix}${encodeURIComponent(subject)}:${encodeURIComponent(entry.ruleId)}`;
-        const payload = statement(entry);
-        const previous = old.find((annotation) => annotation.spdxId === spdxId && annotation.statement === payload);
-        const created = isRecord(previous?.creationInfo) ? previous.creationInfo.created : undefined;
-        annotations.push({
-          type: "Annotation",
-          spdxId,
-          annotationType: "other",
-          contentType: "application/json",
-          subject,
-          statement: payload,
-          creationInfo: creationInfo(typeof created === "string" ? created : timestamp, version),
-        });
+        annotate(`${annotationPrefix}${id}:${encodeURIComponent(entry.ruleId)}`, statement(entry));
+      }
+      for (const item of unmaintained) {
+        const key = `${item.kind}:${encodeURIComponent(item.source.url)}`;
+        annotate(`${unmaintainedPrefix}${id}:${key}`, maintenanceStatement(item));
       }
     },
     finish() {

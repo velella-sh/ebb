@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-25 · Presenting maintenance signals
+
+[ELF-COMPONENT-07](https://velella.sh/ebb/spec/component-data/#elf-component-07) requires a presented observation to carry its kind, confidence and day and never to be described as end of life. [ELF-SBOM-07](https://velella.sh/ebb/spec/mapping/#elf-sbom-07) adds the SBOM fields for maintenance observations. Lifecycle verdicts and existing fields are unchanged.
+
 ## 2026-12-25 · Versions before the oldest finished line
 
 [ELF-MATCH-08](https://velella.sh/ebb/spec/matching/#elf-match-08) adds the `no-data` outcome with reason `before-oldest-line` for a version that sorts before the oldest finished release line when no rule matches. The result invents no date, and existing readers can ignore the optional reason field.

@@ -322,73 +322,341 @@
       "version": "8.0.6.Final",
       "rules": []
     },
-    { "purl": "pkg:generic/amazon-corretto", "version": "11.0.1", "rules": ["java.jvm.corretto.11"] },
-    { "purl": "pkg:generic/amazon-corretto", "version": "24.0.2", "rules": [] },
-    { "purl": "pkg:generic/amazon-corretto", "version": "17.0.1", "rules": ["java.jvm.corretto.17"] },
-    { "purl": "pkg:generic/amazon-corretto", "version": "21.0.1", "rules": ["java.jvm.corretto.21"] },
-    { "purl": "pkg:generic/amazon-corretto", "version": "25.0.1", "rules": ["java.jvm.corretto.25"] },
-    { "purl": "pkg:generic/amazon-corretto", "version": "26.0.1", "rules": ["java.jvm.corretto.26"] },
-    { "purl": "pkg:generic/amazon-corretto", "version": "27.0.1", "rules": ["java.jvm.corretto.27"] },
-    { "purl": "pkg:generic/amazon-corretto", "version": "8.0.1", "rules": ["java.jvm.corretto.8"] },
-    { "purl": "pkg:generic/oracle-graalvm/java-se", "version": "24.0.1", "rules": ["java.jvm.graalvm.24"] },
-    { "purl": "pkg:generic/oracle-graalvm/java-se", "version": "25.0.0", "rules": [] },
-    { "purl": "pkg:github/gradle/gradle", "version": "7.6.6", "rules": ["java.jvm.gradle.through-7"] },
-    { "purl": "pkg:github/gradle/gradle", "version": "8.14.8", "rules": [] },
-    { "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib", "version": "2.4.1", "rules": ["java.jvm.kotlin.2.4"] },
-    { "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib", "version": "2.3.21", "rules": [] },
-    { "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib", "version": "2.5.1", "rules": ["java.jvm.kotlin.2.5"] },
-    { "purl": "pkg:generic/bellsoft-liberica", "version": "11.0.1", "rules": ["java.jvm.liberica.11"] },
-    { "purl": "pkg:generic/bellsoft-liberica", "version": "24.0.2", "rules": [] },
-    { "purl": "pkg:generic/bellsoft-liberica", "version": "17.0.1", "rules": ["java.jvm.liberica.17"] },
-    { "purl": "pkg:generic/bellsoft-liberica", "version": "21.0.1", "rules": ["java.jvm.liberica.21"] },
-    { "purl": "pkg:generic/bellsoft-liberica", "version": "25.0.1", "rules": ["java.jvm.liberica.25"] },
-    { "purl": "pkg:generic/bellsoft-liberica", "version": "26.0.1", "rules": ["java.jvm.liberica.26"] },
-    { "purl": "pkg:generic/bellsoft-liberica", "version": "27.0.1", "rules": ["java.jvm.liberica.27"] },
-    { "purl": "pkg:generic/bellsoft-liberica", "version": "6.0.1", "rules": ["java.jvm.liberica.6"] },
-    { "purl": "pkg:generic/bellsoft-liberica", "version": "7.0.1", "rules": ["java.jvm.liberica.7"] },
-    { "purl": "pkg:generic/bellsoft-liberica", "version": "8.0.1", "rules": ["java.jvm.liberica.8"] },
-    { "purl": "pkg:maven/org.apache.maven/maven", "version": "3.8.9", "rules": ["java.jvm.maven.through-3.8.9"] },
-    { "purl": "pkg:maven/org.apache.maven/maven", "version": "3.9.16", "rules": [] },
-    { "purl": "pkg:generic/oracle-jdk", "version": "11.0.1", "rules": ["java.jvm.oracle.11"] },
-    { "purl": "pkg:generic/oracle-jdk", "version": "24.0.2", "rules": [] },
-    { "purl": "pkg:generic/oracle-jdk", "version": "17.0.1", "rules": ["java.jvm.oracle.17"] },
-    { "purl": "pkg:generic/oracle-jdk", "version": "21.0.1", "rules": ["java.jvm.oracle.21"] },
-    { "purl": "pkg:generic/oracle-jdk", "version": "25.0.1", "rules": ["java.jvm.oracle.25"] },
-    { "purl": "pkg:generic/oracle-jdk", "version": "26.0.1", "rules": ["java.jvm.oracle.26"] },
-    { "purl": "pkg:generic/oracle-jdk", "version": "27.0.1", "rules": ["java.jvm.oracle.27"] },
-    { "purl": "pkg:generic/oracle-jdk", "version": "8.0.1", "rules": ["java.jvm.oracle.8"] },
-    { "purl": "pkg:generic/redhat-build-of-openjdk", "version": "11.0.1", "rules": ["java.jvm.redhat.11"] },
-    { "purl": "pkg:generic/redhat-build-of-openjdk", "version": "24.0.2", "rules": [] },
-    { "purl": "pkg:generic/redhat-build-of-openjdk", "version": "17.0.1", "rules": ["java.jvm.redhat.17"] },
-    { "purl": "pkg:generic/redhat-build-of-openjdk", "version": "21.0.1", "rules": ["java.jvm.redhat.21"] },
-    { "purl": "pkg:generic/redhat-build-of-openjdk", "version": "25.0.1", "rules": ["java.jvm.redhat.25"] },
-    { "purl": "pkg:generic/redhat-build-of-openjdk", "version": "6.0.1", "rules": ["java.jvm.redhat.6"] },
-    { "purl": "pkg:generic/redhat-build-of-openjdk", "version": "7.0.1", "rules": ["java.jvm.redhat.7"] },
-    { "purl": "pkg:generic/redhat-build-of-openjdk", "version": "8.0.1", "rules": ["java.jvm.redhat.8"] },
-    { "purl": "pkg:generic/ibm-semeru-runtime", "version": "11.0.1", "rules": ["java.jvm.semeru.11"] },
-    { "purl": "pkg:generic/ibm-semeru-runtime", "version": "26.0.2", "rules": [] },
-    { "purl": "pkg:generic/ibm-semeru-runtime", "version": "17.0.1", "rules": ["java.jvm.semeru.17"] },
-    { "purl": "pkg:generic/ibm-semeru-runtime", "version": "21.0.1", "rules": ["java.jvm.semeru.21"] },
-    { "purl": "pkg:generic/ibm-semeru-runtime", "version": "25.0.1", "rules": ["java.jvm.semeru.25"] },
-    { "purl": "pkg:generic/ibm-semeru-runtime", "version": "27.0.1", "rules": ["java.jvm.semeru.27"] },
-    { "purl": "pkg:generic/ibm-semeru-runtime", "version": "8.0.1", "rules": ["java.jvm.semeru.8"] },
-    { "purl": "pkg:generic/eclipse-temurin", "version": "16.0.1", "rules": ["java.jvm.temurin.16"] },
-    { "purl": "pkg:generic/eclipse-temurin", "version": "25.0.5", "rules": [] },
-    { "purl": "pkg:generic/eclipse-temurin", "version": "18.0.1", "rules": ["java.jvm.temurin.18"] },
-    { "purl": "pkg:generic/eclipse-temurin", "version": "19.0.1", "rules": ["java.jvm.temurin.19"] },
-    { "purl": "pkg:generic/eclipse-temurin", "version": "20.0.1", "rules": ["java.jvm.temurin.20"] },
-    { "purl": "pkg:generic/eclipse-temurin", "version": "22.0.1", "rules": ["java.jvm.temurin.22"] },
-    { "purl": "pkg:generic/eclipse-temurin", "version": "23.0.1", "rules": ["java.jvm.temurin.23"] },
-    { "purl": "pkg:generic/eclipse-temurin", "version": "24.0.1", "rules": ["java.jvm.temurin.24"] },
-    { "purl": "pkg:generic/eclipse-temurin", "version": "26.0.1", "rules": ["java.jvm.temurin.26"] },
-    { "purl": "pkg:generic/eclipse-temurin", "version": "27.0.1", "rules": ["java.jvm.temurin.27"] },
-    { "purl": "pkg:generic/azul-zulu", "version": "11.0.1", "rules": ["java.jvm.zulu.11"] },
-    { "purl": "pkg:generic/azul-zulu", "version": "24.0.2", "rules": [] },
-    { "purl": "pkg:generic/azul-zulu", "version": "17.0.1", "rules": ["java.jvm.zulu.17"] },
-    { "purl": "pkg:generic/azul-zulu", "version": "21.0.1", "rules": ["java.jvm.zulu.21"] },
-    { "purl": "pkg:generic/azul-zulu", "version": "25.0.1", "rules": ["java.jvm.zulu.25"] },
-    { "purl": "pkg:generic/azul-zulu", "version": "27.0.1", "rules": ["java.jvm.zulu.27"] },
-    { "purl": "pkg:generic/azul-zulu", "version": "8.0.1", "rules": ["java.jvm.zulu.8"] },
+    {
+      "purl": "pkg:generic/amazon-corretto",
+      "version": "11.0.1",
+      "rules": ["java.jvm.corretto.11"]
+    },
+    {
+      "purl": "pkg:generic/amazon-corretto",
+      "version": "24.0.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/amazon-corretto",
+      "version": "17.0.1",
+      "rules": ["java.jvm.corretto.17"]
+    },
+    {
+      "purl": "pkg:generic/amazon-corretto",
+      "version": "21.0.1",
+      "rules": ["java.jvm.corretto.21"]
+    },
+    {
+      "purl": "pkg:generic/amazon-corretto",
+      "version": "25.0.1",
+      "rules": ["java.jvm.corretto.25"]
+    },
+    {
+      "purl": "pkg:generic/amazon-corretto",
+      "version": "26.0.1",
+      "rules": ["java.jvm.corretto.26"]
+    },
+    {
+      "purl": "pkg:generic/amazon-corretto",
+      "version": "27.0.1",
+      "rules": ["java.jvm.corretto.27"]
+    },
+    {
+      "purl": "pkg:generic/amazon-corretto",
+      "version": "8.0.1",
+      "rules": ["java.jvm.corretto.8"]
+    },
+    {
+      "purl": "pkg:generic/oracle-graalvm/java-se",
+      "version": "24.0.1",
+      "rules": ["java.jvm.graalvm.24"]
+    },
+    {
+      "purl": "pkg:generic/oracle-graalvm/java-se",
+      "version": "25.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:github/gradle/gradle",
+      "version": "7.6.6",
+      "rules": ["java.jvm.gradle.through-7"]
+    },
+    {
+      "purl": "pkg:github/gradle/gradle",
+      "version": "8.14.8",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+      "version": "2.4.1",
+      "rules": ["java.jvm.kotlin.2.4"]
+    },
+    {
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+      "version": "2.3.21",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+      "version": "2.5.1",
+      "rules": ["java.jvm.kotlin.2.5"]
+    },
+    {
+      "purl": "pkg:generic/bellsoft-liberica",
+      "version": "11.0.1",
+      "rules": ["java.jvm.liberica.11"]
+    },
+    {
+      "purl": "pkg:generic/bellsoft-liberica",
+      "version": "24.0.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/bellsoft-liberica",
+      "version": "17.0.1",
+      "rules": ["java.jvm.liberica.17"]
+    },
+    {
+      "purl": "pkg:generic/bellsoft-liberica",
+      "version": "21.0.1",
+      "rules": ["java.jvm.liberica.21"]
+    },
+    {
+      "purl": "pkg:generic/bellsoft-liberica",
+      "version": "25.0.1",
+      "rules": ["java.jvm.liberica.25"]
+    },
+    {
+      "purl": "pkg:generic/bellsoft-liberica",
+      "version": "26.0.1",
+      "rules": ["java.jvm.liberica.26"]
+    },
+    {
+      "purl": "pkg:generic/bellsoft-liberica",
+      "version": "27.0.1",
+      "rules": ["java.jvm.liberica.27"]
+    },
+    {
+      "purl": "pkg:generic/bellsoft-liberica",
+      "version": "6.0.1",
+      "rules": ["java.jvm.liberica.6"]
+    },
+    {
+      "purl": "pkg:generic/bellsoft-liberica",
+      "version": "7.0.1",
+      "rules": ["java.jvm.liberica.7"]
+    },
+    {
+      "purl": "pkg:generic/bellsoft-liberica",
+      "version": "8.0.1",
+      "rules": ["java.jvm.liberica.8"]
+    },
+    {
+      "purl": "pkg:maven/org.apache.maven/maven",
+      "version": "3.8.9",
+      "rules": ["java.jvm.maven.through-3.8.9"]
+    },
+    {
+      "purl": "pkg:maven/org.apache.maven/maven",
+      "version": "3.9.16",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/oracle-jdk",
+      "version": "11.0.1",
+      "rules": ["java.jvm.oracle.11"]
+    },
+    {
+      "purl": "pkg:generic/oracle-jdk",
+      "version": "24.0.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/oracle-jdk",
+      "version": "17.0.1",
+      "rules": ["java.jvm.oracle.17"]
+    },
+    {
+      "purl": "pkg:generic/oracle-jdk",
+      "version": "21.0.1",
+      "rules": ["java.jvm.oracle.21"]
+    },
+    {
+      "purl": "pkg:generic/oracle-jdk",
+      "version": "25.0.1",
+      "rules": ["java.jvm.oracle.25"]
+    },
+    {
+      "purl": "pkg:generic/oracle-jdk",
+      "version": "26.0.1",
+      "rules": ["java.jvm.oracle.26"]
+    },
+    {
+      "purl": "pkg:generic/oracle-jdk",
+      "version": "27.0.1",
+      "rules": ["java.jvm.oracle.27"]
+    },
+    {
+      "purl": "pkg:generic/oracle-jdk",
+      "version": "8.0.1",
+      "rules": ["java.jvm.oracle.8"]
+    },
+    {
+      "purl": "pkg:generic/redhat-build-of-openjdk",
+      "version": "11.0.1",
+      "rules": ["java.jvm.redhat.11"]
+    },
+    {
+      "purl": "pkg:generic/redhat-build-of-openjdk",
+      "version": "24.0.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/redhat-build-of-openjdk",
+      "version": "17.0.1",
+      "rules": ["java.jvm.redhat.17"]
+    },
+    {
+      "purl": "pkg:generic/redhat-build-of-openjdk",
+      "version": "21.0.1",
+      "rules": ["java.jvm.redhat.21"]
+    },
+    {
+      "purl": "pkg:generic/redhat-build-of-openjdk",
+      "version": "25.0.1",
+      "rules": ["java.jvm.redhat.25"]
+    },
+    {
+      "purl": "pkg:generic/redhat-build-of-openjdk",
+      "version": "6.0.1",
+      "rules": ["java.jvm.redhat.6"]
+    },
+    {
+      "purl": "pkg:generic/redhat-build-of-openjdk",
+      "version": "7.0.1",
+      "rules": ["java.jvm.redhat.7"]
+    },
+    {
+      "purl": "pkg:generic/redhat-build-of-openjdk",
+      "version": "8.0.1",
+      "rules": ["java.jvm.redhat.8"]
+    },
+    {
+      "purl": "pkg:generic/ibm-semeru-runtime",
+      "version": "11.0.1",
+      "rules": ["java.jvm.semeru.11"]
+    },
+    {
+      "purl": "pkg:generic/ibm-semeru-runtime",
+      "version": "26.0.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/ibm-semeru-runtime",
+      "version": "17.0.1",
+      "rules": ["java.jvm.semeru.17"]
+    },
+    {
+      "purl": "pkg:generic/ibm-semeru-runtime",
+      "version": "21.0.1",
+      "rules": ["java.jvm.semeru.21"]
+    },
+    {
+      "purl": "pkg:generic/ibm-semeru-runtime",
+      "version": "25.0.1",
+      "rules": ["java.jvm.semeru.25"]
+    },
+    {
+      "purl": "pkg:generic/ibm-semeru-runtime",
+      "version": "27.0.1",
+      "rules": ["java.jvm.semeru.27"]
+    },
+    {
+      "purl": "pkg:generic/ibm-semeru-runtime",
+      "version": "8.0.1",
+      "rules": ["java.jvm.semeru.8"]
+    },
+    {
+      "purl": "pkg:generic/eclipse-temurin",
+      "version": "16.0.1",
+      "rules": ["java.jvm.temurin.16"]
+    },
+    {
+      "purl": "pkg:generic/eclipse-temurin",
+      "version": "25.0.5",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/eclipse-temurin",
+      "version": "18.0.1",
+      "rules": ["java.jvm.temurin.18"]
+    },
+    {
+      "purl": "pkg:generic/eclipse-temurin",
+      "version": "19.0.1",
+      "rules": ["java.jvm.temurin.19"]
+    },
+    {
+      "purl": "pkg:generic/eclipse-temurin",
+      "version": "20.0.1",
+      "rules": ["java.jvm.temurin.20"]
+    },
+    {
+      "purl": "pkg:generic/eclipse-temurin",
+      "version": "22.0.1",
+      "rules": ["java.jvm.temurin.22"]
+    },
+    {
+      "purl": "pkg:generic/eclipse-temurin",
+      "version": "23.0.1",
+      "rules": ["java.jvm.temurin.23"]
+    },
+    {
+      "purl": "pkg:generic/eclipse-temurin",
+      "version": "24.0.1",
+      "rules": ["java.jvm.temurin.24"]
+    },
+    {
+      "purl": "pkg:generic/eclipse-temurin",
+      "version": "26.0.1",
+      "rules": ["java.jvm.temurin.26"]
+    },
+    {
+      "purl": "pkg:generic/eclipse-temurin",
+      "version": "27.0.1",
+      "rules": ["java.jvm.temurin.27"]
+    },
+    {
+      "purl": "pkg:generic/azul-zulu",
+      "version": "11.0.1",
+      "rules": ["java.jvm.zulu.11"]
+    },
+    {
+      "purl": "pkg:generic/azul-zulu",
+      "version": "24.0.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/azul-zulu",
+      "version": "17.0.1",
+      "rules": ["java.jvm.zulu.17"]
+    },
+    {
+      "purl": "pkg:generic/azul-zulu",
+      "version": "21.0.1",
+      "rules": ["java.jvm.zulu.21"]
+    },
+    {
+      "purl": "pkg:generic/azul-zulu",
+      "version": "25.0.1",
+      "rules": ["java.jvm.zulu.25"]
+    },
+    {
+      "purl": "pkg:generic/azul-zulu",
+      "version": "27.0.1",
+      "rules": ["java.jvm.zulu.27"]
+    },
+    {
+      "purl": "pkg:generic/azul-zulu",
+      "version": "8.0.1",
+      "rules": ["java.jvm.zulu.8"]
+    },
     {
       "purl": "pkg:maven/org.springframework/spring-aop",
       "version": "5.3.39",
@@ -979,30 +1247,570 @@
       "version": "7.0.0.CR1",
       "rules": ["java.maven.org.hibernate.hibernate-jpamodelgen.relocated"]
     },
-    { "purl": "pkg:maven/org.hibernate/hibernate-jpamodelgen", "version": "6.6.59.Final", "rules": [] },
+    {
+      "purl": "pkg:maven/org.hibernate/hibernate-jpamodelgen",
+      "version": "6.6.59.Final",
+      "rules": []
+    },
     {
       "purl": "pkg:maven/org.hibernate.orm/hibernate-jpamodelgen",
       "version": "7.0.0.Beta1",
       "rules": ["java.maven.org.hibernate.orm.hibernate-jpamodelgen.relocated"]
     },
-    { "purl": "pkg:maven/org.hibernate.orm/hibernate-jpamodelgen", "version": "6.6.59.Final", "rules": [] },
+    {
+      "purl": "pkg:maven/org.hibernate.orm/hibernate-jpamodelgen",
+      "version": "6.6.59.Final",
+      "rules": []
+    },
     {
       "purl": "pkg:maven/org.hibernate/hibernate-infinispan",
       "version": "5.6.15.Final",
       "rules": ["java.maven.org.hibernate.hibernate-infinispan.relocated"]
     },
-    { "purl": "pkg:maven/org.hibernate/hibernate-infinispan", "version": "5.4.0.Final", "rules": [] },
+    {
+      "purl": "pkg:maven/org.hibernate/hibernate-infinispan",
+      "version": "5.4.0.Final",
+      "rules": []
+    },
     {
       "purl": "pkg:maven/org.apache.activemq/artemis-server",
       "version": "2.50.0",
       "rules": ["java.maven.org.apache.activemq.artemis-server.relocated"]
     },
-    { "purl": "pkg:maven/org.apache.activemq/artemis-server", "version": "2.44.0", "rules": [] },
+    {
+      "purl": "pkg:maven/org.apache.activemq/artemis-server",
+      "version": "2.44.0",
+      "rules": []
+    },
     {
       "purl": "pkg:maven/org.apache.commons/commons-io",
       "version": "1.3.2",
       "rules": ["java.maven.org.apache.commons.commons-io.relocated"]
     },
-    { "purl": "pkg:maven/org.apache.commons/commons-io", "version": "2.0", "rules": [] }
+    {
+      "purl": "pkg:maven/org.apache.commons/commons-io",
+      "version": "2.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-core",
+      "version": "4.3.0",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-core.4.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-core",
+      "version": "5.0.0",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-core.5.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-core",
+      "version": "5.1.0",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-core.5.1.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-core",
+      "version": "5.2.0",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-core.5.2.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-core",
+      "version": "6.1.0",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-core.6.1.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-core",
+      "version": "6.2.0",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-core.6.2.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "0.11.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.0.11.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "0.12.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.0.12.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "0.13.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.0.13.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "0.14.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.0.14.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "0.15.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.0.15.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "0.16.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.0.16.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "0.17.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.0.17.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "0.18.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.0.18.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "0.19.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.0.19.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "0.20.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.0.20.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "0.21.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.0.21.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "0.22.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.0.22.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "0.23.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.0.23.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "0.24.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.0.24.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "0.25.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.0.25.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "0.26.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.0.26.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "0.27.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.0.27.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "0.28.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.0.28.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "1.0.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.1.0.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "1.1.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.1.1.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "1.2.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.1.2.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "1.3.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.1.3.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "1.4.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.1.4.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "1.5.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.1.5.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "1.6.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.1.6.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "1.7.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.1.7.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "1.8.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.1.8.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "1.9.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.1.9.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "1.10.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.1.10.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "1.11.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.1.11.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "1.12.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.1.12.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "1.13.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.1.13.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "2.0.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.2.0.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "2.1.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.2.1.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "2.2.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.2.2.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "2.3.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.2.3.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "2.4.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.2.4.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "2.5.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.2.5.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "2.6.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.2.6.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "2.7.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.2.7.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "2.8.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.2.8.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "2.9.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.2.9.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "2.10.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.2.10.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "2.11.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.2.11.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "2.12.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.2.12.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "2.13.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.2.13.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "2.14.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.2.14.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "2.15.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.2.15.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "2.16.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.2.16.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.0.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.0.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.1.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.1.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.2.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.2.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.3.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.3.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.4.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.4.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.5.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.5.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.6.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.6.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.7.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.7.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.9.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.9.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.10.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.10.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.11.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.11.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.12.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.12.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.13.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.13.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.14.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.14.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.15.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.15.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.16.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.16.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.17.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.17.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.18.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.18.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.19.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.19.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.20.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.20.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.21.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.21.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.22.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.22.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.23.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.23.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.24.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.24.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.25.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.25.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.26.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.26.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.27.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.27.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.28.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.28.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.29.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.29.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.30.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.30.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.31.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.31.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.32.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.32.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.34.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.34.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.35.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.35.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.36.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.36.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.37.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.37.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.38.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.38.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.39.0",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.39.support"]
+    },
+    {
+      "purl": "pkg:maven/org.apache.tomcat/tomcat",
+      "version": "6.0.0",
+      "rules": ["java.server.tomcat.6.0"]
+    },
+    {
+      "purl": "pkg:maven/org.apache.tomcat/tomcat",
+      "version": "7.0.0",
+      "rules": ["java.server.tomcat.7.0"]
+    },
+    {
+      "purl": "pkg:maven/org.apache.tomcat/tomcat",
+      "version": "8.0.0",
+      "rules": ["java.server.tomcat.8.0"]
+    },
+    {
+      "purl": "pkg:maven/org.apache.tomcat/tomcat",
+      "version": "3.3.0",
+      "rules": ["java.server.tomcat.3.3"]
+    },
+    {
+      "purl": "pkg:maven/org.apache.tomcat/tomcat",
+      "version": "4.1.0",
+      "rules": ["java.server.tomcat.4.1"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-core",
+      "version": "0.0.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-core",
+      "version": "999.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "0.0.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "999.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.apache.tomcat/tomcat",
+      "version": "0.0.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.apache.tomcat/tomcat",
+      "version": "999.0.0",
+      "rules": []
+    }
   ]
 }

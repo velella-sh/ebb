@@ -88,6 +88,14 @@ An enricher that writes predictions MUST store each component's [prediction](../
 - SPDX 2.3: a package annotation with `annotationType: "OTHER"`, `annotator: "Organization: Ebb"` and a `comment` containing `{"profile":"ebb:lifecycle:prediction","prediction":<prediction>}` as JSON text.
 - SPDX 3.0.1: an `Annotation` node in the format of ELF-SBOM-05 whose `spdxId` is `urn:ebb:lifecycle:prediction:<encoded-subject>` and whose `statement` is the SPDX 2.3 comment text.
 
+### ELF-SBOM-07
+
+An enricher MUST store each [maintenance observation](component-data.md#elf-component-05) that applies to a component unchanged. An observation MUST NOT write a lifecycle milestone, date, support level or rule reference. Repeat enrichment replaces profile-owned observation fields, removes those that no longer apply, keeps other producer values and retains the annotation timestamp when its payload is identical.
+
+- CycloneDX 1.3–1.7: one component property per observation with `name: "ebb:lifecycle:unmaintained"` and `value` set to the JSON text of the observation.
+- SPDX 2.3: one package annotation per observation with `annotationType: "OTHER"`, `annotator: "Organization: Ebb"` and a `comment` containing `{"profile":"ebb:lifecycle:unmaintained","evidence":<observation>}` as JSON text.
+- SPDX 3.0.1: an `Annotation` node in the format of ELF-SBOM-05 whose `spdxId` is `urn:ebb:lifecycle:unmaintained:<encoded-subject>:<kind>:<encoded-source-url>` and whose `statement` is the SPDX 2.3 comment text.
+
 ## References
 
 Reviewed on 2 December 2026.
