@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 51585910205,
+  "lastRun": 51783994464,
   "events": [
     {
       "at": "2026-12-23T16:04:37.480Z",
@@ -34,10 +34,73 @@
         "publisher spike: helm-chart/bitnami",
         "publisher spike: helm-chart/grafana"
       ]
+    },
+    {
+      "at": "2026-12-25T17:17:51.557Z",
+      "run": "51783994464",
+      "event": "dropped",
+      "hash": "e2f88716994a4a32d77fd1d094da1a9e898bb2798fc3082f4b2ce3310ad36537",
+      "reasons": [
+        "publisher spike: helm-chart/bitnami",
+        "publisher spike: helm-chart/grafana"
+      ]
+    },
+    {
+      "at": "2026-12-25T17:17:51.557Z",
+      "run": "51783994464",
+      "event": "held",
+      "hash": "e2f88716994a4a32d77fd1d094da1a9e898bb2798fc3082f4b2ce3310ad36537",
+      "reasons": [
+        "publisher spike: helm-chart/bitnami",
+        "publisher spike: helm-chart/grafana"
+      ]
     }
   ],
   "pending": {
-    "hash": "c05b9f52bf1d960dcbb01714b79a5aa399bf1d7dd99e9eef422099e8754a3920",
-    "confirmed": false
+    "hash": "e2f88716994a4a32d77fd1d094da1a9e898bb2798fc3082f4b2ce3310ad36537",
+    "confirmed": false,
+    "items": {
+      "kubernetes.helm-chart.dependencytrack.dependency-track.deprecated": "d1a13ba8a05a42b3",
+      "kubernetes.helm-chart.airbyte.airbyte.deprecated": "192e0f5c965dfc0d",
+      "kubernetes.helm-chart.argo.argo.deprecated": "442b7e81c6e5773c",
+      "kubernetes.helm-chart.argo.argocd-applicationset.deprecated": "2eda1bcf528b38ad",
+      "kubernetes.helm-chart.argo.argocd-notifications.deprecated": "006555e47d558bd7",
+      "kubernetes.helm-chart.aws.csi-secrets-store-provider-aws.deprecated": "900af43aa505fd5f",
+      "kubernetes.helm-chart.bitnami.dokuwiki.deprecated": "8299b2afce640829",
+      "kubernetes.helm-chart.bitnami.joomla.deprecated": "168f450340b04557",
+      "kubernetes.helm-chart.bitnami.kubeapps.deprecated": "3ed44abcc6c3821b",
+      "kubernetes.helm-chart.bitnami.magento.deprecated": "b034e2413ebcbfa7",
+      "kubernetes.helm-chart.bitnami.mediawiki.deprecated": "f3af63ab2cb44e93",
+      "kubernetes.helm-chart.bitnami.mxnet.deprecated": "255135dde3a680ee",
+      "kubernetes.helm-chart.bitnami.owncloud.deprecated": "c8aa984b0aac0a24",
+      "kubernetes.helm-chart.bitnami.prestashop.deprecated": "56cb084e779c5d0a",
+      "kubernetes.helm-chart.bitnami.spring-cloud-dataflow.deprecated": "c99432ba9db641c7",
+      "kubernetes.helm-chart.bitnami.supabase.deprecated": "a62c51210f6a975c",
+      "kubernetes.helm-chart.community-charts.kserve.deprecated": "bdd0000241640021",
+      "kubernetes.helm-chart.djjudas21.heimdall.deprecated": "43a617a144500259",
+      "kubernetes.helm-chart.external-secrets.kubernetes-external-secrets.deprecated": "b1abc2349a65cbda",
+      "kubernetes.helm-chart.falcosecurity.falco-exporter.deprecated": "e433e5fe81139a92",
+      "kubernetes.helm-chart.grafana-community.grafana.deprecated": "2aa0478208bdf945",
+      "kubernetes.helm-chart.grafana-community.tempo-distributed.deprecated": "7b2f36e2776bb714",
+      "kubernetes.helm-chart.grafana-community.tempo.deprecated": "3652dc98143a489f",
+      "kubernetes.helm-chart.grafana.grafana-agent-operator.deprecated": "8e6f232efa068ca0",
+      "kubernetes.helm-chart.grafana.grafana.deprecated": "d40ee2e28f34b5aa",
+      "kubernetes.helm-chart.grafana.k8s-monitoring.deprecated": "d0fac7cc0f33e110",
+      "kubernetes.helm-chart.grafana.lgtm-distributed.deprecated": "a0cc204846e4deff",
+      "kubernetes.helm-chart.grafana.loki-distributed.deprecated": "7147172e6d153e7c",
+      "kubernetes.helm-chart.grafana.loki-stack.deprecated": "360f0420c8da39f6",
+      "kubernetes.helm-chart.grafana.promtail.deprecated": "7fba6ade49fa2a9d",
+      "kubernetes.helm-chart.grafana.tempo-distributed.deprecated": "130dc66aad0d02c4",
+      "kubernetes.helm-chart.grafana.tempo.deprecated": "3272769a658f1b66",
+      "kubernetes.helm-chart.main.manifests.deprecated": "55f3f32d4698eb4d",
+      "kubernetes.helm-chart.oteemo-charts.sonarqube.deprecated": "2dd120a98c2fd05a",
+      "kubernetes.helm-chart.sonatype.nexus-repository-manager.deprecated": "85f67661ec52f172",
+      "kubernetes.helm-chart.stevehipwell.confluence-server.deprecated": "5dd38c4805df703f",
+      "kubernetes.helm-chart.stevehipwell.fluentd-aggregator.deprecated": "eb5770e5b962ed9e",
+      "kubernetes.helm-chart.stevehipwell.istio-operator.deprecated": "7ae55d3dac8db05f",
+      "kubernetes.helm-chart.stevehipwell.jira-software.deprecated": "e3ac7dda80a5bf43",
+      "kubernetes.helm-chart.stevehipwell.sonarqube.deprecated": "96e9ac4961e14427",
+      "kubernetes.helm-chart.kokuwa.fluentd-elasticsearch.deprecated": "removed"
+    }
   }
 }
