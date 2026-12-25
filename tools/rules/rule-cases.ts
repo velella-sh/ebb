@@ -20,6 +20,8 @@ export interface RuleCase {
   /** Every rule id that must match, sorted; no other rule may match. */
   rules: string[];
   scope?: "source";
+  /** `module.symbol` a source file uses. Judged by symbol rules only; listed under `symbols` in a case file. */
+  symbol?: string;
 }
 
 export interface RuleCaseFailure {
@@ -56,6 +58,7 @@ export function matchingRules(
   purl: string,
   version: string,
   scope?: "source",
+  symbol?: string,
 ): string[] {
   const requested = purlIdentity(purl);
   const identity = rules.some((rule) => purlIdentity(rule.purl) === requested)
@@ -65,7 +68,14 @@ export function matchingRules(
     .filter((rule) => {
       const sourceRule = isSourceUsageRule(rule);
       const applies =
-        scope === "source" ? sourceRule : !sourceRule && (!isSymbolRule(rule) || isBrowserSymbolRule(rule));
+        symbol !== undefined
+          ? rule.usage?.some(
+              (matcher) =>
+                matcher.kind === "symbol" && [matcher.module, matcher.symbol].filter(Boolean).join(".") === symbol,
+            )
+          : scope === "source"
+            ? sourceRule
+            : !sourceRule && (!isSymbolRule(rule) || isBrowserSymbolRule(rule));
       return applies && purlIdentity(rule.purl) === identity && versContains(rule.vers, version);
     })
     .map((rule) => rule.id)
@@ -84,7 +94,7 @@ export function caseMatcher(rules: readonly RegistryV2Rule[]) {
   return (item: RuleCase): string[] => {
     const identity = purlIdentity(item.purl);
     const candidates = identities.get(identity) ?? identities.get(registeredRuleAlias(identity) ?? "") ?? [];
-    return matchingRules(candidates, identity, item.version, item.scope);
+    return matchingRules(candidates, identity, item.version, item.scope, item.symbol);
   };
 }
 
@@ -100,8 +110,8 @@ function isRuleCase(value: unknown): value is RuleCase {
   );
 }
 
-/** Reads `cases/*.json`; a malformed file throws with its name. */
-export async function readCases(root: string): Promise<Map<string, RuleCase[]>> {
+/** Reads `cases/*.json`; a malformed file throws with its name. `symbols` adds the symbol cases, which `check` cannot judge. */
+export async function readCases(root: string, symbols = false): Promise<Map<string, RuleCase[]>> {
   const files = new Map<string, RuleCase[]>();
   let names: string[];
   try {
@@ -112,10 +122,13 @@ export async function readCases(root: string): Promise<Map<string, RuleCase[]>> 
   }
   for (const name of names) {
     const path = `cases/${name}`;
-    const value = JSON.parse(await readFile(join(root, path), "utf8")) as { cases?: unknown };
+    const value = JSON.parse(await readFile(join(root, path), "utf8")) as { cases?: unknown; symbols?: unknown };
     if (!Array.isArray(value.cases) || !value.cases.every(isRuleCase))
       throw new Error(`${path} must hold { "cases": [{ "purl", "version", "rules": [...] }] }`);
-    files.set(path, value.cases);
+    const extra = value.symbols ?? [];
+    if (!Array.isArray(extra) || !extra.every((item) => isRuleCase(item) && typeof item.symbol === "string"))
+      throw new Error(`${path} "symbols" must hold [{ "purl", "version", "symbol", "rules": [...] }]`);
+    files.set(path, symbols ? [...value.cases, ...(extra as RuleCase[])] : value.cases);
   }
   return files;
 }
@@ -133,7 +146,7 @@ export async function checkCases(root: string, ruleIds?: ReadonlySet<string>): P
   const match = caseMatcher(rules);
   let checked = 0;
   const failures: RuleCaseFailure[] = [];
-  for (const [file, cases] of await readCases(root)) {
+  for (const [file, cases] of await readCases(root, true)) {
     for (const item of cases) {
       if (
         ruleIds !== undefined &&

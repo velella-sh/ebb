@@ -182,7 +182,7 @@ export async function machineGates(
     JSON.parse(
       historicalSchema ?? (await readFile(new URL("../../../../schemas/rule.v2.schema.json", import.meta.url), "utf8")),
     ),
-    readCases(root),
+    readCases(root, true),
     readGateDrafts(root),
     json<Calendar[]>(root, "tools/importers/managed/calendars.json", []),
   ]);
