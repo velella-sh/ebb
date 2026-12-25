@@ -97,6 +97,13 @@ export function compareCanary(
           (((rule.event === "scheduled-end-of-life" || rule.event === "end-of-support") &&
             !!rule.provenance.importer &&
             vendorFeeds.has(rule.provenance.importer)) ||
+            // A vendor date that has already passed, such as a newly covered release line.
+            // Drupal's schedule is read by the dev-tools importer, which is not a vendor feed.
+            (rule.event === "end-of-life" &&
+              !!rule.deadline &&
+              rule.deadline <= date &&
+              !!rule.provenance.importer &&
+              (vendorFeeds.has(rule.provenance.importer) || rule.provenance.importer === "dev-tools")) ||
             (rule.event === "deprecated" &&
               rule.provenance.importer === "managed-google-database" &&
               !!rule.deadline &&
@@ -114,7 +121,7 @@ export function compareCanary(
     const next = matchAfter(item);
     const previous = old.filter((id) => !retired.has(id));
     if (isDeepStrictEqual(previous, next)) return [];
-    // A verified, newly published vendor deadline can add a match only when the
+    // A verified, newly published or newly covered vendor date can add a match only when the
     // PR updates the affected case to record exactly that expected verdict.
     if (
       isDeepStrictEqual(recorded.get(caseKey(item)), next) &&
