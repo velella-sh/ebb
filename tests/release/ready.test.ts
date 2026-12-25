@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { contribution } from "../../tools/contrib/proof.js";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { coverageTotals, evaluate, renderReport, type ReadinessInput } from "../../tools/release/ready.js";
+import { coverageTotals, evaluate, renderReport, type ReadinessInput, newerThan } from "../../tools/release/ready.js";
 
 const scorecard = JSON.parse(readFileSync("metrics/scorecard/latest.json", "utf8")) as { date: string };
 const now = Date.parse(scorecard.date) + 1000;
@@ -73,6 +73,15 @@ test("quarantines, switched-off importers and a stale summary each block the rel
   assert.equal(condition({ quarantines: 2 }).ok, false);
   assert.equal(condition({ importersOff: 3 }).ok, false);
   assert.equal(condition({ weekEnding: "2026-01-01" }).ok, false);
+});
+
+test("every version after 0.3.0 needs the Node 24 check, however far ahead", () => {
+  for (const version of ["0.3.1", "0.3.2", "1.0.0"])
+    assert.ok(
+      evaluate({ ...ready, version }).conditions.some((c) => c.id === "npm-check"),
+      version,
+    );
+  assert.equal(newerThan("0.2.10", "0.2.9"), true);
 });
 
 test("only 0.3.1 accepts quarantines and switched-off importers, never a stale summary", () => {

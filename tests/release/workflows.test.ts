@@ -14,6 +14,8 @@ test("the version pull request is opened and set to merge through the required c
   const run = jobs.prepare.steps.map((s: { run?: string }) => s.run ?? "").join("\n");
   assert.match(run, /gh pr merge .*--auto --squash/);
   assert.match(run, /prepare\.js/);
+  const merge = jobs.prepare.steps.find((s: { run?: string }) => s.run?.includes("gh pr merge"));
+  assert.equal(merge.env.GH_TOKEN, "${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}");
   assert.equal(jobs.prepare.needs, "ready");
 });
 
@@ -22,7 +24,10 @@ test("tagging waits for green checks and then dispatches the release, never tagg
   const steps = jobs.tag.steps.map((s: { name?: string }) => s.name);
   assert.ok(steps.indexOf("Wait for green checks on the merge commit") < steps.indexOf("Tag and start the release"));
   const tag = jobs.tag.steps.find((s: { name?: string }) => s.name === "Tag and start the release");
-  assert.match(tag.run, /gh workflow run release\.yml .*--ref "v\$VERSION" -f "tag=v\$VERSION"/);
+  // The tag push itself starts release.yml, so it must not come from the workflow token.
+  assert.match(tag.run, /git push origin "v\$VERSION"/);
+  assert.doesNotMatch(tag.run, /gh workflow run/);
+  assert.equal(tag.env.GH_TOKEN, "${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}");
 });
 
 test("a failed verification deprecates the version and never unpublishes", async () => {
@@ -73,10 +78,6 @@ test("0.2.6 through 0.2.10 require public evidence before tagging, publishing an
   assert.match(close.steps[0].run, /0\.2\.10\) milestone=18; issue=2608/);
   assert.match(close.if, /0\.2\.9/);
   assert.match(close.if, /0\.2\.10/);
-  for (const job of [jobs.tag, release.jobs.prepare, verify.jobs.verify]) {
-    const step = job.steps.find((s: { run?: string }) => s.run?.includes("ready.js"));
-    assert.ok((step.if ?? step.run).includes(job === verify.jobs.verify ? "0.2.[6789]" : "0.2.10"));
-  }
   assert.deepEqual(close.needs, ["verify", "record"]);
   assert.deepEqual(close.permissions, { issues: "write" });
   assert.match(close.if, /needs.record.result == 'success'/);
@@ -117,4 +118,22 @@ test("closing the shipped milestone skips readiness, upload and the next version
   );
   assert.equal(jobs.ready.outputs.eligible, "${{ steps.next.outputs.eligible }}");
   assert.equal(jobs.prepare.if, "needs.ready.outputs.eligible == 'true'");
+});
+
+test("no release gate is switched on by a list of versions, so a new version cannot skip one", async () => {
+  // Historical one-offs that no later release needs.
+  const oneOff = new Set(["Check the public deprecation notice and rule specification"]);
+  for (const name of ["release-prepare", "release", "release-verify"]) {
+    const { jobs } = await load(name);
+    for (const [id, job] of Object.entries<{ steps?: { name?: string; if?: string }[] }>(jobs))
+      for (const step of job.steps ?? [])
+        if (!oneOff.has(step.name ?? ""))
+          assert.doesNotMatch(step.if ?? "", /\d+\.\d+\.\d+/, `${name}:${id}:${step.name}`);
+  }
+});
+
+test("a dispatched release still publishes the Trivy plugin", async () => {
+  const job = (await load("release")).jobs["trivy-plugin"];
+  assert.match(job.if, /workflow_dispatch/);
+  assert.equal(job.with.publish, true);
 });

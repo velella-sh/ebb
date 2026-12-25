@@ -11,7 +11,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { coveragePath } from "./product-coverage.js";
 import { growthSnapshot } from "./growth-snapshot.js";
-import { checkEvidence } from "./ready.js";
+import { checkEvidence, newerThan } from "./ready.js";
 
 export interface ReleaseEvidence {
   version: string;
@@ -34,13 +34,8 @@ export function withEntry(entries: unknown[], snapshot: object, evidence: Releas
   const entry = {
     ...snapshot,
     release: {
-      ...(evidence.version === "0.2.7" ||
-      evidence.version === "0.2.8" ||
-      evidence.version === "0.2.9" ||
-      evidence.version === "0.2.10" ||
-      evidence.version === "0.3.0"
-        ? evidence
-        : {}),
+      // 0.3.1 was recorded with the compact entry.
+      ...(newerThan(evidence.version, "0.2.6") && evidence.version !== "0.3.1" ? evidence : {}),
       version: evidence.version,
       commit: evidence.commit,
       dataVersion: evidence.dataVersion,
@@ -120,10 +115,12 @@ async function main(args: string[]): Promise<void> {
     ],
     recordedAt: new Date().toISOString(),
   };
-  if (["0.2.6", "0.2.7", "0.2.8", "0.2.9", "0.2.10", "0.3.0"].includes(version)) {
+  // 0.3.1 shipped without this evidence and cannot produce it after the fact.
+  if (newerThan(version, "0.2.5") && version !== "0.3.1") {
     const directory = process.env.EBB_VERIFICATION_DIR;
     const dangerousWorkflow = score?.checks.find((c) => c.name === "Dangerous-Workflow")?.score;
-    if (!score || score.score < 7 || dangerousWorkflow !== 10) throw Error("Missing passing post-release Scorecard");
+    // The public Scorecard may not have rerun since publication; a snapshot that exists must pass.
+    if (score && (score.score < 7 || dangerousWorkflow !== 10)) throw Error("Failing post-release Scorecard");
     if (!directory) throw Error("Missing release verification artifact");
     const load = (file: string) => JSON.parse(readFileSync(directory + "/" + file + ".json", "utf8"));
     const verification = load("verification");
@@ -133,7 +130,7 @@ async function main(args: string[]): Promise<void> {
     const ci = JSON.parse(tidy?.detail ?? checkEvidence("tests-tidy-6", repository, commit));
     if (!verification.ok || !readiness.ready || readiness.version !== version || ci.mainCI.commit !== commit)
       throw Error("Release verification does not match tag");
-    if (["0.2.7", "0.2.8", "0.2.9", "0.2.10", "0.3.0"].includes(version)) {
+    if (newerThan(version, "0.2.6")) {
       const candidate = load("candidate");
       const readers = load("readers");
       for (const report of [candidate, { ...verification, readers }]) {
@@ -146,7 +143,7 @@ async function main(args: string[]): Promise<void> {
           )
             throw Error("Missing acceptance result for " + row.key);
         }
-        if (version === "0.2.10") {
+        if (version === "0.2.10" || newerThan(version, "0.3.1")) {
           for (const key of ["static-api", "pages/ai-models", "pages/readiness", "pages/images", "pages/versions"]) {
             if (!report.acceptance.some((r: { key: string; ok: boolean }) => r.key === key && r.ok))
               throw Error("Missing acceptance result for " + key);
@@ -172,12 +169,14 @@ async function main(args: string[]): Promise<void> {
           if (!(reader.pass > 0) || reader.fail !== 0) throw Error("Missing passing reader " + name);
         }
       }
-      if (["0.2.8", "0.2.9", "0.2.10"].includes(version)) {
+      if (version !== "0.2.7" && version !== "0.3.0") {
         if (candidate.tarballSha256 !== evidence.tarballSha256)
           throw Error("Candidate archive differs from the release");
         if (candidate.dataTag !== "data-v" + dataVersion || !ci.site)
           throw Error("Missing matching data release or site deployment");
         evidence.ciLinks.push(ci.site);
+      }
+      if (["0.2.8", "0.2.9", "0.2.10"].includes(version)) {
         const reports = await audits();
         if (!reports[0]?.baseline) throw Error("Missing 0.2.7 precision comparison");
 
@@ -233,7 +232,7 @@ async function main(args: string[]): Promise<void> {
             review: "https://velella.sh/ebb/depth-review/",
           });
         }
-      } else {
+      } else if (version === "0.2.7" || version === "0.3.0") {
         const audit = JSON.parse(readFileSync("metrics/precision/2026-12-19.json", "utf8"));
         const precisionByImporter = audit.groups.map(
           ({

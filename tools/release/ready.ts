@@ -6,6 +6,7 @@ import { mkdtempSync, rmSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { contribution } from "../contrib/proof.js";
 import { releaseFailures } from "../scorecard/watch.js";
+import { compareStrictSemver, isValidStrictSemver } from "../../src/vers/semver.js";
 
 export interface AcceptanceKey {
   key: string;
@@ -57,6 +58,10 @@ export interface RecoveryProof {
   known: { failedRun?: string; recoveredAttempt?: number; finalConclusion?: string };
   comparison: { matches?: boolean; summaryRun?: string };
 }
+
+/** Gates are bounded below by the release that introduced them, so later versions never skip one. */
+export const newerThan = (version: string, floor: string): boolean =>
+  isValidStrictSemver(version) && compareStrictSemver(version, floor) > 0;
 
 const day = 24 * 60 * 60 * 1_000;
 const missing = (id: string, what: string): Condition => ({ id, ok: false, detail: `${what} could not be read.` });
@@ -140,7 +145,7 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
     });
   }
 
-  if (candidate) {
+  if (candidate || newerThan(input.version, "0.3.0")) {
     const ci = mainChecks?.find((c) => c.name === "check (node 24)" && c.conclusion === "success");
     conditions.push({
       id: "npm-check",
@@ -482,9 +487,7 @@ export function checkEvidence(key: string, repository: string, revision = "HEAD"
       "databaseId",
     ) as { databaseId: number }[];
   const id = runs("ci.yml")[0]?.databaseId;
-  const requireSite = ["0.2.8", "0.2.9", "0.2.10", "0.3.0", "0.3.1"].includes(
-    JSON.parse(readFileSync("package.json", "utf8")).version,
-  );
+  const requireSite = newerThan(JSON.parse(readFileSync("package.json", "utf8")).version, "0.2.7");
   const site = requireSite ? runs("deploy-site.yml")[0]?.databaseId : undefined;
   if (requireSite && !site) throw Error("No successful site and API deployment for " + commit);
   if (!id) throw Error("No successful main CI run for " + commit);

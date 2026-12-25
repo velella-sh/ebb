@@ -112,9 +112,9 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
-        if: github.event_name != 'pull_request' && (steps.pack.outputs.version == '0.2.8' || steps.pack.outputs.version == '0.2.9' || steps.pack.outputs.version == '0.2.10' || steps.pack.outputs.version == '0.3.0' || steps.pack.outputs.version == '0.3.1')
+        if: github.event_name != 'pull_request'
       - name: Verify the signed data release before publishing
-        if: github.event_name != 'pull_request' && (steps.pack.outputs.version == '0.2.8' || steps.pack.outputs.version == '0.2.9' || steps.pack.outputs.version == '0.2.10' || steps.pack.outputs.version == '0.3.0' || steps.pack.outputs.version == '0.3.1')
+        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -123,7 +123,7 @@ jobs:
           echo "DATA_TAG=$data_tag" >> "$GITHUB_ENV"
 
       - name: Run the roadmap against the exact release archive
-        if: github.event_name != 'pull_request' && (steps.pack.outputs.version == '0.2.6' || steps.pack.outputs.version == '0.2.7' || steps.pack.outputs.version == '0.2.8' || steps.pack.outputs.version == '0.2.9' || steps.pack.outputs.version == '0.2.10' || steps.pack.outputs.version == '0.3.0' || steps.pack.outputs.version == '0.3.1')
+        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -247,13 +247,12 @@ jobs:
           jq -e '.pass > 0 and .fail == 0 and .skipped == 0' "$assets/distribution-results.json"
 
       - name: Replay the conformance archive with all three readers
-        if: (steps.pack.outputs.version == '0.2.7' || steps.pack.outputs.version == '0.2.8' || steps.pack.outputs.version == '0.2.9' || steps.pack.outputs.version == '0.2.10' || steps.pack.outputs.version == '0.3.0' || steps.pack.outputs.version == '0.3.1')
         uses: ./.github/actions/release-readers
         with:
           directory: ${{ runner.temp }}/npm-release
           version: ${{ steps.pack.outputs.version }}
       - name: Preserve candidate acceptance and reader evidence
-        if: github.event_name != 'pull_request' && (steps.pack.outputs.version == '0.2.7' || steps.pack.outputs.version == '0.2.8' || steps.pack.outputs.version == '0.2.9' || steps.pack.outputs.version == '0.2.10' || steps.pack.outputs.version == '0.3.0' || steps.pack.outputs.version == '0.3.1')
+        if: github.event_name != 'pull_request'
         run: |
           sha=$(sha256sum "$RUNNER_TEMP/npm-release/velella-ebb-${TAG#v}.tgz" | cut -d' ' -f1)
           jq -n --arg sha "$sha" --arg data "${DATA_TAG:-}" --slurpfile cases "$RUNNER_TEMP/candidate.json" --slurpfile readers "$RUNNER_TEMP/readers.json" \
@@ -305,10 +304,7 @@ jobs:
         run: |
           tarball="velella-ebb-$VERSION.tgz"
           cd npm-release
-          files=("$tarball" "$tarball.sha256" "size-and-scale-$VERSION.json")
-          if [[ "$VERSION" == 0.2.[789] || -f "candidate-$TAG.json" ]]; then
-            files+=("candidate-$TAG.json")
-          fi
+          files=("$tarball" "$tarball.sha256" "size-and-scale-$VERSION.json" "candidate-$TAG.json")
           for file in "${files[@]}"; do
             gh attestation verify "$file" --bundle "$BUNDLE" \
               --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml" \
@@ -365,8 +361,16 @@ jobs:
             npm publish "./npm-release/velella-ebb-$VERSION.tgz" --provenance --access public --tag next
           else
             npm publish "./npm-release/velella-ebb-$VERSION.tgz" --provenance --access public --tag latest
-            npm dist-tag rm @velella/ebb next 2>/dev/null || npm dist-tag add "@velella/ebb@$VERSION" next 2>/dev/null || true
           fi
+
+      # Trusted publishing covers `npm publish` only; moving a tag needs a token.
+      - name: Point the next tag at this stable release
+        if: needs.prepare.outputs.prerelease == 'false'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          npm dist-tag add "@velella/ebb@$VERSION" next ||
+            echo "::warning::npm dist-tag next was not moved to $VERSION. Check that NPM_TOKEN can write @velella/ebb."
 
   release:
     name: Verify npm and publish GitHub Release
@@ -608,9 +612,14 @@ jobs:
 
   trivy-plugin:
     needs: release
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    # always(): a recovery run skips the npm publish job, which would otherwise skip this one too.
+    if: >-
+      always() && needs.release.result == 'success' && startsWith(github.ref, 'refs/tags/v') &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     permissions:
       attestations: write
       contents: write
       id-token: write
     uses: ./.github/workflows/trivy-plugin.yml
+    with:
+      publish: true

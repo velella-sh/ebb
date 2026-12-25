@@ -4,6 +4,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { newerThan } from "./ready.js";
 
 export interface Step {
   name: string;
@@ -107,7 +108,7 @@ function main(args: string[]): void {
   const clean = mkdtempSync(join(tmpdir(), "ebb-verify-"));
   spawnSync("npm", ["init", "-y"], { cwd: clean, stdio: "ignore" });
   const outcome = verify(steps(version, repository, `v${version}`, clean), exec);
-  if (["0.2.6", "0.2.7", "0.2.8", "0.2.9", "0.2.10", "0.2.11", "0.3.0"].includes(version) && outcome.ok) {
+  if (newerThan(version, "0.2.5") && outcome.ok) {
     const acceptance = JSON.parse(readFileSync(join(clean, "acceptance.json"), "utf8"));
     Object.assign(outcome, { acceptance });
   }

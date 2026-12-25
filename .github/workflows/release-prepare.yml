@@ -128,7 +128,8 @@ jobs:
           UPDATE_EBB_ERROR_SNAPSHOTS=1 node --test dist/tests/errors/surfaces.test.js
       - name: Open the pull request and merge it through the required checks
         env:
-          GH_TOKEN: ${{ github.token }}
+          # Not the workflow token: its pull requests wait for approval and its merges start no push workflows.
+          GH_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
         run: |
           version=$(cat "$RUNNER_TEMP/version")
           test "$version" = "${{ needs.ready.outputs.version }}"
@@ -136,6 +137,7 @@ jobs:
             echo "Dry run: would open and merge automation/release-v$version without publishing."
             exit 0
           fi
+          : "${GH_TOKEN:?Set EBB_DATA_AUTOMATION_TOKEN to open the version pull request}"
           branch="automation/release-v$version"
           gh auth setup-git
           git switch -c "$branch"
@@ -155,8 +157,8 @@ jobs:
     # Pages allows 75 minutes for the site build and 15 for deployment.
     timeout-minutes: 105
     permissions:
-      contents: write
-      actions: write
+      contents: read
+      actions: read
       checks: read
       issues: read
     steps:
@@ -197,14 +199,14 @@ jobs:
           echo "::error::Checks did not finish on $GITHUB_SHA."
           exit 1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        if: steps.version.outputs.tag == 'true' && (steps.version.outputs.version == '0.2.6' || steps.version.outputs.version == '0.2.7' || steps.version.outputs.version == '0.2.8' || steps.version.outputs.version == '0.2.9' || steps.version.outputs.version == '0.2.10' || steps.version.outputs.version == '0.3.0' || steps.version.outputs.version == '0.3.1')
+        if: steps.version.outputs.tag == 'true'
         with:
           node-version: '24'
       - name: Require the release roadmap and public evidence before tagging
-        if: steps.version.outputs.tag == 'true' && (steps.version.outputs.version == '0.2.6' || steps.version.outputs.version == '0.2.7' || steps.version.outputs.version == '0.2.8' || steps.version.outputs.version == '0.2.9' || steps.version.outputs.version == '0.2.10' || steps.version.outputs.version == '0.3.0' || steps.version.outputs.version == '0.3.1')
+        if: steps.version.outputs.tag == 'true'
         run: npm ci && npm run build --silent
       - name: Check the merged release candidate
-        if: steps.version.outputs.tag == 'true' && (steps.version.outputs.version == '0.2.6' || steps.version.outputs.version == '0.2.7' || steps.version.outputs.version == '0.2.8' || steps.version.outputs.version == '0.2.9' || steps.version.outputs.version == '0.2.10' || steps.version.outputs.version == '0.3.0' || steps.version.outputs.version == '0.3.1')
+        if: steps.version.outputs.tag == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -213,14 +215,13 @@ jobs:
       - name: Tag and start the release
         if: steps.version.outputs.tag == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
+          : "${GH_TOKEN:?Set EBB_DATA_AUTOMATION_TOKEN to push the release tag}"
           gh auth setup-git
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git tag -a "v$VERSION" -m "Release v$VERSION" "$GITHUB_SHA"
+          # This tag push starts release.yml as the token's account. JSR rejects a github-actions[bot] actor.
           git push origin "v$VERSION"
-          # A tag pushed with the workflow token does not start other workflows; dispatch the release explicitly.
-          # The provenance and the verification run must both identify the release tag.
-          gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref "v$VERSION" -f "tag=v$VERSION"
