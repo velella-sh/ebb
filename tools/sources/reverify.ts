@@ -1,4 +1,5 @@
 import { writeRegistry } from "../build/registry-shards.js";
+import { deadlineQueue } from "../rules/deadline-queue.js";
 import { history } from "../precision/report.js";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -7,7 +8,7 @@ import { parseArgs } from "node:util";
 import { isIsoDate, type RegistryV2Rule } from "../../src/registry.js";
 import { staleOn } from "../../src/stale.js";
 import { loadRegistries } from "./check-sources.js";
-import { evidenceReader, verifyRefresh } from "./refresh-evidence.js";
+import { evidenceReader, liveUnderArchives, verifyRefresh } from "./refresh-evidence.js";
 import { withdrawalAttempt, storeWithdrawal, type Attempt } from "./refresh-retirement.js";
 import { type Capture } from "../rule-checks/machine/claim.js";
 import { successorEvidenceUrls } from "../rule-checks/machine/successor.js";
@@ -115,18 +116,31 @@ async function run() {
   const disagreements = new Map<string, string>();
   for (const report of await history())
     for (const group of report.groups) for (const id of group.disagreements) disagreements.set(id, report.date);
+  const deadlines = new Map(
+    deadlineQueue(
+      entries.map(({ rule }) => rule),
+      day,
+    )
+      .filter(({ confirmed }) => !confirmed)
+      .map(({ id, deadline }) => [id, deadline]),
+  );
+  // Unconfirmed deadlines are attempted on every run, on top of the age-based batch.
+  const urgent = entries.filter((entry) => deadlines.has(entry.rule.id) && !due.includes(entry));
   const selected = values.transitions
     ? due
     : requested
       ? [requested]
-      : selectReviews(
-          entries.filter((entry) => !due.includes(entry)),
-          prior,
-          day,
-          batchSize,
-          values.write ?? false,
-          disagreements,
-        );
+      : [
+          ...urgent,
+          ...selectReviews(
+            entries.filter((entry) => !due.includes(entry) && !urgent.includes(entry)),
+            prior,
+            day,
+            batchSize,
+            values.write ?? false,
+            disagreements,
+          ),
+        ];
   const observe = evidenceReader(day);
   const locators = await optionalJson<Locators>("tools/vendor-drift/locators.json", {});
   const calendars = await optionalJson<Calendar[]>("tools/importers/managed/calendars.json", []);
@@ -145,7 +159,9 @@ async function run() {
     if (!values.transitions) state[rule.id] = attempt;
     const history = Object.hasOwn(backfill, rule.id);
     if (live.some((capture) => !capture)) {
-      records.push({ id: rule.id, reviewDue, action, result: "heal", backfill: history });
+      const unread = rule.sources.filter((_, index) => !live[index]).map(({ url }) => url);
+      const reason = `Source moved, removed or unreadable: ${unread.join(", ")}`;
+      records.push({ id: rule.id, reviewDue, action, result: "heal", backfill: history, reason });
       continue;
     }
     let candidate = values.transitions ? timeTransition(rule, day)! : structuredClone(rule);
@@ -171,17 +187,13 @@ async function run() {
     }
     const gates = result.gates[rule.id]!;
     if (result.passed && ruleKind(candidate, []) === "vendor-page") {
-      const current = structuredClone(candidate);
+      const current = liveUnderArchives(candidate, captures);
       const liveLocators = { ...locators };
-      for (const source of current.sources) {
-        if (source.archiveUrl && !liveLocators[source.url] && locators[source.archiveUrl]) {
-          liveLocators[source.url] = locators[source.archiveUrl]!;
-        }
-        delete source.archiveUrl;
-        delete source.archivedAt;
+      for (const { url, archiveUrl } of candidate.sources) {
+        if (archiveUrl && !liveLocators[archiveUrl] && locators[url]) liveLocators[archiveUrl] = locators[url]!;
       }
       const claim =
-        managedCalendarEvidence(calendars, captures).claim(current) ?? vendorClaim(current, liveLocators, captures);
+        managedCalendarEvidence(calendars, current).claim(candidate) ?? vendorClaim(candidate, liveLocators, current);
       if (!claim.location || ((candidate.deadline || candidate.releaseLineDeadlines) && !claim.date)) {
         records.push({
           id: rule.id,
@@ -233,8 +245,21 @@ async function run() {
   const counts = Object.fromEntries(
     ["eligible", "held", "heal", "budget"].map((key) => [key, records.filter(({ result }) => result === key).length]),
   );
+  const unconfirmed = records.flatMap(({ id, action, result, gates, reason }) => {
+    const deadline = deadlines.get(id);
+    if (!deadline || (result === "eligible" && action !== "retire")) return [];
+    const failed = gates
+      ?.filter(({ entry }) => entry.result !== "pass")
+      .map(({ entry, reason }) => `${entry.check}: ${reason ?? entry.result}`);
+    const why =
+      action === "retire"
+        ? "The source withdrew the claim."
+        : (reason ?? (failed?.join("; ") || "Awaiting a second observation of a withdrawn claim."));
+    return [{ id, deadline, result, reason: why }];
+  });
   const report = {
     day,
+    unconfirmed,
     overdue: entries.filter(({ reviewDue }) => reviewDue < day).length,
     coverage: {
       total: entries.length,

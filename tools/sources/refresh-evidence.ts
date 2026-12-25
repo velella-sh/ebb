@@ -58,6 +58,18 @@ export function evidenceReader(today: string, fetchFn: typeof fetch = fetch) {
   };
 }
 
+/** Show the live body under each archive address: publisher parsers only read a cited archive. */
+export function liveUnderArchives(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  const current = new Map(captures);
+  for (const { url, archiveUrl } of rule.sources) {
+    const live = captures.get(url);
+    if (!archiveUrl) continue;
+    if (live) current.set(archiveUrl, { ...live, url: archiveUrl, finalUrl: archiveUrl });
+    else current.delete(archiveUrl);
+  }
+  return current;
+}
+
 export async function verifyRefresh(
   root: string,
   candidates: readonly RegistryV2Rule[],

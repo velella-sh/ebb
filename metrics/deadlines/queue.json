@@ -1,0 +1,927 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-25",
+  "commit": null,
+  "date": "2026-12-25",
+  "windowDays": 90,
+  "items": [
+    {
+      "id": "container.host-freebsd.end-of-life-14.4",
+      "deadline": "2026-12-31",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-aurora.postgresql.14.18.standard",
+      "deadline": "2026-12-31",
+      "lastConfirmed": "2026-12-12",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-aurora.postgresql.15.13.standard",
+      "deadline": "2026-12-31",
+      "lastConfirmed": "2026-12-12",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-aurora.postgresql.16.9.standard",
+      "deadline": "2026-12-31",
+      "lastConfirmed": "2026-12-12",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-aurora.postgresql.17.5.standard",
+      "deadline": "2026-12-31",
+      "lastConfirmed": "2026-12-12",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-rds.mariadb.10.6.25.standard",
+      "deadline": "2026-12-31",
+      "lastConfirmed": "2026-12-12",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-rds.mariadb.10.6.27.standard",
+      "deadline": "2026-12-31",
+      "lastConfirmed": "2026-12-12",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-rds.mariadb.10.6.28.standard",
+      "deadline": "2026-12-31",
+      "lastConfirmed": "2026-12-12",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-rds.mariadb.10.6.standard",
+      "deadline": "2026-12-31",
+      "lastConfirmed": "2026-12-21",
+      "confirmed": true
+    },
+    {
+      "id": "infrastructure.bazel.end-of-life-7",
+      "deadline": "2026-12-31",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "infrastructure.linux.lts-eol-5.10",
+      "deadline": "2026-12-31",
+      "lastConfirmed": "2026-12-06",
+      "confirmed": true
+    },
+    {
+      "id": "infrastructure.linux.lts-eol-5.15",
+      "deadline": "2026-12-31",
+      "lastConfirmed": "2026-12-06",
+      "confirmed": true
+    },
+    {
+      "id": "infrastructure.nixos.end-of-life-26.05",
+      "deadline": "2026-12-31",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "java.maven.spring-boot.extended-support-3.4",
+      "deadline": "2026-12-31",
+      "lastConfirmed": "2026-11-27",
+      "confirmed": true
+    },
+    {
+      "id": "php.runtime.end-of-active-support-8.4",
+      "deadline": "2026-12-31",
+      "lastConfirmed": "2026-12-13",
+      "confirmed": true
+    },
+    {
+      "id": "php.runtime.eol-8.2",
+      "deadline": "2026-12-31",
+      "lastConfirmed": "2026-12-13",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-4o-mini-tts-2025-03-20.shutdown",
+      "deadline": "2027-01-06",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-4o-mini-tts-2025-12-15.shutdown",
+      "deadline": "2027-01-06",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-4o-mini-tts.shutdown",
+      "deadline": "2027-01-06",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.tts-1-hd.shutdown",
+      "deadline": "2027-01-06",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.tts-1.shutdown",
+      "deadline": "2027-01-06",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.us-east-1.anthropic.claude-opus-4-1-20250805-v1-0.shutdown",
+      "deadline": "2027-01-08",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.us-east-2.anthropic.claude-opus-4-1-20250805-v1-0.shutdown",
+      "deadline": "2027-01-08",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.us-west-2.anthropic.claude-opus-4-1-20250805-v1-0.shutdown",
+      "deadline": "2027-01-08",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "container.host-windows-server.end-of-extended-support-2016",
+      "deadline": "2027-01-12",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "infrastructure.server.envoy.1.37",
+      "deadline": "2027-01-13",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-4.1-2025-04-14.shutdown",
+      "deadline": "2027-01-14",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-4.1-mini-2025-04-14.shutdown",
+      "deadline": "2027-01-14",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-4.1-mini.shutdown",
+      "deadline": "2027-01-14",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-4.1.shutdown",
+      "deadline": "2027-01-14",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-4o-2024-08-06.shutdown",
+      "deadline": "2027-01-14",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-4o-2024-11-20.shutdown",
+      "deadline": "2027-01-14",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-4o-mini-2024-07-18.shutdown",
+      "deadline": "2027-01-14",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-4o-mini.shutdown",
+      "deadline": "2027-01-14",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-4o.shutdown",
+      "deadline": "2027-01-14",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-4o-audio.shutdown",
+      "deadline": "2027-01-20",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-4o-mini-audio.shutdown",
+      "deadline": "2027-01-20",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-4o-mini-realtime.shutdown",
+      "deadline": "2027-01-20",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-4o-mini-transcribe-2025-03-20.shutdown",
+      "deadline": "2027-01-20",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-4o-realtime.shutdown",
+      "deadline": "2027-01-20",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-audio-2025-08-28.shutdown",
+      "deadline": "2027-01-20",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-audio-mini-2025-12-15.shutdown",
+      "deadline": "2027-01-20",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-audio-mini.shutdown",
+      "deadline": "2027-01-20",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-audio.shutdown",
+      "deadline": "2027-01-20",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-realtime-2025-08-28.shutdown",
+      "deadline": "2027-01-20",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-realtime-mini-2025-12-15.shutdown",
+      "deadline": "2027-01-20",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-realtime-mini.shutdown",
+      "deadline": "2027-01-20",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-realtime.shutdown",
+      "deadline": "2027-01-20",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-opus-4-5-20251101.shutdown",
+      "deadline": "2027-01-22",
+      "lastConfirmed": "2026-12-23",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-opus-4-5.shutdown",
+      "deadline": "2027-01-22",
+      "lastConfirmed": "2026-12-23",
+      "confirmed": true
+    },
+    {
+      "id": "kubernetes.managed.google-gke.1.34.0.standard",
+      "deadline": "2027-01-25",
+      "lastConfirmed": "2026-12-21",
+      "confirmed": true
+    },
+    {
+      "id": "container.redis.eol-8.8",
+      "deadline": "2027-01-29",
+      "lastConfirmed": "2026-12-09",
+      "confirmed": true
+    },
+    {
+      "id": "database.redis.end-of-life-8.8",
+      "deadline": "2027-01-29",
+      "lastConfirmed": "2026-12-09",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.gemini-api.gemini-2.5-flash-preview-tts.shutdown",
+      "deadline": "2027-01-30",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.gemini-api.gemini-2.5-pro-preview-tts.shutdown",
+      "deadline": "2027-01-30",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.gemini-api.gemini-3.1-flash-tts-preview.shutdown",
+      "deadline": "2027-01-30",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "container.server.rabbitmq.4.3",
+      "deadline": "2027-01-31",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "database.aws-elasticache-redis.scheduled-end-of-support-6",
+      "deadline": "2027-01-31",
+      "lastConfirmed": "2026-11-28",
+      "confirmed": true
+    },
+    {
+      "id": "database.azure-postgresql-14-standard",
+      "deadline": "2027-01-31",
+      "lastConfirmed": "2026-12-23",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.azure-database-mysql.8.0.0.standard",
+      "deadline": "2027-01-31",
+      "lastConfirmed": "2026-12-09",
+      "confirmed": true
+    },
+    {
+      "id": "deno.runtime.lts-2-9.scheduled-end-of-support",
+      "deadline": "2027-01-31",
+      "lastConfirmed": "2026-12-06",
+      "confirmed": true
+    },
+    {
+      "id": "infrastructure.linux-cip.slts-eol-4.4",
+      "deadline": "2027-01-31",
+      "lastConfirmed": "2026-11-28",
+      "confirmed": true
+    },
+    {
+      "id": "infrastructure.server.rabbitmq.4.3",
+      "deadline": "2027-01-31",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ruby.gem.rails-8.0.end-of-active-support",
+      "deadline": "2027-01-31",
+      "lastConfirmed": "2026-12-24",
+      "confirmed": true
+    },
+    {
+      "id": "ruby.gem.rails-8.0.scheduled-end-of-life",
+      "deadline": "2027-01-31",
+      "lastConfirmed": "2026-12-24",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-5.5-cyber-preview.shutdown",
+      "deadline": "2027-02-01",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "database.cloud-sql-postgresql-14-extended-start",
+      "deadline": "2027-02-01",
+      "lastConfirmed": "2026-12-06",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-rds.mysql.8.4.8.standard",
+      "deadline": "2027-02-03",
+      "lastConfirmed": "2026-12-12",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-image-2-2026-04-21.shutdown",
+      "deadline": "2027-02-10",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-image-2.shutdown",
+      "deadline": "2027-02-10",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "infrastructure.helm.eol-3",
+      "deadline": "2027-02-10",
+      "lastConfirmed": "2026-12-06",
+      "confirmed": true
+    },
+    {
+      "id": "kubernetes.managed.google-gke.1.32.0.extended",
+      "deadline": "2027-02-11",
+      "lastConfirmed": "2026-12-06",
+      "confirmed": true
+    },
+    {
+      "id": "php.package.laravel.framework-12.end-of-support",
+      "deadline": "2027-02-24",
+      "lastConfirmed": "2026-12-06",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-4o-mini-transcribe-2025-12-15.shutdown",
+      "deadline": "2027-02-26",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-4o-mini-transcribe.shutdown",
+      "deadline": "2027-02-26",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-4o-transcribe-diarize.shutdown",
+      "deadline": "2027-02-26",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.gpt-4o-transcribe.shutdown",
+      "deadline": "2027-02-26",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.openai-api.whisper-1.shutdown",
+      "deadline": "2027-02-26",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "database.aws-aurora-postgresql.scheduled-end-of-support-14",
+      "deadline": "2027-02-28",
+      "lastConfirmed": "2026-12-21",
+      "confirmed": true
+    },
+    {
+      "id": "database.aws-rds-postgres.scheduled-end-of-support-14",
+      "deadline": "2027-02-28",
+      "lastConfirmed": "2026-12-22",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-aurora.postgresql.14.19.standard",
+      "deadline": "2027-02-28",
+      "lastConfirmed": "2026-12-12",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-aurora.postgresql.14.20.standard",
+      "deadline": "2027-02-28",
+      "lastConfirmed": "2026-12-12",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-aurora.postgresql.14.22.standard",
+      "deadline": "2027-02-28",
+      "lastConfirmed": "2026-12-12",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-aurora.postgresql.14.23.standard",
+      "deadline": "2027-02-28",
+      "lastConfirmed": "2026-12-12",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-aurora.postgresql.14.24.standard",
+      "deadline": "2027-02-28",
+      "lastConfirmed": "2026-12-12",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-aurora.postgresql.14.6.standard",
+      "deadline": "2027-02-28",
+      "lastConfirmed": "2026-12-12",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-rds.postgres.14.20.standard",
+      "deadline": "2027-02-28",
+      "lastConfirmed": "2026-12-22",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-rds.postgres.14.21.standard",
+      "deadline": "2027-02-28",
+      "lastConfirmed": "2026-12-22",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-rds.postgres.14.22.standard",
+      "deadline": "2027-02-28",
+      "lastConfirmed": "2026-12-22",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-rds.postgres.14.23.standard",
+      "deadline": "2027-02-28",
+      "lastConfirmed": "2026-12-22",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-rds.postgres.14.24.standard",
+      "deadline": "2027-02-28",
+      "lastConfirmed": "2026-12-22",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-rds.postgres.14.25.standard",
+      "deadline": "2027-02-28",
+      "lastConfirmed": "2026-12-22",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.heroku-postgres.15.end-of-life",
+      "deadline": "2027-02-28",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "kubernetes.release.end-of-life-1.35",
+      "deadline": "2027-02-28",
+      "lastConfirmed": "2026-12-06",
+      "confirmed": true
+    },
+    {
+      "id": "infrastructure.google-ad-manager-soap.v202602",
+      "deadline": "2027-03-01",
+      "lastConfirmed": "2026-12-21",
+      "confirmed": true
+    },
+    {
+      "id": "serverless.google-cloud-functions.go124",
+      "deadline": "2027-03-02",
+      "lastConfirmed": "2026-12-06",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-neptune.1.3.0.0.end-of-life",
+      "deadline": "2027-03-06",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-neptune.1.3.1.0.end-of-life",
+      "deadline": "2027-03-06",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-neptune.1.3.2.0.end-of-life",
+      "deadline": "2027-03-06",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-neptune.1.3.2.1.end-of-life",
+      "deadline": "2027-03-06",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-neptune.1.3.3.0.end-of-life",
+      "deadline": "2027-03-06",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-neptune.1.3.4.0.end-of-life",
+      "deadline": "2027-03-06",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-neptune.1.4.0.0.end-of-life",
+      "deadline": "2027-03-06",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-neptune.1.4.1.0.end-of-life",
+      "deadline": "2027-03-06",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-neptune.1.4.2.0.end-of-life",
+      "deadline": "2027-03-06",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-neptune.1.4.3.0.end-of-life",
+      "deadline": "2027-03-06",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-neptune.1.4.4.0.end-of-life",
+      "deadline": "2027-03-06",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-neptune.1.4.5.0.end-of-life",
+      "deadline": "2027-03-06",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-neptune.1.4.5.1.end-of-life",
+      "deadline": "2027-03-06",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-neptune.1.4.6.0.end-of-life",
+      "deadline": "2027-03-06",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-neptune.1.4.6.1.end-of-life",
+      "deadline": "2027-03-06",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.us-east-1.writer.palmyra-x4-v1-0.shutdown",
+      "deadline": "2027-03-09",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.us-east-2.writer.palmyra-x4-v1-0.shutdown",
+      "deadline": "2027-03-09",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.us-west-1.writer.palmyra-x4-v1-0.shutdown",
+      "deadline": "2027-03-09",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.us-west-2.writer.palmyra-x4-v1-0.shutdown",
+      "deadline": "2027-03-09",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.gemini-api.gemini-2.5-flash-image.shutdown",
+      "deadline": "2027-03-15",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "database.managed.aws-mq.activemq.5.18.standard",
+      "deadline": "2027-03-15",
+      "lastConfirmed": "2026-12-20",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.us-east-1.writer.palmyra-x5-v1-0.shutdown",
+      "deadline": "2027-03-21",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.us-east-2.writer.palmyra-x5-v1-0.shutdown",
+      "deadline": "2027-03-21",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.us-west-1.writer.palmyra-x5-v1-0.shutdown",
+      "deadline": "2027-03-21",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.us-west-2.writer.palmyra-x5-v1-0.shutdown",
+      "deadline": "2027-03-21",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.af-south-1.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.ap-east-2.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.ap-northeast-1.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.ap-northeast-2.twelvelabs.marengo-embed-3-0-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.ap-northeast-2.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.ap-northeast-3.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.ap-south-1.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.ap-south-2.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.ap-southeast-1.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.ap-southeast-2.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.ap-southeast-3.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.ap-southeast-4.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.ap-southeast-5.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.ap-southeast-7.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.ca-central-1.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.ca-west-1.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.eu-central-1.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.eu-central-2.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.eu-north-1.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.eu-south-1.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.eu-south-2.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.eu-west-1.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.eu-west-2.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.eu-west-3.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.il-central-1.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.mx-central-1.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.sa-east-1.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.us-east-1.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.us-east-2.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.us-west-1.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "ai-models.aws-bedrock.us-west-2.twelvelabs.pegasus-1-2-v1-0.shutdown",
+      "deadline": "2027-03-22",
+      "lastConfirmed": "2026-12-25",
+      "confirmed": true
+    },
+    {
+      "id": "kubernetes.managed.amazon-eks.1.32.0.extended",
+      "deadline": "2027-03-23",
+      "lastConfirmed": "2026-12-06",
+      "confirmed": false
+    }
+  ]
+}
