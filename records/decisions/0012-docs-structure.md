@@ -63,6 +63,7 @@ templates intentionally repeat headings.
 
 - [/spec/evidence-resolution/](/spec/evidence-resolution/)
 - [/spec/support-context/](/spec/support-context/)
+- [/spec/support-policies/](/spec/support-policies/)
 - [/spec/lifecycle-consequences/](/spec/lifecycle-consequences/)
 - [/spec/python-compatibility/](/spec/python-compatibility/)
 - [/spec/javascript-compatibility/](/spec/javascript-compatibility/)

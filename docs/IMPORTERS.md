@@ -182,6 +182,7 @@ History also covers products whose maintainers publish releases without a line r
 | `models-aws-bedrock` | `ai-models` | Bedrock EOL notices for named model IDs in published AWS Regions. | [Model inventory](../metrics/coverage/ai-models.json) |
 | `models-gemini-api` | `ai-models` | Gemini API model shutdowns, earliest possible dates and reroutes. | [Model inventory](../metrics/coverage/ai-models.json) |
 | `models-openai-api` | `ai-models` | OpenAI API shutdown and replacement tables for exact model IDs. | [Model inventory](../metrics/coverage/ai-models.json) |
+| `support-policies` | `npm` | ESLint, Electron and React Native [rolling support policies](spec/support-policies.md) applied to npm publication dates. | Reviewed policies in `tools/importers/support-policies.ts` |
 | `security-md-lines` | `npm` | Explicit security support tables pinned to npm release commits. | Reviewed npm top packages in `tools/importers/security-md.ts` |
 | `npm-deprecated` | `npm` | `registry.npmjs.org/<name>`: packages whose latest version carries a deprecation notice, with publisher-named replacements when valid. | `tools/importers/selection/npm-top.json` plus `tools/importers/npm-candidates.ts` |
 | `npm-deprecated-versions` | `npm` | `registry.npmjs.org/<name>`: whole major release lines deprecated by npm publishers when `latest` is not deprecated. | `tools/importers/selection/npm-top.json` plus `tools/importers/npm-candidates.ts` |
