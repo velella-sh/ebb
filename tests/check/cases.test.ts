@@ -83,8 +83,10 @@ test("behaviour cases match the component and source rule contracts", async () =
       let expectedStatus = expectedLookupStatus;
       if (extendedSupportUntil && AS_OF >= extendedSupportUntil) expectedStatus = "end-of-life";
       else if (extendedSupportUntil && expectedStatus === "end-of-life") expectedStatus = "unsupported";
-      // A case with no rules is `no-data` when the component is unknown altogether.
-      if (expectedIds.length === 0 && checked.coverage === "none") expectedStatus = "no-data";
+      // A case with no rules is `no-data` when the component is unknown or older than its finished lines.
+      if (expectedIds.length === 0 && (checked.coverage === "none" || checked.reason === "before-oldest-line")) {
+        expectedStatus = "no-data";
+      }
 
       if (sortedIds(checkIds).join("\n") !== sortedIds(expectedIds).join("\n")) {
         differences.push(`${label}: rules check=[${formatIds(checkIds)}] case=[${formatIds(expectedIds)}]`);

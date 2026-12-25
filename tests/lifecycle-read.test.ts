@@ -100,7 +100,10 @@ test("readOpenEox round-trips an exported document and matches like check()", ()
   assert.equal(read.rules.length, 1);
   assert.equal(read.rules[0]?.event, "end-of-life");
   assert.equal(read.check("pkg:npm/example", "1.5.0").status, "end-of-life");
-  assert.equal(read.check("pkg:npm/example", "0.9.0").status, "ok");
+  assert.deepEqual(
+    [read.check("pkg:npm/example", "0.9.0").status, read.check("pkg:npm/example", "0.9.0").reason],
+    ["no-data", "before-oldest-line"],
+  );
   assert.equal(read.skipped.length, 1);
 });
 

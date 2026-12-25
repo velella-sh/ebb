@@ -21,7 +21,9 @@ for (const { product, checks, images } of report.items) {
   for (const { purl, version, status, dates, precision, extendedSupportUntil } of checks) {
     const result = check(purl, version, asOf);
     const label = purl + "@" + version;
-    assert.equal(result.status, result.coverage === "none" && status === "ok" ? "no-data" : status, label);
+    const expectedStatus =
+      status === "ok" && (result.coverage === "none" || result.reason === "before-oldest-line") ? "no-data" : status;
+    assert.equal(result.status, expectedStatus, label);
     assert.deepEqual(result.matches.map(match => match.date), dates, label);
     assert.equal(result.matches[0]?.datePrecision, precision, label);
     assert.equal(result.extendedSupportUntil, extendedSupportUntil, label);

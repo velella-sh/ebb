@@ -144,7 +144,10 @@ export const checkTool: McpTool = {
 
       if (rawResult.status === "no-data") {
         const ecoInfo = getEcosystemRuleCount(purl);
-        const unknownMessage = `Ebb has no rule for this component (${purl}). This is not proof of support. Ebb knows ${ecoInfo.count} rules for the ${ecoInfo.ecosystem} ecosystem.`;
+        const unknownMessage =
+          rawResult.reason === "before-oldest-line"
+            ? `Version ${version} is older than the oldest finished release line Ebb knows for this component (${purl}). This is not proof of support. Ebb knows ${ecoInfo.count} rules for the ${ecoInfo.ecosystem} ecosystem.`
+            : `Ebb has no rule for this component (${purl}). This is not proof of support. Ebb knows ${ecoInfo.count} rules for the ${ecoInfo.ecosystem} ecosystem.`;
         const payload = {
           ...result,
           message: unknownMessage,

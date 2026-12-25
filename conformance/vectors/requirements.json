@@ -585,5 +585,53 @@
       "coverage": "none",
       "matches": []
     }
+  },
+  {
+    "id": "coverage-before-oldest-finished-line",
+    "spec": [
+      "ELF-MATCH-02",
+      "ELF-MATCH-07",
+      "ELF-MATCH-08"
+    ],
+    "profiles": [
+      "spec-requirements"
+    ],
+    "rules": [
+      {
+        "id": "npm.package.example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/>=2.0.0|<3.0.0",
+        "event": "end-of-life",
+        "title": "Example 2.x is end of life",
+        "summary": "The maintainer ended support.",
+        "severity": "high",
+        "deadline": "2026-01-01",
+        "sources": [
+          {
+            "title": "Example maintenance notice",
+            "url": "https://example.test/maintenance",
+            "accessedAt": "2026-03-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-03-01",
+          "reviewedAt": "2026-03-02",
+          "reviewer": "example-maintainer",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "operation": "lifecycle",
+      "purl": "pkg:npm/example",
+      "version": "1.9.9",
+      "asOf": "2026-03-04"
+    },
+    "expected": {
+      "status": "no-data",
+      "reason": "before-oldest-line",
+      "matches": []
+    }
   }
 ]

@@ -1070,6 +1070,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/coverage/unknown-line.ts",
+      "callers": [
+        "package.json",
+        "tests/coverage-unknown-line.test.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/declared/draft.ts",
       "callers": [
         "tests/declared/draft.test.ts",

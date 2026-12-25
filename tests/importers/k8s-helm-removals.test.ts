@@ -208,7 +208,13 @@ test("offline coverage matches checked-in metrics and the importer rules can be 
     asOf: "2026-12-05",
   });
   assert.equal(client.check("pkg:generic/kubernetes/feature-gate/APIListChunking", "1.33.0").status, "removed");
-  assert.equal(client.check("pkg:generic/kubernetes/feature-gate/APIListChunking", "1.32.0").status, "ok");
+  assert.deepEqual(
+    [
+      client.check("pkg:generic/kubernetes/feature-gate/APIListChunking", "1.32.0").status,
+      client.check("pkg:generic/kubernetes/feature-gate/APIListChunking", "1.32.0").reason,
+    ],
+    ["no-data", "before-oldest-line"],
+  );
   assert.equal(client.check("pkg:generic/helm-chart/grafana/loki-stack", "2.10.3").status, "deprecated");
   assert.equal(client.check("pkg:generic/helm-chart/grafana/k8s-monitoring", "4.6.2").status, "ok");
 });

@@ -76,13 +76,14 @@ interface Vector {
   version: string;
   kind: string;
   status?: string;
+  reason?: string;
   asOf?: string;
 }
 
 test("matching examples agree with Ebb's range, coverage and historical-result contracts", () => {
   const [vectors] = examples<Vector[]>(matching!);
   assert.ok(vectors);
-  for (const { requirement, purl, version, kind, status, asOf: date } of vectors) {
+  for (const { requirement, purl, version, kind, status, reason, asOf: date } of vectors) {
     assert.ok(matching!.includes(`### ${requirement}\n`));
     if (kind === "invalid-version") {
       assert.throws(() => check(purl, version), { code: "invalid-version" });
@@ -93,10 +94,12 @@ test("matching examples agree with Ebb's range, coverage and historical-result c
     if (kind === "no-match") assert.ok(candidateRules.length > 0);
     const result = date && kind !== "snapshot" ? asOf(date).check(purl, version) : check(purl, version, date);
     assert.equal(result.status, status, `${requirement}: ${purl}@${version}`);
+    if (reason !== undefined) assert.equal(result.reason, reason, `${requirement}: ${purl}@${version}`);
     if (kind === "affected") assert.ok(result.matches.length > 0);
-    if (kind === "unknown" || kind === "no-match" || kind === "unknown-at-date") {
+    if (kind === "unknown" || kind === "no-match" || kind === "unknown-at-date" || kind === "before-oldest-line") {
       assert.equal(result.matches.length, 0);
     }
+    if (kind === "before-oldest-line") assert.ok(candidateRules.length > 0);
     if (kind === "unknown-at-date") assert.ok(candidateRules.length > 0);
   }
   const key = "python.symbol.datetime.utcnow";

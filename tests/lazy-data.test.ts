@@ -53,7 +53,7 @@ test("lazy loading loads ecosystem data on first use only", () => {
   assert.equal(isEcosystemLoaded("cpp"), false);
 
   // Now check a python package
-  const pyRes = check("pkg:pypi/requests", "2.28.0");
+  const pyRes = check("pkg:pypi/requests", "2.32.2");
   assert.equal(pyRes.status, "ok");
 
   // python is now loaded, terraform still is not

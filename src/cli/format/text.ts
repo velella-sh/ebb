@@ -29,7 +29,9 @@ export function formatCheckText(
   if (result.status === "ok" || result.status === "no-data") {
     lines.push(
       result.status === "no-data"
-        ? `${c.yellow("?")} ${purl}@${version}: no-data\n  Ebb has no lifecycle data for this component. This is not evidence of support.`
+        ? result.reason === "before-oldest-line"
+          ? `${c.yellow("?")} ${purl}@${version}: no-data\n  This version is older than the oldest finished release line Ebb knows for this component. This is not evidence of support.`
+          : `${c.yellow("?")} ${purl}@${version}: no-data\n  Ebb has no lifecycle data for this component. This is not evidence of support.`
         : `${c.green("✓")} ${purl}@${version} is ok`,
     );
     if (options?.dataStatus) {

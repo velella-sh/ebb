@@ -5,7 +5,7 @@ import { checkRuntimeSupport } from "./data-update/runtime-support.js";
  */
 
 import { unpatchedAfterEol } from "./data-update/unpatched.js";
-import { checkCandidates, orderMatches } from "./check.js";
+import { beforeOldestFinishedLine, checkCandidates, normalizeVersionInput, orderMatches } from "./check.js";
 import { BUNDLED_ECOSYSTEMS } from "./data-bundle.js";
 import { type ActiveData, getActiveDataSync } from "./data-source.js";
 import type { ConsequenceMilestoneDefinition, ReplacementItem } from "./domain.js";
@@ -184,7 +184,12 @@ export function fromLookupProduct(old: LookupResult, asOf?: string): Result {
     }
   }
 
-  const { runtime, evidence } = checkCandidates(old.product.purl);
+  const { rules: candidates, runtime, evidence } = checkCandidates(old.product.purl);
+  let reason: Result["reason"];
+  if (status === "ok" && beforeOldestFinishedLine(candidates, version, normalizeVersionInput(version))) {
+    status = "no-data";
+    reason = "before-oldest-line";
+  }
   return {
     schemaVersion: RESULT_SCHEMA_VERSION,
     ...checkRuntimeSupport(runtime, asOf),
@@ -198,5 +203,6 @@ export function fromLookupProduct(old: LookupResult, asOf?: string): Result {
     version,
     ...(asOf !== undefined ? { asOf } : {}),
     ...(extendedSupportUntil !== undefined ? { extendedSupportUntil } : {}),
+    ...(reason !== undefined ? { reason } : {}),
   };
 }

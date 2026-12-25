@@ -7,6 +7,7 @@ import { checkUnmaintained } from "./data-update/unmaintained.js";
  */
 
 import {
+  beforeOldestFinishedLine,
   type CheckEvent,
   type CheckMatch,
   type CheckResult,
@@ -132,9 +133,8 @@ export function asOf(date: string, options?: AsOfOptions): AsOfClient {
     const effectiveVersion = normalised === normalizeVersionInput(version) ? version : normalised;
 
     // Hide rules observed after date
-    const matching = candidates.filter(
-      (rule) => rule.provenance.observedAt <= date && ruleMatchesVersion(rule, effectiveVersion, normalised),
-    );
+    const visibleCandidates = candidates.filter((rule) => rule.provenance.observedAt <= date);
+    const matching = visibleCandidates.filter((rule) => ruleMatchesVersion(rule, effectiveVersion, normalised));
 
     const matches: CheckMatch[] = [];
     for (const rule of matching) {
@@ -171,6 +171,11 @@ export function asOf(date: string, options?: AsOfOptions): AsOfClient {
     const extRule = matching.find((rule) => rule.event === "end-of-extended-support");
     const extendedSupportUntil = extRule?.deadline;
     let status: CheckResult["status"] = candidates.length === 0 ? "no-data" : statusFromMatches(ordered);
+    let reason: CheckResult["reason"];
+    if (status === "ok" && beforeOldestFinishedLine(visibleCandidates, effectiveVersion, normalised)) {
+      status = "no-data";
+      reason = "before-oldest-line";
+    }
     if (extendedSupportUntil) {
       if (date >= extendedSupportUntil) {
         status = "end-of-life";
@@ -187,6 +192,7 @@ export function asOf(date: string, options?: AsOfOptions): AsOfClient {
       version,
       asOf: date,
       ...(extendedSupportUntil !== undefined ? { extendedSupportUntil } : {}),
+      ...(reason !== undefined ? { reason } : {}),
       ...(candidates.length === 0 ? { coverage: "none" as const } : {}),
     };
   }

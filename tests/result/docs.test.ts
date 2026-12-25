@@ -60,6 +60,7 @@ test("every field in result.v1.schema.json has a docs section with a valid JSON 
         "asOf",
         "extendedSupportUntil",
         "coverage",
+        "reason",
         "unmaintainedEvidence",
         "runtimeSupport",
         "runtimeStatus",

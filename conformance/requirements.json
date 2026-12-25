@@ -1899,6 +1899,22 @@
           "id": "unparseable-version"
         },
         {
+          "file": "conformance/vectors/matching.json",
+          "id": "before-oldest-finished-line"
+        },
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "oldest-finished-line-boundary"
+        },
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "prerelease-before-oldest-finished-line"
+        },
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "coverage-before-oldest-finished-line"
+        },
+        {
           "file": "conformance/vectors/vers-edges.json",
           "id": "semver-lower-prerelease-before"
         },
@@ -1985,6 +2001,10 @@
         {
           "file": "conformance/vectors/vers-edges.json",
           "id": "maven-service-pack-after-release"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "apk-exact-build-before-literal"
         }
       ],
       "tests": []
@@ -2027,6 +2047,14 @@
         {
           "file": "conformance/vectors/matching.json",
           "id": "upper-bound-exclusive"
+        },
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "after-oldest-finished-line"
+        },
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "no-finished-line"
         },
         {
           "file": "conformance/vectors/requirements.json",
@@ -2418,6 +2446,14 @@
           "id": "upper-bound-exclusive"
         },
         {
+          "file": "conformance/vectors/matching.json",
+          "id": "before-oldest-finished-line"
+        },
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "no-finished-line"
+        },
+        {
           "file": "conformance/vectors/requirements.json",
           "id": "coverage-affected-version"
         },
@@ -2428,6 +2464,77 @@
         {
           "file": "conformance/vectors/requirements.json",
           "id": "coverage-unknown-component-no-data"
+        },
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "coverage-before-oldest-finished-line"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "ELF-MATCH-08",
+      "chapter": "matching.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "A consumer MUST report `no-data` with the machine-readable reason `before-oldest-line` when the component has at least one finished release line, no rule matches the supplied version, and the version sorts before the lower bound of every finished release line.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "A consumer MUST make this comparison for every VERS scheme it supports for ordered comparison.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "The `no-data` answer keeps `matches` empty, carries no event or date, and MUST NOT synthesize a deadline.",
+          "keywords": [
+            "MUST NOT"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "before-oldest-finished-line"
+        },
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "oldest-finished-line-boundary"
+        },
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "prerelease-before-oldest-finished-line"
+        },
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "after-oldest-finished-line"
+        },
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "no-finished-line"
+        },
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "coverage-before-oldest-finished-line"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "apk-exact-build-before-literal"
         }
       ],
       "tests": []
@@ -3339,8 +3446,8 @@
     }
   ],
   "totals": {
-    "ids": 64,
-    "keywords": 131,
+    "ids": 65,
+    "keywords": 134,
     "idsWithoutVectors": 0
   }
 }

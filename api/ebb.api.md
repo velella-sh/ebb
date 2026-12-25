@@ -579,6 +579,7 @@ export interface Result {
     coverage?: "none";
     extendedSupportUntil?: string;
     matches: ResultMatch[];
+    reason?: "before-oldest-line";
     runtimeStatus?: "no-data" | "compatible" | "stranded";
     runtimeSupport?: RuntimeSupport;
     // Warning: (ae-forgotten-export) The symbol "RESULT_SCHEMA_VERSION" needs to be exported by the entry point index.d.ts

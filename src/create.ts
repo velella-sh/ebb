@@ -8,6 +8,7 @@ import { checkRuntimeSupport, loadedRuntimeSupport, type RuntimeSupport } from "
  */
 
 import {
+  beforeOldestFinishedLine,
   type CheckMatch,
   type CheckOptions,
   checkReferenceDay,
@@ -303,14 +304,21 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
       }
     }
 
+    let status: CheckStatus = candidates.length === 0 ? "no-data" : statusFromMatches(matches);
+    let reason: CheckResult["reason"];
+    if (status === "ok" && beforeOldestFinishedLine(candidates, effectiveVersion, normalised)) {
+      status = "no-data";
+      reason = "before-oldest-line";
+    }
     return {
       schemaVersion: RESULT_SCHEMA_VERSION,
       ...checkUnmaintained(evidence, matching, effectiveAsOf),
       ...checkRuntimeSupport(runtime, effectiveAsOf),
-      status: candidates.length === 0 ? "no-data" : statusFromMatches(matches),
+      status,
       matches,
       version,
       ...(effectiveAsOf !== undefined ? { asOf: effectiveAsOf } : {}),
+      ...(reason !== undefined ? { reason } : {}),
       ...(candidates.length === 0 ? { coverage: "none" as const } : {}),
       ...(supportContext ? { supportContext } : {}),
     };

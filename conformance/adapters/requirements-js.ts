@@ -25,6 +25,7 @@ function lifecycleAnswer({ rules, query: { purl, version, asOf } }: Vector) {
   return {
     status: result.status,
     ...(result.coverage !== undefined ? { coverage: result.coverage } : {}),
+    ...(result.reason !== undefined ? { reason: result.reason } : {}),
     matches: result.matches.map(({ ruleId, sources, reviewedAt, confidence }) => {
       const rule = knownRules.get(ruleId);
       return {

@@ -72,7 +72,7 @@ const cases = [
   observe("bytes-1.6.0-yanked", "positive", check("pkg:cargo/bytes", "1.6.0"), "removed", "rust.crate.bytes.yanked"),
   observe("tower-0.4.9-yanked", "positive", check("pkg:cargo/tower", "0.4.9"), "removed", "rust.crate.tower.yanked"),
   observe("bytes-1.6.1-neighbor-clear", "negative", check("pkg:cargo/bytes", "1.6.1"), "ok", null),
-  observe("tower-0.4.8-neighbor-clear", "negative", check("pkg:cargo/tower", "0.4.8"), "ok", null),
+  observe("tower-0.4.8-neighbor-clear", "negative", check("pkg:cargo/tower", "0.4.8"), "no-data", null),
   observe("tempfile-3.0.0-unpromoted", "uncertain", check("pkg:cargo/tempfile", "3.0.0"), "no-data", null),
   observe("bytes-99.9.0-restored-on-unyank", "uncertain", check("pkg:cargo/bytes", "99.9.0"), "ok", null),
   observe(

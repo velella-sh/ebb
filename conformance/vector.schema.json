@@ -72,6 +72,7 @@
               "event": { "enum": [null, "deprecated", "end-of-support", "end-of-life", "removed", "scheduled-end-of-life", "end-of-active-support", "end-of-extended-support"] },
               "deadline": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/date" }] },
               "matchedVia": { "const": "alias" },
+              "reason": { "enum": ["before-oldest-line"] },
               "matchedRuleIds": { "$ref": "#/$defs/tags" },
               "replacements": {
                 "type": "array",

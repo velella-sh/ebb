@@ -48,7 +48,9 @@ export function formatCheckMarkdown(
   if (result.status === "ok" || result.status === "no-data") {
     lines.push(
       result.status === "no-data"
-        ? `❔ \`${purl}@${version}\`: no-data. Ebb has no lifecycle data for this component. This is not evidence of support.\n`
+        ? result.reason === "before-oldest-line"
+          ? `❔ \`${purl}@${version}\`: no-data. The version is older than the oldest finished release line Ebb knows for this component. This is not evidence of support.\n`
+          : `❔ \`${purl}@${version}\`: no-data. Ebb has no lifecycle data for this component. This is not evidence of support.\n`
         : `✅ \`${purl}@${version}\` is supported and has no known end-of-life or deprecation findings.\n`,
     );
     if (options?.dataStatus) {
