@@ -1,0 +1,59 @@
+[
+  {
+    "id": "present",
+    "purl": "pkg:npm/ebb-signal-present",
+    "evidence": [
+      {
+        "kind": "repository-archived",
+        "confidence": "confirmed",
+        "observedAt": "2026-12-20",
+        "source": {
+          "title": "repository-archived",
+          "url": "https://example.test/repository-archived",
+          "accessedAt": "2026-12-20"
+        }
+      },
+      {
+        "kind": "registry-abandoned",
+        "confidence": "confirmed",
+        "observedAt": "2026-12-20",
+        "source": {
+          "title": "registry-abandoned",
+          "url": "https://example.test/registry-abandoned",
+          "accessedAt": "2026-12-20"
+        }
+      }
+    ],
+    "lines": [
+      "Maintenance signal: repository is archived (confirmed confidence, observed 2026-12-20) https://example.test/repository-archived",
+      "Maintenance signal: registry marks the package abandoned (confirmed confidence, observed 2026-12-20) https://example.test/registry-abandoned"
+    ]
+  },
+  {
+    "id": "uncertain",
+    "purl": "pkg:npm/ebb-signal-uncertain",
+    "evidence": [
+      {
+        "kind": "publication-inactive",
+        "confidence": "low",
+        "observedAt": "2026-12-20",
+        "source": {
+          "title": "publication-inactive",
+          "url": "https://example.test/publication-inactive",
+          "accessedAt": "2026-12-20"
+        },
+        "lastPublishedAt": "2024-12-20",
+        "thresholdDays": 730
+      }
+    ],
+    "lines": [
+      "Maintenance signal: no publication since 2024-12-20 (low confidence, observed 2026-12-20) https://example.test/publication-inactive"
+    ]
+  },
+  {
+    "id": "absent",
+    "purl": "pkg:npm/ebb-signal-absent",
+    "evidence": [],
+    "lines": []
+  }
+]

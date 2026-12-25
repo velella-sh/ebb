@@ -61,6 +61,14 @@ A producer of `publication-inactive` MUST supply `lastPublishedAt` from publicat
 
 ### ELF-COMPONENT-07
 
-A consumer MUST keep maintenance evidence independent of the lifecycle verdict, retain concurrent kinds, and omit observations made after a supplied `asOf` day. Inactivity alone leaves lifecycle rules and events empty. Omit `unmaintainedEvidence` when no observation qualifies. An absent signal makes no assertion about maintenance.
+A consumer MUST keep maintenance evidence independent of the lifecycle verdict, retain concurrent kinds, and omit observations made after a supplied `asOf` day. Inactivity alone leaves lifecycle rules and events empty. Omit `unmaintainedEvidence` when no observation qualifies. An absent signal makes no assertion about maintenance. A consumer that presents an observation MUST carry its kind, confidence and `observedAt` day and MUST NOT describe it as end of life.
+
+Machine-readable output, such as JSON results and MCP tool results, carries the observation objects unchanged under `unmaintainedEvidence`. [ELF-SBOM-07](mapping.md#elf-sbom-07) places the same objects in an SBOM. Ebb's text and Markdown output writes one line per observation, followed by the source URL:
+
+| Kind | Line |
+| --- | --- |
+| `repository-archived` | `Maintenance signal: repository is archived (confirmed confidence, observed <observedAt>) <url>` |
+| `registry-abandoned` | `Maintenance signal: registry marks the package abandoned (confirmed confidence, observed <observedAt>) <url>` |
+| `publication-inactive` | `Maintenance signal: no publication since <lastPublishedAt> (low confidence, observed <observedAt>) <url>` |
 
 [Registry source matrix and initial coverage](/unmaintained-evidence/)
