@@ -2966,13 +2966,14 @@
         "effectiveFrom": "2025-05-07",
         "effectiveTo": "2026-08-12",
         "conditions": [
-          "GKE 1.33 standard support ends 2026-08-12. Dates differ by release channel; supply context.stream (rapid, regular, stable or extended). Auto-upgrade: rapid 2025-06-10, regular 2025-09-09, stable 2025-10-14, extended 2026-12-11 (estimated)."
+          "GKE 1.33 standard support ends 2026-08-12. Dates differ by release channel; supply context.stream (rapid, regular, stable or extended). Auto-upgrade: rapid 2025-06-10, regular 2025-09-09, stable 2025-10-14, extended 2027-01-08 (estimated).",
+          "Revised 2026-12-25. Previously: GKE 1.33 standard support ends 2026-08-12. Dates differ by release channel; supply context.stream (rapid, regular, stable or extended). Auto-upgrade: rapid 2025-06-10, regular 2025-09-09, stable 2025-10-14, extended 2026-12-11 (estimated)."
         ],
         "sources": [
           {
             "title": "Google Kubernetes Engine calendar, 1.33",
             "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
-            "accessedAt": "2026-12-05"
+            "accessedAt": "2026-12-25"
           }
         ]
       },
@@ -3054,13 +3055,14 @@
         "effectiveFrom": "2025-06-04",
         "effectiveTo": "2027-06-12",
         "conditions": [
-          "GKE 1.33 on the extended channel: available 2025-06-04, auto-upgrade 2026-12-11 (estimated), extended support ends 2027-06-12. Channel dates do not say when a particular cluster upgrades."
+          "GKE 1.33 on the extended channel: available 2025-06-04, auto-upgrade 2027-01-08 (estimated), extended support ends 2027-06-12. Channel dates do not say when a particular cluster upgrades.",
+          "Revised 2026-12-25. Previously: GKE 1.33 on the extended channel: available 2025-06-04, auto-upgrade 2026-12-11 (estimated), extended support ends 2027-06-12. Channel dates do not say when a particular cluster upgrades."
         ],
         "sources": [
           {
             "title": "Google Kubernetes Engine calendar, 1.33",
             "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
-            "accessedAt": "2026-12-05"
+            "accessedAt": "2026-12-25"
           }
         ]
       },
@@ -3287,13 +3289,14 @@
         "effectiveFrom": "2026-04-28",
         "effectiveTo": "2027-08-09",
         "conditions": [
-          "GKE 1.36 standard support ends 2027-08-09. Dates differ by release channel; supply context.stream (rapid, regular, stable or extended). Auto-upgrade: rapid 2026-06-19, regular 2026-12-09 (estimated), stable 2027-02 (estimated), extended 2027-Q4 (estimated)."
+          "GKE 1.36 standard support ends 2027-08-09. Dates differ by release channel; supply context.stream (rapid, regular, stable or extended). Auto-upgrade: rapid 2026-06-19, regular 2026-12-08, stable 2027-02 (estimated), extended 2027-Q4 (estimated).",
+          "Revised 2026-12-25. Previously: GKE 1.36 standard support ends 2027-08-09. Dates differ by release channel; supply context.stream (rapid, regular, stable or extended). Auto-upgrade: rapid 2026-06-19, regular 2026-12-09 (estimated), stable 2027-02 (estimated), extended 2027-Q4 (estimated)."
         ],
         "sources": [
           {
             "title": "Google Kubernetes Engine calendar, 1.36",
             "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
-            "accessedAt": "2026-12-05"
+            "accessedAt": "2026-12-25"
           }
         ]
       },
@@ -3331,13 +3334,14 @@
         "effectiveFrom": "2026-06-09",
         "effectiveTo": "2027-08-09",
         "conditions": [
-          "GKE 1.36 on the regular channel: available 2026-06-09, auto-upgrade 2026-12-09 (estimated), standard support ends 2027-08-09. Channel dates do not say when a particular cluster upgrades."
+          "GKE 1.36 on the regular channel: available 2026-06-09, auto-upgrade 2026-12-08, standard support ends 2027-08-09. Channel dates do not say when a particular cluster upgrades.",
+          "Revised 2026-12-25. Previously: GKE 1.36 on the regular channel: available 2026-06-09, auto-upgrade 2026-12-09 (estimated), standard support ends 2027-08-09. Channel dates do not say when a particular cluster upgrades."
         ],
         "sources": [
           {
             "title": "Google Kubernetes Engine calendar, 1.36",
             "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
-            "accessedAt": "2026-12-05"
+            "accessedAt": "2026-12-25"
           }
         ]
       },
@@ -3394,13 +3398,14 @@
         "effectiveFrom": "2026-09-02",
         "effectiveTo": "2027-12-22",
         "conditions": [
-          "GKE 1.37 standard support ends 2027-12-22. Dates differ by release channel; supply context.stream (rapid, regular, stable or extended). Auto-upgrade: rapid 2026-12-09 (estimated), regular 2027-01 (estimated), stable 2027-Q1 (estimated), extended 2028-Q2 (estimated)."
+          "GKE 1.37 standard support ends 2027-12-22. Dates differ by release channel; supply context.stream (rapid, regular, stable or extended). Auto-upgrade: rapid 2027-01-06 (estimated), regular 2027-02 (estimated), stable 2027-Q2 (estimated), extended 2028-Q2 (estimated).",
+          "Revised 2026-12-25. Previously: GKE 1.37 standard support ends 2027-12-22. Dates differ by release channel; supply context.stream (rapid, regular, stable or extended). Auto-upgrade: rapid 2026-12-09 (estimated), regular 2027-01 (estimated), stable 2027-Q1 (estimated), extended 2028-Q2 (estimated)."
         ],
         "sources": [
           {
             "title": "Google Kubernetes Engine calendar, 1.37",
             "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
-            "accessedAt": "2026-12-05"
+            "accessedAt": "2026-12-25"
           }
         ]
       },
@@ -3416,13 +3421,14 @@
         "effectiveFrom": "2026-09-02",
         "effectiveTo": "2027-12-22",
         "conditions": [
-          "GKE 1.37 on the rapid channel: available 2026-09-02, auto-upgrade 2026-12-09 (estimated), standard support ends 2027-12-22. Channel dates do not say when a particular cluster upgrades."
+          "GKE 1.37 on the rapid channel: available 2026-09-02, auto-upgrade 2027-01-06 (estimated), standard support ends 2027-12-22. Channel dates do not say when a particular cluster upgrades.",
+          "Revised 2026-12-25. Previously: GKE 1.37 on the rapid channel: available 2026-09-02, auto-upgrade 2026-12-09 (estimated), standard support ends 2027-12-22. Channel dates do not say when a particular cluster upgrades."
         ],
         "sources": [
           {
             "title": "Google Kubernetes Engine calendar, 1.37",
             "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
-            "accessedAt": "2026-12-05"
+            "accessedAt": "2026-12-25"
           }
         ]
       },
@@ -3438,13 +3444,14 @@
         "effectiveFrom": "2026-10-22",
         "effectiveTo": "2027-12-22",
         "conditions": [
-          "GKE 1.37 on the regular channel: available 2026-10-22, auto-upgrade 2027-01 (estimated), standard support ends 2027-12-22. Channel dates do not say when a particular cluster upgrades."
+          "GKE 1.37 on the regular channel: available 2026-10-22, auto-upgrade 2027-02 (estimated), standard support ends 2027-12-22. Channel dates do not say when a particular cluster upgrades.",
+          "Revised 2026-12-25. Previously: GKE 1.37 on the regular channel: available 2026-10-22, auto-upgrade 2027-01 (estimated), standard support ends 2027-12-22. Channel dates do not say when a particular cluster upgrades."
         ],
         "sources": [
           {
             "title": "Google Kubernetes Engine calendar, 1.37",
             "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
-            "accessedAt": "2026-12-05"
+            "accessedAt": "2026-12-25"
           }
         ]
       },
@@ -3459,13 +3466,14 @@
         },
         "effectiveTo": "2027-12-22",
         "conditions": [
-          "GKE 1.37 on the stable channel: available 2027-01 (estimated), auto-upgrade 2027-Q1 (estimated), standard support ends 2027-12-22. Channel dates do not say when a particular cluster upgrades."
+          "GKE 1.37 on the stable channel: available 2027-01 (estimated), auto-upgrade 2027-Q2 (estimated), standard support ends 2027-12-22. Channel dates do not say when a particular cluster upgrades.",
+          "Revised 2026-12-25. Previously: GKE 1.37 on the stable channel: available 2027-01 (estimated), auto-upgrade 2027-Q1 (estimated), standard support ends 2027-12-22. Channel dates do not say when a particular cluster upgrades."
         ],
         "sources": [
           {
             "title": "Google Kubernetes Engine calendar, 1.37",
             "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
-            "accessedAt": "2026-12-05"
+            "accessedAt": "2026-12-25"
           }
         ]
       },

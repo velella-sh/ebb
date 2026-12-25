@@ -1,11 +1,11 @@
 {
   "schemaVersion": "ebb.metrics.v1",
-  "measuredAt": "2026-12-22",
+  "measuredAt": "2026-12-25",
   "commit": null,
-  "date": "2026-12-22",
+  "date": "2026-12-25",
   "selection": {
     "path": "tools/importers/selection/managed-kubernetes-depth.json",
-    "digest": "0b72141bbcd11c7efe46e705e4b86c39b50bb291faebc09c393d45fad11c051a"
+    "digest": "46277c77d60734db85dfc7e12ea1d7580e7c6d80a2c0836288540fdd78467f4a"
   },
   "coverage": {
     "numerator": 58,
@@ -254,21 +254,37 @@
     {
       "key": "pkg:generic/azure-aks@1.38#standard",
       "reason": "No final end date: \"TBD\"."
+    },
+    {
+      "key": "pkg:generic/google-gke@1.38#rapid",
+      "reason": "Outside the frozen cohort; counted only as inventory."
+    },
+    {
+      "key": "pkg:generic/google-gke@1.38#regular",
+      "reason": "Outside the frozen cohort; counted only as inventory."
+    },
+    {
+      "key": "pkg:generic/google-gke@1.38#stable",
+      "reason": "Outside the frozen cohort; counted only as inventory."
+    },
+    {
+      "key": "pkg:generic/google-gke@1.38#extended",
+      "reason": "Outside the frozen cohort; counted only as inventory."
     }
   ],
   "freshness": {
     "accessedAt": [
       {
         "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
-        "accessedAt": "2026-12-22"
+        "accessedAt": "2026-12-25"
       },
       {
         "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
-        "accessedAt": "2026-12-05"
+        "accessedAt": "2026-12-25"
       },
       {
         "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
-        "accessedAt": "2026-12-22"
+        "accessedAt": "2026-12-25"
       }
     ],
     "maxAgeDays": 90
