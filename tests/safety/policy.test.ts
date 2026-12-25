@@ -239,3 +239,17 @@ test("a successful observation held for confirmation does not pause or re-enable
   assert.equal(nextSwitch(paused, day, true).status, "on");
   assert.equal(nextSwitch(prior, day, undefined, "rollback").status, "off");
 });
+
+test("the canary accepts a hand-written rule only for a confirmed, passed date that the case records", () => {
+  const { rules } = JSON.parse(readFileSync("registry/dotnet.json", "utf8")) as { rules: RegistryV2Rule[] };
+  const rule = rules.find(({ id }) => id === "dotnet.package.microsoft-entityframeworkcore.end-of-support-7.0")!;
+  const item = { purl: rule.purl, version: "7.0.20", rules: [] as string[] };
+  const recorded = [{ ...item, rules: [rule.id] }];
+  const passed = (added: RegistryV2Rule, date: string, cases = recorded) =>
+    compareCanary([], [added], [item], [], date, new Set(), cases).passed;
+  assert.equal(passed(rule, rule.deadline!), true);
+  assert.equal(passed(rule, "2000-01-01"), false);
+  assert.equal(passed({ ...rule, confidence: "likely" }, rule.deadline!), false);
+  assert.equal(passed({ ...rule, provenance: { ...rule.provenance, checks: [] } }, rule.deadline!), false);
+  assert.equal(passed(rule, rule.deadline!, []), false);
+});

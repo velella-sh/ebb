@@ -104,6 +104,13 @@ export function compareCanary(
               rule.deadline <= date &&
               !!rule.provenance.importer &&
               (vendorFeeds.has(rule.provenance.importer) || rule.provenance.importer === "dev-tools")) ||
+            // The same for a hand-written rule, only when the vendor's page confirmed the passed date.
+            ((rule.event === "end-of-life" || rule.event === "end-of-support") &&
+              !!rule.deadline &&
+              rule.deadline <= date &&
+              rule.provenance.method === "manual" &&
+              !rule.provenance.importer &&
+              rule.confidence === "confirmed") ||
             (rule.event === "deprecated" &&
               rule.provenance.importer === "managed-google-database" &&
               !!rule.deadline &&

@@ -487,3 +487,54 @@ test("a vendor month supports only its last day, and a Python successor must be 
   assert.equal(date("2028-10-30", "2028-10"), false);
   assert.equal(date("2028-10-31"), false);
 });
+
+test("an EF Core line has ended only when its table row says Expired on the rule's day", () => {
+  const url = "https://learn.microsoft.com/en-us/ef/core/what-is-new/";
+  const page = captures(
+    capture(
+      url,
+      table(
+        ["Release", "Supported until"],
+        [
+          ["EF Core 7.0", "Expired May 14, 2024"],
+          ["EF Core 1.0", "Expired June 27 2019"],
+          ["EF Core 10.0", "November 10, 2028"],
+        ],
+      ),
+    ),
+  );
+  const line = (major: number, deadline: string) =>
+    rule(
+      "pkg:nuget/Microsoft.EntityFrameworkCore",
+      `vers:nuget/>=${major}.0.0|<${major}.1.0-0`,
+      "end-of-support",
+      [url],
+      {
+        deadline,
+      },
+    );
+  assert.equal(vendorClaim(line(7, "2024-05-14"), {}, page).date, true);
+  assert.equal(vendorClaim(line(1, "2019-06-27"), {}, page).date, true);
+  assert.equal(vendorClaim(line(7, "2024-05-15"), {}, page).date, false);
+  assert.ok(vendorClaim(line(10, "2028-11-10"), {}, page).reason);
+  assert.ok(vendorClaim(line(6, "2024-05-14"), {}, page).reason);
+});
+
+test("a Spring Framework line takes its open-source support end from the generations API", () => {
+  const url = "https://api.spring.io/projects/spring-framework/generations";
+  const api = captures(
+    capture(url, JSON.stringify({ _embedded: { generations: [{ name: "6.1.x", ossSupportEndDate: "2025-06-30" }] } })),
+  );
+  const line = (minor: number, deadline: string) =>
+    rule(
+      "pkg:maven/org.springframework/spring-core",
+      `vers:maven/>=6.${minor}.0|<6.${minor + 1}.0-alpha`,
+      "end-of-support",
+      [url],
+      { deadline },
+    );
+  assert.equal(vendorClaim(line(1, "2025-06-30"), {}, api).date, true);
+  assert.equal(vendorClaim(line(1, "2025-07-31"), {}, api).date, false);
+  assert.ok(vendorClaim(line(3, "2025-06-30"), {}, api).reason);
+  assert.ok(vendorClaim(line(1, "2025-06-30"), {}, captures(capture(url, "<html>"))).reason);
+});

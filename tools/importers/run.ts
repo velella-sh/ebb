@@ -242,7 +242,11 @@ export async function execute(
           await recorder.context.fetchText(url, fetchOptions);
       }
     }
-    await writeRecording(options.evidenceOut, recorder.recording(importer.id), importer.id === "dotnet-2");
+    await writeRecording(
+      options.evidenceOut,
+      recorder.recording(importer.id),
+      importer.id === "dotnet-2" || importer.id === "nuget-version-history",
+    );
     return result;
   }
   if (options.record || options.evidenceOut) {
@@ -569,7 +573,7 @@ export async function main(argv: string[]): Promise<number> {
           cap: requestCap,
         },
       }),
-      ...(flags.has("--full-packagist") || flags.has("--go-closure") || cursorPath || rustsecDb
+      ...(flags.has("--full-packagist") || flags.has("--go-closure") || cursorPath || versionHistoryPath || rustsecDb
         ? { deferredEvidence: true }
         : {}),
       ...(requestSpacingMs === undefined ? {} : { requestSpacingMs }),

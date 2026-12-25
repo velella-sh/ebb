@@ -6,6 +6,7 @@ import { extractPurlAndVersion } from "../input.js";
 import { shouldFail } from "../severity.js";
 import { filterResultByMinConfidence } from "../confidence.js";
 import type { CommandContext } from "../context.js";
+import { maintenanceLines } from "../format/maintenance.js";
 
 export async function runCheck({
   first,
@@ -56,6 +57,9 @@ export async function runCheck({
       if (format === "json") io.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
       else if (format === "markdown") io.stdout.write(`\`${purl}\` — ${result.status}\n`);
       else io.stdout.write(`${purl}: ${result.status}\n`);
+      if (format !== "json") {
+        for (const line of maintenanceLines(result.unmaintainedEvidence)) io.stdout.write(`- ${line}\n`);
+      }
       return result.matches.length && shouldFail(result.status, failOn) ? 1 : 0;
     }
     return inputError("invalid-version", `Version is required for "${purlArg}".`);

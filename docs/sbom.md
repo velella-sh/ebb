@@ -9,7 +9,7 @@ Ebb matches an SBOM component's Package URL or reviewed CPE and released version
 active lifecycle dataset. It keeps the original document's components,
 relationships, fields and order. Each matching rule contributes a reference
 to its Ebb evidence record. Unidentified components are listed in the
-summary, and an identified component with no matching rule stays unchanged.
+summary, and an identified component with no matching rule or [maintenance signal](#maintenance-signals) stays unchanged.
 
 Use the CLI from a release that includes enrichment.
 
@@ -71,6 +71,10 @@ console.log(summary);
 ```
 
 The CLI and calls without this option use Ebb's active dataset.
+
+## Maintenance signals
+
+A component with [maintenance evidence](unmaintained-evidence.md) also carries each observation: an `ebb:lifecycle:unmaintained` property in CycloneDX, or an annotation in SPDX. A component needs no matching rule for this. Observations never write a lifecycle date or support level. [ELF-SBOM-07](spec/mapping.md#elf-sbom-07) defines the fields.
 
 ## Lifecycle predictions
 
