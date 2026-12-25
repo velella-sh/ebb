@@ -725,6 +725,8 @@ export async function curlFetch(url: string, timeoutMs: number, maxTextLength: n
     [
       "--silent",
       "--location",
+      // The Internet Archive replays gzip captures compressed even when the request does not ask for it.
+      "--compressed",
       "--max-time",
       String(Math.max(1, Math.ceil(timeoutMs / 1000))),
       "--user-agent",
