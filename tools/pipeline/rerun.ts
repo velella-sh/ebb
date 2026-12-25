@@ -82,16 +82,18 @@ export function ghRerunClient(repository: string): RerunClient {
   const gh = async (args: string[]) => (await promisify(execFile)("gh", args, { maxBuffer: 16 * 1024 * 1024 })).stdout;
   return {
     async failedJobs(runId) {
-      const jobs = (
-        JSON.parse(await gh(["api", `repos/${repository}/actions/runs/${runId}/jobs?per_page=100`])) as {
-          jobs: {
-            id: number;
-            name: string;
-            conclusion: string | null;
-            steps: { name: string; conclusion: string | null }[];
-          }[];
-        }
-      ).jobs.filter((job) => job.conclusion === "failure");
+      // One weekly run has more than 100 jobs.
+      const pages = JSON.parse(
+        await gh(["api", "--paginate", "--slurp", `repos/${repository}/actions/runs/${runId}/jobs?per_page=100`]),
+      ) as {
+        jobs: {
+          id: number;
+          name: string;
+          conclusion: string | null;
+          steps: { name: string; conclusion: string | null }[];
+        }[];
+      }[];
+      const jobs = pages.flatMap((page) => page.jobs).filter((job) => job.conclusion === "failure");
       return Promise.all(
         jobs.map(async (job) => {
           // Annotations carry the failing step's error line; job logs are never read or stored.

@@ -1,0 +1,632 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-25",
+  "commit": null,
+  "workflow": "importers.yml",
+  "method": "Job start and end times and failed job logs of the last six completed runs. A source is its draft job plus its propose job.",
+  "baselineMedianSeconds": 15601,
+  "projectedMedianSeconds": 11598,
+  "projectionMethod": "Not yet measured. Replays each run with dotnet-2, php-2, pypi-inactive, pypi-status drafted and proposed as a second wave, ignoring runner queue time.",
+  "runs": [
+    {
+      "run": 96,
+      "runId": 51585910205,
+      "head": "d209d2b40",
+      "wallSeconds": 15137,
+      "projectedSeconds": 11745
+    },
+    {
+      "run": 95,
+      "runId": 51331474529,
+      "head": "0d69da277",
+      "wallSeconds": 16066,
+      "projectedSeconds": 12153
+    },
+    {
+      "run": 94,
+      "runId": 51060947161,
+      "head": "a6882bdef",
+      "wallSeconds": 14682,
+      "projectedSeconds": 11368
+    },
+    {
+      "run": 93,
+      "runId": 50615919584,
+      "head": "d0e493ac6",
+      "wallSeconds": 18519,
+      "projectedSeconds": 15782
+    },
+    {
+      "run": 92,
+      "runId": 50478086182,
+      "head": "a503cd75c",
+      "wallSeconds": 16486,
+      "projectedSeconds": 11452
+    },
+    {
+      "run": 91,
+      "runId": 50284747432,
+      "head": "d83a08f44",
+      "wallSeconds": 11405,
+      "projectedSeconds": 11355
+    }
+  ],
+  "sources": [
+    {
+      "source": "php-2",
+      "runs": 6,
+      "medianSeconds": 11286,
+      "maxSeconds": 11423
+    },
+    {
+      "source": "pypi-status",
+      "runs": 6,
+      "medianSeconds": 8041,
+      "maxSeconds": 8050
+    },
+    {
+      "source": "dotnet-2",
+      "runs": 6,
+      "medianSeconds": 4884,
+      "maxSeconds": 15652
+    },
+    {
+      "source": "pypi-inactive",
+      "runs": 6,
+      "medianSeconds": 4077,
+      "maxSeconds": 4107
+    },
+    {
+      "source": "nuget-version-history",
+      "runs": 2,
+      "medianSeconds": 1392,
+      "maxSeconds": 2610
+    },
+    {
+      "source": "go-2",
+      "runs": 6,
+      "medianSeconds": 1181,
+      "maxSeconds": 1370
+    },
+    {
+      "source": "rust-2",
+      "runs": 6,
+      "medianSeconds": 235,
+      "maxSeconds": 411
+    },
+    {
+      "source": "ranked-npm",
+      "runs": 6,
+      "medianSeconds": 217,
+      "maxSeconds": 4852
+    },
+    {
+      "source": "pypi-yanked",
+      "runs": 2,
+      "medianSeconds": 214,
+      "maxSeconds": 240
+    },
+    {
+      "source": "github-actions-runtime",
+      "runs": 6,
+      "medianSeconds": 211,
+      "maxSeconds": 296
+    },
+    {
+      "source": "actions-archived",
+      "runs": 6,
+      "medianSeconds": 172,
+      "maxSeconds": 343
+    },
+    {
+      "source": "distro-ubuntu",
+      "runs": 6,
+      "medianSeconds": 162,
+      "maxSeconds": 224
+    },
+    {
+      "source": "distro-alpine",
+      "runs": 6,
+      "medianSeconds": 131,
+      "maxSeconds": 146
+    },
+    {
+      "source": "managed-heroku-database",
+      "runs": 4,
+      "medianSeconds": 130,
+      "maxSeconds": 157
+    },
+    {
+      "source": "managed-aws-database",
+      "runs": 6,
+      "medianSeconds": 126,
+      "maxSeconds": 153
+    },
+    {
+      "source": "java-2",
+      "runs": 6,
+      "medianSeconds": 122,
+      "maxSeconds": 213
+    },
+    {
+      "source": "debian-support-depth",
+      "runs": 2,
+      "medianSeconds": 110,
+      "maxSeconds": 113
+    },
+    {
+      "source": "helm-deprecated",
+      "runs": 6,
+      "medianSeconds": 107,
+      "maxSeconds": 114
+    },
+    {
+      "source": "managed-google-database",
+      "runs": 6,
+      "medianSeconds": 100,
+      "maxSeconds": 169
+    },
+    {
+      "source": "npm-version-depth",
+      "runs": 3,
+      "medianSeconds": 94,
+      "maxSeconds": 97
+    },
+    {
+      "source": "npm-deprecated",
+      "runs": 6,
+      "medianSeconds": 91,
+      "maxSeconds": 187
+    },
+    {
+      "source": "database-2",
+      "runs": 6,
+      "medianSeconds": 90,
+      "maxSeconds": 93
+    },
+    {
+      "source": "shell-1",
+      "runs": 6,
+      "medianSeconds": 90,
+      "maxSeconds": 98
+    },
+    {
+      "source": "vendor-sles",
+      "runs": 6,
+      "medianSeconds": 90,
+      "maxSeconds": 146
+    },
+    {
+      "source": "python-release-cycle",
+      "runs": 6,
+      "medianSeconds": 88,
+      "maxSeconds": 94
+    },
+    {
+      "source": "distro-debian",
+      "runs": 6,
+      "medianSeconds": 87,
+      "maxSeconds": 103
+    },
+    {
+      "source": "runner-images",
+      "runs": 6,
+      "medianSeconds": 87,
+      "maxSeconds": 106
+    },
+    {
+      "source": "managed-azure-kubernetes",
+      "runs": 6,
+      "medianSeconds": 86,
+      "maxSeconds": 94
+    },
+    {
+      "source": "osv",
+      "runs": 6,
+      "medianSeconds": 86,
+      "maxSeconds": 98
+    },
+    {
+      "source": "php-1",
+      "runs": 6,
+      "medianSeconds": 86,
+      "maxSeconds": 101
+    },
+    {
+      "source": "vendor-rds-postgres",
+      "runs": 6,
+      "medianSeconds": 86,
+      "maxSeconds": 98
+    },
+    {
+      "source": "kubernetes-gates",
+      "runs": 6,
+      "medianSeconds": 85,
+      "maxSeconds": 103
+    },
+    {
+      "source": "cle",
+      "runs": 6,
+      "medianSeconds": 84,
+      "maxSeconds": 99
+    },
+    {
+      "source": "dotnet-1",
+      "runs": 6,
+      "medianSeconds": 84,
+      "maxSeconds": 96
+    },
+    {
+      "source": "nodejs-schedule",
+      "runs": 6,
+      "medianSeconds": 84,
+      "maxSeconds": 86
+    },
+    {
+      "source": "swift-1",
+      "runs": 6,
+      "medianSeconds": 84,
+      "maxSeconds": 96
+    },
+    {
+      "source": "terraform-1",
+      "runs": 6,
+      "medianSeconds": 84,
+      "maxSeconds": 102
+    },
+    {
+      "source": "container-tags",
+      "runs": 6,
+      "medianSeconds": 83,
+      "maxSeconds": 97
+    },
+    {
+      "source": "cpp-1",
+      "runs": 6,
+      "medianSeconds": 83,
+      "maxSeconds": 98
+    },
+    {
+      "source": "managed-aws-kubernetes",
+      "runs": 6,
+      "medianSeconds": 83,
+      "maxSeconds": 97
+    },
+    {
+      "source": "serverless-2",
+      "runs": 6,
+      "medianSeconds": 83,
+      "maxSeconds": 95
+    },
+    {
+      "source": "vendor-rhel",
+      "runs": 6,
+      "medianSeconds": 83,
+      "maxSeconds": 89
+    },
+    {
+      "source": "go-1",
+      "runs": 6,
+      "medianSeconds": 82,
+      "maxSeconds": 101
+    },
+    {
+      "source": "kubernetes-1",
+      "runs": 6,
+      "medianSeconds": 82,
+      "maxSeconds": 89
+    },
+    {
+      "source": "container-official-images",
+      "runs": 6,
+      "medianSeconds": 81,
+      "maxSeconds": 99
+    },
+    {
+      "source": "database-1",
+      "runs": 6,
+      "medianSeconds": 81,
+      "maxSeconds": 99
+    },
+    {
+      "source": "managed-google-kubernetes",
+      "runs": 6,
+      "medianSeconds": 81,
+      "maxSeconds": 103
+    },
+    {
+      "source": "endoflife-date",
+      "runs": 6,
+      "medianSeconds": 80,
+      "maxSeconds": 109
+    },
+    {
+      "source": "java-1",
+      "runs": 6,
+      "medianSeconds": 80,
+      "maxSeconds": 85
+    },
+    {
+      "source": "ruby-1",
+      "runs": 6,
+      "medianSeconds": 80,
+      "maxSeconds": 101
+    },
+    {
+      "source": "rust-1",
+      "runs": 6,
+      "medianSeconds": 80,
+      "maxSeconds": 90
+    },
+    {
+      "source": "dart-1",
+      "runs": 6,
+      "medianSeconds": 79,
+      "maxSeconds": 94
+    },
+    {
+      "source": "managed-azure-database",
+      "runs": 6,
+      "medianSeconds": 77,
+      "maxSeconds": 95
+    },
+    {
+      "source": "rustsec",
+      "runs": 6,
+      "medianSeconds": 77,
+      "maxSeconds": 96
+    },
+    {
+      "source": "serverless-1",
+      "runs": 6,
+      "medianSeconds": 76,
+      "maxSeconds": 92
+    },
+    {
+      "source": "ci-images-1",
+      "runs": 6,
+      "medianSeconds": 75,
+      "maxSeconds": 91
+    },
+    {
+      "source": "npm-deprecated-versions",
+      "runs": 6,
+      "medianSeconds": 47,
+      "maxSeconds": 113
+    }
+  ],
+  "failures": [
+    {
+      "run": 96,
+      "source": "image-variants",
+      "job": "draft official image variants",
+      "step": "Compare pinned library file hashes",
+      "cause": "source-forbidden",
+      "detail": "GitHub API answered HTTP 403"
+    },
+    {
+      "run": 96,
+      "source": "managed-google-database",
+      "job": "draft (managed-google-database)",
+      "step": "Draft rules from the source",
+      "cause": "source-structure",
+      "detail": "Cloud SQL for PostgreSQL: expected calendar table or product rows missing"
+    },
+    {
+      "run": 96,
+      "source": "nuget-version-history",
+      "job": "draft (nuget-version-history)",
+      "step": "Draft rules from the source",
+      "cause": "out-of-memory",
+      "detail": "JavaScript heap out of memory"
+    },
+    {
+      "run": 96,
+      "source": "distro-alpine",
+      "job": "propose (distro-alpine) / propose",
+      "step": "Run ./.github/actions/importer-safety",
+      "cause": "canary-test",
+      "detail": "conformance test \"static API generation ... size budgets\" failed"
+    },
+    {
+      "run": 96,
+      "source": "distro-ubuntu",
+      "job": "propose (distro-ubuntu) / propose",
+      "step": "Reconcile the verified registry pull request",
+      "cause": "registry-gates",
+      "detail": "registry gates rejected the candidate (accuracy and canary passed); per-gate detail is only in the step summary"
+    },
+    {
+      "run": 95,
+      "source": "actions-archived",
+      "job": "draft (actions-archived)",
+      "step": "Draft rules from the source",
+      "cause": "unexpected-metadata",
+      "detail": "unexpected repository metadata for gensecaihq/shai-hulud-2.0-detector."
+    },
+    {
+      "run": 95,
+      "source": "nuget-version-history",
+      "job": "draft (nuget-version-history)",
+      "step": "Draft rules from the source",
+      "cause": "out-of-memory",
+      "detail": "JavaScript heap out of memory"
+    },
+    {
+      "run": 95,
+      "source": "rust-2",
+      "job": "draft (rust-2)",
+      "step": "Draft rules from the source",
+      "cause": "invalid-draft",
+      "detail": "rust.crate.pest-derive.yanked has a non-canonical VERS"
+    },
+    {
+      "run": 95,
+      "source": "managed-google-database",
+      "job": "propose (managed-google-database) / propose",
+      "step": "Reconcile the verified registry pull request",
+      "cause": "empty-commit",
+      "detail": "git commit found nothing to publish; main already held the rules"
+    },
+    {
+      "run": 95,
+      "source": "managed-heroku-database",
+      "job": "propose (managed-heroku-database) / propose",
+      "step": "Reconcile the verified registry pull request",
+      "cause": "empty-commit",
+      "detail": "git commit found nothing to publish; main already held the rules"
+    },
+    {
+      "run": 95,
+      "source": "distro-alpine",
+      "job": "propose (distro-alpine) / propose",
+      "step": "Run ./.github/actions/importer-safety",
+      "cause": "canary-test",
+      "detail": "conformance test \"static API generation ... size budgets\" failed"
+    },
+    {
+      "run": 95,
+      "source": "distro-ubuntu",
+      "job": "propose (distro-ubuntu) / propose",
+      "step": "Reconcile the verified registry pull request",
+      "cause": "registry-gates",
+      "detail": "registry gates rejected the candidate (accuracy and canary passed); per-gate detail is only in the step summary"
+    },
+    {
+      "run": 94,
+      "source": "rust-2",
+      "job": "draft (rust-2)",
+      "step": "Draft rules from the source",
+      "cause": "invalid-draft",
+      "detail": "rust.crate.pest-derive.yanked has a non-canonical VERS"
+    },
+    {
+      "run": 94,
+      "source": "java-2",
+      "job": "draft (java-2)",
+      "step": "Draft rules from the source",
+      "cause": "source-rate-limit",
+      "detail": "Maven Central answered HTTP 429"
+    },
+    {
+      "run": 94,
+      "source": "actions-archived",
+      "job": "draft (actions-archived)",
+      "step": "Draft rules from the source",
+      "cause": "unexpected-metadata",
+      "detail": "unexpected repository metadata for gensecaihq/shai-hulud-2.0-detector."
+    },
+    {
+      "run": 94,
+      "source": "managed-heroku-database",
+      "job": "propose (managed-heroku-database) / propose",
+      "step": "Reconcile the verified registry pull request",
+      "cause": "empty-commit",
+      "detail": "git commit found nothing to publish; main already held the rules"
+    },
+    {
+      "run": 93,
+      "source": "ranked-npm",
+      "job": "ranked-npm / review",
+      "step": "Scan the ranking and its runtime dependencies",
+      "cause": "request-cap",
+      "detail": "npm scan paused at the request cap (15000)"
+    },
+    {
+      "run": 93,
+      "source": "actions-archived",
+      "job": "draft (actions-archived)",
+      "step": "Draft rules from the source",
+      "cause": "unexpected-metadata",
+      "detail": "unexpected repository metadata for gensecaihq/shai-hulud-2.0-detector."
+    },
+    {
+      "run": 93,
+      "source": "rust-2",
+      "job": "draft (rust-2)",
+      "step": "Draft rules from the source",
+      "cause": "invalid-draft",
+      "detail": "rust.crate.pest-derive.yanked has a non-canonical VERS"
+    },
+    {
+      "run": 93,
+      "source": "managed-heroku-database",
+      "job": "propose (managed-heroku-database) / propose",
+      "step": "Reconcile the verified registry pull request",
+      "cause": "empty-commit",
+      "detail": "git commit found nothing to publish; main already held the rules"
+    },
+    {
+      "run": 93,
+      "source": "distro-alpine",
+      "job": "propose (distro-alpine) / propose",
+      "step": "Run ./.github/actions/importer-safety",
+      "cause": "canary-test",
+      "detail": "conformance test \"static API generation ... size budgets\" failed"
+    },
+    {
+      "run": 93,
+      "source": "distro-ubuntu",
+      "job": "propose (distro-ubuntu) / propose",
+      "step": "Reconcile the verified registry pull request",
+      "cause": "registry-gates",
+      "detail": "registry gates rejected the candidate (accuracy and canary passed); per-gate detail is only in the step summary"
+    },
+    {
+      "run": 92,
+      "source": "cpp-1",
+      "job": "draft (cpp-1)",
+      "step": "Draft rules from the source",
+      "cause": "network",
+      "detail": "cmake.org: fetch failed"
+    },
+    {
+      "run": 92,
+      "source": "actions-archived",
+      "job": "draft (actions-archived)",
+      "step": "Draft rules from the source",
+      "cause": "unexpected-metadata",
+      "detail": "unexpected repository metadata for gensecaihq/shai-hulud-2.0-detector."
+    },
+    {
+      "run": 92,
+      "source": "distro-ubuntu",
+      "job": "propose (distro-ubuntu) / propose",
+      "step": "Reconcile the verified registry pull request",
+      "cause": "registry-gates",
+      "detail": "registry gates rejected the candidate (accuracy and canary passed); per-gate detail is only in the step summary"
+    },
+    {
+      "run": 91,
+      "source": "managed-google-database",
+      "job": "draft (managed-google-database)",
+      "step": "Draft rules from the source",
+      "cause": "source-structure",
+      "detail": "Cloud SQL for PostgreSQL: expected calendar table or product rows missing"
+    },
+    {
+      "run": 91,
+      "source": "vendor-sles",
+      "job": "propose (vendor-sles) / propose",
+      "step": "Reconcile the verified registry pull request",
+      "cause": "registry-gates",
+      "detail": "registry gates rejected the candidate (accuracy and canary passed); per-gate detail is only in the step summary"
+    },
+    {
+      "run": 91,
+      "source": "distro-ubuntu",
+      "job": "propose (distro-ubuntu) / propose",
+      "step": "Reconcile the verified registry pull request",
+      "cause": "registry-gates",
+      "detail": "registry gates rejected the candidate (accuracy and canary passed); per-gate detail is only in the step summary"
+    },
+    {
+      "run": 91,
+      "source": "distro-alpine",
+      "job": "propose (distro-alpine) / propose",
+      "step": "Run ./.github/actions/importer-safety",
+      "cause": "canary-test",
+      "detail": "conformance test \"static API generation ... size budgets\" failed"
+    }
+  ]
+}

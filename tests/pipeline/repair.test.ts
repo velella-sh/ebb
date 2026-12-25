@@ -54,3 +54,22 @@ test("a failure in a gate job is left alone and later attempts stop", async () =
   assert.equal(importerOf(job("x")), "go-2");
   assert.equal(importerOf({ name: "test", step: "", message: "" }), undefined);
 });
+
+test("one importer's failure leaves every other importer's outcome intact", async () => {
+  const other = (name: string, message: string): FailedJob => ({ ...job(message), name: `draft (${name})` });
+  const h = harness([
+    other("rust-2", "TypeError: something new"),
+    other("cpp-1", "GET https://cmake.org failed: fetch failed"),
+    other("php-1", "checkpoint key does not match"),
+  ]);
+  h.executors.switchOff = async () => {
+    throw new Error("pull request already exists");
+  };
+  const result = await repair(h.client, h.executors, run);
+  assert.deepEqual(h.calls, ["cache php-1", "rerun 9"]);
+  assert.deepEqual(result.errors, ["rust-2: pull request already exists"]);
+  assert.deepEqual(
+    result.records.map(({ importer }) => importer),
+    ["php-1"],
+  );
+});
