@@ -72,6 +72,7 @@ export function buildCohortFromRules(rules: readonly RegistryV2Rule[]): {
 export function runCohort(
   entries: readonly UnknownLineEntry[],
   checkVersion: (purl: string, version: string, asOf: string) => { status: string },
+  skipped = 0,
 ): UnknownLineResult {
   const statuses: Record<string, number> = {};
   for (const { purl, version } of entries) {
@@ -81,7 +82,7 @@ export function runCohort(
   return {
     asOf: UNKNOWN_LINE_AS_OF,
     cohort: entries.length,
-    skipped: 0,
+    skipped,
     statuses,
     ok: statuses.ok ?? 0,
   };
@@ -89,7 +90,7 @@ export function runCohort(
 
 export function runUnknownLineCohort(): UnknownLineResult {
   const { entries, skipped } = buildCohort(rulesIndex());
-  return { ...runCohort(entries, check), skipped: skipped.length };
+  return runCohort(entries, check, skipped.length);
 }
 
 export function readBaseline(): {
