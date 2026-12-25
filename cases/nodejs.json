@@ -282,5 +282,49 @@
       ],
       "scope": "source"
     }
+  ],
+  "symbols": [
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "20.12.0",
+      "symbol": "fs.Stats",
+      "rules": []
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "20.13.0",
+      "symbol": "fs.Stats",
+      "rules": ["nodejs.symbol.fs.stats"]
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "21.0.0",
+      "symbol": "fs.Stats",
+      "rules": []
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "22.0.0",
+      "symbol": "fs.Stats",
+      "rules": ["nodejs.symbol.fs.stats"]
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "22.16.0",
+      "symbol": "repl.builtinModules",
+      "rules": ["nodejs.symbol.repl.builtinmodules"]
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "23.0.0",
+      "symbol": "repl.builtinModules",
+      "rules": []
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "24.0.0",
+      "symbol": "repl.builtinModules",
+      "rules": ["nodejs.symbol.repl.builtinmodules"]
+    }
   ]
 }
