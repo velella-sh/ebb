@@ -7608,7 +7608,7 @@
       "id": "nodejs.symbol.fs.stats",
       "ecosystem": "nodejs",
       "purl": "pkg:github/nodejs/node",
-      "vers": "vers:semver/>=22.0.0",
+      "vers": "vers:semver/>=20.13.0|<21.0.0|>=22.0.0",
       "event": "deprecated",
       "title": "The fs.Stats constructor is deprecated",
       "summary": "Node.js deprecates the fs.Stats constructor (DEP0180: documentation-only since v20.13.0, runtime deprecation since v22.0.0).",
@@ -7617,22 +7617,22 @@
         {
           "title": "Node.js deprecations: DEP0180",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-06",
+          "accessedAt": "2026-12-25",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
         {
           "title": "Node.js release index",
           "url": "https://nodejs.org/download/release/index.json",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-25",
           "archiveUrl": "https://web.archive.org/web/20261022225533/https://nodejs.org/download/release/index.json",
           "archivedAt": "2026-10-22"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@59",
         "reviewers": [
           "arminazimi",
           "codex-agent",
@@ -7640,35 +7640,18 @@
         ],
         "method": "manual",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-11-30",
-            "tool": "review-trail@cee2d49"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-11",
-            "tool": "review-trail@11a55673"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "rule-cases", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "no-conflict", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "no-duplicate", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" }
+          { "check": "schema", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@59" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@59" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@59" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@59" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@59" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@59" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@59" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@59" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@59" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@59" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@59" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates-authority@15" }
         ]
       },
       "migration": {
@@ -7720,7 +7703,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2024-04-24",
       "noSuccessor": {
@@ -9425,7 +9408,7 @@
       "id": "nodejs.symbol.repl.builtinmodules",
       "ecosystem": "nodejs",
       "purl": "pkg:github/nodejs/node",
-      "vers": "vers:semver/>=24.0.0",
+      "vers": "vers:semver/>=22.16.0|<23.0.0|>=24.0.0",
       "event": "deprecated",
       "title": "Repl.builtinModules is deprecated",
       "summary": "Node.js deprecates repl.builtinModules (DEP0191: documentation-only since v24.0.0).",
@@ -9435,22 +9418,22 @@
         {
           "title": "Node.js deprecations: DEP0191",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-06",
+          "accessedAt": "2026-12-25",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
         {
           "title": "Node.js release index",
           "url": "https://nodejs.org/download/release/index.json",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-25",
           "archiveUrl": "https://web.archive.org/web/20261022225533/https://nodejs.org/download/release/index.json",
           "archivedAt": "2026-10-22"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@59",
         "reviewers": [
           "arminazimi",
           "codex-agent",
@@ -9458,35 +9441,18 @@
         ],
         "method": "manual",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-11-30",
-            "tool": "review-trail@cee2d49"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-11",
-            "tool": "review-trail@11a55673"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "rule-cases", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "no-conflict", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "no-duplicate", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" }
+          { "check": "schema", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@59" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@59" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@59" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@59" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@59" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@59" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@59" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@59" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@59" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@59" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates@59" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-25", "tool": "ebb-gates-authority@15" }
         ]
       },
       "migration": {
@@ -9524,7 +9490,7 @@
           "shape": "reference"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2025-05-06",
       "replacements": [

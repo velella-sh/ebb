@@ -68,6 +68,12 @@ A case says what the rule must judge: this purl, at this version, is matched by 
 
 `rules` lists every version rule that must match, and no other may. Package cases exclude symbol rules. An explicit [browser extension symbol PURL](/identifiers/#browser-extensions) identifies the observed API, so its cases use the manifest version.
 
+Other symbol rules are judged by cases under `symbols` in the same file. Each names the `module.symbol` a source file uses:
+
+```json
+{ "purl": "pkg:github/nodejs/node", "version": "21.0.0", "symbol": "fs.Stats", "rules": [] }
+```
+
 ### 4. Run the checks
 
 :::terminal
@@ -407,7 +413,7 @@ This example adds a rule for `fs.exists`, which Node.js documents as deprecated 
 3. **Pick the shape.** `fs.exists(path, callback)` is called, so `shape` is `call`. Use `construct` for `new Buffer(size)`, `reference` when merely passing the function around is the problem, and `option` for a deprecated property of an options object.
 4. **Write one entry per language.** Node.js code is JavaScript or TypeScript, so write two `symbol` entries that differ only in `language`. Add an `import` entry for the module too if you want the regex scanner to point at the file.
 5. **Write the rule.** Copy the complete rule above, then set `purl`, `vers`, `title`, `summary`, `replacement`, `sources`, and `provenance` from the notice. `summary` states what the source says; the advice goes in `replacement`.
-6. **Add cases.** A symbol rule is judged by the call it finds in source code, which is the consumer's job (consumers keep their own fixtures for that). In this repository, make sure the rule's `purl` and `vers` say which runtime versions carry the deprecation, and that `npm run lint:rules` passes.
+6. **Add cases.** A symbol rule is judged by the call it finds in source code, which is the consumer's job (consumers keep their own fixtures for that). In this repository, make sure the rule's `purl` and `vers` say which runtime versions carry the deprecation, add [`symbols` cases](#3-add-cases) on both sides of the range, and check that `npm run lint:rules` passes. A Node.js rule that cites a `DEP` entry and the release index is verified from that entry's History table.
 7. **Open the pull request** with `Closes #<issue>` and link the deprecation notice.
 
 ### Provenance

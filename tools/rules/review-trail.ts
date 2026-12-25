@@ -257,9 +257,9 @@ export async function writeReviewTrails(
   const selectedIds = new Set(selected.map(({ id }) => id));
   const outcomes = new Map<string, Result>();
   if (!refresh) {
-    for (const cases of (await readCases(root)).values())
+    for (const cases of (await readCases(root, true)).values())
       for (const item of cases) {
-        const matched = matchingRules(rules, item.purl, item.version, item.scope);
+        const matched = matchingRules(rules, item.purl, item.version, item.scope, item.symbol);
         const expected = [...item.rules].sort();
         const passed = JSON.stringify(matched) === JSON.stringify(expected);
         for (const id of new Set([...matched, ...expected])) {

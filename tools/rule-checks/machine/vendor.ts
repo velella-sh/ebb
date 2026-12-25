@@ -1,4 +1,5 @@
 import { extensionClaim } from "../../importers/browser-extensions.js";
+import { nodeDeprecationClaim, nodeDeprecationNames } from "./node-deprecation.js";
 import { libraryApiClaim } from "../../importers/library-api-removals.js";
 import { webApiClaim } from "../../importers/web-api-removals.js";
 import { monthEnd } from "../../importers/managed-calendars.js";
@@ -517,6 +518,7 @@ export function documentedVendorSuccessor(
   if (rule.purl === cpython && purl === cpython && range) return supportedPythonLine(rule, range, today, captures);
   if (webApiClaim(rule, captures) || libraryApiClaim(rule, captures))
     return rule.replacements?.some((target) => target.purl === purl && target.vers === range) ?? false;
+  if (nodeDeprecationClaim(rule, captures)) return nodeDeprecationNames(rule, purl, captures);
   if (extensionClaim(rule, captures))
     return rule.replacements?.some((target) => target.purl === purl && target.vers === range) ?? false;
   if (rule.event === "removed" && purl.startsWith("pkg:generic/kubernetes/") && range) {
@@ -752,6 +754,7 @@ export function vendorClaim(
     extensionClaim(rule, captures) ??
     webApiClaim(rule, captures) ??
     libraryApiClaim(rule, captures) ??
+    nodeDeprecationClaim(rule, captures) ??
     kubernetesApiClaim(rule, captures) ??
     kubernetesFeatureGateClaim(rule, captures) ??
     angularSupportClaim(rule, captures) ??

@@ -4857,6 +4857,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/rule-checks/machine/node-deprecation.ts",
+      "callers": [
+        "tests/rule-checks/node-deprecation.test.ts",
+        "tools/rule-checks/machine/vendor.ts"
+      ],
+      "folder": "tools/rule-checks/machine",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/rule-checks/machine/recording.ts",
       "callers": [
         "tests/contrib/verify.test.ts",
