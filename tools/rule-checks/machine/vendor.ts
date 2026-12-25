@@ -12,6 +12,7 @@ import { pageText } from "../../vendor-drift/content.js";
 import type { Locators, Target } from "../../vendor-drift/locator.js";
 import { officialDocument } from "../../sources/source-independence.js";
 import type { Capture } from "./claim.js";
+import { supportTable } from "../../importers/security-md.js";
 import { osReleaseUrl } from "../../importers/os-releases.js";
 import { vendorPhasePair } from "../../importers/vendor-lines.js";
 import { PAGE_URL as APPLE_PAGE_URL, parseNotices } from "../../importers/apple-submission-rules.js";
@@ -675,6 +676,47 @@ export function documentedVendorSuccessor(
   return false;
 }
 
+const wagtailSchedule = "https://github.com/wagtail/wagtail/wiki/Release-schedule";
+
+// The schedule's "Security support" column is the end of support, but its cells carry no lifecycle wording.
+function wagtailSupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  if (rule.purl !== "pkg:pypi/wagtail" || rule.event !== "end-of-support" || !rule.deadline) return;
+  const [, major, minor, nextMajor, nextMinor] = /^vers:pypi\/>=(\d+)\.(\d+)\|<(\d+)\.(\d+)$/u.exec(rule.vers) ?? [];
+  const page = citedCapture(rule, wagtailSchedule, captures, true);
+  if (!page || nextMajor !== major || Number(nextMinor) !== Number(minor) + 1 || rule.deadline > page.at) return;
+  const line = `${major}.${minor}`;
+  const cell = [line, `${line} LTS`]
+    .map((label) => exactTableCell(page.body, rule.id, "Version", "Security support", label))
+    .find(Boolean);
+  const end = cell?.dates?.length === 1 ? cell.dates[0]! : undefined;
+  if (!cell || !end) return;
+  return {
+    location: `${page.url}: ${cell.block}`,
+    date:
+      end.precision === "month"
+        ? end.iso === rule.endOfLifeMonth && rule.deadline === lastDayOfMonth(end.iso)
+        : end.iso === rule.deadline,
+    authoritative: true,
+  };
+}
+
+const celeryPolicy = /^https:\/\/raw\.githubusercontent\.com\/celery\/celery\/[a-f0-9]{40}\/SECURITY\.md$/u;
+
+// Celery marks unsupported lines with a cross in its security table and states no date.
+function celerySupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  if (rule.purl !== "pkg:pypi/celery" || rule.event !== "end-of-support" || rule.deadline) return;
+  const source = rule.sources.find(({ url }) => celeryPolicy.test(url));
+  const page = source && captures.get(source.archiveUrl ?? source.url);
+  if (!page) return;
+  const line = /^vers:pypi\/>=(\d+)\.(\d+)\|<(\d+)\.(\d+)$/u.exec(rule.vers);
+  const label =
+    line && line[1] === line[3] && Number(line[4]) === Number(line[2]) + 1
+      ? `${line[1]}.${line[2]}.x`
+      : rule.vers.replace(/^vers:pypi\/<(\d+\.\d+)$/u, "< $1");
+  const row = supportTable(page.body).rows.find((entry) => entry.label === label && !entry.supported);
+  return row && { location: `${page.url}: ${row.label} is not supported`, date: false, authoritative: true };
+}
+
 type VendorClaim =
   | { location: string; date: boolean; authoritative: boolean; reason?: never }
   | { reason: string; location?: never; date?: never; authoritative?: never };
@@ -700,6 +742,8 @@ export function vendorClaim(
     postgresSupportClaim(rule, captures) ??
     phpSupportClaim(rule, captures) ??
     appleSubmissionClaim(rule, captures) ??
+    wagtailSupportClaim(rule, captures) ??
+    celerySupportClaim(rule, captures) ??
     vendorFeedClaim(rule, captures);
   if (typed) return typed;
   const found: { target: Target; block: string; date: boolean; url: string; official: boolean }[] = [];

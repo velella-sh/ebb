@@ -284,6 +284,81 @@
       "purl": "pkg:gem/fastlane-sirp",
       "version": "1.0.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:gem/rails",
+      "version": "3.2.1",
+      "rules": ["ruby.framework.rails.rails.3.2.support"]
+    },
+    {
+      "purl": "pkg:gem/rails",
+      "version": "3.3.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:gem/rails",
+      "version": "4.0.1",
+      "rules": ["ruby.framework.rails.rails.4.0.support"]
+    },
+    {
+      "purl": "pkg:gem/rails",
+      "version": "4.1.1",
+      "rules": ["ruby.framework.rails.rails.4.1.support"]
+    },
+    {
+      "purl": "pkg:gem/rails",
+      "version": "4.2.1",
+      "rules": ["ruby.framework.rails.rails.4.2.support"]
+    },
+    {
+      "purl": "pkg:gem/rails",
+      "version": "4.3.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:gem/rails",
+      "version": "5.0.1",
+      "rules": ["ruby.framework.rails.rails.5.0.support"]
+    },
+    {
+      "purl": "pkg:gem/rails",
+      "version": "5.1.1",
+      "rules": ["ruby.framework.rails.rails.5.1.support"]
+    },
+    {
+      "purl": "pkg:gem/rails",
+      "version": "5.2.1",
+      "rules": ["ruby.framework.rails.rails.5.2.support"]
+    },
+    {
+      "purl": "pkg:gem/rails",
+      "version": "5.3.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:gem/rails",
+      "version": "6.1.1",
+      "rules": ["ruby.framework.rails.rails.6.1.support"]
+    },
+    {
+      "purl": "pkg:gem/rails",
+      "version": "6.2.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:gem/rails",
+      "version": "7.0.1",
+      "rules": ["ruby.framework.rails.rails.7.0.support"]
+    },
+    {
+      "purl": "pkg:gem/rails",
+      "version": "7.1.1",
+      "rules": ["ruby.framework.rails.rails.7.1.support"]
+    },
+    {
+      "purl": "pkg:gem/rails",
+      "version": "7.2.1",
+      "rules": ["ruby.gem.rails-7.2.end-of-life"]
     }
   ]
 }

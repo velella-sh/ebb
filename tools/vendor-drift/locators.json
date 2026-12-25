@@ -1714,7 +1714,7 @@
   "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/": [
     {
       "kind": "text-near",
-      "pattern": "Retired ([A-Za-z]+ \\d{1,2}, \\d{4}) \u2022 \\d+ minute read {line}",
+      "pattern": "Retired ([A-Za-z]+ \\d{1,2}, \\d{4}) • \\d+ minute read {line}",
       "targets": [
         {
           "ruleId": "github-actions.add-to-project.node20",
@@ -2104,7 +2104,7 @@
   "https://helm.sh/blog/helm-2-becomes-unsupported/": [
     {
       "kind": "text-near",
-      "pattern": "{line} ([A-Za-z]+ \\d{1,2}, \\d{4}) \u00b7 \\d+ min read",
+      "pattern": "{line} ([A-Za-z]+ \\d{1,2}, \\d{4}) · \\d+ min read",
       "targets": [
         {
           "ruleId": "infrastructure.helm.eol-2",
@@ -4450,6 +4450,292 @@
         {
           "ruleId": "ruby.gem.paperclip.deprecated",
           "line": "paperclip"
+        }
+      ],
+      "claimOnly": true
+    }
+  ],
+  "https://github.com/wagtail/wagtail/wiki/Release-schedule": [
+    {
+      "kind": "html-table",
+      "lineHeader": "Version",
+      "dateHeader": "Security support",
+      "targets": [
+        {
+          "ruleId": "python.package.wagtail-7.3.end-of-support",
+          "line": "7.3"
+        },
+        {
+          "ruleId": "python.package.wagtail-7.2.end-of-support",
+          "line": "7.2"
+        },
+        {
+          "ruleId": "python.package.wagtail-7.1.end-of-support",
+          "line": "7.1"
+        },
+        {
+          "ruleId": "python.package.wagtail-7.0.end-of-support",
+          "line": "7.0 LTS"
+        },
+        {
+          "ruleId": "python.package.wagtail-6.4.end-of-support",
+          "line": "6.4"
+        },
+        {
+          "ruleId": "python.package.wagtail-6.3.end-of-support",
+          "line": "6.3 LTS"
+        },
+        {
+          "ruleId": "python.package.wagtail-6.2.end-of-support",
+          "line": "6.2"
+        },
+        {
+          "ruleId": "python.package.wagtail-6.1.end-of-support",
+          "line": "6.1"
+        },
+        {
+          "ruleId": "python.package.wagtail-6.0.end-of-support",
+          "line": "6.0"
+        },
+        {
+          "ruleId": "python.package.wagtail-5.2.end-of-support",
+          "line": "5.2 LTS"
+        },
+        {
+          "ruleId": "python.package.wagtail-5.1.end-of-support",
+          "line": "5.1"
+        },
+        {
+          "ruleId": "python.package.wagtail-5.0.end-of-support",
+          "line": "5.0"
+        },
+        {
+          "ruleId": "python.package.wagtail-4.2.end-of-support",
+          "line": "4.2"
+        },
+        {
+          "ruleId": "python.package.wagtail-4.1.end-of-support",
+          "line": "4.1 LTS"
+        },
+        {
+          "ruleId": "python.package.wagtail-4.0.end-of-support",
+          "line": "4.0"
+        },
+        {
+          "ruleId": "python.package.wagtail-3.0.end-of-support",
+          "line": "3.0"
+        },
+        {
+          "ruleId": "python.package.wagtail-2.16.end-of-support",
+          "line": "2.16"
+        },
+        {
+          "ruleId": "python.package.wagtail-2.15.end-of-support",
+          "line": "2.15 LTS"
+        },
+        {
+          "ruleId": "python.package.wagtail-2.14.end-of-support",
+          "line": "2.14"
+        },
+        {
+          "ruleId": "python.package.wagtail-2.13.end-of-support",
+          "line": "2.13"
+        },
+        {
+          "ruleId": "python.package.wagtail-2.12.end-of-support",
+          "line": "2.12"
+        },
+        {
+          "ruleId": "python.package.wagtail-2.11.end-of-support",
+          "line": "2.11 LTS"
+        },
+        {
+          "ruleId": "python.package.wagtail-2.10.end-of-support",
+          "line": "2.10"
+        },
+        {
+          "ruleId": "python.package.wagtail-2.9.end-of-support",
+          "line": "2.9"
+        },
+        {
+          "ruleId": "python.package.wagtail-2.8.end-of-support",
+          "line": "2.8"
+        },
+        {
+          "ruleId": "python.package.wagtail-2.7.end-of-support",
+          "line": "2.7 LTS"
+        },
+        {
+          "ruleId": "python.package.wagtail-2.6.end-of-support",
+          "line": "2.6"
+        },
+        {
+          "ruleId": "python.package.wagtail-2.5.end-of-support",
+          "line": "2.5"
+        },
+        {
+          "ruleId": "python.package.wagtail-2.4.end-of-support",
+          "line": "2.4"
+        },
+        {
+          "ruleId": "python.package.wagtail-2.3.end-of-support",
+          "line": "2.3 LTS"
+        },
+        {
+          "ruleId": "python.package.wagtail-1.13.end-of-support",
+          "line": "1.13 LTS"
+        },
+        {
+          "ruleId": "python.package.wagtail-1.12.end-of-support",
+          "line": "1.12 LTS"
+        },
+        {
+          "ruleId": "python.package.wagtail-1.8.end-of-support",
+          "line": "1.8 LTS"
+        },
+        {
+          "ruleId": "python.package.wagtail-1.4.end-of-support",
+          "line": "1.4 LTS"
+        },
+        {
+          "ruleId": "python.package.wagtail-0.8.end-of-support",
+          "line": "0.8 LTS"
+        },
+        {
+          "ruleId": "python.package.wagtail-0.7.end-of-support",
+          "line": "0.7"
+        },
+        {
+          "ruleId": "python.package.wagtail-0.6.end-of-support",
+          "line": "0.6"
+        },
+        {
+          "ruleId": "python.package.wagtail-0.5.end-of-support",
+          "line": "0.5"
+        },
+        {
+          "ruleId": "python.package.wagtail-0.4.end-of-support",
+          "line": "0.4"
+        },
+        {
+          "ruleId": "python.package.wagtail-0.3.end-of-support",
+          "line": "0.3"
+        },
+        {
+          "ruleId": "python.package.wagtail-0.2.end-of-support",
+          "line": "0.2"
+        },
+        {
+          "ruleId": "python.package.wagtail-0.1.end-of-support",
+          "line": "0.1"
+        }
+      ]
+    }
+  ],
+  "https://docs.ansible.com/projects/ansible/latest/reference_appendices/release_and_maintenance.html": [
+    {
+      "kind": "html-table",
+      "lineHeader": "Version",
+      "dateHeader": "End Of Life",
+      "targets": [
+        {
+          "ruleId": "python.package.ansible-core-2.19.eol",
+          "line": "2.19"
+        },
+        {
+          "ruleId": "python.package.ansible-core-2.18.eol",
+          "line": "2.18"
+        },
+        {
+          "ruleId": "python.package.ansible-core-2.17.eol",
+          "line": "2.17"
+        },
+        {
+          "ruleId": "python.package.ansible-core-2.16.eol",
+          "line": "2.16"
+        },
+        {
+          "ruleId": "python.package.ansible-core-2.15.eol",
+          "line": "2.15"
+        },
+        {
+          "ruleId": "python.package.ansible-core-2.14.eol",
+          "line": "2.14"
+        },
+        {
+          "ruleId": "python.package.ansible-core-2.13.eol",
+          "line": "2.13"
+        },
+        {
+          "ruleId": "python.package.ansible-core-2.12.eol",
+          "line": "2.12"
+        },
+        {
+          "ruleId": "python.package.ansible-core-2.11.eol",
+          "line": "2.11"
+        },
+        {
+          "ruleId": "python.package.ansible-base-2.10.eol",
+          "line": "2.10"
+        },
+        {
+          "ruleId": "python.package.ansible-2.9.eol",
+          "line": "2.9"
+        }
+      ]
+    },
+    {
+      "kind": "html-table",
+      "lineHeader": "Ansible Community Package Release",
+      "dateHeader": "Status",
+      "targets": [
+        {
+          "ruleId": "python.package.ansible-13.eol",
+          "line": "13.x Changelogs"
+        },
+        {
+          "ruleId": "python.package.ansible-12.eol",
+          "line": "12.x Changelogs"
+        },
+        {
+          "ruleId": "python.package.ansible-11.eol",
+          "line": "11.x Changelogs"
+        },
+        {
+          "ruleId": "python.package.ansible-10.eol",
+          "line": "10.x Changelogs"
+        },
+        {
+          "ruleId": "python.package.ansible-9.eol",
+          "line": "9.x Changelogs"
+        },
+        {
+          "ruleId": "python.package.ansible-8.eol",
+          "line": "8.x Changelogs"
+        },
+        {
+          "ruleId": "python.package.ansible-7.eol",
+          "line": "7.x Changelogs"
+        },
+        {
+          "ruleId": "python.package.ansible-6.eol",
+          "line": "6.x Changelogs"
+        },
+        {
+          "ruleId": "python.package.ansible-5.eol",
+          "line": "5.x Changelogs"
+        },
+        {
+          "ruleId": "python.package.ansible-4.eol",
+          "line": "4.x Changelogs"
+        },
+        {
+          "ruleId": "python.package.ansible-3.eol",
+          "line": "3.x Changelogs"
+        },
+        {
+          "ruleId": "python.package.ansible-2.10.eol",
+          "line": "2.10 Changelogs"
         }
       ],
       "claimOnly": true

@@ -9,7 +9,7 @@ permalink: /unmaintained-evidence/
 
 ## Source matrix
 
-An archive check needs a verified package-to-repository link. The repository must report its own archive state. General deprecation, removal, quarantine and yanking flags do not establish package-wide abandonment.
+An archive check needs a verified package-to-repository link. Go modules and GitHub Actions name their repository. For npm, PyPI, Packagist and crates.io, the registry metadata must declare the repository under its current name and a manifest in it must name the package. Anything else stays unknown, so renamed or transferred repositories, forks that kept upstream metadata and unlisted monorepo members give no archive signal. The coverage report lists these as `unverifiedLinks`, and the [labelled cases](https://github.com/velella-sh/ebb/blob/main/tests/fixtures/repository-links.json) cover each shape. The repository must report its own archive state. General deprecation, removal, quarantine and yanking flags do not establish package-wide abandonment.
 
 | Ecosystem | Repository archive | Registry abandonment | Publication inactivity |
 | --- | --- | --- | --- |

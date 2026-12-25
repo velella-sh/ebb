@@ -2,7 +2,7 @@
   "asOf": "2026-04-01",
   "within": "90d",
   "since": "2026-01-01",
-  "count": 57,
+  "count": 61,
   "items": [
     {
       "ruleId": "container.alpine.eol-3.20-and-older",
@@ -609,6 +609,28 @@
       "reviewedAt": "2026-12-06"
     },
     {
+      "ruleId": "npm.framework.electron.electron.38.support",
+      "purl": "pkg:npm/electron",
+      "ecosystem": "npm",
+      "event": "end-of-life",
+      "title": "electron 38 upstream support ended",
+      "severity": "high",
+      "deadline": "2026-03-10",
+      "daysAgo": 22,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-25"
+    },
+    {
       "ruleId": "ai-models.gemini-api.gemini-3-pro-preview.shutdown",
       "purl": "pkg:generic/gemini-api/gemini-3-pro-preview",
       "ecosystem": "ai-models",
@@ -1053,6 +1075,28 @@
       "reviewedAt": "2026-12-06"
     },
     {
+      "ruleId": "python.package.wagtail-7.1.end-of-support",
+      "purl": "pkg:pypi/wagtail",
+      "ecosystem": "python",
+      "event": "end-of-support",
+      "title": "Wagtail 7.1 is out of support",
+      "severity": "high",
+      "deadline": "2026-02-02",
+      "daysAgo": 58,
+      "estimated": false,
+      "replacement": "Wagtail 7.4 LTS or a newer supported release",
+      "sources": [
+        {
+          "title": "Wagtail release schedule",
+          "url": "https://github.com/wagtail/wagtail/wiki/Release-schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://web.archive.org/web/20261225133311id_/https://github.com/wagtail/wagtail/wiki/Release-schedule",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "reviewedAt": "2026-12-25"
+    },
+    {
       "ruleId": "go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/zipkin",
       "ecosystem": "go",
@@ -1241,6 +1285,29 @@
       "reviewedAt": "2026-12-20"
     },
     {
+      "ruleId": "php.framework.symfony.symfony.symfony.7.3.support",
+      "purl": "pkg:composer/symfony/symfony",
+      "ecosystem": "php",
+      "event": "end-of-support",
+      "title": "symfony/symfony 7.3 upstream security support ended",
+      "severity": "high",
+      "deadline": "2026-01-31",
+      "daysAgo": 60,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Symfony 7.3 release status JSON",
+          "url": "https://symfony.com/releases/7.3.json",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/708baf657c383d7d01477461900f5e906db0e965/importer-evidence/vendor-feeds/2026-12-25/ba7f4b8075ab64cff86f17f8013e738b1269a4e9f31ce92215f36f0f71e3df3d-a1e0e83947de4908837ae0f08f2fc44bf00e5176a21b46bd38fada9e99fcedd6",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "reviewedAt": "2026-12-25",
+      "datePrecision": "month"
+    },
+    {
       "ruleId": "java.framework.quarkus.io.quarkus.quarkus-core.3.30.support",
       "purl": "pkg:maven/io.quarkus/quarkus-core",
       "ecosystem": "java",
@@ -1354,6 +1421,28 @@
         }
       ],
       "reviewedAt": "2026-12-20"
+    },
+    {
+      "ruleId": "npm.framework.electron.electron.37.support",
+      "purl": "pkg:npm/electron",
+      "ecosystem": "npm",
+      "event": "end-of-life",
+      "title": "electron 37 upstream support ended",
+      "severity": "high",
+      "deadline": "2026-01-15",
+      "daysAgo": 76,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "ruleId": "ai-models.gemini-api.text-embedding-004.shutdown",

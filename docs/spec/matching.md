@@ -72,7 +72,7 @@ The examples use the current repository's rules. Each cites the requirement it e
   {"requirement":"ELF-MATCH-03","purl":"pkg:npm/ebb-spec-unknown-example","version":"1.0.0","kind":"unknown","status":"no-data"},
   {"requirement":"ELF-MATCH-07","purl":"pkg:generic/golang","version":"1.26.0","kind":"not-affected","status":"ok"},
   {"requirement":"ELF-MATCH-07","purl":"pkg:npm/ebb-spec-unknown-example","version":"1.0.0","kind":"no-data","status":"no-data","coverage":"none"},
-  {"requirement":"ELF-MATCH-08","purl":"pkg:npm/electron","version":"29.0.0","kind":"before-oldest-line","status":"no-data","reason":"before-oldest-line"},
+  {"requirement":"ELF-MATCH-08","purl":"pkg:npm/electron","version":"1.8.0","kind":"before-oldest-line","status":"no-data","reason":"before-oldest-line"},
   {"requirement":"ELF-MATCH-05","purl":"pkg:generic/nodejs","version":"22.12.0","asOf":"2026-10-23","kind":"unknown-at-date","status":"ok"},
   {"requirement":"ELF-MATCH-05","purl":"pkg:generic/nodejs","version":"22.12.0","asOf":"2027-04-29","kind":"historical","status":"scheduled"},
   {"requirement":"ELF-MATCH-05","purl":"pkg:generic/nodejs","version":"22.12.0","asOf":"2027-04-30","kind":"historical","status":"end-of-life"},

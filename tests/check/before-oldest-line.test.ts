@@ -25,7 +25,7 @@ function rule(
 }
 
 test("a version before the oldest finished line is no-data with a reason and no date", () => {
-  const result = check("pkg:npm/electron", "29.0.0", AS_OF);
+  const result = check("pkg:npm/electron", "1.8.0", AS_OF);
   assert.deepEqual(
     [result.status, result.matches, result.reason, "coverage" in result],
     ["no-data", [], "before-oldest-line", false],
@@ -34,16 +34,16 @@ test("a version before the oldest finished line is no-data with a reason and no 
 });
 
 test("the finished-line boundary and versions after it keep their existing verdicts", () => {
-  const oldest = check("pkg:npm/electron", "30.0.0", AS_OF);
+  const oldest = check("pkg:npm/electron", "2.0.0", AS_OF);
   assert.equal(oldest.status, "end-of-life");
   assert.equal(oldest.reason, undefined);
 
-  const afterOldest = check("pkg:npm/electron", "35.0.0", AS_OF);
+  const afterOldest = check("pkg:npm/electron", "43.0.0", AS_OF);
   assert.deepEqual([afterOldest.status, afterOldest.reason], ["ok", undefined]);
 });
 
 test("a pre-release that sorts before the finished lower bound is before the line", () => {
-  const result = check("pkg:npm/electron", "30.0.0-rc.1", AS_OF);
+  const result = check("pkg:npm/electron", "2.0.0-rc.1", AS_OF);
   assert.deepEqual([result.status, result.reason, result.matches], ["no-data", "before-oldest-line", []]);
 });
 
@@ -133,15 +133,15 @@ test("a scheme with ordered comparison applies the verdict to an exact-build fin
 });
 
 test("asOf applies the older-line verdict using rules visible at the date", () => {
-  const result = asOf(AS_OF).check("pkg:npm/electron", "29.0.0");
+  const result = asOf(AS_OF).check("pkg:npm/electron", "1.8.0");
   assert.deepEqual([result.status, result.reason, result.matches], ["no-data", "before-oldest-line", []]);
 });
 
 test("CLI and MCP carry the older-line reason without inventing a date", async () => {
-  const result = check("pkg:npm/electron", "29.0.0", AS_OF);
-  const text = formatCheckText("pkg:npm/electron", "29.0.0", result);
+  const result = check("pkg:npm/electron", "1.8.0", AS_OF);
+  const text = formatCheckText("pkg:npm/electron", "1.8.0", result);
   assert.match(text, /older than the oldest finished release line/);
-  const markdown = formatCheckMarkdown("pkg:npm/electron", "29.0.0", result);
+  const markdown = formatCheckMarkdown("pkg:npm/electron", "1.8.0", result);
   assert.match(markdown, /older than the oldest finished release line/);
 
   const server = new McpServer();
@@ -149,7 +149,7 @@ test("CLI and MCP carry the older-line reason without inventing a date", async (
     jsonrpc: "2.0",
     id: 1,
     method: "tools/call",
-    params: { name: "check", arguments: { purl: "pkg:npm/electron@29.0.0" } },
+    params: { name: "check", arguments: { purl: "pkg:npm/electron@1.8.0" } },
   });
   const toolResult = (response as { result: McpToolResult }).result;
   assert.equal(toolResult.isError, false);

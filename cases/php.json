@@ -2361,7 +2361,7 @@
     {
       "purl": "pkg:composer/drupal/core",
       "version": "10.6.0",
-      "rules": []
+      "rules": ["php.drupal.end-of-life-10"]
     },
     {
       "purl": "pkg:composer/drupal/core",
@@ -2417,6 +2417,341 @@
       "purl": "pkg:github/wordpress/wordpress-develop",
       "version": "4.1.0",
       "rules": ["php.wordpress.end-of-life-4.1-4.6"]
+    },
+    {
+      "purl": "pkg:composer/laravel/framework",
+      "version": "5.0.1",
+      "rules": ["php.framework.laravel.laravel.framework.5.0.support"]
+    },
+    {
+      "purl": "pkg:composer/laravel/framework",
+      "version": "5.1.1",
+      "rules": ["php.framework.laravel.laravel.framework.5.1.support"]
+    },
+    {
+      "purl": "pkg:composer/laravel/framework",
+      "version": "5.2.1",
+      "rules": ["php.framework.laravel.laravel.framework.5.2.support"]
+    },
+    {
+      "purl": "pkg:composer/laravel/framework",
+      "version": "5.3.1",
+      "rules": ["php.framework.laravel.laravel.framework.5.3.support"]
+    },
+    {
+      "purl": "pkg:composer/laravel/framework",
+      "version": "5.4.1",
+      "rules": ["php.framework.laravel.laravel.framework.5.4.support"]
+    },
+    {
+      "purl": "pkg:composer/laravel/framework",
+      "version": "5.5.1",
+      "rules": ["php.framework.laravel.laravel.framework.5.5.support"]
+    },
+    {
+      "purl": "pkg:composer/laravel/framework",
+      "version": "5.6.1",
+      "rules": ["php.framework.laravel.laravel.framework.5.6.support"]
+    },
+    {
+      "purl": "pkg:composer/laravel/framework",
+      "version": "5.7.1",
+      "rules": ["php.framework.laravel.laravel.framework.5.7.support"]
+    },
+    {
+      "purl": "pkg:composer/laravel/framework",
+      "version": "5.8.1",
+      "rules": ["php.framework.laravel.laravel.framework.5.8.support"]
+    },
+    {
+      "purl": "pkg:composer/laravel/framework",
+      "version": "5.9.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/laravel/framework",
+      "version": "6.0.1",
+      "rules": ["php.framework.laravel.laravel.framework.6.support"]
+    },
+    {
+      "purl": "pkg:composer/laravel/framework",
+      "version": "7.0.1",
+      "rules": ["php.framework.laravel.laravel.framework.7.support"]
+    },
+    {
+      "purl": "pkg:composer/laravel/framework",
+      "version": "8.0.1",
+      "rules": ["php.framework.laravel.laravel.framework.8.support"]
+    },
+    {
+      "purl": "pkg:composer/laravel/framework",
+      "version": "9.0.1",
+      "rules": ["php.framework.laravel.laravel.framework.9.support"]
+    },
+    {
+      "purl": "pkg:composer/laravel/framework",
+      "version": "10.0.1",
+      "rules": ["php.package.laravel.framework-10.end-of-support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "2.0.1",
+      "rules": ["php.framework.symfony.symfony.symfony.2.0.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "2.1.1",
+      "rules": ["php.framework.symfony.symfony.symfony.2.1.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "2.2.1",
+      "rules": ["php.framework.symfony.symfony.symfony.2.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "2.3.1",
+      "rules": ["php.framework.symfony.symfony.symfony.2.3.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "2.4.1",
+      "rules": ["php.framework.symfony.symfony.symfony.2.4.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "2.5.1",
+      "rules": ["php.framework.symfony.symfony.symfony.2.5.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "2.6.1",
+      "rules": ["php.framework.symfony.symfony.symfony.2.6.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "2.7.1",
+      "rules": ["php.framework.symfony.symfony.symfony.2.7.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "2.8.1",
+      "rules": ["php.framework.symfony.symfony.symfony.2.8.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "2.9.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "3.0.1",
+      "rules": ["php.framework.symfony.symfony.symfony.3.0.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "3.1.1",
+      "rules": ["php.framework.symfony.symfony.symfony.3.1.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "3.2.1",
+      "rules": ["php.framework.symfony.symfony.symfony.3.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "3.3.1",
+      "rules": ["php.framework.symfony.symfony.symfony.3.3.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "3.4.1",
+      "rules": ["php.framework.symfony.symfony.symfony.3.4.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "3.5.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "4.0.1",
+      "rules": ["php.framework.symfony.symfony.symfony.4.0.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "4.1.1",
+      "rules": ["php.framework.symfony.symfony.symfony.4.1.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "4.2.1",
+      "rules": ["php.framework.symfony.symfony.symfony.4.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "4.3.1",
+      "rules": ["php.framework.symfony.symfony.symfony.4.3.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "4.4.1",
+      "rules": ["php.framework.symfony.symfony.symfony.4.4.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "4.5.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "5.0.1",
+      "rules": ["php.framework.symfony.symfony.symfony.5.0.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "5.1.1",
+      "rules": ["php.framework.symfony.symfony.symfony.5.1.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "5.2.1",
+      "rules": ["php.framework.symfony.symfony.symfony.5.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "5.3.1",
+      "rules": ["php.framework.symfony.symfony.symfony.5.3.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "5.4.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "6.0.1",
+      "rules": ["php.framework.symfony.symfony.symfony.6.0.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "6.1.1",
+      "rules": ["php.framework.symfony.symfony.symfony.6.1.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "6.2.1",
+      "rules": ["php.framework.symfony.symfony.symfony.6.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "6.3.1",
+      "rules": ["php.framework.symfony.symfony.symfony.6.3.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "6.4.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "7.0.1",
+      "rules": ["php.framework.symfony.symfony.symfony.7.0.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "7.1.1",
+      "rules": ["php.framework.symfony.symfony.symfony.7.1.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "7.2.1",
+      "rules": ["php.framework.symfony.symfony.symfony.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "7.3.1",
+      "rules": ["php.framework.symfony.symfony.symfony.7.3.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "7.4.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "8.0.1",
+      "rules": ["php.framework.symfony.symfony.symfony.8.0.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "8.1.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/phpunit/phpunit",
+      "version": "1.0.1",
+      "rules": ["php.framework.phpunit.phpunit.phpunit.1.support"]
+    },
+    {
+      "purl": "pkg:composer/phpunit/phpunit",
+      "version": "2.0.1",
+      "rules": ["php.framework.phpunit.phpunit.phpunit.2.support"]
+    },
+    {
+      "purl": "pkg:composer/phpunit/phpunit",
+      "version": "3.0.1",
+      "rules": ["php.framework.phpunit.phpunit.phpunit.3.support"]
+    },
+    {
+      "purl": "pkg:composer/phpunit/phpunit",
+      "version": "4.0.1",
+      "rules": ["php.framework.phpunit.phpunit.phpunit.4.support"]
+    },
+    {
+      "purl": "pkg:composer/phpunit/phpunit",
+      "version": "5.0.1",
+      "rules": ["php.framework.phpunit.phpunit.phpunit.5.support"]
+    },
+    {
+      "purl": "pkg:composer/phpunit/phpunit",
+      "version": "6.0.1",
+      "rules": ["php.framework.phpunit.phpunit.phpunit.6.support"]
+    },
+    {
+      "purl": "pkg:composer/phpunit/phpunit",
+      "version": "7.0.1",
+      "rules": ["php.framework.phpunit.phpunit.phpunit.7.support"]
+    },
+    {
+      "purl": "pkg:composer/phpunit/phpunit",
+      "version": "8.0.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/drupal/core",
+      "version": "6.0.1",
+      "rules": ["php.drupal.end-of-life-6"]
+    },
+    {
+      "purl": "pkg:composer/drupal/core",
+      "version": "7.0.1",
+      "rules": ["php.drupal.end-of-life-7"]
+    },
+    {
+      "purl": "pkg:composer/drupal/core",
+      "version": "8.0.1",
+      "rules": ["php.drupal.end-of-life-8"]
+    },
+    {
+      "purl": "pkg:composer/drupal/core",
+      "version": "10.0.1",
+      "rules": ["php.drupal.end-of-life-10"]
+    },
+    {
+      "purl": "pkg:composer/drupal/core",
+      "version": "11.0.1",
+      "rules": []
     }
   ]
 }

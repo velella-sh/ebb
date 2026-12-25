@@ -1,7 +1,7 @@
 {
   "schemaVersion": "ebb.coverage.unmaintained.v1",
   "measuredAt": "2026-12-20",
-  "commit": "cb0b2e3960983968f2cb42e85f3d9dc6d876f481",
+  "commit": "51040b0f4a163eaca457fec3f86eb366d7e5746d",
   "catalog": {
     "source": "https://endoflife.date/api/v1/products/full",
     "products": 490,
@@ -28,7 +28,7 @@
   "observedPackages": 10,
   "packagesWithEvidence": 8,
   "signals": {
-    "repository-archived": 3,
+    "repository-archived": 2,
     "registry-abandoned": 2,
     "publication-inactive": 6
   },
@@ -42,6 +42,12 @@
       "purl": "pkg:golang/github.com/golang/dep",
       "url": "https://proxy.golang.org/github.com/golang/dep/@latest",
       "reason": "Go proxy Time is the upstream commit time. A publication inventory was unavailable."
+    }
+  ],
+  "unverifiedLinks": [
+    {
+      "purl": "pkg:npm/left-pad",
+      "url": "https://github.com/left-pad/left-pad"
     }
   ]
 }

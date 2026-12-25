@@ -177,6 +177,7 @@ History also covers products whose maintainers publish releases without a line r
 | `platform-github-rest` | `infrastructure` | The GitHub REST API version table: the end-of-support day for the `2022-11-28` selector and the `2026-03-10` replacement. | none |
 | `platform-google-genai` | `npm` | The Gemini API libraries notice: the deprecation day for `@google/generativeai` and the `@google/genai` successor. | none |
 | `python-release-cycle` | `python` | `peps.python.org/api/release-cycle.json`: the single "Python X.Y and older" runtime rule the Python detector reads. | none |
+| `python-release-lines` | `python` | Ended Wagtail, Ansible and Celery release lines from the Wagtail release schedule, the Ansible maintenance page and the Celery security policy. NumPy and pandas publish no end date, so they get no rule. | none |
 | `models-anthropic-api` | `ai-models` | Claude API deprecation history and named model aliases. | [Model inventory](../metrics/coverage/ai-models.json) |
 | `models-aws-bedrock` | `ai-models` | Bedrock EOL notices for named model IDs in published AWS Regions. | [Model inventory](../metrics/coverage/ai-models.json) |
 | `models-gemini-api` | `ai-models` | Gemini API model shutdowns, earliest possible dates and reroutes. | [Model inventory](../metrics/coverage/ai-models.json) |
@@ -196,11 +197,13 @@ History also covers products whose maintainers publish releases without a line r
 | `framework-angular` | `npm` | Manual. Angular's historical support schedule and the published npm co-update group for Angular 20. | [Framework coverage inventory](../metrics/coverage/frameworks.json) |
 | `framework-angularjs` | `npm` | Manual. AngularJS's supported-versions policy and the 1.8.3 distribution build. | [Framework coverage inventory](../metrics/coverage/frameworks.json) |
 | `framework-electron` | `npm` | Manual. Electron's published major release schedule. | [Framework coverage inventory](../metrics/coverage/frameworks.json) |
-| `framework-laravel` | `php` | Manual. Laravel 8 security support table and the framework manifest's `self.version` components. | [Framework coverage inventory](../metrics/coverage/frameworks.json) |
+| `framework-laravel` | `php` | Manual. Laravel release support tables for 5.0 to 9, and the 8.83.0 manifest's `self.version` components for Laravel 8. | [Framework coverage inventory](../metrics/coverage/frameworks.json) |
+| `framework-phpunit` | `php` | Manual. PHPUnit's supported-versions table. | [Framework coverage inventory](../metrics/coverage/frameworks.json) |
 | `framework-quarkus` | `java` | Manual. Quarkus community end-of-life table and the 3.8.6.1 BOM. | [Framework coverage inventory](../metrics/coverage/frameworks.json) |
-| `framework-rails` | `ruby` | Manual. Rails maintenance policies and the exact-version dependencies in the Rails 6.0.0 gemspec. | [Framework coverage inventory](../metrics/coverage/frameworks.json) |
+| `framework-rails` | `ruby` | Manual. Rails maintenance policy editions, the end-of-support announcement, and the exact-version dependencies in the Rails 6.0.0 gemspec. | [Framework coverage inventory](../metrics/coverage/frameworks.json) |
+| `framework-react-native` | `npm` | Manual. The official release posts that declare each React Native line unsupported. | [Framework coverage inventory](../metrics/coverage/frameworks.json) |
 | `framework-spring-framework` | `java` | Manual. Spring Framework's open-source support announcement and the 5.3.39 and 6.0.23 BOMs. | [Framework coverage inventory](../metrics/coverage/frameworks.json) |
-| `framework-symfony` | `php` | Manual. Symfony 7.2 release JSON and the framework manifest's `self.version` components. | [Framework coverage inventory](../metrics/coverage/frameworks.json) |
+| `framework-symfony` | `php` | Manual. Symfony release JSON for every ended branch, and the 7.2.9 manifest's `self.version` components for 7.2. | [Framework coverage inventory](../metrics/coverage/frameworks.json) |
 | `github-actions-runtime` | `github-actions` | Each action's own `action.yml` at its major tags: releases that run on a Node.js runtime GitHub has retired. | `tools/importers/github-actions-candidates.ts` |
 | `image-variants` | `image-variants` | Weekly Docker Official Images library snapshot with a seven-day freshness target. The workflow proposes a table draft for review when source files change. | Official images with container rules |
 | `python-compatibility` | `runtime-support` | Fixed Django, Flask, FastAPI, NumPy and pandas release sources: documented Python support at patch boundaries, separate from PyPI `Requires-Python` metadata. Replays from a pinned selection and bounded checkpointed requests. | [Python compatibility coverage](../metrics/coverage/python-compatibility.json) |

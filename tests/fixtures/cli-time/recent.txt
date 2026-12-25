@@ -1,4 +1,4 @@
-Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 57 events
+Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 61 events
 
 - 2026-04-01 (0d ago) [high] pkg:docker/library/alpine
     Rule: container.alpine.eol-3.20-and-older (end-of-life) - Alpine Linux image release lines 3.20 and older are end-of-life
@@ -65,6 +65,8 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 57 events
     Replacement: Laravel 13
 - 2026-03-12 (20d ago) [medium] pkg:software-id/apache.org/maven
     Rule: java.cle.maven.21657.c027f04509365276 (removed) - Maven 3.9.13 is removed from ASF download servers
+- 2026-03-10 (22d ago) [high] pkg:npm/electron
+    Rule: npm.framework.electron.electron.38.support (end-of-life) - electron 38 upstream support ended
 - 2026-03-09 (23d ago) [high] pkg:generic/gemini-api/gemini-3-pro-preview
     Rule: ai-models.gemini-api.gemini-3-pro-preview.shutdown (end-of-life) - gemini-3-pro-preview shutdown
     Replacement: gemini-3.1-pro-preview
@@ -117,6 +119,9 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 57 events
 - 2026-02-10 (50d ago) [high] pkg:generic/golang
     Rule: go.runtime.end-of-support-1.24 (end-of-support) - Go 1.24 is no longer supported
     Replacement: Go 1.26 or later
+- 2026-02-02 (58d ago) [high] pkg:pypi/wagtail
+    Rule: python.package.wagtail-7.1.end-of-support (end-of-support) - Wagtail 7.1 is out of support
+    Replacement: Wagtail 7.4 LTS or a newer supported release
 - 2026-02-02 (58d ago) [medium] pkg:golang/go.opentelemetry.io/otel/exporters/zipkin
     Rule: go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated (deprecated) - go.opentelemetry.io/otel/exporters/zipkin is deprecated
 - 2026-02-01 (59d ago) [high] pkg:generic/google-cloud-sql-postgresql
@@ -132,6 +137,8 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 57 events
     Replacement: Valkey or Redis OSS 7.1 or later
 - 2026-01-31 (60d ago) [high] pkg:generic/rabbitmq
     Rule: infrastructure.server.rabbitmq.4.1 (end-of-support) - RabbitMQ 4.1 end of community support
+- 2026-01 [high] pkg:composer/symfony/symfony
+    Rule: php.framework.symfony.symfony.symfony.7.3.support (end-of-support) - symfony/symfony 7.3 upstream security support ended
 - 2026-01-28 (63d ago) [high] pkg:maven/io.quarkus/quarkus-core
     Rule: java.framework.quarkus.io.quarkus.quarkus-core.3.30.support (end-of-life) - Quarkus 3.30 reached end of life
 - 2026-01-22 (69d ago) [high] pkg:generic/scala
@@ -145,6 +152,8 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 57 events
     Replacement: gemini-nano-banana-3
 - 2026-01-15 (76d ago) [high] pkg:generic/elasticsearch
     Rule: database.server.elasticsearch.7.17 (end-of-support) - Elasticsearch 7.17 end of the Elastic Support Term
+- 2026-01-15 (76d ago) [high] pkg:npm/electron
+    Rule: npm.framework.electron.electron.37.support (end-of-life) - electron 37 upstream support ended
 - 2026-01-14 (77d ago) [high] pkg:generic/gemini-api/text-embedding-004
     Rule: ai-models.gemini-api.text-embedding-004.shutdown (end-of-life) - text-embedding-004 shutdown
     Replacement: gemini-embedding-2

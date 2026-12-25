@@ -54,6 +54,7 @@ import { pypiStatusImporter } from "./pypi.js";
 import { pypiYankedImporter } from "./pypi-yanked.js";
 import { readPypiYankedSelection } from "./selection/pypi-yanked.js";
 import { pythonReleaseCycleImporter } from "./python.js";
+import { pythonReleaseLines } from "./python-release-lines.js";
 import { rubyMaintenanceImporter } from "./ruby-1.js";
 import { runnerImagesImporter } from "./runner-images.js";
 import { awsLambdaRuntimesImporter } from "./serverless-1.js";
@@ -147,6 +148,7 @@ const implementations: readonly RegisteredImporter[] = [
   pypiYankedImporter(pypiYankedSelection),
   rhelAppstreamsImporter(rhelAppstreamsSelection),
   pythonReleaseCycleImporter,
+  pythonReleaseLines,
   archivedActionsImporter,
   repositoryArchivedImporter("gem", gemSelection.packages),
   repositoryArchivedImporter("swift", swiftSelection.packages),
@@ -225,6 +227,7 @@ const policies: Record<string, Policy> = {
   "database-2": {
     freshnessDays: 90,
   },
+  "python-release-lines": { freshnessDays: 30, schedule: "manual" },
   "security-md-lines": {
     freshnessDays: 30,
     schedule: "manual",
