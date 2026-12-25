@@ -37,10 +37,10 @@ export interface RepositoryObservation {
   outsidePullRequest?: string;
 }
 
-function repository(value: unknown): string | undefined {
+export function githubSlug(value: unknown): string | undefined {
   if (typeof value !== "string") return undefined;
   const match =
-    /^(?:(?:git\+)?https:\/\/github\.com\/|(?:git\+)?ssh:\/\/git@github\.com\/|git@github\.com:|github:)([a-z\d][a-z\d.-]*\/[a-z\d][a-z\d_.-]*)(?:[\/#?]|$)/iu.exec(
+    /^(?:(?:git\+)?https:\/\/github\.com\/|(?:git\+)?ssh:\/\/git@github\.com\/|git@github\.com:|git:\/\/github\.com\/|github:)([a-z\d][a-z\d.-]*\/[a-z\d][a-z\d_.-]*)(?:[\/#?]|$)/iu.exec(
       value,
     );
   return match?.[1]?.replace(/\.git$/iu, "");
@@ -53,12 +53,12 @@ export function repositoryFromMetadata(registry: PackageRegistry, metadata: unkn
     info?: { project_urls?: Record<string, string>; home_page?: string };
   };
   if (registry === "npm") {
-    return repository(typeof object.repository === "string" ? object.repository : object.repository?.url);
+    return githubSlug(typeof object.repository === "string" ? object.repository : object.repository?.url);
   }
   const sources = Object.entries(object.info?.project_urls ?? {})
     .filter(([name]) => /^(?:source(?: code| repository)?|code|github|repository|repo)$/iu.test(name.trim()))
     .map(([, value]) => value);
-  return [...sources, object.info?.home_page].map(repository).find(Boolean);
+  return [...sources, object.info?.home_page].map(githubSlug).find(Boolean);
 }
 
 const version = /(?:[<>=~^]\s*)?v?\d+(?:\.(?:\d+|[x*])){1,2}|\bv\d+\b/iu;

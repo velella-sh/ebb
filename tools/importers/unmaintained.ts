@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { purlIdentity } from "../../src/purl.js";
+import { parsePurl, purlIdentity } from "../../src/purl.js";
 import { isIsoDate, type RegistryV2, validateRegistryV2 } from "../../src/registry.js";
 import {
   publicationAge,
@@ -10,6 +10,7 @@ import {
   type UnmaintainedPackage,
 } from "../../src/data-update/unmaintained.js";
 import { writeRegistry } from "../build/registry-shards.js";
+import { githubSlug } from "../declared/find-candidates.js";
 import type { AliasEntry } from "../purl/purl-aliases-endoflife.js";
 import { abandonmentOf } from "./packagist-list.js";
 import { normalizeProject } from "./pypi.js";
@@ -23,8 +24,13 @@ type Observation = {
   purl: string;
   checks: Check[];
 };
+/** What the registry metadata declares, and the package name the repository's own manifest states. */
+export interface RepositoryLink {
+  declared?: string;
+  manifest?: { name: string; url: string };
+}
 type Check = { title: string; url: string } & (
-  | { kind: "github-repository"; expected: string; data: { full_name: string; archived: boolean } }
+  | ({ kind: "github-repository"; data: { full_name: string; archived: boolean } } & RepositoryLink)
   | { kind: "packagist"; expected: string; data: { name: string; versions: unknown[] } }
   | { kind: "pypi"; expected: string; data: { name: string; status?: string; uploads: Publication[] } }
   | { kind: "publications"; dates: Publication[] }
@@ -46,11 +52,41 @@ function dayOf(value: Publication): string | undefined {
   return Number.isFinite(timestamp) ? new Date(timestamp).toISOString().slice(0, 10) : undefined;
 }
 
+const manifestNames: Record<string, (name: string) => string> = {
+  npm: (name) => name,
+  composer: (name) => name.toLowerCase(),
+  pypi: normalizeProject,
+  cargo: (name) => name.toLowerCase().replaceAll("_", "-"),
+};
+
+/**
+ * The repository a package is published from, or undefined when that is uncertain. Go and Actions purls name their
+ * repository. Elsewhere the registry must declare it under its current name and its manifest must name the package,
+ * which rejects renamed or transferred repositories, unlisted monorepo members and forks that kept upstream metadata.
+ */
+export function verifiedRepository(purl: string, fullName: string, link: RepositoryLink): string | undefined {
+  const { type, namespace, name } = parsePurl(purl);
+  const path = namespace ? `${namespace}/${name}` : name;
+  const actual = fullName.toLowerCase();
+  let slug: string | undefined;
+  if (type === "github") slug = path;
+  else if (type === "golang") slug = /^github\.com\/([^/]+\/[^/]+)/iu.exec(path)?.[1];
+  else {
+    const comparable = manifestNames[type];
+    const { manifest } = link;
+    if (!comparable || !manifest || comparable(manifest.name) !== comparable(path)) return;
+    if (!manifest.url.toLowerCase().startsWith(`https://github.com/${actual}/`)) return;
+    slug = githubSlug(link.declared);
+  }
+  return slug?.toLowerCase() === actual ? actual : undefined;
+}
+
 export function normalizeObservations(capture: UnmaintainedCapture) {
   const { observedAt } = capture;
   if (!isIsoDate(observedAt)) throw new Error("An evidence capture needs a UTC observation day.");
   const registries = new Map<string, UnmaintainedPackage[]>();
   const unavailable: { purl: string; url: string; reason: string }[] = [];
+  const unverified: { purl: string; url: string }[] = [];
   const seen = new Set<string>();
   for (const { ecosystem, purl, checks } of capture.packages) {
     if (!/^[a-z][a-z0-9-]*$/.test(ecosystem) || purlIdentity(purl) !== purl || seen.has(purl)) {
@@ -84,8 +120,11 @@ export function normalizeObservations(capture: UnmaintainedCapture) {
       };
       switch (check.kind) {
         case "github-repository":
-          if (check.data.full_name.toLowerCase() !== check.expected || typeof check.data.archived !== "boolean") {
-            missing("The GitHub response does not identify the expected source repository and archive flag.");
+          if (typeof check.data.full_name !== "string" || typeof check.data.archived !== "boolean") {
+            missing("The GitHub response does not identify a source repository and archive flag.");
+          } else if (!verifiedRepository(purl, check.data.full_name, check)) {
+            // Not `unavailable`: an earlier observation through this link must not be retained.
+            unverified.push({ purl, url: check.url });
           } else if (check.data.archived) explicit("repository-archived");
           break;
         case "packagist": {
@@ -122,7 +161,7 @@ export function normalizeObservations(capture: UnmaintainedCapture) {
     rows.push({ purl, evidence });
     registries.set(ecosystem, rows);
   }
-  return { registries, unavailable };
+  return { registries, unavailable, unverified };
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
@@ -132,7 +171,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   if (!values.capture || !values.catalog) throw new Error("--capture and --catalog are required.");
   const read = (path: string) => JSON.parse(readFileSync(path, "utf8"));
   const capture: UnmaintainedCapture = read(values.capture);
-  const { registries, unavailable } = normalizeObservations(capture);
+  const { registries, unavailable, unverified } = normalizeObservations(capture);
   const aliases: AliasEntry[] = read("registry/aliases.json").aliases;
   const rows = [...registries.values()].flat();
   const catalog: unknown = read(values.catalog);
@@ -157,6 +196,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
       ]),
     ),
     unavailable,
+    unverifiedLinks: unverified,
   };
   if (values.write) {
     // Replace observations for the packages reviewed in this capture and preserve the rest.

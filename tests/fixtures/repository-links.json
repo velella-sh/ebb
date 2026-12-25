@@ -1,0 +1,216 @@
+[
+  {
+    "kind": "transferred",
+    "purl": "pkg:npm/left-pad",
+    "fullName": "left-pad/left-pad",
+    "declared": "git+ssh://git@github.com/stevemao/left-pad.git",
+    "manifest": {
+      "name": "left-pad",
+      "url": "https://github.com/left-pad/left-pad/blob/2fca6157fcca165438e0f9495cf0e5a4e6f71349/package.json"
+    },
+    "expected": null,
+    "source": "https://registry.npmjs.org/left-pad/latest"
+  },
+  {
+    "kind": "renamed",
+    "purl": "pkg:npm/eslint-plugin-i",
+    "fullName": "un-ts/eslint-plugin-import-x",
+    "declared": "git+https://github.com/un-es/eslint-plugin-i.git",
+    "manifest": {
+      "name": "eslint-plugin-import-x",
+      "url": "https://github.com/un-ts/eslint-plugin-import-x/blob/bd3ee1846e5a325fdc7414bb11cfa47eed84a1f3/package.json"
+    },
+    "expected": null,
+    "source": "https://registry.npmjs.org/eslint-plugin-i/latest"
+  },
+  {
+    "kind": "renamed-package",
+    "purl": "pkg:npm/coffee-script",
+    "fullName": "jashkenas/coffeescript",
+    "declared": "git://github.com/jashkenas/coffeescript.git",
+    "manifest": {
+      "name": "coffeescript",
+      "url": "https://github.com/jashkenas/coffeescript/blob/116890ee072305d3f4ad2686b70c9f28b967c11d/package.json"
+    },
+    "expected": null,
+    "source": "https://registry.npmjs.org/coffee-script/latest"
+  },
+  {
+    "kind": "monorepo",
+    "purl": "pkg:npm/%40babel/core",
+    "fullName": "babel/babel",
+    "declared": "git+https://github.com/babel/babel.git",
+    "manifest": {
+      "name": "@babel/core",
+      "url": "https://github.com/babel/babel/blob/47844bcdf682e78c2723cd3afa199577c97c4471/packages/babel-core/package.json"
+    },
+    "expected": "babel/babel",
+    "source": "https://registry.npmjs.org/@babel/core/latest"
+  },
+  {
+    "kind": "monorepo",
+    "purl": "pkg:npm/%40types/node",
+    "fullName": "DefinitelyTyped/DefinitelyTyped",
+    "declared": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+    "manifest": {
+      "name": "@types/node",
+      "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/21f1da147ae863aae0cf6b687cdacd77182d0ac5/types/node/package.json"
+    },
+    "expected": "definitelytyped/definitelytyped",
+    "source": "https://registry.npmjs.org/@types/node/latest"
+  },
+  {
+    "kind": "monorepo",
+    "purl": "pkg:npm/react-dom",
+    "fullName": "react/react",
+    "declared": "git+https://github.com/react/react.git",
+    "manifest": {
+      "name": "react-dom",
+      "url": "https://github.com/react/react/blob/599f5cd016e136d27f191af4312be13d20284397/packages/react-dom/package.json"
+    },
+    "expected": "react/react",
+    "source": "https://registry.npmjs.org/react-dom/latest"
+  },
+  {
+    "kind": "monorepo",
+    "purl": "pkg:cargo/serde_derive",
+    "fullName": "serde-rs/serde",
+    "declared": "https://github.com/serde-rs/serde",
+    "manifest": {
+      "name": "serde_derive",
+      "url": "https://github.com/serde-rs/serde/blob/8efca92505350244fc238dedb719d9d28b00bb21/serde_derive/Cargo.toml"
+    },
+    "expected": "serde-rs/serde",
+    "source": "https://crates.io/api/v1/crates/serde_derive"
+  },
+  {
+    "kind": "monorepo-root-only",
+    "purl": "pkg:npm/lodash.debounce",
+    "fullName": "lodash/lodash",
+    "declared": "git+https://github.com/lodash/lodash.git",
+    "manifest": {
+      "name": "lodash",
+      "url": "https://github.com/lodash/lodash/blob/2b5e6f7399a7b48005140b5d5c6bc6c0e62919a8/package.json"
+    },
+    "expected": null,
+    "source": "https://registry.npmjs.org/lodash.debounce/latest"
+  },
+  {
+    "kind": "monorepo-no-manifest",
+    "purl": "pkg:npm/%40zkochan/rimraf",
+    "fullName": "zkochan/packages",
+    "declared": "https://github.com/zkochan/packages/tree/main/rimraf",
+    "expected": null,
+    "source": "https://registry.npmjs.org/@zkochan/rimraf/latest"
+  },
+  {
+    "kind": "fork-keeps-upstream-url",
+    "purl": "pkg:npm/%40zkochan/js-yaml",
+    "fullName": "nodeca/js-yaml",
+    "declared": "git+https://github.com/nodeca/js-yaml.git",
+    "manifest": {
+      "name": "js-yaml",
+      "url": "https://github.com/nodeca/js-yaml/blob/18af21fa17262d41e4209fcf7c873d61c6c8425e/package.json"
+    },
+    "expected": null,
+    "source": "https://registry.npmjs.org/@zkochan/js-yaml/latest"
+  },
+  {
+    "kind": "fork-keeps-upstream-url",
+    "purl": "pkg:pypi/pillow-simd",
+    "fullName": "python-pillow/Pillow",
+    "declared": "https://github.com/python-pillow/Pillow/releases",
+    "manifest": {
+      "name": "pillow",
+      "url": "https://github.com/python-pillow/Pillow/blob/2e84efa3ffbbd416b897f301f1855d510268df11/pyproject.toml"
+    },
+    "expected": null,
+    "source": "https://pypi.org/pypi/pillow-simd/json"
+  },
+  {
+    "kind": "fork-keeps-upstream-manifest",
+    "purl": "pkg:npm/node-uuid",
+    "fullName": "broofa/node-uuid",
+    "declared": "git+https://github.com/broofa/node-uuid.git",
+    "manifest": {
+      "name": "uuid",
+      "url": "https://github.com/broofa/node-uuid/blob/5233610462ccf42ee06aaf12c72d9c54e88d81b8/package.json"
+    },
+    "expected": null,
+    "source": "https://registry.npmjs.org/node-uuid/latest"
+  },
+  {
+    "kind": "maintained-fork",
+    "purl": "pkg:npm/natives",
+    "fullName": "addaleax/natives",
+    "declared": "git+https://github.com/addaleax/natives.git",
+    "manifest": {
+      "name": "natives",
+      "url": "https://github.com/addaleax/natives/blob/77743479b77ffbfbbd052fc54ffd37f39701aed5/package.json"
+    },
+    "expected": "addaleax/natives",
+    "source": "https://registry.npmjs.org/natives/latest"
+  },
+  {
+    "kind": "variant-distribution",
+    "purl": "pkg:pypi/psycopg2-binary",
+    "fullName": "psycopg/psycopg2",
+    "declared": "https://github.com/psycopg/psycopg2",
+    "manifest": {
+      "name": "psycopg2",
+      "url": "https://github.com/psycopg/psycopg2/blob/7d0375492ec3707b82b89f632c9654b400466d86/setup.py"
+    },
+    "expected": null,
+    "source": "https://pypi.org/pypi/psycopg2-binary/json"
+  },
+  {
+    "kind": "plain",
+    "purl": "pkg:pypi/requests",
+    "fullName": "psf/requests",
+    "declared": "https://github.com/psf/requests",
+    "manifest": {
+      "name": "requests",
+      "url": "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/pyproject.toml"
+    },
+    "expected": "psf/requests",
+    "source": "https://pypi.org/pypi/requests/json"
+  },
+  {
+    "kind": "plain",
+    "purl": "pkg:composer/doctrine/cache",
+    "fullName": "doctrine/cache",
+    "declared": "https://github.com/doctrine/cache.git",
+    "manifest": {
+      "name": "doctrine/cache",
+      "url": "https://github.com/doctrine/cache/blob/e0a9919443c1e918251c23b65eddd9a66fafacb3/composer.json"
+    },
+    "expected": "doctrine/cache",
+    "source": "https://repo.packagist.org/p2/doctrine/cache.json"
+  },
+  {
+    "kind": "plain",
+    "purl": "pkg:composer/fzaninotto/faker",
+    "fullName": "fzaninotto/Faker",
+    "declared": "https://github.com/fzaninotto/Faker.git",
+    "manifest": {
+      "name": "fzaninotto/faker",
+      "url": "https://github.com/fzaninotto/Faker/blob/5ffe7db6c80f441f150fc88008d64e64af66634b/composer.json"
+    },
+    "expected": "fzaninotto/faker",
+    "source": "https://repo.packagist.org/p2/fzaninotto/faker.json"
+  },
+  {
+    "kind": "path-identity",
+    "purl": "pkg:golang/github.com/golang/dep",
+    "fullName": "golang/dep",
+    "expected": "golang/dep",
+    "source": "https://github.com/golang/dep/tree/f13583b555deaa6742f141a9c1185af947720d60"
+  },
+  {
+    "kind": "path-identity",
+    "purl": "pkg:github/actions-rs/cargo",
+    "fullName": "actions-rs/cargo",
+    "expected": "actions-rs/cargo",
+    "source": "https://github.com/actions-rs/cargo/tree/9e120dd99b0fbad1c065f686657e914e76bd7b72"
+  }
+]
