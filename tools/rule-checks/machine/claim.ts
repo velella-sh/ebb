@@ -1,4 +1,5 @@
 import { policies, policyDocument } from "../../importers/security-md.js";
+import { releasesUrl, rollingPolicyOf } from "../../importers/support-policies.js";
 import { purlIdentity, parsePurl } from "../../../src/purl.js";
 import type { RegistryV2Rule } from "../../../src/registry.js";
 import { parseVers, validateVersVersions, versContains, versionScheme } from "../../../src/vers.js";
@@ -308,6 +309,8 @@ function readFlag(rule: RegistryV2Rule, url: string, pointer: string, document: 
 // A version inventory and its pages or POMs are supporting captures from the same package endpoint.
 export function recordsClaim(rule: RegistryV2Rule, url: string): boolean {
   if (rule.sources.some((source) => source.url === url || source.archiveUrl === url)) return true;
+  const rolling = rollingPolicyOf(rule);
+  if (rolling) return url === releasesUrl(rolling);
   const { type, name, namespace } = parsePurl(rule.purl);
   const sourceProvider = rule.sources.some((source) => provider(source.url) === type);
   if (!sourceProvider) return false;
@@ -480,6 +483,8 @@ export function matchingClaimReferences(
   rule: RegistryV2Rule,
   captures: ReadonlyMap<string, Capture>,
 ): ClaimReference[] {
+  // A derived policy date reads publication times; deprecation flags in that listing are another claim.
+  if (rollingPolicyOf(rule)) return [];
   return [...captures].flatMap(([url, capture]) => {
     if (!provider(url) || !recordsClaim(rule, url)) return [];
     const pointers = recordedClaimPointers(url, capture.body);

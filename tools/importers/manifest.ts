@@ -1,4 +1,5 @@
 import { securityMd } from "./security-md.js";
+import { supportPolicies } from "./support-policies.js";
 import { pathToFileURL } from "node:url";
 import { writeFile } from "node:fs/promises";
 import { readFile } from "node:fs/promises";
@@ -118,6 +119,7 @@ const implementations: readonly RegisteredImporter[] = [
   debianSupportDepthImporter(debianSupportDepthSelection),
   declaredImporter(),
   securityMd,
+  supportPolicies,
   postgresqlVersioningImporter,
   databaseVendorLifecycleImporter,
   dotnetReleasesImporter,
@@ -228,6 +230,7 @@ const policies: Record<string, Policy> = {
     freshnessDays: 90,
   },
   "python-release-lines": { freshnessDays: 30, schedule: "manual" },
+  "support-policies": { freshnessDays: 30 },
   "security-md-lines": {
     freshnessDays: 30,
     schedule: "manual",

@@ -981,6 +981,13 @@
       "oneOff": false
     },
     {
+      "path": "tools/coverage/rolling-support-policies.ts",
+      "callers": ["tests/coverage-report/rolling-support-policies.test.ts"],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/coverage/runtimes.ts",
       "callers": [
         ".github/workflows/deploy-site.yml",
@@ -3589,6 +3596,20 @@
       "callers": [
         "tests/importers/shell-1.test.ts",
         "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/support-policies.ts",
+      "callers": [
+        "tests/conformance/support-policies.test.ts",
+        "tests/importers/support-policies.test.ts",
+        "tools/coverage/rolling-support-policies.ts",
+        "tools/importers/manifest.ts",
+        "tools/rule-checks/machine/claim.ts",
+        "tools/rule-checks/machine/vendor.ts"
       ],
       "folder": "tools/importers",
       "unused": false,

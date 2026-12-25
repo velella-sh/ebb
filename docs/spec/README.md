@@ -49,6 +49,7 @@ The Lifecycle Format has no version number. Producers and consumers MUST NOT ide
 | [Maintainer declarations](https://velella.sh/ebb/spec/declaration/) | Optional profile for JSON, npm and Python declarations |
 | [Interchange mappings](https://velella.sh/ebb/spec/mapping/) | Informative projections and the optional SBOM lifecycle profile |
 | [Evidence resolution](https://velella.sh/ebb/spec/evidence-resolution/) | Additive offline compatibility evidence-resolution contract |
+| [Rolling support policies](https://velella.sh/ebb/spec/support-policies/) | How a rolling policy and publication dates date a release line |
 | [Support context](https://velella.sh/ebb/spec/support-context/) | Additive offline deployment support-context contract |
 | [Lifecycle consequences](https://velella.sh/ebb/spec/lifecycle-consequences/) | Additive offline operational consequence contract |
 | [Python compatibility](https://velella.sh/ebb/spec/python-compatibility/) | Additive offline documented Python support and installability contract |

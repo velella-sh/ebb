@@ -13,6 +13,7 @@ import type { Locators, Target } from "../../vendor-drift/locator.js";
 import { officialDocument } from "../../sources/source-independence.js";
 import type { Capture } from "./claim.js";
 import { supportTable } from "../../importers/security-md.js";
+import { policyRules, releasesUrl, rollingPolicyOf } from "../../importers/support-policies.js";
 import { osReleaseUrl } from "../../importers/os-releases.js";
 import { vendorPhasePair } from "../../importers/vendor-lines.js";
 import { PAGE_URL as APPLE_PAGE_URL, parseNotices } from "../../importers/apple-submission-rules.js";
@@ -717,6 +718,26 @@ function celerySupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, 
   return row && { location: `${page.url}: ${row.label} is not supported`, date: false, authoritative: true };
 }
 
+// Replays a rolling support policy from the recorded policy page and npm publication times.
+function rollingSupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  const policy = rollingPolicyOf(rule);
+  const source = policy && rule.sources.find(({ url }) => url === policy.source.url);
+  if (!policy || !source) return;
+  const page = captures.get(source.archiveUrl ?? source.url);
+  const releases = captures.get(releasesUrl(policy));
+  if (!page || !releases) return;
+  const derived = policyRules(policy, page.body, releases.body, releases.at).find(
+    ({ vers, event }) => vers === rule.vers && event === rule.event,
+  );
+  return (
+    derived && {
+      location: `${page.url} and ${releases.url}`,
+      date: derived.deadline === rule.deadline,
+      authoritative: true,
+    }
+  );
+}
+
 type VendorClaim =
   | { location: string; date: boolean; authoritative: boolean; reason?: never }
   | { reason: string; location?: never; date?: never; authoritative?: never };
@@ -744,6 +765,7 @@ export function vendorClaim(
     appleSubmissionClaim(rule, captures) ??
     wagtailSupportClaim(rule, captures) ??
     celerySupportClaim(rule, captures) ??
+    rollingSupportClaim(rule, captures) ??
     vendorFeedClaim(rule, captures);
   if (typed) return typed;
   const found: { target: Target; block: string; date: boolean; url: string; official: boolean }[] = [];
