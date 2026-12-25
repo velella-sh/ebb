@@ -72,6 +72,7 @@ test("measureLineRecall counts covered lines and classifies missing lines", () =
     schemaVersion: "ebb.library-lines.v1",
     library: "demo",
     purl: "pkg:npm/demo",
+    purls: ["pkg:npm/demo", "pkg:docker/library/demo"],
     ecosystem: "npm",
     reviewedAt: "2026-12-25",
     sources: [{ title: "fixture", url: "https://example.com/demo", accessedAt: "2026-12-25" }],
@@ -79,21 +80,23 @@ test("measureLineRecall counts covered lines and classifies missing lines", () =
       { id: "1.x", sampleVersion: "1.5.0", lineVers: "vers:npm/>=1.0.0|<2.0.0" },
       { id: "2.x", sampleVersion: "2.1.0", lineVers: "vers:npm/>=2.0.0|<3.0.0" },
       { id: "3.x", sampleVersion: "3.0.0", lineVers: "vers:npm/>=3.0.0|<4.0.0" },
-      { id: "4.x", sampleVersion: "4.0.0", lineVers: "vers:npm/>=4.0.0|<5.0.0" },
+      { id: "4.x", sampleVersion: "4.2.0", lineVers: "vers:npm/>=4.0.0|<5.0.0" },
+      { id: "5.x", sampleVersion: "5.0.0", lineVers: "vers:npm/>=5.0.0|<6.0.0" },
     ],
   };
   const rules = [
     rule("line-1", { ecosystem: "npm", purl: "pkg:npm/demo", vers: "vers:npm/>=1.0.0-0|<2.0.0-0" }),
     rule("exact-3", { ecosystem: "npm", purl: "pkg:npm/demo", vers: "vers:npm/3.0.0" }),
+    rule("image-4", { ecosystem: "container", purl: "pkg:docker/library/demo", vers: "vers:semver/>=4.0.0|<4.5.0" }),
   ];
   const report = measureLineRecall([library], cohort, rules, "2026-12-25", "a".repeat(40));
   assert.equal(report.asOf, "2026-12-25");
   assert.equal(report.week, "2026-12-21");
   assert.equal(report.commit, "a".repeat(40));
-  assert.deepEqual(report.cohort, { libraries: 1, lines: 4 });
-  assert.equal(report.covered, 2);
+  assert.deepEqual(report.cohort, { libraries: 1, lines: 5 });
+  assert.equal(report.covered, 3);
   assert.equal(report.gaps, 2);
-  assert.equal(report.recall, 0.5);
+  assert.equal(report.recall, 3 / 5);
   assert.deepEqual(report.byReason, {
     "no-official-policy": 1,
     "unclear-source": 0,
@@ -103,10 +106,10 @@ test("measureLineRecall counts covered lines and classifies missing lines", () =
     report.items.map(({ line, reason }) => [line, reason]),
     [
       ["2.x", "no-official-policy"],
-      ["4.x", "not-yet-imported"],
+      ["5.x", "not-yet-imported"],
     ],
   );
-  assert.match(formatLineRecallText(report), /2 of 4 lines covered \(50\.0%\); 2 gaps/u);
+  assert.match(formatLineRecallText(report), /3 of 5 lines covered \(60\.0%\); 2 gaps/u);
 
   const missing: LibraryCohort = { ...cohort, gaps: {} };
   assert.throws(
@@ -118,13 +121,16 @@ test("measureLineRecall counts covered lines and classifies missing lines", () =
 test("the committed line recall history lists every gap with one recorded reason", async () => {
   const weeks = await loadLineRecallWeeks("metrics/coverage/line-recall");
   assert.ok(weeks.length > 0);
-  const report = weeks.at(-1)!;
-  assert.equal(report.week, "2026-12-21");
-  assert.ok(report.items.length > 0);
-  for (const item of report.items) {
-    assert.ok((GAP_REASONS as readonly string[]).includes(item.reason), `${item.library}/${item.line}`);
+  assert.ok(weeks.some((report) => report.week === "2026-12-21"));
+  let gaps = 0;
+  for (const report of weeks) {
+    gaps += report.items.length;
+    for (const item of report.items) {
+      assert.ok((GAP_REASONS as readonly string[]).includes(item.reason), `${item.library}/${item.line}`);
+    }
+    assert.match(formatLineRecallText(report), /Line recall/u);
   }
-  assert.match(formatLineRecallText(report), /Line recall/u);
+  assert.ok(gaps > 0);
 });
 
 test("the line recall CLI writes the weekly metric and validates arguments", async (t) => {
@@ -185,8 +191,8 @@ test("the live measurement has one outcome for every expected library line", asy
   const gaps = new Map(report.items.map((item) => [`${item.library}/${item.line}`, item]));
   assert.equal(gaps.size, report.items.length);
   for (const library of libraries) {
-    const identity = purlIdentity(library.purl);
-    const matching = rules.filter((rule) => purlIdentity(rule.purl) === identity);
+    const identities = new Set(library.purls.map((purl) => purlIdentity(purl)));
+    const matching = rules.filter((rule) => identities.has(purlIdentity(rule.purl)));
     for (const line of library.lines) {
       const gap = gaps.get(`${library.library}/${line.id}`);
       const covered = matching.some((rule) => versContains(rule.vers, line.sampleVersion));

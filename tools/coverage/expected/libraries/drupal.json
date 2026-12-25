@@ -2,6 +2,10 @@
   "schemaVersion": "ebb.library-lines.v1",
   "library": "drupal",
   "purl": "pkg:composer/drupal/core",
+  "purls": [
+    "pkg:composer/drupal/core",
+    "pkg:docker/library/drupal"
+  ],
   "ecosystem": "composer",
   "reviewedAt": "2026-12-20",
   "sources": [

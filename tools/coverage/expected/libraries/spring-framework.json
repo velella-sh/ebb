@@ -2,6 +2,22 @@
   "schemaVersion": "ebb.library-lines.v1",
   "library": "spring-framework",
   "purl": "pkg:maven/org.springframework/spring-aop",
+  "purls": [
+    "pkg:maven/org.springframework/spring-aop",
+    "pkg:maven/org.springframework/spring-beans",
+    "pkg:maven/org.springframework/spring-context",
+    "pkg:maven/org.springframework/spring-core",
+    "pkg:maven/org.springframework/spring-expression",
+    "pkg:maven/org.springframework/spring-jdbc",
+    "pkg:maven/org.springframework/spring-jms",
+    "pkg:maven/org.springframework/spring-messaging",
+    "pkg:maven/org.springframework/spring-orm",
+    "pkg:maven/org.springframework/spring-oxm",
+    "pkg:maven/org.springframework/spring-tx",
+    "pkg:maven/org.springframework/spring-web",
+    "pkg:maven/org.springframework/spring-webmvc",
+    "pkg:maven/org.springframework/spring-websocket"
+  ],
   "ecosystem": "maven",
   "reviewedAt": "2026-12-20",
   "sources": [

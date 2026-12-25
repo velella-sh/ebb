@@ -43,6 +43,7 @@ export interface ExpectedLibrary {
   schemaVersion: "ebb.library-lines.v1";
   library: string;
   purl: string;
+  purls: string[];
   ecosystem: string;
   reviewedAt: string;
   sources: ExpectedLibrarySource[];
@@ -220,6 +221,7 @@ export function buildExpectedLibraries(history: PublicationHistory, cohort: Libr
       schemaVersion: "ebb.library-lines.v1",
       library: id,
       purl,
+      purls: product.purls,
       ecosystem,
       reviewedAt: product.history.source.accessedAt,
       sources: [
@@ -260,6 +262,11 @@ export async function loadExpectedLibraries(root = ROOT): Promise<ExpectedLibrar
       typeof value.library !== "string" ||
       `${value.library}.json` !== name ||
       typeof value.purl !== "string" ||
+      !Array.isArray(value.purls) ||
+      value.purls.length === 0 ||
+      value.purls.some((purl) => typeof purl !== "string" || !purl.startsWith("pkg:")) ||
+      new Set(value.purls).size !== value.purls.length ||
+      !value.purls.includes(value.purl) ||
       typeof value.ecosystem !== "string" ||
       typeof value.reviewedAt !== "string" ||
       !Array.isArray(value.sources) ||
@@ -318,8 +325,8 @@ export function measureLineRecall(
   let lines = 0;
   let covered = 0;
   for (const library of libraries) {
-    const identity = purlIdentity(library.purl);
-    const matching = rules.filter((rule) => purlIdentity(rule.purl) === identity);
+    const identities = new Set(library.purls.map((purl) => purlIdentity(purl)));
+    const matching = rules.filter((rule) => identities.has(purlIdentity(rule.purl)));
     const reasons = cohort.gaps[library.library];
     for (const line of library.lines) {
       lines += 1;

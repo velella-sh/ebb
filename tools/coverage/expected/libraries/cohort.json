@@ -55,24 +55,8 @@
       }
     },
     "drupal": {
-      "reason": "unclear-source",
-      "note": "The core release schedule covers current majors; the older minor lines predate it.",
-      "lines": {
-        "10.0": "not-yet-imported",
-        "10.1": "not-yet-imported",
-        "10.2": "not-yet-imported",
-        "10.3": "not-yet-imported",
-        "10.4": "not-yet-imported",
-        "10.5": "not-yet-imported",
-        "10.6": "not-yet-imported",
-        "11.0": "not-yet-imported",
-        "11.1": "not-yet-imported",
-        "11.2": "not-yet-imported",
-        "11.3": "not-yet-imported",
-        "11.4": "not-yet-imported",
-        "11.5": "not-yet-imported",
-        "12.0": "not-yet-imported"
-      }
+      "reason": "not-yet-imported",
+      "note": "The core release schedule and the 10.5-and-older image rule cover earlier lines; the remaining lines are not imported for the composer package yet."
     },
     "eslint": {
       "reason": "no-official-policy",
