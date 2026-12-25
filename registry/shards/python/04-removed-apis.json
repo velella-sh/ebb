@@ -1,0 +1,4488 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "python",
+  "rules": [
+    {
+      "id": "python.symbol.asyncio.coroutine.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.11",
+      "event": "removed",
+      "title": "asyncio.coroutine and CoroWrapper removed in Python 3.11",
+      "summary": "What's New in Python 3.11 lists asyncio.coroutine and CoroWrapper as removed.",
+      "severity": "high",
+      "replacement": "async def",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python",
+          "name": "async def",
+          "kind": "successor"
+        }
+      ],
+      "sources": [
+        {
+          "title": "What's New in Python 3.11",
+          "url": "https://docs.python.org/3/whatsnew/3.11.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 664 release schedule",
+          "url": "https://peps.python.org/pep-0664/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0664.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "asyncio",
+          "symbol": "coroutine",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "asyncio.coroutines",
+          "symbol": "coroutine",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "asyncio.coroutines",
+          "symbol": "CoroWrapper",
+          "shape": "reference"
+        }
+      ],
+      "deadline": "2022-10-24"
+    },
+    {
+      "id": "python.module.binhex.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.11",
+      "event": "removed",
+      "title": "the binhex module removed in Python 3.11",
+      "summary": "What's New in Python 3.11 lists the binhex module as removed.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "What's New in Python 3.11",
+          "url": "https://docs.python.org/3/whatsnew/3.11.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 664 release schedule",
+          "url": "https://peps.python.org/pep-0664/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0664.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "binhex"
+        }
+      ],
+      "deadline": "2022-10-24",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.python.org/3/whatsnew/3.11.html"
+      }
+    },
+    {
+      "id": "python.symbol.binascii.hqx.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.11",
+      "event": "removed",
+      "title": "the binascii hqx functions removed in Python 3.11",
+      "summary": "What's New in Python 3.11 lists the binascii hqx functions as removed.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "What's New in Python 3.11",
+          "url": "https://docs.python.org/3/whatsnew/3.11.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 664 release schedule",
+          "url": "https://peps.python.org/pep-0664/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0664.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "binascii",
+          "symbol": "a2b_hqx",
+          "shape": "call"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "binascii",
+          "symbol": "b2a_hqx",
+          "shape": "call"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "binascii",
+          "symbol": "rlecode_hqx",
+          "shape": "call"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "binascii",
+          "symbol": "rldecode_hqx",
+          "shape": "call"
+        }
+      ],
+      "deadline": "2022-10-24",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.python.org/3/whatsnew/3.11.html"
+      }
+    },
+    {
+      "id": "python.symbol.gettext.codeset.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.11",
+      "event": "removed",
+      "title": "the gettext l*gettext and bind_textdomain_codeset functions removed in Python 3.11",
+      "summary": "What's New in Python 3.11 lists the gettext l*gettext and bind_textdomain_codeset functions as removed.",
+      "severity": "high",
+      "replacement": "gettext, ngettext and their domain variants",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python",
+          "name": "gettext, ngettext and their domain variants",
+          "kind": "successor"
+        }
+      ],
+      "sources": [
+        {
+          "title": "What's New in Python 3.11",
+          "url": "https://docs.python.org/3/whatsnew/3.11.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 664 release schedule",
+          "url": "https://peps.python.org/pep-0664/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0664.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "gettext",
+          "symbol": "lgettext",
+          "shape": "call"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "gettext",
+          "symbol": "ldgettext",
+          "shape": "call"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "gettext",
+          "symbol": "lngettext",
+          "shape": "call"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "gettext",
+          "symbol": "ldngettext",
+          "shape": "call"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "gettext",
+          "symbol": "bind_textdomain_codeset",
+          "shape": "call"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "gettext",
+          "symbol": "translation",
+          "shape": "option",
+          "option": "codeset"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "gettext",
+          "symbol": "install",
+          "shape": "option",
+          "option": "codeset"
+        }
+      ],
+      "deadline": "2022-10-24"
+    },
+    {
+      "id": "python.symbol.inspect.getargspec.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.11",
+      "event": "removed",
+      "title": "inspect.getargspec, formatargspec and the Signature.from_* constructors removed in Python 3.11",
+      "summary": "What's New in Python 3.11 lists inspect.getargspec, formatargspec and the Signature.from_* constructors as removed.",
+      "severity": "high",
+      "replacement": "inspect.signature",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python",
+          "name": "inspect.signature",
+          "kind": "successor"
+        }
+      ],
+      "sources": [
+        {
+          "title": "What's New in Python 3.11",
+          "url": "https://docs.python.org/3/whatsnew/3.11.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 664 release schedule",
+          "url": "https://peps.python.org/pep-0664/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0664.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "inspect",
+          "symbol": "getargspec",
+          "shape": "call"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "inspect",
+          "symbol": "formatargspec",
+          "shape": "call"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "inspect",
+          "symbol": "Signature.from_builtin",
+          "shape": "call"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "inspect",
+          "symbol": "Signature.from_function",
+          "shape": "call"
+        }
+      ],
+      "deadline": "2022-10-24"
+    },
+    {
+      "id": "python.symbol.smtpd.mailmanproxy.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.11",
+      "event": "removed",
+      "title": "smtpd.MailmanProxy removed in Python 3.11",
+      "summary": "What's New in Python 3.11 lists smtpd.MailmanProxy as removed.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "What's New in Python 3.11",
+          "url": "https://docs.python.org/3/whatsnew/3.11.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 664 release schedule",
+          "url": "https://peps.python.org/pep-0664/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0664.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "smtpd",
+          "symbol": "MailmanProxy",
+          "shape": "call"
+        }
+      ],
+      "deadline": "2022-10-24",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.python.org/3/whatsnew/3.11.html"
+      }
+    },
+    {
+      "id": "python.symbol.importlib.abc.finder.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.12",
+      "event": "removed",
+      "title": "importlib.abc.Finder removed in Python 3.12",
+      "summary": "What's New in Python 3.12 lists importlib.abc.Finder as removed.",
+      "severity": "high",
+      "replacement": "importlib.abc.MetaPathFinder or PathEntryFinder",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python",
+          "name": "importlib.abc.MetaPathFinder or PathEntryFinder",
+          "kind": "successor"
+        }
+      ],
+      "sources": [
+        {
+          "title": "What's New in Python 3.12",
+          "url": "https://docs.python.org/3/whatsnew/3.12.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/096a7a6a5d7683234934428ed877ef5c360c3fa1/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0693.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "importlib.abc",
+          "symbol": "Finder",
+          "shape": "reference"
+        }
+      ],
+      "deadline": "2023-10-02"
+    },
+    {
+      "id": "python.symbol.pkgutil.impimporter.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.12",
+      "event": "removed",
+      "title": "pkgutil.ImpImporter and ImpLoader removed in Python 3.12",
+      "summary": "What's New in Python 3.12 lists pkgutil.ImpImporter and ImpLoader as removed.",
+      "severity": "high",
+      "replacement": "importlib.machinery",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python",
+          "name": "importlib.machinery",
+          "kind": "successor"
+        }
+      ],
+      "sources": [
+        {
+          "title": "What's New in Python 3.12",
+          "url": "https://docs.python.org/3/whatsnew/3.12.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/096a7a6a5d7683234934428ed877ef5c360c3fa1/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0693.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "pkgutil",
+          "symbol": "ImpImporter",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "pkgutil",
+          "symbol": "ImpLoader",
+          "shape": "reference"
+        }
+      ],
+      "deadline": "2023-10-02"
+    },
+    {
+      "id": "python.symbol.ftplib.ssl-version.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.12",
+      "event": "removed",
+      "title": "ftplib.FTP_TLS.ssl_version removed in Python 3.12",
+      "summary": "What's New in Python 3.12 lists ftplib.FTP_TLS.ssl_version as removed.",
+      "severity": "high",
+      "replacement": "the context parameter",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python",
+          "name": "the context parameter",
+          "kind": "successor"
+        }
+      ],
+      "sources": [
+        {
+          "title": "What's New in Python 3.12",
+          "url": "https://docs.python.org/3/whatsnew/3.12.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/096a7a6a5d7683234934428ed877ef5c360c3fa1/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0693.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "ftplib",
+          "symbol": "FTP_TLS.ssl_version",
+          "shape": "reference"
+        }
+      ],
+      "deadline": "2023-10-02"
+    },
+    {
+      "id": "python.symbol.stdlib.keyfile-certfile.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.12",
+      "event": "removed",
+      "title": "the keyfile, certfile and check_hostname parameters of ftplib, imaplib, poplib, smtplib and http.client removed in Python 3.12",
+      "summary": "What's New in Python 3.12 lists the keyfile, certfile and check_hostname parameters of ftplib, imaplib, poplib, smtplib and http.client as removed.",
+      "severity": "high",
+      "replacement": "the context parameter (ssl_context in imaplib)",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python",
+          "name": "the context parameter (ssl_context in imaplib)",
+          "kind": "successor"
+        }
+      ],
+      "sources": [
+        {
+          "title": "What's New in Python 3.12",
+          "url": "https://docs.python.org/3/whatsnew/3.12.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/096a7a6a5d7683234934428ed877ef5c360c3fa1/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0693.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "ftplib",
+          "symbol": "FTP_TLS",
+          "shape": "option",
+          "option": "keyfile"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "ftplib",
+          "symbol": "FTP_TLS",
+          "shape": "option",
+          "option": "certfile"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "imaplib",
+          "symbol": "IMAP4_SSL",
+          "shape": "option",
+          "option": "keyfile"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "imaplib",
+          "symbol": "IMAP4_SSL",
+          "shape": "option",
+          "option": "certfile"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "poplib",
+          "symbol": "POP3_SSL",
+          "shape": "option",
+          "option": "keyfile"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "poplib",
+          "symbol": "POP3_SSL",
+          "shape": "option",
+          "option": "certfile"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "smtplib",
+          "symbol": "SMTP_SSL",
+          "shape": "option",
+          "option": "keyfile"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "smtplib",
+          "symbol": "SMTP_SSL",
+          "shape": "option",
+          "option": "certfile"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "http.client",
+          "symbol": "HTTPSConnection",
+          "shape": "option",
+          "option": "key_file"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "http.client",
+          "symbol": "HTTPSConnection",
+          "shape": "option",
+          "option": "cert_file"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "http.client",
+          "symbol": "HTTPSConnection",
+          "shape": "option",
+          "option": "check_hostname"
+        }
+      ],
+      "deadline": "2023-10-02"
+    },
+    {
+      "id": "python.symbol.unittest.texttestresult-alias.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.12",
+      "event": "removed",
+      "title": "unittest._TextTestResult removed in Python 3.12",
+      "summary": "What's New in Python 3.12 lists unittest._TextTestResult as removed.",
+      "severity": "high",
+      "replacement": "unittest.TextTestResult",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python",
+          "name": "unittest.TextTestResult",
+          "kind": "successor"
+        }
+      ],
+      "sources": [
+        {
+          "title": "What's New in Python 3.12",
+          "url": "https://docs.python.org/3/whatsnew/3.12.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/096a7a6a5d7683234934428ed877ef5c360c3fa1/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0693.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "unittest",
+          "symbol": "_TextTestResult",
+          "shape": "reference"
+        }
+      ],
+      "deadline": "2023-10-02"
+    },
+    {
+      "id": "python.symbol.configparser.legacyinterpolation.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.13",
+      "event": "removed",
+      "title": "configparser.LegacyInterpolation removed in Python 3.13",
+      "summary": "What's New in Python 3.13 lists configparser.LegacyInterpolation as removed.",
+      "severity": "high",
+      "replacement": "BasicInterpolation or ExtendedInterpolation",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python",
+          "name": "BasicInterpolation or ExtendedInterpolation",
+          "kind": "successor"
+        }
+      ],
+      "sources": [
+        {
+          "title": "What's New in Python 3.13",
+          "url": "https://docs.python.org/3/whatsnew/3.13.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0719.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "configparser",
+          "symbol": "LegacyInterpolation",
+          "shape": "reference"
+        }
+      ],
+      "deadline": "2024-10-07"
+    },
+    {
+      "id": "python.symbol.opcode.pseudo.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.13",
+      "event": "removed",
+      "title": "opcode.is_pseudo, MIN_PSEUDO_OPCODE, MAX_PSEUDO_OPCODE and ENABLE_SPECIALIZATION removed in Python 3.13",
+      "summary": "What's New in Python 3.13 lists opcode.is_pseudo, MIN_PSEUDO_OPCODE, MAX_PSEUDO_OPCODE and ENABLE_SPECIALIZATION as removed.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "What's New in Python 3.13",
+          "url": "https://docs.python.org/3/whatsnew/3.13.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0719.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "opcode",
+          "symbol": "is_pseudo",
+          "shape": "call"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "opcode",
+          "symbol": "MIN_PSEUDO_OPCODE",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "opcode",
+          "symbol": "MAX_PSEUDO_OPCODE",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "opcode",
+          "symbol": "ENABLE_SPECIALIZATION",
+          "shape": "reference"
+        }
+      ],
+      "deadline": "2024-10-07",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.python.org/3/whatsnew/3.13.html"
+      }
+    },
+    {
+      "id": "python.symbol.re.template.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.13",
+      "event": "removed",
+      "title": "re.template, re.TEMPLATE and re.T removed in Python 3.13",
+      "summary": "What's New in Python 3.13 lists re.template, re.TEMPLATE and re.T as removed.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "What's New in Python 3.13",
+          "url": "https://docs.python.org/3/whatsnew/3.13.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0719.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "re",
+          "symbol": "template",
+          "shape": "call"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "re",
+          "symbol": "TEMPLATE",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "re",
+          "symbol": "T",
+          "shape": "reference"
+        }
+      ],
+      "deadline": "2024-10-07",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.python.org/3/whatsnew/3.13.html"
+      }
+    },
+    {
+      "id": "python.module.tkinter.tix.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.13",
+      "event": "removed",
+      "title": "the tkinter.tix module removed in Python 3.13",
+      "summary": "What's New in Python 3.13 lists the tkinter.tix module as removed.",
+      "severity": "high",
+      "replacement": "tkinter.ttk",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python",
+          "name": "tkinter.ttk",
+          "kind": "successor"
+        }
+      ],
+      "sources": [
+        {
+          "title": "What's New in Python 3.13",
+          "url": "https://docs.python.org/3/whatsnew/3.13.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0719.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "tkinter.tix"
+        }
+      ],
+      "deadline": "2024-10-07"
+    },
+    {
+      "id": "python.module.typing.io-re.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.13",
+      "event": "removed",
+      "title": "the typing.io and typing.re namespaces removed in Python 3.13",
+      "summary": "What's New in Python 3.13 lists the typing.io and typing.re namespaces as removed.",
+      "severity": "high",
+      "replacement": "direct imports from typing",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python",
+          "name": "direct imports from typing",
+          "kind": "successor"
+        }
+      ],
+      "sources": [
+        {
+          "title": "What's New in Python 3.13",
+          "url": "https://docs.python.org/3/whatsnew/3.13.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0719.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "typing.io"
+        },
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "typing.re"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "typing",
+          "symbol": "io",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "typing",
+          "symbol": "re",
+          "shape": "reference"
+        }
+      ],
+      "deadline": "2024-10-07"
+    },
+    {
+      "id": "python.symbol.argparse.booleanoptionalaction-params.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.14",
+      "event": "removed",
+      "title": "the type, choices and metavar parameters of argparse.BooleanOptionalAction removed in Python 3.14",
+      "summary": "What's New in Python 3.14 lists the type, choices and metavar parameters of argparse.BooleanOptionalAction as removed.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "What's New in Python 3.14",
+          "url": "https://docs.python.org/3/whatsnew/3.14.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 745 release schedule",
+          "url": "https://peps.python.org/pep-0745/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "argparse",
+          "symbol": "BooleanOptionalAction",
+          "shape": "option",
+          "option": "type"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "argparse",
+          "symbol": "BooleanOptionalAction",
+          "shape": "option",
+          "option": "choices"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "argparse",
+          "symbol": "BooleanOptionalAction",
+          "shape": "option",
+          "option": "metavar"
+        }
+      ],
+      "deadline": "2025-10-07",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.python.org/3/whatsnew/3.14.html"
+      }
+    },
+    {
+      "id": "python.symbol.ast.constant-aliases.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.14",
+      "event": "removed",
+      "title": "ast.Bytes, Ellipsis, NameConstant, Num and Str removed in Python 3.14",
+      "summary": "What's New in Python 3.14 lists ast.Bytes, Ellipsis, NameConstant, Num and Str as removed.",
+      "severity": "high",
+      "replacement": "ast.Constant",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python",
+          "name": "ast.Constant",
+          "kind": "successor"
+        }
+      ],
+      "sources": [
+        {
+          "title": "What's New in Python 3.14",
+          "url": "https://docs.python.org/3/whatsnew/3.14.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 745 release schedule",
+          "url": "https://peps.python.org/pep-0745/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "ast",
+          "symbol": "Bytes",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "ast",
+          "symbol": "Ellipsis",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "ast",
+          "symbol": "NameConstant",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "ast",
+          "symbol": "Num",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "ast",
+          "symbol": "Str",
+          "shape": "reference"
+        }
+      ],
+      "deadline": "2025-10-07"
+    },
+    {
+      "id": "python.symbol.asyncio.child-watchers.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.14",
+      "event": "removed",
+      "title": "the asyncio child watcher classes and functions removed in Python 3.14",
+      "summary": "What's New in Python 3.14 lists the asyncio child watcher classes and functions as removed.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "What's New in Python 3.14",
+          "url": "https://docs.python.org/3/whatsnew/3.14.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 745 release schedule",
+          "url": "https://peps.python.org/pep-0745/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "asyncio",
+          "symbol": "AbstractChildWatcher",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "asyncio",
+          "symbol": "FastChildWatcher",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "asyncio",
+          "symbol": "MultiLoopChildWatcher",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "asyncio",
+          "symbol": "PidfdChildWatcher",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "asyncio",
+          "symbol": "SafeChildWatcher",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "asyncio",
+          "symbol": "ThreadedChildWatcher",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "asyncio",
+          "symbol": "get_child_watcher",
+          "shape": "call"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "asyncio",
+          "symbol": "set_child_watcher",
+          "shape": "call"
+        }
+      ],
+      "deadline": "2025-10-07",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.python.org/3/whatsnew/3.14.html"
+      }
+    },
+    {
+      "id": "python.symbol.email.utils.localtime-isdst.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.14",
+      "event": "removed",
+      "title": "the isdst parameter of email.utils.localtime removed in Python 3.14",
+      "summary": "What's New in Python 3.14 lists the isdst parameter of email.utils.localtime as removed.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "What's New in Python 3.14",
+          "url": "https://docs.python.org/3/whatsnew/3.14.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 745 release schedule",
+          "url": "https://peps.python.org/pep-0745/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "email.utils",
+          "symbol": "localtime",
+          "shape": "option",
+          "option": "isdst"
+        }
+      ],
+      "deadline": "2025-10-07",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.python.org/3/whatsnew/3.14.html"
+      }
+    },
+    {
+      "id": "python.symbol.importlib.abc.resources.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.14",
+      "event": "removed",
+      "title": "importlib.abc.ResourceReader, Traversable and TraversableResources removed in Python 3.14",
+      "summary": "What's New in Python 3.14 lists importlib.abc.ResourceReader, Traversable and TraversableResources as removed.",
+      "severity": "high",
+      "replacement": "importlib.resources.abc",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python",
+          "name": "importlib.resources.abc",
+          "kind": "successor"
+        }
+      ],
+      "sources": [
+        {
+          "title": "What's New in Python 3.14",
+          "url": "https://docs.python.org/3/whatsnew/3.14.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 745 release schedule",
+          "url": "https://peps.python.org/pep-0745/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "importlib.abc",
+          "symbol": "ResourceReader",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "importlib.abc",
+          "symbol": "Traversable",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "importlib.abc",
+          "symbol": "TraversableResources",
+          "shape": "reference"
+        }
+      ],
+      "deadline": "2025-10-07"
+    },
+    {
+      "id": "python.symbol.pkgutil.get-loader.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.14",
+      "event": "removed",
+      "title": "pkgutil.get_loader and find_loader removed in Python 3.14",
+      "summary": "What's New in Python 3.14 lists pkgutil.get_loader and find_loader as removed.",
+      "severity": "high",
+      "replacement": "importlib.util.find_spec",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python",
+          "name": "importlib.util.find_spec",
+          "kind": "successor"
+        }
+      ],
+      "sources": [
+        {
+          "title": "What's New in Python 3.14",
+          "url": "https://docs.python.org/3/whatsnew/3.14.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 745 release schedule",
+          "url": "https://peps.python.org/pep-0745/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "pkgutil",
+          "symbol": "get_loader",
+          "shape": "call"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "pkgutil",
+          "symbol": "find_loader",
+          "shape": "call"
+        }
+      ],
+      "deadline": "2025-10-07"
+    },
+    {
+      "id": "python.symbol.pty.master-open.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.14",
+      "event": "removed",
+      "title": "pty.master_open and slave_open removed in Python 3.14",
+      "summary": "What's New in Python 3.14 lists pty.master_open and slave_open as removed.",
+      "severity": "high",
+      "replacement": "pty.openpty",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python",
+          "name": "pty.openpty",
+          "kind": "successor"
+        }
+      ],
+      "sources": [
+        {
+          "title": "What's New in Python 3.14",
+          "url": "https://docs.python.org/3/whatsnew/3.14.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 745 release schedule",
+          "url": "https://peps.python.org/pep-0745/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "pty",
+          "symbol": "master_open",
+          "shape": "call"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "pty",
+          "symbol": "slave_open",
+          "shape": "call"
+        }
+      ],
+      "deadline": "2025-10-07"
+    },
+    {
+      "id": "python.symbol.sqlite3.version.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.14",
+      "event": "removed",
+      "title": "sqlite3.version and version_info removed in Python 3.14",
+      "summary": "What's New in Python 3.14 lists sqlite3.version and version_info as removed.",
+      "severity": "high",
+      "replacement": "sqlite3.sqlite_version and sqlite_version_info",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python",
+          "name": "sqlite3.sqlite_version and sqlite_version_info",
+          "kind": "successor"
+        }
+      ],
+      "sources": [
+        {
+          "title": "What's New in Python 3.14",
+          "url": "https://docs.python.org/3/whatsnew/3.14.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 745 release schedule",
+          "url": "https://peps.python.org/pep-0745/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "sqlite3",
+          "symbol": "version",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "sqlite3",
+          "symbol": "version_info",
+          "shape": "reference"
+        }
+      ],
+      "deadline": "2025-10-07"
+    },
+    {
+      "id": "python.symbol.urllib.parse.quoter.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.14",
+      "event": "removed",
+      "title": "urllib.parse.Quoter removed in Python 3.14",
+      "summary": "What's New in Python 3.14 lists urllib.parse.Quoter as removed.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "What's New in Python 3.14",
+          "url": "https://docs.python.org/3/whatsnew/3.14.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 745 release schedule",
+          "url": "https://peps.python.org/pep-0745/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "urllib.parse",
+          "symbol": "Quoter",
+          "shape": "reference"
+        }
+      ],
+      "deadline": "2025-10-07",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.python.org/3/whatsnew/3.14.html"
+      }
+    },
+    {
+      "id": "python.symbol.urllib.request.urlopener.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.14",
+      "event": "removed",
+      "title": "urllib.request.URLopener and FancyURLopener removed in Python 3.14",
+      "summary": "What's New in Python 3.14 lists urllib.request.URLopener and FancyURLopener as removed.",
+      "severity": "high",
+      "replacement": "urllib.request.urlopen or build_opener",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python",
+          "name": "urllib.request.urlopen or build_opener",
+          "kind": "successor"
+        }
+      ],
+      "sources": [
+        {
+          "title": "What's New in Python 3.14",
+          "url": "https://docs.python.org/3/whatsnew/3.14.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 745 release schedule",
+          "url": "https://peps.python.org/pep-0745/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "urllib.request",
+          "symbol": "URLopener",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "urllib.request",
+          "symbol": "FancyURLopener",
+          "shape": "reference"
+        }
+      ],
+      "deadline": "2025-10-07"
+    },
+    {
+      "id": "python.symbol.ctypes.setpointertype.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.15",
+      "event": "removed",
+      "title": "ctypes.SetPointerType removed in Python 3.15",
+      "summary": "What's New in Python 3.15 lists ctypes.SetPointerType as removed.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "What's New in Python 3.15",
+          "url": "https://docs.python.org/3/whatsnew/3.15.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 790 release schedule",
+          "url": "https://peps.python.org/pep-0790/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "ctypes",
+          "symbol": "SetPointerType",
+          "shape": "call"
+        }
+      ],
+      "deadline": "2026-10-09",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.python.org/3/whatsnew/3.15.html"
+      }
+    },
+    {
+      "id": "python.symbol.glob.glob0.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.15",
+      "event": "removed",
+      "title": "glob.glob0 and glob1 removed in Python 3.15",
+      "summary": "What's New in Python 3.15 lists glob.glob0 and glob1 as removed.",
+      "severity": "high",
+      "replacement": "glob.glob with root_dir",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python",
+          "name": "glob.glob with root_dir",
+          "kind": "successor"
+        }
+      ],
+      "sources": [
+        {
+          "title": "What's New in Python 3.15",
+          "url": "https://docs.python.org/3/whatsnew/3.15.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 790 release schedule",
+          "url": "https://peps.python.org/pep-0790/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "glob",
+          "symbol": "glob0",
+          "shape": "call"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "glob",
+          "symbol": "glob1",
+          "shape": "call"
+        }
+      ],
+      "deadline": "2026-10-09"
+    },
+    {
+      "id": "python.symbol.http.server.cgihttprequesthandler.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.15",
+      "event": "removed",
+      "title": "http.server.CGIHTTPRequestHandler removed in Python 3.15",
+      "summary": "What's New in Python 3.15 lists http.server.CGIHTTPRequestHandler as removed.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "What's New in Python 3.15",
+          "url": "https://docs.python.org/3/whatsnew/3.15.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 790 release schedule",
+          "url": "https://peps.python.org/pep-0790/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "http.server",
+          "symbol": "CGIHTTPRequestHandler",
+          "shape": "reference"
+        }
+      ],
+      "deadline": "2026-10-09",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.python.org/3/whatsnew/3.15.html"
+      }
+    },
+    {
+      "id": "python.symbol.importlib.resources.files-package.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.15",
+      "event": "removed",
+      "title": "the package parameter of importlib.resources.files removed in Python 3.15",
+      "summary": "What's New in Python 3.15 lists the package parameter of importlib.resources.files as removed.",
+      "severity": "high",
+      "replacement": "the anchor parameter",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python",
+          "name": "the anchor parameter",
+          "kind": "successor"
+        }
+      ],
+      "sources": [
+        {
+          "title": "What's New in Python 3.15",
+          "url": "https://docs.python.org/3/whatsnew/3.15.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 790 release schedule",
+          "url": "https://peps.python.org/pep-0790/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "importlib.resources",
+          "symbol": "files",
+          "shape": "option",
+          "option": "package"
+        }
+      ],
+      "deadline": "2026-10-09"
+    },
+    {
+      "id": "python.symbol.platform.java-ver.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.15",
+      "event": "removed",
+      "title": "platform.java_ver removed in Python 3.15",
+      "summary": "What's New in Python 3.15 lists platform.java_ver as removed.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "What's New in Python 3.15",
+          "url": "https://docs.python.org/3/whatsnew/3.15.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 790 release schedule",
+          "url": "https://peps.python.org/pep-0790/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "platform",
+          "symbol": "java_ver",
+          "shape": "call"
+        }
+      ],
+      "deadline": "2026-10-09",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.python.org/3/whatsnew/3.15.html"
+      }
+    },
+    {
+      "id": "python.module.sre.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.15",
+      "event": "removed",
+      "title": "the sre_compile, sre_constants and sre_parse modules removed in Python 3.15",
+      "summary": "What's New in Python 3.15 lists the sre_compile, sre_constants and sre_parse modules as removed.",
+      "severity": "high",
+      "replacement": "re",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python",
+          "name": "re",
+          "kind": "successor"
+        }
+      ],
+      "sources": [
+        {
+          "title": "What's New in Python 3.15",
+          "url": "https://docs.python.org/3/whatsnew/3.15.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 790 release schedule",
+          "url": "https://peps.python.org/pep-0790/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "sre_compile"
+        },
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "sre_constants"
+        },
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "sre_parse"
+        }
+      ],
+      "deadline": "2026-10-09"
+    },
+    {
+      "id": "python.symbol.sysconfig.is-python-build-check-home.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.15",
+      "event": "removed",
+      "title": "the check_home parameter of sysconfig.is_python_build removed in Python 3.15",
+      "summary": "What's New in Python 3.15 lists the check_home parameter of sysconfig.is_python_build as removed.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "What's New in Python 3.15",
+          "url": "https://docs.python.org/3/whatsnew/3.15.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 790 release schedule",
+          "url": "https://peps.python.org/pep-0790/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "sysconfig",
+          "symbol": "is_python_build",
+          "shape": "option",
+          "option": "check_home"
+        }
+      ],
+      "deadline": "2026-10-09",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.python.org/3/whatsnew/3.15.html"
+      }
+    },
+    {
+      "id": "python.symbol.typing.no-type-check-decorator.removed",
+      "usageScope": "source",
+      "ecosystem": "python",
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.15",
+      "event": "removed",
+      "title": "typing.no_type_check_decorator removed in Python 3.15",
+      "summary": "What's New in Python 3.15 lists typing.no_type_check_decorator as removed.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "What's New in Python 3.15",
+          "url": "https://docs.python.org/3/whatsnew/3.15.html",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "PEP 790 release schedule",
+          "url": "https://peps.python.org/pep-0790/",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@56"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "typing",
+          "symbol": "no_type_check_decorator",
+          "shape": "reference"
+        }
+      ],
+      "deadline": "2026-10-09",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.python.org/3/whatsnew/3.15.html"
+      }
+    }
+  ]
+}

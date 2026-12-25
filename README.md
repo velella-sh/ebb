@@ -110,7 +110,7 @@ npx @velella/ebb versions pkg:github/nodejs/node --as-of 2026-11-15
 
 # What ends in the next 90 days?
 npx @velella/ebb upcoming --within 90d --ecosystem nodejs --as-of 2026-04-01
-# Stdout: Upcoming deadlines within 90d (as of 2026-04-01, until 2026-06-30): 2 events
+# Stdout: Upcoming deadlines within 90d (as of 2026-04-01, until 2026-06-30): 4 events
 
 # Will this still be supported on a future date?
 npx @velella/ebb as-of 2027-05-01 node 22.11.0 # exit 1

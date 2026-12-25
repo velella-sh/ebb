@@ -74,6 +74,9 @@ Canonical PURL `pkg:github/kubernetes/kubernetes`.
 
 Canonical PURL `pkg:github/nodejs/node`.
 
+- `nodejs.module.linklist.removed`
+- `nodejs.module.stream-internals.removed`
+- `nodejs.module.stream-wrap.removed`
 - `nodejs.runtime.eol-18`
 - `nodejs.runtime.eol-19`
 - `nodejs.runtime.eol-20`

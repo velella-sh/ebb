@@ -1,4 +1,4 @@
-Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 57 events
+Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 58 events
 
 - 2026-04-01 (0d ago) [high] pkg:docker/library/alpine
     Rule: container.alpine.eol-3.20-and-older (end-of-life) - Alpine Linux image release lines 3.20 and older are end-of-life
@@ -56,6 +56,8 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 57 events
 - 2026-03-18 (14d ago) [medium] pkg:pypi/multimodal-timesfm
     Rule: python.package.multimodal-timesfm.deprecated (deprecated) - multimodal-timesfm is no longer maintained
     Replacement: tsfmx
+- 2026-03-17 (15d ago) [high] pkg:generic/java
+    Rule: java.api.applet.removed (removed) - the Applet API (java.applet, JApplet and AppletInitializer) removed in JDK 26
 - 2026-03-12 (20d ago) [high] pkg:composer/laravel/framework
     Rule: php.package.laravel.framework-11.end-of-support (end-of-support) - Laravel 11 is no longer supported
     Replacement: Laravel 13

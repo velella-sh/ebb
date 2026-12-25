@@ -2,7 +2,7 @@
   "asOf": "2026-04-01",
   "within": "90d",
   "since": "2026-01-01",
-  "count": 57,
+  "count": 58,
   "items": [
     {
       "ruleId": "container.alpine.eol-3.20-and-older",
@@ -504,6 +504,31 @@
         }
       ],
       "reviewedAt": "2026-12-05"
+    },
+    {
+      "ruleId": "java.api.applet.removed",
+      "purl": "pkg:generic/java",
+      "ecosystem": "java",
+      "event": "removed",
+      "title": "the Applet API (java.applet, JApplet and AppletInitializer) removed in JDK 26",
+      "severity": "high",
+      "deadline": "2026-03-17",
+      "daysAgo": 15,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Oracle JDK migration guide: removed APIs",
+          "url": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+          "accessedAt": "2026-12-25"
+        },
+        {
+          "title": "JDK 26 general availability",
+          "url": "https://openjdk.org/projects/jdk/26/",
+          "accessedAt": "2026-12-25"
+        }
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "ruleId": "php.package.laravel.framework-11.end-of-support",
