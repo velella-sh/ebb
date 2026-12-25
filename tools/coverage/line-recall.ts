@@ -237,6 +237,13 @@ export function buildExpectedLibraries(history: PublicationHistory, cohort: Libr
   return libraries;
 }
 
+function serializeExpectedLibrary(library: ExpectedLibrary): string {
+  const json = JSON.stringify(library, null, 2);
+  const inline = `"purls": [${library.purls.map((purl) => JSON.stringify(purl)).join(", ")}]`;
+  if (2 + inline.length + 1 > 120) return `${json}\n`;
+  return `${json.replace(/"purls": \[\n(?:    "[^\n]+",?\n)+  \]/u, inline)}\n`;
+}
+
 export async function writeExpectedLibraries(libraries: readonly ExpectedLibrary[], root = ROOT): Promise<void> {
   const directory = join(root, EXPECTED_DIRECTORY);
   await mkdir(directory, { recursive: true });
@@ -247,7 +254,7 @@ export async function writeExpectedLibraries(libraries: readonly ExpectedLibrary
     }
   }
   for (const library of libraries) {
-    await writeFile(join(directory, `${library.library}.json`), `${JSON.stringify(library, null, 2)}\n`);
+    await writeFile(join(directory, `${library.library}.json`), serializeExpectedLibrary(library));
   }
 }
 

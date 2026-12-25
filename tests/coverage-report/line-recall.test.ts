@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -19,6 +19,7 @@ import {
   loadLineRecallWeeks,
   loadPublicationHistory,
   measureLineRecall,
+  writeExpectedLibraries,
   type ExpectedLibrary,
   type LibraryCohort,
 } from "../../tools/coverage/line-recall.js";
@@ -43,6 +44,23 @@ test("the library cohort and expected lists reproduce from registry publication 
       assert.ok(versContains(line.lineVers, line.sampleVersion), `${library.library}/${line.id}`);
     }
   }
+});
+
+test("writeExpectedLibraries reproduces the committed library lists", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "ebb-library-expected-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const [cohort, history] = await Promise.all([loadLibraryCohort(), loadPublicationHistory()]);
+  const libraries = buildExpectedLibraries(history, cohort);
+  await writeExpectedLibraries(libraries, root);
+  for (const library of libraries) {
+    const name = `${library.library}.json`;
+    assert.equal(
+      await readFile(join(root, "tools/coverage/expected/libraries", name), "utf8"),
+      await readFile(join("tools/coverage/expected/libraries", name), "utf8"),
+      name,
+    );
+  }
+  assert.deepEqual(await loadExpectedLibraries(root), libraries);
 });
 
 test("lineVersFor builds package-registry line ranges", () => {
