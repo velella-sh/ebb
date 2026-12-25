@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile, chmod, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { gzipSync } from "node:zlib";
 import { createServer } from "node:http";
 import { type AddressInfo } from "node:net";
 import { resolve, delimiter, join } from "node:path";
@@ -894,6 +895,11 @@ test("curlFetch returns the status, final URL and a bounded body from a local se
       response.end();
       return;
     }
+    if (request.url === "/gzip") {
+      response.writeHead(200, { "content-encoding": "gzip" });
+      response.end(gzipSync("<title>Compressed</title>"));
+      return;
+    }
     response.writeHead(request.url === "/busy" ? 429 : 200, { "content-type": "text/html" });
     response.end("<title>Local</title>0123456789");
   });
@@ -907,6 +913,7 @@ test("curlFetch returns the status, final URL and a bounded body from a local se
     assert.match(agent, /^ebb-source-check /);
     assert.equal((await curlFetch(`${base}/busy`, 5000, 262_144)).status, 429);
     assert.equal((await curlFetch(`${base}/x`, 5000, 12)).body, "<title>Local");
+    assert.equal((await curlFetch(`${base}/gzip`, 5000, 262_144)).body, "<title>Compressed</title>");
     await assert.rejects(curlFetch("http://127.0.0.1:1/", 2000, 100));
   } finally {
     server.close();
