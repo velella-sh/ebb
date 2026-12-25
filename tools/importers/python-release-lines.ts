@@ -17,6 +17,12 @@ const TITLES: Record<string, string> = {
   [CELERY_URL]: "Celery security policy: supported versions",
 };
 
+const PUBLISHERS: Record<string, string> = {
+  [WAGTAIL_URL]: "Wagtail",
+  [ANSIBLE_URL]: "Ansible",
+  [CELERY_URL]: "Celery",
+};
+
 type Line = {
   id: string;
   name: string;
@@ -162,6 +168,10 @@ export const pythonReleaseLines: Importer = {
         ...(end
           ? { deadline: day(end), ...(end.precision === "month" ? { endOfLifeMonth: end.iso } : {}) }
           : { noDeadline: { reason: "vendor-gives-no-date", source: url, checkedAt: today } }),
+        singleSource: {
+          reason: "sole-publisher",
+          note: `The ${PUBLISHERS[url]} maintainers alone publish this schedule.`,
+        },
         sources: [{ title: TITLES[url]!, url }],
         "x-python": { kind: "package", package: name },
       }),
