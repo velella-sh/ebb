@@ -289,3 +289,19 @@ jobs:
         run: |
           echo 'Refresh Go standard library advisory counts from OSV.' > "$RUNNER_TEMP/osv-lines.md"
           node --experimental-strip-types tools/safety/publish-refresh.ts osv-lines "$RUNNER_TEMP/osv-lines.md"
+
+  # No job needs this one, so an unconfirmed deadline turns the run red without blocking the data release.
+  deadlines:
+    needs: reverify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    steps:
+      - name: Fail on deadlines that could not be confirmed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name ebb-reverify
+          jq -r '.unconfirmed[] | "- `\(.id)` due \(.deadline): \(.reason)"' reverify.json | tee -a "$GITHUB_STEP_SUMMARY"
+          jq -e '.unconfirmed == []' reverify.json > /dev/null

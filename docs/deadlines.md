@@ -30,6 +30,15 @@ $ node dist/tools/rules/deadline-audit.js
 $ node dist/tools/rules/deadline-audit.js --json
 :::
 
+## Dates due within 90 days
+
+A date is confirmed when every source of its rule was read again no more than 90 days before it. The scheduled reverification attempts every unconfirmed date on each run. The run fails and lists the reason for each one it cannot confirm. The list is reproducible from a pinned day.
+
+:::terminal
+$ npm run build
+$ node dist/tools/rules/deadline-queue.js --day 2026-12-25
+:::
+
 For reviewed examples of the date policy:
 
 - The Buffer constructor's documentation deprecation began in Node.js v6.0.0 (April 26, 2016). The rule covers the runtime warning, which arrived in v10.0.0 on April 24, 2018. [Deprecation history](https://nodejs.org/api/deprecations.html#dep0005-buffer-constructor) · [Release history](https://nodejs.org/download/release/index.json)

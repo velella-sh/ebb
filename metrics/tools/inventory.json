@@ -4029,6 +4029,7 @@
     {
       "path": "tools/metrics/header.ts",
       "callers": [
+        "tools/rules/deadline-queue.ts",
         "tests/importers/actions-top.test.ts",
         "tests/importers/go-ranked.test.ts",
         "tests/importers/k8s-helm-removals.test.ts",
@@ -5017,6 +5018,17 @@
       "oneOff": false
     },
     {
+      "path": "tools/rules/deadline-queue.ts",
+      "callers": [
+        "docs/deadlines.md",
+        "tests/reverify.test.ts",
+        "tools/sources/reverify.ts"
+      ],
+      "folder": "tools/rules",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/rules/lifecycle-declaration.ts",
       "callers": [
         "tests/conformance/declaration.test.ts",
@@ -5859,6 +5871,7 @@
     {
       "path": "tools/sources/check-sources.ts",
       "callers": [
+        "tools/rules/deadline-queue.ts",
         ".github/workflows/sources.yml",
         "docs/RULES.md",
         "docs/source-heal.md",
