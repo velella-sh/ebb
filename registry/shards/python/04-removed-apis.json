@@ -15,22 +15,23 @@
       "replacement": "async def",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "name": "async def",
-          "kind": "successor"
+          "kind": "successor",
+          "vers": "vers:pypi/>=3.11"
         }
       ],
       "sources": [
         {
           "title": "What's New in Python 3.11",
-          "url": "https://docs.python.org/3/whatsnew/3.11.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 664 release schedule",
-          "url": "https://peps.python.org/pep-0664/",
+          "title": "Python 3.11 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0664.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0664.rst",
           "archivedAt": "2026-12-25"
@@ -151,14 +152,14 @@
       "sources": [
         {
           "title": "What's New in Python 3.11",
-          "url": "https://docs.python.org/3/whatsnew/3.11.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 664 release schedule",
-          "url": "https://peps.python.org/pep-0664/",
+          "title": "Python 3.11 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0664.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0664.rst",
           "archivedAt": "2026-12-25"
@@ -251,7 +252,7 @@
       "deadline": "2022-10-24",
       "noSuccessor": {
         "reason": "removed-without-replacement",
-        "source": "https://docs.python.org/3/whatsnew/3.11.html"
+        "source": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst"
       }
     },
     {
@@ -267,14 +268,14 @@
       "sources": [
         {
           "title": "What's New in Python 3.11",
-          "url": "https://docs.python.org/3/whatsnew/3.11.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 664 release schedule",
-          "url": "https://peps.python.org/pep-0664/",
+          "title": "Python 3.11 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0664.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0664.rst",
           "archivedAt": "2026-12-25"
@@ -390,7 +391,7 @@
       "deadline": "2022-10-24",
       "noSuccessor": {
         "reason": "removed-without-replacement",
-        "source": "https://docs.python.org/3/whatsnew/3.11.html"
+        "source": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst"
       }
     },
     {
@@ -406,22 +407,23 @@
       "replacement": "gettext, ngettext and their domain variants",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "name": "gettext, ngettext and their domain variants",
-          "kind": "successor"
+          "kind": "successor",
+          "vers": "vers:pypi/>=3.11"
         }
       ],
       "sources": [
         {
           "title": "What's New in Python 3.11",
-          "url": "https://docs.python.org/3/whatsnew/3.11.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 664 release schedule",
-          "url": "https://peps.python.org/pep-0664/",
+          "title": "Python 3.11 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0664.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0664.rst",
           "archivedAt": "2026-12-25"
@@ -572,22 +574,23 @@
       "replacement": "inspect.signature",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "name": "inspect.signature",
-          "kind": "successor"
+          "kind": "successor",
+          "vers": "vers:pypi/>=3.11"
         }
       ],
       "sources": [
         {
           "title": "What's New in Python 3.11",
-          "url": "https://docs.python.org/3/whatsnew/3.11.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 664 release schedule",
-          "url": "https://peps.python.org/pep-0664/",
+          "title": "Python 3.11 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0664.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0664.rst",
           "archivedAt": "2026-12-25"
@@ -715,14 +718,14 @@
       "sources": [
         {
           "title": "What's New in Python 3.11",
-          "url": "https://docs.python.org/3/whatsnew/3.11.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 664 release schedule",
-          "url": "https://peps.python.org/pep-0664/",
+          "title": "Python 3.11 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0664.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0664.rst",
           "archivedAt": "2026-12-25"
@@ -817,7 +820,7 @@
       "deadline": "2022-10-24",
       "noSuccessor": {
         "reason": "removed-without-replacement",
-        "source": "https://docs.python.org/3/whatsnew/3.11.html"
+        "source": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst"
       }
     },
     {
@@ -833,22 +836,23 @@
       "replacement": "importlib.abc.MetaPathFinder or PathEntryFinder",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "name": "importlib.abc.MetaPathFinder or PathEntryFinder",
-          "kind": "successor"
+          "kind": "successor",
+          "vers": "vers:pypi/>=3.12"
         }
       ],
       "sources": [
         {
           "title": "What's New in Python 3.12",
-          "url": "https://docs.python.org/3/whatsnew/3.12.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/096a7a6a5d7683234934428ed877ef5c360c3fa1/Doc/whatsnew/3.12.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/096a7a6a5d7683234934428ed877ef5c360c3fa1/Doc/whatsnew/3.12.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 693 release schedule",
-          "url": "https://peps.python.org/pep-0693/",
+          "title": "Python 3.12 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0693.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0693.rst",
           "archivedAt": "2026-12-25"
@@ -955,22 +959,23 @@
       "replacement": "importlib.machinery",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "name": "importlib.machinery",
-          "kind": "successor"
+          "kind": "successor",
+          "vers": "vers:pypi/>=3.12"
         }
       ],
       "sources": [
         {
           "title": "What's New in Python 3.12",
-          "url": "https://docs.python.org/3/whatsnew/3.12.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/096a7a6a5d7683234934428ed877ef5c360c3fa1/Doc/whatsnew/3.12.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/096a7a6a5d7683234934428ed877ef5c360c3fa1/Doc/whatsnew/3.12.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 693 release schedule",
-          "url": "https://peps.python.org/pep-0693/",
+          "title": "Python 3.12 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0693.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0693.rst",
           "archivedAt": "2026-12-25"
@@ -1084,22 +1089,23 @@
       "replacement": "the context parameter",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "name": "the context parameter",
-          "kind": "successor"
+          "kind": "successor",
+          "vers": "vers:pypi/>=3.12"
         }
       ],
       "sources": [
         {
           "title": "What's New in Python 3.12",
-          "url": "https://docs.python.org/3/whatsnew/3.12.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/096a7a6a5d7683234934428ed877ef5c360c3fa1/Doc/whatsnew/3.12.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/096a7a6a5d7683234934428ed877ef5c360c3fa1/Doc/whatsnew/3.12.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 693 release schedule",
-          "url": "https://peps.python.org/pep-0693/",
+          "title": "Python 3.12 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0693.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0693.rst",
           "archivedAt": "2026-12-25"
@@ -1206,22 +1212,23 @@
       "replacement": "the context parameter (ssl_context in imaplib)",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "name": "the context parameter (ssl_context in imaplib)",
-          "kind": "successor"
+          "kind": "successor",
+          "vers": "vers:pypi/>=3.12"
         }
       ],
       "sources": [
         {
           "title": "What's New in Python 3.12",
-          "url": "https://docs.python.org/3/whatsnew/3.12.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/096a7a6a5d7683234934428ed877ef5c360c3fa1/Doc/whatsnew/3.12.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/096a7a6a5d7683234934428ed877ef5c360c3fa1/Doc/whatsnew/3.12.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 693 release schedule",
-          "url": "https://peps.python.org/pep-0693/",
+          "title": "Python 3.12 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0693.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0693.rst",
           "archivedAt": "2026-12-25"
@@ -1409,22 +1416,23 @@
       "replacement": "unittest.TextTestResult",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "name": "unittest.TextTestResult",
-          "kind": "successor"
+          "kind": "successor",
+          "vers": "vers:pypi/>=3.12"
         }
       ],
       "sources": [
         {
           "title": "What's New in Python 3.12",
-          "url": "https://docs.python.org/3/whatsnew/3.12.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/096a7a6a5d7683234934428ed877ef5c360c3fa1/Doc/whatsnew/3.12.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/096a7a6a5d7683234934428ed877ef5c360c3fa1/Doc/whatsnew/3.12.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 693 release schedule",
-          "url": "https://peps.python.org/pep-0693/",
+          "title": "Python 3.12 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0693.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0693.rst",
           "archivedAt": "2026-12-25"
@@ -1531,22 +1539,23 @@
       "replacement": "BasicInterpolation or ExtendedInterpolation",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "name": "BasicInterpolation or ExtendedInterpolation",
-          "kind": "successor"
+          "kind": "successor",
+          "vers": "vers:pypi/>=3.13"
         }
       ],
       "sources": [
         {
           "title": "What's New in Python 3.13",
-          "url": "https://docs.python.org/3/whatsnew/3.13.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 719 release schedule",
-          "url": "https://peps.python.org/pep-0719/",
+          "title": "Python 3.13 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0719.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0719.rst",
           "archivedAt": "2026-12-25"
@@ -1653,14 +1662,14 @@
       "sources": [
         {
           "title": "What's New in Python 3.13",
-          "url": "https://docs.python.org/3/whatsnew/3.13.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 719 release schedule",
-          "url": "https://peps.python.org/pep-0719/",
+          "title": "Python 3.13 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0719.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0719.rst",
           "archivedAt": "2026-12-25"
@@ -1776,7 +1785,7 @@
       "deadline": "2024-10-07",
       "noSuccessor": {
         "reason": "removed-without-replacement",
-        "source": "https://docs.python.org/3/whatsnew/3.13.html"
+        "source": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst"
       }
     },
     {
@@ -1792,14 +1801,14 @@
       "sources": [
         {
           "title": "What's New in Python 3.13",
-          "url": "https://docs.python.org/3/whatsnew/3.13.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 719 release schedule",
-          "url": "https://peps.python.org/pep-0719/",
+          "title": "Python 3.13 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0719.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0719.rst",
           "archivedAt": "2026-12-25"
@@ -1908,7 +1917,7 @@
       "deadline": "2024-10-07",
       "noSuccessor": {
         "reason": "removed-without-replacement",
-        "source": "https://docs.python.org/3/whatsnew/3.13.html"
+        "source": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst"
       }
     },
     {
@@ -1924,22 +1933,23 @@
       "replacement": "tkinter.ttk",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "name": "tkinter.ttk",
-          "kind": "successor"
+          "kind": "successor",
+          "vers": "vers:pypi/>=3.13"
         }
       ],
       "sources": [
         {
           "title": "What's New in Python 3.13",
-          "url": "https://docs.python.org/3/whatsnew/3.13.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 719 release schedule",
-          "url": "https://peps.python.org/pep-0719/",
+          "title": "Python 3.13 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0719.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0719.rst",
           "archivedAt": "2026-12-25"
@@ -2044,22 +2054,23 @@
       "replacement": "direct imports from typing",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "name": "direct imports from typing",
-          "kind": "successor"
+          "kind": "successor",
+          "vers": "vers:pypi/>=3.13"
         }
       ],
       "sources": [
         {
           "title": "What's New in Python 3.13",
-          "url": "https://docs.python.org/3/whatsnew/3.13.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 719 release schedule",
-          "url": "https://peps.python.org/pep-0719/",
+          "title": "Python 3.13 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0719.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0719.rst",
           "archivedAt": "2026-12-25"
@@ -2183,14 +2194,14 @@
       "sources": [
         {
           "title": "What's New in Python 3.14",
-          "url": "https://docs.python.org/3/whatsnew/3.14.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 745 release schedule",
-          "url": "https://peps.python.org/pep-0745/",
+          "title": "Python 3.14 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
           "archivedAt": "2026-12-25"
@@ -2302,7 +2313,7 @@
       "deadline": "2025-10-07",
       "noSuccessor": {
         "reason": "removed-without-replacement",
-        "source": "https://docs.python.org/3/whatsnew/3.14.html"
+        "source": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst"
       }
     },
     {
@@ -2318,22 +2329,23 @@
       "replacement": "ast.Constant",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "name": "ast.Constant",
-          "kind": "successor"
+          "kind": "successor",
+          "vers": "vers:pypi/>=3.14"
         }
       ],
       "sources": [
         {
           "title": "What's New in Python 3.14",
-          "url": "https://docs.python.org/3/whatsnew/3.14.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 745 release schedule",
-          "url": "https://peps.python.org/pep-0745/",
+          "title": "Python 3.14 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
           "archivedAt": "2026-12-25"
@@ -2468,14 +2480,14 @@
       "sources": [
         {
           "title": "What's New in Python 3.14",
-          "url": "https://docs.python.org/3/whatsnew/3.14.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 745 release schedule",
-          "url": "https://peps.python.org/pep-0745/",
+          "title": "Python 3.14 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
           "archivedAt": "2026-12-25"
@@ -2619,7 +2631,7 @@
       "deadline": "2025-10-07",
       "noSuccessor": {
         "reason": "removed-without-replacement",
-        "source": "https://docs.python.org/3/whatsnew/3.14.html"
+        "source": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst"
       }
     },
     {
@@ -2635,14 +2647,14 @@
       "sources": [
         {
           "title": "What's New in Python 3.14",
-          "url": "https://docs.python.org/3/whatsnew/3.14.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 745 release schedule",
-          "url": "https://peps.python.org/pep-0745/",
+          "title": "Python 3.14 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
           "archivedAt": "2026-12-25"
@@ -2738,7 +2750,7 @@
       "deadline": "2025-10-07",
       "noSuccessor": {
         "reason": "removed-without-replacement",
-        "source": "https://docs.python.org/3/whatsnew/3.14.html"
+        "source": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst"
       }
     },
     {
@@ -2754,22 +2766,23 @@
       "replacement": "importlib.resources.abc",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "name": "importlib.resources.abc",
-          "kind": "successor"
+          "kind": "successor",
+          "vers": "vers:pypi/>=3.14"
         }
       ],
       "sources": [
         {
           "title": "What's New in Python 3.14",
-          "url": "https://docs.python.org/3/whatsnew/3.14.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 745 release schedule",
-          "url": "https://peps.python.org/pep-0745/",
+          "title": "Python 3.14 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
           "archivedAt": "2026-12-25"
@@ -2890,22 +2903,23 @@
       "replacement": "importlib.util.find_spec",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "name": "importlib.util.find_spec",
-          "kind": "successor"
+          "kind": "successor",
+          "vers": "vers:pypi/>=3.14"
         }
       ],
       "sources": [
         {
           "title": "What's New in Python 3.14",
-          "url": "https://docs.python.org/3/whatsnew/3.14.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 745 release schedule",
-          "url": "https://peps.python.org/pep-0745/",
+          "title": "Python 3.14 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
           "archivedAt": "2026-12-25"
@@ -3019,22 +3033,23 @@
       "replacement": "pty.openpty",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "name": "pty.openpty",
-          "kind": "successor"
+          "kind": "successor",
+          "vers": "vers:pypi/>=3.14"
         }
       ],
       "sources": [
         {
           "title": "What's New in Python 3.14",
-          "url": "https://docs.python.org/3/whatsnew/3.14.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 745 release schedule",
-          "url": "https://peps.python.org/pep-0745/",
+          "title": "Python 3.14 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
           "archivedAt": "2026-12-25"
@@ -3148,22 +3163,23 @@
       "replacement": "sqlite3.sqlite_version and sqlite_version_info",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "name": "sqlite3.sqlite_version and sqlite_version_info",
-          "kind": "successor"
+          "kind": "successor",
+          "vers": "vers:pypi/>=3.14"
         }
       ],
       "sources": [
         {
           "title": "What's New in Python 3.14",
-          "url": "https://docs.python.org/3/whatsnew/3.14.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 745 release schedule",
-          "url": "https://peps.python.org/pep-0745/",
+          "title": "Python 3.14 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
           "archivedAt": "2026-12-25"
@@ -3277,14 +3293,14 @@
       "sources": [
         {
           "title": "What's New in Python 3.14",
-          "url": "https://docs.python.org/3/whatsnew/3.14.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 745 release schedule",
-          "url": "https://peps.python.org/pep-0745/",
+          "title": "Python 3.14 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
           "archivedAt": "2026-12-25"
@@ -3379,7 +3395,7 @@
       "deadline": "2025-10-07",
       "noSuccessor": {
         "reason": "removed-without-replacement",
-        "source": "https://docs.python.org/3/whatsnew/3.14.html"
+        "source": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst"
       }
     },
     {
@@ -3395,22 +3411,23 @@
       "replacement": "urllib.request.urlopen or build_opener",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "name": "urllib.request.urlopen or build_opener",
-          "kind": "successor"
+          "kind": "successor",
+          "vers": "vers:pypi/>=3.14"
         }
       ],
       "sources": [
         {
           "title": "What's New in Python 3.14",
-          "url": "https://docs.python.org/3/whatsnew/3.14.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 745 release schedule",
-          "url": "https://peps.python.org/pep-0745/",
+          "title": "Python 3.14 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0745.rst",
           "archivedAt": "2026-12-25"
@@ -3524,14 +3541,14 @@
       "sources": [
         {
           "title": "What's New in Python 3.15",
-          "url": "https://docs.python.org/3/whatsnew/3.15.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 790 release schedule",
-          "url": "https://peps.python.org/pep-0790/",
+          "title": "Python 3.15 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
           "archivedAt": "2026-12-25"
@@ -3626,7 +3643,7 @@
       "deadline": "2026-10-09",
       "noSuccessor": {
         "reason": "removed-without-replacement",
-        "source": "https://docs.python.org/3/whatsnew/3.15.html"
+        "source": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst"
       }
     },
     {
@@ -3642,22 +3659,23 @@
       "replacement": "glob.glob with root_dir",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "name": "glob.glob with root_dir",
-          "kind": "successor"
+          "kind": "successor",
+          "vers": "vers:pypi/>=3.15"
         }
       ],
       "sources": [
         {
           "title": "What's New in Python 3.15",
-          "url": "https://docs.python.org/3/whatsnew/3.15.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 790 release schedule",
-          "url": "https://peps.python.org/pep-0790/",
+          "title": "Python 3.15 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
           "archivedAt": "2026-12-25"
@@ -3771,14 +3789,14 @@
       "sources": [
         {
           "title": "What's New in Python 3.15",
-          "url": "https://docs.python.org/3/whatsnew/3.15.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 790 release schedule",
-          "url": "https://peps.python.org/pep-0790/",
+          "title": "Python 3.15 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
           "archivedAt": "2026-12-25"
@@ -3873,7 +3891,7 @@
       "deadline": "2026-10-09",
       "noSuccessor": {
         "reason": "removed-without-replacement",
-        "source": "https://docs.python.org/3/whatsnew/3.15.html"
+        "source": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst"
       }
     },
     {
@@ -3889,22 +3907,23 @@
       "replacement": "the anchor parameter",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "name": "the anchor parameter",
-          "kind": "successor"
+          "kind": "successor",
+          "vers": "vers:pypi/>=3.15"
         }
       ],
       "sources": [
         {
           "title": "What's New in Python 3.15",
-          "url": "https://docs.python.org/3/whatsnew/3.15.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 790 release schedule",
-          "url": "https://peps.python.org/pep-0790/",
+          "title": "Python 3.15 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
           "archivedAt": "2026-12-25"
@@ -4012,14 +4031,14 @@
       "sources": [
         {
           "title": "What's New in Python 3.15",
-          "url": "https://docs.python.org/3/whatsnew/3.15.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 790 release schedule",
-          "url": "https://peps.python.org/pep-0790/",
+          "title": "Python 3.15 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
           "archivedAt": "2026-12-25"
@@ -4114,7 +4133,7 @@
       "deadline": "2026-10-09",
       "noSuccessor": {
         "reason": "removed-without-replacement",
-        "source": "https://docs.python.org/3/whatsnew/3.15.html"
+        "source": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst"
       }
     },
     {
@@ -4130,22 +4149,23 @@
       "replacement": "re",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "name": "re",
-          "kind": "successor"
+          "kind": "successor",
+          "vers": "vers:pypi/>=3.15"
         }
       ],
       "sources": [
         {
           "title": "What's New in Python 3.15",
-          "url": "https://docs.python.org/3/whatsnew/3.15.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 790 release schedule",
-          "url": "https://peps.python.org/pep-0790/",
+          "title": "Python 3.15 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
           "archivedAt": "2026-12-25"
@@ -4260,14 +4280,14 @@
       "sources": [
         {
           "title": "What's New in Python 3.15",
-          "url": "https://docs.python.org/3/whatsnew/3.15.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 790 release schedule",
-          "url": "https://peps.python.org/pep-0790/",
+          "title": "Python 3.15 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
           "archivedAt": "2026-12-25"
@@ -4363,7 +4383,7 @@
       "deadline": "2026-10-09",
       "noSuccessor": {
         "reason": "removed-without-replacement",
-        "source": "https://docs.python.org/3/whatsnew/3.15.html"
+        "source": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst"
       }
     },
     {
@@ -4379,14 +4399,14 @@
       "sources": [
         {
           "title": "What's New in Python 3.15",
-          "url": "https://docs.python.org/3/whatsnew/3.15.html",
+          "url": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
           "archivedAt": "2026-12-25"
         },
         {
-          "title": "PEP 790 release schedule",
-          "url": "https://peps.python.org/pep-0790/",
+          "title": "Python 3.15 release schedule",
+          "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
           "accessedAt": "2026-12-25",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
           "archivedAt": "2026-12-25"
@@ -4481,7 +4501,7 @@
       "deadline": "2026-10-09",
       "noSuccessor": {
         "reason": "removed-without-replacement",
-        "source": "https://docs.python.org/3/whatsnew/3.15.html"
+        "source": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst"
       }
     }
   ]

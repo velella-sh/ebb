@@ -1,4 +1,5 @@
 import { extensionClaim, extensionSources } from "../../tools/importers/browser-extensions.js";
+import { successorGate } from "../../tools/rule-checks/machine/successor.js";
 import { metric } from "../../tools/metrics/header.js";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
@@ -125,7 +126,7 @@ test("the versioned map covers both rule kinds and dated claims", () => {
     "no-duplicate",
     "successor-valid",
   ];
-  assert.equal(gateVersion, "ebb-gates@59");
+  assert.equal(gateVersion, "ebb-gates@60");
   for (const kind of Object.keys(gateSets) as (keyof typeof gateSets)[]) {
     assert.deepEqual(requiredGates(kind, {}), undated);
     assert.deepEqual(requiredGates(kind, { deadline: at }), [...undated, "date-on-source"]);
@@ -392,10 +393,13 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/library-api-removals.ts",
     "tools/importers/selection/library-api-removals.json",
     "tools/importers/selection/web-api-removals.json",
+    "tools/importers/runtime-api-removals.ts",
+    "tools/importers/selection/runtime-api-removals.json",
     "tools/importers/repository-archived.ts",
     "tools/importers/support-policies.ts",
   ];
   const digests: Record<string, string> = {
+    "ebb-gates@60": "ccf1f428eb57b2191cf8125aa77e622727e0212bdaaffac6b3a0a67bf6a3f7b0",
     "ebb-gates@59": "ed422f8721d7d2467fa0545891ec76b20de59cde2e048da8d7ec60821f2aef2d",
     "ebb-gates@58": "d536dad390f9b03ce10d886003b9aab2ff6229c8029140442060acc6ca026c75",
     "ebb-gates@57": "92b72f4188bd303782c15b53ae6cb6bf2105cd289315a061b426724e802b81b2",
@@ -937,4 +941,15 @@ test("source rules for different APIs in one release are neither duplicates nor 
   assert.equal(distinct["no-duplicate"], "pass");
   assert.equal(distinct["no-conflict"], "pass");
   assert.equal((await results(removed("second", "format")))["no-duplicate"], "fail");
+});
+
+test("a source rule may name another API of its own component as successor", () => {
+  const removed: RegistryV2Rule = {
+    ...rule(),
+    usageScope: "source",
+    replacements: [{ purl: rule().purl, name: "other.Api", kind: "successor" }],
+  };
+  assert.equal(successorGate(removed, new Map(), new Map()).result, "pass");
+  const { usageScope: _, ...component } = removed;
+  assert.equal(successorGate(component, new Map(), new Map()).result, "fail");
 });
