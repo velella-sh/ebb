@@ -1048,5 +1048,53 @@
         "example.ended"
       ]
     }
+  },
+  {
+    "id": "apk-exact-build-before-literal",
+    "spec": [
+      "ELF-MATCH-02",
+      "ELF-MATCH-08"
+    ],
+    "schemes": [
+      "apk"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#5331-comparators",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "distro",
+        "purl": "pkg:apk/alpine/example",
+        "vers": "vers:apk/2.9.16-r0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:apk/alpine/example",
+      "version": "2.9.15-r0",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "unknown",
+      "event": null,
+      "deadline": null,
+      "matchedRuleIds": [],
+      "reason": "before-oldest-line"
+    }
   }
 ]

@@ -2001,6 +2001,10 @@
         {
           "file": "conformance/vectors/vers-edges.json",
           "id": "maven-service-pack-after-release"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "apk-exact-build-before-literal"
         }
       ],
       "tests": []
@@ -2485,6 +2489,15 @@
           ]
         },
         {
+          "text": "A consumer MUST make this comparison for every VERS scheme it supports for ordered comparison.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
           "text": "The `no-data` answer keeps `matches` empty, carries no event or date, and MUST NOT synthesize a deadline.",
           "keywords": [
             "MUST NOT"
@@ -2518,6 +2531,10 @@
         {
           "file": "conformance/vectors/requirements.json",
           "id": "coverage-before-oldest-finished-line"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "apk-exact-build-before-literal"
         }
       ],
       "tests": []
@@ -3430,7 +3447,7 @@
   ],
   "totals": {
     "ids": 65,
-    "keywords": 133,
+    "keywords": 134,
     "idsWithoutVectors": 0
   }
 }

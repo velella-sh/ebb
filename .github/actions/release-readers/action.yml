@@ -58,7 +58,7 @@ runs:
             --vectors "$vectors" --report "$name.json" -- "$@"
           jq -e --argjson count "$expected" '.pass == $count and .fail == 0' "$name.json"
         }
-        replay typescript 117 full.json "$schemes,golang,maven,gem" "$profiles,replacements" node --experimental-strip-types conformance/adapters/ebb-js.ts
+        replay typescript 118 full.json "$schemes,golang,maven,gem,apk" "$profiles,replacements" node --experimental-strip-types conformance/adapters/ebb-js.ts
         replay go 107 common.json "$schemes,golang" "$profiles" ./go-reader
         replay python 105 common.json "$schemes" "$profiles" python3 "$GITHUB_WORKSPACE/reader-python/conformance_adapter.py"
         jq -s 'map({pass,fail,skipped}) | {typescript:.[0],patchedGo:.[1],patchedPython:.[2]}' \
