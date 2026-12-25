@@ -939,7 +939,8 @@
     "id": "gateway-id-is-not-direct-id",
     "spec": [
       "ELF-MATCH-01",
-      "ELF-MATCH-02"
+      "ELF-MATCH-02",
+      "ELF-MATCH-08"
     ],
     "schemes": [
       "lexicographic"
@@ -1079,10 +1080,11 @@
       "asOf": "2026-12-20"
     },
     "expected": {
-      "status": "no-match",
+      "status": "unknown",
       "event": null,
       "deadline": null,
-      "matchedRuleIds": []
+      "matchedRuleIds": [],
+      "reason": "before-oldest-line"
     }
   }
 ]

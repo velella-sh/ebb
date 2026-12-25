@@ -21,6 +21,8 @@ export interface CheckResult {
   matches: CheckMatch[];
   version: string;
   asOf?: string | undefined;
+  coverage?: "none";
+  reason?: "before-oldest-line";
 }
 ```
 

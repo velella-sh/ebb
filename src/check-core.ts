@@ -360,12 +360,47 @@ const statusPrecedence: readonly CheckEvent[] = lifecycleEventPrecedence.map((ev
 /** Schemes whose versions keep `+`, `~`, and epochs that {@link normalizeVersionInput} would remove. */
 const RAW_VERSION_SCHEMES: ReadonlySet<string> = new Set(["pypi", "deb", "rpm", "apk", "lexicographic"]);
 
+const FINISHED_LINE_EVENTS: ReadonlySet<LifecycleEvent> = new Set([
+  "end-of-life",
+  "end-of-support",
+  "removed",
+  "end-of-extended-support",
+]);
+
+function ruleVersionText(scheme: string, version: string, normalizedVersion: string): string {
+  if (scheme === "maven") return trimVersionPrefix(version);
+  return RAW_VERSION_SCHEMES.has(scheme) ? version : normalizedVersion;
+}
+
 /** @internal Match with the rule's scheme, retaining significant PEP 440 local labels and distro revisions. */
 export function ruleMatchesVersion(rule: RegistryV2Rule, version: string, normalizedVersion: string): boolean {
   const range = getCompiledVers(rule);
-  // Maven orders the + suffix as part of the qualifier, including at inclusive upper bounds.
-  if (range.scheme === "maven") return versContains(range, trimVersionPrefix(version));
-  return versContains(range, RAW_VERSION_SCHEMES.has(range.scheme) ? version : normalizedVersion);
+  return versContains(range, ruleVersionText(range.scheme, version, normalizedVersion));
+}
+
+/**
+ * @internal True when an unmatched version sorts before the lower bound of every finished release line.
+ * A finished rule without a finite lower bound covers older versions, so the answer is false.
+ */
+export function beforeOldestFinishedLine(
+  rules: readonly RegistryV2Rule[],
+  version: string,
+  normalizedVersion: string,
+): boolean {
+  let finished = false;
+  for (const rule of rules) {
+    if (!FINISHED_LINE_EVENTS.has(rule.event)) continue;
+    const range = getCompiledVers(rule);
+    const first = range.constraints.find(({ comparator }) => comparator !== "!=");
+    if (range.all || !first || !["=", ">=", ">"].includes(first.comparator)) return false;
+    finished = true;
+    const order = versionScheme(range.scheme).compare(
+      ruleVersionText(range.scheme, version, normalizedVersion),
+      first.version,
+    );
+    if (first.comparator === ">" ? order > 0 : order >= 0) return false;
+  }
+  return finished;
 }
 
 /** Reject empty / whitespace-only input before any range compare. */
@@ -572,6 +607,11 @@ export function check(
     matchingRules.map((rule) => toCheckMatch(rule, deadlineForVersion(rule, normalised) ?? null, asOf, matchedVia)),
   );
   let status: CheckStatus = candidates.length === 0 ? "no-data" : statusFromMatches(matches);
+  let reason: CheckResult["reason"];
+  if (status === "ok" && beforeOldestFinishedLine(candidates, effectiveVersion, normalised)) {
+    status = "no-data";
+    reason = "before-oldest-line";
+  }
   if (extendedSupportUntil) {
     if (asOf !== undefined) {
       if (asOf >= extendedSupportUntil) {
@@ -611,6 +651,7 @@ export function check(
     version,
     ...(asOf !== undefined ? { asOf } : {}),
     ...(extendedSupportUntil !== undefined ? { extendedSupportUntil } : {}),
+    ...(reason !== undefined ? { reason } : {}),
     ...(candidates.length === 0 ? { coverage: "none" as const } : {}),
     ...(supportContext !== undefined ? { supportContext } : {}),
   };

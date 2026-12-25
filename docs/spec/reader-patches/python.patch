@@ -1,82 +1,31 @@
 diff --git a/conformance_adapter.py b/conformance_adapter.py
-index 543540b..d20e49d 100644
+index 543540b..49db500 100644
 --- a/conformance_adapter.py
 +++ b/conformance_adapter.py
 @@ -3,0 +4 @@ import json
 +import re
 @@ -52,0 +54 @@ def answer(request: dict) -> dict:
 +        unmaintained=request.get("unmaintained", ()),
-@@ -54,0 +57,5 @@ def answer(request: dict) -> dict:
+@@ -54,0 +57,7 @@ def answer(request: dict) -> dict:
 +    version = query["version"]
 +    # Ubuntu release labels use YY.MM, including a zero-padded month.
-+    if query["purl"] == "pkg:generic/ubuntu" and re.fullmatch(r"[0-9]{2}\.(0[1-9]|1[0-2])", version):
++    if query["purl"] == "pkg:generic/ubuntu" and re.fullmatch(
++        r"[0-9]{2}\.(0[1-9]|1[0-2])", version
++    ):
 +        year, month = version.split(".")
 +        version = f"{int(year)}.{int(month)}.0"
-@@ -57 +64 @@ def answer(request: dict) -> dict:
+@@ -57 +66 @@ def answer(request: dict) -> dict:
 -        query["version"],
 +        version,
-@@ -70,0 +78,2 @@ def answer(request: dict) -> dict:
+@@ -68,0 +78,2 @@ def answer(request: dict) -> dict:
++    if result.reason:
++        response["reason"] = result.reason
+@@ -70,0 +82,2 @@ def answer(request: dict) -> dict:
 +    if result.unmaintained_evidence:
 +        response["unmaintainedEvidence"] = result.unmaintained_evidence
-diff --git a/src/velella_ebb/check.py b/src/velella_ebb/check.py
-index 870be14..35f1103 100644
---- a/src/velella_ebb/check.py
-+++ b/src/velella_ebb/check.py
-@@ -4,0 +5 @@ from collections import defaultdict
-+from copy import deepcopy
-@@ -89,0 +91 @@ class Result:
-+    unmaintained_evidence: tuple[Rule, ...] = ()
-@@ -100,0 +103 @@ class Reader:
-+        unmaintained: Iterable[Rule] = (),
-@@ -112,0 +116,4 @@ class Reader:
-+        self._unmaintained: dict[str, list[Rule]] = defaultdict(list)
-+        for row in unmaintained:
-+            identity = purl_identity(row["purl"])
-+            self._unmaintained[identity].extend(deepcopy(row["evidence"]))
-@@ -177,0 +185,11 @@ class Reader:
-+        observations = list(self._unmaintained.get(name, self._unmaintained.get(identity, ())))
-+        for rule in matched:
-+            observations.extend(rule.get("unmaintainedEvidence", ()))
-+        evidence: dict[tuple[str, str], Rule] = {}
-+        for item in observations:
-+            if day is not None and item["observedAt"] > day:
-+                continue
-+            key = (item["kind"], item["source"]["url"])
-+            if key not in evidence or evidence[key]["observedAt"] < item["observedAt"]:
-+                evidence[key] = item
-+        maintenance = tuple(deepcopy(list(evidence.values())))
-@@ -181 +199,2 @@ class Reader:
--                "no-match" if candidates else "unknown", prediction=prediction
-+                "no-match" if candidates else "unknown", prediction=prediction,
-+                unmaintained_evidence=maintenance,
-@@ -199,0 +219 @@ class Reader:
-+            maintenance,
-diff --git a/src/velella_ebb/load.py b/src/velella_ebb/load.py
-index c87b86b..f7a93bd 100644
---- a/src/velella_ebb/load.py
-+++ b/src/velella_ebb/load.py
-@@ -166 +166 @@ def _registry(document: Any, *, legacy_provenance: bool = False) -> list:
--def _bundle(document: dict) -> list:
-+def _bundle(document: dict, *, unmaintained: list | None = None) -> list:
-@@ -261,0 +262,2 @@ def _bundle(document: dict) -> list:
-+            if unmaintained is not None:
-+                unmaintained.extend(registry.get("unmaintained", ()))
-@@ -321,6 +323,7 @@ def load(
--    rules = (
--        _bundle(document)
--        if isinstance(document, dict) and "manifest" in document
--        else _registry(document)
--    )
--    return Reader(rules)
-+    unmaintained: list = []
-+    if isinstance(document, dict) and "manifest" in document:
-+        rules = _bundle(document, unmaintained=unmaintained)
-+    else:
-+        rules = _registry(document)
-+        unmaintained.extend(document.get("unmaintained", ()))
-+    return Reader(rules, unmaintained=unmaintained)
 diff --git a/cpe_adapter.py b/cpe_adapter.py
 new file mode 100644
+index 0000000..9e8bf06
 --- /dev/null
 +++ b/cpe_adapter.py
 @@ -0,0 +1,66 @@
@@ -146,3 +95,141 @@ new file mode 100644
 +                matches = Reader(request["rules"]).check(answer["purl"], answer["version"], "2026-12-20").matched_rules
 +            answer["matchedRuleIds"] = [rule["id"] for rule in matches]
 +        print(json.dumps(answer), flush=True)
+diff --git a/src/velella_ebb/check.py b/src/velella_ebb/check.py
+index 870be14..6378932 100644
+--- a/src/velella_ebb/check.py
++++ b/src/velella_ebb/check.py
+@@ -4,0 +5 @@ from collections import defaultdict
++from copy import deepcopy
+@@ -11 +12,6 @@ from .purl import Purl, parse_purl, purl_identity
+-from .vers import InvalidVersion, UnsupportedScheme, vers_contains
++from .vers import (
++    InvalidVersion,
++    UnsupportedScheme,
++    before_vers_lower_bound,
++    vers_contains,
++)
+@@ -21,0 +28,6 @@ EVENTS = (
++FINISHED_LINE_EVENTS = {
++    "end-of-life",
++    "end-of-support",
++    "removed",
++    "end-of-extended-support",
++}
+@@ -89,0 +102,2 @@ class Result:
++    unmaintained_evidence: tuple[Rule, ...] = ()
++    reason: str | None = None
+@@ -100,0 +115 @@ class Reader:
++        unmaintained: Iterable[Rule] = (),
+@@ -112,0 +128,4 @@ class Reader:
++        self._unmaintained: dict[str, list[Rule]] = defaultdict(list)
++        for row in unmaintained:
++            identity = purl_identity(row["purl"])
++            self._unmaintained[identity].extend(deepcopy(row["evidence"]))
+@@ -160,0 +180,12 @@ class Reader:
++        version_rules = [
++            rule
++            for rule in candidates
++            if rule.get("usageScope") != "source"
++            and (
++                "usage" not in rule
++                or any(
++                    item.get("kind") in {"call", "import", "config-key"}
++                    for item in rule["usage"]
++                )
++            )
++        ]
+@@ -164,10 +195,2 @@ class Reader:
+-                for rule in candidates
+-                if rule.get("usageScope") != "source"
+-                and (
+-                    "usage" not in rule
+-                    or any(
+-                        item.get("kind") in {"call", "import", "config-key"}
+-                        for item in rule["usage"]
+-                    )
+-                )
+-                and vers_contains(rule["vers"], version)
++                for rule in version_rules
++                if vers_contains(rule["vers"], version)
+@@ -177,0 +201,13 @@ class Reader:
++        observations = list(
++            self._unmaintained.get(name, self._unmaintained.get(identity, ()))
++        )
++        for rule in matched:
++            observations.extend(rule.get("unmaintainedEvidence", ()))
++        evidence: dict[tuple[str, str], Rule] = {}
++        for item in observations:
++            if day is not None and item["observedAt"] > day:
++                continue
++            key = (item["kind"], item["source"]["url"])
++            if key not in evidence or evidence[key]["observedAt"] < item["observedAt"]:
++                evidence[key] = item
++        maintenance = tuple(deepcopy(list(evidence.values())))
+@@ -179,0 +216,14 @@ class Reader:
++            finished = [
++                rule
++                for rule in version_rules
++                if rule.get("event") in FINISHED_LINE_EVENTS
++            ]
++            if finished and all(
++                before_vers_lower_bound(rule["vers"], version) for rule in finished
++            ):
++                return Result(
++                    "unknown",
++                    prediction=prediction,
++                    unmaintained_evidence=maintenance,
++                    reason="before-oldest-line",
++                )
+@@ -181 +231,3 @@ class Reader:
+-                "no-match" if candidates else "unknown", prediction=prediction
++                "no-match" if candidates else "unknown",
++                prediction=prediction,
++                unmaintained_evidence=maintenance,
+@@ -199,0 +252 @@ class Reader:
++            maintenance,
+diff --git a/src/velella_ebb/load.py b/src/velella_ebb/load.py
+index c87b86b..f7a93bd 100644
+--- a/src/velella_ebb/load.py
++++ b/src/velella_ebb/load.py
+@@ -166 +166 @@ def _registry(document: Any, *, legacy_provenance: bool = False) -> list:
+-def _bundle(document: dict) -> list:
++def _bundle(document: dict, *, unmaintained: list | None = None) -> list:
+@@ -261,0 +262,2 @@ def _bundle(document: dict) -> list:
++            if unmaintained is not None:
++                unmaintained.extend(registry.get("unmaintained", ()))
+@@ -321,6 +323,7 @@ def load(
+-    rules = (
+-        _bundle(document)
+-        if isinstance(document, dict) and "manifest" in document
+-        else _registry(document)
+-    )
+-    return Reader(rules)
++    unmaintained: list = []
++    if isinstance(document, dict) and "manifest" in document:
++        rules = _bundle(document, unmaintained=unmaintained)
++    else:
++        rules = _registry(document)
++        unmaintained.extend(document.get("unmaintained", ()))
++    return Reader(rules, unmaintained=unmaintained)
+diff --git a/src/velella_ebb/vers.py b/src/velella_ebb/vers.py
+index 3a97d58..505722c 100644
+--- a/src/velella_ebb/vers.py
++++ b/src/velella_ebb/vers.py
+@@ -210,0 +211,16 @@ def vers_contains(expression: str, version: str) -> bool:
++def before_vers_lower_bound(expression: str, version: str) -> bool:
++    """Return True when version sorts before a finite lower bound of the range."""
++    scheme, constraints = _read_vers(expression)
++    if scheme in {"apk", "deb", "rpm"}:
++        return False
++    current = _version_key(scheme, version)
++    ordered = sorted((_version_key(scheme, bound), op) for op, bound in constraints)
++    _validate_bounds(ordered)
++    lower = next(((bound, op) for bound, op in ordered if op != "!="), None)
++    if lower is None or lower[1] not in {"=", ">=", ">"}:
++        return False
++    if lower[1] == ">":
++        return current <= lower[0]
++    return current < lower[0]
++
++

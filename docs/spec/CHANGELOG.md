@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-25 · Versions before the oldest finished line
+
+[ELF-MATCH-08](https://velella.sh/ebb/spec/matching/#elf-match-08) adds the `no-data` outcome with reason `before-oldest-line` for a version that sorts before the oldest finished release line when no rule matches. The result invents no date, and existing readers can ignore the optional reason field.
+
 ## 2026-12-25 · Upgrade paths and support optimizer removed
 
 The `ebb.upgrade-paths.v1` and `ebb.support-optimizer.v1` profiles, their schemas, `upgradePaths()` and `optimizeSupport()` are no longer part of Ebb as of 0.3.1. The entries below record their history.

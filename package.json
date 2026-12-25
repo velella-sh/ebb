@@ -180,6 +180,7 @@
     "test": "npm run build --silent && node dist/tools/testing/flaky.js --suite",
     "test:fast": "npm run build --silent && node dist/tools/testing/flaky.js --suite --fast",
     "test:coverage": "npm run build --silent && mkdir -p coverage && node dist/tools/testing/flaky.js --coverage --experimental-test-coverage --test-coverage-exclude=\"dist/tests/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info",
+    "coverage:unknown-line": "npm run build --silent && node dist/tools/coverage/unknown-line.js",
     "coverage:badge": "node dist/tools/docs/coverage-badge.js coverage/lcov.info coverage/coverage.json",
     "badges": "npm run build --silent && node dist/tools/docs/badges.js",
     "format": "biome format --write .",

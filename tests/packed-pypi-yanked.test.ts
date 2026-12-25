@@ -92,7 +92,7 @@ const cases = [
   ),
   observe("requests-2.32.2-neighbor-clear", "negative", check("pkg:pypi/requests", "2.32.2"), "ok", null),
   observe("pip-21.3-neighbor-clear", "negative", check("pkg:pypi/pip", "21.3"), "ok", null),
-  observe("click-8.2.1-neighbor-clear", "negative", check("pkg:pypi/click", "8.2.1"), "ok", null),
+  observe("click-8.2.1-neighbor-clear", "negative", check("pkg:pypi/click", "8.2.1"), "no-data", null),
   observe("synthetic-unpromoted", "uncertain", synthetic.check("pkg:pypi/unpromoted", "1.0.0"), "no-data", null),
   observe(
     "synthetic-1.0.0-yanked",

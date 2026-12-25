@@ -184,6 +184,12 @@ export interface Result {
    * @experimental
    */
   coverage?: "none";
+  /**
+   * Machine-readable reason for a `"no-data"` answer when the component has rules.
+   * `"before-oldest-line"` means the version sorts before the oldest finished release line.
+   * @experimental
+   */
+  reason?: "before-oldest-line";
   /** Observations about maintenance, independent of the lifecycle verdict.
    * @experimental
    */

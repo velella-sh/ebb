@@ -1,0 +1,3861 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-25",
+  "commit": "272173bc28eb6bb14e46e477e5d1da52d218cf08",
+  "packageVersion": "0.3.0",
+  "asOf": "2026-12-25",
+  "method": "Components whose every finished rule (end-of-life, end-of-support, removed, end-of-extended-support) has a finite lower bound, checked at the first reproducible version before the oldest bound in the rule's VERS scheme.",
+  "cohort": 769,
+  "skipped": 299,
+  "ok": 769,
+  "statuses": {
+    "ok": 769
+  },
+  "items": [
+    {
+      "purl": "pkg:apk/alpine/apt",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:apk/alpine/coreutils",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:apk/alpine/dpkg",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:apk/alpine/grep",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:apk/alpine/gzip",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:apk/alpine/tar",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:apk/alpine/util-linux",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:cargo/bytes",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:cargo/memchr",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:cargo/once_cell",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:cargo/smallvec",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:cargo/tower",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:chocolatey/unity",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/drupal/core",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/auth",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/broadcasting",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/bus",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/cache",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/collections",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/config",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/console",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/container",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/contracts",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/cookie",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/database",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/encryption",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/events",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/filesystem",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/hashing",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/http",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/log",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/macroable",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/mail",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/notifications",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/pagination",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/pipeline",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/queue",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/redis",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/routing",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/session",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/support",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/testing",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/translation",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/validation",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/illuminate/view",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/laravel/framework",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/asset",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/asset-mapper",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/browser-kit",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/cache",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/clock",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/config",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/console",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/css-selector",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/debug-bundle",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/dependency-injection",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/doctrine-bridge",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/dom-crawler",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/dotenv",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/emoji",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/error-handler",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/event-dispatcher",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/expression-language",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/filesystem",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/finder",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/form",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/framework-bundle",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/http-client",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/http-foundation",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/http-kernel",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/intl",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/ldap",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/lock",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/mailer",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/messenger",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/mime",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/monolog-bridge",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/notifier",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/options-resolver",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/password-hasher",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/process",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/property-access",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/property-info",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/rate-limiter",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/remote-event",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/routing",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/scheduler",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/security-bundle",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/security-core",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/security-csrf",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/security-http",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/semaphore",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/serializer",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/stopwatch",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/string",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/translation",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/twig-bridge",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/twig-bundle",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/type-info",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/uid",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/validator",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/var-dumper",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/var-exporter",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/web-link",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/web-profiler-bundle",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/webhook",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/workflow",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:composer/symfony/yaml",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:deb/debian/adduser",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:deb/debian/apt",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:deb/debian/base-passwd",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:deb/debian/coreutils",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:deb/debian/debconf",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:deb/debian/dpkg",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:deb/debian/findutils",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:deb/debian/grep",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:deb/debian/hostname",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:deb/debian/tar",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:docker/library/cassandra",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:docker/library/php",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:docker/library/rabbitmq",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:docker/library/tomcat",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:gem/actioncable",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:gem/actionmailbox",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:gem/actionmailer",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:gem/actionpack",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:gem/actiontext",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:gem/actionview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:gem/activejob",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:gem/activemodel",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:gem/activerecord",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:gem/activestorage",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:gem/activesupport",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:gem/json",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:gem/rails",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:gem/railties",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/amazon-corretto",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/anthropic-api/claude-1.0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/anthropic-api/claude-1.1",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/anthropic-api/claude-1.2",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/anthropic-api/claude-1.3",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/anthropic-api/claude-2.0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/anthropic-api/claude-2.1",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/anthropic-api/claude-3-5-haiku-20241022",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/anthropic-api/claude-3-5-sonnet-20240620",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/anthropic-api/claude-3-5-sonnet-20241022",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/anthropic-api/claude-3-7-sonnet-20250219",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/anthropic-api/claude-3-haiku-20240307",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/anthropic-api/claude-3-opus-20240229",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/anthropic-api/claude-3-sonnet-20240229",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/anthropic-api/claude-instant-1.0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/anthropic-api/claude-instant-1.1",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/anthropic-api/claude-instant-1.2",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/anthropic-api/claude-opus-4-1-20250805",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/anthropic-api/claude-opus-4-20250514",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/anthropic-api/claude-sonnet-4-20250514",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/anthropic-api/claude-sonnet-4-5",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/anthropic-api/claude-sonnet-4-5-20250929",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/apache-http-server",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/mysql",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/ap-east-2/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/ap-northeast-1/amazon.nova-canvas-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/ap-northeast-1/amazon.nova-reel-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/ap-northeast-1/amazon.nova-sonic-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/ap-northeast-1/anthropic.claude-3-haiku-20240307-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/ap-northeast-1/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/ap-northeast-2/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/ap-northeast-3/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/ap-south-1/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/ap-south-2/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/ap-southeast-1/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/ap-southeast-2/anthropic.claude-3-haiku-20240307-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/ap-southeast-2/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/ap-southeast-3/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/ap-southeast-4/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/ap-southeast-5/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/ap-southeast-7/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/eu-central-1/anthropic.claude-3-haiku-20240307-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/eu-central-1/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/eu-central-1/meta.llama3-2-1b-instruct-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/eu-central-1/meta.llama3-2-3b-instruct-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/eu-north-1/amazon.nova-sonic-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/eu-north-1/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/eu-south-1/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/eu-south-2/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/eu-west-1/amazon.nova-canvas-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/eu-west-1/amazon.nova-reel-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/eu-west-1/anthropic.claude-3-haiku-20240307-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/eu-west-1/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/eu-west-1/meta.llama3-2-1b-instruct-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/eu-west-1/meta.llama3-2-3b-instruct-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/eu-west-2/anthropic.claude-3-haiku-20240307-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/eu-west-3/anthropic.claude-3-haiku-20240307-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/eu-west-3/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/eu-west-3/meta.llama3-2-1b-instruct-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/eu-west-3/meta.llama3-2-3b-instruct-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/il-central-1/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-east-1/amazon.nova-canvas-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-east-1/amazon.nova-reel-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-east-1/amazon.nova-reel-v1:1",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-east-1/amazon.nova-sonic-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-east-1/anthropic.claude-3-haiku-20240307-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-east-1/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-east-1/cohere.command-r-plus-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-east-1/cohere.command-r-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-east-1/meta.llama3-2-11b-instruct-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-east-1/meta.llama3-2-1b-instruct-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-east-1/meta.llama3-2-3b-instruct-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-east-1/meta.llama3-2-90b-instruct-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-east-2/anthropic.claude-3-haiku-20240307-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-east-2/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-east-2/meta.llama3-1-405b-instruct-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-east-2/meta.llama3-2-11b-instruct-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-east-2/meta.llama3-2-1b-instruct-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-east-2/meta.llama3-2-3b-instruct-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-east-2/meta.llama3-2-90b-instruct-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-gov-east-1/anthropic.claude-3-haiku-20240307-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-gov-west-1/anthropic.claude-3-haiku-20240307-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-west-1/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-west-2/anthropic.claude-3-haiku-20240307-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-west-2/anthropic.claude-sonnet-4-20250514-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-west-2/cohere.command-r-plus-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-west-2/cohere.command-r-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-west-2/meta.llama3-1-405b-instruct-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-west-2/meta.llama3-2-11b-instruct-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-west-2/meta.llama3-2-1b-instruct-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-west-2/meta.llama3-2-3b-instruct-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-bedrock/us-west-2/meta.llama3-2-90b-instruct-v1:0",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-documentdb",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-elasticache/redis",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-glue/spark",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-mq/activemq",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-mq/rabbitmq",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-opensearch/opensearch",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mariadb",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mysql",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/aws-rds/postgres",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/azure-app-service/dotnet-isolated",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/azure-database-mysql",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/azure-database-postgresql",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/azure-functions",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/azure-pipelines/macos-image",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/azure-pipelines/ubuntu-image",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/azure-pipelines/windows-image",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/bellsoft-liberica",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/browser-extension/chrome/manifest",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/browser-extension/chrome/symbol/chrome.browserAction",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/browser-extension/edge-consumer/manifest",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/browser-extension/edge/symbol/chrome.browserAction",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/cassandra",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/cmake-generator/visual-studio-14-2015",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/dotnet",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/eclipse-temurin",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/elasticsearch",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/fedora",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/freebsd",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/embedding-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/embedding-gecko-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-2.0-flash",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-2.0-flash-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-2.0-flash-lite",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-2.0-flash-lite-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-2.0-flash-lite-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-2.0-flash-lite-preview-02-05",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-2.0-flash-live-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-2.0-flash-preview-image-generation",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-2.5-computer-use-preview-10-2025",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-2.5-flash-image-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-2.5-flash-lite-preview-09-2025",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-2.5-flash-preview-05-20",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-2.5-flash-preview-09-2025",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-2.5-pro-preview-03-25",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-2.5-pro-preview-05-06",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-2.5-pro-preview-06-05",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-3-pro-image-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-3-pro-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-3.1-flash-image-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-3.1-flash-lite-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-embedding-2-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-embedding-exp",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-embedding-exp-03-07",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-live-2.5-flash-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-omni-1.1-flash",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-omni-flash-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-robotics-er-1.5-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/gemini-robotics-er-1.6-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/imagen-3.0-generate-002",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/imagen-4.0-fast-generate-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/imagen-4.0-generate-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/imagen-4.0-generate-preview-06-06",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/imagen-4.0-ultra-generate-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/imagen-4.0-ultra-generate-preview-06-06",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/lyria-realtime-exp",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/text-embedding-004",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/veo-2.0-generate-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/veo-3.0-fast-generate-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/veo-3.0-fast-generate-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/veo-3.0-generate-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/veo-3.0-generate-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/veo-3.1-fast-generate-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/veo-3.1-generate-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/gemini-api/veo-3.1-lite-generate-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/google-cloud-sql-mysql",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/google-cloud-sql-postgresql",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/hashicorp-vault-enterprise",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/hashicorp/terraform-provider-aws/resource-attribute/aws_api_gateway_deployment.invoke_url",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/hashicorp/terraform-provider-azurerm/resource/azurerm_graph_account",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/hashicorp/terraform-provider-google/resource/google_beyondcorp_application",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/heroku-postgres",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/istio",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/java",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/admissionregistration.k8s.io/MutatingWebhookConfiguration",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/admissionregistration.k8s.io/ValidatingWebhookConfiguration",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/apiextensions.k8s.io/CustomResourceDefinition",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/apiregistration.k8s.io/APIService",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/apps/DaemonSet",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/apps/Deployment",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/apps/ReplicaSet",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/apps/StatefulSet",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/authentication.k8s.io/TokenReview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/authorization.k8s.io/LocalSubjectAccessReview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/authorization.k8s.io/SelfSubjectAccessReview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/authorization.k8s.io/SelfSubjectRulesReview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/authorization.k8s.io/SubjectAccessReview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/autoscaling/HorizontalPodAutoscaler",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/batch/CronJob",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/certificates.k8s.io/CertificateSigningRequest",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/coordination.k8s.io/Lease",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/discovery.k8s.io/EndpointSlice",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/events.k8s.io/Event",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/extensions/DaemonSet",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/extensions/Deployment",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/extensions/Ingress",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/extensions/NetworkPolicy",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/extensions/PodSecurityPolicy",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/extensions/ReplicaSet",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/APIListChunking",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/APIPriorityAndFairness",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/APISelfSubjectReview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/AdmissionWebhookMatchConditions",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/AdvancedAuditing",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/AggregatedDiscoveryEndpoint",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/AllowInsecureBackendProxy",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/AllowServiceLBStatusOnNonLB",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/AppArmor",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/AppArmorFields",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CPUManager",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIInlineVolume",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigration",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationAWS",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationAzureDisk",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationAzureFile",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationGCE",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationOpenStack",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationPortworx",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationRBD",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationvSphere",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSINodeExpandSecret",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIServiceAccountToken",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIStorageCapacity",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIVolumeFSGroupPolicy",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSRDuration",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CloudDualStackNodeIPs",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ComponentSLIs",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ConfigurableFSGroupPolicy",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ConsistentHTTPGetHandlers",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ControllerManagerLeaderMigration",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CronJobTimeZone",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CustomResourceValidationExpressions",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DRAControlPlaneController",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DaemonSetUpdateSurge",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DefaultHostNetworkHostPortsInPodTemplates",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DefaultPodTopologySpread",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DelegateFSGroupToCSIDriver",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DevicePluginCDIDevices",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DevicePlugins",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DisableAcceleratorUsageMetrics",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DisableCloudProviders",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DisableKubeletCloudCredentialProviders",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DownwardAPIHugePages",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DryRun",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DynamicKubeletConfig",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/EfficientWatchResumption",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/EndpointSlice",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/EndpointSliceNodeName",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/EndpointSliceProxying",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/EndpointSliceTerminatingCondition",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/EphemeralContainers",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ExpandCSIVolumes",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ExpandInUsePersistentVolumes",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ExpandPersistentVolumes",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ExpandedDNSConfig",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ExperimentalHostUserNamespaceDefaulting",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/GRPCContainerProbe",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/GangScheduling",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/GenericEphemeralVolume",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/HPAContainerMetrics",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/HonorPVReclaimPolicy",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/HugePageStorageMediumSize",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/IPTablesOwnershipCleanup",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/IPv6DualStack",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/IdentifyPodOS",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ImmutableEphemeralVolumes",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginAWSUnregister",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginAzureDiskUnregister",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginAzureFileUnregister",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginGCEUnregister",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginOpenStackUnregister",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginPortworxUnregister",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginRBDUnregister",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginvSphereUnregister",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/IndexedJob",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/IngressClassNamespacedParams",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/JobMutableNodeSchedulingDirectives",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/JobPodFailurePolicy",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/JobReadyPods",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/JobTrackingWithFinalizers",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/KMSv2",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/KMSv2KDF",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/KubeProxyDrainingTerminatingNodes",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/KubeletCredentialProviders",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/KubeletPodResources",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/KubeletPodResourcesGetAllocatable",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/LegacyServiceAccountTokenCleanUp",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/LegacyServiceAccountTokenNoAutoGeneration",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/LegacyServiceAccountTokenTracking",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/LoadBalancerIPMode",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/LocalStorageCapacityIsolation",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/MinDomainsInPodTopologySpread",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/MinimizeIPTablesRestore",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/MixedProtocolLBService",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/MultiCIDRRangeAllocator",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/NetworkPolicyEndPort",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/NetworkPolicyStatus",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/NewVolumeManagerReconstruction",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/NodeOutOfServiceVolumeDetach",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/NonPreemptingPriority",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/OpenAPIV3",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PDBUnhealthyPodEvictionPolicy",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PersistentVolumeLastPhaseTransitionTime",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PodAffinityNamespaceSelector",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PodDisruptionBudget",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PodDisruptionConditions",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PodHasNetworkCondition",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PodHostIPs",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PodOverhead",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PodSecurity",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PreferNominatedNode",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ProbeTerminationGracePeriod",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ProxyTerminatingEndpoints",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ReadWriteOncePod",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/RelaxedDNSSearchValidation",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/RemainingItemCount",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/RemoveSelfLink",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/RetroactiveDefaultStorageClass",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/RuntimeClass",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/SeccompDefault",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/SecurityContextDeny",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/SelectorIndex",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ServerSideApply",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ServerSideFieldValidation",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ServiceIPStaticSubrange",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ServiceInternalTrafficPolicy",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ServiceLBNodePortControl",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ServiceLoadBalancerClass",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ServiceNodePortStaticSubrange",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/SetHostnameAsFQDN",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/SizeMemoryBackedVolumes",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/SkipReadOnlyValidationGCE",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/StableLoadBalancerNodeSet",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/StatefulSetMinReadySeconds",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/StorageObjectInUseProtection",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/StreamingProxyRedirects",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/SuspendJob",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/TTLAfterFinished",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/TopologyAwareHints",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/TopologyManager",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/UserNamespacesPodSecurityStandards",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/UserNamespacesStatelessPodsSupport",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ValidateProxyRedirects",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ValidatingAdmissionPolicy",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/VolumeCapacityPriority",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/VolumeSubpath",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/VolumeSubpathEnvExpansion",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/WarningHeaders",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/WatchBookmark",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/WindowsEndpointSliceProxying",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/WindowsHostProcessContainers",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/WorkloadAwarePreemption",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ZeroLimitedNominalConcurrencyShares",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/flowcontrol.apiserver.k8s.io/FlowSchema",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/flowcontrol.apiserver.k8s.io/PriorityLevelConfiguration",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/networking.k8s.io/Ingress",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/networking.k8s.io/IngressClass",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/node.k8s.io/RuntimeClass",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/policy/PodDisruptionBudget",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/policy/PodSecurityPolicy",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/rbac.authorization.k8s.io/ClusterRole",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/rbac.authorization.k8s.io/ClusterRoleBinding",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/rbac.authorization.k8s.io/Role",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/rbac.authorization.k8s.io/RoleBinding",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/scheduling.k8s.io/PriorityClass",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/storage.k8s.io/CSIDriver",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/storage.k8s.io/CSINode",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/storage.k8s.io/CSIStorageCapacity",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/storage.k8s.io/StorageClass",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/kubernetes/storage.k8s.io/VolumeAttachment",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/lua",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/mariadb",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/mongodb",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/mysql",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/nixos",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/ada",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/babbage",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/babbage-002",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/chatgpt-4o-latest",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/chatgpt-image-latest",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/code-cushman-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/code-cushman-002",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/code-davinci-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/code-davinci-edit-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/code-search-ada-code-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/code-search-ada-text-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/code-search-babbage-code-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/code-search-babbage-text-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/codex-mini-latest",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/computer-use-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/computer-use-preview-2025-03-11",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/curie",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/dall-e-2",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/dall-e-3",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/davinci",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/davinci-002",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/ft-o4-mini-2025-04-16",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-3.5-turbo",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-3.5-turbo-0125",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-3.5-turbo-0301",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-3.5-turbo-0613",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-3.5-turbo-1106",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-3.5-turbo-16k-0613",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-3.5-turbo-completions",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-3.5-turbo-instruct",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4-0125-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4-0314",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4-0613",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4-0613-completions",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4-1106-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4-1106-vision-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4-32k",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4-32k-0314",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4-32k-0613",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4-completions",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4-turbo",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4-turbo-2024-04-09",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4-turbo-completions",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4-turbo-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4-turbo-preview-completions",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4-vision-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4.1-nano",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4.1-nano-2025-04-14",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4.5-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4o-2024-05-13",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4o-audio-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4o-audio-preview-2024-10-01",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4o-mini-audio-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4o-mini-realtime-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4o-mini-search-preview-2025-03-11",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4o-realtime-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4o-realtime-preview-2024-10-01",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4o-realtime-preview-2024-12-17",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4o-realtime-preview-2025-06-03",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-4o-search-preview-2025-03-11",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-5",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-5-2025-08-07",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-5-chat-latest",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-5-codex",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-5-mini",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-5-mini-2025-08-07",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-5-nano",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-5-nano-2025-08-07",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-5-pro",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-5-pro-2025-10-06",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-5.1-chat-latest",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-5.1-codex",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-5.1-codex-max",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-5.1-codex-mini",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-5.2-chat-latest",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-5.2-codex",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-5.3-chat-latest",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-5.4-cyber",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-audio-mini-2025-10-06",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-image-1",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-image-1-mini",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-image-1.5",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-image-1.5-2025-12-16",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/gpt-realtime-mini-2025-10-06",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/o1",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/o1-2024-12-17",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/o1-mini",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/o1-preview",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/o1-pro",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/o1-pro-2025-03-19",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/o3",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/o3-2025-04-16",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/o3-deep-research",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/o3-deep-research-2025-06-26",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/o3-mini",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/o3-mini-2025-01-31",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/o3-pro",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/o3-pro-2025-06-10",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/o4-mini",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/o4-mini-2025-04-16",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/o4-mini-deep-research",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/o4-mini-deep-research-2025-06-26",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/sora-2",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/sora-2-2025-10-06",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/sora-2-2025-12-08",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/sora-2-pro",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/sora-2-pro-2025-10-06",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/text-ada-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/text-babbage-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/text-curie-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/text-davinci-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/text-davinci-002",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/text-davinci-003",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/text-davinci-edit-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/text-moderation-007",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/text-moderation-latest",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/text-moderation-stable",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/text-search-ada-doc-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/text-search-ada-query-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/text-search-babbage-doc-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/text-search-babbage-query-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/text-search-curie-doc-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/text-search-curie-query-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/text-search-davinci-doc-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/text-search-davinci-query-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/text-similarity-ada-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/text-similarity-babbage-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/text-similarity-curie-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/openai-api/text-similarity-davinci-001",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/opensearch",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/opensuse-leap",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/oracle-graalvm/java-se",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/oracle-jdk",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/perl",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/php",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/postgresql",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/rabbitmq",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/redhat-build-of-openjdk",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/scala",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/sql-server",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/web-api/chrome/window/symbol/GamepadList",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/CompositionEvent.locale",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/HTMLMediaElement.seekToNextFrame",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/IDBDatabase.createMutableFile",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/MutationEvent",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/Navigator.vibrate",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/SVGAElement.text",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/SVGGraphicsElement.getTransformToElement",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/web-api/firefox/window/symbol/SVGSVGElement.useCurrentView",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/web-api/safari/window/symbol/CSSUnknownRule",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/web-api/safari/window/symbol/OffscreenCanvasRenderingContext2D.commit",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/web-api/safari/window/symbol/SVGAnimateColorElement",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/web-api/safari/window/symbol/SVGDocument",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/web-api/safari/window/symbol/SVGGraphicsElement.getTransformToElement",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/web-api/safari/window/symbol/VTTRegion.track",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/windows-10-enterprise-education",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/windows-10-home-pro",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/windows-11-home-pro",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:generic/windows-server",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:github/actions/add-to-project",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:github/actions/publish-action",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:github/bazelbuild/bazel",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:github/denoland/deno",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:github/elixir-lang/elixir",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:github/erlang/otp",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:github/godotengine/godot",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:github/hashicorp/terraform",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:github/helm/helm",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:github/julialang/julia",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:github/magento/magento2",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:github/oven-sh/bun",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:github/powershell/powershell",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:github/redis/redis",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:github/ruby/ruby",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:github/sbt/sbt",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:github/wordpress/wordpress-develop",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk-bom",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk-core",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk-dynamodb",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk-ec2",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk-s3",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-arc",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-vertx",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/log4j/log4j",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.apache.tomcat/tomcat",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework.boot/spring-boot",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-aop",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-aspects",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-beans",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-context",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-context-indexer",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-context-support",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-core",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-core-test",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-expression",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-instrument",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-jcl",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-jdbc",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-jms",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-messaging",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-orm",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-oxm",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-r2dbc",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-test",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-tx",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-web",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-webflux",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-webmvc",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-websocket",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/%40angular/animations",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/%40angular/common",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/%40angular/compiler",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/%40angular/compiler-cli",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/%40angular/elements",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/%40angular/forms",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/%40angular/language-service",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/%40angular/localize",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/%40angular/platform-browser",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/%40angular/platform-browser-dynamic",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/%40angular/platform-server",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/%40angular/router",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/%40angular/service-worker",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/%40angular/upgrade",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/angular",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/angular-animate",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/angular-aria",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/angular-cookies",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/angular-loader",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/angular-message-format",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/angular-messages",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/angular-mocks",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/angular-resource",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/angular-route",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/angular-sanitize",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/angular-touch",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/aws-sdk",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/electron",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/next",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/react-native",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:npm/vue",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:nuget/EntityFramework",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.AspNet.Mvc",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:pypi/click",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:pypi/django",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:pypi/pip",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:pypi/requests",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:pypi/urllib3",
+      "version": "0.0.0-0",
+      "status": "ok"
+    },
+    {
+      "purl": "pkg:software-id/apache.org/maven",
+      "version": "0.0.0-0",
+      "status": "ok"
+    }
+  ]
+}

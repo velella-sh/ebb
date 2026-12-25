@@ -18,12 +18,13 @@ Stability tags on `CheckResult` and `CheckMatch` match the JSDoc annotations in 
 | Field | Type | Stability | Meaning |
 | --- | --- | --- | --- |
 | `schemaVersion` | `1` | `@stable` | Fixed version number of this result model (`RESULT_SCHEMA_VERSION`). |
-| `status` | `"ok" \| "deprecated" \| "unsupported" \| "end-of-life" \| "removed" \| "scheduled" \| "no-data"` | `@stable` | Primary verdict. With no matching rule, `"ok"` for a known component and `"no-data"` for one with no rules; otherwise the most serious matching event (short names; see mapping below). |
-| `matches` | `CheckMatch[]` | `@stable` | Every matching rule, ordered by event seriousness then earliest date. Empty when `status` is `"ok"`. |
+| `status` | `"ok" \| "deprecated" \| "unsupported" \| "end-of-life" \| "removed" \| "scheduled" \| "no-data"` | `@stable` | Primary verdict. With no matching rule, `"ok"` for a known component outside the older-line rule and `"no-data"` for one with no rules or a version before the oldest finished line (`reason: "before-oldest-line"`); otherwise the most serious matching event (short names; see mapping below). |
+| `matches` | `CheckMatch[]` | `@stable` | Every matching rule, ordered by event seriousness then earliest date. Empty when `status` is `"ok"` or `"no-data"`. |
 | `version` | `string` | `@stable` | The version argument exactly as passed to `check` (not normalised). |
 | `asOf` | `string` (optional) | `@experimental` | The day `daysLeft` is measured from (`YYYY-MM-DD`), when supplied. Omitted for the two-argument call. |
 | `extendedSupportUntil` | `string` (optional) | `@experimental` | Date (`YYYY-MM-DD`) when extended or commercial support ends, when the component has extended support. |
 | `coverage` | `"none"` (optional) | `@experimental` | `"none"` when no rule is known for the component identity at any version, so `status` is `"no-data"`, which is not evidence of support. Omitted when the component has rules. |
+| `reason` | `"before-oldest-line"` (optional) | `@experimental` | Machine-readable reason for a `"no-data"` answer on a known component: the version sorts before the oldest finished release line. No deadline is synthesized. |
 | `unmaintainedEvidence` | `UnmaintainedEvidence[]` (optional) | `@experimental` | Source-backed maintenance observations for this package. |
 | `runtimeSupport` | `RuntimeSupport` (optional) | `@experimental` | Latest release and runtime sources on the observation day. |
 | `runtimeStatus` | `string` (optional) | `@experimental` | Whether a declared runtime line was still supported. |
@@ -126,13 +127,14 @@ Unknown component (`check("pkg:npm/this-package-is-not-in-ebb", "1.2.3")`) is `s
 
 ## Status contract
 
-`check()` returns one of seven `status` values. This set is frozen: a value is never renamed, and a meaning changes only after a release that announces it. [ELF-MATCH-07](https://velella.sh/ebb/spec/matching/#elf-match-07) defines the three outcomes a consumer reports.
+`check()` returns one of seven `status` values. This set is frozen: a value is never renamed, and a meaning changes only after a release that announces it. [ELF-MATCH-07](https://velella.sh/ebb/spec/matching/#elf-match-07) defines the three outcomes a consumer reports, and [ELF-MATCH-08](https://velella.sh/ebb/spec/matching/#elf-match-08) adds the `before-oldest-line` reason for a version before a component's oldest finished release line.
 
-| Outcome | `status` | `matches` | `coverage` | Message to show |
-| --- | --- | --- | --- | --- |
-| `affected` | `deprecated`, `unsupported`, `end-of-life`, `removed` or `scheduled` | One or more | Omitted | The status and the matching rules' events and dates. |
-| `not-affected` | `ok` | Empty | Omitted | The component has rules and none matches this version. This is not a statement of support. |
-| `no-data` | `no-data` | Empty | `"none"` | Ebb has no rules for this component. This is not evidence of support. |
+| Outcome | `status` | `matches` | `coverage` | `reason` | Message to show |
+| --- | --- | --- | --- | --- | --- |
+| `affected` | `deprecated`, `unsupported`, `end-of-life`, `removed` or `scheduled` | One or more | Omitted | Omitted | The status and the matching rules' events and dates. |
+| `not-affected` | `ok` | Empty | Omitted | Omitted | The component has rules and none matches this version. This is not a statement of support. |
+| `no-data` | `no-data` | Empty | `"none"` | Omitted | Ebb has no rules for this component. This is not evidence of support. |
+| `no-data` (older line) | `no-data` | Empty | Omitted | `"before-oldest-line"` | The version is older than every finished line Ebb knows for this component. No deadline is invented. |
 
 Without a version, `check()` also returns `"version-dependent"` when a version is needed to decide. That status belongs to the `VersionlessCheckResult` library response, not to the JSON result.
 
@@ -365,6 +367,18 @@ Example:
 
 ```json
 "none"
+```
+
+### `reason`
+
+- **Stability:** `@experimental`
+- **Type:** `"before-oldest-line"` (optional)
+- **Meaning:** Present when `status` is `"no-data"` and the component has rules, but the version sorts before the oldest finished release line. The matches stay empty and no deadline is synthesized. [ELF-MATCH-08](https://velella.sh/ebb/spec/matching/#elf-match-08)
+
+Example:
+
+```json
+"before-oldest-line"
 ```
 
 ### `runtimeSupport`

@@ -1,5 +1,5 @@
 diff --git a/check.go b/check.go
-index a731a34..33297a3 100644
+index a731a34..624bfc6 100644
 --- a/check.go
 +++ b/check.go
 @@ -38,0 +39,16 @@ type Evidence struct {
@@ -53,7 +53,7 @@ index a731a34..33297a3 100644
 +	CalendarSequence     *int32                 `json:"calendarSequence,omitempty"`
 +	UnmaintainedEvidence []UnmaintainedEvidence `json:"unmaintainedEvidence,omitempty"`
 +	UsageScope           string                 `json:"usageScope,omitempty"`
-@@ -93,7 +110,8 @@ type Result struct {
+@@ -93,7 +110,9 @@ type Result struct {
 -	PURL            string       `json:"purl"`
 -	Version         string       `json:"version"`
 -	Status          Status       `json:"status"`
@@ -65,18 +65,19 @@ index a731a34..33297a3 100644
 +	Version              string                 `json:"version"`
 +	Status               Status                 `json:"status"`
 +	Event                string                 `json:"event,omitempty"`
++	Reason               string                 `json:"reason,omitempty"`
 +	Matches              []Rule                 `json:"matches"`
 +	Predictions          []Prediction           `json:"predictions,omitempty"`
 +	PredictionNotes      []string               `json:"predictionNotes,omitempty"`
 +	UnmaintainedEvidence []UnmaintainedEvidence `json:"unmaintainedEvidence,omitempty"`
-@@ -104,2 +122,4 @@ type Checker struct {
+@@ -104,2 +123,4 @@ type Checker struct {
 -	rules       map[string][]Rule
 -	predictions map[string][]Prediction
 +	rules          map[string][]Rule
 +	predictions    map[string][]Prediction
 +	unmaintained   map[string][]UnmaintainedEvidence
 +	observationDay string
-@@ -110,0 +131,11 @@ type Option func(*Checker) error
+@@ -110,0 +132,11 @@ type Option func(*Checker) error
 +// WithObservationDay limits maintenance evidence to the supplied UTC calendar day.
 +func WithObservationDay(day string) Option {
 +	return func(c *Checker) error {
@@ -88,10 +89,10 @@ index a731a34..33297a3 100644
 +	}
 +}
 +
-@@ -159 +190 @@ func NewChecker(opts ...Option) (*Checker, error) {
+@@ -159 +191 @@ func NewChecker(opts ...Option) (*Checker, error) {
 -	c := &Checker{rules: make(map[string][]Rule), predictions: make(map[string][]Prediction)}
 +	c := &Checker{rules: make(map[string][]Rule), predictions: make(map[string][]Prediction), unmaintained: make(map[string][]UnmaintainedEvidence)}
-@@ -187,0 +219,18 @@ func (c *Checker) Check(purl, version string) (Result, error) {
+@@ -187,0 +220,18 @@ func (c *Checker) Check(purl, version string) (Result, error) {
 +	keys := map[[2]string]int{}
 +	addEvidence := func(items []UnmaintainedEvidence) {
 +		for _, item := range items {
@@ -110,10 +111,40 @@ index a731a34..33297a3 100644
 +		}
 +	}
 +	addEvidence(c.unmaintained[identity])
-@@ -197,0 +247,2 @@ func (c *Checker) Check(purl, version string) (Result, error) {
+@@ -197,0 +248,2 @@ func (c *Checker) Check(purl, version string) (Result, error) {
 +			addEvidence(rule.UnmaintainedEvidence)
 +			rule.UnmaintainedEvidence = slices.Clone(rule.UnmaintainedEvidence)
-@@ -251,0 +303,7 @@ func (c *Checker) addRegistry(registry *Registry) error {
+@@ -213,0 +266,8 @@ func (c *Checker) Check(purl, version string) (Result, error) {
++	} else if len(rules) != 0 {
++		before, err := beforeOldestFinishedLine(rules, version)
++		if err != nil {
++			return Result{}, err
++		}
++		if before {
++			out.Status, out.Reason = Unknown, "before-oldest-line"
++		}
+@@ -228,0 +289,20 @@ func (c *Checker) Check(purl, version string) (Result, error) {
++func beforeOldestFinishedLine(rules []Rule, version string) (bool, error) {
++	finished := false
++	for _, rule := range rules {
++		switch rule.Event {
++		case "end-of-life", "end-of-support", "removed", "end-of-extended-support":
++		default:
++			continue
++		}
++		finished = true
++		before, err := versBeforeLowerBound(rule.VERS, version)
++		if err != nil {
++			return false, err
++		}
++		if !before {
++			return false, nil
++		}
++	}
++	return finished, nil
++}
++
+@@ -251,0 +332,7 @@ func (c *Checker) addRegistry(registry *Registry) error {
 +	for _, row := range registry.Unmaintained {
 +		identity, err := PURLIdentity(row.PURL)
 +		if err != nil || identity != row.PURL {
@@ -122,7 +153,7 @@ index a731a34..33297a3 100644
 +		c.unmaintained[identity] = append(c.unmaintained[identity], row.Evidence...)
 +	}
 diff --git a/cmd/ebb-conformance/main.go b/cmd/ebb-conformance/main.go
-index 4aef0a2..eb1855b 100644
+index 4aef0a2..8d019cf 100644
 --- a/cmd/ebb-conformance/main.go
 +++ b/cmd/ebb-conformance/main.go
 @@ -24 +24 @@ var capabilities = struct {
@@ -132,7 +163,7 @@ index 4aef0a2..eb1855b 100644
 -	Predictions *[]ebb.Prediction `json:"predictions"`
 +	Unmaintained []ebb.UnmaintainedPackage `json:"unmaintained"`
 +	Predictions  *[]ebb.Prediction         `json:"predictions"`
-@@ -44,6 +45,7 @@ type answer struct {
+@@ -44,6 +45,8 @@ type answer struct {
 -	Status         string          `json:"status"`
 -	Event          *string         `json:"event"`
 -	Deadline       *string         `json:"deadline"`
@@ -143,10 +174,11 @@ index 4aef0a2..eb1855b 100644
 +	Event                *string                    `json:"event"`
 +	Deadline             *string                    `json:"deadline"`
 +	MatchedRuleIDs       []string                   `json:"matchedRuleIds"`
++	Reason               string                     `json:"reason,omitempty"`
 +	MatchedVia           string                     `json:"matchedVia,omitempty"`
 +	Prediction           json.RawMessage            `json:"prediction,omitempty"`
 +	UnmaintainedEvidence []ebb.UnmaintainedEvidence `json:"unmaintainedEvidence,omitempty"`
-@@ -58,3 +60,4 @@ func evaluate(input vector) (answer, error) {
+@@ -58,3 +61,4 @@ func evaluate(input vector) (answer, error) {
 -	if query.Historical {
 -		if _, err := time.Parse(time.DateOnly, query.AsOf); err != nil {
 -			return answer{}, fmt.Errorf("invalid historical query date: %w", err)
@@ -154,42 +186,38 @@ index 4aef0a2..eb1855b 100644
 +		out := answer{Status: "invalid-date", MatchedRuleIDs: []string{}}
 +		if input.Predictions != nil {
 +			out.Prediction = json.RawMessage("null")
-@@ -61,0 +65 @@ func evaluate(input vector) (answer, error) {
+@@ -61,0 +66 @@ func evaluate(input vector) (answer, error) {
 +		return out, nil
-@@ -98 +102,4 @@ func evaluate(input vector) (answer, error) {
+@@ -98 +103,4 @@ func evaluate(input vector) (answer, error) {
 -	if len(rules[identity]) == 0 {
 +	hasEvidence := func(identity string) bool {
 +		return slices.ContainsFunc(input.Unmaintained, func(row ebb.UnmaintainedPackage) bool { return row.PURL == identity })
 +	}
 +	if len(rules[identity]) == 0 && !hasEvidence(identity) {
-@@ -100 +107,5 @@ func evaluate(input vector) (answer, error) {
+@@ -100 +108,5 @@ func evaluate(input vector) (answer, error) {
 -			if alias.Canonical == identity {
 +			if alias.PURL == identity && (len(rules[alias.Canonical]) > 0 || hasEvidence(alias.Canonical)) {
 +				storedIdentity = alias.Canonical
 +				break
 +			}
 +			if alias.Canonical == identity && (len(rules[alias.PURL]) > 0 || hasEvidence(alias.PURL)) {
-@@ -109,0 +121 @@ func evaluate(input vector) (answer, error) {
+@@ -109,0 +122 @@ func evaluate(input vector) (answer, error) {
 +		Unmaintained:  input.Unmaintained,
-@@ -111 +123 @@ func evaluate(input vector) (answer, error) {
+@@ -111 +124 @@ func evaluate(input vector) (answer, error) {
 -	options := []ebb.Option{ebb.WithRegistry(registry)}
 +	options := []ebb.Option{ebb.WithRegistry(registry), ebb.WithObservationDay(query.AsOf)}
-@@ -131,0 +144 @@ func evaluate(input vector) (answer, error) {
+@@ -131,0 +145 @@ func evaluate(input vector) (answer, error) {
 +	out.UnmaintainedEvidence = result.UnmaintainedEvidence
-diff --git a/load.go b/load.go
-index ad52198..62956cd 100644
---- a/load.go
-+++ b/load.go
-@@ -32,3 +32,4 @@ type Registry struct {
--	SchemaVersion string            `json:"schemaVersion"`
--	Ecosystem     string            `json:"ecosystem"`
--	Rules         []json.RawMessage `json:"rules"`
-+	SchemaVersion string                `json:"schemaVersion"`
-+	Ecosystem     string                `json:"ecosystem"`
-+	Rules         []json.RawMessage     `json:"rules"`
-+	Unmaintained  []UnmaintainedPackage `json:"unmaintained,omitempty"`
+@@ -133 +147 @@ func evaluate(input vector) (answer, error) {
+-	if len(registry.Rules) > 0 {
++	if len(registry.Rules) > 0 && !(result.Status == ebb.Unknown && result.Reason != "") {
+@@ -135,0 +150,3 @@ func evaluate(input vector) (answer, error) {
++	if result.Reason != "" {
++		out.Reason = result.Reason
++	}
 diff --git a/cmd/ebb-cpe-conformance/main.go b/cmd/ebb-cpe-conformance/main.go
 new file mode 100644
+index 0000000..413093b
 --- /dev/null
 +++ b/cmd/ebb-cpe-conformance/main.go
 @@ -0,0 +1,144 @@
@@ -337,3 +365,75 @@ new file mode 100644
 +		os.Exit(1)
 +	}
 +}
+diff --git a/load.go b/load.go
+index ad52198..62956cd 100644
+--- a/load.go
++++ b/load.go
+@@ -32,3 +32,4 @@ type Registry struct {
+-	SchemaVersion string            `json:"schemaVersion"`
+-	Ecosystem     string            `json:"ecosystem"`
+-	Rules         []json.RawMessage `json:"rules"`
++	SchemaVersion string                `json:"schemaVersion"`
++	Ecosystem     string                `json:"ecosystem"`
++	Rules         []json.RawMessage     `json:"rules"`
++	Unmaintained  []UnmaintainedPackage `json:"unmaintained,omitempty"`
+diff --git a/vers.go b/vers.go
+index d843af4..af34325 100644
+--- a/vers.go
++++ b/vers.go
+@@ -99,0 +100,55 @@ func VersContains(value, version string) (bool, error) {
++// versBeforeLowerBound reports whether version sorts before a finite lower bound
++// of the range. A range without a finite lower bound, or an exact-build scheme
++// without ordering, returns false.
++func versBeforeLowerBound(value, version string) (bool, error) {
++	scheme, body, ok := strings.Cut(strings.TrimSpace(value), "/")
++	if !ok || !strings.HasPrefix(strings.ToLower(scheme), "vers:") {
++		return false, fmt.Errorf("%w: expected vers:<scheme>/<constraints>", ErrInvalidRange)
++	}
++	scheme = strings.ToLower(scheme[5:])
++	if !versScheme.MatchString(scheme) {
++		return false, fmt.Errorf("%w: invalid scheme name", ErrInvalidRange)
++	}
++	var parse func(string) (orderedVersion, error)
++	switch scheme {
++	case "apk", "deb", "rpm":
++		return false, nil
++	case "semver", "npm", "golang":
++		parse = parseSemver
++	case "intdot", "maven", "nuget", "composer", "gem", "cargo":
++		parse = dottedParser(scheme)
++	case "pep440", "pypi":
++		parse = parsePEP440
++	default:
++		return false, fmt.Errorf("%w: %s", ErrUnsupportedScheme, scheme)
++	}
++	needle, err := parse(strings.TrimSpace(version))
++	if err != nil {
++		return false, err
++	}
++	body = strings.TrimSpace(body)
++	if body == "*" {
++		return false, nil
++	}
++	constraints, err := parseConstraints(body, parse)
++	if err != nil {
++		return false, err
++	}
++	var lower *constraint
++	for i := range constraints {
++		if constraints[i].op == "!=" {
++			continue
++		}
++		lower = &constraints[i]
++		break
++	}
++	if lower == nil || !slices.Contains([]string{"=", ">=", ">"}, lower.op) {
++		return false, nil
++	}
++	order := needle.compare(lower.version)
++	if lower.op == ">" {
++		return order <= 0, nil
++	}
++	return order < 0, nil
++}
++

@@ -40,10 +40,11 @@
       "asOf": "2025-08-01"
     },
     "expected": {
-      "status": "no-match",
+      "status": "unknown",
       "event": null,
       "deadline": null,
-      "matchedRuleIds": []
+      "matchedRuleIds": [],
+      "reason": "before-oldest-line"
     }
   },
   {
@@ -612,10 +613,11 @@
       "asOf": "2025-08-01"
     },
     "expected": {
-      "status": "no-match",
+      "status": "unknown",
       "event": null,
       "deadline": null,
-      "matchedRuleIds": []
+      "matchedRuleIds": [],
+      "reason": "before-oldest-line"
     }
   },
   {

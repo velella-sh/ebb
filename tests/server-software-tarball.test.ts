@@ -43,7 +43,11 @@ for (const [purl, version] of [
   ["pkg:docker/library/elasticsearch", "9.4.10"],
 ]) {
   const result = check(purl, version, { asOf });
-  assert.equal(result.status, result.coverage === "none" ? "no-data" : "ok", purl + "@" + version);
+  assert.equal(
+    result.status,
+    result.coverage === "none" || result.reason === "before-oldest-line" ? "no-data" : "ok",
+    purl + "@" + version,
+  );
 }
 
 assert.equal(check("pkg:generic/sql-server", "13.0.6300.2", { asOf }).matches[0].date, "2026-07-14");

@@ -23,6 +23,7 @@ interface Response {
   event: string | null;
   deadline: string | null;
   matchedRuleIds: string[];
+  reason?: string;
   matchedVia?: string;
   replacements?: Array<{ purl: string; kind: string; vers?: string }>;
   prediction?: unknown;
@@ -67,10 +68,11 @@ function answer({ rules, query, predictions, aliases, profiles, unmaintained }: 
     });
     const first = matched[0];
     const response: Response = {
-      status: first ? "affected" : visible.length ? "no-match" : "unknown",
+      status: first ? "affected" : result.reason ? "unknown" : visible.length ? "no-match" : "unknown",
       event: first ? event(first) : null,
       deadline: first ? matchesById.get(first.id)?.date ?? null : null,
       matchedRuleIds: matched.map(({ id }) => id),
+      ...(result.reason ? { reason: result.reason } : {}),
     };
     if (result.unmaintainedEvidence) response.unmaintainedEvidence = result.unmaintainedEvidence;
     if (first && storedIdentity !== identity) response.matchedVia = "alias";

@@ -45,6 +45,12 @@ In the reviewed alias profile, a matching rule for the queried identity takes pr
 
 A consumer MUST report one of three coverage outcomes for each evaluation: `affected` when one or more rules match, `not-affected` when the component has rules and none matches the version, and `no-data` when the component has no known rules. A consumer MUST give `no-data` a representation that differs from `not-affected`, such as a distinct status or a coverage field. A consumer MUST NOT change the meaning of an established status without announcing the change at least one release in advance. For example, a known Go version outside every rule is `not-affected`, and `pkg:npm/ebb-spec-unknown-example` is `no-data`.
 
+### ELF-MATCH-08
+
+A consumer MUST report `no-data` with the machine-readable reason `before-oldest-line` when the component has at least one finished release line, no rule matches the supplied version, and the version sorts before the lower bound of every finished release line. Compare versions and bounds with the VERS scheme of the finished line; a pre-release that sorts before the bound is before the line. A finished release line is a rule for the component whose event is `end-of-life`, `end-of-support`, `removed` or `end-of-extended-support` and whose VERS range has a finite lower bound. A rule without such a lower bound covers older versions and prevents this outcome; a component with no finished release line keeps `not-affected`.
+
+The `no-data` answer keeps `matches` empty, carries no event or date, and MUST NOT synthesize a deadline. The older version's result omits `coverage: "none"` because the component itself has rules. Existing readers may ignore the optional reason field; the outcome and missing date stay additive.
+
 ## Co-versioned framework packages
 
 A framework family shares a release line when the maintainer publishes package-level evidence of coordinated versions. Examples include a Spring Framework BOM, the Rails gem's exact-version dependencies, and a Composer manifest that lists replacements as `self.version`.
@@ -66,6 +72,7 @@ The examples use the current repository's rules. Each cites the requirement it e
   {"requirement":"ELF-MATCH-03","purl":"pkg:npm/ebb-spec-unknown-example","version":"1.0.0","kind":"unknown","status":"no-data"},
   {"requirement":"ELF-MATCH-07","purl":"pkg:generic/golang","version":"1.26.0","kind":"not-affected","status":"ok"},
   {"requirement":"ELF-MATCH-07","purl":"pkg:npm/ebb-spec-unknown-example","version":"1.0.0","kind":"no-data","status":"no-data","coverage":"none"},
+  {"requirement":"ELF-MATCH-08","purl":"pkg:npm/electron","version":"29.0.0","kind":"before-oldest-line","status":"no-data","reason":"before-oldest-line"},
   {"requirement":"ELF-MATCH-05","purl":"pkg:generic/nodejs","version":"22.12.0","asOf":"2026-10-23","kind":"unknown-at-date","status":"ok"},
   {"requirement":"ELF-MATCH-05","purl":"pkg:generic/nodejs","version":"22.12.0","asOf":"2027-04-29","kind":"historical","status":"scheduled"},
   {"requirement":"ELF-MATCH-05","purl":"pkg:generic/nodejs","version":"22.12.0","asOf":"2027-04-30","kind":"historical","status":"end-of-life"},
@@ -78,7 +85,7 @@ The examples use the current repository's rules. Each cites the requirement it e
 | Behavior | Current implementation |
 | --- | --- |
 | Component identity | `check()` resolves a PURL through canonical normalization. The historical client's optional custom-rule array currently filters the supplied PURL text directly. |
-| Coverage result | The version-check result uses `ok` for a known component with no matching rule, and `no-data` with `coverage: "none"` for an unknown PURL, with or without a version. See the [status contract](https://velella.sh/ebb/result-model/#status-contract). |
+| Coverage result | The version-check result uses `ok` for a known component with no matching rule, and `no-data` with `coverage: "none"` for an unknown PURL, with or without a version. With no matching rule, a version before the oldest finished line returns `no-data` with reason `before-oldest-line` and no date. See the [status contract](https://velella.sh/ebb/result-model/#status-contract). |
 | Version parsing | The version checker trims whitespace and removes a leading `v` and build metadata for common version spellings. Maven retains `+` suffixes for version ordering. The `pypi` comparator retains PEP 440 local version labels. A bounded comparison propagates an invalid-version error. The current wildcard containment path matches without invoking a scheme comparator. |
 | Evaluation date | The version checker's optional `asOf` parameter supplies the countdown reference. If extended support applies, it also adjusts the summary status relative to that deadline. The separate historical projection filters evidence by observation day and can present an effective event. Both preserve the stored rule. |
 | Display ordering | The wire-event precedence is described in the [event chapter](https://velella.sh/ebb/spec/events/#elf-event-03). The legacy result projects scheduled end of life, end of active support and end of extended support onto the same `scheduled` result value, so those results are ordered by deadline. |

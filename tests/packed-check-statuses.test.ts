@@ -207,7 +207,7 @@ describe("packed package reports check statuses", () => {
         assert.ok(page.includes(`| \`${query.purl}\` | \`${query.version}\` | \`${status}\` | ${route} |`), query.purl);
       }
 
-      assert.equal(contract.length, 3);
+      assert.equal(contract.length, 4);
       for (const { id, status, coverage, expected } of contract) {
         assert.deepEqual([status, coverage], expected, id);
       }

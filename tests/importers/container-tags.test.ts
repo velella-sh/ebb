@@ -244,7 +244,7 @@ test("historical review drafts preserve archived line-scoped aliases and record 
     assert.match(rule?.sources[1]?.archiveUrl ?? "", /^https:\/\/raw\.githubusercontent\.com/);
     assert.equal(reader.check(purl, variant).status, "end-of-life");
     assert.throws(() => reader.check(purl, "latest"), /Invalid semver/);
-    assert.equal(reader.check(purl, "8").status, "ok");
+    assert.equal(reader.check(purl, "9").status, "ok");
   }
   for (const [image, tag] of [
     ["php", "8-apache"],

@@ -23,6 +23,10 @@
       "description": "none when no rule is known for the component identity; status is then no-data, which is not evidence of support. Omitted when the component has rules.",
       "const": "none"
     },
+    "reason": {
+      "description": "Machine-readable reason for no-data when the component has rules. before-oldest-line means the version sorts before the oldest finished release line.",
+      "enum": ["before-oldest-line"]
+    },
     "extendedSupportUntil": {
       "description": "Final date of vendor-backed extended or commercial support (YYYY-MM-DD).",
       "$ref": "#/$defs/date"
