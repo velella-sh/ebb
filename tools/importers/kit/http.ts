@@ -190,6 +190,8 @@ export function liveContext(
               headers: {
                 "user-agent": "ebb-importer (+https://github.com/velella-sh/ebb)",
                 accept: options?.accept ?? "application/json,text/plain,text/html;q=0.8,*/*;q=0.5",
+                // Node sends "*" by default, and Google then redirects some requests to a machine translation.
+                "accept-language": "en",
                 ...(authenticateGitHub ? { authorization: `Bearer ${githubToken}` } : {}),
                 ...(options?.body === undefined ? {} : { "content-type": "application/json" }),
                 ...conditionalHeaders(prior),
