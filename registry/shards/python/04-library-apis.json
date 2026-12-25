@@ -187,10 +187,6 @@
           "shape": "call"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "Only the Django project publishes its removals."
-      },
       "sources": [
         {
           "title": "Django 4.0 release notes",
@@ -660,10 +656,6 @@
           "replacement": "isinstance(..., collections.abc.Iterable)"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "Only the Django project publishes its removals."
-      },
       "sources": [
         {
           "title": "Django 6.0 release notes",

@@ -396,7 +396,7 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/support-policies.ts",
   ];
   const digests: Record<string, string> = {
-    "ebb-gates@58": "1bab8d81f4d494493a9e4f5beae222e004af500948237d3d13d1f63d9a82a8a8",
+    "ebb-gates@58": "d536dad390f9b03ce10d886003b9aab2ff6229c8029140442060acc6ca026c75",
     "ebb-gates@57": "92b72f4188bd303782c15b53ae6cb6bf2105cd289315a061b426724e802b81b2",
     "ebb-gates@56": "6bc99213c0bbf62b6b05dad83bc9522114f51a4bdd88006d2321a53af546ffaa",
     "ebb-gates@55": "d48d673cc5ca815610e751d392d754f23167f4b2f87f102746db18eb9ad52c77",

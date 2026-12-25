@@ -181,7 +181,14 @@ async function main() {
       shard.rules.push({
         ...claim,
         ...(claim.replacements ? {} : { noSuccessor: { reason: "vendor-names-none", source: main.url } }),
-        singleSource: { reason: "sole-publisher", note: `Only the ${release.project} project publishes its removals.` },
+        ...(cited.length === 1
+          ? {
+              singleSource: {
+                reason: "sole-publisher",
+                note: `Only the ${release.project} project publishes its removals.`,
+              },
+            }
+          : {}),
         sources: cited.map((key) => {
           const { title, url, date } = selection.sources[key]!;
           return { title, url, accessedAt: day, archiveUrl: url, archivedAt: date };
