@@ -3930,6 +3930,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/runtime-api-removals.ts",
+      "callers": [
+        "tests/importers/runtime-api-removals.test.ts",
+        "tools/rule-checks/machine/vendor.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/web-api-removals.ts",
       "callers": [
         "tests/importers/web-api-removals.test.ts",

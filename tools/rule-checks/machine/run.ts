@@ -33,6 +33,27 @@ const pass: Verdict = { result: "pass" };
 const fail = (reason: string): Verdict => ({ result: "fail", reason });
 const skip = (reason: string): Verdict => ({ result: "skipped", reason });
 
+const apiNames = ({ usage = [] }: RegistryV2Rule) =>
+  usage.flatMap((matcher) => {
+    if (matcher.kind === "config-key") return [matcher.key];
+    if (matcher.kind === "import") return [matcher.module];
+    if (matcher.kind === "call") return matcher.targets.map((target) => `${matcher.module}.${target}`);
+    const name = matcher.module ? `${matcher.module}.${matcher.symbol}` : matcher.symbol;
+    return [matcher.option ? `${name}.${matcher.option}` : name];
+  });
+
+// A source rule shares its release range with every other API removed there; only a shared name is a repeat.
+function differentApis(rule: RegistryV2Rule, other: RegistryV2Rule) {
+  if (rule.usageScope !== "source") return false;
+  const [own, theirs] = [apiNames(rule), apiNames(other)];
+  const within = (left: string, right: string) => left === right || left.startsWith(`${right}.`);
+  return (
+    own.length > 0 &&
+    theirs.length > 0 &&
+    !own.some((left) => theirs.some((right) => within(left, right) || within(right, left)))
+  );
+}
+
 async function json<T>(root: string, file: string, fallback?: T): Promise<T> {
   try {
     return JSON.parse(await readFile(join(root, file), "utf8")) as T;
@@ -218,7 +239,7 @@ export async function machineGates(
         : (managed.claim(rule) ?? jvmClaim(rule, captures) ?? vendorClaim(rule, locators, captures));
     const key = componentRangeKey(rule);
     const complementary = (other: RegistryV2Rule) =>
-      managed.complementary(rule, other) || documentedVendorPhases(rule, other, captures);
+      differentApis(rule, other) || managed.complementary(rule, other) || documentedVendorPhases(rule, other, captures);
     const otherRules = (byKey.get(key) ?? []).filter((other) => other !== rule && !complementary(other));
     const candidates = [
       ...otherRules.map((other) => ({ importer: "registry", rule: other })),

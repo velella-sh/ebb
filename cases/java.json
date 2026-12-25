@@ -1811,6 +1811,66 @@
       "purl": "pkg:maven/org.apache.tomcat/tomcat",
       "version": "999.0.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:generic/java",
+      "version": "20.0.2",
+      "rules": ["java.api.nashorn.removed"],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:generic/java",
+      "version": "21.0.0",
+      "rules": [
+        "java.api.java-lang-compiler.removed",
+        "java.api.nashorn.removed",
+        "java.api.rmiiiopserverimpl.removed"
+      ],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:generic/java",
+      "version": "22.0.2",
+      "rules": [
+        "java.api.java-lang-compiler.removed",
+        "java.api.nashorn.removed",
+        "java.api.rmiiiopserverimpl.removed"
+      ],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:generic/java",
+      "version": "23.0.0",
+      "rules": [
+        "java.api.java-lang-compiler.removed",
+        "java.api.mlet.removed",
+        "java.api.nashorn.removed",
+        "java.api.rmiiiopserverimpl.removed"
+      ],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:generic/java",
+      "version": "25.0.2",
+      "rules": [
+        "java.api.java-lang-compiler.removed",
+        "java.api.mlet.removed",
+        "java.api.nashorn.removed",
+        "java.api.rmiiiopserverimpl.removed"
+      ],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:generic/java",
+      "version": "26.0.0",
+      "rules": [
+        "java.api.applet.removed",
+        "java.api.java-lang-compiler.removed",
+        "java.api.mlet.removed",
+        "java.api.nashorn.removed",
+        "java.api.rmiiiopserverimpl.removed"
+      ],
+      "scope": "source"
     }
   ]
 }

@@ -3,19 +3,19 @@
   "measuredAt": "2026-12-19",
   "commit": null,
   "at": "2026-12-19",
-  "target": 865,
-  "baseline": 932,
+  "target": 912,
+  "baseline": 979,
   "baselineCounts": {
     "existing-importer": 116,
     "machine-feed": 16,
     "vendor-locator": 418,
-    "no-automatable-source": 382
+    "no-automatable-source": 429
   },
   "counts": {
     "existing-importer": 57,
     "machine-feed": 10,
     "vendor-locator": 416,
-    "no-automatable-source": 381
+    "no-automatable-source": 428
   },
   "adopted": [
     {
@@ -6679,6 +6679,335 @@
       "source": "https://tomcat.apache.org/whichversion.html",
       "class": "vendor-locator",
       "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "java.api.java-lang-compiler.removed",
+      "registry": "registry/java.json",
+      "source": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "java.api.rmiiiopserverimpl.removed",
+      "registry": "registry/java.json",
+      "source": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "java.api.mlet.removed",
+      "registry": "registry/java.json",
+      "source": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "java.api.applet.removed",
+      "registry": "registry/java.json",
+      "source": "https://openjdk.org/jeps/504",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "nodejs.module.linklist.removed",
+      "registry": "registry/nodejs.json",
+      "source": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/api/deprecations.md",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "nodejs.symbol.global-alias.removed",
+      "registry": "registry/nodejs.json",
+      "source": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/api/deprecations.md",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "nodejs.symbol.fs.syncwritestream.removed",
+      "registry": "registry/nodejs.json",
+      "source": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/api/deprecations.md",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "nodejs.symbol.module.debug.removed",
+      "registry": "registry/nodejs.json",
+      "source": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/api/deprecations.md",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "nodejs.symbol.async-hooks.runinasyncidscope.removed",
+      "registry": "registry/nodejs.json",
+      "source": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/api/deprecations.md",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "nodejs.symbol.crypto.tobuf.removed",
+      "registry": "registry/nodejs.json",
+      "source": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/api/deprecations.md",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "nodejs.module.stream-wrap.removed",
+      "registry": "registry/nodejs.json",
+      "source": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/api/deprecations.md",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "nodejs.symbol.util.types.iswebassemblycompiledmodule.removed",
+      "registry": "registry/nodejs.json",
+      "source": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/api/deprecations.md",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "nodejs.module.stream-internals.removed",
+      "registry": "registry/nodejs.json",
+      "source": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/api/deprecations.md",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.asyncio.coroutine.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.module.binhex.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.binascii.hqx.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.gettext.codeset.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.inspect.getargspec.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.smtpd.mailmanproxy.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/8d9b7ff6335160b58fdef6085d804b80d624f707/Doc/whatsnew/3.11.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.importlib.abc.finder.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/096a7a6a5d7683234934428ed877ef5c360c3fa1/Doc/whatsnew/3.12.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.pkgutil.impimporter.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/096a7a6a5d7683234934428ed877ef5c360c3fa1/Doc/whatsnew/3.12.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.ftplib.ssl-version.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/096a7a6a5d7683234934428ed877ef5c360c3fa1/Doc/whatsnew/3.12.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.stdlib.keyfile-certfile.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/096a7a6a5d7683234934428ed877ef5c360c3fa1/Doc/whatsnew/3.12.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.unittest.texttestresult-alias.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/096a7a6a5d7683234934428ed877ef5c360c3fa1/Doc/whatsnew/3.12.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.configparser.legacyinterpolation.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.opcode.pseudo.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.re.template.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.module.tkinter.tix.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.module.typing.io-re.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/c710551691189c331c5e0f58b88195fcfb7f82ee/Doc/whatsnew/3.13.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.argparse.booleanoptionalaction-params.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.ast.constant-aliases.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.asyncio.child-watchers.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.email.utils.localtime-isdst.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.importlib.abc.resources.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.pkgutil.get-loader.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.pty.master-open.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.sqlite3.version.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.urllib.parse.quoter.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.urllib.request.urlopener.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/0dc930b3ddd3ba210400b8d2f305091bce804038/Doc/whatsnew/3.14.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.ctypes.setpointertype.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.glob.glob0.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.http.server.cgihttprequesthandler.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.importlib.resources.files-package.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.platform.java-ver.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.module.sre.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.sysconfig.is-python-build-check-home.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "python.symbol.typing.no-type-check-decorator.removed",
+      "registry": "registry/python.json",
+      "source": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
     }
   ]
 }

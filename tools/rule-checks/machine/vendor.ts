@@ -1,6 +1,7 @@
 import { extensionClaim } from "../../importers/browser-extensions.js";
 import { nodeDeprecationClaim, nodeDeprecationNames } from "./node-deprecation.js";
 import { libraryApiClaim } from "../../importers/library-api-removals.js";
+import { runtimeApiClaim } from "../../importers/runtime-api-removals.js";
 import { webApiClaim } from "../../importers/web-api-removals.js";
 import { monthEnd } from "../../importers/managed-calendars.js";
 import { parsePurl } from "../../../src/purl.js";
@@ -754,6 +755,7 @@ export function vendorClaim(
     extensionClaim(rule, captures) ??
     webApiClaim(rule, captures) ??
     libraryApiClaim(rule, captures) ??
+    runtimeApiClaim(rule, captures) ??
     nodeDeprecationClaim(rule, captures) ??
     kubernetesApiClaim(rule, captures) ??
     kubernetesFeatureGateClaim(rule, captures) ??

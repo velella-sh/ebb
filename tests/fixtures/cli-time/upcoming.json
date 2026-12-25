@@ -2,7 +2,7 @@
   "asOf": "2026-04-01",
   "within": "90d",
   "until": "2026-06-30",
-  "count": 2,
+  "count": 4,
   "items": [
     {
       "ruleId": "nodejs.runtime.eol-20",
@@ -26,6 +26,64 @@
         }
       ],
       "reviewedAt": "2026-12-13"
+    },
+    {
+      "ruleId": "nodejs.module.stream-internals.removed",
+      "purl": "pkg:github/nodejs/node",
+      "ecosystem": "nodejs",
+      "event": "removed",
+      "title": "require('_stream_*') has been removed",
+      "severity": "high",
+      "deadline": "2026-05-05",
+      "daysLeft": 34,
+      "estimated": false,
+      "replacement": "require('node:stream')",
+      "sources": [
+        {
+          "title": "Node.js deprecations",
+          "url": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/api/deprecations.md",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/api/deprecations.md",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "Node.js 26 changelog",
+          "url": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/changelogs/CHANGELOG_V26.md",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/changelogs/CHANGELOG_V26.md",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "ruleId": "nodejs.module.stream-wrap.removed",
+      "purl": "pkg:github/nodejs/node",
+      "ecosystem": "nodejs",
+      "event": "removed",
+      "title": "require('_stream_wrap') has been removed",
+      "severity": "high",
+      "deadline": "2026-05-05",
+      "daysLeft": 34,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Node.js deprecations",
+          "url": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/api/deprecations.md",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/api/deprecations.md",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "Node.js 26 changelog",
+          "url": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/changelogs/CHANGELOG_V26.md",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/nodejs/node/8c0cfdedbf41f797b7ff827009f75509d6c34bcc/doc/changelogs/CHANGELOG_V26.md",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "ruleId": "nodejs.runtime.eol-25",

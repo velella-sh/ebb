@@ -89,6 +89,198 @@
       "purl": "pkg:github/nodejs/node",
       "version": "0.12.18",
       "rules": ["nodejs.runtime.legacy"]
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "7.99.0",
+      "rules": [],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "8.0.0",
+      "rules": ["nodejs.module.linklist.removed"],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "9.99.0",
+      "rules": ["nodejs.module.linklist.removed"],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "10.0.0",
+      "rules": ["nodejs.module.linklist.removed", "nodejs.symbol.async-hooks.runinasyncidscope.removed"],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "10.99.0",
+      "rules": ["nodejs.module.linklist.removed", "nodejs.symbol.async-hooks.runinasyncidscope.removed"],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "11.0.0",
+      "rules": [
+        "nodejs.module.linklist.removed",
+        "nodejs.symbol.async-hooks.runinasyncidscope.removed",
+        "nodejs.symbol.fs.syncwritestream.removed"
+      ],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "11.99.0",
+      "rules": [
+        "nodejs.module.linklist.removed",
+        "nodejs.symbol.async-hooks.runinasyncidscope.removed",
+        "nodejs.symbol.fs.syncwritestream.removed"
+      ],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "12.0.0",
+      "rules": [
+        "nodejs.module.linklist.removed",
+        "nodejs.symbol.async-hooks.runinasyncidscope.removed",
+        "nodejs.symbol.crypto.tobuf.removed",
+        "nodejs.symbol.fs.syncwritestream.removed"
+      ],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "13.99.0",
+      "rules": [
+        "nodejs.module.linklist.removed",
+        "nodejs.symbol.async-hooks.runinasyncidscope.removed",
+        "nodejs.symbol.crypto.tobuf.removed",
+        "nodejs.symbol.fs.syncwritestream.removed"
+      ],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "14.0.0",
+      "rules": [
+        "nodejs.module.linklist.removed",
+        "nodejs.symbol.async-hooks.runinasyncidscope.removed",
+        "nodejs.symbol.crypto.tobuf.removed",
+        "nodejs.symbol.fs.syncwritestream.removed",
+        "nodejs.symbol.global-alias.removed"
+      ],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "19.99.0",
+      "rules": [
+        "nodejs.module.linklist.removed",
+        "nodejs.symbol.async-hooks.runinasyncidscope.removed",
+        "nodejs.symbol.crypto.tobuf.removed",
+        "nodejs.symbol.fs.syncwritestream.removed",
+        "nodejs.symbol.global-alias.removed"
+      ],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "20.12.0",
+      "rules": [
+        "nodejs.module.linklist.removed",
+        "nodejs.symbol.async-hooks.runinasyncidscope.removed",
+        "nodejs.symbol.crypto.tobuf.removed",
+        "nodejs.symbol.fs.syncwritestream.removed",
+        "nodejs.symbol.global-alias.removed",
+        "nodejs.symbol.util.types.iswebassemblycompiledmodule.removed"
+      ],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "20.99.0",
+      "rules": [
+        "nodejs.module.linklist.removed",
+        "nodejs.symbol.async-hooks.runinasyncidscope.removed",
+        "nodejs.symbol.crypto.tobuf.removed",
+        "nodejs.symbol.fs.syncwritestream.removed",
+        "nodejs.symbol.global-alias.removed",
+        "nodejs.symbol.util.types.iswebassemblycompiledmodule.removed"
+      ],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "21.7.0",
+      "rules": [
+        "nodejs.module.linklist.removed",
+        "nodejs.symbol.async-hooks.runinasyncidscope.removed",
+        "nodejs.symbol.crypto.tobuf.removed",
+        "nodejs.symbol.fs.syncwritestream.removed",
+        "nodejs.symbol.global-alias.removed",
+        "nodejs.symbol.util.types.iswebassemblycompiledmodule.removed"
+      ],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "24.99.0",
+      "rules": [
+        "nodejs.module.linklist.removed",
+        "nodejs.symbol.async-hooks.runinasyncidscope.removed",
+        "nodejs.symbol.crypto.tobuf.removed",
+        "nodejs.symbol.fs.syncwritestream.removed",
+        "nodejs.symbol.global-alias.removed",
+        "nodejs.symbol.util.types.iswebassemblycompiledmodule.removed"
+      ],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "25.0.0",
+      "rules": [
+        "nodejs.module.linklist.removed",
+        "nodejs.symbol.async-hooks.runinasyncidscope.removed",
+        "nodejs.symbol.crypto.tobuf.removed",
+        "nodejs.symbol.fs.syncwritestream.removed",
+        "nodejs.symbol.global-alias.removed",
+        "nodejs.symbol.module.debug.removed",
+        "nodejs.symbol.util.types.iswebassemblycompiledmodule.removed"
+      ],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "25.99.0",
+      "rules": [
+        "nodejs.module.linklist.removed",
+        "nodejs.symbol.async-hooks.runinasyncidscope.removed",
+        "nodejs.symbol.crypto.tobuf.removed",
+        "nodejs.symbol.fs.syncwritestream.removed",
+        "nodejs.symbol.global-alias.removed",
+        "nodejs.symbol.module.debug.removed",
+        "nodejs.symbol.util.types.iswebassemblycompiledmodule.removed"
+      ],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "version": "26.0.0",
+      "rules": [
+        "nodejs.module.linklist.removed",
+        "nodejs.module.stream-internals.removed",
+        "nodejs.module.stream-wrap.removed",
+        "nodejs.symbol.async-hooks.runinasyncidscope.removed",
+        "nodejs.symbol.crypto.tobuf.removed",
+        "nodejs.symbol.fs.syncwritestream.removed",
+        "nodejs.symbol.global-alias.removed",
+        "nodejs.symbol.module.debug.removed",
+        "nodejs.symbol.util.types.iswebassemblycompiledmodule.removed"
+      ],
+      "scope": "source"
     }
   ],
   "symbols": [

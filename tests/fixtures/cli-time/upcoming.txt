@@ -1,8 +1,13 @@
-Upcoming deadlines within 90d (as of 2026-04-01, until 2026-06-30): 2 events
+Upcoming deadlines within 90d (as of 2026-04-01, until 2026-06-30): 4 events
 
 - 2026-04-30 (29d left) [high] pkg:github/nodejs/node
     Rule: nodejs.runtime.eol-20 (end-of-life) - Node.js 20 is end-of-life
     Replacement: Node.js 22 LTS or later
+- 2026-05-05 (34d left) [high] pkg:github/nodejs/node
+    Rule: nodejs.module.stream-internals.removed (removed) - require('_stream_*') has been removed
+    Replacement: require('node:stream')
+- 2026-05-05 (34d left) [high] pkg:github/nodejs/node
+    Rule: nodejs.module.stream-wrap.removed (removed) - require('_stream_wrap') has been removed
 - 2026-06-01 (61d left) [high] pkg:github/nodejs/node
     Rule: nodejs.runtime.eol-25 (end-of-life) - Node.js 25 is end-of-life
     Replacement: Node.js 22 LTS or later

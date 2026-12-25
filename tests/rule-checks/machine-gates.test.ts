@@ -1,4 +1,5 @@
 import { extensionClaim, extensionSources } from "../../tools/importers/browser-extensions.js";
+import { successorGate } from "../../tools/rule-checks/machine/successor.js";
 import { metric } from "../../tools/metrics/header.js";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
@@ -125,7 +126,7 @@ test("the versioned map covers both rule kinds and dated claims", () => {
     "no-duplicate",
     "successor-valid",
   ];
-  assert.equal(gateVersion, "ebb-gates@59");
+  assert.equal(gateVersion, "ebb-gates@61");
   for (const kind of Object.keys(gateSets) as (keyof typeof gateSets)[]) {
     assert.deepEqual(requiredGates(kind, {}), undated);
     assert.deepEqual(requiredGates(kind, { deadline: at }), [...undated, "date-on-source"]);
@@ -393,11 +394,15 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/library-api-removals.ts",
     "tools/importers/selection/library-api-removals.json",
     "tools/importers/selection/web-api-removals.json",
+    "tools/importers/runtime-api-removals.ts",
+    "tools/importers/selection/runtime-api-removals.json",
     "tools/importers/repository-archived.ts",
     "tools/importers/support-policies.ts",
   ];
   const digests: Record<string, string> = {
-    "ebb-gates@59": "09f7805cb094575e76de21e062be52cbf34816157e93aec81eb512f8d3ef27b3",
+    "ebb-gates@61": "2f8b6e1f3c4491981315cf8a3e62d570a3f9d05c01a19674971cd067ed7a576c",
+    "ebb-gates@60": "ccf1f428eb57b2191cf8125aa77e622727e0212bdaaffac6b3a0a67bf6a3f7b0",
+    "ebb-gates@59": "ed422f8721d7d2467fa0545891ec76b20de59cde2e048da8d7ec60821f2aef2d",
     "ebb-gates@58": "d536dad390f9b03ce10d886003b9aab2ff6229c8029140442060acc6ca026c75",
     "ebb-gates@57": "92b72f4188bd303782c15b53ae6cb6bf2105cd289315a061b426724e802b81b2",
     "ebb-gates@56": "6bc99213c0bbf62b6b05dad83bc9522114f51a4bdd88006d2321a53af546ffaa",
@@ -917,4 +922,36 @@ test("replays the recorded Docker, managed Kubernetes and removed feature-gate e
   const featureGate = rules.find(({ id }) => id === "kubernetes.feature-gate.admissionwebhookmatchconditions.removed")!;
   const wrongDay = evaluate({ ...featureGate, deadline: "2025-04-24" }, true);
   assert.equal(wrongDay.find(({ entry }) => entry.check === "date-on-source")?.entry.result, "fail");
+});
+
+test("source rules for different APIs in one release are neither duplicates nor conflicts", async () => {
+  const removed = (id: string, symbol: string): RegistryV2Rule => ({
+    ...rule(),
+    id,
+    usageScope: "source",
+    usage: [{ kind: "symbol", language: "python", module: "locale", symbol, shape: "reference" }],
+  });
+  const first = removed("first", "format");
+  const results = async (other: RegistryV2Rule) =>
+    Object.fromEntries(
+      (await machineGates(process.cwd(), [first, other], at))(first, false).map(({ entry }) => [
+        entry.check,
+        entry.result,
+      ]),
+    );
+  const distinct = await results({ ...removed("second", "resetlocale"), deadline: "2030-01-01" });
+  assert.equal(distinct["no-duplicate"], "pass");
+  assert.equal(distinct["no-conflict"], "pass");
+  assert.equal((await results(removed("second", "format")))["no-duplicate"], "fail");
+});
+
+test("a source rule may name another API of its own component as successor", () => {
+  const removed: RegistryV2Rule = {
+    ...rule(),
+    usageScope: "source",
+    replacements: [{ purl: rule().purl, name: "other.Api", kind: "successor" }],
+  };
+  assert.equal(successorGate(removed, new Map(), new Map()).result, "pass");
+  const { usageScope: _, ...component } = removed;
+  assert.equal(successorGate(component, new Map(), new Map()).result, "fail");
 });
