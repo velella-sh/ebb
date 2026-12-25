@@ -834,6 +834,151 @@
       "purl": "pkg:generic/github-runner/windows-2019",
       "version": "1",
       "rules": ["github-actions.runner.windows-2019"]
+    },
+    {
+      "purl": "pkg:github/dorny/paths-filter",
+      "version": "3.0.0",
+      "rules": ["github-actions.paths-filter.node20"]
+    },
+    {
+      "purl": "pkg:github/dorny/paths-filter",
+      "version": "4.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:github/google-github-actions/setup-gcloud",
+      "version": "2.0.0",
+      "rules": ["github-actions.setup-gcloud.node20"]
+    },
+    {
+      "purl": "pkg:github/google-github-actions/setup-gcloud",
+      "version": "3.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:github/peter-evans/create-pull-request",
+      "version": "7.0.0",
+      "rules": ["github-actions.create-pull-request.node20"]
+    },
+    {
+      "purl": "pkg:github/peter-evans/create-pull-request",
+      "version": "8.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:github/stefanzweifel/git-auto-commit-action",
+      "version": "6.0.0",
+      "rules": ["github-actions.git-auto-commit-action.node20"]
+    },
+    {
+      "purl": "pkg:github/stefanzweifel/git-auto-commit-action",
+      "version": "7.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:github/cloudflare/wrangler-action",
+      "version": "3.0.0",
+      "rules": ["github-actions.wrangler-action.node16"]
+    },
+    {
+      "purl": "pkg:github/cloudflare/wrangler-action",
+      "version": "3.2.0",
+      "rules": ["github-actions.wrangler-action.node20"]
+    },
+    {
+      "purl": "pkg:github/cloudflare/wrangler-action",
+      "version": "3.14.1",
+      "rules": ["github-actions.wrangler-action.node20"]
+    },
+    {
+      "purl": "pkg:github/cloudflare/wrangler-action",
+      "version": "4.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:github/shivammathur/setup-php",
+      "version": "2.18.1",
+      "rules": ["github-actions.setup-php.node12"]
+    },
+    {
+      "purl": "pkg:github/shivammathur/setup-php",
+      "version": "2.19.0",
+      "rules": ["github-actions.setup-php.node16"]
+    },
+    {
+      "purl": "pkg:github/shivammathur/setup-php",
+      "version": "2.25.5",
+      "rules": ["github-actions.setup-php.node16"]
+    },
+    {
+      "purl": "pkg:github/shivammathur/setup-php",
+      "version": "2.26.0",
+      "rules": ["github-actions.setup-php.node20"]
+    },
+    {
+      "purl": "pkg:github/shivammathur/setup-php",
+      "version": "2.36.0",
+      "rules": ["github-actions.setup-php.node20"]
+    },
+    {
+      "purl": "pkg:github/shivammathur/setup-php",
+      "version": "2.37.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:github/peaceiris/actions-gh-pages",
+      "version": "3.9.3",
+      "rules": ["github-actions.actions-gh-pages.node16"]
+    },
+    {
+      "purl": "pkg:github/peaceiris/actions-gh-pages",
+      "version": "4.0.0",
+      "rules": ["github-actions.actions-gh-pages.node20"]
+    },
+    {
+      "purl": "pkg:github/peaceiris/actions-gh-pages",
+      "version": "4.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:github/jamesives/github-pages-deploy-action",
+      "version": "4.7.6",
+      "rules": ["github-actions.github-pages-deploy-action.node20"]
+    },
+    {
+      "purl": "pkg:github/jamesives/github-pages-deploy-action",
+      "version": "4.8.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:github/samkirkland/ftp-deploy-action",
+      "version": "4.3.6",
+      "rules": ["github-actions.ftp-deploy-action.node20"]
+    },
+    {
+      "purl": "pkg:github/samkirkland/ftp-deploy-action",
+      "version": "4.4.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:github/vn7n24fzkq/github-profile-summary-cards",
+      "version": "0.7.0",
+      "rules": ["github-actions.github-profile-summary-cards.node20"]
+    },
+    {
+      "purl": "pkg:github/vn7n24fzkq/github-profile-summary-cards",
+      "version": "0.8.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:github/yoshi389111/github-profile-3d-contrib",
+      "version": "0.9.0",
+      "rules": ["github-actions.github-profile-3d-contrib.node20"]
+    },
+    {
+      "purl": "pkg:github/yoshi389111/github-profile-3d-contrib",
+      "version": "0.9.1",
+      "rules": []
     }
   ]
 }
