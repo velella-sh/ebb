@@ -6,11 +6,15 @@ import { versionScheme } from "../../../src/vers.js";
 const DOC = "https://nodejs.org/api/deprecations.html";
 const RELEASES = "https://nodejs.org/download/release/index.json";
 
-const text = (html: string) =>
-  html
-    .replace(/<[^>]*>?/gu, "")
-    .replace(/\s+/gu, " ")
-    .trim();
+const text = (html: string) => {
+  let sanitized = html;
+  let previous: string;
+  do {
+    previous = sanitized;
+    sanitized = sanitized.replace(/<[^>]*>?/gu, "");
+  } while (sanitized !== previous);
+  return sanitized.replace(/\s+/gu, " ").trim();
+};
 
 /** The range the History rows support, or undefined when they cannot settle it. */
 function historyRange(versions: string[], dates: ReadonlyMap<string, string>): string | undefined {
