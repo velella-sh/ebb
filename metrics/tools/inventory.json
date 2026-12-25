@@ -3006,6 +3006,13 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/python-release-lines.ts",
+      "callers": ["tests/importers/python-release-lines.test.ts", "tools/importers/manifest.ts"],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/python.ts",
       "callers": [
         "tests/importers/canonical.test.ts",

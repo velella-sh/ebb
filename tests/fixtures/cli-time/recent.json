@@ -2,7 +2,7 @@
   "asOf": "2026-04-01",
   "within": "90d",
   "since": "2026-01-01",
-  "count": 55,
+  "count": 56,
   "items": [
     {
       "ruleId": "container.alpine.eol-3.20-and-older",
@@ -1007,6 +1007,28 @@
         }
       ],
       "reviewedAt": "2026-12-06"
+    },
+    {
+      "ruleId": "python.package.wagtail-7.1.end-of-support",
+      "purl": "pkg:pypi/wagtail",
+      "ecosystem": "python",
+      "event": "end-of-support",
+      "title": "Wagtail 7.1 is out of support",
+      "severity": "high",
+      "deadline": "2026-02-02",
+      "daysAgo": 58,
+      "estimated": false,
+      "replacement": "Wagtail 7.4 LTS or a newer supported release",
+      "sources": [
+        {
+          "title": "Wagtail release schedule",
+          "url": "https://github.com/wagtail/wagtail/wiki/Release-schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://web.archive.org/web/20261225133311id_/https://github.com/wagtail/wagtail/wiki/Release-schedule",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "ruleId": "go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated",
