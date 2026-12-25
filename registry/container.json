@@ -16846,6 +16846,116 @@
         ]
       },
       "confidence": "confirmed"
+    },
+    {
+      "id": "container.host-alpine.eol-3.25",
+      "ecosystem": "container",
+      "purl": "pkg:generic/alpine",
+      "vers": "vers:semver/>=3.25.0|<3.26.0",
+      "event": "scheduled-end-of-life",
+      "title": "Alpine Linux 3.25 end of life",
+      "summary": "Alpine Linux release branches gives 2028-11-01 as the end of life date for Alpine Linux 3.25.",
+      "severity": "low",
+      "deadline": "2028-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/1102790c3a8a05b7ceec6794df75742131e4f39d/importer-evidence/vendor-feeds/2026-12-25/2aaf307262274e0d4564d4ce4d0a5fc85e12ec5306b6a64713e48df72ed75114-429a50a9f5ad87d505c98259eb80d843214481423024a5a526aaa8cc40d6e06e",
+          "archivedAt": "2026-12-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@58",
+        "method": "imported",
+        "importer": "distro-alpine",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://alpinelinux.org/releases.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Alpine publishes the dates of its own release branches."
+      }
     }
   ]
 }
