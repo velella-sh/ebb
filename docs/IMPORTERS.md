@@ -177,6 +177,7 @@ History also covers products whose maintainers publish releases without a line r
 | `platform-github-rest` | `infrastructure` | The GitHub REST API version table: the end-of-support day for the `2022-11-28` selector and the `2026-03-10` replacement. | none |
 | `platform-google-genai` | `npm` | The Gemini API libraries notice: the deprecation day for `@google/generativeai` and the `@google/genai` successor. | none |
 | `python-release-cycle` | `python` | `peps.python.org/api/release-cycle.json`: the single "Python X.Y and older" runtime rule the Python detector reads. | none |
+| `python-release-lines` | `python` | Ended Wagtail, Ansible and Celery release lines from the Wagtail release schedule, the Ansible maintenance page and the Celery security policy. NumPy and pandas publish no end date, so they get no rule. | none |
 | `models-anthropic-api` | `ai-models` | Claude API deprecation history and named model aliases. | [Model inventory](../metrics/coverage/ai-models.json) |
 | `models-aws-bedrock` | `ai-models` | Bedrock EOL notices for named model IDs in published AWS Regions. | [Model inventory](../metrics/coverage/ai-models.json) |
 | `models-gemini-api` | `ai-models` | Gemini API model shutdowns, earliest possible dates and reroutes. | [Model inventory](../metrics/coverage/ai-models.json) |

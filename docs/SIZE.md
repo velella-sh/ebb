@@ -139,3 +139,5 @@ The PostgreSQL 14 milestones and sources on the Azure and Cloud SQL rules bring 
 The web API removal rules add 18 per-browser symbols. The gzipped static `index.json` measures 262,696 bytes, so its budget rises from 256 KiB to 260 KiB, and the combined Worker measures about 671,700 gzip bytes, so its budget rises from 655 KiB to 657 KiB.
 
 Migration guidance for the 50 most used rules adds constraints, steps and verification commands. The gzipped all-rules response measures 679,938 bytes, so `ebb.staticApiBudgets.allGzip` rises from 673,000 to 683,000 bytes, generated site data measures 32,201,440 bytes, so `ebb.siteDataBudget` rises from 32,200,000 to 32,400,000 bytes, and the combined Worker measures 676,998 gzip bytes, so its budget rises from 657 KiB to 664 KiB.
+
+The NumPy, pandas, Ansible, Wagtail and Celery release-line rollout adds its rules and their review trails. The Worker budget increases to 672 KiB, the gzipped all-rules response to 692,000 bytes and site data to 32,900,000 bytes.

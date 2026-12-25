@@ -1,11 +1,11 @@
 {
   "schemaVersion": "ebb.release-history-coverage.v1",
-  "measuredAt": "2026-12-22",
-  "commit": "adeb4547cc7ae5747e25af08a8829f327c592b20",
+  "measuredAt": "2026-12-25",
+  "commit": "04215f83503ef27852015d571b9810b2fe907610",
   "catalog": {
     "accessedAt": "2026-12-22",
     "total": 303,
-    "mapped": 59
+    "mapped": 61
   },
   "items": [
     {
@@ -1356,6 +1356,38 @@
           "purl": "pkg:github/rust-lang/rust",
           "ruleLines": 12,
           "publicationOnly": 91,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "ansible",
+      "purls": [
+        "pkg:pypi/ansible"
+      ],
+      "first": "1.0",
+      "lines": 34,
+      "byPurl": [
+        {
+          "purl": "pkg:pypi/ansible",
+          "ruleLines": 13,
+          "publicationOnly": 21,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "wagtail",
+      "purls": [
+        "pkg:pypi/wagtail"
+      ],
+      "first": "0.1",
+      "lines": 58,
+      "byPurl": [
+        {
+          "purl": "pkg:pypi/wagtail",
+          "ruleLines": 42,
+          "publicationOnly": 16,
           "ruleOnly": []
         }
       ]
