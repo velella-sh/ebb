@@ -97,6 +97,23 @@ test("the weekly workflow runs every schedulable importer whose registry file ex
     workflow.jobs.propose.strategy.matrix,
     4,
   );
+  // The slow importers run as a second wave with the same steps.
+  const { jobs } = workflow as unknown as {
+    jobs: Record<string, { needs: string[]; steps: unknown; with: unknown; strategy: { matrix: any } }>;
+  };
+  const longDraft = jobs["draft-long"]!.strategy.matrix.include as { importer: string; ecosystem: string }[];
+  const longPropose = jobs["propose-long"]!.strategy.matrix.importer as string[];
+  assert.deepEqual(
+    longDraft.map(({ importer }) => importer),
+    longPropose,
+  );
+  assert.deepEqual(jobs["draft-long"]!.steps, jobs.draft!.steps);
+  assert.deepEqual(jobs["propose-long"]!.with, jobs.propose!.with);
+  assert.deepEqual(jobs["propose-long"]!.needs, ["draft-long", "propose"]);
+  // A failed draft never skips a job that reads the other drafts.
+  for (const id of ["propose", "propose-long", "candidates", "disagreements"]) {
+    assert.match((jobs[id] as unknown as { if: string }).if, /!cancelled\(\)/, id);
+  }
   const npm = parse(await read(".github/workflows/npm-ranked.yml"));
   assert.equal(workflow.jobs["ranked-npm"].uses, "./.github/workflows/npm-ranked.yml");
   assert.equal(workflow.jobs["ranked-npm"].with.weekly, true);
@@ -107,12 +124,12 @@ test("the weekly workflow runs every schedulable importer whose registry file ex
   ) as string[];
   assert.deepEqual([...npmPropose!.importer].sort(), [...acquired].sort());
   const drafted = [
-    ...weeklyDraft!.include.map(({ importer, ecosystem }) => [importer, ecosystem]),
+    ...[...weeklyDraft!.include, ...longDraft].map(({ importer, ecosystem }) => [importer, ecosystem]),
     ...acquired.map((importer) => [importer, "npm"]),
   ].sort();
   assert.deepEqual(drafted, expected);
   assert.deepEqual(
-    [...weeklyPropose!.importer].sort(),
+    [...weeklyPropose!.importer, ...longPropose].sort(),
     expected.map(([id]) => id),
   );
   assert.deepEqual(expandedPropose!.importer, ["dotnet-2", "go-2", "php-2", "rust-2"]);
