@@ -5,6 +5,11 @@ on:
     types: [published]
   workflow_dispatch:
   workflow_call:
+    inputs:
+      publish:
+        description: Attest and upload even when the calling release run was dispatched
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -85,14 +90,14 @@ jobs:
           grep -F 'end-of-life' plugin-report.txt
 
       - name: Attest plugin assets
-        if: github.event_name != 'workflow_dispatch'
+        if: inputs.publish || github.event_name != 'workflow_dispatch'
         uses: ./.github/actions/release-provenance
         with:
           directory: ${{ runner.temp }}/trivy-release
           signer-workflow: ${{ github.repository }}/.github/workflows/trivy-plugin.yml
 
       - name: Upload signed plugin assets to release
-        if: startsWith(github.ref, 'refs/tags/v') && github.event_name != 'workflow_dispatch'
+        if: startsWith(github.ref, 'refs/tags/v') && (inputs.publish || github.event_name != 'workflow_dispatch')
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
@@ -106,7 +111,7 @@ jobs:
           gh release upload "$RELEASE_TAG" ebb-trivy-plugin.tar.gz ebb-trivy-plugin.tar.gz.sha256 --clobber
 
       - name: Install from the public release URL on a clean plugin home
-        if: startsWith(github.ref, 'refs/tags/v') && github.event_name != 'workflow_dispatch'
+        if: startsWith(github.ref, 'refs/tags/v') && (inputs.publish || github.event_name != 'workflow_dispatch')
         env:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |

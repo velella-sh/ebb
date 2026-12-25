@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import type { ReadinessReport } from "./ready.js";
+import { newerThan, type ReadinessReport } from "./ready.js";
 
 export interface KeyDefinition {
   key: string;
@@ -120,19 +120,15 @@ function main(args: string[]): void {
       detail: contracts.status === 0 ? "passed" : contracts.output.slice(-600),
     });
   }
-  if (
-    (report.version === "0.2.8" ||
-      report.version === "0.2.9" ||
-      report.version === "0.2.10" ||
-      report.version === "0.3.0" ||
-      report.version === "0.3.1") &&
-    results.every((r) => r.ok)
-  ) {
+  if (newerThan(report.version, "0.2.7") && results.every((r) => r.ok)) {
     const api = spawnRunner(["node", "dist/tools/static-api/smoke.js"], {});
     results.push({ key: "static-api", ok: api.status === 0, detail: api.output.trim() });
-    if (report.version === "0.2.10") results.push(...checkPublicPages((cmd) => spawnRunner(cmd, {})));
+    // 0.2.10 introduced the page-type check; 0.3.0 and 0.3.1 shipped without it.
+    if (report.version === "0.2.10" || newerThan(report.version, "0.3.1"))
+      results.push(...checkPublicPages((cmd) => spawnRunner(cmd, {})));
+    // Page texts written for one release each.
     const pages: [string, string[]][] =
-      report.version === "0.3.1" || report.version === "0.3.0" || report.version === "0.2.10"
+      report.version !== "0.2.8" && report.version !== "0.2.9"
         ? []
         : report.version === "0.2.9"
           ? [

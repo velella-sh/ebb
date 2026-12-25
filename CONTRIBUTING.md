@@ -78,6 +78,10 @@ When editing workflows, run `actionlint -shellcheck='' -pyflakes=''` and `npm ru
 
 By contributing you agree that your code is licensed under MIT and your data under CC BY 4.0, as the rest of the repository is.
 
+### Releasing
+
+Closing the next `vX.Y.Z` milestone releases it. The version and evidence pull requests and the release tag use `EBB_DATA_AUTOMATION_TOKEN`, so their checks and the release run start without approval. The account behind that token needs contents and pull-request write access here and membership of the `@velella` scope on JSR. `NPM_TOKEN` must be able to write `@velella/ebb`; it moves the `next` tag and deprecates a failed release.
+
 ### Testing lifecycle issue automation on a fork
 
 Use a dedicated fork with Actions enabled, the same checks on main and a fork-scoped `EBB_DATA_AUTOMATION_TOKEN` that can push, open and merge PRs, and reply to issues. Create the `new-product` label and set the repository variable `EBB_ISSUE_TEST=true` to opt in. Submit a [product form](.github/ISSUE_TEMPLATE/new-product.yml) backed by a verifiable vendor notice. A passing run should open a local data PR, verify the issue author's allowance and close the issue only after merge. The fork cannot use this path to merge into the upstream repository. Only upstream checks the rollout milestone and records public acceptance.

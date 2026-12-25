@@ -70,7 +70,9 @@ test("plugin workflow builds for software releases and manual smoke tests but on
     on: Record<string, unknown>;
     jobs: Record<string, { if: string; steps: { name: string; if?: string }[] }>;
   };
-  assert.deepEqual(workflow.on, { release: { types: ["published"] }, workflow_dispatch: null, workflow_call: null });
+  const { workflow_call: called, ...direct } = workflow.on as Record<string, { inputs?: object } | null>;
+  assert.deepEqual(direct, { release: { types: ["published"] }, workflow_dispatch: null });
+  assert.deepEqual(Object.keys(called?.inputs ?? {}), ["publish"]);
 
   const job = workflow.jobs["build-and-verify-plugin"]!;
   assert.equal(
@@ -83,6 +85,6 @@ test("plugin workflow builds for software releases and manual smoke tests but on
   assert.ok(attest >= 0 && upload > attest);
   assert.equal(
     job.steps[upload]?.if,
-    "startsWith(github.ref, 'refs/tags/v') && github.event_name != 'workflow_dispatch'",
+    "startsWith(github.ref, 'refs/tags/v') && (inputs.publish || github.event_name != 'workflow_dispatch')",
   );
 });
