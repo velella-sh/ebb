@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 51585910205,
+  "lastRun": 51783994464,
   "events": [
     {
       "at": "2026-12-23T15:54:43.276Z",
@@ -31,10 +31,73 @@
       "reasons": [
         "publisher spike: library"
       ]
+    },
+    {
+      "at": "2026-12-25T17:08:51.101Z",
+      "run": "51783994464",
+      "event": "dropped",
+      "hash": "4c4b17fca171e262bc6feb95e815a9d75a1c6e3dbe05814c018ba39d63228b94",
+      "reasons": [
+        "publisher spike: library"
+      ]
+    },
+    {
+      "at": "2026-12-25T17:08:51.101Z",
+      "run": "51783994464",
+      "event": "held",
+      "hash": "4c4b17fca171e262bc6feb95e815a9d75a1c6e3dbe05814c018ba39d63228b94",
+      "reasons": [
+        "publisher spike: library"
+      ]
     }
   ],
   "pending": {
-    "hash": "7da611009da2c00dfdcf0e12cb0c0c2a41673350e669c74ddac305f33c2c9b3f",
-    "confirmed": false
+    "hash": "4c4b17fca171e262bc6feb95e815a9d75a1c6e3dbe05814c018ba39d63228b94",
+    "confirmed": false,
+    "items": {
+      "container.amazonlinux.eol-2018.03-and-older": "b47803fd537cd21e",
+      "container.clickhouse.eol-26.3-and-older": "9aa15a4d2b974295",
+      "container.clickhouse.eol-26.8-and-older": "7546278c9533526d",
+      "container.consul.eol-1.20-and-older": "b9eebd1a35c84e84",
+      "container.consul.eol-1.21-and-older": "8bf70096fb4f6e61",
+      "container.couchbase.eol-7.6-and-older": "989ceb08155b33a4",
+      "container.drupal.eol-11.3-and-older": "2c7bf6efa4017e72",
+      "container.drupal.eol-11.4-and-older": "f66988003ee55c32",
+      "container.drupal.eol-11.5-and-older": "a4ba18d1f2d9574e",
+      "container.drupal.eol-12.0-and-older": "14321d275a8c7c72",
+      "container.mariadb.eol-13.0-and-older": "173644859d3250b2",
+      "container.mariadb.eol-13.1-and-older": "feb3ff942a44752a",
+      "container.matomo.eol-4-and-older": "72d5c39f519c6e29",
+      "container.matomo.eol-5-and-older": "62dbf0731951abf7",
+      "container.mysql.eol-8.3-and-older": "16480411780278fb",
+      "container.oraclelinux.eol-7-and-older": "d4f16dbb9db4bf17",
+      "container.redis.eol-8.8-and-older": "973dadb3d6dd492a",
+      "container.wordpress.eol-4.6-and-older": "b9fa6bae0533251d",
+      "container.zookeeper.eol-3.8-and-older": "1a213ab7d909f73d",
+      "container.caddy.eol-1-and-older": "2c54c7f4a15e321e",
+      "container.clickhouse.eol-26.2-and-older": "5abc2a92a4e58823",
+      "container.couchbase.eol-7.2-and-older": "2d1096e8c7b036a9",
+      "container.couchdb.eol-3.3-and-older": "972ed37f47c03486",
+      "container.golang.eol-1.25-and-older": "be5c6d82ceacc8f1",
+      "container.mariadb.eol-10.10-and-older": "0fc8d9a46d83c56c",
+      "container.phpmyadmin.eol-4.8-and-older": "ffd40cd4182bf445",
+      "container.python.eol-3.10-and-older": "01671267bea1123c",
+      "container.python.eol-3.11-and-older": "98913eaf54fa33f6",
+      "container.redis.eol-6.0-and-older": "95d98ac2a4bdfe19",
+      "container.redis.eol-6.2-and-older": "67dbf78ce7e2758a",
+      "container.ruby.eol-3.2-and-older": "bc52a914463c638d",
+      "container.ruby.eol-3.3-and-older": "b52d8007266965e8",
+      "container.traefik.eol-3.6-and-older": "0de00aed7b5d2348",
+      "container.zookeeper.eol-3.7-and-older": "b3c8a61e6629123f",
+      "container.drupal.eol-10.5-and-older": "removed",
+      "container.host-alpine.eol-3.20-and-older": "removed",
+      "container.host-amazon-linux.eol-2-and-older": "removed",
+      "container.host-centos.eol-8-and-older": "removed",
+      "container.host-debian.eol-11-and-older": "removed",
+      "container.host-rhel.eol-7-and-older": "removed",
+      "container.host-sles.eol-15-sp6-and-older": "removed",
+      "container.host-ubuntu.eol-22.04-and-older": "removed",
+      "container.postgres.eol-14-and-older": "removed"
+    }
   }
 }
