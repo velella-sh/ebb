@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Supported Versions of PHPUnit</title>
+        <meta name="description" content="Which versions of PHPUnit receive Bugfix Support or Life Support, and which platforms and installation methods are supported.">
+        <link rel="canonical" href="https://phpunit.de/supported-versions.html">
+
+        <meta property="og:site_name" content="PHPUnit">
+        <meta property="og:locale" content="en_US">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Supported Versions of PHPUnit">
+        <meta property="og:description" content="Which versions of PHPUnit receive Bugfix Support or Life Support, and which platforms and installation methods are supported.">
+        <meta property="og:url" content="https://phpunit.de/supported-versions.html">
+        <meta property="og:image" content="https://phpunit.de/img/phpunit-og.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="The PHPUnit logo">
+
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Supported Versions of PHPUnit">
+        <meta name="twitter:description" content="Which versions of PHPUnit receive Bugfix Support or Life Support, and which platforms and installation methods are supported.">
+        <meta name="twitter:image" content="https://phpunit.de/img/phpunit-og.jpg">
+        <meta name="fediverse:creator" content="@phpunit@phpc.social">
+
+        <link rel="icon" href="/favicon.ico" sizes="32x32">
+        <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+        <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+        <link rel="manifest" href="/site.webmanifest">
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f151b">
+
+        <link rel="preload" href="/fonts/OpenSans.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" href="/css/phpunit.css?v=2">
+
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "Organization",
+                    "@id": "https://phpunit.de/#organization",
+                    "name": "PHPUnit",
+                    "url": "https://phpunit.de/",
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": "https://phpunit.de/img/phpunit.svg"
+                    },
+                    "sameAs": [
+                        "https://github.com/sebastianbergmann/phpunit",
+                        "https://phpc.social/@phpunit"
+                    ]
+                },
+                {
+                    "@type": "WebSite",
+                    "@id": "https://phpunit.de/#website",
+                    "url": "https://phpunit.de/",
+                    "name": "PHPUnit",
+                    "publisher": {
+                        "@id": "https://phpunit.de/#organization"
+                    },
+                    "inLanguage": "en"
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {
+                            "@type": "ListItem",
+                            "position": 1,
+                            "name": "Home",
+                            "item": "https://phpunit.de/"
+                        },
+                        {
+                            "@type": "ListItem",
+                            "position": 2,
+                            "name": "Supported Versions"
+                        }
+                    ]
+                },
+                {
+                    "@type": "Dataset",
+                    "name": "PHPUnit version support schedule",
+                    "description": "Release date, PHP compatibility, end of bugfix support and end of life for every major version of PHPUnit.",
+                    "url": "https://phpunit.de/supported-versions.html",
+                    "creator": {
+                        "@id": "https://phpunit.de/#organization"
+                    },
+                    "license": "https://opensource.org/licenses/BSD-3-Clause",
+                    "temporalCoverage": "2004-03-15/..",
+                    "variableMeasured": [
+                        "Major Version",
+                        "PHP Compatibility",
+                        "Initial Release",
+                        "End of Bugfix Support",
+                        "End of Life"
+                    ]
+                }
+            ]
+        }
+        </script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-header">
+            <div class="wrap site-header__inner">
+                <a class="brand" href="/">
+                    <picture>
+                        <source srcset="/img/phpunit-dark.svg" media="(prefers-color-scheme: dark)">
+                        <img src="/img/phpunit.svg" alt="PHPUnit" width="152" height="36">
+                    </picture>
+                </a>
+
+                <nav class="site-nav" aria-label="Main">
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/documentation.html">Documentation</a></li>
+                        <li><a href="/supported-versions.html" aria-current="page">Supported Versions</a></li>
+                        <li><a href="/sponsors.html">Sponsors</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main" class="wrap">
+            <h1>Supported Versions</h1>
+
+            <p class="lead">
+                Each major version of PHPUnit receives Bugfix Support first and Life Support after that, until it reaches its End of Life. The <a href="#support-policy">support policy</a> explains what this means. The <a href="#requirements">requirements</a> apply to every supported version.
+            </p>
+
+            <input type="checkbox" id="show-older-versions" class="table-toggle">
+
+            <div class="table-scroll">
+                <table>
+                    <caption class="visually-hidden">
+                        Support status, supported minor version, PHP compatibility, and end-of-life dates for each major version of PHPUnit
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Major Version</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Supported Minor</th>
+                            <th scope="col">PHP Compatibility</th>
+                            <th scope="col">Initial Release</th>
+                            <th scope="col">End of Bugfix Support</th>
+                            <th scope="col">End of Life</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="is-supported">
+                            <th scope="row"><a href="/announcements/phpunit-13.html">PHPUnit 13</a></th>
+                            <td><span class="badge badge--ok">Bugfix Support</span></td>
+                            <td>13.5</td>
+                            <td>&gt;= PHP 8.4</td>
+                            <td><time datetime="2026-02-06">February 6, 2026</time></td>
+                            <td><time datetime="2028-02-04">February 4, 2028</time></td>
+                            <td>To be determined</td>
+                        </tr>
+                        <tr class="is-supported">
+                            <th scope="row"><a href="/announcements/phpunit-12.html">PHPUnit 12</a></th>
+                            <td><span class="badge badge--ok">Bugfix Support</span></td>
+                            <td>12.5</td>
+                            <td>&gt;= PHP 8.3</td>
+                            <td><time datetime="2025-02-07">February 7, 2025</time></td>
+                            <td><time datetime="2027-02-05">February 5, 2027</time></td>
+                            <td>To be determined</td>
+                        </tr>
+                        <tr class="is-security">
+                            <th scope="row"><a href="/announcements/phpunit-11.html">PHPUnit 11</a></th>
+                            <td><span class="badge badge--warn">Life Support</span></td>
+                            <td>11.5</td>
+                            <td>&gt;= PHP 8.2</td>
+                            <td><time datetime="2024-02-02">February 2, 2024</time></td>
+                            <td><time datetime="2026-02-06">February 6, 2026</time></td>
+                            <td>To be determined</td>
+                        </tr>
+                        <tr class="is-security">
+                            <th scope="row"><a href="/announcements/phpunit-10.html">PHPUnit 10</a></th>
+                            <td><span class="badge badge--warn">Life Support</span></td>
+                            <td>10.5</td>
+                            <td>&gt;= PHP 8.1</td>
+                            <td><time datetime="2023-02-03">February 3, 2023</time></td>
+                            <td><time datetime="2025-02-07">February 7, 2025</time></td>
+                            <td>To be determined</td>
+                        </tr>
+                        <tr class="is-security">
+                            <th scope="row"><a href="/announcements/phpunit-9.html">PHPUnit 9</a></th>
+                            <td><span class="badge badge--warn">Life Support</span></td>
+                            <td>9.6</td>
+                            <td>&gt;= PHP 7.3</td>
+                            <td><time datetime="2020-02-07">February 7, 2020</time></td>
+                            <td><time datetime="2024-02-02">February 2, 2024</time></td>
+                            <td>To be determined</td>
+                        </tr>
+                        <tr class="is-security">
+                            <th scope="row"><a href="/announcements/phpunit-8.html">PHPUnit 8</a></th>
+                            <td><span class="badge badge--warn">Life Support</span></td>
+                            <td>8.5</td>
+                            <td>&gt;= PHP 7.2</td>
+                            <td><time datetime="2019-02-01">February 1, 2019</time></td>
+                            <td><time datetime="2023-02-03">February 3, 2023</time></td>
+                            <td>To be determined</td>
+                        </tr>
+                    </tbody>
+                    <tbody class="table-older">
+                        <tr class="is-eol">
+                            <th scope="row"><a href="/announcements/phpunit-7.html">PHPUnit 7</a></th>
+                            <td><span class="badge badge--danger">End of Life</span></td>
+                            <td>None</td>
+                            <td>PHP 7.1 - PHP 7.3</td>
+                            <td><time datetime="2018-02-02">February 2, 2018</time></td>
+                            <td><time datetime="2020-02-07">February 7, 2020</time></td>
+                            <td><time datetime="2020-02-07">February 7, 2020</time></td>
+                        </tr>
+                        <tr class="is-eol">
+                            <th scope="row"><a href="/announcements/phpunit-6.html">PHPUnit 6</a></th>
+                            <td><span class="badge badge--danger">End of Life</span></td>
+                            <td>None</td>
+                            <td>PHP 7.0 - PHP 7.2</td>
+                            <td><time datetime="2017-02-03">February 3, 2017</time></td>
+                            <td><time datetime="2019-02-01">February 1, 2019</time></td>
+                            <td><time datetime="2019-02-01">February 1, 2019</time></td>
+                        </tr>
+                        <tr class="is-eol">
+                            <th scope="row"><a href="/announcements/phpunit-5.html">PHPUnit 5</a></th>
+                            <td><span class="badge badge--danger">End of Life</span></td>
+                            <td>None</td>
+                            <td>PHP 5.6 - PHP 7.1</td>
+                            <td><time datetime="2015-10-02">October 2, 2015</time></td>
+                            <td><time datetime="2018-02-02">February 2, 2018</time></td>
+                            <td><time datetime="2018-02-02">February 2, 2018</time></td>
+                        </tr>
+                        <tr class="is-eol">
+                            <th scope="row"><a href="/announcements/phpunit-4.html">PHPUnit 4</a></th>
+                            <td><span class="badge badge--danger">End of Life</span></td>
+                            <td>None</td>
+                            <td>PHP 5.3 - PHP 5.6</td>
+                            <td><time datetime="2014-03-07">March 7, 2014</time></td>
+                            <td><time datetime="2017-02-03">February 3, 2017</time></td>
+                            <td><time datetime="2017-02-03">February 3, 2017</time></td>
+                        </tr>
+                        <tr class="is-eol">
+                            <th scope="row">PHPUnit 3</th>
+                            <td><span class="badge badge--danger">End of Life</span></td>
+                            <td>None</td>
+                            <td>PHP 5.1 - PHP 5.6</td>
+                            <td><time datetime="2006-11-19">November 19, 2006</time></td>
+                            <td><time datetime="2014-10-17">October 17, 2014</time></td>
+                            <td><time datetime="2014-10-17">October 17, 2014</time></td>
+                        </tr>
+                        <tr class="is-eol">
+                            <th scope="row">PHPUnit 2</th>
+                            <td><span class="badge badge--danger">End of Life</span></td>
+                            <td>None</td>
+                            <td>PHP 5.0 - PHP 5.1</td>
+                            <td><time datetime="2004-07-14">July 14, 2004</time></td>
+                            <td><time datetime="2006-05-31">May 31, 2006</time></td>
+                            <td><time datetime="2006-05-31">May 31, 2006</time></td>
+                        </tr>
+                        <tr class="is-eol">
+                            <th scope="row">PHPUnit 1</th>
+                            <td><span class="badge badge--danger">End of Life</span></td>
+                            <td>None</td>
+                            <td>PHP 4.1 - PHP 4.4</td>
+                            <td><time datetime="2004-03-15">March 15, 2004</time></td>
+                            <td><time datetime="2007-05-13">May 13, 2007</time></td>
+                            <td><time datetime="2007-05-13">May 13, 2007</time></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <label class="btn table-toggle-btn" for="show-older-versions">
+                <span class="table-toggle-btn__more">Show older versions</span>
+                <span class="table-toggle-btn__less">Hide older versions</span>
+            </label>
+
+            <div class="note">
+                <p>
+                    <a href="https://github.com/sebastianbergmann/phpunit/milestone/75" target="_blank" rel="noopener">PHPUnit 14</a> is planned for <time datetime="2027-02-05">February 5, 2027</time>. Bugfix Support for <span class="nowrap">PHPUnit 12</span> ends on that day.
+                </p>
+            </div>
+
+            <h2 id="support-policy">Support Policy</h2>
+            <p>
+                Changes are only made for the newest minor version of a supported major version. This is the one that the table above names. New major and minor versions are released according to a fixed <a href="/backward-compatibility.html#release-schedule">release schedule</a>.
+            </p>
+
+            <h3 id="bugfix-support">Bugfix Support</h3>
+            <p>
+                <strong>Bugfix Support</strong> means that bugs will be fixed for a version of PHPUnit.
+            </p>
+            <p>
+                Bugfix Support for major version <code>X</code> ends when major version <code>(X+2)</code> is released. With one new major version each year, this is usually two years after the initial release of <code>X</code>. Bugfix Support for minor version <code>X.Y</code> ends when minor version <code>X.(Y+1)</code> is released.
+            </p>
+
+            <h3 id="life-support">Life Support</h3>
+            <p>When Bugfix Support ends for a major version, Life Support for this major version begins.</p>
+            <p>
+                <strong>Life Support</strong> means that changes will be made for an otherwise unsupported version of PHPUnit to be compatible with new versions of PHP. Life Support ends when an old version of PHPUnit cannot be made compatible with a new version of PHP without breaking <a href="/backward-compatibility.html">backward compatibility</a>.
+            </p>
+
+            <h3 id="end-of-life">End of Life</h3>
+            <p>
+                When Life Support for a major version ends, this major version has reached its <strong>End of Life</strong>. No further changes will be made for it. Please <a href="#upgrading">upgrade</a> to a supported version.
+            </p>
+
+            <h3 id="older-versions">History</h3>
+            <p>
+                Bugfix Support has worked this way since <span class="nowrap">PHPUnit 4</span>. Life Support was introduced in 2020, and <span class="nowrap">PHPUnit 8</span> is the oldest major version that has received it. <span class="nowrap">PHPUnit 4</span> to <span class="nowrap">PHPUnit 7</span> reached their End of Life on the day their Bugfix Support ended.
+            </p>
+            <p>
+                For <span class="nowrap">PHPUnit 1</span>, <span class="nowrap">PHPUnit 2</span>, and <span class="nowrap">PHPUnit 3</span>, the dates shown above are those of their respective last releases. Note that <span class="nowrap">PHPUnit 1</span> (for <span class="nowrap">PHP 4</span>) and <span class="nowrap">PHPUnit 2</span> (for <span class="nowrap">PHP 5</span>) were developed in parallel and are not successive major versions.
+            </p>
+
+            <h2 id="requirements">Requirements for Support</h2>
+            <p>
+                The following applies to every version of PHPUnit that receives Bugfix Support or Life Support.
+            </p>
+
+            <h3 id="php-compatibility">PHP Compatibility</h3>
+            <p>
+                A version of PHPUnit that is compatible with a newer version of PHP runs on that version of PHP. It does not support the language features that were introduced after the version of PHP that it requires.
+            </p>
+            <p>
+                For example, <span class="nowrap">PHPUnit 8.5</span> requires <span class="nowrap">PHP 7.2</span> and runs on <span class="nowrap">PHP 8</span>, where it works for PHP code that is compatible with <span class="nowrap">PHP 7.2</span>. Its test double code generator does not support union types, however, which were introduced in <span class="nowrap">PHP 8</span>.
+            </p>
+
+            <h3 id="supported-platforms">Supported Platforms</h3>
+            <p>
+                PHPUnit is supported on Linux, macOS, and Windows. It is developed on Linux and macOS, and its test suite is run on Linux and Windows in continuous integration. Functionality that depends on a PHP extension that is not available on a platform, such as <code>pcntl</code> on Windows, cannot be used there.
+            </p>
+            <p>
+                PHPUnit is expected to work on other UNIX variants such as FreeBSD and OpenBSD, but it is not tested there. Bug reports that are specific to these platforms are welcome.
+            </p>
+            <p>
+                PHPUnit requires a <span class="nowrap">64-bit</span> build of PHP. <span class="nowrap">32-bit</span> builds are not supported: some functionality is known not to work, and bugs that only occur there will not be fixed.
+            </p>
+
+            <h3 id="supported-installation-methods">Supported Installation Methods</h3>
+            <p>
+                PHPUnit is supported when it is installed separately for each project, either as a PHP Archive (PHAR) from <a href="https://phar.phpunit.de/" target="_blank" rel="noopener">phar.phpunit.de</a> or using <a href="https://getcomposer.org/" target="_blank" rel="noopener">Composer</a>.
+            </p>
+            <p>
+                Global installations are not supported. This includes packages provided by an operating system's package manager, which may combine PHPUnit with versions of its dependencies it has not been tested with. Before you report a bug, please reproduce it with a project-local installation.
+            </p>
+
+            <h2 id="upgrading">Upgrading</h2>
+            <p>
+                The article <a href="https://phpunit.expert/articles/upgrading-phpunit-should-be-boring.html?ref=phpunit.de" target="_blank" rel="noopener">Upgrading PHPUnit should be boring</a> explains how to get from one major version of PHPUnit to the next: in which order to work, and which of PHPUnit's two lists of deprecations to read along the way.
+            </p>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap site-footer__inner">
+                <p><a href="/impressum.html">Impressum</a> &middot; <a href="/datenschutz.html">Datenschutz</a><br>Copyright &copy; Sebastian Bergmann.</p>
+
+                <ul class="social">
+                        <li><a href="https://github.com/sebastianbergmann/phpunit/" title="GitHub"><img src="/img/icons/github.svg" alt="GitHub" width="24" height="24"></a></li>
+                        <li><a href="https://phpc.social/@phpunit/" rel="me" title="Mastodon"><img src="/img/icons/mastodon.svg" alt="Mastodon" width="24" height="24"></a></li>
+                </ul>
+            </div>
+        </footer>
+    </body>
+</html>
