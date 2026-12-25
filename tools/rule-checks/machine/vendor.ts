@@ -64,7 +64,9 @@ function describesRange(rule: RegistryV2Rule, targets: readonly Target[]): boole
         const boundary = merged[Math.floor(index / 2)]!;
         return index % 2 === 0
           ? comparator === ">=" && compare(version, boundary.from) === 0
-          : comparator === "<" && compare(version, boundary.to) === 0;
+          : // Maven sorts "-alpha" first among a release's previews, so that bound leaves the next line out entirely.
+            comparator === "<" &&
+              (compare(version, boundary.to) === 0 || (range.scheme === "maven" && version === `${boundary.to}-alpha`));
       })
     );
   } catch {
@@ -391,6 +393,31 @@ function efCoreSupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, 
   return { location: `${page.url}: ${row.block}`, date: row.dates[0]!.iso === rule.deadline, authoritative: true };
 }
 
+// Spring publishes each generation's open-source support end in its project API.
+function springGenerationClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  if (rule.purl !== "pkg:maven/org.springframework/spring-core" || rule.event !== "end-of-support" || !rule.deadline)
+    return;
+  const [, major, minor, nextMajor, nextMinor] =
+    /^vers:maven\/>=(\d+)\.(\d+)\.0\|<(\d+)\.(\d+)\.0-alpha$/u.exec(rule.vers) ?? [];
+  if (major === undefined || nextMajor !== major || Number(nextMinor) !== Number(minor) + 1) return;
+  const api = citedCapture(rule, "https://api.spring.io/projects/spring-framework/generations", captures, true);
+  if (!api) return;
+  let generations: { name?: unknown; ossSupportEndDate?: unknown }[];
+  try {
+    generations = JSON.parse(api.body)._embedded.generations;
+  } catch {
+    return;
+  }
+  const matches = generations.filter(({ name }) => name === `${major}.${minor}.x`);
+  const end = matches.length === 1 ? matches[0]!.ossSupportEndDate : undefined;
+  if (!isIsoDate(end)) return;
+  return {
+    location: `${api.url}: ${major}.${minor}.x ossSupportEndDate ${end}`,
+    date: end === rule.deadline,
+    authoritative: true,
+  };
+}
+
 function phpSupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
   if (rule.purl !== "pkg:generic/php" || !rule.deadline) return;
   const branch = minorBranch(rule.vers);
@@ -667,6 +694,7 @@ export function vendorClaim(
     dotnetSupportClaim(rule, captures) ??
     entityFrameworkSupportClaim(rule, captures) ??
     efCoreSupportClaim(rule, captures) ??
+    springGenerationClaim(rule, captures) ??
     lambdaSupportClaim(rule, captures) ??
     googleFunctionsClaim(rule, captures) ??
     postgresSupportClaim(rule, captures) ??

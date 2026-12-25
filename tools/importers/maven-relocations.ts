@@ -5,6 +5,7 @@
  *   node dist/tools/importers/maven-relocations.js            replay the recording and rewrite the outputs
  *   node dist/tools/importers/maven-relocations.js --record   read Maven Central again first
  */
+import { writeRegistry } from "../build/registry-shards.js";
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { isDeepStrictEqual, parseArgs } from "node:util";
@@ -314,7 +315,7 @@ async function main(args: string[]) {
   const first = await collect(replayContext(recording), selection);
   const second = await collect(replayContext(recording), selection);
   const applied = applyRules(registry, first, selection.archives);
-  if (applied.changed.length) await writeFile(REGISTRY_PATH, renderPromotion(text, applied.registry, applied.changed));
+  if (applied.changed.length) writeRegistry(REGISTRY_PATH, renderPromotion(text, applied.registry, applied.changed));
   const report = coverageReport(
     selection,
     first,

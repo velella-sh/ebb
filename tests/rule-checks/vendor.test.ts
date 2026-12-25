@@ -519,3 +519,22 @@ test("an EF Core line has ended only when its table row says Expired on the rule
   assert.ok(vendorClaim(line(10, "2028-11-10"), {}, page).reason);
   assert.ok(vendorClaim(line(6, "2024-05-14"), {}, page).reason);
 });
+
+test("a Spring Framework line takes its open-source support end from the generations API", () => {
+  const url = "https://api.spring.io/projects/spring-framework/generations";
+  const api = captures(
+    capture(url, JSON.stringify({ _embedded: { generations: [{ name: "6.1.x", ossSupportEndDate: "2025-06-30" }] } })),
+  );
+  const line = (minor: number, deadline: string) =>
+    rule(
+      "pkg:maven/org.springframework/spring-core",
+      `vers:maven/>=6.${minor}.0|<6.${minor + 1}.0-alpha`,
+      "end-of-support",
+      [url],
+      { deadline },
+    );
+  assert.equal(vendorClaim(line(1, "2025-06-30"), {}, api).date, true);
+  assert.equal(vendorClaim(line(1, "2025-07-31"), {}, api).date, false);
+  assert.ok(vendorClaim(line(3, "2025-06-30"), {}, api).reason);
+  assert.ok(vendorClaim(line(1, "2025-06-30"), {}, captures(capture(url, "<html>"))).reason);
+});
