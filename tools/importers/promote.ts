@@ -116,6 +116,15 @@ function mergedSupportContext(
   return { ...current, claims };
 }
 
+// Maintainer decision (2026-12): new host OS release rules merge without review, so the importer declares these.
+const distroSingleSource: Record<string, NonNullable<RegistryV2Rule["singleSource"]>> = {
+  "distro-alpine": { reason: "sole-publisher", note: "Alpine publishes the dates of its own release branches." },
+  "distro-ubuntu": {
+    reason: "second-source-unavailable",
+    note: "The automated importer reads only distro-info-data.",
+  },
+};
+
 export async function promoteDrafts(
   root: string,
   registry: RegistryV2,
@@ -154,6 +163,13 @@ export async function promoteDrafts(
       continue;
     }
     const candidate = overlayDraft(current, draft);
+    // Only new rules: a reviewed rule keeps what its reviewer recorded.
+    const singleSource = distroSingleSource[drafts.importer];
+    if (!current && singleSource) {
+      candidate.singleSource ??= singleSource;
+      if (!candidate.replacements)
+        candidate.noSuccessor ??= { reason: "vendor-names-none", source: candidate.sources[0]!.url };
+    }
     if (current?.deadline !== undefined && current.deadline !== candidate.deadline) {
       const sequence = current.calendarSequence;
       candidate.calendarSequence = (isCalendarSequence(sequence) ? sequence : 0) + 1;
