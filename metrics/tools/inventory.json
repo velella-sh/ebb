@@ -768,8 +768,16 @@
         "tests/coverage-report/report.test.ts",
         "tools/coverage/card.ts",
         "tools/coverage/gaps.ts",
+        "tools/coverage/line-recall.ts",
         "tools/coverage/report.ts"
       ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/line-recall.ts",
+      "callers": [".github/workflows/coverage-report.yml", "tests/coverage-report/line-recall.test.ts"],
       "folder": "tools/coverage",
       "unused": false,
       "oneOff": false
@@ -3992,6 +4000,7 @@
         "tools/coverage/go-module-deprecated.ts",
         "tools/coverage/history.ts",
         "tools/coverage/k8s-helm-removals.ts",
+        "tools/coverage/line-recall.ts",
         "tools/coverage/managed-versions.ts",
         "tools/coverage/npm-deprecated.ts",
         "tools/coverage/npm-full.ts",
@@ -5814,6 +5823,7 @@
         "tests/rule-checks/machine-gates.test.ts",
         "tests/source-date.test.ts",
         "tests/vendor-drift/vendor-drift.test.ts",
+        "tools/coverage/line-recall.ts",
         "tools/coverage/report.ts",
         "tools/coverage/top-packages.ts",
         "tools/gap-discovery/collect.ts",

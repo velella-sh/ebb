@@ -1,0 +1,3207 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-25",
+  "commit": "1c9e2c558cb2f07274f7ab1da4d6ab94dcb4173f",
+  "asOf": "2026-12-25",
+  "checkout": "1c9e2c558cb2f07274f7ab1da4d6ab94dcb4173f",
+  "week": "2026-12-21",
+  "cohort": {
+    "libraries": 23,
+    "lines": 662
+  },
+  "covered": 207,
+  "gaps": 455,
+  "recall": 0.31268882175226587,
+  "byReason": {
+    "no-official-policy": 70,
+    "unclear-source": 341,
+    "not-yet-imported": 44
+  },
+  "items": [
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.8",
+      "sampleVersion": "0.8.2",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.9",
+      "sampleVersion": "0.9.2",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.10",
+      "sampleVersion": "0.10.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.11",
+      "sampleVersion": "0.11.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.12",
+      "sampleVersion": "0.12.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.13",
+      "sampleVersion": "0.13.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.14",
+      "sampleVersion": "0.14.1",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.15",
+      "sampleVersion": "0.15.2",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.16",
+      "sampleVersion": "0.16.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.17",
+      "sampleVersion": "0.17.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.18",
+      "sampleVersion": "0.18.1",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.19",
+      "sampleVersion": "0.19.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.20",
+      "sampleVersion": "0.20.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.21",
+      "sampleVersion": "0.21.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.22",
+      "sampleVersion": "0.22.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.23",
+      "sampleVersion": "0.23.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.24",
+      "sampleVersion": "0.24.1",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.25",
+      "sampleVersion": "0.25.3",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.26",
+      "sampleVersion": "0.26.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.27",
+      "sampleVersion": "0.27.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.28",
+      "sampleVersion": "0.28.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.29",
+      "sampleVersion": "0.29.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.30",
+      "sampleVersion": "0.30.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.31",
+      "sampleVersion": "0.31.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.32",
+      "sampleVersion": "0.32.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.33",
+      "sampleVersion": "0.33.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.34",
+      "sampleVersion": "0.34.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.35",
+      "sampleVersion": "0.35.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.36",
+      "sampleVersion": "0.36.2",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.37",
+      "sampleVersion": "0.37.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.38",
+      "sampleVersion": "0.38.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "0.39",
+      "sampleVersion": "0.39.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "1.x",
+      "sampleVersion": "1.204.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "amazon-cdk",
+      "purl": "pkg:npm/aws-cdk",
+      "line": "2.x",
+      "sampleVersion": "2.1151.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "angularjs",
+      "purl": "pkg:npm/angular",
+      "line": "0.9",
+      "sampleVersion": "0.9.19",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "angularjs",
+      "purl": "pkg:npm/angular",
+      "line": "0.10",
+      "sampleVersion": "0.10.6",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "angularjs",
+      "purl": "pkg:npm/angular",
+      "line": "1.0",
+      "sampleVersion": "1.0.8",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "angularjs",
+      "purl": "pkg:npm/angular",
+      "line": "1.1",
+      "sampleVersion": "1.1.5",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "angularjs",
+      "purl": "pkg:npm/angular",
+      "line": "1.2",
+      "sampleVersion": "1.2.32",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "angularjs",
+      "purl": "pkg:npm/angular",
+      "line": "1.3",
+      "sampleVersion": "1.3.20",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "angularjs",
+      "purl": "pkg:npm/angular",
+      "line": "1.4",
+      "sampleVersion": "1.4.14",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "angularjs",
+      "purl": "pkg:npm/angular",
+      "line": "1.5",
+      "sampleVersion": "1.5.11",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "angularjs",
+      "purl": "pkg:npm/angular",
+      "line": "1.6",
+      "sampleVersion": "1.6.10",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "angularjs",
+      "purl": "pkg:npm/angular",
+      "line": "1.7",
+      "sampleVersion": "1.7.9",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "apache-maven",
+      "purl": "pkg:maven/org.apache.maven/maven",
+      "line": "3.9",
+      "sampleVersion": "3.9.16",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "apache-maven",
+      "purl": "pkg:maven/org.apache.maven/maven",
+      "line": "3.10",
+      "sampleVersion": "3.10.3",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "bootstrap",
+      "purl": "pkg:npm/bootstrap",
+      "line": "1.x",
+      "sampleVersion": "1.4.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "bootstrap",
+      "purl": "pkg:npm/bootstrap",
+      "line": "2.x",
+      "sampleVersion": "2.3.2",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "bootstrap",
+      "purl": "pkg:npm/bootstrap",
+      "line": "5.x",
+      "sampleVersion": "5.3.9",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "django",
+      "purl": "pkg:pypi/django",
+      "line": "1.0",
+      "sampleVersion": "1.0.4",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "django",
+      "purl": "pkg:pypi/django",
+      "line": "1.1",
+      "sampleVersion": "1.1.4",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "django",
+      "purl": "pkg:pypi/django",
+      "line": "1.2",
+      "sampleVersion": "1.2.7",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "django",
+      "purl": "pkg:pypi/django",
+      "line": "6.1",
+      "sampleVersion": "6.1.4",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "1.0",
+      "sampleVersion": "1.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "2.0",
+      "sampleVersion": "2.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "3.0",
+      "sampleVersion": "3.0.2",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "4.0",
+      "sampleVersion": "4.0.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "4.1",
+      "sampleVersion": "4.1.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "4.2",
+      "sampleVersion": "4.2.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "4.3",
+      "sampleVersion": "4.3.2",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "4.4",
+      "sampleVersion": "4.4.3",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "4.5",
+      "sampleVersion": "4.5.8",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "4.6",
+      "sampleVersion": "4.6.11",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "4.7",
+      "sampleVersion": "4.7.11",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.0",
+      "sampleVersion": "5.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.1",
+      "sampleVersion": "5.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.2",
+      "sampleVersion": "5.2",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.3",
+      "sampleVersion": "5.3",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.4",
+      "sampleVersion": "5.4",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.5",
+      "sampleVersion": "5.5",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.6",
+      "sampleVersion": "5.6",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.7",
+      "sampleVersion": "5.7",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.8",
+      "sampleVersion": "5.8",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.9",
+      "sampleVersion": "5.9",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.10",
+      "sampleVersion": "5.10",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.11",
+      "sampleVersion": "5.11",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.12",
+      "sampleVersion": "5.12",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.13",
+      "sampleVersion": "5.13",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.14",
+      "sampleVersion": "5.14",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.15",
+      "sampleVersion": "5.15",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.16",
+      "sampleVersion": "5.16",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.17",
+      "sampleVersion": "5.17",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.18",
+      "sampleVersion": "5.18",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.19",
+      "sampleVersion": "5.19",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.20",
+      "sampleVersion": "5.20",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.21",
+      "sampleVersion": "5.21",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.22",
+      "sampleVersion": "5.22",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "5.23",
+      "sampleVersion": "5.23",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.0",
+      "sampleVersion": "6.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.1",
+      "sampleVersion": "6.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.2",
+      "sampleVersion": "6.2",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.3",
+      "sampleVersion": "6.3",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.4",
+      "sampleVersion": "6.4",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.5",
+      "sampleVersion": "6.5",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.6",
+      "sampleVersion": "6.6",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.7",
+      "sampleVersion": "6.7",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.8",
+      "sampleVersion": "6.8",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.9",
+      "sampleVersion": "6.9",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.10",
+      "sampleVersion": "6.10",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.11",
+      "sampleVersion": "6.11",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.12",
+      "sampleVersion": "6.12",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.13",
+      "sampleVersion": "6.13",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.14",
+      "sampleVersion": "6.14",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.15",
+      "sampleVersion": "6.15",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.16",
+      "sampleVersion": "6.16",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.17",
+      "sampleVersion": "6.17",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.18",
+      "sampleVersion": "6.18",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.19",
+      "sampleVersion": "6.19",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.20",
+      "sampleVersion": "6.20",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.21",
+      "sampleVersion": "6.21",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.22",
+      "sampleVersion": "6.22",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.23",
+      "sampleVersion": "6.23",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.24",
+      "sampleVersion": "6.24",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.25",
+      "sampleVersion": "6.25",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.26",
+      "sampleVersion": "6.26",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.27",
+      "sampleVersion": "6.27",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.28",
+      "sampleVersion": "6.28",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.29",
+      "sampleVersion": "6.29",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.30",
+      "sampleVersion": "6.30",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.31",
+      "sampleVersion": "6.31",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.32",
+      "sampleVersion": "6.32",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.33",
+      "sampleVersion": "6.33",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.34",
+      "sampleVersion": "6.34",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.35",
+      "sampleVersion": "6.35",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.36",
+      "sampleVersion": "6.36",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.37",
+      "sampleVersion": "6.37",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "6.38",
+      "sampleVersion": "6.38",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.0",
+      "sampleVersion": "7.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.1",
+      "sampleVersion": "7.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.2",
+      "sampleVersion": "7.2",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.3",
+      "sampleVersion": "7.3",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.4",
+      "sampleVersion": "7.4",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.5",
+      "sampleVersion": "7.5",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.6",
+      "sampleVersion": "7.6",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.7",
+      "sampleVersion": "7.7",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.8",
+      "sampleVersion": "7.8",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.9",
+      "sampleVersion": "7.9",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.10",
+      "sampleVersion": "7.10",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.11",
+      "sampleVersion": "7.11",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.12",
+      "sampleVersion": "7.12",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.13",
+      "sampleVersion": "7.13",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.14",
+      "sampleVersion": "7.14",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.15",
+      "sampleVersion": "7.15",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.16",
+      "sampleVersion": "7.16",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.17",
+      "sampleVersion": "7.17",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.18",
+      "sampleVersion": "7.18",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.19",
+      "sampleVersion": "7.19",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.20",
+      "sampleVersion": "7.20",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.21",
+      "sampleVersion": "7.21",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.22",
+      "sampleVersion": "7.22",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.23",
+      "sampleVersion": "7.23",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.24",
+      "sampleVersion": "7.24",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.25",
+      "sampleVersion": "7.25",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.26",
+      "sampleVersion": "7.26",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.27",
+      "sampleVersion": "7.27",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.28",
+      "sampleVersion": "7.28",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.29",
+      "sampleVersion": "7.29",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.30",
+      "sampleVersion": "7.30",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.31",
+      "sampleVersion": "7.31",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.32",
+      "sampleVersion": "7.32",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.33",
+      "sampleVersion": "7.33",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.34",
+      "sampleVersion": "7.34",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.35",
+      "sampleVersion": "7.35",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.36",
+      "sampleVersion": "7.36",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.37",
+      "sampleVersion": "7.37",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.38",
+      "sampleVersion": "7.38",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.39",
+      "sampleVersion": "7.39",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.40",
+      "sampleVersion": "7.40",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.41",
+      "sampleVersion": "7.41",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.42",
+      "sampleVersion": "7.42",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.43",
+      "sampleVersion": "7.43",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.44",
+      "sampleVersion": "7.44",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.50",
+      "sampleVersion": "7.50",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.51",
+      "sampleVersion": "7.51",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.52",
+      "sampleVersion": "7.52",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.53",
+      "sampleVersion": "7.53",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.54",
+      "sampleVersion": "7.54",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.55",
+      "sampleVersion": "7.55",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.56",
+      "sampleVersion": "7.56",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.57",
+      "sampleVersion": "7.57",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.58",
+      "sampleVersion": "7.58",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.59",
+      "sampleVersion": "7.59",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.60",
+      "sampleVersion": "7.60",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.61",
+      "sampleVersion": "7.61",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.62",
+      "sampleVersion": "7.62",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.63",
+      "sampleVersion": "7.63",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.64",
+      "sampleVersion": "7.64",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.65",
+      "sampleVersion": "7.65",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.66",
+      "sampleVersion": "7.66",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.67",
+      "sampleVersion": "7.67",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.68",
+      "sampleVersion": "7.68",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.69",
+      "sampleVersion": "7.69",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.70",
+      "sampleVersion": "7.70",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.71",
+      "sampleVersion": "7.71",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.72",
+      "sampleVersion": "7.72",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.73",
+      "sampleVersion": "7.73",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.74",
+      "sampleVersion": "7.74",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.75",
+      "sampleVersion": "7.75",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.76",
+      "sampleVersion": "7.76",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.77",
+      "sampleVersion": "7.77",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.78",
+      "sampleVersion": "7.78",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.79",
+      "sampleVersion": "7.79",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.80",
+      "sampleVersion": "7.80",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.81",
+      "sampleVersion": "7.81",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.82",
+      "sampleVersion": "7.82",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.83",
+      "sampleVersion": "7.83",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.84",
+      "sampleVersion": "7.84",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.85",
+      "sampleVersion": "7.85",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.86",
+      "sampleVersion": "7.86",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.87",
+      "sampleVersion": "7.87",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.88",
+      "sampleVersion": "7.88",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.89",
+      "sampleVersion": "7.89",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.90",
+      "sampleVersion": "7.90",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.91",
+      "sampleVersion": "7.91",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.92",
+      "sampleVersion": "7.92",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.93",
+      "sampleVersion": "7.93",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.94",
+      "sampleVersion": "7.94",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.95",
+      "sampleVersion": "7.95",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.96",
+      "sampleVersion": "7.96",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.97",
+      "sampleVersion": "7.97",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.98",
+      "sampleVersion": "7.98",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.99",
+      "sampleVersion": "7.99",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.100",
+      "sampleVersion": "7.100",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.101",
+      "sampleVersion": "7.101",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.102",
+      "sampleVersion": "7.102",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "7.103",
+      "sampleVersion": "7.103",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "10.0",
+      "sampleVersion": "10.0.11",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "10.1",
+      "sampleVersion": "10.1.8",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "10.2",
+      "sampleVersion": "10.2.12",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "10.3",
+      "sampleVersion": "10.3.14",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "10.4",
+      "sampleVersion": "10.4.10",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "10.5",
+      "sampleVersion": "10.5.12",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "10.6",
+      "sampleVersion": "10.6.24",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "11.0",
+      "sampleVersion": "11.0.13",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "11.1",
+      "sampleVersion": "11.1.10",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "11.2",
+      "sampleVersion": "11.2.14",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "11.3",
+      "sampleVersion": "11.3.23",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "11.4",
+      "sampleVersion": "11.4.15",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "11.5",
+      "sampleVersion": "11.5.1",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "drupal",
+      "purl": "pkg:composer/drupal/core",
+      "line": "12.0",
+      "sampleVersion": "12.0.1",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "eslint",
+      "purl": "pkg:npm/eslint",
+      "line": "10.x",
+      "sampleVersion": "10.17.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "express",
+      "purl": "pkg:npm/express",
+      "line": "4.x",
+      "sampleVersion": "4.22.3",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "express",
+      "purl": "pkg:npm/express",
+      "line": "5.x",
+      "sampleVersion": "5.3.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "3.6",
+      "sampleVersion": "3.6.10.Final",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "4.0",
+      "sampleVersion": "4.0.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "4.1",
+      "sampleVersion": "4.1.12.Final",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "4.2",
+      "sampleVersion": "4.2.27.Final",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "4.3",
+      "sampleVersion": "4.3.11.Final",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "5.0",
+      "sampleVersion": "5.0.16",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "5.1",
+      "sampleVersion": "5.1.17",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "5.2",
+      "sampleVersion": "5.2.18",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "5.3",
+      "sampleVersion": "5.3.39",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "5.4",
+      "sampleVersion": "5.4.33",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "5.5",
+      "sampleVersion": "5.5.9",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "5.6",
+      "sampleVersion": "5.6.15",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "6.0",
+      "sampleVersion": "6.0.2",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "6.1",
+      "sampleVersion": "6.1.7",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "6.2",
+      "sampleVersion": "6.2.52",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "6.3",
+      "sampleVersion": "6.3.2",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "6.4",
+      "sampleVersion": "6.4.10",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "6.5",
+      "sampleVersion": "6.5.3",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "6.6",
+      "sampleVersion": "6.6.59",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "7.0",
+      "sampleVersion": "7.0.10",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "7.1",
+      "sampleVersion": "7.1.36",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "7.2",
+      "sampleVersion": "7.2.26",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "hibernate-orm",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "line": "7.3",
+      "sampleVersion": "7.3.13",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "jquery",
+      "purl": "pkg:npm/jquery",
+      "line": "3.x",
+      "sampleVersion": "3.8.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "jquery",
+      "purl": "pkg:npm/jquery",
+      "line": "4.x",
+      "sampleVersion": "4.1.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "kotlin",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+      "line": "1.0",
+      "sampleVersion": "1.0.7",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "kotlin",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+      "line": "1.1",
+      "sampleVersion": "1.1.61",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "kotlin",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+      "line": "1.2",
+      "sampleVersion": "1.2.71",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "kotlin",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+      "line": "1.3",
+      "sampleVersion": "1.3.72",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "kotlin",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+      "line": "1.4",
+      "sampleVersion": "1.4.32",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "kotlin",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+      "line": "1.5",
+      "sampleVersion": "1.5.32",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "kotlin",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+      "line": "1.6",
+      "sampleVersion": "1.6.21",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "kotlin",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+      "line": "1.7",
+      "sampleVersion": "1.7.22",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "kotlin",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+      "line": "1.8",
+      "sampleVersion": "1.8.22",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "kotlin",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+      "line": "1.9",
+      "sampleVersion": "1.9.25",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "kotlin",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+      "line": "2.0",
+      "sampleVersion": "2.0.21",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "kotlin",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+      "line": "2.1",
+      "sampleVersion": "2.1.21",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "kotlin",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+      "line": "2.2",
+      "sampleVersion": "2.2.21",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "kotlin",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+      "line": "2.3",
+      "sampleVersion": "2.3.21",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "laravel",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "3.0",
+      "sampleVersion": "3.0.4",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "laravel",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "3.1",
+      "sampleVersion": "3.1.9",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "laravel",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "3.2",
+      "sampleVersion": "3.2.14",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "laravel",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "4.0",
+      "sampleVersion": "4.0.11",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "laravel",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "4.1",
+      "sampleVersion": "4.1.31",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "laravel",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "4.2",
+      "sampleVersion": "4.2.22",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "laravel",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "5.0",
+      "sampleVersion": "5.0.35",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "laravel",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "5.1",
+      "sampleVersion": "5.1.46",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "laravel",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "5.2",
+      "sampleVersion": "5.2.45",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "laravel",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "5.3",
+      "sampleVersion": "5.3.31",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "laravel",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "5.4",
+      "sampleVersion": "5.4.36",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "laravel",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "5.5",
+      "sampleVersion": "5.5.50",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "laravel",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "5.6",
+      "sampleVersion": "5.6.40",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "laravel",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "5.7",
+      "sampleVersion": "5.7.29",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "laravel",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "5.8",
+      "sampleVersion": "5.8.38",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "laravel",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "6.x",
+      "sampleVersion": "6.20.45",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "laravel",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "7.x",
+      "sampleVersion": "7.30.7",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "laravel",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "9.x",
+      "sampleVersion": "9.52.24",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "nextjs",
+      "purl": "pkg:npm/next",
+      "line": "1.x",
+      "sampleVersion": "1.2.3",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "nextjs",
+      "purl": "pkg:npm/next",
+      "line": "2.x",
+      "sampleVersion": "2.4.9",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "nextjs",
+      "purl": "pkg:npm/next",
+      "line": "3.x",
+      "sampleVersion": "3.2.3",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "nextjs",
+      "purl": "pkg:npm/next",
+      "line": "4.x",
+      "sampleVersion": "4.2.3",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "nextjs",
+      "purl": "pkg:npm/next",
+      "line": "5.x",
+      "sampleVersion": "5.1.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "nextjs",
+      "purl": "pkg:npm/next",
+      "line": "6.x",
+      "sampleVersion": "6.1.2",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "nextjs",
+      "purl": "pkg:npm/next",
+      "line": "7.x",
+      "sampleVersion": "7.0.3",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "nextjs",
+      "purl": "pkg:npm/next",
+      "line": "8.x",
+      "sampleVersion": "8.1.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "nextjs",
+      "purl": "pkg:npm/next",
+      "line": "9.x",
+      "sampleVersion": "9.5.5",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "nextjs",
+      "purl": "pkg:npm/next",
+      "line": "10.x",
+      "sampleVersion": "10.2.3",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "nextjs",
+      "purl": "pkg:npm/next",
+      "line": "11.x",
+      "sampleVersion": "11.1.4",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "nextjs",
+      "purl": "pkg:npm/next",
+      "line": "16.x",
+      "sampleVersion": "16.5.3",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "nuxt",
+      "purl": "pkg:npm/nuxt",
+      "line": "3.x",
+      "sampleVersion": "3.21.11",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "nuxt",
+      "purl": "pkg:npm/nuxt",
+      "line": "4.x",
+      "sampleVersion": "4.7.1",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "0.5",
+      "sampleVersion": "0.5.7",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "0.6",
+      "sampleVersion": "0.6.5",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "0.7",
+      "sampleVersion": "0.7.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "0.8",
+      "sampleVersion": "0.8.5",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "0.9",
+      "sampleVersion": "0.9.5",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "0.10",
+      "sampleVersion": "0.10.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "0.11",
+      "sampleVersion": "0.11.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "0.12",
+      "sampleVersion": "0.12.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "0.13",
+      "sampleVersion": "0.13.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "0.14",
+      "sampleVersion": "0.14.4",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "1.0",
+      "sampleVersion": "1.0.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "1.1",
+      "sampleVersion": "1.1.6",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "1.2",
+      "sampleVersion": "1.2.6",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "2.0",
+      "sampleVersion": "2.0.5",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "2.1",
+      "sampleVersion": "2.1.2",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "2.2",
+      "sampleVersion": "2.2.3",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "2.3",
+      "sampleVersion": "2.3.18",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "3.0",
+      "sampleVersion": "3.0.20",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "3.1",
+      "sampleVersion": "3.1.12",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "3.2",
+      "sampleVersion": "3.2.22.5",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "4.0",
+      "sampleVersion": "4.0.13",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "4.1",
+      "sampleVersion": "4.1.16",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "4.2",
+      "sampleVersion": "4.2.11.3",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "5.0",
+      "sampleVersion": "5.0.7.2",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "5.1",
+      "sampleVersion": "5.1.7",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "5.2",
+      "sampleVersion": "5.2.8.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "6.1",
+      "sampleVersion": "6.1.7.10",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "7.0",
+      "sampleVersion": "7.0.10",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "rails",
+      "purl": "pkg:gem/rails",
+      "line": "7.1",
+      "sampleVersion": "7.1.6",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.0",
+      "sampleVersion": "0.0.6",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.1",
+      "sampleVersion": "0.1.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.2",
+      "sampleVersion": "0.2.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.3",
+      "sampleVersion": "0.3.11",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.4",
+      "sampleVersion": "0.4.4",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.5",
+      "sampleVersion": "0.5.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.6",
+      "sampleVersion": "0.6.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.7",
+      "sampleVersion": "0.7.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.8",
+      "sampleVersion": "0.8.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.9",
+      "sampleVersion": "0.9.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.10",
+      "sampleVersion": "0.10.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.11",
+      "sampleVersion": "0.11.4",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.12",
+      "sampleVersion": "0.12.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.13",
+      "sampleVersion": "0.13.2",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.14",
+      "sampleVersion": "0.14.2",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.15",
+      "sampleVersion": "0.15.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.16",
+      "sampleVersion": "0.16.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.17",
+      "sampleVersion": "0.17.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.18",
+      "sampleVersion": "0.18.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.19",
+      "sampleVersion": "0.19.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.20",
+      "sampleVersion": "0.20.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.21",
+      "sampleVersion": "0.21.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.22",
+      "sampleVersion": "0.22.2",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.23",
+      "sampleVersion": "0.23.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.24",
+      "sampleVersion": "0.24.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.25",
+      "sampleVersion": "0.25.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.26",
+      "sampleVersion": "0.26.3",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.27",
+      "sampleVersion": "0.27.2",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.28",
+      "sampleVersion": "0.28.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.29",
+      "sampleVersion": "0.29.2",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.30",
+      "sampleVersion": "0.30.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.31",
+      "sampleVersion": "0.31.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.32",
+      "sampleVersion": "0.32.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.33",
+      "sampleVersion": "0.33.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.34",
+      "sampleVersion": "0.34.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.35",
+      "sampleVersion": "0.35.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.36",
+      "sampleVersion": "0.36.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.37",
+      "sampleVersion": "0.37.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.38",
+      "sampleVersion": "0.38.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.39",
+      "sampleVersion": "0.39.2",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.40",
+      "sampleVersion": "0.40.0",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.41",
+      "sampleVersion": "0.41.2",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.42",
+      "sampleVersion": "0.42.3",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.43",
+      "sampleVersion": "0.43.4",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.44",
+      "sampleVersion": "0.44.3",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.45",
+      "sampleVersion": "0.45.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.46",
+      "sampleVersion": "0.46.4",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.47",
+      "sampleVersion": "0.47.2",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.48",
+      "sampleVersion": "0.48.4",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.49",
+      "sampleVersion": "0.49.5",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.50",
+      "sampleVersion": "0.50.4",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.51",
+      "sampleVersion": "0.51.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.52",
+      "sampleVersion": "0.52.3",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.53",
+      "sampleVersion": "0.53.3",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.54",
+      "sampleVersion": "0.54.4",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.55",
+      "sampleVersion": "0.55.4",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.56",
+      "sampleVersion": "0.56.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.57",
+      "sampleVersion": "0.57.8",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.58",
+      "sampleVersion": "0.58.6",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.59",
+      "sampleVersion": "0.59.10",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.60",
+      "sampleVersion": "0.60.6",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.61",
+      "sampleVersion": "0.61.5",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.62",
+      "sampleVersion": "0.62.3",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.63",
+      "sampleVersion": "0.63.5",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.64",
+      "sampleVersion": "0.64.4",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.65",
+      "sampleVersion": "0.65.3",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.66",
+      "sampleVersion": "0.66.5",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.67",
+      "sampleVersion": "0.67.5",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.68",
+      "sampleVersion": "0.68.7",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.69",
+      "sampleVersion": "0.69.12",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.70",
+      "sampleVersion": "0.70.15",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.71",
+      "sampleVersion": "0.71.19",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.72",
+      "sampleVersion": "0.72.17",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.73",
+      "sampleVersion": "0.73.11",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.74",
+      "sampleVersion": "0.74.7",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.75",
+      "sampleVersion": "0.75.5",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.76",
+      "sampleVersion": "0.76.9",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.85",
+      "sampleVersion": "0.85.3",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.86",
+      "sampleVersion": "0.86.3",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.87",
+      "sampleVersion": "0.87.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.88",
+      "sampleVersion": "0.88.2",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "react-native",
+      "purl": "pkg:npm/react-native",
+      "line": "0.89",
+      "sampleVersion": "0.89.1",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "spring-boot",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot",
+      "line": "4.0",
+      "sampleVersion": "4.0.11",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "spring-boot",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot",
+      "line": "4.1",
+      "sampleVersion": "4.1.4",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "spring-boot",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot",
+      "line": "4.2",
+      "sampleVersion": "4.2.1",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "spring-framework",
+      "purl": "pkg:maven/org.springframework/spring-aop",
+      "line": "3.0",
+      "sampleVersion": "3.0.7.RELEASE",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "spring-framework",
+      "purl": "pkg:maven/org.springframework/spring-aop",
+      "line": "3.1",
+      "sampleVersion": "3.1.4.RELEASE",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "spring-framework",
+      "purl": "pkg:maven/org.springframework/spring-aop",
+      "line": "3.2",
+      "sampleVersion": "3.2.18.RELEASE",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "spring-framework",
+      "purl": "pkg:maven/org.springframework/spring-aop",
+      "line": "4.0",
+      "sampleVersion": "4.0.9.RELEASE",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "spring-framework",
+      "purl": "pkg:maven/org.springframework/spring-aop",
+      "line": "4.1",
+      "sampleVersion": "4.1.9.RELEASE",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "spring-framework",
+      "purl": "pkg:maven/org.springframework/spring-aop",
+      "line": "4.2",
+      "sampleVersion": "4.2.9.RELEASE",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "spring-framework",
+      "purl": "pkg:maven/org.springframework/spring-aop",
+      "line": "4.3",
+      "sampleVersion": "4.3.30.RELEASE",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "spring-framework",
+      "purl": "pkg:maven/org.springframework/spring-aop",
+      "line": "5.0",
+      "sampleVersion": "5.0.20.RELEASE",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "spring-framework",
+      "purl": "pkg:maven/org.springframework/spring-aop",
+      "line": "5.1",
+      "sampleVersion": "5.1.20.RELEASE",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "spring-framework",
+      "purl": "pkg:maven/org.springframework/spring-aop",
+      "line": "5.2",
+      "sampleVersion": "5.2.25.RELEASE",
+      "reason": "unclear-source"
+    },
+    {
+      "library": "spring-framework",
+      "purl": "pkg:maven/org.springframework/spring-aop",
+      "line": "6.1",
+      "sampleVersion": "6.1.21",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "spring-framework",
+      "purl": "pkg:maven/org.springframework/spring-aop",
+      "line": "6.2",
+      "sampleVersion": "6.2.19",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "spring-framework",
+      "purl": "pkg:maven/org.springframework/spring-aop",
+      "line": "7.0",
+      "sampleVersion": "7.0.12",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "spring-framework",
+      "purl": "pkg:maven/org.springframework/spring-aop",
+      "line": "7.1",
+      "sampleVersion": "7.1.1",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "tomcat",
+      "purl": "pkg:maven/org.apache.tomcat/tomcat",
+      "line": "7.0",
+      "sampleVersion": "7.0.109",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "tomcat",
+      "purl": "pkg:maven/org.apache.tomcat/tomcat",
+      "line": "10.1",
+      "sampleVersion": "10.1.63",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "tomcat",
+      "purl": "pkg:maven/org.apache.tomcat/tomcat",
+      "line": "11.0",
+      "sampleVersion": "11.0.30",
+      "reason": "not-yet-imported"
+    },
+    {
+      "library": "vue",
+      "purl": "pkg:npm/vue",
+      "line": "0.0",
+      "sampleVersion": "0.0.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "vue",
+      "purl": "pkg:npm/vue",
+      "line": "0.6",
+      "sampleVersion": "0.6.0",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "vue",
+      "purl": "pkg:npm/vue",
+      "line": "0.7",
+      "sampleVersion": "0.7.6",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "vue",
+      "purl": "pkg:npm/vue",
+      "line": "0.8",
+      "sampleVersion": "0.8.8",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "vue",
+      "purl": "pkg:npm/vue",
+      "line": "0.9",
+      "sampleVersion": "0.9.3",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "vue",
+      "purl": "pkg:npm/vue",
+      "line": "0.10",
+      "sampleVersion": "0.10.6",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "vue",
+      "purl": "pkg:npm/vue",
+      "line": "0.11",
+      "sampleVersion": "0.11.10",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "vue",
+      "purl": "pkg:npm/vue",
+      "line": "0.12",
+      "sampleVersion": "0.12.16",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "vue",
+      "purl": "pkg:npm/vue",
+      "line": "1.x",
+      "sampleVersion": "1.0.28",
+      "reason": "no-official-policy"
+    },
+    {
+      "library": "vue",
+      "purl": "pkg:npm/vue",
+      "line": "3.x",
+      "sampleVersion": "3.5.48",
+      "reason": "no-official-policy"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "ebb.library-cohort.v1",
+  "reviewedAt": "2026-12-25",
+  "source": "registry/tables/release-history.json",
+  "identityTypes": ["npm", "pypi", "maven", "nuget", "gem", "composer"],
+  "libraries": [
+    "amazon-cdk",
+    "angular",
+    "angularjs",
+    "apache-maven",
+    "bootstrap",
+    "django",
+    "drupal",
+    "eslint",
+    "express",
+    "hibernate-orm",
+    "jquery",
+    "kotlin",
+    "laravel",
+    "log4j",
+    "nextjs",
+    "nuxt",
+    "protractor",
+    "rails",
+    "react-native",
+    "spring-boot",
+    "spring-framework",
+    "tomcat",
+    "vue"
+  ],
+  "gaps": {
+    "amazon-cdk": {
+      "reason": "no-official-policy",
+      "note": "The registry cites npm publication metadata only; no official release-line support policy is recorded."
+    },
+    "angularjs": {
+      "reason": "unclear-source",
+      "note": "The 1.8 security policy is recorded; older lines have no line-specific end source."
+    },
+    "apache-maven": {
+      "reason": "no-official-policy",
+      "note": "The release history marks lines through 3.8.9 ended; it publishes no end policy for newer lines."
+    },
+    "bootstrap": {
+      "reason": "no-official-policy",
+      "note": "The registry cites npm publication metadata only; no official release-line support policy is recorded."
+    },
+    "django": {
+      "reason": "not-yet-imported",
+      "note": "Django publishes supported-version schedules; the remaining lines are not imported yet.",
+      "lines": {
+        "1.0": "unclear-source",
+        "1.1": "unclear-source",
+        "1.2": "unclear-source"
+      }
+    },
+    "drupal": {
+      "reason": "unclear-source",
+      "note": "The core release schedule covers current majors; the older minor lines predate it.",
+      "lines": {
+        "10.0": "not-yet-imported",
+        "10.1": "not-yet-imported",
+        "10.2": "not-yet-imported",
+        "10.3": "not-yet-imported",
+        "10.4": "not-yet-imported",
+        "10.5": "not-yet-imported",
+        "10.6": "not-yet-imported",
+        "11.0": "not-yet-imported",
+        "11.1": "not-yet-imported",
+        "11.2": "not-yet-imported",
+        "11.3": "not-yet-imported",
+        "11.4": "not-yet-imported",
+        "11.5": "not-yet-imported",
+        "12.0": "not-yet-imported"
+      }
+    },
+    "eslint": {
+      "reason": "no-official-policy",
+      "note": "The version-support page covers older majors through npm deprecation; the current 10.x line has no published end."
+    },
+    "express": {
+      "reason": "no-official-policy",
+      "note": "The registry cites npm publication metadata only; no official release-line support policy is recorded."
+    },
+    "hibernate-orm": {
+      "reason": "unclear-source",
+      "note": "Only the Maven publication metadata is recorded; no official line support source is reviewed yet."
+    },
+    "jquery": {
+      "reason": "no-official-policy",
+      "note": "The registry cites npm publication metadata only; no official release-line support policy is recorded."
+    },
+    "kotlin": {
+      "reason": "no-official-policy",
+      "note": "The release list records publications without line support ends."
+    },
+    "laravel": {
+      "reason": "not-yet-imported",
+      "note": "Laravel publishes a release support policy; the remaining lines are not imported yet."
+    },
+    "nextjs": {
+      "reason": "unclear-source",
+      "note": "The support policy covers the recent majors; the older majors have no line-specific end source.",
+      "lines": {
+        "16.x": "not-yet-imported"
+      }
+    },
+    "nuxt": {
+      "reason": "no-official-policy",
+      "note": "The registry cites npm publication metadata only; no official release-line support policy is recorded."
+    },
+    "rails": {
+      "reason": "unclear-source",
+      "note": "The maintenance policy describes current branches; the older lines have no individual end source."
+    },
+    "react-native": {
+      "reason": "unclear-source",
+      "note": "The support document covers recent releases; the older lines have no individual end source."
+    },
+    "spring-boot": {
+      "reason": "not-yet-imported",
+      "note": "Spring Boot publishes generation support dates; the remaining lines are not imported yet."
+    },
+    "spring-framework": {
+      "reason": "unclear-source",
+      "note": "The support announcement covers 5.3 and 6.0; older lines have no individual end source.",
+      "lines": {
+        "6.1": "not-yet-imported",
+        "6.2": "not-yet-imported",
+        "7.0": "not-yet-imported",
+        "7.1": "not-yet-imported"
+      }
+    },
+    "tomcat": {
+      "reason": "not-yet-imported",
+      "note": "Apache Tomcat publishes end-of-life pages per major; the remaining lines are not imported yet."
+    },
+    "vue": {
+      "reason": "no-official-policy",
+      "note": "The 2.x LTS policy is covered; the remaining lines have no official end policy."
+    }
+  }
+}

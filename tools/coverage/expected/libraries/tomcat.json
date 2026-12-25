@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "ebb.library-lines.v1",
+  "library": "tomcat",
+  "purl": "pkg:maven/org.apache.tomcat/tomcat",
+  "ecosystem": "maven",
+  "reviewedAt": "2026-12-20",
+  "sources": [
+    {
+      "title": "Registry publication history for tomcat",
+      "url": "https://github.com/apache/tomcat/tags",
+      "accessedAt": "2026-12-20"
+    }
+  ],
+  "lines": [
+    {
+      "id": "7.0",
+      "sampleVersion": "7.0.109",
+      "lineVers": "vers:maven/>=7.0.0|<7.1.0"
+    },
+    {
+      "id": "8.5",
+      "sampleVersion": "8.5.100",
+      "lineVers": "vers:maven/>=8.5.0|<8.6.0"
+    },
+    {
+      "id": "9.0",
+      "sampleVersion": "9.0.125",
+      "lineVers": "vers:maven/>=9.0.0|<9.1.0"
+    },
+    {
+      "id": "10.0",
+      "sampleVersion": "10.0.27",
+      "lineVers": "vers:maven/>=10.0.0|<10.1.0"
+    },
+    {
+      "id": "10.1",
+      "sampleVersion": "10.1.63",
+      "lineVers": "vers:maven/>=10.1.0|<10.2.0"
+    },
+    {
+      "id": "11.0",
+      "sampleVersion": "11.0.30",
+      "lineVers": "vers:maven/>=11.0.0|<11.1.0"
+    }
+  ]
+}
