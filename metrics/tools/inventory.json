@@ -3919,6 +3919,17 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/library-api-removals.ts",
+      "callers": [
+        "tests/importers/library-api-removals.test.ts",
+        "docs/library-api-removals.md",
+        "tools/rule-checks/machine/vendor.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/web-api-removals.ts",
       "callers": [
         "tests/importers/web-api-removals.test.ts",

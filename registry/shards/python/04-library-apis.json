@@ -1,0 +1,1043 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "python",
+  "rules": [
+    {
+      "id": "python.symbol.django.4.0.removed",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/django",
+      "vers": "vers:pypi/>=4.0",
+      "event": "removed",
+      "title": "Django 4.0 removes deprecated APIs",
+      "summary": "Django 4.0 removes django.utils.encoding.force_text, django.utils.encoding.smart_text, django.utils.translation.ugettext, django.utils.translation.ugettext_lazy, django.utils.translation.ugettext_noop, django.utils.translation.ungettext, django.utils.translation.ungettext_lazy, django.utils.http.urlquote, django.utils.http.urlquote_plus, django.utils.http.urlunquote, django.utils.http.urlunquote_plus, django.utils.text.unescape_entities, django.conf.urls.url.",
+      "severity": "high",
+      "replacements": [
+        {
+          "purl": "pkg:pypi/django",
+          "name": "django.utils.encoding.force_str",
+          "kind": "successor",
+          "vers": "vers:pypi/>=4.0"
+        },
+        {
+          "purl": "pkg:pypi/django",
+          "name": "django.utils.encoding.smart_str",
+          "kind": "successor",
+          "vers": "vers:pypi/>=4.0"
+        },
+        {
+          "purl": "pkg:pypi/django",
+          "name": "django.utils.translation.gettext",
+          "kind": "successor",
+          "vers": "vers:pypi/>=4.0"
+        },
+        {
+          "purl": "pkg:pypi/django",
+          "name": "django.utils.translation.gettext_lazy",
+          "kind": "successor",
+          "vers": "vers:pypi/>=4.0"
+        },
+        {
+          "purl": "pkg:pypi/django",
+          "name": "django.utils.translation.gettext_noop",
+          "kind": "successor",
+          "vers": "vers:pypi/>=4.0"
+        },
+        {
+          "purl": "pkg:pypi/django",
+          "name": "django.utils.translation.ngettext",
+          "kind": "successor",
+          "vers": "vers:pypi/>=4.0"
+        },
+        {
+          "purl": "pkg:pypi/django",
+          "name": "django.utils.translation.ngettext_lazy",
+          "kind": "successor",
+          "vers": "vers:pypi/>=4.0"
+        },
+        {
+          "purl": "pkg:generic/python-stdlib/urllib",
+          "name": "urllib.parse.quote",
+          "kind": "successor"
+        },
+        {
+          "purl": "pkg:generic/python-stdlib/urllib",
+          "name": "urllib.parse.quote_plus",
+          "kind": "successor"
+        },
+        {
+          "purl": "pkg:generic/python-stdlib/urllib",
+          "name": "urllib.parse.unquote",
+          "kind": "successor"
+        },
+        {
+          "purl": "pkg:generic/python-stdlib/urllib",
+          "name": "urllib.parse.unquote_plus",
+          "kind": "successor"
+        },
+        {
+          "purl": "pkg:generic/python-stdlib/html",
+          "name": "html.unescape",
+          "kind": "successor"
+        }
+      ],
+      "deadline": "2021-12-07",
+      "usageScope": "source",
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.utils.encoding",
+          "symbol": "force_text",
+          "shape": "call",
+          "replacement": "django.utils.encoding.force_str"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.utils.encoding",
+          "symbol": "smart_text",
+          "shape": "call",
+          "replacement": "django.utils.encoding.smart_str"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.utils.translation",
+          "symbol": "ugettext",
+          "shape": "call",
+          "replacement": "django.utils.translation.gettext"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.utils.translation",
+          "symbol": "ugettext_lazy",
+          "shape": "call",
+          "replacement": "django.utils.translation.gettext_lazy"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.utils.translation",
+          "symbol": "ugettext_noop",
+          "shape": "call",
+          "replacement": "django.utils.translation.gettext_noop"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.utils.translation",
+          "symbol": "ungettext",
+          "shape": "call",
+          "replacement": "django.utils.translation.ngettext"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.utils.translation",
+          "symbol": "ungettext_lazy",
+          "shape": "call",
+          "replacement": "django.utils.translation.ngettext_lazy"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.utils.http",
+          "symbol": "urlquote",
+          "shape": "call",
+          "replacement": "urllib.parse.quote"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.utils.http",
+          "symbol": "urlquote_plus",
+          "shape": "call",
+          "replacement": "urllib.parse.quote_plus"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.utils.http",
+          "symbol": "urlunquote",
+          "shape": "call",
+          "replacement": "urllib.parse.unquote"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.utils.http",
+          "symbol": "urlunquote_plus",
+          "shape": "call",
+          "replacement": "urllib.parse.unquote_plus"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.utils.text",
+          "symbol": "unescape_entities",
+          "shape": "call",
+          "replacement": "html.unescape"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.conf.urls",
+          "symbol": "url",
+          "shape": "call"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Django 4.0 release notes",
+          "url": "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/4.0.txt",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/4.0.txt",
+          "archivedAt": "2026-12-10"
+        },
+        {
+          "title": "Django 3.0 release notes",
+          "url": "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/3.0.txt",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/3.0.txt",
+          "archivedAt": "2026-12-10"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@58",
+        "method": "imported",
+        "importer": "library-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "python.symbol.django.5.0.removed",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/django",
+      "vers": "vers:pypi/>=5.0",
+      "event": "removed",
+      "title": "Django 5.0 removes deprecated APIs",
+      "summary": "Django 5.0 removes django.utils.baseconv, django.utils.datetime_safe, django.utils.timezone.utc, django.contrib.sessions.serializers.PickleSerializer, django.contrib.gis.admin.GeoModelAdmin, django.contrib.gis.admin.OSMGeoAdmin, django.contrib.gis.admin.OpenLayersWidget, django.contrib.auth.hashers.CryptPasswordHasher.",
+      "severity": "high",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/datetime",
+          "name": "datetime.timezone.utc",
+          "kind": "successor"
+        }
+      ],
+      "deadline": "2023-12-04",
+      "usageScope": "source",
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.utils",
+          "symbol": "baseconv",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.utils",
+          "symbol": "datetime_safe",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.utils.timezone",
+          "symbol": "utc",
+          "shape": "reference",
+          "replacement": "datetime.timezone.utc"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.contrib.sessions.serializers",
+          "symbol": "PickleSerializer",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.contrib.gis.admin",
+          "symbol": "GeoModelAdmin",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.contrib.gis.admin",
+          "symbol": "OSMGeoAdmin",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.contrib.gis.admin",
+          "symbol": "OpenLayersWidget",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.contrib.auth.hashers",
+          "symbol": "CryptPasswordHasher",
+          "shape": "reference"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only the Django project publishes its removals."
+      },
+      "sources": [
+        {
+          "title": "Django 5.0 release notes",
+          "url": "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/5.0.txt",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/5.0.txt",
+          "archivedAt": "2026-12-10"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@58",
+        "method": "imported",
+        "importer": "library-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "python.symbol.django.5.1.removed",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/django",
+      "vers": "vers:pypi/>=5.1",
+      "event": "removed",
+      "title": "Django 5.1 removes deprecated APIs",
+      "summary": "Django 5.1 removes django.contrib.auth.hashers.SHA1PasswordHasher, django.contrib.auth.hashers.UnsaltedSHA1PasswordHasher, django.contrib.auth.hashers.UnsaltedMD5PasswordHasher, django.core.files.storage.get_storage_class.",
+      "severity": "high",
+      "deadline": "2024-08-07",
+      "usageScope": "source",
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.contrib.auth.hashers",
+          "symbol": "SHA1PasswordHasher",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.contrib.auth.hashers",
+          "symbol": "UnsaltedSHA1PasswordHasher",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.contrib.auth.hashers",
+          "symbol": "UnsaltedMD5PasswordHasher",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.core.files.storage",
+          "symbol": "get_storage_class",
+          "shape": "call"
+        }
+      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/5.1.txt"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only the Django project publishes its removals."
+      },
+      "sources": [
+        {
+          "title": "Django 5.1 release notes",
+          "url": "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/5.1.txt",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/5.1.txt",
+          "archivedAt": "2026-12-10"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@58",
+        "method": "imported",
+        "importer": "library-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "python.symbol.django.6.0.removed",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/django",
+      "vers": "vers:pypi/>=6.0",
+      "event": "removed",
+      "title": "Django 6.0 removes deprecated APIs",
+      "summary": "Django 6.0 removes django.forms.renderers.DjangoDivFormRenderer, django.forms.renderers.Jinja2DivFormRenderer, django.db.models.enums.ChoicesMeta, django.utils.itercompat.is_iterable.",
+      "severity": "high",
+      "replacements": [
+        {
+          "purl": "pkg:pypi/django",
+          "name": "django.db.models.enums.ChoicesType",
+          "kind": "successor",
+          "vers": "vers:pypi/>=6.0"
+        },
+        {
+          "purl": "pkg:generic/python-stdlib/collections",
+          "name": "isinstance(..., collections.abc.Iterable)",
+          "kind": "successor"
+        }
+      ],
+      "deadline": "2025-12-03",
+      "usageScope": "source",
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.forms.renderers",
+          "symbol": "DjangoDivFormRenderer",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.forms.renderers",
+          "symbol": "Jinja2DivFormRenderer",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.db.models.enums",
+          "symbol": "ChoicesMeta",
+          "shape": "reference",
+          "replacement": "django.db.models.enums.ChoicesType"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "django.utils.itercompat",
+          "symbol": "is_iterable",
+          "shape": "call",
+          "replacement": "isinstance(..., collections.abc.Iterable)"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Django 6.0 release notes",
+          "url": "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/6.0.txt",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/6.0.txt",
+          "archivedAt": "2026-12-10"
+        },
+        {
+          "title": "Django 5.1 release notes",
+          "url": "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/5.1.txt",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/django/django/f55357b3bb14e868635efc29c2a7506065c8ac90/docs/releases/5.1.txt",
+          "archivedAt": "2026-12-10"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@58",
+        "method": "imported",
+        "importer": "library-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "python.symbol.pandas.2.0.removed",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/pandas",
+      "vers": "vers:pypi/>=2.0.0",
+      "event": "removed",
+      "title": "pandas 2.0 removes deprecated APIs",
+      "summary": "pandas 2.0.0 removes pandas.Int64Index, pandas.UInt64Index, pandas.Float64Index, pandas.api.types.is_categorical.",
+      "severity": "high",
+      "replacements": [
+        {
+          "purl": "pkg:pypi/pandas",
+          "name": "pandas.api.types.is_categorical_dtype",
+          "kind": "successor",
+          "vers": "vers:pypi/>=2.0.0"
+        }
+      ],
+      "deadline": "2023-04-03",
+      "usageScope": "source",
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "pandas",
+          "symbol": "Int64Index",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "pandas",
+          "symbol": "UInt64Index",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "pandas",
+          "symbol": "Float64Index",
+          "shape": "reference"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "pandas.api.types",
+          "symbol": "is_categorical",
+          "shape": "call",
+          "replacement": "pandas.api.types.is_categorical_dtype"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only the pandas project publishes its removals."
+      },
+      "sources": [
+        {
+          "title": "What's new in pandas 2.0.0",
+          "url": "https://raw.githubusercontent.com/pandas-dev/pandas/366ccdfcd8ed1e5543bfb6d4ee0c9bc519898670/doc/source/whatsnew/v2.0.0.rst",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/pandas-dev/pandas/366ccdfcd8ed1e5543bfb6d4ee0c9bc519898670/doc/source/whatsnew/v2.0.0.rst",
+          "archivedAt": "2026-01-21"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@58",
+        "method": "imported",
+        "importer": "library-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "python.symbol.pandas.3.0.removed",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/pandas",
+      "vers": "vers:pypi/>=3.0.0",
+      "event": "removed",
+      "title": "pandas 3.0 removes deprecated APIs",
+      "summary": "pandas 3.0.0 removes pandas.value_counts, pandas.read_gbq.",
+      "severity": "high",
+      "replacements": [
+        {
+          "purl": "pkg:pypi/pandas",
+          "name": "Series.value_counts",
+          "kind": "successor",
+          "vers": "vers:pypi/>=3.0.0"
+        },
+        {
+          "purl": "pkg:pypi/pandas-gbq",
+          "name": "pandas_gbq.read_gbq",
+          "kind": "successor"
+        }
+      ],
+      "deadline": "2026-01-21",
+      "usageScope": "source",
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "pandas",
+          "symbol": "value_counts",
+          "shape": "call",
+          "replacement": "Series.value_counts"
+        },
+        {
+          "kind": "symbol",
+          "language": "python",
+          "module": "pandas",
+          "symbol": "read_gbq",
+          "shape": "call",
+          "replacement": "pandas_gbq.read_gbq"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only the pandas project publishes its removals."
+      },
+      "sources": [
+        {
+          "title": "What's new in pandas 3.0.0",
+          "url": "https://raw.githubusercontent.com/pandas-dev/pandas/366ccdfcd8ed1e5543bfb6d4ee0c9bc519898670/doc/source/whatsnew/v3.0.0.rst",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/pandas-dev/pandas/366ccdfcd8ed1e5543bfb6d4ee0c9bc519898670/doc/source/whatsnew/v3.0.0.rst",
+          "archivedAt": "2026-01-21"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-25",
+        "reviewedAt": "2026-12-25",
+        "reviewer": "ebb-gates@58",
+        "method": "imported",
+        "importer": "library-api-removals",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates@58"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-25",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    }
+  ]
+}

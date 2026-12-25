@@ -67,8 +67,15 @@ test("behaviour cases match the component and source rule contracts", async () =
       if (item.scope === "source") {
         const source = rulesFor(item.purl).filter(isSourceUsageRule);
         const applicable = source.filter((rule) => versContains(rule.vers, item.version)).map(({ id }) => id);
-        const lookup = await lookupProduct(item.purl, item.version);
-        const verdictIds = [...checkIds, ...lookup.findings.map(({ ruleId }) => ruleId)];
+        // A package with only source rules is no product of its own, so lookup does not know it.
+        const found = await lookupProduct(item.purl, item.version).then(
+          ({ findings }) => findings,
+          (error: unknown) => {
+            if (error instanceof LookupError && /Unknown product/.test(error.message)) return [];
+            throw error;
+          },
+        );
+        const verdictIds = [...checkIds, ...found.map(({ ruleId }) => ruleId)];
         assert.deepEqual(sortedIds(applicable), sortedIds(expectedIds), label);
         assert.ok(
           source.every(({ id }) => !verdictIds.includes(id)),
