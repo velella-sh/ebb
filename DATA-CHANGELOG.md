@@ -6,6 +6,10 @@ An Atom feed of these data updates is published at [`data-changelog.atom`](data-
 
 ---
 
+## Automated lifecycle refreshes
+
+- **Removed** `php.package.php-cs-fixer.diff.abandoned` after the [registry response](https://repo.packagist.org/p2/php-cs-fixer/diff.json) withdrew the claim on 2026-12-24 and 2026-12-26 (SHA-256 `0d1cd913e579e09b3d1d154353c985640f370dcae006f3d27416cf5dc2806657`).
+
 ## CLI notices in 0.2.7
 
 Before 0.4.0, change `ebb replace` to `ebb replacement`, `ebb sources-of` to `ebb sources`, and both `ebb status` and `ebb freshness` to `ebb data-status`. The aliases continue to work in 0.2.7. [Migration examples](https://velella.sh/ebb/api-stability/#cli-aliases-in-027)
