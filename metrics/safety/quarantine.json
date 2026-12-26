@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 51783994464,
+  "lastRun": 51942977563,
   "events": [
     {
       "at": "2026-12-23T16:26:20.799Z",
@@ -49,10 +49,19 @@
       "reasons": [
         "publisher spike: pypi.org"
       ]
+    },
+    {
+      "at": "2026-12-26T17:34:47.333Z",
+      "run": "51942977563",
+      "event": "confirmed",
+      "hash": "3f69351d5381066b3c9c2f9e72f4c21a0755ec9a884e42853dae62408feda4bf",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
     }
   ],
   "pending": {
-    "hash": "97963383c60b6c433ed67ac394f62b4da4e31bcf7f054fbfa7f2786b572bce7e",
+    "hash": "3f69351d5381066b3c9c2f9e72f4c21a0755ec9a884e42853dae62408feda4bf",
     "confirmed": false,
     "items": {
       "python.package.ai-api-client-sdk.archived": "7b32b46ec7be2bee",
