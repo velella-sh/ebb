@@ -10,11 +10,12 @@ const index = "https://grafana.github.io/helm-charts/index.yaml";
 const asOf = "2026-12-05";
 type Match = { ruleId: string; date?: string | null; sources: Array<{ url: string }> };
 type Case = [purl: string, version: string, status: string, deadline?: string | null, source?: string];
+// A removal from 1.33 is a finished line, so earlier versions are before-oldest-line (ELF-MATCH-08).
 const cases: Case[] = [
   [gate + "APIListChunking", "1.33.0", "removed", "2025-04-23", announcement],
-  [gate + "APIListChunking", "1.32.0", "ok"],
+  [gate + "APIListChunking", "1.32.0", "no-data"],
   [gate + "CPUManager", "1.33.0", "removed", "2025-04-23", announcement],
-  [gate + "CPUManager", "1.32.0", "ok"],
+  [gate + "CPUManager", "1.32.0", "no-data"],
   [grafana + "loki-stack", "2.10.3", "deprecated", null, index],
   [grafana + "promtail", "6.17.1", "deprecated", null, index],
   [grafana + "k8s-monitoring", "1.6.54", "deprecated", null, index],
