@@ -21,3 +21,7 @@ This decision resolves [#2498](https://github.com/velella-sh/ebb/issues/2498) an
 ## Release 0.3.2 with switched-off importers
 
 **Owner decision, 2026-12-27.** Publish 0.3.2 while automatic importers are switched off and quarantines are open. The `safety-checks` condition reports both counts for this version and still requires a summary no older than 14 days. Versions after 0.3.2 need zero of both again. [#2914](https://github.com/velella-sh/ebb/issues/2914) moved to the 0.3.3 milestone and tracks bringing every importer back and removing the exception.
+
+## Tagging 0.3.2 by hand
+
+**2026-12-27.** The `v0.3.2` tag is pushed by hand instead of by `release-prepare.yml`. The version pull request (#3242) merged while its packed smoke test was failing. The fix (#3243) merged 90 seconds later, which cancelled CI on the version commit, so the tag job refused it. A later manual [dispatch](https://github.com/velella-sh/ebb/actions/runs/52021876856) failed because the version was already bumped, and left a failed `Check release conditions` check on that head. The tag goes on a later `main` commit whose checks all pass and that contains the smoke test fix.
