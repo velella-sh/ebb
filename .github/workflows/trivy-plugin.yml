@@ -118,5 +118,7 @@ jobs:
           set -euo pipefail
           export XDG_DATA_HOME="$RUNNER_TEMP/clean-home"
           trivy plugin install "https://github.com/$GITHUB_REPOSITORY/releases/download/$RELEASE_TAG/ebb-trivy-plugin.tar.gz"
-          trivy ebb tests/fixtures/trivy/image-report.json > public-result.txt
+          # Inside this checkout npx takes @velella/ebb for the local package and finds no binary.
+          cd "$RUNNER_TEMP"
+          trivy ebb "$GITHUB_WORKSPACE/tests/fixtures/trivy/image-report.json" > public-result.txt
           grep -F 'end-of-life' public-result.txt
