@@ -144,6 +144,42 @@
       "url": "https://openjdk.org/projects/jdk/26/",
       "archiveUrl": "https://web.archive.org/web/20261120223409id_/https://openjdk.org/projects/jdk/26/",
       "date": "2026-11-20"
+    },
+    "jep-320": {
+      "title": "JEP 320: Remove the Java EE and CORBA Modules",
+      "url": "https://openjdk.org/jeps/320",
+      "archiveUrl": "https://web.archive.org/web/20260217061752id_/https://openjdk.org/jeps/320",
+      "date": "2026-02-17"
+    },
+    "jdk-9": {
+      "title": "JDK 9",
+      "url": "https://openjdk.org/projects/jdk9/",
+      "archiveUrl": "https://web.archive.org/web/20261203224557id_/https://openjdk.org/projects/jdk9/",
+      "date": "2026-12-03"
+    },
+    "jdk-10": {
+      "title": "JDK 10",
+      "url": "https://openjdk.org/projects/jdk/10/",
+      "archiveUrl": "https://web.archive.org/web/20260307022827id_/https://openjdk.org/projects/jdk/10/",
+      "date": "2026-03-07"
+    },
+    "jdk-11": {
+      "title": "JDK 11",
+      "url": "https://openjdk.org/projects/jdk/11/",
+      "archiveUrl": "https://web.archive.org/web/20260712103604id_/https://openjdk.org/projects/jdk/11/",
+      "date": "2026-07-12"
+    },
+    "jdk-14": {
+      "title": "JDK 14",
+      "url": "https://openjdk.org/projects/jdk/14/",
+      "archiveUrl": "https://web.archive.org/web/20260216190235id_/https://openjdk.org/projects/jdk/14/",
+      "date": "2026-02-16"
+    },
+    "jdk-17": {
+      "title": "JDK 17",
+      "url": "https://openjdk.org/projects/jdk/17/",
+      "archiveUrl": "https://web.archive.org/web/20261018050050id_/https://openjdk.org/projects/jdk/17/",
+      "date": "2026-10-18"
     }
   },
   "releases": [
@@ -740,6 +776,170 @@
       },
       "dateSource": "pep-3.14",
       "dateStatement": "- 3.14.0 final: Tuesday, 2025-10-07"
+    },
+    {
+      "id": "java.api.sun-misc-base64.removed",
+      "vers": "vers:semver/>=9.0.0",
+      "deadline": "2017-09-21",
+      "source": "jdk-removed",
+      "section": "APIs Removed JDK 9",
+      "quotes": {
+        "sun.misc.BASE64Encoder": "sun.misc.BASE64Encoder and sun.misc.BASE64Decoder were removed",
+        "sun.misc.BASE64Decoder": "sun.misc.BASE64Encoder and sun.misc.BASE64Decoder were removed"
+      },
+      "dateSource": "jdk-9",
+      "dateStatement": "2017/09/21 General Availability"
+    },
+    {
+      "id": "java.api.jpeg-codec.removed",
+      "vers": "vers:semver/>=9.0.0",
+      "deadline": "2017-09-21",
+      "source": "jdk-removed",
+      "section": "APIs Removed JDK 9",
+      "quotes": {
+        "com.sun.image.codec.jpeg": "The nonstandard package com.sun.image.codec.jpeg has been removed."
+      },
+      "dateSource": "jdk-9",
+      "dateStatement": "2017/09/21 General Availability"
+    },
+    {
+      "id": "java.api.plugin-dom.removed",
+      "vers": "vers:semver/>=10.0.0",
+      "deadline": "2018-03-20",
+      "source": "jdk-removed",
+      "section": "APIs Removed in JDK 10",
+      "quotes": {
+        "com.sun.java.browser.plugin2.DOM": "com.sun.java.browser.plugin2.DOM",
+        "sun.plugin.dom.DOMObject": "sun.plugin.dom.DOMObject"
+      },
+      "dateSource": "jdk-10",
+      "dateStatement": "2018/03/20 General Availability"
+    },
+    {
+      "id": "java.api.javax-security-auth-policy.removed",
+      "vers": "vers:semver/>=11.0.0",
+      "deadline": "2018-09-25",
+      "source": "jdk-removed",
+      "section": "APIs Removed in JDK 11",
+      "quotes": {
+        "javax.security.auth.Policy": "javax.security.auth.Policy"
+      },
+      "dateSource": "jdk-11",
+      "dateStatement": "2018/09/25 General Availability"
+    },
+    {
+      "id": "java.api.jaxb.removed",
+      "vers": "vers:semver/>=11.0.0",
+      "deadline": "2018-09-25",
+      "source": "jep-320",
+      "section": "Java SE 6 included a full Web Services stack",
+      "quotes": {
+        "javax.xml.bind": "java.xml.bind (JAXB)"
+      },
+      "dateSource": "jdk-11",
+      "dateStatement": "2018/09/25 General Availability"
+    },
+    {
+      "id": "java.api.jax-ws.removed",
+      "vers": "vers:semver/>=11.0.0",
+      "deadline": "2018-09-25",
+      "source": "jep-320",
+      "section": "Java SE 6 included a full Web Services stack",
+      "quotes": {
+        "javax.xml.ws": "java.xml.ws (JAX-WS",
+        "javax.xml.soap": "javax.xml.soap : javax.xml.soap-api for SAAJ"
+      },
+      "dateSource": "jdk-11",
+      "dateStatement": "2018/09/25 General Availability"
+    },
+    {
+      "id": "java.api.jaf.removed",
+      "vers": "vers:semver/>=11.0.0",
+      "deadline": "2018-09-25",
+      "source": "jep-320",
+      "section": "Java SE 6 included a full Web Services stack",
+      "quotes": {
+        "javax.activation": "java.activation (JAF)"
+      },
+      "dateSource": "jdk-11",
+      "dateStatement": "2018/09/25 General Availability"
+    },
+    {
+      "id": "java.api.common-annotations.removed",
+      "vers": "vers:semver/>=11.0.0",
+      "deadline": "2018-09-25",
+      "source": "jep-320",
+      "section": "Java SE 6 included a full Web Services stack",
+      "quotes": {
+        "javax.annotation.Generated": "javax.annotation.Generated , is co-located with JAX-WS"
+      },
+      "dateSource": "jdk-11",
+      "dateStatement": "2018/09/25 General Availability"
+    },
+    {
+      "id": "java.api.corba.removed",
+      "vers": "vers:semver/>=11.0.0",
+      "deadline": "2018-09-25",
+      "source": "jep-320",
+      "section": "Java SE 6 included a full Web Services stack",
+      "quotes": {
+        "javax.rmi.CORBA": "java.corba (CORBA)",
+        "javax.activity": "the activity package from the J2EE Activity Service"
+      },
+      "dateSource": "jdk-11",
+      "dateStatement": "2018/09/25 General Availability"
+    },
+    {
+      "id": "java.api.java-security-acl.removed",
+      "vers": "vers:semver/>=14.0.0",
+      "deadline": "2020-03-17",
+      "source": "jdk-removed",
+      "section": "APIs Removed in Java SE 14",
+      "quotes": {
+        "java.security.acl.Acl": "java.security.acl.Acl",
+        "java.security.acl.AclEntry": "java.security.acl.AclEntry",
+        "java.security.acl.Group": "java.security.acl.Group",
+        "java.security.acl.Owner": "java.security.acl.Owner",
+        "java.security.acl.Permission": "java.security.acl.Permission"
+      },
+      "dateSource": "jdk-14",
+      "dateStatement": "2020/03/17 General Availability"
+    },
+    {
+      "id": "java.api.pack200.removed",
+      "vers": "vers:semver/>=14.0.0",
+      "deadline": "2020-03-17",
+      "source": "jdk-removed",
+      "section": "APIs Removed in Java SE 14",
+      "quotes": {
+        "java.util.jar.Pack200": "java.util.jar.Pack200",
+        "java.util.jar.Pack200.Packer": "java.util.jar.Pack200.Packer",
+        "java.util.jar.Pack200.Unpacker": "java.util.jar.Pack200.Unpacker"
+      },
+      "dateSource": "jdk-14",
+      "dateStatement": "2020/03/17 General Availability"
+    },
+    {
+      "id": "java.api.rmi-activation.removed",
+      "vers": "vers:semver/>=17.0.0",
+      "deadline": "2021-09-14",
+      "source": "jdk-removed",
+      "section": "APIs Removed in Java SE 17",
+      "quotes": {
+        "java.rmi.activation.Activatable": "java.rmi.activation.Activatable",
+        "java.rmi.activation.ActivationDesc": "java.rmi.activation.ActivationDesc",
+        "java.rmi.activation.ActivationGroup": "java.rmi.activation.ActivationGroup",
+        "java.rmi.activation.ActivationGroup_Stub": "java.rmi.activation.ActivationGroup_Stub",
+        "java.rmi.activation.ActivationGroupDesc": "java.rmi.activation.ActivationGroupDesc",
+        "java.rmi.activation.ActivationGroupID": "java.rmi.activation.ActivationGroupID",
+        "java.rmi.activation.ActivationID": "java.rmi.activation.ActivationID",
+        "java.rmi.activation.ActivationInstantiator": "java.rmi.activation.ActivationInstantiator",
+        "java.rmi.activation.ActivationMonitor": "java.rmi.activation.ActivationMonitor",
+        "java.rmi.activation.ActivationSystem": "java.rmi.activation.ActivationSystem",
+        "java.rmi.activation.Activator": "java.rmi.activation.Activator"
+      },
+      "dateSource": "jdk-17",
+      "dateStatement": "2021/09/14 General Availability"
     }
   ]
 }

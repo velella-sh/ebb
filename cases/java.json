@@ -127,19 +127,58 @@
     {
       "purl": "pkg:generic/java",
       "version": "14.0.2",
-      "rules": [],
+      "rules": [
+        "java.api.common-annotations.removed",
+        "java.api.corba.removed",
+        "java.api.jaf.removed",
+        "java.api.java-security-acl.removed",
+        "java.api.javax-security-auth-policy.removed",
+        "java.api.jax-ws.removed",
+        "java.api.jaxb.removed",
+        "java.api.jpeg-codec.removed",
+        "java.api.pack200.removed",
+        "java.api.plugin-dom.removed",
+        "java.api.sun-misc-base64.removed"
+      ],
       "scope": "source"
     },
     {
       "purl": "pkg:generic/java",
       "version": "15.0.0",
-      "rules": ["java.api.nashorn.removed"],
+      "rules": [
+        "java.api.common-annotations.removed",
+        "java.api.corba.removed",
+        "java.api.jaf.removed",
+        "java.api.java-security-acl.removed",
+        "java.api.javax-security-auth-policy.removed",
+        "java.api.jax-ws.removed",
+        "java.api.jaxb.removed",
+        "java.api.jpeg-codec.removed",
+        "java.api.nashorn.removed",
+        "java.api.pack200.removed",
+        "java.api.plugin-dom.removed",
+        "java.api.sun-misc-base64.removed"
+      ],
       "scope": "source"
     },
     {
       "purl": "pkg:generic/java",
       "version": "17.0.0",
-      "rules": ["java.api.nashorn.removed"],
+      "rules": [
+        "java.api.common-annotations.removed",
+        "java.api.corba.removed",
+        "java.api.jaf.removed",
+        "java.api.java-security-acl.removed",
+        "java.api.javax-security-auth-policy.removed",
+        "java.api.jax-ws.removed",
+        "java.api.jaxb.removed",
+        "java.api.jpeg-codec.removed",
+        "java.api.nashorn.removed",
+        "java.api.pack200.removed",
+        "java.api.plugin-dom.removed",
+        "java.api.rmi-activation.removed",
+        "java.api.sun-misc-base64.removed"
+      ],
       "scope": "source"
     },
     {
@@ -1815,16 +1854,42 @@
     {
       "purl": "pkg:generic/java",
       "version": "20.0.2",
-      "rules": ["java.api.nashorn.removed"],
+      "rules": [
+        "java.api.common-annotations.removed",
+        "java.api.corba.removed",
+        "java.api.jaf.removed",
+        "java.api.java-security-acl.removed",
+        "java.api.javax-security-auth-policy.removed",
+        "java.api.jax-ws.removed",
+        "java.api.jaxb.removed",
+        "java.api.jpeg-codec.removed",
+        "java.api.nashorn.removed",
+        "java.api.pack200.removed",
+        "java.api.plugin-dom.removed",
+        "java.api.rmi-activation.removed",
+        "java.api.sun-misc-base64.removed"
+      ],
       "scope": "source"
     },
     {
       "purl": "pkg:generic/java",
       "version": "21.0.0",
       "rules": [
+        "java.api.common-annotations.removed",
+        "java.api.corba.removed",
+        "java.api.jaf.removed",
         "java.api.java-lang-compiler.removed",
+        "java.api.java-security-acl.removed",
+        "java.api.javax-security-auth-policy.removed",
+        "java.api.jax-ws.removed",
+        "java.api.jaxb.removed",
+        "java.api.jpeg-codec.removed",
         "java.api.nashorn.removed",
-        "java.api.rmiiiopserverimpl.removed"
+        "java.api.pack200.removed",
+        "java.api.plugin-dom.removed",
+        "java.api.rmi-activation.removed",
+        "java.api.rmiiiopserverimpl.removed",
+        "java.api.sun-misc-base64.removed"
       ],
       "scope": "source"
     },
@@ -1832,9 +1897,21 @@
       "purl": "pkg:generic/java",
       "version": "22.0.2",
       "rules": [
+        "java.api.common-annotations.removed",
+        "java.api.corba.removed",
+        "java.api.jaf.removed",
         "java.api.java-lang-compiler.removed",
+        "java.api.java-security-acl.removed",
+        "java.api.javax-security-auth-policy.removed",
+        "java.api.jax-ws.removed",
+        "java.api.jaxb.removed",
+        "java.api.jpeg-codec.removed",
         "java.api.nashorn.removed",
-        "java.api.rmiiiopserverimpl.removed"
+        "java.api.pack200.removed",
+        "java.api.plugin-dom.removed",
+        "java.api.rmi-activation.removed",
+        "java.api.rmiiiopserverimpl.removed",
+        "java.api.sun-misc-base64.removed"
       ],
       "scope": "source"
     },
@@ -1842,10 +1919,22 @@
       "purl": "pkg:generic/java",
       "version": "23.0.0",
       "rules": [
+        "java.api.common-annotations.removed",
+        "java.api.corba.removed",
+        "java.api.jaf.removed",
         "java.api.java-lang-compiler.removed",
+        "java.api.java-security-acl.removed",
+        "java.api.javax-security-auth-policy.removed",
+        "java.api.jax-ws.removed",
+        "java.api.jaxb.removed",
+        "java.api.jpeg-codec.removed",
         "java.api.mlet.removed",
         "java.api.nashorn.removed",
-        "java.api.rmiiiopserverimpl.removed"
+        "java.api.pack200.removed",
+        "java.api.plugin-dom.removed",
+        "java.api.rmi-activation.removed",
+        "java.api.rmiiiopserverimpl.removed",
+        "java.api.sun-misc-base64.removed"
       ],
       "scope": "source"
     },
@@ -1853,10 +1942,22 @@
       "purl": "pkg:generic/java",
       "version": "25.0.2",
       "rules": [
+        "java.api.common-annotations.removed",
+        "java.api.corba.removed",
+        "java.api.jaf.removed",
         "java.api.java-lang-compiler.removed",
+        "java.api.java-security-acl.removed",
+        "java.api.javax-security-auth-policy.removed",
+        "java.api.jax-ws.removed",
+        "java.api.jaxb.removed",
+        "java.api.jpeg-codec.removed",
         "java.api.mlet.removed",
         "java.api.nashorn.removed",
-        "java.api.rmiiiopserverimpl.removed"
+        "java.api.pack200.removed",
+        "java.api.plugin-dom.removed",
+        "java.api.rmi-activation.removed",
+        "java.api.rmiiiopserverimpl.removed",
+        "java.api.sun-misc-base64.removed"
       ],
       "scope": "source"
     },
@@ -1865,12 +1966,111 @@
       "version": "26.0.0",
       "rules": [
         "java.api.applet.removed",
+        "java.api.common-annotations.removed",
+        "java.api.corba.removed",
+        "java.api.jaf.removed",
         "java.api.java-lang-compiler.removed",
+        "java.api.java-security-acl.removed",
+        "java.api.javax-security-auth-policy.removed",
+        "java.api.jax-ws.removed",
+        "java.api.jaxb.removed",
+        "java.api.jpeg-codec.removed",
         "java.api.mlet.removed",
         "java.api.nashorn.removed",
-        "java.api.rmiiiopserverimpl.removed"
+        "java.api.pack200.removed",
+        "java.api.plugin-dom.removed",
+        "java.api.rmi-activation.removed",
+        "java.api.rmiiiopserverimpl.removed",
+        "java.api.sun-misc-base64.removed"
       ],
       "scope": "source"
+    },
+    {
+      "purl": "pkg:generic/java",
+      "version": "8.0.0",
+      "scope": "source",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/java",
+      "version": "9.0.0",
+      "scope": "source",
+      "rules": ["java.api.jpeg-codec.removed", "java.api.sun-misc-base64.removed"]
+    },
+    {
+      "purl": "pkg:generic/java",
+      "version": "10.0.0",
+      "scope": "source",
+      "rules": ["java.api.jpeg-codec.removed", "java.api.plugin-dom.removed", "java.api.sun-misc-base64.removed"]
+    },
+    {
+      "purl": "pkg:generic/java",
+      "version": "11.0.0",
+      "scope": "source",
+      "rules": [
+        "java.api.common-annotations.removed",
+        "java.api.corba.removed",
+        "java.api.jaf.removed",
+        "java.api.javax-security-auth-policy.removed",
+        "java.api.jax-ws.removed",
+        "java.api.jaxb.removed",
+        "java.api.jpeg-codec.removed",
+        "java.api.plugin-dom.removed",
+        "java.api.sun-misc-base64.removed"
+      ]
+    },
+    {
+      "purl": "pkg:generic/java",
+      "version": "13.0.2",
+      "scope": "source",
+      "rules": [
+        "java.api.common-annotations.removed",
+        "java.api.corba.removed",
+        "java.api.jaf.removed",
+        "java.api.javax-security-auth-policy.removed",
+        "java.api.jax-ws.removed",
+        "java.api.jaxb.removed",
+        "java.api.jpeg-codec.removed",
+        "java.api.plugin-dom.removed",
+        "java.api.sun-misc-base64.removed"
+      ]
+    },
+    {
+      "purl": "pkg:generic/java",
+      "version": "14.0.0",
+      "scope": "source",
+      "rules": [
+        "java.api.common-annotations.removed",
+        "java.api.corba.removed",
+        "java.api.jaf.removed",
+        "java.api.java-security-acl.removed",
+        "java.api.javax-security-auth-policy.removed",
+        "java.api.jax-ws.removed",
+        "java.api.jaxb.removed",
+        "java.api.jpeg-codec.removed",
+        "java.api.pack200.removed",
+        "java.api.plugin-dom.removed",
+        "java.api.sun-misc-base64.removed"
+      ]
+    },
+    {
+      "purl": "pkg:generic/java",
+      "version": "16.0.2",
+      "scope": "source",
+      "rules": [
+        "java.api.common-annotations.removed",
+        "java.api.corba.removed",
+        "java.api.jaf.removed",
+        "java.api.java-security-acl.removed",
+        "java.api.javax-security-auth-policy.removed",
+        "java.api.jax-ws.removed",
+        "java.api.jaxb.removed",
+        "java.api.jpeg-codec.removed",
+        "java.api.nashorn.removed",
+        "java.api.pack200.removed",
+        "java.api.plugin-dom.removed",
+        "java.api.sun-misc-base64.removed"
+      ]
     },
     {
       "purl": "pkg:maven/hibernate/hibernate",

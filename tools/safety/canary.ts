@@ -105,7 +105,10 @@ export function compareCanary(
               !!rule.provenance.importer &&
               (vendorFeeds.has(rule.provenance.importer) || rule.provenance.importer === "dev-tools")) ||
             // The same for a hand-written rule, only when the vendor's page confirmed the passed date.
-            ((rule.event === "end-of-life" || rule.event === "end-of-support") &&
+            // A source rule names one more removed API, so it adds a match to every later case of its component.
+            ((rule.event === "end-of-life" ||
+              rule.event === "end-of-support" ||
+              (rule.event === "removed" && rule.usageScope === "source")) &&
               !!rule.deadline &&
               rule.deadline <= date &&
               rule.provenance.method === "manual" &&

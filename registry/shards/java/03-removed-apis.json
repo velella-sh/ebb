@@ -923,6 +923,1769 @@
         ]
       },
       "confidence": "confirmed"
+    },
+    {
+      "id": "java.api.sun-misc-base64.removed",
+      "usageScope": "source",
+      "ecosystem": "java",
+      "purl": "pkg:generic/java",
+      "vers": "vers:semver/>=9.0.0",
+      "event": "removed",
+      "title": "sun.misc.BASE64Encoder and BASE64Decoder removed in JDK 9",
+      "summary": "JDK 9 removed sun.misc.BASE64Encoder and BASE64Decoder.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "JDK 26 Migration Guide: Removed APIs",
+          "url": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20261225175854id_/https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "JDK 9",
+          "url": "https://openjdk.org/projects/jdk9/",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20261203224557id_/https://openjdk.org/projects/jdk9/",
+          "archivedAt": "2026-12-03"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-26",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@65",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "sun.misc.BASE64Encoder"
+        },
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "sun.misc.BASE64Decoder"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "sun.misc.BASE64Encoder"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "sun.misc.BASE64Decoder"
+        }
+      ],
+      "deadline": "2017-09-21",
+      "replacement": "java.util.Base64",
+      "replacements": [
+        {
+          "purl": "pkg:generic/java",
+          "name": "java.util.Base64",
+          "kind": "alternative",
+          "vers": "vers:semver/>=9.0.0"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.api.jpeg-codec.removed",
+      "usageScope": "source",
+      "ecosystem": "java",
+      "purl": "pkg:generic/java",
+      "vers": "vers:semver/>=9.0.0",
+      "event": "removed",
+      "title": "the com.sun.image.codec.jpeg package removed in JDK 9",
+      "summary": "JDK 9 removed the com.sun.image.codec.jpeg package.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "JDK 26 Migration Guide: Removed APIs",
+          "url": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20261225175854id_/https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "JDK 9",
+          "url": "https://openjdk.org/projects/jdk9/",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20261203224557id_/https://openjdk.org/projects/jdk9/",
+          "archivedAt": "2026-12-03"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-26",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@65",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "com.sun.image.codec.jpeg"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "com.sun.image.codec.jpeg"
+        }
+      ],
+      "deadline": "2017-09-21",
+      "replacement": "The Java Image I/O API (javax.imageio)",
+      "replacements": [
+        {
+          "purl": "pkg:generic/java",
+          "name": "javax.imageio",
+          "kind": "alternative",
+          "vers": "vers:semver/>=9.0.0"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.api.plugin-dom.removed",
+      "usageScope": "source",
+      "ecosystem": "java",
+      "purl": "pkg:generic/java",
+      "vers": "vers:semver/>=10.0.0",
+      "event": "removed",
+      "title": "com.sun.java.browser.plugin2.DOM and sun.plugin.dom.DOMObject removed in JDK 10",
+      "summary": "JDK 10 removed com.sun.java.browser.plugin2.DOM and sun.plugin.dom.DOMObject.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "JDK 26 Migration Guide: Removed APIs",
+          "url": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20261225175854id_/https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "JDK 10",
+          "url": "https://openjdk.org/projects/jdk/10/",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20260307022827id_/https://openjdk.org/projects/jdk/10/",
+          "archivedAt": "2026-03-07"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-26",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@65",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "com.sun.java.browser.plugin2.DOM"
+        },
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "sun.plugin.dom.DOMObject"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "com.sun.java.browser.plugin2.DOM"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "sun.plugin.dom.DOMObject"
+        }
+      ],
+      "deadline": "2018-03-20",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.api.javax-security-auth-policy.removed",
+      "usageScope": "source",
+      "ecosystem": "java",
+      "purl": "pkg:generic/java",
+      "vers": "vers:semver/>=11.0.0",
+      "event": "removed",
+      "title": "javax.security.auth.Policy removed in JDK 11",
+      "summary": "JDK 11 removed javax.security.auth.Policy.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "JDK 26 Migration Guide: Removed APIs",
+          "url": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20261225175854id_/https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "JDK 11",
+          "url": "https://openjdk.org/projects/jdk/11/",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20260712103604id_/https://openjdk.org/projects/jdk/11/",
+          "archivedAt": "2026-07-12"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-26",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@65",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "javax.security.auth.Policy"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "javax.security.auth.Policy"
+        }
+      ],
+      "deadline": "2018-09-25",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.api.jaxb.removed",
+      "usageScope": "source",
+      "ecosystem": "java",
+      "purl": "pkg:generic/java",
+      "vers": "vers:semver/>=11.0.0",
+      "event": "removed",
+      "title": "the JAXB package javax.xml.bind removed in JDK 11",
+      "summary": "JDK 11 removed the JAXB package javax.xml.bind.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "JEP 320: Remove the Java EE and CORBA Modules",
+          "url": "https://openjdk.org/jeps/320",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20260217061752id_/https://openjdk.org/jeps/320",
+          "archivedAt": "2026-02-17"
+        },
+        {
+          "title": "JDK 11",
+          "url": "https://openjdk.org/projects/jdk/11/",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20260712103604id_/https://openjdk.org/projects/jdk/11/",
+          "archivedAt": "2026-07-12"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-26",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@65",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "javax.xml.bind"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "javax.xml.bind"
+        }
+      ],
+      "deadline": "2018-09-25",
+      "replacement": "javax.xml.bind:jaxb-api and com.sun.xml.bind:jaxb-ri from Maven Central",
+      "replacements": [
+        {
+          "purl": "pkg:maven/javax.xml.bind/jaxb-api",
+          "name": "javax.xml.bind:jaxb-api",
+          "kind": "alternative"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.api.jax-ws.removed",
+      "usageScope": "source",
+      "ecosystem": "java",
+      "purl": "pkg:generic/java",
+      "vers": "vers:semver/>=11.0.0",
+      "event": "removed",
+      "title": "the JAX-WS and SAAJ packages javax.xml.ws and javax.xml.soap removed in JDK 11",
+      "summary": "JDK 11 removed the JAX-WS and SAAJ packages javax.xml.ws and javax.xml.soap.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "JEP 320: Remove the Java EE and CORBA Modules",
+          "url": "https://openjdk.org/jeps/320",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20260217061752id_/https://openjdk.org/jeps/320",
+          "archivedAt": "2026-02-17"
+        },
+        {
+          "title": "JDK 11",
+          "url": "https://openjdk.org/projects/jdk/11/",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20260712103604id_/https://openjdk.org/projects/jdk/11/",
+          "archivedAt": "2026-07-12"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-26",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@65",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "javax.xml.ws"
+        },
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "javax.xml.soap"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "javax.xml.ws"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "javax.xml.soap"
+        }
+      ],
+      "deadline": "2018-09-25",
+      "replacement": "com.sun.xml.ws:jaxws-ri, or the javax.xml.ws:jaxws-api and javax.xml.soap:javax.xml.soap-api artifacts from Maven Central",
+      "replacements": [
+        {
+          "purl": "pkg:maven/javax.xml.ws/jaxws-api",
+          "name": "javax.xml.ws:jaxws-api",
+          "kind": "alternative"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.api.jaf.removed",
+      "usageScope": "source",
+      "ecosystem": "java",
+      "purl": "pkg:generic/java",
+      "vers": "vers:semver/>=11.0.0",
+      "event": "removed",
+      "title": "the JavaBeans Activation Framework package javax.activation removed in JDK 11",
+      "summary": "JDK 11 removed the JavaBeans Activation Framework package javax.activation.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "JEP 320: Remove the Java EE and CORBA Modules",
+          "url": "https://openjdk.org/jeps/320",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20260217061752id_/https://openjdk.org/jeps/320",
+          "archivedAt": "2026-02-17"
+        },
+        {
+          "title": "JDK 11",
+          "url": "https://openjdk.org/projects/jdk/11/",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20260712103604id_/https://openjdk.org/projects/jdk/11/",
+          "archivedAt": "2026-07-12"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-26",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@65",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "javax.activation"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "javax.activation"
+        }
+      ],
+      "deadline": "2018-09-25",
+      "replacement": "javax.activation:javax.activation-api from Maven Central",
+      "replacements": [
+        {
+          "purl": "pkg:maven/javax.activation/javax.activation-api",
+          "name": "javax.activation:javax.activation-api",
+          "kind": "alternative"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.api.common-annotations.removed",
+      "usageScope": "source",
+      "ecosystem": "java",
+      "purl": "pkg:generic/java",
+      "vers": "vers:semver/>=11.0.0",
+      "event": "removed",
+      "title": "javax.annotation.Generated removed in JDK 11",
+      "summary": "JDK 11 removed javax.annotation.Generated.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "JEP 320: Remove the Java EE and CORBA Modules",
+          "url": "https://openjdk.org/jeps/320",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20260217061752id_/https://openjdk.org/jeps/320",
+          "archivedAt": "2026-02-17"
+        },
+        {
+          "title": "JDK 11",
+          "url": "https://openjdk.org/projects/jdk/11/",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20260712103604id_/https://openjdk.org/projects/jdk/11/",
+          "archivedAt": "2026-07-12"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-26",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@65",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "javax.annotation.Generated"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "javax.annotation.Generated"
+        }
+      ],
+      "deadline": "2018-09-25",
+      "replacement": "javax.annotation.processing.Generated, or javax.annotation:javax.annotation-api from Maven Central",
+      "replacements": [
+        {
+          "purl": "pkg:generic/java",
+          "name": "javax.annotation.processing.Generated",
+          "kind": "alternative",
+          "vers": "vers:semver/>=11.0.0"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.api.corba.removed",
+      "usageScope": "source",
+      "ecosystem": "java",
+      "purl": "pkg:generic/java",
+      "vers": "vers:semver/>=11.0.0",
+      "event": "removed",
+      "title": "the CORBA packages javax.rmi.CORBA and javax.activity removed in JDK 11",
+      "summary": "JDK 11 removed the CORBA packages javax.rmi.CORBA and javax.activity.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "JEP 320: Remove the Java EE and CORBA Modules",
+          "url": "https://openjdk.org/jeps/320",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20260217061752id_/https://openjdk.org/jeps/320",
+          "archivedAt": "2026-02-17"
+        },
+        {
+          "title": "JDK 11",
+          "url": "https://openjdk.org/projects/jdk/11/",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20260712103604id_/https://openjdk.org/projects/jdk/11/",
+          "archivedAt": "2026-07-12"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-26",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@65",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "javax.rmi.CORBA"
+        },
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "javax.activity"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "javax.rmi.CORBA"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "javax.activity"
+        }
+      ],
+      "deadline": "2018-09-25",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://openjdk.org/jeps/320"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.api.java-security-acl.removed",
+      "usageScope": "source",
+      "ecosystem": "java",
+      "purl": "pkg:generic/java",
+      "vers": "vers:semver/>=14.0.0",
+      "event": "removed",
+      "title": "the java.security.acl package removed in JDK 14",
+      "summary": "JDK 14 removed the java.security.acl package.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "JDK 26 Migration Guide: Removed APIs",
+          "url": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20261225175854id_/https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "JDK 14",
+          "url": "https://openjdk.org/projects/jdk/14/",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20260216190235id_/https://openjdk.org/projects/jdk/14/",
+          "archivedAt": "2026-02-16"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-26",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@65",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "java.security.acl.Acl"
+        },
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "java.security.acl.AclEntry"
+        },
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "java.security.acl.Group"
+        },
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "java.security.acl.Owner"
+        },
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "java.security.acl.Permission"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "java.security.acl.Acl"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "java.security.acl.AclEntry"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "java.security.acl.Group"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "java.security.acl.Owner"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "java.security.acl.Permission"
+        }
+      ],
+      "deadline": "2020-03-17",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.api.pack200.removed",
+      "usageScope": "source",
+      "ecosystem": "java",
+      "purl": "pkg:generic/java",
+      "vers": "vers:semver/>=14.0.0",
+      "event": "removed",
+      "title": "java.util.jar.Pack200 removed in JDK 14",
+      "summary": "JDK 14 removed java.util.jar.Pack200.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "JDK 26 Migration Guide: Removed APIs",
+          "url": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20261225175854id_/https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "JDK 14",
+          "url": "https://openjdk.org/projects/jdk/14/",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20260216190235id_/https://openjdk.org/projects/jdk/14/",
+          "archivedAt": "2026-02-16"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-26",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@65",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "java.util.jar.Pack200"
+        },
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "java.util.jar.Pack200.Packer"
+        },
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "java.util.jar.Pack200.Unpacker"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "java.util.jar.Pack200"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "java.util.jar.Pack200.Packer"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "java.util.jar.Pack200.Unpacker"
+        }
+      ],
+      "deadline": "2020-03-17",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.api.rmi-activation.removed",
+      "usageScope": "source",
+      "ecosystem": "java",
+      "purl": "pkg:generic/java",
+      "vers": "vers:semver/>=17.0.0",
+      "event": "removed",
+      "title": "the java.rmi.activation package removed in JDK 17",
+      "summary": "JDK 17 removed the java.rmi.activation package.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "JDK 26 Migration Guide: Removed APIs",
+          "url": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20261225175854id_/https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+          "archivedAt": "2026-12-25"
+        },
+        {
+          "title": "JDK 17",
+          "url": "https://openjdk.org/projects/jdk/17/",
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20261018050050id_/https://openjdk.org/projects/jdk/17/",
+          "archivedAt": "2026-10-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-26",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@65",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates@65"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-26",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "usage": [
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "java.rmi.activation.Activatable"
+        },
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "java.rmi.activation.ActivationDesc"
+        },
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "java.rmi.activation.ActivationGroup"
+        },
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "java.rmi.activation.ActivationGroup_Stub"
+        },
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "java.rmi.activation.ActivationGroupDesc"
+        },
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "java.rmi.activation.ActivationGroupID"
+        },
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "java.rmi.activation.ActivationID"
+        },
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "java.rmi.activation.ActivationInstantiator"
+        },
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "java.rmi.activation.ActivationMonitor"
+        },
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "java.rmi.activation.ActivationSystem"
+        },
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "java.rmi.activation.Activator"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "java.rmi.activation.Activatable"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "java.rmi.activation.ActivationDesc"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "java.rmi.activation.ActivationGroup"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "java.rmi.activation.ActivationGroup_Stub"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "java.rmi.activation.ActivationGroupDesc"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "java.rmi.activation.ActivationGroupID"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "java.rmi.activation.ActivationID"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "java.rmi.activation.ActivationInstantiator"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "java.rmi.activation.ActivationMonitor"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "java.rmi.activation.ActivationSystem"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "java.rmi.activation.Activator"
+        }
+      ],
+      "deadline": "2021-09-14",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html"
+      },
+      "confidence": "confirmed"
     }
   ]
 }

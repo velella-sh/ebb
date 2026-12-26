@@ -99,7 +99,8 @@ export function refusal(
     if (source.url.endsWith("/deprecations.md") && !text.includes(`v${version}`)) return `not removed in ${version}`;
     if (source.url.endsWith(".rst") && !source.url.endsWith(`/${version}.rst`)) return `not the ${version} notes`;
     if (release.id.startsWith("java.")) {
-      if (!dateUrl.endsWith(`/jdk/${major}/`)) return `not the JDK ${major} schedule`;
+      // OpenJDK serves releases before 10 at /projects/jdk9/.
+      if (!new RegExp(`/jdk/?${major}/$`, "u").test(dateUrl)) return `not the JDK ${major} schedule`;
       const named = source.url.includes("/jeps/")
         ? prose(body).includes(`Release ${major} `)
         : release.section!.endsWith(` ${major}`);

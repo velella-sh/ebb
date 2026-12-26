@@ -3,19 +3,19 @@
   "measuredAt": "2026-12-19",
   "commit": null,
   "at": "2026-12-19",
-  "target": 915,
-  "baseline": 982,
+  "target": 927,
+  "baseline": 994,
   "baselineCounts": {
     "existing-importer": 116,
     "machine-feed": 16,
     "vendor-locator": 418,
-    "no-automatable-source": 432
+    "no-automatable-source": 444
   },
   "counts": {
     "existing-importer": 57,
     "machine-feed": 10,
     "vendor-locator": 416,
-    "no-automatable-source": 431
+    "no-automatable-source": 443
   },
   "adopted": [
     {
@@ -7027,6 +7027,90 @@
       "id": "java.framework.hibernate.hibernate.hibernate.2.1.support",
       "registry": "registry/java.json",
       "source": "https://raw.githubusercontent.com/hibernate/hibernate.org/c556e7bfa46802a7e4e002e4375b7ef6283dbb8c/_data/projects/orm/releases/2.1/series.yml",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "java.api.sun-misc-base64.removed",
+      "registry": "registry/java.json",
+      "source": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "java.api.jpeg-codec.removed",
+      "registry": "registry/java.json",
+      "source": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "java.api.plugin-dom.removed",
+      "registry": "registry/java.json",
+      "source": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "java.api.javax-security-auth-policy.removed",
+      "registry": "registry/java.json",
+      "source": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "java.api.jaxb.removed",
+      "registry": "registry/java.json",
+      "source": "https://openjdk.org/jeps/320",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "java.api.jax-ws.removed",
+      "registry": "registry/java.json",
+      "source": "https://openjdk.org/jeps/320",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "java.api.jaf.removed",
+      "registry": "registry/java.json",
+      "source": "https://openjdk.org/jeps/320",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "java.api.common-annotations.removed",
+      "registry": "registry/java.json",
+      "source": "https://openjdk.org/jeps/320",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "java.api.corba.removed",
+      "registry": "registry/java.json",
+      "source": "https://openjdk.org/jeps/320",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "java.api.java-security-acl.removed",
+      "registry": "registry/java.json",
+      "source": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "java.api.pack200.removed",
+      "registry": "registry/java.json",
+      "source": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "java.api.rmi-activation.removed",
+      "registry": "registry/java.json",
+      "source": "https://docs.oracle.com/en/java/javase/26/migrate/removed-apis.html",
       "class": "no-automatable-source",
       "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
     }
