@@ -1,5 +1,6 @@
 import { extensionClaim } from "../../importers/browser-extensions.js";
 import { actionClaim } from "./actions.js";
+import { runnerClaim } from "./runner.js";
 import { nodeDeprecationClaim, nodeDeprecationNames } from "./node-deprecation.js";
 import { libraryApiClaim } from "../../importers/library-api-removals.js";
 import { runtimeApiClaim } from "../../importers/runtime-api-removals.js";
@@ -754,6 +755,7 @@ export function vendorClaim(
 ): VendorClaim {
   const typed =
     actionClaim(rule, captures) ??
+    runnerClaim(rule, captures) ??
     extensionClaim(rule, captures) ??
     webApiClaim(rule, captures) ??
     libraryApiClaim(rule, captures) ??

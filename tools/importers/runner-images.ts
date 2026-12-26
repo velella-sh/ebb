@@ -78,19 +78,24 @@ interface ReviewedAnnouncement {
   deadline?: string;
   reason?: string;
   additionalSources?: DraftRule["sources"];
+  // Labels the announcement tells users to move to, without the ones retired since.
+  replacements?: string[];
+  alternatives?: string[];
 }
 
 const reviewedAnnouncements: readonly ReviewedAnnouncement[] = [
   {
     issue: 3287,
+    replacements: ["ubuntu-latest"],
     labels: ["ubuntu-16.04"],
     deadline: "2021-09-20",
     bodySha256: "33074468d9996e1a637ceda8530ff62e437a4b58c2e50ee842ef77e431132f66",
   },
-  { issue: 5238, labels: ["windows-2016"] },
-  { issue: 5583, labels: ["macos-10.15"] },
+  { issue: 5238, replacements: ["windows-latest", "windows-2022"], labels: ["windows-2016"] },
+  { issue: 5583, replacements: ["macos-latest"], labels: ["macos-10.15"] },
   {
     issue: 6002,
+    replacements: ["ubuntu-latest", "ubuntu-22.04"],
     labels: ["ubuntu-18.04"],
     deadline: "2023-04-03",
     bodySha256: "f55a9030cf8dbc0d3724229fbf4a19bc179fa042f794a4be77a088fe1315f60b",
@@ -103,6 +108,7 @@ const reviewedAnnouncements: readonly ReviewedAnnouncement[] = [
   },
   {
     issue: 10097,
+    replacements: ["macos-latest"],
     labels: ["macos-11"],
     deadline: "2024-06-28",
     bodySha256: "a5081462b4d9629fcbc9b368bf375a05685b8209fb541782aa30e4d739c7d7e8",
@@ -121,17 +127,23 @@ const reviewedAnnouncements: readonly ReviewedAnnouncement[] = [
       },
     ],
   },
-  { issue: 10721, labels: ["macos-12"] },
-  { issue: 11101, labels: ["ubuntu-20.04"] },
-  { issue: 12045, labels: ["windows-2019"] },
+  { issue: 10721, replacements: ["macos-latest", "macos-15"], labels: ["macos-12"] },
+  { issue: 11101, replacements: ["ubuntu-latest", "ubuntu-22.04", "ubuntu-24.04"], labels: ["ubuntu-20.04"] },
+  { issue: 12045, replacements: ["windows-2022", "windows-2025"], labels: ["windows-2019"] },
   {
     issue: 13046,
+    replacements: ["macos-latest", "macos-15"],
+    alternatives: ["macos-15-intel"],
     labels: ["macos-13"],
     // GitHub Actions was still issuing deprecation warnings on December 8, 2025 before reporting retirement that day.
     deadline: "2025-12-08",
     bodySha256: "bf0d9c630b17a3b286174a328fcd07659ccf3548c2938f0b6b31620d9a43f0f5",
   },
-  { issue: 13518, labels: ["macos-14", "macos-14-large", "macos-14-xlarge"] },
+  {
+    issue: 13518,
+    replacements: ["macos-latest", "macos-15", "macos-26"],
+    labels: ["macos-14", "macos-14-large", "macos-14-xlarge"],
+  },
   { issue: 14254, labels: ["ubuntu-22.04", "ubuntu-22.04-arm"] },
   { issue: 15456, labels: ["macos-15", "macos-15-intel", "macos-15-large", "macos-15-xlarge"] },
 ];
@@ -257,6 +269,15 @@ export function createRunnerImagesImporter(reviewed = reviewedAnnouncements): Im
           continue;
         }
         const retired = deadline <= today;
+        const entry = reviewed.find((item) => item.issue === issue);
+        const replacements = [
+          ...(entry?.replacements ?? []).map((name) => ({ purl: runnerPurl(name), name, kind: "successor" as const })),
+          ...(entry?.alternatives ?? []).map((name) => ({
+            purl: runnerPurl(name),
+            name,
+            kind: "alternative" as const,
+          })),
+        ];
         rules.push({
           id: `github-actions.runner.${label.replaceAll(".", "-")}`,
           ecosystem: "github-actions",
@@ -269,12 +290,13 @@ export function createRunnerImagesImporter(reviewed = reviewedAnnouncements): Im
           deadline,
           confidence: "likely",
           confidenceNote: "The retirement date comes from one GitHub announcement for this exact runner label.",
+          ...(replacements.length ? { replacements } : {}),
           sources: [
             {
               title: responses.get(issue)!.title.slice(0, 200),
               url: `https://github.com/${REPO}/issues/${issue}`,
             },
-            ...(reviewed.find((entry) => entry.issue === issue)?.additionalSources ?? []),
+            ...(entry?.additionalSources ?? []),
           ],
           "x-github-runners": { labels: [label] },
         });
