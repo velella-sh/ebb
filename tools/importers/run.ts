@@ -549,7 +549,8 @@ export async function main(argv: string[]): Promise<number> {
       : cursorPath
         ? 100
         : versionHistoryPath
-          ? 100
+          ? // NuGet documents no limit for registrations. 40 a second; a 429 still pauses the host.
+            25
           : rustsecDb
             ? 1050
             : undefined;

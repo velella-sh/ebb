@@ -1,4 +1,6 @@
 import { PAGE_URL as APPLE_PAGE_URL, parseNotices } from "../../importers/apple-submission-rules.js";
+import { RUNNER_IMAGES_README_URL } from "../../importers/runner-images.js";
+import { runnerRelease } from "./runner.js";
 import { formatPurl, parsePurl, purlIdentity } from "../../../src/purl.js";
 import type { RegistryV2Rule } from "../../../src/registry.js";
 import { parseVers, validateVersVersions, versionScheme, versContains } from "../../../src/vers.js";
@@ -83,6 +85,7 @@ function endpoints(component: Component): string[] {
     case "maven":
       return component.namespace ? [metadataUrl(component.namespace, component.name)] : [];
     default: {
+      if (component.namespace === "github-runner") return [RUNNER_IMAGES_README_URL];
       const repository = helmRepository(component);
       const index = repository && helmIndexUrl(repository);
       return index ? [index] : [];
@@ -185,6 +188,7 @@ function appleSdkRelease(component: Component, captures: ReadonlyMap<string, Cap
 function release(component: Component, captures: ReadonlyMap<string, Capture>, range?: string): Release | undefined {
   const apple = appleSdkRelease(component, captures);
   if (apple) return apple;
+  if (component.namespace === "github-runner") return runnerRelease(component, captures);
   const [url, alternate] = endpoints(component);
   if (!url) return;
   const capture =

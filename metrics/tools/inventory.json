@@ -4952,6 +4952,17 @@
       "oneOff": false
     },
     {
+      "path": "tools/rule-checks/machine/runner.ts",
+      "callers": [
+        "tests/rule-checks/runner.test.ts",
+        "tools/rule-checks/machine/successor.ts",
+        "tools/rule-checks/machine/vendor.ts"
+      ],
+      "folder": "tools/rule-checks/machine",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/rule-checks/machine/successor.ts",
       "callers": [
         "tests/rule-checks/machine-gates.test.ts",
