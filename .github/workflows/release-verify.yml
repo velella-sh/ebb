@@ -52,9 +52,15 @@ jobs:
           echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: refs/tags/${{ steps.tag.outputs.tag }}
           fetch-depth: 0
           persist-credentials: false
+      # This job runs in the default branch's cache scope, so only run tags that main already contains.
+      - name: Check out the release tag
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          git merge-base --is-ancestor "refs/tags/$TAG" origin/main
+          git checkout --detach "refs/tags/$TAG"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
@@ -246,9 +252,9 @@ jobs:
       - name: Confirm the roadmap is complete and close the release check and milestone
         env:
           GH_TOKEN: ${{ github.token }}
+          version: ${{ needs.verify.outputs.version }}
         run: |
           repo="repos/$GITHUB_REPOSITORY"
-          version="${{ needs.verify.outputs.version }}"
           case "$version" in
             0.2.6) milestone=13; issue=2370 ;;
             0.2.7) milestone=15; issue=2446 ;;

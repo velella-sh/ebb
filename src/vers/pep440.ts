@@ -138,7 +138,8 @@ export const pep440Scheme: VersionScheme = {
 };
 
 const RELEASE = "v?(?:[0-9]+!)?[0-9]+(?:\\.[0-9]+)*";
-const SPECIFIER = /^\s*(===|~=|==|!=|<=|>=|<|>)\s*(\S.*?)\s*$/s;
+// Applied to trimmed text: a lazy operand followed by `\s*$` backtracks quadratically.
+const SPECIFIER = /^(===|~=|==|!=|<=|>=|<|>)\s*(\S.*)$/s;
 const WILDCARD = new RegExp(`^${RELEASE}\\.\\*$`, "i");
 
 type Operator = "===" | "~=" | "==" | "!=" | "<=" | ">=" | "<" | ">";
@@ -152,7 +153,7 @@ interface Specifier {
 
 function parseSpecifier(text: string): Specifier {
   const invalid = () => new VersError(`Invalid PEP 440 specifier "${text.trim()}".`);
-  const match = SPECIFIER.exec(text);
+  const match = SPECIFIER.exec(text.trim());
   if (!match) throw invalid();
   const operator = match[1] as Operator;
   const operand = match[2]!;

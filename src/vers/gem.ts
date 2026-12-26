@@ -3,14 +3,15 @@ import { VersError } from "./errors.js";
 
 // A port of Gem::Version#<=> (RubyGems 3).
 
-const VALID = /^\s*([0-9]+(?:\.[0-9a-zA-Z]+)*(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?)?\s*$/;
+const VALID = /^[0-9]+(?:\.[0-9a-zA-Z]+)*(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
 
 type Segment = bigint | string;
 
 function segments(value: string): Segment[] {
-  const match = VALID.exec(value);
-  if (!match || !match[1]) throw new VersError(`Invalid RubyGems version "${value}".`);
-  const dotted = match[1].replace(/-/g, ".pre.");
+  // Trimmed here: `\s*` around the pattern backtracks quadratically.
+  const version = value.trim();
+  if (!VALID.test(version)) throw new VersError(`Invalid RubyGems version "${value}".`);
+  const dotted = version.replace(/-/g, ".pre.");
   return (dotted.match(/[0-9]+|[a-z]+/gi) ?? []).map((part) => (/^\d+$/.test(part) ? BigInt(part) : part));
 }
 

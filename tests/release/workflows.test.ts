@@ -39,6 +39,13 @@ test("a failed verification deprecates the version and never unpublishes", async
   assert.equal(jobs.record.needs.includes("verify"), true);
 });
 
+test("verification only runs a release tag that main contains", async () => {
+  const { jobs } = await load("release-verify");
+  const [, checkout, tag] = jobs.verify.steps;
+  assert.equal(checkout.with.ref, undefined);
+  assert.match(tag.run, /merge-base --is-ancestor "refs\/tags\/\$TAG" origin\/main\ngit checkout/);
+});
+
 test("conformance recovery requires a successful tagged release and an absent archive", async () => {
   const { jobs, on } = await load("conformance-asset");
   assert.equal(on.workflow_dispatch.inputs.release_run.required, true);
