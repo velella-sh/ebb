@@ -53,6 +53,10 @@ test("replays live retirement announcements for an absent historical label, one 
   assert.equal(ubuntu18?.deadline, "2023-04-03");
   assert.ok(ubuntu18.sources.some(({ url }) => url.endsWith("#issuecomment-1494311734")));
   assert.equal(byId.get("pkg:generic/github-runner/macos-14")?.deadline, "2026-11-02");
+  assert.deepEqual(
+    byId.get("pkg:generic/github-runner/macos-13")?.replacements?.map(({ name, kind }) => `${kind} ${name}`),
+    ["successor macos-latest", "successor macos-15", "alternative macos-15-intel"],
+  );
   assert.equal(byId.get("pkg:generic/github-runner/macos-15")?.event, "scheduled-end-of-life");
   assert.equal(byId.get("pkg:generic/github-runner/macos-15")?.deadline, "2027-11-29");
 });

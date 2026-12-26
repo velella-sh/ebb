@@ -8876,73 +8876,53 @@
         {
           "title": "The macOS 10.15 Actions runner image will begin deprecation on 5/31/22 and will be fully unsupported by 12/1/22 for GitHub and ADO",
           "url": "https://github.com/actions/runner-images/issues/5583",
-          "accessedAt": "2026-12-06",
+          "accessedAt": "2026-12-26",
           "archiveUrl": "https://web.archive.org/web/20261203023350/https://github.com/actions/runner-images/issues/5583",
           "archivedAt": "2026-12-03"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@63",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "runner-images",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "check-sources@0.2.1"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "runner-images@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates-authority@15" }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
       "x-github-runners": {
         "labels": [
           "macos-10.15"
         ]
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://github.com/actions/runner-images/issues/5583"
-      },
       "singleSource": {
         "reason": "sole-publisher",
         "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/github-runner/macos-latest",
+          "name": "macos-latest",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "github-actions.runner.macos-11",
@@ -8958,84 +8938,70 @@
         {
           "title": "Missing deprecation date for macos-11",
           "url": "https://github.com/actions/runner-images/issues/10097",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20261226200753/https://github.com/actions/runner-images/issues/10097",
+          "archivedAt": "2026-12-26"
         },
         {
           "title": "GitHub Changelog: macOS 11 removal on June 28, 2024",
           "url": "https://github.blog/changelog/2024-05-20-actions-upcoming-changes-to-github-hosted-macos-runners/#macos-11-deprecation-and-removal",
-          "accessedAt": "2026-12-06",
+          "accessedAt": "2026-12-26",
           "archiveUrl": "https://web.archive.org/web/20260417161000/https://github.blog/changelog/2024-05-20-actions-upcoming-changes-to-github-hosted-macos-runners/",
           "archivedAt": "2026-04-17"
         },
         {
           "title": "Runner Images maintainer confirms macOS 11 deprecation completed",
           "url": "https://github.com/actions/runner-images/issues/10097#issuecomment-2210754157",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20261226200753/https://github.com/actions/runner-images/issues/10097",
+          "archivedAt": "2026-12-26"
         },
         {
           "title": "python-casacore reports the macos-11 runner stopped on June 28, 2024",
           "url": "https://github.com/casacore/python-casacore/pull/271",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20261226200814/https://github.com/casacore/python-casacore/pull/271",
+          "archivedAt": "2026-12-26"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@63",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "runner-images",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "check-sources@0.2.1"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "runner-images@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates-authority@15" }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
       "x-github-runners": {
         "labels": [
           "macos-11"
         ]
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://github.com/actions/runner-images/issues/10097"
-      }
+      "replacements": [
+        {
+          "purl": "pkg:generic/github-runner/macos-latest",
+          "name": "macos-latest",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "github-actions.runner.macos-12",
@@ -9051,73 +9017,58 @@
         {
           "title": "[macOS] The `macOS 12` Actions runner image will begin deprecation on 10/7/24 and will be fully unsupported by 12/3/24 for GitHub and by 01/13/25 for ADO",
           "url": "https://github.com/actions/runner-images/issues/10721",
-          "accessedAt": "2026-12-06",
+          "accessedAt": "2026-12-26",
           "archiveUrl": "https://web.archive.org/web/20261122024846/https://github.com/actions/runner-images/issues/10721",
           "archivedAt": "2026-11-22"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@63",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "runner-images",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "check-sources@0.2.1"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "runner-images@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates-authority@15" }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
       "x-github-runners": {
         "labels": [
           "macos-12"
         ]
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://github.com/actions/runner-images/issues/10721"
-      },
       "singleSource": {
         "reason": "sole-publisher",
         "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/github-runner/macos-latest",
+          "name": "macos-latest",
+          "kind": "successor"
+        },
+        {
+          "purl": "pkg:generic/github-runner/macos-15",
+          "name": "macos-15",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "github-actions.runner.macos-13",
@@ -9133,73 +9084,63 @@
         {
           "title": "[macOS] The macOS 13 Ventura based runner images will begin deprecation on September 22nd and will be fully unsupported by December 4th for GitHub and ADO",
           "url": "https://github.com/actions/runner-images/issues/13046",
-          "accessedAt": "2026-12-06",
+          "accessedAt": "2026-12-26",
           "archiveUrl": "https://web.archive.org/web/20261122024846/https://github.com/actions/runner-images/issues/13046",
           "archivedAt": "2026-11-22"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@63",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "runner-images",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "check-sources@0.2.1"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "runner-images@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates-authority@15" }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
       "x-github-runners": {
         "labels": [
           "macos-13"
         ]
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://github.com/actions/runner-images/issues/13046"
-      },
       "singleSource": {
         "reason": "sole-publisher",
         "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/github-runner/macos-latest",
+          "name": "macos-latest",
+          "kind": "successor"
+        },
+        {
+          "purl": "pkg:generic/github-runner/macos-15",
+          "name": "macos-15",
+          "kind": "successor"
+        },
+        {
+          "purl": "pkg:generic/github-runner/macos-15-intel",
+          "name": "macos-15-intel",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "github-actions.runner.macos-14",
@@ -9215,73 +9156,63 @@
         {
           "title": "[macOS] macOS 14 Sonoma retirement: GitHub Actions and ADO arm64 on November 2; ADO Intel on November 23",
           "url": "https://github.com/actions/runner-images/issues/13518",
-          "accessedAt": "2026-12-06",
+          "accessedAt": "2026-12-26",
           "archiveUrl": "https://web.archive.org/web/20261202140609/https://github.com/actions/runner-images/issues/13518",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@63",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "runner-images",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "check-sources@0.2.1"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "runner-images@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates-authority@15" }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
       "x-github-runners": {
         "labels": [
           "macos-14"
         ]
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://github.com/actions/runner-images/issues/13518"
-      },
       "singleSource": {
         "reason": "sole-publisher",
         "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/github-runner/macos-latest",
+          "name": "macos-latest",
+          "kind": "successor"
+        },
+        {
+          "purl": "pkg:generic/github-runner/macos-15",
+          "name": "macos-15",
+          "kind": "successor"
+        },
+        {
+          "purl": "pkg:generic/github-runner/macos-26",
+          "name": "macos-26",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "github-actions.runner.macos-14-large",
@@ -9297,73 +9228,63 @@
         {
           "title": "[macOS] macOS 14 Sonoma retirement: GitHub Actions and ADO arm64 on November 2; ADO Intel on November 23",
           "url": "https://github.com/actions/runner-images/issues/13518",
-          "accessedAt": "2026-12-06",
+          "accessedAt": "2026-12-26",
           "archiveUrl": "https://web.archive.org/web/20261202140609/https://github.com/actions/runner-images/issues/13518",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@63",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "runner-images",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "check-sources@0.2.1"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "runner-images@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates-authority@15" }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
       "x-github-runners": {
         "labels": [
           "macos-14-large"
         ]
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://github.com/actions/runner-images/issues/13518"
-      },
       "singleSource": {
         "reason": "sole-publisher",
         "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/github-runner/macos-latest",
+          "name": "macos-latest",
+          "kind": "successor"
+        },
+        {
+          "purl": "pkg:generic/github-runner/macos-15",
+          "name": "macos-15",
+          "kind": "successor"
+        },
+        {
+          "purl": "pkg:generic/github-runner/macos-26",
+          "name": "macos-26",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "github-actions.runner.macos-14-xlarge",
@@ -9379,73 +9300,63 @@
         {
           "title": "[macOS] macOS 14 Sonoma retirement: GitHub Actions and ADO arm64 on November 2; ADO Intel on November 23",
           "url": "https://github.com/actions/runner-images/issues/13518",
-          "accessedAt": "2026-12-06",
+          "accessedAt": "2026-12-26",
           "archiveUrl": "https://web.archive.org/web/20261202140609/https://github.com/actions/runner-images/issues/13518",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@63",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "runner-images",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "check-sources@0.2.1"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "runner-images@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates-authority@15" }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
       "x-github-runners": {
         "labels": [
           "macos-14-xlarge"
         ]
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://github.com/actions/runner-images/issues/13518"
-      },
       "singleSource": {
         "reason": "sole-publisher",
         "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/github-runner/macos-latest",
+          "name": "macos-latest",
+          "kind": "successor"
+        },
+        {
+          "purl": "pkg:generic/github-runner/macos-15",
+          "name": "macos-15",
+          "kind": "successor"
+        },
+        {
+          "purl": "pkg:generic/github-runner/macos-26",
+          "name": "macos-26",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "github-actions.runner.macos-15",
@@ -9781,73 +9692,53 @@
         {
           "title": "Ubuntu 16.04 environment will be removed on September 20, 2021",
           "url": "https://github.com/actions/runner-images/issues/3287",
-          "accessedAt": "2026-12-06",
+          "accessedAt": "2026-12-26",
           "archiveUrl": "https://web.archive.org/web/20261114192127/https://github.com/actions/runner-images/issues/3287",
           "archivedAt": "2026-11-14"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@63",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "runner-images",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "check-sources@0.2.1"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "runner-images@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates-authority@15" }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
       "x-github-runners": {
         "labels": [
           "ubuntu-16.04"
         ]
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://github.com/actions/runner-images/issues/3287"
-      },
       "singleSource": {
         "reason": "sole-publisher",
         "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/github-runner/ubuntu-latest",
+          "name": "ubuntu-latest",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "github-actions.runner.ubuntu-18-04",
@@ -9863,78 +9754,65 @@
         {
           "title": "The Ubuntu 18.04 Actions runner image will begin deprecation on 2022/08/08 and will be fully unsupported by 2023/04/03",
           "url": "https://github.com/actions/runner-images/issues/6002",
-          "accessedAt": "2026-12-06",
+          "accessedAt": "2026-12-26",
           "archiveUrl": "https://web.archive.org/web/20260825094052/https://github.com/actions/runner-images/issues/6002",
           "archivedAt": "2026-08-25"
         },
         {
           "title": "Runner Images maintainer confirmation of the Ubuntu 18.04 shutdown",
           "url": "https://github.com/actions/runner-images/issues/6002#issuecomment-1494311734",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20261205161336/https://github.com/actions/runner-images/issues/6002",
+          "archivedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@63",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "runner-images",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "check-sources@0.2.1"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "runner-images@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates-authority@15" }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
       "x-github-runners": {
         "labels": [
           "ubuntu-18.04"
         ]
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://github.com/actions/runner-images/issues/6002"
-      },
       "singleSource": {
         "reason": "sole-publisher",
         "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/github-runner/ubuntu-latest",
+          "name": "ubuntu-latest",
+          "kind": "successor"
+        },
+        {
+          "purl": "pkg:generic/github-runner/ubuntu-22.04",
+          "name": "ubuntu-22.04",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "github-actions.runner.ubuntu-20-04",
@@ -9950,73 +9828,63 @@
         {
           "title": "The Ubuntu 20.04 Actions runner image will begin deprecation on 2025-02-01 and will be fully unsupported by 2025-04-15",
           "url": "https://github.com/actions/runner-images/issues/11101",
-          "accessedAt": "2026-12-06",
+          "accessedAt": "2026-12-26",
           "archiveUrl": "https://web.archive.org/web/20261122024846/https://github.com/actions/runner-images/issues/11101",
           "archivedAt": "2026-11-22"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@63",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "runner-images",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "check-sources@0.2.1"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "runner-images@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates-authority@15" }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
       "x-github-runners": {
         "labels": [
           "ubuntu-20.04"
         ]
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://github.com/actions/runner-images/issues/11101"
-      },
       "singleSource": {
         "reason": "sole-publisher",
         "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/github-runner/ubuntu-latest",
+          "name": "ubuntu-latest",
+          "kind": "successor"
+        },
+        {
+          "purl": "pkg:generic/github-runner/ubuntu-22.04",
+          "name": "ubuntu-22.04",
+          "kind": "successor"
+        },
+        {
+          "purl": "pkg:generic/github-runner/ubuntu-24.04",
+          "name": "ubuntu-24.04",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "github-actions.runner.ubuntu-22-04",
@@ -10196,71 +10064,58 @@
         {
           "title": "Windows-2016 environment removal postponed until April 1st, 2022",
           "url": "https://github.com/actions/runner-images/issues/5238",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-26",
+          "archiveUrl": "https://web.archive.org/web/20261226200728/https://github.com/actions/runner-images/issues/5238",
+          "archivedAt": "2026-12-26"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@63",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "runner-images",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "check-sources@0.2.1"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "runner-images@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates-authority@15" }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
       "x-github-runners": {
         "labels": [
           "windows-2016"
         ]
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://github.com/actions/runner-images/issues/5238"
-      },
       "singleSource": {
         "reason": "sole-publisher",
         "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/github-runner/windows-latest",
+          "name": "windows-latest",
+          "kind": "successor"
+        },
+        {
+          "purl": "pkg:generic/github-runner/windows-2022",
+          "name": "windows-2022",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "github-actions.runner.windows-2019",
@@ -10276,73 +10131,58 @@
         {
           "title": "The Windows 2019 Actions runner image will begin deprecation on 2025-06-01 and will be fully unsupported by 2025-06-30",
           "url": "https://github.com/actions/runner-images/issues/12045",
-          "accessedAt": "2026-12-06",
+          "accessedAt": "2026-12-26",
           "archiveUrl": "https://web.archive.org/web/20261122024846/https://github.com/actions/runner-images/issues/12045",
           "archivedAt": "2026-11-22"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "ebb-gates@63",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "runner-images",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "changed-rules@0.2.1"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "check-sources@0.2.1"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "runner-images@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@63" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates-authority@15" }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
       "x-github-runners": {
         "labels": [
           "windows-2019"
         ]
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://github.com/actions/runner-images/issues/12045"
-      },
       "singleSource": {
         "reason": "sole-publisher",
         "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/github-runner/windows-2022",
+          "name": "windows-2022",
+          "kind": "successor"
+        },
+        {
+          "purl": "pkg:generic/github-runner/windows-2025",
+          "name": "windows-2025",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "github-actions.paths-filter.node20",
