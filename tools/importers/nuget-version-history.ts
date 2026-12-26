@@ -36,6 +36,7 @@ export const NUGET_VERSION_HISTORY_SOURCES = [
 const compare = versionScheme("nuget").compare;
 const SHA256 = /^[a-f0-9]{64}$/u;
 const MAX_PAGES = 128;
+const CONCURRENT_READS = 8;
 
 export interface NugetVersionRecord {
   readonly id: string;
@@ -531,8 +532,14 @@ export function nugetVersionHistoryImporter(options: NugetVersionHistoryOptions 
           .sort((left, right) => left.toLowerCase().localeCompare(right.toLowerCase()));
       }
       const observed = new Set<string>();
-      for (const id of ids) {
-        const read = await readRegistration(context, id);
+      // Registrations are fetched a few at a time and applied in order. The host spacing sets the request rate.
+      const reads: NugetRegistrationRead[] = [];
+      for (const [index, id] of ids.entries()) {
+        if (index % CONCURRENT_READS === 0) {
+          const batch = ids.slice(index, index + CONCURRENT_READS);
+          reads.push(...(await Promise.all(batch.map((next) => readRegistration(context, next)))));
+        }
+        const read = reads.shift()!;
         const previous = prior.get(id.toLowerCase());
         let snapshot = read.snapshot;
         if (!read.complete) {
