@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 51783994464,
+  "lastRun": 51942977563,
   "events": [
     {
       "at": "2026-12-23T15:54:43.276Z",
@@ -49,10 +49,19 @@
       "reasons": [
         "publisher spike: library"
       ]
+    },
+    {
+      "at": "2026-12-26T16:40:02.266Z",
+      "run": "51942977563",
+      "event": "confirmed",
+      "hash": "398caf83404d5e0e58955ffdb2185d48cadb6bc75e9e4d0011e71d15773acb95",
+      "reasons": [
+        "publisher spike: library"
+      ]
     }
   ],
   "pending": {
-    "hash": "4c4b17fca171e262bc6feb95e815a9d75a1c6e3dbe05814c018ba39d63228b94",
+    "hash": "398caf83404d5e0e58955ffdb2185d48cadb6bc75e9e4d0011e71d15773acb95",
     "confirmed": false,
     "items": {
       "container.amazonlinux.eol-2018.03-and-older": "b47803fd537cd21e",
