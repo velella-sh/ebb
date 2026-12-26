@@ -155,3 +155,5 @@ The 47 removed Node.js, Python and Java API rules raise the combined Worker to 7
 
 The confirmed GitHub Actions rules, their evidence trails and 15 new Action rules raise the combined Worker to 715,068 gzip bytes, so its budget rises from 712,000 to 720,000 bytes.
 The same rules take the gzipped all-rules response to 727,370 bytes, so `ebb.staticApiBudgets.allGzip` rises from 720,000 to 730,000 bytes, and generated site data to 34,092,918 bytes, so `ebb.siteDataBudget` rises from 34,000,000 to 34,300,000 bytes.
+
+The 12 Java removals of JDK 9 to 17, merged with the Hibernate lines, take the gzipped all-rules response to 730,314 bytes, so `ebb.staticApiBudgets.allGzip` rises from 730,000 to 732,000 bytes.

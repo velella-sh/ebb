@@ -11,47 +11,58 @@
       "lines": [
         {
           "line": "1.0",
-          "end": null
+          "end": null,
+          "reason": "The generations API states no support date for this line."
         },
         {
           "line": "1.1",
-          "end": null
+          "end": null,
+          "reason": "The generations API states no support date for this line."
         },
         {
           "line": "1.2",
-          "end": null
+          "end": null,
+          "reason": "The generations API states no support date for this line."
         },
         {
           "line": "2.0",
-          "end": null
+          "end": null,
+          "reason": "The generations API states no support date for this line."
         },
         {
           "line": "2.5",
-          "end": null
+          "end": null,
+          "reason": "The generations API states no support date for this line."
         },
         {
           "line": "3.0",
-          "end": null
+          "end": null,
+          "reason": "The generations API states no support date for this line."
         },
         {
           "line": "3.1",
-          "end": null
+          "end": null,
+          "reason": "The generations API states no support date for this line."
         },
         {
           "line": "3.2",
-          "end": null
+          "end": null,
+          "reason": "The generations API states no support date for this line."
         },
         {
           "line": "4.0",
-          "end": null
+          "end": null,
+          "reason": "The generations API states no support date for this line."
         },
         {
           "line": "4.1",
-          "end": null
+          "end": null,
+          "reason": "The generations API states no support date for this line."
         },
         {
           "line": "4.2",
-          "end": null
+          "end": null,
+          "reason": "The generations API states no support date for this line."
         },
         {
           "line": "4.3",
@@ -432,7 +443,8 @@
         },
         {
           "line": "3.33",
-          "end": null
+          "end": null,
+          "reason": "The vendor page states no end date for this line."
         },
         {
           "line": "3.34",
@@ -460,11 +472,13 @@
         },
         {
           "line": "3.40",
-          "end": null
+          "end": null,
+          "reason": "The vendor page states no end date for this line."
         },
         {
           "line": "4.0",
-          "end": null
+          "end": null,
+          "reason": "The vendor page states no end date for this line."
         }
       ],
       "accessedAt": "2026-12-25"
@@ -477,15 +491,18 @@
       "lines": [
         {
           "line": "3.0",
-          "end": null
+          "end": null,
+          "reason": "The vendor page states no end date for this line."
         },
         {
           "line": "3.1",
-          "end": null
+          "end": null,
+          "reason": "The vendor page states no end date for this line."
         },
         {
           "line": "3.2",
-          "end": null
+          "end": null,
+          "reason": "The vendor page states no end date for this line."
         },
         {
           "line": "3.3",
@@ -493,7 +510,8 @@
         },
         {
           "line": "4.0",
-          "end": null
+          "end": null,
+          "reason": "The vendor page states no end date for this line."
         },
         {
           "line": "4.1",
@@ -501,13 +519,14 @@
         },
         {
           "line": "5.0",
-          "end": null
+          "end": null,
+          "reason": "The vendor page states no end date for this line."
         },
         {
           "line": "5.5",
           "end": null,
           "stated": "2012-09-31",
-          "note": "The stated day does not exist."
+          "reason": "The stated day, 2012-09-31, does not exist."
         },
         {
           "line": "6.0",
@@ -535,11 +554,13 @@
         },
         {
           "line": "10.1",
-          "end": null
+          "end": null,
+          "reason": "The vendor page states no end date for this line."
         },
         {
           "line": "11.0",
-          "end": null
+          "end": null,
+          "reason": "The vendor page states no end date for this line."
         }
       ],
       "accessedAt": "2026-12-25"
@@ -613,17 +634,19 @@
       "product": "hibernate",
       "purl": "pkg:maven/org.hibernate.orm/hibernate-core",
       "policy": "https://hibernate.org/support/maintenance-policy/",
-      "accessedAt": "2026-12-25",
+      "accessedAt": "2026-12-26",
       "phase": "community maintenance",
-      "note": "The policy labels series end-of-life and states no end date, so no line has one. hibernate.org answered HTTP 526, so both pages were read from archive copies: https://web.archive.org/web/20260818233511/https://hibernate.org/support/maintenance-policy/ and https://web.archive.org/web/20261214225625/https://hibernate.org/orm/releases/. No rules until the live pages can be verified.",
+      "note": "The policy states no end dates. hibernate.org answered HTTP 526 on 2026-12-26, so statuses are read from the series files of the site repository at commit c556e7bfa46802a7e4e002e4375b7ef6283dbb8c. Only a status a file states itself supports a rule.",
       "lines": [
         {
           "line": "1.0",
-          "end": null
+          "end": null,
+          "reason": "Declared end-of-life, but no release of this line is on Maven Central."
         },
         {
           "line": "1.1",
-          "end": null
+          "end": null,
+          "reason": "Declared end-of-life, but no release of this line is on Maven Central."
         },
         {
           "line": "1.2",
@@ -639,119 +662,148 @@
         },
         {
           "line": "3.0",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "3.1",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "3.2",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "3.3",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "3.5",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "3.6",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "4.0",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "4.1",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "4.2",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "4.3",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "5.0",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "5.1",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "5.2",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "5.3",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "5.4",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "5.5",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "5.6",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "6.0",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "6.1",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "6.2",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "6.3",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "6.4",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "6.5",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "6.6",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "7.0",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "7.1",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "7.2",
-          "end": null
+          "end": null,
+          "reason": "Declared limited-support, which is not an ended status."
         },
         {
           "line": "7.3",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         },
         {
           "line": "7.4",
-          "end": null
+          "end": null,
+          "reason": "The series file declares no status; the label the site derives for it is not a vendor statement about this line."
         }
       ]
     }
