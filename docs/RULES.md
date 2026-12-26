@@ -216,7 +216,7 @@ Run `npm run build` after checkout or editing shards. It assembles ignored `regi
 | `lts` | no | `true` only when a cited vendor source designates the line long-term support. Omit it otherwise, and never write `false`: absent means unknown or not designated. |
 | `singleSource` | no | A `reason` (`sole-publisher` or `second-source-unavailable`) and a `note` explaining dependence on a single source. |
 | `noDeadline` | no | A `reason` (`vendor-states-no-date` or `vendor-gives-no-date`), cited `source` URL and UTC `checkedAt` day. Omit `deadline` when present. |
-| `noSuccessor` | no | A `reason` (`vendor-names-none` or `removed-without-replacement`) and cited `source` URL. Omit `replacements` when present. |
+| `noSuccessor` | no | A `reason` (`vendor-names-none` or `removed-without-replacement`) and cited `source` URL. Omit `replacements` when present. Every `removed` rule needs one of the two, or `npm run lint:rules` fails. |
 | `releaseLineDeadlines` | no | Vendor dates keyed by major or major.minor line for a grouped rule. Version-specific results use the matched line's date and omit it when there is no evidence for that line. A rule-level `deadline` gives the date by which the whole group has reached the event. |
 | `sources` | yes | At least one authoritative source, each with a `title`, an `https` `url`, and the `accessedAt` day you read it (`YYYY-MM-DD`). The date travels with the rule to every consumer. |
 | `provenance` | yes | Review metadata and audit trail. See [Provenance](#provenance). |
