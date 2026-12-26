@@ -84,13 +84,14 @@ test("every version after 0.3.0 needs the Node 24 check, however far ahead", () 
   assert.equal(newerThan("0.2.10", "0.2.9"), true);
 });
 
-test("only 0.3.1 accepts quarantines and switched-off importers, never a stale summary", () => {
+test("only 0.3.1 and 0.3.2 accept quarantines and switched-off importers, never a stale summary", () => {
   const safety = { ...ready.safety!, quarantines: 2, importersOff: 3 };
   const condition = (patch: Partial<ReadinessInput>) =>
     evaluate({ ...ready, safety, ...patch }).conditions.find((c) => c.id === "safety-checks")!;
   assert.equal(condition({ version: "0.3.1" }).ok, true);
   assert.match(condition({ version: "0.3.1" }).detail, /2 quarantines, 3 importers switched off/);
-  assert.equal(condition({ version: "0.3.2" }).ok, false);
+  assert.match(condition({ version: "0.3.2" }).detail, /Accepted for 0\.3\.2/);
+  assert.equal(condition({ version: "0.3.3" }).ok, false);
   assert.equal(condition({ version: "0.3.1", safety: { ...safety, weekEnding: "2026-01-01" } }).ok, false);
 });
 

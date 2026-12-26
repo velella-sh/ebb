@@ -189,8 +189,8 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
       ...(safety.quarantines > 0 ? [`${safety.quarantines} quarantines`] : []),
       ...(safety.importersOff > 0 ? [`${safety.importersOff} importers switched off`] : []),
     ];
-    // Owner decision for 0.3.1 only: the counts are reported and do not block. Remove with #2914.
-    const accepted = input.version === "0.3.1" ? counts : [];
+    // Owner decisions for 0.3.1 and 0.3.2 only: the counts are reported and do not block. Remove with #2914.
+    const accepted = input.version === "0.3.1" || input.version === "0.3.2" ? counts : [];
     const problems = [
       ...(accepted.length ? [] : counts),
       ...(!Number.isFinite(age) || age > 14 * day ? ["a summary older than 14 days"] : []),
@@ -201,7 +201,7 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
       detail: problems.length
         ? `Safety summary shows ${problems.join(", ")}.`
         : accepted.length
-          ? `Accepted for 0.3.1 (#2914): ${accepted.join(", ")}.`
+          ? `Accepted for ${input.version} (#2914): ${accepted.join(", ")}.`
           : "Safety checks are green.",
     });
   }
