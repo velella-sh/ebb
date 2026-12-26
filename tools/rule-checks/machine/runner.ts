@@ -20,7 +20,7 @@ const names = (text: string, label: string) =>
 /** GitHub's archived notice must name the retired label, its day and every replacement the rule records. */
 export function runnerClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
   const label = LABEL.exec(rule.purl)?.[1];
-  if (!label || rule.event !== "removed") return;
+  if (!label || (rule.event !== "removed" && rule.event !== "scheduled-end-of-life")) return;
   // Announcements write either the label or the OS name, such as "macOS 14" for macos-14.
   const written = [label, label.replace("-", " ")];
   const found = rule.sources.flatMap(({ url, archiveUrl }) => {
