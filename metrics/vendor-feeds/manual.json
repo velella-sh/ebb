@@ -3,19 +3,19 @@
   "measuredAt": "2026-12-19",
   "commit": null,
   "at": "2026-12-19",
-  "target": 912,
-  "baseline": 979,
+  "target": 915,
+  "baseline": 982,
   "baselineCounts": {
     "existing-importer": 116,
     "machine-feed": 16,
     "vendor-locator": 418,
-    "no-automatable-source": 429
+    "no-automatable-source": 432
   },
   "counts": {
     "existing-importer": 57,
     "machine-feed": 10,
     "vendor-locator": 416,
-    "no-automatable-source": 428
+    "no-automatable-source": 431
   },
   "adopted": [
     {
@@ -7006,6 +7006,27 @@
       "id": "python.symbol.typing.no-type-check-decorator.removed",
       "registry": "registry/python.json",
       "source": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "java.framework.hibernate.hibernate.hibernate.1.2.support",
+      "registry": "registry/java.json",
+      "source": "https://raw.githubusercontent.com/hibernate/hibernate.org/c556e7bfa46802a7e4e002e4375b7ef6283dbb8c/_data/projects/orm/releases/1.2/series.yml",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "java.framework.hibernate.hibernate.hibernate.2.0.support",
+      "registry": "registry/java.json",
+      "source": "https://raw.githubusercontent.com/hibernate/hibernate.org/c556e7bfa46802a7e4e002e4375b7ef6283dbb8c/_data/projects/orm/releases/2.0/series.yml",
+      "class": "no-automatable-source",
+      "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "java.framework.hibernate.hibernate.hibernate.2.1.support",
+      "registry": "registry/java.json",
+      "source": "https://raw.githubusercontent.com/hibernate/hibernate.org/c556e7bfa46802a7e4e002e4375b7ef6283dbb8c/_data/projects/orm/releases/2.1/series.yml",
       "class": "no-automatable-source",
       "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
     }
