@@ -7,6 +7,15 @@
   "baselineMedianSeconds": 15601,
   "projectedMedianSeconds": 11598,
   "projectionMethod": "Not yet measured. Replays each run with dotnet-2, php-2, pypi-inactive, pypi-status drafted and proposed as a second wave, ignoring runner queue time.",
+  "measured": [
+    {
+      "runId": 51942977563,
+      "head": "cfcb8523d",
+      "measuredAt": "2026-12-26",
+      "wallSeconds": 20993,
+      "note": "First run with the second wave. nuget-version-history had no saved state and took 17090 s in the first wave (154024 requests spaced 100 ms apart), which held back every proposal."
+    }
+  ],
   "runs": [
     {
       "run": 96,

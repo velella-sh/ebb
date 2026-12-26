@@ -355,3 +355,27 @@ test("the checked-in coverage report replays identically and separates cohort co
   assert.equal(corrections.withdrawn, 0);
   assert.equal(corrections.changed, 0);
 });
+
+test("changed packages are read at most eight at a time and all of them are observed", async () => {
+  const ids = Array.from({ length: 20 }, (_, index) => `Package${index}`);
+  const through = "2026-12-21T00:00:00Z";
+  const page = "https://api.nuget.org/v3/catalog0/page1.json";
+  let active = 0;
+  let peak = 0;
+  const output = await nugetVersionHistoryImporter({
+    state: { cursor: "2026-12-20T00:00:00Z", packages: [], snapshots: [] },
+  }).import({
+    now: new Date(through),
+    async fetchText(url) {
+      if (url === NUGET_CATALOG_URL) return JSON.stringify({ items: [{ "@id": page, commitTimeStamp: through }] });
+      if (url === page)
+        return JSON.stringify({ items: ids.map((id) => ({ "nuget:id": id, commitTimeStamp: through })) });
+      peak = Math.max(peak, ++active);
+      await new Promise((resolve) => setImmediate(resolve));
+      active--;
+      return JSON.stringify({ items: [{ items: [{ catalogEntry: { version: "1.0.0" } }] }] });
+    },
+  });
+  assert.equal(peak, 8);
+  assert.equal(output.observedPurls?.length, ids.length);
+});
