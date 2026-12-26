@@ -81,6 +81,8 @@ interface ReviewedAnnouncement {
   // Labels the announcement tells users to move to, without the ones retired since.
   replacements?: string[];
   alternatives?: string[];
+  // For a notice that names different moves per label; a label left out gets none.
+  byLabel?: Record<string, { replacements: string[]; alternatives?: string[] }>;
 }
 
 const reviewedAnnouncements: readonly ReviewedAnnouncement[] = [
@@ -144,8 +146,22 @@ const reviewedAnnouncements: readonly ReviewedAnnouncement[] = [
     replacements: ["macos-latest", "macos-15", "macos-26"],
     labels: ["macos-14", "macos-14-large", "macos-14-xlarge"],
   },
-  { issue: 14254, labels: ["ubuntu-22.04", "ubuntu-22.04-arm"] },
-  { issue: 15456, labels: ["macos-15", "macos-15-intel", "macos-15-large", "macos-15-xlarge"] },
+  {
+    issue: 14254,
+    labels: ["ubuntu-22.04", "ubuntu-22.04-arm"],
+    byLabel: {
+      "ubuntu-22.04": { replacements: ["ubuntu-24.04", "ubuntu-26.04", "ubuntu-latest"] },
+      "ubuntu-22.04-arm": { replacements: ["ubuntu-24.04-arm", "ubuntu-26.04-arm"] },
+    },
+  },
+  {
+    issue: 15456,
+    labels: ["macos-15", "macos-15-intel", "macos-15-large", "macos-15-xlarge"],
+    byLabel: {
+      "macos-15": { replacements: ["macos-26", "macos-latest"], alternatives: ["xcode-27"] },
+      "macos-15-xlarge": { replacements: ["macos-26-xlarge"], alternatives: ["xcode-27-xlarge"] },
+    },
+  },
 ];
 
 const labelPattern = /^(?:ubuntu|macos|windows|xcode)-[0-9][a-z0-9.-]*$/;
@@ -270,9 +286,10 @@ export function createRunnerImagesImporter(reviewed = reviewedAnnouncements): Im
         }
         const retired = deadline <= today;
         const entry = reviewed.find((item) => item.issue === issue);
+        const moves = entry?.byLabel ? entry.byLabel[label] : entry;
         const replacements = [
-          ...(entry?.replacements ?? []).map((name) => ({ purl: runnerPurl(name), name, kind: "successor" as const })),
-          ...(entry?.alternatives ?? []).map((name) => ({
+          ...(moves?.replacements ?? []).map((name) => ({ purl: runnerPurl(name), name, kind: "successor" as const })),
+          ...(moves?.alternatives ?? []).map((name) => ({
             purl: runnerPurl(name),
             name,
             kind: "alternative" as const,

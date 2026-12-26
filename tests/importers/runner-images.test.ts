@@ -58,6 +58,11 @@ test("replays live retirement announcements for an absent historical label, one 
     ["successor macos-latest", "successor macos-15", "alternative macos-15-intel"],
   );
   assert.equal(byId.get("pkg:generic/github-runner/macos-15")?.event, "scheduled-end-of-life");
+  assert.deepEqual(
+    byId.get("pkg:generic/github-runner/macos-15")?.replacements?.map(({ name, kind }) => `${kind} ${name}`),
+    ["successor macos-26", "successor macos-latest", "alternative xcode-27"],
+  );
+  assert.equal(byId.get("pkg:generic/github-runner/macos-15-intel")?.replacements, undefined);
   assert.equal(byId.get("pkg:generic/github-runner/macos-15")?.deadline, "2027-11-29");
 });
 

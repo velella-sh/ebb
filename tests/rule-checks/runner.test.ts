@@ -11,6 +11,8 @@ test("runner claims need the notice to name the label, its day and every replace
   const captures = new Map((await readGateEvidence(".")).captures.map((c) => [c.url, c]));
   const removed = rules.filter((r) => r.purl.startsWith("pkg:generic/github-runner/") && r.event === "removed");
   assert.equal(removed.length, 12);
+  for (const rule of rules.filter((r) => r.event === "scheduled-end-of-life" && r.purl.includes("github-runner/")))
+    assert.equal(runnerClaim(rule, captures)?.date, true, rule.id);
   for (const rule of removed) assert.equal(runnerClaim(rule, captures)?.date, true, rule.id);
   const rule = removed.find((r) => r.id === "github-actions.runner.windows-2019")!;
   assert.equal(runnerClaim({ ...rule, deadline: "2025-07-01" }, captures)?.date, false);
