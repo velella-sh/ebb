@@ -1,6 +1,6 @@
 {
   "schemaVersion": "ebb.metrics.v1",
-  "measuredAt": "2026-12-25",
+  "measuredAt": "2026-12-26",
   "commit": null,
   "items": [
     {
@@ -1925,13 +1925,17 @@
       "runtime": "java",
       "release": "9",
       "item": "sun.misc.BASE64Encoder and BASE64Decoder",
-      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+      "rules": [
+        "java.api.sun-misc-base64.removed"
+      ]
     },
     {
       "runtime": "java",
       "release": "9",
       "item": "the com.sun.image.codec.jpeg package",
-      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+      "rules": [
+        "java.api.jpeg-codec.removed"
+      ]
     },
     {
       "runtime": "java",
@@ -1973,19 +1977,23 @@
       "runtime": "java",
       "release": "10",
       "item": "com.sun.java.browser.plugin2.DOM and sun.plugin.dom.DOMObject",
-      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+      "rules": [
+        "java.api.plugin-dom.removed"
+      ]
     },
     {
       "runtime": "java",
       "release": "11",
       "item": "javax.security.auth.Policy",
-      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+      "rules": [
+        "java.api.javax-security-auth-policy.removed"
+      ]
     },
     {
       "runtime": "java",
       "release": "11",
       "item": "System and Runtime runFinalizersOnExit",
-      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+      "excluded": "static methods; a call matcher does not support Java, and importing System or Runtime does not show their use"
     },
     {
       "runtime": "java",
@@ -2009,37 +2017,65 @@
       "runtime": "java",
       "release": "11",
       "item": "the javax.xml.bind (JAXB) module",
-      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+      "rules": [
+        "java.api.jaxb.removed"
+      ]
     },
     {
       "runtime": "java",
       "release": "11",
-      "item": "the javax.xml.ws and javax.jws (JAX-WS) modules",
-      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+      "item": "the javax.xml.ws and javax.xml.soap (JAX-WS, SAAJ) packages",
+      "rules": [
+        "java.api.jax-ws.removed"
+      ]
+    },
+    {
+      "runtime": "java",
+      "release": "11",
+      "item": "the javax.jws package",
+      "excluded": "JEP 320 does not name the package"
     },
     {
       "runtime": "java",
       "release": "11",
       "item": "the javax.activation module",
-      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+      "rules": [
+        "java.api.jaf.removed"
+      ]
     },
     {
       "runtime": "java",
       "release": "11",
       "item": "the javax.annotation common annotations module",
-      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+      "rules": [
+        "java.api.common-annotations.removed"
+      ]
+    },
+    {
+      "runtime": "java",
+      "release": "11",
+      "item": "javax.annotation types other than Generated",
+      "excluded": "JEP 320 names only Generated, and javax.annotation.processing remains"
     },
     {
       "runtime": "java",
       "release": "11",
       "item": "the CORBA modules",
-      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+      "rules": [
+        "java.api.corba.removed"
+      ]
+    },
+    {
+      "runtime": "java",
+      "release": "11",
+      "item": "the org.omg packages",
+      "excluded": "JEP 320 does not name the packages"
     },
     {
       "runtime": "java",
       "release": "11",
       "item": "the java.transaction module's javax.transaction exceptions",
-      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+      "excluded": "JEP 320 names only the package, and javax.transaction.xa remains; a package matcher would flag it"
     },
     {
       "runtime": "java",
@@ -2057,13 +2093,17 @@
       "runtime": "java",
       "release": "14",
       "item": "the java.security.acl package",
-      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+      "rules": [
+        "java.api.java-security-acl.removed"
+      ]
     },
     {
       "runtime": "java",
       "release": "14",
       "item": "java.util.jar.Pack200",
-      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+      "rules": [
+        "java.api.pack200.removed"
+      ]
     },
     {
       "runtime": "java",
@@ -2095,7 +2135,9 @@
       "runtime": "java",
       "release": "17",
       "item": "the java.rmi.activation package",
-      "pending": "not added yet: the registry canary rejects a new rule that changes an existing Java source case"
+      "rules": [
+        "java.api.rmi-activation.removed"
+      ]
     },
     {
       "runtime": "java",

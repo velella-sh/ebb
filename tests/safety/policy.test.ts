@@ -253,3 +253,18 @@ test("the canary accepts a hand-written rule only for a confirmed, passed date t
   assert.equal(passed({ ...rule, provenance: { ...rule.provenance, checks: [] } }, rule.deadline!), false);
   assert.equal(passed(rule, rule.deadline!, []), false);
 });
+
+test("the canary accepts a confirmed, passed removal only for a source rule", () => {
+  const { rules } = JSON.parse(readFileSync("registry/java.json", "utf8")) as { rules: RegistryV2Rule[] };
+  const rule = rules.find(({ id }) => id === "java.api.jaxb.removed")!;
+  const item = { purl: rule.purl, version: "11.0.0", scope: "source" as const, rules: [] as string[] };
+  const passed = (added: RegistryV2Rule) =>
+    compareCanary([], [added], [item], [], rule.deadline!, new Set(), [{ ...item, rules: [rule.id] }]).passed;
+  assert.equal(passed(rule), true);
+  const unscoped: RegistryV2Rule = { ...rule };
+  delete unscoped.usageScope;
+  const whole = { purl: rule.purl, version: "11.0.0", rules: [] as string[] };
+  const recorded = [{ ...whole, rules: [rule.id] }];
+  assert.equal(compareCanary([], [unscoped], [whole], [], rule.deadline!, new Set(), recorded).passed, false);
+  assert.equal(passed({ ...rule, confidence: "likely" }), false);
+});
