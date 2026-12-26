@@ -89,6 +89,18 @@ for suite in matching events aliases dates predictions vers-edges extension-fiel
 done
 ```
 
+## Before-oldest-line reader results
+
+On 2026-12-27 UTC the three consumers ran the vectors in [Ebb commit `d62307c`](https://github.com/velella-sh/ebb/tree/d62307c35/conformance) locally, with Go 1.27.5 and Python 3.15.3. Go and Python were the commits pinned in the 0.2.7 table below, each with its adapter patch.
+
+| Consumer | Passed | Failed | Outside selected schemes |
+| --- | ---: | ---: | ---: |
+| TypeScript | 118 | 0 | 0 |
+| Go `c7afbda` with adapter patch | 107 | 0 | 6 |
+| Python `a33d177` with adapter patch | 105 | 0 | 8 |
+
+For [ELF-MATCH-08](https://velella.sh/ebb/spec/matching/#elf-match-08), all three passed `before-oldest-finished-line`, `prerelease-before-oldest-finished-line`, `semver-lower-prerelease-before` and `pep440-previous-epoch-outside`. TypeScript also passed `apk-exact-build-before-literal`, which Go and Python skip because `apk` is outside their schemes. Go ran the schemes `semver`, `npm`, `pep440`, `pypi` and `golang`, and Python the first four. Both used the core, `historical-projection`, `ebb.prediction.v1`, `purl-aliases` and `unmaintained` profiles. The [release reader action](https://github.com/velella-sh/ebb/blob/d62307c35/.github/actions/release-readers/action.yml) lists the replay commands.
+
 ## Report an incorrect claim
 
 Report an incorrect claim to the implementation's issue tracker with the claim URL, implementation and suite versions, relevant vector IDs, and reproduction steps. If the problem is in the Ebb specification or suite, [file an Ebb issue](https://github.com/velella-sh/ebb/issues/new/choose) and link the affected requirement and vector. Claims are statements by the implementation's maintainers, supported by their test results.
