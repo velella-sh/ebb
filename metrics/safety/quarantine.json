@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 51783994464,
+  "lastRun": 51942977563,
   "events": [
     {
       "at": "2026-12-23T16:37:38.641Z",
@@ -49,10 +49,19 @@
       "reasons": [
         "publisher spike: google-cloud-functions-runtime"
       ]
+    },
+    {
+      "at": "2026-12-26T17:15:52.868Z",
+      "run": "51942977563",
+      "event": "confirmed",
+      "hash": "9cad4cf769f7386cd5a9e5343fd2c80ba8c689ed54aa4c5b9796d44f9515b861",
+      "reasons": [
+        "publisher spike: google-cloud-functions-runtime"
+      ]
     }
   ],
   "pending": {
-    "hash": "d740c7f5307f590c7d520f464da0f166b23003238bda312c07850f7dd3954eec",
+    "hash": "9cad4cf769f7386cd5a9e5343fd2c80ba8c689ed54aa4c5b9796d44f9515b861",
     "confirmed": false,
     "items": {
       "serverless.google-cloud-functions.dotnet8": "03d1fc566e9ffd66",
