@@ -64,6 +64,7 @@ jobs:
           if [ -n "$RULE_ID" ]; then args+=(--rule "$RULE_ID"); fi
           node dist/tools/sources/reverify.js --prior "$RUNNER_TEMP/prior.json" \
             --out "$RUNNER_TEMP/metrics/refresh/reverify.json" "${args[@]}"
+          node_modules/.bin/biome format --write cases registry
           jq '{counts, coverage, overdue, unconfirmed}' "$RUNNER_TEMP/metrics/refresh/reverify.json" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:

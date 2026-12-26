@@ -1,3 +1,5 @@
+import { writeRegistry } from "../build/registry-shards.js";
+import { ruleLink } from "../release/data-changelog.js";
 import { metric } from "../metrics/header.js";
 import { liveContext } from "./kit/http.js";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -59,7 +61,7 @@ export async function retireDeclared(root: string, withdrawal: Withdrawal, day: 
     const path = join(root, "registry", `${registry.ecosystem}.json`);
     const file = JSON.parse(await readFile(path, "utf8"));
     file.rules = (file.rules as RegistryV2Rule[]).filter(({ id }) => !gone.has(id));
-    await writeFile(path, `${JSON.stringify(file, null, 2)}\n`);
+    writeRegistry(path, `${JSON.stringify(file, null, 2)}\n`);
     const casePath = join(root, "cases", `${registry.ecosystem}.json`);
     const cases = await readFile(casePath, "utf8").then(
       (raw) => JSON.parse(raw) as { cases: { rules: string[] }[] },
@@ -74,7 +76,7 @@ export async function retireDeclared(root: string, withdrawal: Withdrawal, day: 
     const message = `${removable
       .map(
         (rule) =>
-          `- **Removed** \`${rule.id}\` after ${withdrawal.component} stopped publishing a lifecycle declaration (not found on ${withdrawal.previous.day} and ${day}).`,
+          `- **Removed** ${ruleLink(rule.id)} after ${withdrawal.component} stopped publishing a lifecycle declaration (not found on ${withdrawal.previous.day} and ${day}).`,
       )
       .join("\n")}`;
     const heading = "## Automated lifecycle refreshes";
