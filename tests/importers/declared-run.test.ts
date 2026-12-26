@@ -119,5 +119,8 @@ test("a declared fixture package reaches the registry through the gates with no 
   );
   const everything = [...(await registryRules(root)), ...registryBefore];
   assert.deepEqual([...(await verifiedRetirements(root, everything, await registryRules(root)))], [rule.id]);
-  assert.match(await readFile(join(root, "DATA-CHANGELOG.md"), "utf8"), new RegExp(`Removed\\*\\* .${rule.id}`, "u"));
+  assert.match(
+    await readFile(join(root, "DATA-CHANGELOG.md"), "utf8"),
+    new RegExp(`Removed\\*\\* \\[.${rule.id}.\\]\\(`, "u"),
+  );
 });

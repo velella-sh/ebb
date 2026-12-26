@@ -1,4 +1,5 @@
 import { writeRegistry } from "../build/registry-shards.js";
+import { ruleLink } from "../release/data-changelog.js";
 import { deadlineQueue } from "../rules/deadline-queue.js";
 import { history } from "../precision/report.js";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -296,7 +297,7 @@ async function retireRule({
     await writeFile(file, `${JSON.stringify(cases, null, 2)}\n`);
   }
   const changelog = await readFile("DATA-CHANGELOG.md", "utf8");
-  const message = `- **Removed** \x60${rule.id}\x60 after the [registry response](${capture.url}) withdrew the claim on ${previous.day} and ${capture.at} (SHA-256 \x60${capture.sha256}\x60).`;
+  const message = `- **Removed** ${ruleLink(rule.id)} after the [registry response](${capture.url}) withdrew the claim on ${previous.day} and ${capture.at} (SHA-256 \x60${capture.sha256}\x60).`;
   const heading = "## Automated lifecycle refreshes";
   const updated = changelog.includes(heading)
     ? changelog.replace(heading, `${heading}\n\n${message}`)

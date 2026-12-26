@@ -407,7 +407,7 @@ globalThis.fetch = async (input) => {
     const changelog = await readFile(join(root, "DATA-CHANGELOG.md"), "utf8");
     assert.match(
       changelog,
-      /## Automated lifecycle refreshes\n\n- \*\*Removed\*\* `npm\.package\.ebb-refresh-fixture\.deprecated`/,
+      /## Automated lifecycle refreshes\n\n- \*\*Removed\*\* \[`npm\.package\.ebb-refresh-fixture\.deprecated`\]\(https:/,
     );
     assert.match(changelog, new RegExp(`withdrew the claim on ${oldDay} and ${day}`));
     const store = join(root, "metrics/refresh/retirements");

@@ -460,7 +460,9 @@ jobs:
           node dist/tools/importers/declared-review.js drafts.json changes.md
           if [ -f changes.md ]; then cat changes.md >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Promote through the gates, update the index and retire dropped declarations
-        run: node dist/tools/importers/declared-run.js drafts.json summary.md
+        run: |
+          node dist/tools/importers/declared-run.js drafts.json summary.md
+          node_modules/.bin/biome format --write cases registry
       - name: Record the run
         run: cat summary.md >> "$GITHUB_STEP_SUMMARY"
       - name: Merge the verified result
