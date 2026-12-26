@@ -17,10 +17,31 @@ function drafts(policy: JvmPolicy, capture: Capture, today: string) {
   return parsed.get(key)!;
 }
 
+/** A series file of hibernate.org at one commit, which may declare the series status. */
+const hibernateSeries =
+  /^https:\/\/raw\.githubusercontent\.com\/hibernate\/hibernate\.org\/[a-f0-9]{40}\/_data\/projects\/orm\/releases\/(\d+)\.(\d+)\/series\.yml$/u;
+
+/**
+ * Accept only an end-of-life status that the file itself states. The site also derives the label for
+ * series without one; that derivation is not read here. No date is stated, so the rule carries none.
+ */
+function hibernateClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  if (rule.purl !== "pkg:maven/hibernate/hibernate" || rule.event !== "end-of-life" || rule.deadline) return;
+  for (const { url, archiveUrl } of rule.sources) {
+    const line = hibernateSeries.exec(url);
+    if (!line || archiveUrl !== url) continue;
+    const [, major, minor] = line;
+    const vers = `vers:maven/>=${major}.${minor}-alpha|<${major}.${Number(minor) + 1}-alpha`;
+    if (rule.vers === vers && /^status: end-of-life\r?$/mu.test(captures.get(url)?.body ?? ""))
+      return { location: url, date: false, authoritative: true };
+  }
+}
+
 export function jvmClaim(
   rule: RegistryV2Rule,
   captures: ReadonlyMap<string, Capture>,
 ): { location: string; date: boolean; authoritative: boolean; reason?: never } | undefined {
+  if (rule.id.startsWith("java.framework.hibernate.")) return hibernateClaim(rule, captures);
   const product = /^java\.jvm\.([a-z]+)\./u.exec(rule.id)?.[1];
   const image = /^container\.jvm\.([a-z-]+)\./u.exec(rule.id)?.[1];
   const mapping = image && Object.hasOwn(jvmImagePolicies, image) ? jvmImagePolicies[image as JvmImage] : undefined;

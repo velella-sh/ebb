@@ -602,6 +602,327 @@
         }
       ],
       "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.hibernate.hibernate.hibernate.1.2.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/hibernate/hibernate",
+      "vers": "vers:maven/>=1.2-alpha|<1.3-alpha",
+      "event": "end-of-life",
+      "title": "Hibernate ORM 1.2 reached end of life",
+      "summary": "The hibernate.org site data declares the status of Hibernate ORM 1.2 as end-of-life and states no date.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "hibernate.org series data for Hibernate ORM 1.2",
+          "url": "https://raw.githubusercontent.com/hibernate/hibernate.org/c556e7bfa46802a7e4e002e4375b7ef6283dbb8c/_data/projects/orm/releases/1.2/series.yml",
+          "accessedAt": "2026-12-27",
+          "archiveUrl": "https://raw.githubusercontent.com/hibernate/hibernate.org/c556e7bfa46802a7e4e002e4375b7ef6283dbb8c/_data/projects/orm/releases/1.2/series.yml",
+          "archivedAt": "2026-12-26"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/hibernate/hibernate.org/c556e7bfa46802a7e4e002e4375b7ef6283dbb8c/_data/projects/orm/releases/1.2/series.yml",
+        "checkedAt": "2026-12-26"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/hibernate/hibernate.org/c556e7bfa46802a7e4e002e4375b7ef6283dbb8c/_data/projects/orm/releases/1.2/series.yml"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Hibernate project publishes the status of its release series."
+      },
+      "provenance": {
+        "observedAt": "2026-12-26",
+        "reviewedAt": "2026-12-27",
+        "reviewer": "ebb-gates@64",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.hibernate.hibernate.hibernate.2.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/hibernate/hibernate",
+      "vers": "vers:maven/>=2.0-alpha|<2.1-alpha",
+      "event": "end-of-life",
+      "title": "Hibernate ORM 2.0 reached end of life",
+      "summary": "The hibernate.org site data declares the status of Hibernate ORM 2.0 as end-of-life and states no date.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "hibernate.org series data for Hibernate ORM 2.0",
+          "url": "https://raw.githubusercontent.com/hibernate/hibernate.org/c556e7bfa46802a7e4e002e4375b7ef6283dbb8c/_data/projects/orm/releases/2.0/series.yml",
+          "accessedAt": "2026-12-27",
+          "archiveUrl": "https://raw.githubusercontent.com/hibernate/hibernate.org/c556e7bfa46802a7e4e002e4375b7ef6283dbb8c/_data/projects/orm/releases/2.0/series.yml",
+          "archivedAt": "2026-12-26"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/hibernate/hibernate.org/c556e7bfa46802a7e4e002e4375b7ef6283dbb8c/_data/projects/orm/releases/2.0/series.yml",
+        "checkedAt": "2026-12-26"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/hibernate/hibernate.org/c556e7bfa46802a7e4e002e4375b7ef6283dbb8c/_data/projects/orm/releases/2.0/series.yml"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Hibernate project publishes the status of its release series."
+      },
+      "provenance": {
+        "observedAt": "2026-12-26",
+        "reviewedAt": "2026-12-27",
+        "reviewer": "ebb-gates@64",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.hibernate.hibernate.hibernate.2.1.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/hibernate/hibernate",
+      "vers": "vers:maven/>=2.1-alpha|<2.2-alpha",
+      "event": "end-of-life",
+      "title": "Hibernate ORM 2.1 reached end of life",
+      "summary": "The hibernate.org site data declares the status of Hibernate ORM 2.1 as end-of-life and states no date.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "hibernate.org series data for Hibernate ORM 2.1",
+          "url": "https://raw.githubusercontent.com/hibernate/hibernate.org/c556e7bfa46802a7e4e002e4375b7ef6283dbb8c/_data/projects/orm/releases/2.1/series.yml",
+          "accessedAt": "2026-12-27",
+          "archiveUrl": "https://raw.githubusercontent.com/hibernate/hibernate.org/c556e7bfa46802a7e4e002e4375b7ef6283dbb8c/_data/projects/orm/releases/2.1/series.yml",
+          "archivedAt": "2026-12-26"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/hibernate/hibernate.org/c556e7bfa46802a7e4e002e4375b7ef6283dbb8c/_data/projects/orm/releases/2.1/series.yml",
+        "checkedAt": "2026-12-26"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/hibernate/hibernate.org/c556e7bfa46802a7e4e002e4375b7ef6283dbb8c/_data/projects/orm/releases/2.1/series.yml"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Hibernate project publishes the status of its release series."
+      },
+      "provenance": {
+        "observedAt": "2026-12-26",
+        "reviewedAt": "2026-12-27",
+        "reviewer": "ebb-gates@64",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates@64"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-27",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
     }
   ]
 }

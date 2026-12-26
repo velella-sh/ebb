@@ -34,6 +34,23 @@ test("the JVM and .NET support record cites a policy for every line it lists", a
   }
 });
 
+test("every recorded line has an end date, a rule or a reason for having neither", async () => {
+  const root = new URL("../../../", import.meta.url);
+  const read = async (path: string) => JSON.parse(await readFile(new URL(path, root), "utf8"));
+  const { products } = (await read("metrics/coverage/jvm-dotnet-lines.json")) as {
+    products: (Product & { lines: { reason?: string }[] })[];
+  };
+  const { rules } = (await read("registry/java.json")) as { rules: { id: string }[] };
+  for (const { product, lines } of products) {
+    for (const { line, end, reason } of lines) {
+      const declared =
+        product === "hibernate" &&
+        rules.some(({ id }) => id === `java.framework.hibernate.hibernate.hibernate.${line}.support`);
+      assert.equal(Boolean(reason), !end && !declared, `${product} ${line}`);
+    }
+  }
+});
+
 test("every recorded line that has ended carries a rule", async () => {
   const root = new URL("../../../", import.meta.url);
   const read = async (path: string) => JSON.parse(await readFile(new URL(path, root), "utf8"));
