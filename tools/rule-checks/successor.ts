@@ -11,7 +11,9 @@ export function needsSuccessor(event: unknown, replacements: unknown, noSuccesso
 }
 
 const checkSuccessor: RuleCheck = ({ file, rule, before }) => {
-  if (before === rule || !needsSuccessor(rule.event, rule.replacements, rule.noSuccessor)) return {};
+  // A full `lint:rules` run has no base to compare with, so removals are required there too.
+  const removal = rule.event === "removed";
+  if ((before === rule && !removal) || !needsSuccessor(rule.event, rule.replacements, rule.noSuccessor)) return {};
   if (before && hasUnstructuredNamedSuccessor(rule)) return {};
   const issue = {
     file,
@@ -20,7 +22,7 @@ const checkSuccessor: RuleCheck = ({ file, rule, before }) => {
     message: `rule "${rule.id}": requires structured replacements or noSuccessor`,
     hint: "Record the vendor-supported target or cite the vendor evidence that no successor is named.",
   };
-  return before === undefined ? { issues: [issue] } : { warnings: [issue] };
+  return before === undefined || removal ? { issues: [issue] } : { warnings: [issue] };
 };
 
 export default checkSuccessor;

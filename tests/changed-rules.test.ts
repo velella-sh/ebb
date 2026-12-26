@@ -353,3 +353,15 @@ test("the upstream command skips missing history and reports against an availabl
   assert.equal(complete.status, 0, complete.stderr);
   assert.match(complete.stdout, /No rule changed/);
 });
+
+test("a full run rejects a removal without replacements or noSuccessor", async () => {
+  const { root } = await repository();
+  try {
+    await writeFile(join(root, "registry", "npm.json"), registryText().replace('"deprecated"', '"removed"'));
+    const result = await runChangedRules({ root });
+    assert.equal(result.passed, false);
+    assert.match(renderChangedRulesText(result), /requires structured replacements or noSuccessor/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
