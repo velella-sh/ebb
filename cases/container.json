@@ -1436,6 +1436,76 @@
       "purl": "pkg:generic/alpine",
       "version": "3.26.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:generic/ubuntu",
+      "version": "22.10.0",
+      "rules": ["container.host-ubuntu.eol-22.10"]
+    },
+    {
+      "purl": "pkg:generic/ubuntu",
+      "version": "22.11.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/ubuntu",
+      "version": "23.4.0",
+      "rules": ["container.host-ubuntu.eol-23.04"]
+    },
+    {
+      "purl": "pkg:generic/ubuntu",
+      "version": "23.5.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/ubuntu",
+      "version": "23.10.0",
+      "rules": ["container.host-ubuntu.eol-23.10"]
+    },
+    {
+      "purl": "pkg:generic/ubuntu",
+      "version": "23.11.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/ubuntu",
+      "version": "24.10.0",
+      "rules": ["container.host-ubuntu.eol-24.10"]
+    },
+    {
+      "purl": "pkg:generic/ubuntu",
+      "version": "24.11.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/ubuntu",
+      "version": "25.4.0",
+      "rules": ["container.host-ubuntu.eol-25.04"]
+    },
+    {
+      "purl": "pkg:generic/ubuntu",
+      "version": "25.5.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/ubuntu",
+      "version": "25.10.0",
+      "rules": ["container.host-ubuntu.eol-25.10"]
+    },
+    {
+      "purl": "pkg:generic/ubuntu",
+      "version": "25.11.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/ubuntu",
+      "version": "27.4.0",
+      "rules": ["container.host-ubuntu.eol-27.04"]
+    },
+    {
+      "purl": "pkg:generic/ubuntu",
+      "version": "27.5.0",
+      "rules": []
     }
   ]
 }
