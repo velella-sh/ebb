@@ -3,14 +3,10 @@ name: Published package acceptance
 # Runs the post-release scenarios against the exact version published on npm.
 on:
   workflow_dispatch:
-    inputs:
-      version:
-        description: Published @velella/ebb version
-        default: "0.3.2"
-        type: string
   pull_request:
     paths:
       - ".github/workflows/acceptance.yml"
+      - ".github/npm/acceptance/**"
       - "tools/release/accept-published.ts"
 
 permissions: {}
@@ -31,9 +27,9 @@ jobs:
           node-version: "24"
       - run: npm ci
       - run: npm run build --silent
-      - env:
-          VERSION: ${{ inputs.version || '0.3.2' }}
-        run: node dist/tools/release/accept-published.js "$VERSION" "$RUNNER_TEMP/acceptance"
+      # Pinned by lockfile: npm ci rejects any other bytes for this version.
+      - run: npm ci --prefix .github/npm/acceptance --ignore-scripts --no-audit --no-fund
+      - run: node dist/tools/release/accept-published.js .github/npm/acceptance "$RUNNER_TEMP/acceptance"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

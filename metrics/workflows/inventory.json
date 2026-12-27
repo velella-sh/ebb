@@ -12,18 +12,11 @@
     {
       "file": "acceptance.yml",
       "triggers": {
-        "workflow_dispatch": {
-          "inputs": {
-            "version": {
-              "description": "Published @velella/ebb version",
-              "default": "0.3.2",
-              "type": "string"
-            }
-          }
-        },
+        "workflow_dispatch": null,
         "pull_request": {
           "paths": [
             ".github/workflows/acceptance.yml",
+            ".github/npm/acceptance/**",
             "tools/release/accept-published.ts"
           ]
         }

@@ -1,26 +1,25 @@
 /** Post-release acceptance: run the 0.3.2 scenarios against the exact package published on npm. */
 import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { buildCohortFromRules, readBaseline, runCohort } from "../coverage/unknown-line.js";
 import type { RegistryV2Rule } from "../../src/registry.js";
 
-const [version, out] = process.argv.slice(2);
-if (!version || !out) throw new Error("Usage: accept-published.js <version> <directory>");
+const [prefix, out] = process.argv.slice(2);
+if (!prefix || !out) throw new Error("Usage: accept-published.js <npm ci prefix> <directory>");
 
+// The prefix is installed from a lockfile, so npm has already verified the package against this integrity.
+const lock = JSON.parse(readFileSync(join(prefix, "package-lock.json"), "utf8")) as {
+  packages: Record<string, { version: string; integrity: string }>;
+};
+const { version, integrity } = lock.packages["node_modules/@velella/ebb"]!;
 const work = mkdtempSync(join(tmpdir(), "ebb-accept-"));
 const run = (command: string, args: string[], input?: string) =>
   execFileSync(command, args, { cwd: work, encoding: "utf8", input, maxBuffer: 64 * 1024 * 1024 });
 
-const tarball = run("npm", ["pack", `@velella/ebb@${version}`, "--silent"]).trim();
-const digest = createHash("sha256")
-  .update(readFileSync(join(work, tarball)))
-  .digest("hex");
-run("npm", ["install", `./${tarball}`, "--ignore-scripts", "--no-audit", "--no-fund"]);
-const root = join(work, "node_modules/@velella/ebb");
+const root = resolve(prefix, "node_modules/@velella/ebb");
 const load = (file: string) => import(pathToFileURL(join(root, "dist/src", file)).href);
 const api = (await load("index.js")) as typeof import("../../src/index.js");
 const { loadDataFile } = (await load("data-source.js")) as typeof import("../../src/data-source.js");
@@ -149,7 +148,7 @@ const header = {
   commit: tag.split("\t")[0] || null,
   run: id ? `${server}/${repository}/actions/runs/${id}` : null,
   version,
-  packageDigest: { sha256: digest },
+  packageDigest: { integrity },
   dataVersion: dataStatus.dataVersion ?? dataStatus.version ?? null,
 };
 mkdirSync(out, { recursive: true });
