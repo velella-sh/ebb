@@ -559,6 +559,43 @@ jobs:
             gh pr create --head "$branch" --base main --title "$title" --body-file github-release-notes.md
           fi
 
+      - name: Point the fixed address at the newest data release
+        if: steps.publish.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS_TAG: ${{ steps.check_needed.outputs.previous_tag }}
+        run: |
+          # data-latest is one rolling release with fixed asset names. The dated releases stay the record.
+          set -euo pipefail
+          newest=$(printf '%s\n' "${PREVIOUS_TAG#data-v}" "$VERSION" | sort -V | tail -n 1)
+          if [ "$newest" != "$VERSION" ]; then
+            echo "data-v$VERSION is older than $PREVIOUS_TAG. The fixed address is unchanged."
+            exit 0
+          fi
+          mkdir latest latest-check
+          cp "$BUNDLE" latest/ebb-data-latest.json
+          cp "$BUNDLE.sigstore.json" latest/ebb-data-latest.json.sigstore.json
+          cp out/release-log.jsonl out/release-log.jsonl.sigstore.json latest/
+          (cd latest && sha256sum ebb-data-latest.json > ebb-data-latest.json.sha256)
+          if ! gh release view data-latest >/dev/null 2>&1; then
+            gh release create data-latest --target "$GITHUB_SHA" --latest=false \
+              --title "Latest lifecycle data" \
+              --notes "Fixed address for the newest signed data. Verify before use: https://velella.sh/ebb/verify/"
+          fi
+          gh release upload data-latest latest/* --clobber
+          for file in latest/*; do
+            curl --fail --location --silent --show-error --retry 5 --retry-all-errors \
+              --output "latest-check/${file#latest/}" \
+              "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/data-latest/${file#latest/}"
+          done
+          cd latest-check
+          sha256sum --check --strict ebb-data-latest.json.sha256
+          cosign verify-blob \
+            --bundle ebb-data-latest.json.sigstore.json \
+            --certificate-oidc-issuer "${OIDC_ISSUER}" \
+            --certificate-identity-regexp "${IDENTITY_PATTERN}" \
+            ebb-data-latest.json
+
       - name: Report the verified checkout and published tag to the weekly workflow
         if: inputs.source_run
         env:

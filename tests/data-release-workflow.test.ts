@@ -896,3 +896,69 @@ test("only the primary v2 bundle is built, signed and logged", () => {
   assert.match(commands, /cosign verify-blob/);
   assert.match(commands, /append previous-log.jsonl --bundle "\$\{BUNDLE\}"/);
 });
+
+test("the fixed address only moves forward, after the dated release is published", {
+  skip: process.platform === "win32" || spawnSync("sha256sum", ["--version"]).status !== 0,
+}, async (t) => {
+  const publish = job.steps.findIndex(({ id }) => id === "publish");
+  const index = job.steps.findIndex(({ name }) => name === "Point the fixed address at the newest data release");
+  assert.ok(publish >= 0 && index > publish);
+  const step = job.steps[index]!;
+  assert.equal(step.if, "steps.publish.outputs.published == 'true'");
+
+  const script = `gh() {
+    case "$2" in
+      view) return 1 ;;
+      create) echo "create $3" >> calls ;;
+      upload) shift 3; for file in "$@"; do [ "$file" = --clobber ] || echo "$file" >> calls; done ;;
+    esac
+  }
+  curl() {
+    while [ "$1" != --output ]; do shift; done
+    cp "latest/\${2#latest-check/}" "$2"
+  }
+  cosign() { [ "$1" = verify-blob ]; }
+  ${step.run}`;
+  for (const [previous, moved] of [
+    ["", true],
+    ["data-v2026.11.21.9", true],
+    ["data-v2026.11.22", false],
+  ] as const) {
+    const cwd = await stepDirectory(t);
+    await mkdir(join(cwd, "out"));
+    for (const name of [
+      "bundle.json",
+      "bundle.json.sigstore.json",
+      "release-log.jsonl",
+      "release-log.jsonl.sigstore.json",
+    ])
+      await writeFile(join(cwd, "out", name), name);
+    await writeFile(join(cwd, "calls"), "");
+    const result = runStep(cwd, script, {
+      VERSION: "2026.11.21.10",
+      BUNDLE: "out/bundle.json",
+      PREVIOUS_TAG: previous,
+      GITHUB_SHA: "0".repeat(40),
+      GITHUB_SERVER_URL: "https://github.com",
+      GITHUB_REPOSITORY: "velella-sh/ebb",
+      OIDC_ISSUER: "issuer",
+      IDENTITY_PATTERN: "signer",
+    });
+    assert.equal(result.status, 0, result.stderr);
+    const calls = (await readFile(join(cwd, "calls"), "utf8")).split("\n").filter(Boolean).sort();
+    assert.deepEqual(
+      calls,
+      moved
+        ? [
+            "create data-latest",
+            "latest/ebb-data-latest.json",
+            "latest/ebb-data-latest.json.sha256",
+            "latest/ebb-data-latest.json.sigstore.json",
+            "latest/release-log.jsonl",
+            "latest/release-log.jsonl.sigstore.json",
+          ]
+        : [],
+      previous,
+    );
+  }
+});
