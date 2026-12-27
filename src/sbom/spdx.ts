@@ -6,7 +6,6 @@ import {
   evidenceComment,
   evidenceFor,
   isEbbReference,
-  isRecord,
   isSupportDeadline,
   previousValue,
   records,
@@ -14,41 +13,14 @@ import {
 } from "./model.js";
 import type { UnmaintainedEvidence } from "../data-update/unmaintained.js";
 import type { EnrichSbomOptions } from "./index.js";
+import { jsonLdRecords, spdxPackageIdentity } from "./document.js";
 import { type PredictionWrite, predictionFor } from "./predictions.js";
 import { annotatePredictionSpdx2, annotateSpdx2, spdx3Annotations } from "./spdx-annotations.js";
 
 const spdx2ReferenceType = "LocationRef-ebb-lifecycle";
 const supportLevel = "endOfSupport";
 
-function jsonLdRecords(value: unknown, key: string): JsonRecord[] {
-  return isRecord(value) ? [value] : records(value, key);
-}
-
-/** The declared Package URL and version of an SPDX package, with the JSON path of each. */
-export function spdxPackageIdentity(
-  pkg: JsonRecord,
-  spdx3: boolean,
-): { purl: unknown; purlPath: (string | number)[]; version: unknown; versionPath: [string] } {
-  let purl: unknown = pkg.software_packageUrl;
-  let purlPath: (string | number)[] = ["software_packageUrl"];
-  if (spdx3 && purl === undefined) {
-    const identifiers = jsonLdRecords(pkg.externalIdentifier, "externalIdentifier");
-    const index = identifiers.findIndex((id) => id.externalIdentifierType === "packageUrl");
-    purl = identifiers[index]?.identifier;
-    purlPath = ["externalIdentifier", ...(Array.isArray(pkg.externalIdentifier) ? [index] : []), "identifier"];
-  } else if (!spdx3) {
-    const refs = records(pkg.externalRefs, "externalRefs");
-    const index = refs.findIndex((ref) => ref.referenceCategory === "PACKAGE-MANAGER" && ref.referenceType === "purl");
-    purl = refs[index]?.referenceLocator;
-    purlPath = ["externalRefs", index, "referenceLocator"];
-  }
-  return {
-    purl,
-    purlPath,
-    version: spdx3 ? pkg.software_packageVersion : pkg.versionInfo,
-    versionPath: [spdx3 ? "software_packageVersion" : "versionInfo"],
-  };
-}
+export { spdxPackageIdentity };
 
 function enrichPackage(
   pkg: JsonRecord,

@@ -5672,7 +5672,9 @@
       "callers": [
         "tests/explorer.test.ts",
         "tests/site-data-signed.test.ts",
-        "tools/site-data/pages.ts"
+        "tools/site-data/pages.ts",
+        "tools/site-data/time-slider/model.ts",
+        "tools/site-data/time-slider/tool.ts"
       ],
       "folder": "tools/site-data",
       "unused": false,
@@ -5881,6 +5883,36 @@
         "tools/site-data/timeline.ts"
       ],
       "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/time-slider/input.ts",
+      "callers": [
+        "tests/site-data/time-slider.test.ts",
+        "tools/site-data/time-slider/tool.ts"
+      ],
+      "folder": "tools/site-data/time-slider",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/time-slider/model.ts",
+      "callers": [
+        "tests/site-data/time-slider.test.ts",
+        "tools/site-data/time-slider/tool.ts"
+      ],
+      "folder": "tools/site-data/time-slider",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/time-slider/tool.ts",
+      "callers": [
+        "tests/site-data/time-slider.test.ts",
+        "tools/site-data/pages.ts"
+      ],
+      "folder": "tools/site-data/time-slider",
       "unused": false,
       "oneOff": false
     },

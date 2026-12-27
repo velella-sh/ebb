@@ -94,9 +94,13 @@ jobs:
           bundle="ebb-data-${SITE_DATA_VERSION}.json"
           gh release download "data-v${SITE_DATA_VERSION}" --repo velella-sh/ebb --dir "$release_dir" \
             --pattern "$bundle" --pattern "$bundle.sigstore.json" \
-            --pattern release-log.jsonl --pattern release-log.jsonl.sigstore.json
+            --pattern release-log.jsonl --pattern release-log.jsonl.sigstore.json \
+            --pattern "ebb-lines-${SITE_DATA_VERSION}.idx" --pattern "ebb-lines-${SITE_DATA_VERSION}.idx.sigstore.json"
           git fetch --depth=1 https://github.com/velella-sh/ebb.git "refs/tags/data-v${SITE_DATA_VERSION}"
           args=()
+          if [ -f "$release_dir/ebb-lines-${SITE_DATA_VERSION}.idx" ]; then
+            args+=(--line-index "$release_dir/ebb-lines-${SITE_DATA_VERSION}.idx")
+          fi
           if [ "$SITE_DATA_VERSION" = "2026.11.11" ]; then
             args+=(--historical-verifier "$RUNNER_TEMP/site-tools/node_modules/@velella/ebb")
           fi
@@ -159,7 +163,7 @@ jobs:
         run: |
           tools="$RUNNER_TEMP/site-tools"
           # Lateen ships its checks as TypeScript, which Node cannot load from node_modules: bundle them once.
-          node_modules/.bin/esbuild "$tools/node_modules/@velella/lateen/visual/index.ts" --bundle --platform=node --format=esm \
+          node_modules/.bin/esbuild "$tools/node_modules/@velella/lateen/dist/visual.js" --bundle --platform=node --format=esm \
             --external:playwright --outfile="$tools/lateen-visual.mjs" --log-level=error
           cat > "$tools/site-checks.mjs" <<'EOF'
           import { readdirSync } from "node:fs";
@@ -195,6 +199,25 @@ jobs:
             await explorer.waitForURL(server.url + rulePath);
             await explorer.getByText("npm.package.request.deprecated", { exact: true }).first().waitFor();
             await explorer.close();
+            // The time slider must never send a package name anywhere (#3204).
+            const slider = await browser.newPage({ viewport: { width: 380, height: 800 } });
+            const leaks = [];
+            slider.on("request", (request) => {
+              if (/left-pad|pkg(:|%3a)/i.test(request.url() + (request.postData() ?? ""))) leaks.push(request.url());
+            });
+            await slider.goto(server.url + "/ebb/time-slider/");
+            await slider.locator("[data-tool-paste-input]").fill("pkg:npm/request@2.88.2\npkg:npm/left-pad@1.3.0");
+            await slider.getByRole("button", { name: "Run", exact: true }).focus();
+            await slider.keyboard.press("Enter");
+            const month = slider.locator(".tool-island-slider");
+            await month.focus();
+            const before = await month.getAttribute("aria-valuetext");
+            await slider.keyboard.press("ArrowLeft");
+            if ((await month.getAttribute("aria-valuetext")) === before) throw new Error("The slider ignores the keyboard.");
+            const wide = await slider.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+            if (wide) throw new Error("The time slider page scrolls sideways at 380px.");
+            if (leaks.length) throw new Error(`Package names left the browser: ${leaks.join(" ")}`);
+            await slider.close();
 
             for (const [width, w] of Object.entries(widths)) {
               for (const theme of ["light", "dark"]) {

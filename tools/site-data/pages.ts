@@ -400,8 +400,11 @@ export async function writeSitePages(options: {
     writeFile(join(out, "products.json"), `${JSON.stringify(uniqueLabels(products), null, 2)}\n`),
     writeFile(join(out, "release-lines.json"), `${JSON.stringify(uniqueLabels(releaseLines), null, 2)}\n`),
     build({
-      entryPoints: [fileURLToPath(new URL("./explorer.js", import.meta.url))],
-      outfile: join(out, "explorer.js"),
+      entryPoints: {
+        explorer: fileURLToPath(new URL("./explorer.js", import.meta.url)),
+        "time-slider": fileURLToPath(new URL("./time-slider/tool.js", import.meta.url)),
+      },
+      outdir: out,
       bundle: true,
       format: "esm",
       platform: "browser",
