@@ -217,6 +217,12 @@ jobs:
             const wide = await slider.evaluate(() => document.documentElement.scrollWidth > innerWidth);
             if (wide) throw new Error("The time slider page scrolls sideways at 380px.");
             if (leaks.length) throw new Error(`Package names left the browser: ${leaks.join(" ")}`);
+            // A result can be saved as a card and shared as a link that keeps the list after "#".
+            const card = slider.getByRole("link", { name: /ebb-card-/ });
+            if ((await card.count()) !== 1) throw new Error("The time slider offers no card to save.");
+            await slider.locator('a[href^="/ebb/time-slider/#"]').click();
+            await slider.getByRole("button", { name: "Copy link" }).waitFor();
+            if (leaks.length) throw new Error(`Package names left the browser: ${leaks.join(" ")}`);
             // An example opens by keyboard, without a file, and its address can be shared (#3206).
             await slider.getByRole("link", { name: "Rails", exact: true }).focus();
             await slider.keyboard.press("Enter");

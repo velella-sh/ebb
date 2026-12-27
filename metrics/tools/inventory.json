@@ -5890,6 +5890,7 @@
       "path": "tools/site-data/time-slider/input.ts",
       "callers": [
         "tests/site-data/time-slider.test.ts",
+        "tools/site-data/time-slider/share.ts",
         "tools/site-data/time-slider/tool.ts"
       ],
       "folder": "tools/site-data/time-slider",
@@ -5898,6 +5899,16 @@
     },
     {
       "path": "tools/site-data/time-slider/model.ts",
+      "callers": [
+        "tests/site-data/time-slider.test.ts",
+        "tools/site-data/time-slider/tool.ts"
+      ],
+      "folder": "tools/site-data/time-slider",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/time-slider/share.ts",
       "callers": [
         "tests/site-data/time-slider.test.ts",
         "tools/site-data/time-slider/tool.ts"

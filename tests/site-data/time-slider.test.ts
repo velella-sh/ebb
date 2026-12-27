@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { STACKS } from "../../examples/stacks/stacks.js";
 import type { ExplorerData } from "../../tools/site-data/explorer.js";
 import { MAX_INPUT_BYTES, MAX_PACKAGES, parseInput } from "../../tools/site-data/time-slider/input.js";
+import { MAX_LINK_CHARS, readShared, shareLink } from "../../tools/site-data/time-slider/share.js";
 import slider, { rowTimeline, timeSlider } from "../../tools/site-data/time-slider/tool.js";
 import { notRecentSince, statusAt, timelineRows } from "../../tools/site-data/time-slider/model.js";
 
@@ -106,8 +107,52 @@ test("each example list parses whole, and an address opens it by name only", asy
     const packages = list.split("\n").length;
     assert.equal(parseInput(list).skipped, 0, name);
     const result = await slider.run({ kind: "url", value: name }, context);
-    assert.equal(result.records.length, packages, name);
+    // One row per package, then the share link.
+    assert.equal(result.records.length, packages + 1, name);
   }
   for (const value of ["pkg:npm/request@2.88.2", "toString"])
     assert.equal((await slider.run({ kind: "url", value }, context)).status, "error", value);
+});
+
+test("a share link carries exactly the listed packages in the fragment", () => {
+  const { packages } = parseInput("pkg:npm/%40angular/core@17.0.0\npkg:npm/left-pad\npkg:pypi/django 4.2'<b>");
+  const link = shareLink(packages)!;
+  const [page, fragment] = link.split("#");
+  assert.equal(page, "/ebb/time-slider/");
+  assert.doesNotMatch(link, /[\s"'<>\\?]/u);
+  // The page decodes the fragment before it hands it to the tool.
+  assert.deepEqual(readShared(decodeURIComponent(fragment!)).packages, packages);
+  const many = Array.from({ length: 1000 }, (_, i) => ({ purl: `pkg:npm/a${i}` }));
+  assert.equal(shareLink(many), undefined);
+});
+
+test("a share link that was tampered with is rejected whole", async () => {
+  for (const value of [
+    "[",
+    "[]",
+    "{}",
+    '["pkg:npm/a"]',
+    '[["request"]]',
+    '[["pkg:npm/a@1.0.0"]]',
+    '[["pkg:npm/a",1]]',
+    '[["pkg:npm/a","1","2"]]',
+    '[["pkg:npm/a"],["nope"]]',
+    `[["pkg:npm/a","${"1".repeat(MAX_LINK_CHARS)}"]]`,
+  ])
+    assert.throws(() => readShared(value), /cannot be read/u, value.slice(0, 40));
+  const context = { data: async () => new TextEncoder().encode('{"dataVersion":"2026.12.19","rules":[]}') };
+  const result = await slider.run({ kind: "url", value: '[["request"]]' }, context);
+  assert.equal(result.status, "error");
+});
+
+test("a result has a card with counts, date, data version and a text alternative, and no names", async () => {
+  const data: ExplorerData = { dataVersion: "2026.12.19", rules: [] };
+  const result = await timeSlider("pkg:npm/left-pad@1.3.0", data, new Uint8Array(), "2026-12-27");
+  const card = "downloads" in result ? result.downloads?.[0] : undefined;
+  assert.equal(card?.name, "ebb-card-2026-12-27.svg");
+  assert.match(
+    card!.text,
+    /<desc id="d">1 package: 1 No data\. Date 2026-12-27 · data version 2026\.12\.19\.<\/desc>/u,
+  );
+  assert.doesNotMatch(card!.text, /left-pad/u);
 });
