@@ -4,8 +4,6 @@ on:
   schedule:
     - cron: "43 6 * * 2" # Weekly refresh of the top-package cohort, away from the full hour
   workflow_dispatch:
-  push:
-    branches: [feat/registry-crawl] # temporary: records the first full run before the merge
 
 permissions: {}
 
