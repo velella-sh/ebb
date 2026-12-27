@@ -7,6 +7,8 @@ permalink: /compare/
 
 ::link-card{href="/release-comparisons/" title="Compare release lines for a product"}
 
+::link-card{href="/open-benchmark/" title="Run the open benchmark against free tools"}
+
 # Comparing Software Lifecycle Sources
 
 *Checked on: 2026-11-16*
