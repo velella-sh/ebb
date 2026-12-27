@@ -35,6 +35,7 @@
     "tools/workflows/inventory.ts"
   ],
   "ignoreDependencies": ["lru-cache", "uuid"],
+  "ignoreUnresolved": ["./deny-network.mjs", "./rss.mjs"],
   "ignoreIssues": {
     "bench/check.bench.ts": ["exports"],
     "evals/**": ["exports", "types"],
