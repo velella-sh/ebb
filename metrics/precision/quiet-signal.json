@@ -1,0 +1,2130 @@
+{
+  "schemaVersion": "ebb.signal-accuracy.v1",
+  "measuredAt": "2026-12-27",
+  "commit": "4a0234133dce228169571c24d23edfe8362afc1f",
+  "asOf": "2026-12-27",
+  "revision": "4a0234133dce228169571c24d23edfe8362afc1f",
+  "set": "metrics/precision/quiet-signal-set.json",
+  "items": [
+    {
+      "slice": "all",
+      "lines": 213,
+      "packages": 66,
+      "results": [
+        {
+          "months": 6,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 5,
+            "rate": 0,
+            "interval": [
+              0,
+              0.43449149475208104
+            ]
+          },
+          "misses": {
+            "errors": 26,
+            "total": 208,
+            "rate": 0.125,
+            "interval": [
+              0.08674834450762287,
+              0.17685238358355473
+            ]
+          }
+        },
+        {
+          "months": 6,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 5,
+            "rate": 0,
+            "interval": [
+              0,
+              0.43449149475208104
+            ]
+          },
+          "misses": {
+            "errors": 201,
+            "total": 208,
+            "rate": 0.9663461538461539,
+            "interval": [
+              0.932174138958779,
+              0.9836044427739876
+            ]
+          }
+        },
+        {
+          "months": 12,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 5,
+            "rate": 0,
+            "interval": [
+              0,
+              0.43449149475208104
+            ]
+          },
+          "misses": {
+            "errors": 36,
+            "total": 208,
+            "rate": 0.17307692307692307,
+            "interval": [
+              0.1277165326270253,
+              0.23029435852938596
+            ]
+          }
+        },
+        {
+          "months": 12,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 5,
+            "rate": 0,
+            "interval": [
+              0,
+              0.43449149475208104
+            ]
+          },
+          "misses": {
+            "errors": 201,
+            "total": 208,
+            "rate": 0.9663461538461539,
+            "interval": [
+              0.932174138958779,
+              0.9836044427739876
+            ]
+          }
+        },
+        {
+          "months": 18,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 5,
+            "rate": 0,
+            "interval": [
+              0,
+              0.43449149475208104
+            ]
+          },
+          "misses": {
+            "errors": 47,
+            "total": 208,
+            "rate": 0.22596153846153846,
+            "interval": [
+              0.1743939795353577,
+              0.28746809099281057
+            ]
+          }
+        },
+        {
+          "months": 18,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 5,
+            "rate": 0,
+            "interval": [
+              0,
+              0.43449149475208104
+            ]
+          },
+          "misses": {
+            "errors": 203,
+            "total": 208,
+            "rate": 0.9759615384615384,
+            "interval": [
+              0.9449709677149583,
+              0.989689646630855
+            ]
+          }
+        },
+        {
+          "months": 24,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 5,
+            "rate": 0,
+            "interval": [
+              0,
+              0.43449149475208104
+            ]
+          },
+          "misses": {
+            "errors": 58,
+            "total": 208,
+            "rate": 0.27884615384615385,
+            "interval": [
+              0.22233614247195496,
+              0.34337710742797034
+            ]
+          }
+        },
+        {
+          "months": 24,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 5,
+            "rate": 0,
+            "interval": [
+              0,
+              0.43449149475208104
+            ]
+          },
+          "misses": {
+            "errors": 204,
+            "total": 208,
+            "rate": 0.9807692307692307,
+            "interval": [
+              0.951604766511236,
+              0.9924968641411005
+            ]
+          }
+        },
+        {
+          "months": 36,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 5,
+            "rate": 0,
+            "interval": [
+              0,
+              0.43449149475208104
+            ]
+          },
+          "misses": {
+            "errors": 75,
+            "total": 208,
+            "rate": 0.3605769230769231,
+            "interval": [
+              0.29839468075052766,
+              0.42781584636029485
+            ]
+          }
+        },
+        {
+          "months": 36,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 5,
+            "rate": 0,
+            "interval": [
+              0,
+              0.43449149475208104
+            ]
+          },
+          "misses": {
+            "errors": 205,
+            "total": 208,
+            "rate": 0.9855769230769231,
+            "interval": [
+              0.9584596153049924,
+              0.9950830316538678
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slice": "npm",
+      "lines": 117,
+      "packages": 21,
+      "results": [
+        {
+          "months": 6,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 20,
+            "total": 115,
+            "rate": 0.17391304347826086,
+            "interval": [
+              0.11549589521930297,
+              0.25341196196202076
+            ]
+          }
+        },
+        {
+          "months": 6,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 113,
+            "total": 115,
+            "rate": 0.9826086956521739,
+            "interval": [
+              0.9387986235183484,
+              0.9952177478532923
+            ]
+          }
+        },
+        {
+          "months": 12,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 28,
+            "total": 115,
+            "rate": 0.24347826086956523,
+            "interval": [
+              0.17416253017380065,
+              0.32937831747550733
+            ]
+          }
+        },
+        {
+          "months": 12,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 113,
+            "total": 115,
+            "rate": 0.9826086956521739,
+            "interval": [
+              0.9387986235183484,
+              0.9952177478532923
+            ]
+          }
+        },
+        {
+          "months": 18,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 38,
+            "total": 115,
+            "rate": 0.33043478260869563,
+            "interval": [
+              0.251169607074484,
+              0.4206624786598042
+            ]
+          }
+        },
+        {
+          "months": 18,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 114,
+            "total": 115,
+            "rate": 0.991304347826087,
+            "interval": [
+              0.952382104532502,
+              0.9984633906476368
+            ]
+          }
+        },
+        {
+          "months": 24,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 47,
+            "total": 115,
+            "rate": 0.40869565217391307,
+            "interval": [
+              0.3232130778320873,
+              0.5000811221786833
+            ]
+          }
+        },
+        {
+          "months": 24,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 114,
+            "total": 115,
+            "rate": 0.991304347826087,
+            "interval": [
+              0.952382104532502,
+              0.9984633906476368
+            ]
+          }
+        },
+        {
+          "months": 36,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 57,
+            "total": 115,
+            "rate": 0.4956521739130435,
+            "interval": [
+              0.4058997051926706,
+              0.5856857329030805
+            ]
+          }
+        },
+        {
+          "months": 36,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 114,
+            "total": 115,
+            "rate": 0.991304347826087,
+            "interval": [
+              0.952382104532502,
+              0.9984633906476368
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slice": "nuget",
+      "lines": 8,
+      "packages": 2,
+      "results": [
+        {
+          "months": 6,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 2,
+            "total": 8,
+            "rate": 0.25,
+            "interval": [
+              0.07147768885802765,
+              0.5907301208974108
+            ]
+          }
+        },
+        {
+          "months": 6,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 8,
+            "total": 8,
+            "rate": 1,
+            "interval": [
+              0.6755843804891231,
+              1
+            ]
+          }
+        },
+        {
+          "months": 12,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 2,
+            "total": 8,
+            "rate": 0.25,
+            "interval": [
+              0.07147768885802765,
+              0.5907301208974108
+            ]
+          }
+        },
+        {
+          "months": 12,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 8,
+            "total": 8,
+            "rate": 1,
+            "interval": [
+              0.6755843804891231,
+              1
+            ]
+          }
+        },
+        {
+          "months": 18,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 2,
+            "total": 8,
+            "rate": 0.25,
+            "interval": [
+              0.07147768885802765,
+              0.5907301208974108
+            ]
+          }
+        },
+        {
+          "months": 18,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 8,
+            "total": 8,
+            "rate": 1,
+            "interval": [
+              0.6755843804891231,
+              1
+            ]
+          }
+        },
+        {
+          "months": 24,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 2,
+            "total": 8,
+            "rate": 0.25,
+            "interval": [
+              0.07147768885802765,
+              0.5907301208974108
+            ]
+          }
+        },
+        {
+          "months": 24,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 8,
+            "total": 8,
+            "rate": 1,
+            "interval": [
+              0.6755843804891231,
+              1
+            ]
+          }
+        },
+        {
+          "months": 36,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 4,
+            "total": 8,
+            "rate": 0.5,
+            "interval": [
+              0.2152125268244419,
+              0.7847874731755581
+            ]
+          }
+        },
+        {
+          "months": 36,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 8,
+            "total": 8,
+            "rate": 1,
+            "interval": [
+              0.6755843804891231,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slice": "packagist",
+      "lines": 51,
+      "packages": 35,
+      "results": [
+        {
+          "months": 6,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 4,
+            "total": 49,
+            "rate": 0.08163265306122448,
+            "interval": [
+              0.03220229624171222,
+              0.19189387041486136
+            ]
+          }
+        },
+        {
+          "months": 6,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 49,
+            "total": 49,
+            "rate": 1,
+            "interval": [
+              0.9272997032640948,
+              0.9999999999999998
+            ]
+          }
+        },
+        {
+          "months": 12,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 4,
+            "total": 49,
+            "rate": 0.08163265306122448,
+            "interval": [
+              0.03220229624171222,
+              0.19189387041486136
+            ]
+          }
+        },
+        {
+          "months": 12,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 49,
+            "total": 49,
+            "rate": 1,
+            "interval": [
+              0.9272997032640948,
+              0.9999999999999998
+            ]
+          }
+        },
+        {
+          "months": 18,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 4,
+            "total": 49,
+            "rate": 0.08163265306122448,
+            "interval": [
+              0.03220229624171222,
+              0.19189387041486136
+            ]
+          }
+        },
+        {
+          "months": 18,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 49,
+            "total": 49,
+            "rate": 1,
+            "interval": [
+              0.9272997032640948,
+              0.9999999999999998
+            ]
+          }
+        },
+        {
+          "months": 24,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 4,
+            "total": 49,
+            "rate": 0.08163265306122448,
+            "interval": [
+              0.03220229624171222,
+              0.19189387041486136
+            ]
+          }
+        },
+        {
+          "months": 24,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 49,
+            "total": 49,
+            "rate": 1,
+            "interval": [
+              0.9272997032640948,
+              0.9999999999999998
+            ]
+          }
+        },
+        {
+          "months": 36,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 7,
+            "total": 49,
+            "rate": 0.14285714285714285,
+            "interval": [
+              0.07096333720544586,
+              0.2666797318916292
+            ]
+          }
+        },
+        {
+          "months": 36,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 49,
+            "total": 49,
+            "rate": 1,
+            "interval": [
+              0.9272997032640948,
+              0.9999999999999998
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slice": "pypi",
+      "lines": 36,
+      "packages": 7,
+      "results": [
+        {
+          "months": 6,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 0,
+            "total": 36,
+            "rate": 0,
+            "interval": [
+              0,
+              0.09642183044857634
+            ]
+          }
+        },
+        {
+          "months": 6,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 31,
+            "total": 36,
+            "rate": 0.8611111111111112,
+            "interval": [
+              0.7134014871960682,
+              0.9391827463688489
+            ]
+          }
+        },
+        {
+          "months": 12,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 2,
+            "total": 36,
+            "rate": 0.05555555555555555,
+            "interval": [
+              0.015369663767066846,
+              0.18144974107611211
+            ]
+          }
+        },
+        {
+          "months": 12,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 31,
+            "total": 36,
+            "rate": 0.8611111111111112,
+            "interval": [
+              0.7134014871960682,
+              0.9391827463688489
+            ]
+          }
+        },
+        {
+          "months": 18,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 3,
+            "total": 36,
+            "rate": 0.08333333333333333,
+            "interval": [
+              0.028748089271291792,
+              0.21827010276918848
+            ]
+          }
+        },
+        {
+          "months": 18,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 32,
+            "total": 36,
+            "rate": 0.8888888888888888,
+            "interval": [
+              0.7468487098496366,
+              0.9559343109125815
+            ]
+          }
+        },
+        {
+          "months": 24,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 5,
+            "total": 36,
+            "rate": 0.1388888888888889,
+            "interval": [
+              0.06081725363115098,
+              0.28659851280393195
+            ]
+          }
+        },
+        {
+          "months": 24,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 33,
+            "total": 36,
+            "rate": 0.9166666666666666,
+            "interval": [
+              0.7817298972308114,
+              0.9712519107287081
+            ]
+          }
+        },
+        {
+          "months": 36,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 7,
+            "total": 36,
+            "rate": 0.19444444444444445,
+            "interval": [
+              0.09752972019453349,
+              0.35028362063515206
+            ]
+          }
+        },
+        {
+          "months": 36,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 34,
+            "total": 36,
+            "rate": 0.9444444444444444,
+            "interval": [
+              0.8185502589238879,
+              0.9846303362329331
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slice": "rubygems",
+      "lines": 1,
+      "packages": 1,
+      "results": [
+        {
+          "months": 6,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 1,
+            "rate": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ]
+          },
+          "misses": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          }
+        },
+        {
+          "months": 6,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 1,
+            "rate": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ]
+          },
+          "misses": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          }
+        },
+        {
+          "months": 12,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 1,
+            "rate": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ]
+          },
+          "misses": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          }
+        },
+        {
+          "months": 12,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 1,
+            "rate": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ]
+          },
+          "misses": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          }
+        },
+        {
+          "months": 18,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 1,
+            "rate": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ]
+          },
+          "misses": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          }
+        },
+        {
+          "months": 18,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 1,
+            "rate": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ]
+          },
+          "misses": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          }
+        },
+        {
+          "months": 24,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 1,
+            "rate": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ]
+          },
+          "misses": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          }
+        },
+        {
+          "months": 24,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 1,
+            "rate": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ]
+          },
+          "misses": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          }
+        },
+        {
+          "months": 36,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 1,
+            "rate": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ]
+          },
+          "misses": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          }
+        },
+        {
+          "months": 36,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 1,
+            "rate": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ]
+          },
+          "misses": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          }
+        }
+      ]
+    },
+    {
+      "slice": "latest-line",
+      "lines": 10,
+      "packages": 10,
+      "results": [
+        {
+          "months": 6,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 3,
+            "rate": 0,
+            "interval": [
+              0,
+              0.5615060804490177
+            ]
+          },
+          "misses": {
+            "errors": 0,
+            "total": 7,
+            "rate": 0,
+            "interval": [
+              0,
+              0.35433884297520657
+            ]
+          }
+        },
+        {
+          "months": 6,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 3,
+            "rate": 0,
+            "interval": [
+              0,
+              0.5615060804490177
+            ]
+          },
+          "misses": {
+            "errors": 0,
+            "total": 7,
+            "rate": 0,
+            "interval": [
+              0,
+              0.35433884297520657
+            ]
+          }
+        },
+        {
+          "months": 12,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 3,
+            "rate": 0,
+            "interval": [
+              0,
+              0.5615060804490177
+            ]
+          },
+          "misses": {
+            "errors": 0,
+            "total": 7,
+            "rate": 0,
+            "interval": [
+              0,
+              0.35433884297520657
+            ]
+          }
+        },
+        {
+          "months": 12,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 3,
+            "rate": 0,
+            "interval": [
+              0,
+              0.5615060804490177
+            ]
+          },
+          "misses": {
+            "errors": 0,
+            "total": 7,
+            "rate": 0,
+            "interval": [
+              0,
+              0.35433884297520657
+            ]
+          }
+        },
+        {
+          "months": 18,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 3,
+            "rate": 0,
+            "interval": [
+              0,
+              0.5615060804490177
+            ]
+          },
+          "misses": {
+            "errors": 2,
+            "total": 7,
+            "rate": 0.2857142857142857,
+            "interval": [
+              0.08221716570901548,
+              0.6410709098517873
+            ]
+          }
+        },
+        {
+          "months": 18,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 3,
+            "rate": 0,
+            "interval": [
+              0,
+              0.5615060804490177
+            ]
+          },
+          "misses": {
+            "errors": 2,
+            "total": 7,
+            "rate": 0.2857142857142857,
+            "interval": [
+              0.08221716570901548,
+              0.6410709098517873
+            ]
+          }
+        },
+        {
+          "months": 24,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 3,
+            "rate": 0,
+            "interval": [
+              0,
+              0.5615060804490177
+            ]
+          },
+          "misses": {
+            "errors": 3,
+            "total": 7,
+            "rate": 0.42857142857142855,
+            "interval": [
+              0.1582169222626268,
+              0.7495457695909742
+            ]
+          }
+        },
+        {
+          "months": 24,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 3,
+            "rate": 0,
+            "interval": [
+              0,
+              0.5615060804490177
+            ]
+          },
+          "misses": {
+            "errors": 3,
+            "total": 7,
+            "rate": 0.42857142857142855,
+            "interval": [
+              0.1582169222626268,
+              0.7495457695909742
+            ]
+          }
+        },
+        {
+          "months": 36,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 3,
+            "rate": 0,
+            "interval": [
+              0,
+              0.5615060804490177
+            ]
+          },
+          "misses": {
+            "errors": 4,
+            "total": 7,
+            "rate": 0.5714285714285714,
+            "interval": [
+              0.2504542304090258,
+              0.8417830777373732
+            ]
+          }
+        },
+        {
+          "months": 36,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 3,
+            "rate": 0,
+            "interval": [
+              0,
+              0.5615060804490177
+            ]
+          },
+          "misses": {
+            "errors": 4,
+            "total": 7,
+            "rate": 0.5714285714285714,
+            "interval": [
+              0.2504542304090258,
+              0.8417830777373732
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slice": "older-line",
+      "lines": 203,
+      "packages": 61,
+      "results": [
+        {
+          "months": 6,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 26,
+            "total": 201,
+            "rate": 0.12935323383084577,
+            "interval": [
+              0.0898241115673677,
+              0.18278457729270758
+            ]
+          }
+        },
+        {
+          "months": 6,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 201,
+            "total": 201,
+            "rate": 1,
+            "interval": [
+              0.9812459969068782,
+              0.9999999999999998
+            ]
+          }
+        },
+        {
+          "months": 12,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 36,
+            "total": 201,
+            "rate": 0.1791044776119403,
+            "interval": [
+              0.13226856106642715,
+              0.2379765453963226
+            ]
+          }
+        },
+        {
+          "months": 12,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 201,
+            "total": 201,
+            "rate": 1,
+            "interval": [
+              0.9812459969068782,
+              0.9999999999999998
+            ]
+          }
+        },
+        {
+          "months": 18,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 45,
+            "total": 201,
+            "rate": 0.22388059701492538,
+            "interval": [
+              0.1717398803651895,
+              0.28637800193996726
+            ]
+          }
+        },
+        {
+          "months": 18,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 201,
+            "total": 201,
+            "rate": 1,
+            "interval": [
+              0.9812459969068782,
+              0.9999999999999998
+            ]
+          }
+        },
+        {
+          "months": 24,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 55,
+            "total": 201,
+            "rate": 0.2736318407960199,
+            "interval": [
+              0.2166764914296653,
+              0.3390778084781659
+            ]
+          }
+        },
+        {
+          "months": 24,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 201,
+            "total": 201,
+            "rate": 1,
+            "interval": [
+              0.9812459969068782,
+              0.9999999999999998
+            ]
+          }
+        },
+        {
+          "months": 36,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 71,
+            "total": 201,
+            "rate": 0.35323383084577115,
+            "interval": [
+              0.29047208892285237,
+              0.421500479149258
+            ]
+          }
+        },
+        {
+          "months": 36,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 2,
+            "rate": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ]
+          },
+          "misses": {
+            "errors": 201,
+            "total": 201,
+            "rate": 1,
+            "interval": [
+              0.9812459969068782,
+              0.9999999999999998
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slice": "below-1.0",
+      "lines": 51,
+      "packages": 5,
+      "results": [
+        {
+          "months": 6,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 1,
+            "total": 51,
+            "rate": 0.0196078431372549,
+            "interval": [
+              0.003469603253442239,
+              0.10304807675589372
+            ]
+          }
+        },
+        {
+          "months": 6,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 50,
+            "total": 51,
+            "rate": 0.9803921568627451,
+            "interval": [
+              0.8969519232441061,
+              0.9965303967465577
+            ]
+          }
+        },
+        {
+          "months": 12,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 6,
+            "total": 51,
+            "rate": 0.11764705882352941,
+            "interval": [
+              0.05504998764172767,
+              0.2338110229779479
+            ]
+          }
+        },
+        {
+          "months": 12,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 50,
+            "total": 51,
+            "rate": 0.9803921568627451,
+            "interval": [
+              0.8969519232441061,
+              0.9965303967465577
+            ]
+          }
+        },
+        {
+          "months": 18,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 10,
+            "total": 51,
+            "rate": 0.19607843137254902,
+            "interval": [
+              0.11015224836299274,
+              0.3245834267449545
+            ]
+          }
+        },
+        {
+          "months": 18,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 50,
+            "total": 51,
+            "rate": 0.9803921568627451,
+            "interval": [
+              0.8969519232441061,
+              0.9965303967465577
+            ]
+          }
+        },
+        {
+          "months": 24,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 13,
+            "total": 51,
+            "rate": 0.2549019607843137,
+            "interval": [
+              0.1554562324126639,
+              0.38868544106148706
+            ]
+          }
+        },
+        {
+          "months": 24,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 50,
+            "total": 51,
+            "rate": 0.9803921568627451,
+            "interval": [
+              0.8969519232441061,
+              0.9965303967465577
+            ]
+          }
+        },
+        {
+          "months": 36,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 18,
+            "total": 51,
+            "rate": 0.35294117647058826,
+            "interval": [
+              0.23634305381259785,
+              0.4901419502718927
+            ]
+          }
+        },
+        {
+          "months": 36,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 51,
+            "total": 51,
+            "rate": 1,
+            "interval": [
+              0.9299509861127317,
+              0.9999999999999998
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slice": "ended-within-a-year",
+      "lines": 39,
+      "packages": 23,
+      "results": [
+        {
+          "months": 6,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 24,
+            "total": 39,
+            "rate": 0.6153846153846154,
+            "interval": [
+              0.45898781310078474,
+              0.7510883745299294
+            ]
+          }
+        },
+        {
+          "months": 6,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 39,
+            "total": 39,
+            "rate": 1,
+            "interval": [
+              0.910330146399761,
+              1
+            ]
+          }
+        },
+        {
+          "months": 12,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 34,
+            "total": 39,
+            "rate": 0.8717948717948718,
+            "interval": [
+              0.7329395096236953,
+              0.9439726505197168
+            ]
+          }
+        },
+        {
+          "months": 12,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 39,
+            "total": 39,
+            "rate": 1,
+            "interval": [
+              0.910330146399761,
+              1
+            ]
+          }
+        },
+        {
+          "months": 18,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 39,
+            "total": 39,
+            "rate": 1,
+            "interval": [
+              0.910330146399761,
+              1
+            ]
+          }
+        },
+        {
+          "months": 18,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 39,
+            "total": 39,
+            "rate": 1,
+            "interval": [
+              0.910330146399761,
+              1
+            ]
+          }
+        },
+        {
+          "months": 24,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 39,
+            "total": 39,
+            "rate": 1,
+            "interval": [
+              0.910330146399761,
+              1
+            ]
+          }
+        },
+        {
+          "months": 24,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 39,
+            "total": 39,
+            "rate": 1,
+            "interval": [
+              0.910330146399761,
+              1
+            ]
+          }
+        },
+        {
+          "months": 36,
+          "signal": "silent",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 39,
+            "total": 39,
+            "rate": 1,
+            "interval": [
+              0.910330146399761,
+              1
+            ]
+          }
+        },
+        {
+          "months": 36,
+          "signal": "quiet",
+          "falseAlarms": {
+            "errors": 0,
+            "total": 0,
+            "rate": null,
+            "interval": null
+          },
+          "misses": {
+            "errors": 39,
+            "total": 39,
+            "rate": 1,
+            "interval": [
+              0.910330146399761,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

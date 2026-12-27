@@ -4240,6 +4240,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/precision/quiet-signal.ts",
+      "callers": [
+        "docs/signal-accuracy.md",
+        "tests/precision/quiet-signal.test.ts"
+      ],
+      "folder": "tools/precision",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/precision/report.ts",
       "callers": [
         ".github/workflows/precision.yml",
