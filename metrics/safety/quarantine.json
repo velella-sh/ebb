@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 51942977563,
+  "lastRun": 52158147708,
   "events": [
     {
       "at": "2026-12-23T16:37:38.641Z",
@@ -58,23 +58,13 @@
       "reasons": [
         "publisher spike: google-cloud-functions-runtime"
       ]
+    },
+    {
+      "at": "2026-12-27T21:55:54.669Z",
+      "run": "52158147708",
+      "event": "dropped",
+      "hash": "bf5decdbe8f16b2a7853134ec02bc0085d1934b34f56970289abb2902e3deb21",
+      "reasons": []
     }
-  ],
-  "pending": {
-    "hash": "9cad4cf769f7386cd5a9e5343fd2c80ba8c689ed54aa4c5b9796d44f9515b861",
-    "confirmed": false,
-    "items": {
-      "serverless.google-cloud-functions.dotnet8": "03d1fc566e9ffd66",
-      "serverless.google-cloud-functions.nodejs22": "98b6d2c68c1919be",
-      "serverless.google-cloud-functions.php82": "53b7b3cdc236ea81",
-      "serverless.google-cloud-functions.ruby33": "b2638acd2fa5cd3b",
-      "serverless.google-cloud-functions.go111": "013910f081b1ef65",
-      "serverless.google-cloud-functions.go124": "ba00142a230cb541",
-      "serverless.google-cloud-functions.go125": "d3a27f6ef9bbc770",
-      "serverless.google-cloud-functions.nodejs18": "de7dd0e27b6b1ef2",
-      "serverless.google-cloud-functions.nodejs6": "9c8cfdb5894f7149",
-      "serverless.google-cloud-functions.nodejs8": "ff52612ec1c95b6c",
-      "serverless.google-cloud-functions.python310": "7093f804cb90540f"
-    }
-  }
+  ]
 }
