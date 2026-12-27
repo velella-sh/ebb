@@ -25,6 +25,9 @@ export interface ReleaseEvidence {
   recordedAt: string;
 }
 
+// Owner decisions: these shipped without the post-release evidence and cannot produce it after the fact.
+const withoutEvidence = ["0.3.1", "0.3.2"];
+
 export function reportFor(evidence: ReleaseEvidence): string {
   return `${JSON.stringify({ kind: "ebb-release-check-report", ...evidence }, null, 2)}\n`;
 }
@@ -34,8 +37,7 @@ export function withEntry(entries: unknown[], snapshot: object, evidence: Releas
   const entry = {
     ...snapshot,
     release: {
-      // 0.3.1 was recorded with the compact entry.
-      ...(newerThan(evidence.version, "0.2.6") && evidence.version !== "0.3.1" ? evidence : {}),
+      ...(newerThan(evidence.version, "0.2.6") && !withoutEvidence.includes(evidence.version) ? evidence : {}),
       version: evidence.version,
       commit: evidence.commit,
       dataVersion: evidence.dataVersion,
@@ -115,8 +117,7 @@ async function main(args: string[]): Promise<void> {
     ],
     recordedAt: new Date().toISOString(),
   };
-  // 0.3.1 shipped without this evidence and cannot produce it after the fact.
-  if (newerThan(version, "0.2.5") && version !== "0.3.1") {
+  if (newerThan(version, "0.2.5") && !withoutEvidence.includes(version)) {
     const directory = process.env.EBB_VERIFICATION_DIR;
     const dangerousWorkflow = score?.checks.find((c) => c.name === "Dangerous-Workflow")?.score;
     // The public Scorecard may not have rerun since publication; a snapshot that exists must pass.

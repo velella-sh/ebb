@@ -25,3 +25,7 @@ This decision resolves [#2498](https://github.com/velella-sh/ebb/issues/2498) an
 ## Tagging 0.3.2 by hand
 
 **2026-12-27.** The `v0.3.2` tag is pushed by hand instead of by `release-prepare.yml`. The version pull request (#3242) merged while its packed smoke test was failing. The fix (#3243) merged 90 seconds later, which cancelled CI on the version commit, so the tag job refused it. A later manual [dispatch](https://github.com/velella-sh/ebb/actions/runs/52021876856) failed because the version was already bumped, and left a failed `Check release conditions` check on that head. The tag goes on a later `main` commit whose checks all pass and that contains the smoke test fix.
+
+## Release 0.3.2 without post-release evidence
+
+**Owner decision, 2026-12-27.** Record 0.3.2 like 0.3.1: a compact entry and report, without the post-release verification evidence. The tagged commit has no coverage artifact, because the `coverage` job was skipped on it and cancelled on the version commit, and no site deployment of its own. Public package verification passed. Later versions need the full evidence.
