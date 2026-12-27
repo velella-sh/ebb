@@ -1094,7 +1094,8 @@
       "path": "tools/coverage/unknown-line.ts",
       "callers": [
         "package.json",
-        "tests/coverage-unknown-line.test.ts"
+        "tests/coverage-unknown-line.test.ts",
+        "tools/release/accept-published.ts"
       ],
       "folder": "tools/coverage",
       "unused": false,
@@ -4427,6 +4428,15 @@
         "tests/purl-migrate.test.ts"
       ],
       "folder": "tools/purl",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/release/accept-published.ts",
+      "callers": [
+        ".github/workflows/acceptance.yml"
+      ],
+      "folder": "tools/release",
       "unused": false,
       "oneOff": false
     },

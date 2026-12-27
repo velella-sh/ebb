@@ -10,6 +10,37 @@
   "cronCount": 42,
   "workflows": [
     {
+      "file": "acceptance.yml",
+      "triggers": {
+        "workflow_dispatch": {
+          "inputs": {
+            "version": {
+              "description": "Published @velella/ebb version",
+              "default": "0.3.2",
+              "type": "string"
+            }
+          }
+        },
+        "pull_request": {
+          "paths": [
+            ".github/workflows/acceptance.yml",
+            "tools/release/accept-published.ts"
+          ]
+        }
+      },
+      "permissions": {},
+      "jobs": {
+        "accept": {
+          "permissions": {
+            "contents": "read"
+          }
+        }
+      },
+      "runs": [],
+      "noRuns": true,
+      "everyRunFailed": false
+    },
+    {
       "file": "accuracy-bench.yml",
       "triggers": {
         "schedule": [
