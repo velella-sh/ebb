@@ -20,7 +20,7 @@ import { interval } from "./sample.js";
 
 export const SET_FILE = "metrics/precision/quiet-signal-set.json";
 export const RESULT_FILE = "metrics/precision/quiet-signal.json";
-export const thresholds = [6, 12, 18, 24, 36];
+const thresholds = [6, 12, 18, 24, 36];
 
 const END_EVENTS = new Set(["end-of-life", "end-of-support", "scheduled-end-of-life"]);
 const crawled: Record<string, CrawlRegistry> = {
@@ -102,7 +102,7 @@ export function labelLines(
 }
 
 /** The day `months` before `day`; a release on or before it is that old. */
-export function monthsBefore(day: string, months: number): string {
+function monthsBefore(day: string, months: number): string {
   const [year, month, date] = day.split("-").map(Number) as [number, number, number];
   return new Date(Date.UTC(year, month - 1 - months, date)).toISOString().slice(0, 10);
 }
