@@ -72,7 +72,7 @@ The whole crawl is downloaded and filtered locally.
 
 ## Results
 
-Reference day 2026-12-27, Ebb commit [`e73db9d0c`](https://github.com/velella-sh/ebb/tree/e73db9d0c2f842fa7aa16d84938edac5905b5eb9), 3,098 components. Every number on this page comes from [the results file](https://github.com/velella-sh/ebb/blob/main/metrics/benchmark/open-benchmark.json), which the command above reproduces and checks. Tool versions and data commits are in [`inputs.json`](https://github.com/velella-sh/ebb/blob/main/bench/open-benchmark/inputs.json).
+Reference day 2026-12-27, Ebb commit [`e73db9d0c`](https://github.com/velella-sh/ebb/tree/e73db9d0c2f842fa7aa16d84938edac5905b5eb9), 3,098 components. Every number on this page comes from [the results file](https://github.com/velella-sh/ebb/blob/main/metrics/benchmark/open-benchmark.json), which the command above reproduces and checks; [this CI run](https://github.com/velella-sh/ebb/actions/runs/52115347558) got the same numbers on Linux. Tool versions and data commits are in [`inputs.json`](https://github.com/velella-sh/ebb/blob/main/bench/open-benchmark/inputs.json).
 
 | Tool | Has data | Ended | Deprecated | Active | Quiet | Superseded |
 | --- | --- | --- | --- | --- | --- | --- |
