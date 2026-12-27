@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 51942977563,
+  "lastRun": 52158147708,
   "events": [
     {
       "at": "2026-12-23T15:54:43.276Z",
@@ -58,10 +58,19 @@
       "reasons": [
         "publisher spike: library"
       ]
+    },
+    {
+      "at": "2026-12-27T21:14:03.618Z",
+      "run": "52158147708",
+      "event": "confirmed",
+      "hash": "f236c53f9b192c37b3dd9d63f30c1f2ac87a3c5f468fbcd53f1ba1afc644ff04",
+      "reasons": [
+        "publisher spike: library"
+      ]
     }
   ],
   "pending": {
-    "hash": "398caf83404d5e0e58955ffdb2185d48cadb6bc75e9e4d0011e71d15773acb95",
+    "hash": "f236c53f9b192c37b3dd9d63f30c1f2ac87a3c5f468fbcd53f1ba1afc644ff04",
     "confirmed": false,
     "items": {
       "container.amazonlinux.eol-2018.03-and-older": "b47803fd537cd21e",
@@ -80,7 +89,6 @@
       "container.matomo.eol-5-and-older": "62dbf0731951abf7",
       "container.mysql.eol-8.3-and-older": "16480411780278fb",
       "container.oraclelinux.eol-7-and-older": "d4f16dbb9db4bf17",
-      "container.redis.eol-8.8-and-older": "973dadb3d6dd492a",
       "container.wordpress.eol-4.6-and-older": "b9fa6bae0533251d",
       "container.zookeeper.eol-3.8-and-older": "1a213ab7d909f73d",
       "container.caddy.eol-1-and-older": "2c54c7f4a15e321e",
@@ -90,11 +98,8 @@
       "container.golang.eol-1.25-and-older": "be5c6d82ceacc8f1",
       "container.mariadb.eol-10.10-and-older": "0fc8d9a46d83c56c",
       "container.phpmyadmin.eol-4.8-and-older": "ffd40cd4182bf445",
-      "container.python.eol-3.10-and-older": "01671267bea1123c",
-      "container.python.eol-3.11-and-older": "98913eaf54fa33f6",
       "container.redis.eol-6.0-and-older": "95d98ac2a4bdfe19",
       "container.redis.eol-6.2-and-older": "67dbf78ce7e2758a",
-      "container.ruby.eol-3.2-and-older": "bc52a914463c638d",
       "container.ruby.eol-3.3-and-older": "b52d8007266965e8",
       "container.traefik.eol-3.6-and-older": "0de00aed7b5d2348",
       "container.zookeeper.eol-3.7-and-older": "b3c8a61e6629123f",
@@ -108,5 +113,8 @@
       "container.host-ubuntu.eol-22.04-and-older": "removed",
       "container.postgres.eol-14-and-older": "removed"
     }
+  },
+  "resumeAfterFailures": {
+    "changed": "container.golang.eol-1.25-and-older"
   }
 }
