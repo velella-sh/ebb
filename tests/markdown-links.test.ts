@@ -150,6 +150,8 @@ describe("tools markdown scenarios", () => {
       const mk = (url: string) => ({ file: a, line: 1, text: "", url, isInternal: true });
       assert.deepEqual(resolveInternalLink(mk("#Sec"), root, map), { targetPath: a, anchor: "sec" });
       assert.equal(resolveInternalLink(mk("/alpha/"), root, map).targetPath, a);
+      assert.equal(resolveInternalLink(mk("?input=x"), root, map).targetPath, a);
+      assert.equal(resolveInternalLink(mk("top.md?input=x"), root, map).targetPath, join(root, "top.md"));
       assert.equal(resolveInternalLink(mk("/top.md"), root, map).targetPath, join(root, "top.md"));
       assert.equal(resolveInternalLink(mk("/ebb/only.md"), root, map).targetPath, join(docs, "only.md"));
       assert.equal(resolveInternalLink(mk("/only.md"), root, map).targetPath, join(docs, "only.md"));

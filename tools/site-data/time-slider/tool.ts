@@ -1,6 +1,7 @@
 /* The time slider's tool module: a package list or SBOM in, one dated row per package out. It runs
  * in the reader's browser and reads only the two data files the page declares. */
 
+import { STACKS } from "../../../examples/stacks/stacks.js";
 import { openLineIndex } from "../../../src/line-index.js";
 import { purlIdentity } from "../../../src/purl.js";
 import type { ExplorerData } from "../explorer.js";
@@ -75,21 +76,35 @@ export async function timeSlider(text: string, data: ExplorerData, lines: Uint8A
   };
 }
 
-type Input = { kind: "paste"; text: string } | { kind: "file"; bytes: Uint8Array };
+type Input = { kind: "paste"; text: string } | { kind: "file"; bytes: Uint8Array } | { kind: "url"; value: string };
+
+/** An address names an example and never carries a package list, so a link cannot plant one. */
+function textOf(input: Input): string {
+  if (input.kind === "paste") return input.text;
+  if (input.kind === "file") return new TextDecoder().decode(input.bytes);
+  return STACKS[input.value]!;
+}
 
 export default {
   contractVersion: 1,
   name: "ebb-time-slider",
-  inputs: ["paste", "file"],
+  inputs: ["paste", "file", "url"],
   accept: [".json", ".txt"],
   maxInputBytes: MAX_INPUT_BYTES,
   async run(input: Input, context: { data(name: string): Promise<Uint8Array> }) {
+    if (input.kind === "url" && !Object.hasOwn(STACKS, input.value)) {
+      return {
+        status: "error" as const,
+        message: `No example has this name. Use ${Object.keys(STACKS).join(", ")}.`,
+        records: [],
+      };
+    }
     const [rules, lines] = await Promise.all([
       context.data("_data/site-records/explorer.json"),
       context.data("_data/site-records/lines.idx"),
     ]);
     return timeSlider(
-      input.kind === "paste" ? input.text : new TextDecoder().decode(input.bytes),
+      textOf(input),
       JSON.parse(new TextDecoder().decode(rules)) as ExplorerData,
       lines,
       new Date().toISOString().slice(0, 10),

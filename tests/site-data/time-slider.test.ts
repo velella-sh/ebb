@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { STACKS } from "../../examples/stacks/stacks.js";
 import type { ExplorerData } from "../../tools/site-data/explorer.js";
 import { MAX_INPUT_BYTES, MAX_PACKAGES, parseInput } from "../../tools/site-data/time-slider/input.js";
-import { rowTimeline, timeSlider } from "../../tools/site-data/time-slider/tool.js";
+import slider, { rowTimeline, timeSlider } from "../../tools/site-data/time-slider/tool.js";
 import { notRecentSince, statusAt, timelineRows } from "../../tools/site-data/time-slider/model.js";
 
 test("timeline input reads package lists and SBOMs, and counts what it skips", () => {
@@ -92,4 +93,21 @@ test("the slider tool reports bad input as an error, and says when release activ
   const result = await timeSlider("pkg:npm/a@1.0.0", data, new Uint8Array(), "2026-12-27");
   assert.match(result.message, /no release activity/u);
   assert.deepEqual(result.records[0]?.timeline, [{ label: "No data" }]);
+});
+
+test("each example list parses whole, and an address opens it by name only", async () => {
+  const data: ExplorerData = { dataVersion: "2026.12.19", rules: [] };
+  const files: Record<string, Uint8Array> = {
+    "_data/site-records/explorer.json": new TextEncoder().encode(JSON.stringify(data)),
+    "_data/site-records/lines.idx": new Uint8Array(),
+  };
+  const context = { data: async (name: string) => files[name]! };
+  for (const [name, list] of Object.entries(STACKS)) {
+    const packages = list.split("\n").length;
+    assert.equal(parseInput(list).skipped, 0, name);
+    const result = await slider.run({ kind: "url", value: name }, context);
+    assert.equal(result.records.length, packages, name);
+  }
+  for (const value of ["pkg:npm/request@2.88.2", "toString"])
+    assert.equal((await slider.run({ kind: "url", value }, context)).status, "error", value);
 });
