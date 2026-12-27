@@ -12,32 +12,57 @@ permalink: /python/
 Install a pinned version into a virtual environment.
 
 ```sh
-python -m venv .venv
+python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install velella-ebb==0.1.1
+python -m pip install velella-ebb==0.4.0
 ```
 
 ## Check a component
 
-The reader evaluates a registry file you supply. Download one from the Ebb repository, for example the npm registry.
+Download the newest signed data from its fixed address and verify it in an empty directory. This needs curl and [Cosign](https://docs.sigstore.dev/cosign/system_config/installation/).
 
 ```sh
-curl -sSfLO https://raw.githubusercontent.com/velella-sh/ebb/main/registry/npm.json
+base=https://github.com/velella-sh/ebb/releases/download/data-latest
+for file in ebb-data-latest.json ebb-data-latest.json.sigstore.json ebb-data-latest.json.sha256; do
+  curl -fsSLO "$base/$file"
+done
+sha256sum --check ebb-data-latest.json.sha256
+cosign verify-blob --bundle ebb-data-latest.json.sigstore.json \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  --certificate-identity-regexp '^https://github\.com/velella-sh/ebb/\.github/workflows/data-release\.yml@refs/(?:tags/data-v\d{4}\.\d{2}\.\d{2}(?:\.\d+)?|heads/main)$' \
+  ebb-data-latest.json
 ```
+
+Save this as `check.py`.
 
 ```python
 from velella_ebb import load
 
-reader = load("npm.json")
+with open("ebb-data-latest.json.sha256") as file:
+    digest = file.read().split()[0]
+reader = load("ebb-data-latest.json", expected_sha256=digest)
 result = reader.check("pkg:npm/next", "12.3.4")
-print(result.status, result.event, result.deadline)
+print(result.verdict, result.event, result.deadline)
 for rule in result.matched_rules:
     print(rule["id"], rule["sources"][0]["url"])
 ```
 
-This prints `affected end-of-support 2023-10-26` and the rule `npm.package.next.12.support-end` with its source. The status is `affected`, `no-match` for a known component outside every matching range, or `unknown` when no evidence exists for the component. A version the rule cannot parse gives `invalid-version`. The reader supports SemVer, npm and PEP 440 ranges and raises `UnsupportedScheme` for other components.
+Run it.
 
-For signed data releases, verify the bundle with `cosign verify-blob` as described in [Verify a data release](https://velella.sh/ebb/verify/), then pass its SHA-256 to `load(path, expected_sha256=...)`. Use `read_declaration(project_directory)` to read a project's `lifecycle.json`. The [README](https://github.com/velella-sh/ebb-python#readme) covers aliases, predictions, historical results and declarations.
+```sh
+python check.py
+```
+
+It prints the same answer as `ebb check`.
+
+```text
+unsupported end-of-support 2023-10-26
+npm.package.next.12.support-end https://nextjs.org/support-policy
+```
+
+`result.verdict` is the status word that the Ebb TypeScript package and the other readers use: `deprecated`, `unsupported`, `end-of-life`, `removed` or `scheduled` when a rule matches, `ok` for a known component outside every range, and `no-data` when Ebb has no rules for the component or the version is older than every finished release line. `no-data` is not evidence of support. An applicable rule with an unparseable version gives `None`. The reader orders every VERS scheme that Ebb data uses. `apk`, `deb` and `rpm` ranges match only exact builds. Any other scheme raises `UnsupportedScheme`.
+
+Use `read_declaration(project_directory)` to read a project's `lifecycle.json`. The [README](https://github.com/velella-sh/ebb-python#readme) covers aliases, predictions, historical results and declarations.
 
 ## Conformance
 
@@ -56,8 +81,8 @@ Each release is published from the repository's release workflow with PyPI attes
 
 ```sh
 python -m pip install pypi-attestations==0.0.32
-python -m pip download --only-binary=:all: --no-deps --dest dist velella-ebb==0.1.1
+python -m pip download --only-binary=:all: --no-deps --dest dist velella-ebb==0.4.0
 python -m pypi_attestations verify pypi \
   --repository https://github.com/velella-sh/ebb-python \
-  dist/velella_ebb-0.1.1-py3-none-any.whl
+  dist/velella_ebb-0.4.0-py3-none-any.whl
 ```

@@ -1,0 +1,68 @@
+name: Reader quick starts
+
+on:
+  pull_request:
+    paths:
+      - docs/python.md
+      - docs/go.md
+      - tools/docs-examples/quickstart.ts
+      - tools/docs-examples/inventory.ts
+      - .github/workflows/quickstarts.yml
+  push:
+    branches: [main]
+    paths:
+      - docs/python.md
+      - docs/go.md
+  schedule:
+    - cron: "41 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quickstart:
+    name: ${{ matrix.guide }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - guide: docs/python.md
+          - guide: docs/go.md
+          - guide: ebb-python
+            base: https://github.com/velella-sh/ebb-python/blob/main/README.md
+          - guide: ebb-go
+            base: https://github.com/velella-sh/ebb-go/blob/main/README.md
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.26.x
+          cache: false
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - run: npm run build
+      # The guides run in a temporary directory outside this checkout.
+      - name: Run the published guide
+        env:
+          GUIDE: ${{ matrix.guide }}
+          BASE: ${{ matrix.base }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$BASE" ]]; then
+            curl --fail --location --silent --show-error \
+              "https://raw.githubusercontent.com/velella-sh/$GUIDE/main/README.md" --output "$RUNNER_TEMP/README.md"
+            node dist/tools/docs-examples/quickstart.js "$RUNNER_TEMP/README.md" "$BASE"
+          else
+            node dist/tools/docs-examples/quickstart.js "$GUIDE"
+          fi
