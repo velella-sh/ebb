@@ -193,7 +193,7 @@ async function changes(
 }
 
 async function npmPackage(get: Get, name: string, checked: string): Promise<PackageRecord> {
-  const response = await get(`https://registry.npmjs.org/${name.replace("/", "%2F")}`);
+  const response = await get(`https://registry.npmjs.org/${name.replaceAll("/", "%2F")}`);
   if (response.status === 404) return { name, checked, missing: true };
   const body = JSON.parse(response.body) as {
     "dist-tags"?: { latest?: string };
