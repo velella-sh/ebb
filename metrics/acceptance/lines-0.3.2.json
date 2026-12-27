@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-27T09:19:25.198Z",
+  "commit": "b51adc40d8d731ec0675590082ec54ffee7e580e",
+  "run": "https://github.com/velella-sh/ebb/actions/runs/52087072682",
+  "version": "0.3.2",
+  "packageDigest": {
+    "integrity": "sha512-c/oz1aOOkLjliZTSl7lkG2RgVPfCSkPMtL2izRZSqGdbpaNGnphudwk5cz/gpcUwNN4oPN1MQdMl0+byjhFYwQ=="
+  },
+  "dataVersion": "0.3.2",
+  "old": [
+    {
+      "purl": "pkg:gem/rails",
+      "version": "3.0.0",
+      "status": "no-data"
+    },
+    {
+      "purl": "pkg:npm/electron",
+      "version": "1.0.0",
+      "status": "no-data"
+    },
+    {
+      "purl": "pkg:npm/react-native",
+      "version": "0.40.0",
+      "status": "no-data"
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+      "version": "1.0.0",
+      "status": "unsupported"
+    }
+  ],
+  "cohort": {
+    "asOf": "2026-12-25",
+    "cohort": 777,
+    "skipped": 311,
+    "statuses": {
+      "no-data": 777
+    },
+    "ok": 0
+  },
+  "baselineCohort": {
+    "asOf": "2026-12-25",
+    "cohort": 769,
+    "skipped": 0,
+    "statuses": {
+      "no-data": 769
+    },
+    "ok": 0
+  },
+  "failures": [],
+  "result": "pass"
+}
