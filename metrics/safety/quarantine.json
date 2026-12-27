@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 51942977563,
+  "lastRun": 52158147708,
   "events": [
     {
       "at": "2026-12-23T16:26:20.799Z",
@@ -58,10 +58,19 @@
       "reasons": [
         "publisher spike: pypi.org"
       ]
+    },
+    {
+      "at": "2026-12-27T23:56:20.391Z",
+      "run": "52158147708",
+      "event": "confirmed",
+      "hash": "116d780d872b979207f40e133f9b3443f267799eab517623b651486ecb1b39c7",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
     }
   ],
   "pending": {
-    "hash": "3f69351d5381066b3c9c2f9e72f4c21a0755ec9a884e42853dae62408feda4bf",
+    "hash": "116d780d872b979207f40e133f9b3443f267799eab517623b651486ecb1b39c7",
     "confirmed": false,
     "items": {
       "python.package.ai-api-client-sdk.archived": "7b32b46ec7be2bee",
@@ -156,11 +165,14 @@
       "python.package.langchain-community.archived": "c0a82c2022ac8ecf",
       "python.package.langchain-experimental.archived": "84d8293dafe232f3",
       "python.package.opentracing.archived": "b0655f869a21291f",
-      "python.package.pil.archived": "ae2a6d1144f9b6ad",
       "python.package.plotly-express.archived": "eb7a13edaa534242",
       "python.package.rsa.archived": "2f6d726d19d47687",
       "python.package.typed-ast.archived": "e6d4d18853741ec2",
       "python.package.verspec.archived": "3c4e0be7553de33f"
     }
+  },
+  "resumeAfterFailures": {
+    "added": "python.package.browserstack-sdk.archived",
+    "changed": "python.package.azure-graphrbac.archived"
   }
 }
