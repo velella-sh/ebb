@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-27 · One set of status words
+
+The [status words](https://velella.sh/ebb/spec/status-words/) page names the words that the TypeScript, Python and Go readers report and maps every earlier value. The Python `status` values and the Go `Status` type are deprecated for one release of each reader. Matching requirements and wire formats are unchanged.
+
 ## 2026-12-25 · Presenting maintenance signals
 
 [ELF-COMPONENT-07](https://velella.sh/ebb/spec/component-data/#elf-component-07) requires a presented observation to carry its kind, confidence and day and never to be described as end of life. [ELF-SBOM-07](https://velella.sh/ebb/spec/mapping/#elf-sbom-07) adds the SBOM fields for maintenance observations. Lifecycle verdicts and existing fields are unchanged.

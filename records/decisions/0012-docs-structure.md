@@ -201,6 +201,7 @@ templates intentionally repeat headings.
 | spec/python-compatibility.md | Reached from this map · [/spec/python-compatibility/](/spec/python-compatibility/) |
 | spec/mapping.md | Reached from this map · [/spec/mapping/](/spec/mapping/) |
 | spec/matching.md | Reached from this map · [/spec/matching/](/spec/matching/) |
+| spec/status-words.md | Reached from this map · [/spec/status-words/](/spec/status-words/) |
 | spec/predictions.md | Reached from this map · [/spec/predictions/](/spec/predictions/) |
 | spec/proposals/0000-template.md | Reached from this map · [/spec/proposals/template/](/spec/proposals/template/) |
 | spec/proposals/0001-extended-support.md | Reached from this map · [/spec/proposals/0001-extended-support/](/spec/proposals/0001-extended-support/) |
