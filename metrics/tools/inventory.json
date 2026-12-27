@@ -444,6 +444,25 @@
       "oneOff": false
     },
     {
+      "path": "tools/conformance/reader-parity.py",
+      "callers": [
+        ".github/workflows/reader-parity.yml",
+        "tools/conformance/reader-parity.ts"
+      ],
+      "folder": "tools/conformance",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/conformance/reader-parity.ts",
+      "callers": [
+        ".github/workflows/reader-parity.yml"
+      ],
+      "folder": "tools/conformance",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/contracts/api-audit.ts",
       "callers": [
         "docs/API-STABILITY.md",

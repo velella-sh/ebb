@@ -40,6 +40,7 @@ The Lifecycle Format has no version number. Producers and consumers MUST NOT ide
 | [Rule object](https://velella.sh/ebb/spec/rule/) | Current rule v2 contract |
 | [Events](https://velella.sh/ebb/spec/events/) | Current events and ordering |
 | [Matching](https://velella.sh/ebb/spec/matching/) | Current semantics and implementation comparisons |
+| [Status words](https://velella.sh/ebb/spec/status-words/) | The words every reader reports and the deprecation of earlier values |
 | [Evidence and provenance](https://velella.sh/ebb/spec/evidence/) | Current evidence fields |
 | [Distribution and signatures](https://velella.sh/ebb/spec/distribution/) | Current published formats |
 | [Incremental data updates](https://velella.sh/ebb/spec/incremental-data-updates/) | Optional offline delta reconstruction |

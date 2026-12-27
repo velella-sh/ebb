@@ -25,7 +25,9 @@ updates:
       interval: "weekly"
 
   - package-ecosystem: "gomod"
-    directory: "/.github/go/spec-demo"
+    directories:
+      - "/.github/go/spec-demo"
+      - "/.github/go/reader-parity"
     schedule:
       interval: "weekly"
 

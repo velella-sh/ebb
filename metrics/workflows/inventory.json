@@ -6,7 +6,7 @@
   "observedAt": "2026-12-16T18:01:18.432Z",
   "since": "2026-09-17T18:01:18.432Z",
   "revision": "dd48360fadce90c9842e55b129cf9470065c72ce",
-  "workflowCount": 70,
+  "workflowCount": 71,
   "cronCount": 42,
   "workflows": [
     {
@@ -28541,6 +28541,47 @@
           "permissions": {
             "contents": "write",
             "pull-requests": "write"
+          }
+        }
+      },
+      "runs": [],
+      "noRuns": true,
+      "everyRunFailed": false
+    },
+    {
+      "file": "reader-parity.yml",
+      "triggers": {
+        "pull_request": {
+          "paths": [
+            "registry/**",
+            "cases/**",
+            "src/**",
+            "tools/conformance/reader-parity*",
+            ".github/go/reader-parity/**",
+            ".github/workflows/reader-parity.yml"
+          ]
+        },
+        "push": {
+          "branches": [
+            "main"
+          ],
+          "paths": [
+            "registry/**",
+            "cases/**",
+            "src/**",
+            "tools/conformance/reader-parity*",
+            ".github/go/reader-parity/**",
+            ".github/workflows/reader-parity.yml"
+          ]
+        }
+      },
+      "permissions": {
+        "contents": "read"
+      },
+      "jobs": {
+        "compare": {
+          "permissions": {
+            "contents": "read"
           }
         }
       },
