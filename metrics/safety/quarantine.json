@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 51942977563,
+  "lastRun": 52158147708,
   "events": [
     {
       "at": "2026-12-23T16:34:49.434Z",
@@ -62,6 +62,9 @@
       ]
     }
   ],
+  "resumeAfterFailures": {
+    "changed": "rust.crate.ansi-term.unmaintained"
+  },
   "pending": {
     "hash": "c478c809749796b0f74a9b8ba5b821240c0d0d79199949e6cb085a968d0231b0",
     "confirmed": true,
@@ -918,14 +921,7 @@
       "rust.crate.zvariant-derive.unmaintained": "4f369e3dd593beaf",
       "rust.crate.zvariant-derive.yanked": "ad3d9fd404a7b843",
       "rust.crate.zvariant.unmaintained": "ef5a4d11b4f53641",
-      "rust.crate.zvariant.yanked": "9613adb776ee6ec8",
-      "rust.crate.ansi-term.unmaintained": "00156129c04d87d5",
-      "rust.crate.atty.unmaintained": "647a477305e92996",
-      "rust.crate.failure.unmaintained": "3a6e732995d010d0",
-      "rust.crate.tempdir.unmaintained": "986e300aa1c3d639"
+      "rust.crate.zvariant.yanked": "9613adb776ee6ec8"
     }
-  },
-  "resumeAfterFailures": {
-    "changed": "rust.crate.ansi-term.unmaintained"
   }
 }
