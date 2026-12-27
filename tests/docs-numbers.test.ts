@@ -47,6 +47,7 @@ test("release measurements pool confirmations, compare aligned dates and reject 
   assert.equal(result.agreed, 1);
   assert.equal(result.packedMiB, 1);
   assert.throws(() => measures([], groups, report, 123, "2026-12-19"), /precision sample/);
+  assert.equal(measures([], groups, report, 123, "2026-12-19", [rule.id]).confirmed, 1);
 });
 
 test("fixture refresh changes only numbers in README and both exports", () => {

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { purlIdentity } from "../../src/purl.js";
@@ -22,7 +22,14 @@ interface Sample {
   ids: string[];
 }
 
-export function measures(rules: RegistryV2Rule[], groups: Sample[], report: Report, packedBytes: number, day: string) {
+export function measures(
+  rules: RegistryV2Rule[],
+  groups: Sample[],
+  report: Report,
+  packedBytes: number,
+  day: string,
+  removed: string[] = [],
+) {
   const byPurl = new Map<string, RegistryV2Rule[]>();
   for (const rule of rules) {
     const key = purlIdentity(rule.purl);
@@ -30,7 +37,8 @@ export function measures(rules: RegistryV2Rule[], groups: Sample[], report: Repo
     list.push(rule);
     byPurl.set(key, list);
   }
-  const ids = new Set(rules.map((r) => r.id));
+  // An audit is a dated sample; a rule it covered may have been removed since.
+  const ids = new Set([...rules.map((r) => r.id), ...removed]);
   const { compared, counts } = summarize(report.rows);
   let confirmed = 0;
   let sampled = 0;
@@ -78,13 +86,15 @@ async function generate(bundlePath: string, version: string, root: string) {
   const report: Report = JSON.parse(read(join(root, "docs-agreement.json")));
   const day = version.slice(0, 10).replaceAll(".", "-");
   if (audit.date > day || report.fetchedAt.slice(0, 10) > day) throw Error("Measurement after release");
+  const log = join(root, "DATA-CHANGELOG.md");
+  const removed = existsSync(log) ? [...read(log).matchAll(/\*\*Removed\*\* \[`([^`]+)`\]/gu)].map((m) => m[1]!) : [];
   return {
     version,
     sha256,
     registries: registries.length,
     precisionDate: audit.date,
     benchmarkDate: report.fetchedAt.slice(0, 10),
-    ...measures(rules, audit.groups, report, Number(read(join(root, "docs-packed.txt"))), day),
+    ...measures(rules, audit.groups, report, Number(read(join(root, "docs-packed.txt"))), day, removed),
   };
 }
 
