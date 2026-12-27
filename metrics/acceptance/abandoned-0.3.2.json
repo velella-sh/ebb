@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-27T09:09:51.845Z",
+  "commit": "b51adc40d8d731ec0675590082ec54ffee7e580e",
+  "run": "https://github.com/velella-sh/ebb/actions/runs/52085941232",
+  "version": "0.3.2",
+  "packageDigest": {
+    "sha256": "bb77fdfda21107b0c2384f48704b190f013ca82ee0fc2cf44e45f36defe08dc0"
+  },
+  "dataVersion": "0.3.2",
+  "purl": "pkg:golang/github.com/golang/dep@v0.5.4",
+  "status": "no-data",
+  "signal": [
+    {
+      "kind": "repository-archived",
+      "confidence": "confirmed",
+      "observedAt": "2026-12-20",
+      "source": {
+        "title": "GitHub repository metadata",
+        "url": "https://github.com/golang/dep",
+        "accessedAt": "2026-12-20"
+      }
+    }
+  ],
+  "text": [
+    "  Maintenance signal: repository is archived (confirmed confidence, observed 2026-12-20) https://github.com/golang/dep"
+  ],
+  "failures": [],
+  "result": "pass"
+}

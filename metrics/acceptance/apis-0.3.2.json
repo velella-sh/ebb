@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-27T09:09:51.845Z",
+  "commit": "b51adc40d8d731ec0675590082ec54ffee7e580e",
+  "run": "https://github.com/velella-sh/ebb/actions/runs/52085941232",
+  "version": "0.3.2",
+  "packageDigest": {
+    "sha256": "bb77fdfda21107b0c2384f48704b190f013ca82ee0fc2cf44e45f36defe08dc0"
+  },
+  "dataVersion": "0.3.2",
+  "removals": [
+    {
+      "target": "nodejs",
+      "rules": 56,
+      "withReplacement": 48,
+      "withoutSuccessor": 8
+    },
+    {
+      "target": "python",
+      "rules": 85,
+      "withReplacement": 65,
+      "withoutSuccessor": 20
+    },
+    {
+      "target": "java",
+      "rules": 17,
+      "withReplacement": 8,
+      "withoutSuccessor": 9
+    },
+    {
+      "target": "react",
+      "rules": 1,
+      "withReplacement": 1,
+      "withoutSuccessor": 0
+    },
+    {
+      "target": "react-dom",
+      "rules": 1,
+      "withReplacement": 1,
+      "withoutSuccessor": 0
+    },
+    {
+      "target": "django",
+      "rules": 4,
+      "withReplacement": 3,
+      "withoutSuccessor": 1
+    },
+    {
+      "target": "pandas",
+      "rules": 2,
+      "withReplacement": 2,
+      "withoutSuccessor": 0
+    },
+    {
+      "target": "github-actions",
+      "rules": 19,
+      "withReplacement": 19,
+      "withoutSuccessor": 0
+    }
+  ],
+  "failures": [],
+  "result": "pass"
+}
