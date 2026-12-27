@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-27T17:35:42.333Z",
+  "commit": "8a504ecae5f61d28e36e5af7fb2c2485368f1e8d",
+  "items": [
+    {
+      "scenario": "ebb-data-2026.12.19.json -> ebb-data-2026.12.27.json",
+      "inputBytes": 14353244,
+      "fullCompressedBytes": 747785,
+      "deltaCompressedBytes": null,
+      "transferredBytes": 747785,
+      "savedBytes": 0,
+      "deltaOmitted": true,
+      "operationCount": 0,
+      "copyBytes": 0,
+      "insertBytes": 0,
+      "peakMemoryBytes": 23922433,
+      "rebuildTimeMs": 0
+    },
+    {
+      "scenario": "ebb-data-2026.12.27.json -> ebb-data-2026.12.27.1.json",
+      "inputBytes": 14353246,
+      "fullCompressedBytes": 747786,
+      "deltaCompressedBytes": 587,
+      "transferredBytes": 587,
+      "savedBytes": 747199,
+      "deltaOmitted": false,
+      "operationCount": 4,
+      "copyBytes": 14353189,
+      "insertBytes": 57,
+      "peakMemoryBytes": 28707573,
+      "rebuildTimeMs": 87.966
+    }
+  ],
+  "lineIndex": {
+    "bytes": 3512007,
+    "source": "metrics/line-index/benchmark.json",
+    "delta": "none",
+    "note": "ebb update does not fetch the line index. It is rebuilt from the weekly registry crawl, and no data release has carried it yet."
+  },
+  "signatureBytes": 10208,
+  "publishedDeltaBytes": 1083,
+  "gaps": [
+    "Releases were weekly or manual, so a delta rarely started from the previous day. Closed by the daily schedule.",
+    "A change too large to copy gets no delta (2026.12.19 -> 2026.12.27). The full bundle is downloaded, uncompressed.",
+    "Open: a base and target above 32 MiB together get no delta, and older readers refuse one. 28.7 MB is used now.",
+    "Open: only the previous release has a delta. A reader further behind downloads the full bundle."
+  ]
+}
