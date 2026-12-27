@@ -3082,6 +3082,17 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/registry-crawl.ts",
+      "callers": [
+        ".github/workflows/registry-crawl.yml",
+        "docs/registry-crawl.md",
+        "tests/importers/registry-crawl.test.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/registry-text.ts",
       "callers": [
         "tools/importers/actions-archived.ts",
@@ -6279,6 +6290,40 @@
         "tests/cli-time-golden.test.ts"
       ],
       "folder": "tools/testing",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/top-packages/build.ts",
+      "callers": [
+        "docs/registry-crawl.md",
+        "tests/importers/registry-crawl.test.ts",
+        "tools/importers/registry-crawl.ts"
+      ],
+      "folder": "tools/top-packages",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/top-packages/dumps.ts",
+      "callers": [
+        "tests/importers/registry-crawl.test.ts",
+        "tools/importers/registry-crawl.ts",
+        "tools/top-packages/build.ts"
+      ],
+      "folder": "tools/top-packages",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/top-packages/sources.ts",
+      "callers": [
+        "tests/importers/registry-crawl.test.ts",
+        "tools/importers/registry-crawl.ts",
+        "tools/top-packages/build.ts",
+        "tools/top-packages/dumps.ts"
+      ],
+      "folder": "tools/top-packages",
       "unused": false,
       "oneOff": false
     },

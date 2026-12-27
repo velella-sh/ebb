@@ -12229,6 +12229,26 @@
       "everyRunFailed": false
     },
     {
+      "file": "registry-crawl.yml",
+      "triggers": {
+        "schedule": [
+          {
+            "cron": "43 6 * * 2"
+          }
+        ],
+        "workflow_dispatch": null
+      },
+      "permissions": {},
+      "jobs": {
+        "crawl": {
+          "permissions": {
+            "contents": "read",
+            "actions": "read"
+          }
+        }
+      }
+    },
+    {
       "file": "go-selection.yml",
       "triggers": {
         "schedule": [

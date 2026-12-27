@@ -61,6 +61,7 @@ templates intentionally repeat headings.
 
 ## Documentation inventory
 
+- [/registry-crawl/](/registry-crawl/)
 - [/spec/evidence-resolution/](/spec/evidence-resolution/)
 - [/spec/support-context/](/spec/support-context/)
 - [/spec/support-policies/](/spec/support-policies/)
@@ -147,6 +148,7 @@ templates intentionally repeat headings.
 | identifiers.md | Reached from this map · [/identifiers/](/identifiers/) |
 | image-variants.md | Reached from this map · [/image-variants/](/image-variants/) |
 | images.md | Linked from official image base distributions · [/images/](/images/) |
+| registry-crawl.md | Reached from the importers page · [/registry-crawl/](/registry-crawl/) |
 | IMPORTERS.md | Reached from this map · [/importers/](/importers/) |
 | server-software-coverage.md | Reached from runtime coverage · [/server-software-coverage/](/server-software-coverage/) |
 | jvm-coverage.md | Reached from this map · [/jvm-coverage/](/jvm-coverage/) |
