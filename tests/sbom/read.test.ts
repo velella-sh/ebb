@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import { parseCheckAllInput } from "../../src/cli/input.js";
 import { predictEol } from "../../src/predict.js";
 import { checkSbom, enrichSbom, readSbom } from "../../src/sbom/index.js";
 
@@ -169,12 +170,21 @@ test("pointers escape ~ and / in keys and unsupported inputs fail clearly", () =
   assert.throws(() => readSbom("<bom/>"), /XML is not supported/u);
   assert.throws(() => readSbom("SPDXVersion: SPDX-2.3\n"), /tag-value is not supported/u);
   assert.throws(() => readSbom("{"), /Expected a JSON SBOM/u);
-  assert.throws(() => readSbom({ bomFormat: "CycloneDX", specVersion: "1.2" }), /Expected CycloneDX/u);
+  assert.throws(() => readSbom({ bomFormat: "CycloneDX", specVersion: "1.1" }), /Expected CycloneDX/u);
   assert.throws(() => readSbom(cyclonedx, { format: "spdx" }), /Expected CycloneDX/u);
   assert.equal(readSbom(spdx2, { format: "spdx" }).format, "spdx2");
   const before = JSON.stringify(cyclonedx);
   readSbom(cyclonedx);
   assert.equal(JSON.stringify(cyclonedx), before);
+});
+
+test("CycloneDX 1.2 is read and checked, but not enriched", () => {
+  const bom = { ...cyclonedx, specVersion: "1.2" };
+  assert.equal(readSbom(bom).specVersion, "1.2");
+  assert.deepEqual(checkSbom(bom).summary, checkSbom(cyclonedx).summary);
+  assert.deepEqual(parseCheckAllInput(JSON.stringify(bom)), parseCheckAllInput(JSON.stringify(cyclonedx)));
+  assert.ok(parseCheckAllInput(JSON.stringify(bom)).length > 0);
+  assert.throws(() => enrichSbom(bom), /Expected CycloneDX 1\.3/u);
 });
 
 test("checkSbom keeps each verdict on its component and lists unidentified ones", () => {

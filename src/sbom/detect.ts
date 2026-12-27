@@ -9,9 +9,9 @@ export interface DetectedSbom {
   readonly specVersion: string;
 }
 
-const cycloneDxVersions = ["1.3", "1.4", "1.5", "1.6", "1.7"];
+const cycloneDxVersions = ["1.2", "1.3", "1.4", "1.5", "1.6", "1.7"];
 
-/** Identify a parsed JSON SBOM, or return `undefined` when it is not CycloneDX 1.3–1.7, SPDX 2.3 or SPDX 3.0. */
+/** Identify a parsed JSON SBOM, or return `undefined` when it is not CycloneDX 1.2–1.7, SPDX 2.3 or SPDX 3.0. */
 export function detectSbom(document: JsonRecord): DetectedSbom | undefined {
   if (document.bomFormat === "CycloneDX" && cycloneDxVersions.includes(String(document.specVersion))) {
     return { family: "cyclonedx", specVersion: String(document.specVersion) };
