@@ -196,10 +196,12 @@ export function resolveInternalLink(
   repoRoot: string,
   permalinkMap: Map<string, string>,
 ): { targetPath: string | null; anchor: string | null } {
-  const [urlPath, anchor] = link.url.split("#") as [string, string | undefined];
+  const [address, anchor] = link.url.split("#") as [string, string | undefined];
+  // A query belongs to the page's address, not to the file name.
+  const urlPath = address.split("?")[0]!;
   const cleanAnchor = anchor ? anchor.toLowerCase() : null;
 
-  // Pure anchor link within the same file: #section
+  // Same file: #section or ?query
   if (!urlPath) {
     return { targetPath: link.file, anchor: cleanAnchor };
   }
