@@ -8,7 +8,7 @@ on:
     - cron: "17 3 * * *"
   push:
     branches: [main]
-    paths: ["evals/cutoff/models.json", "docs/**", "registry/**", "tools/cards/**", "tools/coverage/**", "metrics/top-packages/**", "tools/static-api/**", "tools/site-data/**", "schemas/site-data.v1.schema.json", "schemas/prediction.v1.schema.json", "schemas/lifecycle/**", "src/**", "llms.txt", "llms-full.txt", ".github/workflows/deploy-site.yml"]
+    paths: ["evals/cutoff/models.json", "docs/**", "registry/**", "tools/cards/**", "tools/coverage/**", "metrics/top-packages/**", "tools/static-api/**", "tools/site-data/**", "schemas/site-data.v1.schema.json", "schemas/prediction.v1.schema.json", "schemas/lifecycle/**", "src/**", "examples/stacks/**", "llms.txt", "llms-full.txt", ".github/workflows/deploy-site.yml"]
 
 permissions: {}
 
@@ -217,6 +217,11 @@ jobs:
             const wide = await slider.evaluate(() => document.documentElement.scrollWidth > innerWidth);
             if (wide) throw new Error("The time slider page scrolls sideways at 380px.");
             if (leaks.length) throw new Error(`Package names left the browser: ${leaks.join(" ")}`);
+            // An example opens by keyboard, without a file, and its address can be shared (#3206).
+            await slider.getByRole("link", { name: "Rails", exact: true }).focus();
+            await slider.keyboard.press("Enter");
+            await slider.waitForURL(/\?input=rails$/);
+            await slider.getByRole("cell", { name: "pkg:gem/rails", exact: true }).waitFor();
             await slider.close();
 
             for (const [width, w] of Object.entries(widths)) {
