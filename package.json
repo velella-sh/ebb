@@ -192,6 +192,7 @@
     "check": "npm run format:check && npm test && node dist/tools/rules/changed-rules.js --upstream",
     "bench": "npm run build --silent && node --input-type=module -e \"import { runAllBenchmarks } from './bench/run.ts'; runAllBenchmarks();\" && node dist/tools/bench/mcp-start-ci-check.js",
     "bench:line-index": "npm run build --silent && node dist/bench/line-index.js",
+    "bench:open": "npm run build --silent && node dist/bench/open-benchmark/run.js",
     "bench:scale": "npm run build --silent && node dist/bench/scale.bench.js",
     "check:sources": "npm run build --silent && node dist/tools/sources/check-sources.js",
     "check:links": "npm run build --silent && node dist/tools/docs/markdown.js --check-internal",

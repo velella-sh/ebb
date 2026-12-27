@@ -128,6 +128,7 @@ test("workflow jobs declare permissions within the inventory's reviewed limits",
         allowed = { ...allowed, issues: "read", checks: "read" };
         if (file !== "release-prepare.yml" || id === "ready") allowed.actions = "read"; // Cross-check the main push and CI jobs.
       }
+      if (file === "open-benchmark.yml" && id === "benchmark") allowed = { contents: "read" };
       if (file === "deploy-site.yml" && id === "merged") allowed = { "pull-requests": "read" };
       if (file === "deploy-site.yml" && id === "notify") allowed = { issues: "write" };
       if (file === "jsr-recovery.yml" && id === "publish")

@@ -33,7 +33,8 @@
     "action/**/*.ts",
     "bench/fixtures/**/*.ts",
     "bench/scale.bench.ts",
-    "bench/line-index.ts"
+    "bench/line-index.ts",
+    "bench/open-benchmark/*.ts"
   ],
   "exclude": ["dist", "node_modules"]
 }
