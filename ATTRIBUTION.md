@@ -34,6 +34,10 @@ The facts those sources state remain subject to their own terms. CC BY 4.0 cover
 
 The comparison under `metrics/accuracy/` retains selected product and release fields from [endoflife.date](https://endoflife.date/), copyright 2020 endoflife.date contributors, under its [MIT license](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE). The upstream fields are normalized for comparison and kept separate from Ebb’s rule data.
 
+## Registry crawl cohort
+
+The ranked names in `metrics/coverage/top-packages.json.gz` come from [download-counts](https://github.com/nice-registry/download-counts) (MIT), [top-pypi-packages](https://zenodo.org/records/24709135) by Hugo van Kemenade and contributors ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), reduced to names), the public RubyGems.org and crates.io database dumps, and the Packagist and NuGet public APIs. Terms for each are in [docs/registry-crawl.md](docs/registry-crawl.md). The cohort is not part of the package.
+
 ## Site share cards
 
 The cards use Manrope Regular from [The Manrope Project](https://github.com/googlefonts/manrope/tree/468c0dbe38efa331b80bfe9448256abe27be44c3) under the [SIL Open Font License 1.1](docs/_templates/social/OFL-Manrope.txt).

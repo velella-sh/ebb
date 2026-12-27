@@ -9,6 +9,8 @@ An importer reads one authoritative, machine-readable source and drafts [lifecyc
 
 The runner records the source observation, importer ID and the importer origin marker required by the rule schema. Promotion assigns the versioned gate reviewer and derives confidence from the recorded outcomes. Only the registry is shipped with the package.
 
+The [registry crawl](registry-crawl.md) collects release facts for the most used packages and drafts no rules.
+
 ## Browser extension policy
 
 The offline [browser extension importer](https://github.com/velella-sh/ebb/blob/main/tools/importers/browser-extensions.ts) reads recorded vendor Markdown. It pairs Chrome's final runtime boundary with the stable release date, separates Edge consumer retirement from enterprise plans and checks API availability alongside migration guidance. Review changed wording against the [identifier table](/identifiers/#browser-extensions) before refreshing the captures. Replaying the evidence gates regenerates and compares each claim, including symbol spelling and successor.

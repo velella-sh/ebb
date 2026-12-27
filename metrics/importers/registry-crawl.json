@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "ebb.registry-crawl.v1",
+  "measuredAt": "2026-12-27T11:03:56Z",
+  "commit": "e3be6478080300dcac23876950e9eb4d1121de9b",
+  "note": "Job durations from GitHub Actions push runs before the merge. The first npm job read every package and failed while writing its output; the refresh wrote it from the saved state. Packagist fetched counts include If-Modified-Since revalidations.",
+  "runs": {
+    "first": {
+      "url": "https://github.com/velella-sh/ebb/actions/runs/52072328405",
+      "commit": "c2186cdadb833c5f3ff882276e265483653f8bad"
+    },
+    "refresh": {
+      "url": "https://github.com/velella-sh/ebb/actions/runs/52094990224",
+      "commit": "e3be6478080300dcac23876950e9eb4d1121de9b"
+    }
+  },
+  "items": [
+    {
+      "registry": "npm",
+      "packages": 61000,
+      "missing": 17,
+      "outputGzipBytes": 179814876,
+      "firstJobSeconds": 12247,
+      "refreshFetched": 644,
+      "refreshJobSeconds": 252
+    },
+    {
+      "registry": "pypi",
+      "packages": 15000,
+      "missing": 4,
+      "outputGzipBytes": 21082921,
+      "firstJobSeconds": 13980,
+      "refreshFetched": 83,
+      "refreshJobSeconds": 61
+    },
+    {
+      "registry": "rubygems",
+      "packages": 8000,
+      "missing": 0,
+      "outputGzipBytes": 7004637,
+      "firstJobSeconds": 124,
+      "refreshFetched": 0,
+      "refreshJobSeconds": 47
+    },
+    {
+      "registry": "crates",
+      "packages": 7000,
+      "missing": 0,
+      "outputGzipBytes": 5160143,
+      "firstJobSeconds": 367,
+      "refreshFetched": 0,
+      "refreshJobSeconds": 33
+    },
+    {
+      "registry": "packagist",
+      "packages": 5000,
+      "missing": 0,
+      "outputGzipBytes": 3486751,
+      "firstJobSeconds": 545,
+      "refreshFetched": 5000,
+      "refreshJobSeconds": 549
+    },
+    {
+      "registry": "nuget",
+      "packages": 4000,
+      "missing": 0,
+      "outputGzipBytes": 8120937,
+      "firstJobSeconds": 1474,
+      "refreshFetched": 22,
+      "refreshJobSeconds": 62
+    }
+  ]
+}
