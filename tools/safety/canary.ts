@@ -198,13 +198,7 @@ export function preservesVectors(before: unknown, after: unknown) {
     );
   });
 }
-export async function checkCanary(
-  ref: string,
-  date: string,
-  summaryPath?: string,
-  bridge = false,
-  release = false,
-) {
+export async function checkCanary(ref: string, date: string, summaryPath?: string, bridge = false, release = false) {
   const temp = await mkdtemp(join(tmpdir(), "ebb-canary-"));
   try {
     const archive = join(temp, "base.tar");
