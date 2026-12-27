@@ -66,6 +66,7 @@ templates intentionally repeat headings.
 - [/spec/support-context/](/spec/support-context/)
 - [/spec/line-index/](/spec/line-index/)
 - [/spec/line-states/](/spec/line-states/)
+- [/signal-accuracy/](/signal-accuracy/)
 - [/spec/support-policies/](/spec/support-policies/)
 - [/spec/lifecycle-consequences/](/spec/lifecycle-consequences/)
 - [/spec/python-compatibility/](/spec/python-compatibility/)
@@ -186,6 +187,7 @@ templates intentionally repeat headings.
 | runtimes.md | Kept in Start · [/runtimes/](/runtimes/) |
 | sbom.md | Kept in Check dependencies · [/sbom/](/sbom/) |
 | scanners.md | Reached from this map · [/scanners/](/scanners/) |
+| signal-accuracy.md | Reached from the line states specification · [/signal-accuracy/](/signal-accuracy/) |
 | schema-evolution.md | Reached from this map · [/schema-evolution/](/schema-evolution/) |
 | scorecard.md | Reached from this map · [/scorecard/](/scorecard/) |
 | site-data.md | Reached from this map · [/site-data/](/site-data/) |
