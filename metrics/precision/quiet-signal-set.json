@@ -1,0 +1,2643 @@
+{
+  "schemaVersion": "ebb.signal-accuracy-set.v1",
+  "measuredAt": "2026-12-27",
+  "commit": "4a0234133dce228169571c24d23edfe8362afc1f",
+  "asOf": "2026-12-27",
+  "revision": "4a0234133dce228169571c24d23edfe8362afc1f",
+  "crawlRun": "https://github.com/velella-sh/ebb/actions/runs/52094990224",
+  "inputs": [
+    {
+      "registry": "npm",
+      "crawled": "2026-12-27T10:55:56.824Z",
+      "sha256": "c9140f676cb356cb997e5d7523c5e75766bae8453a1c392a5527e6362e5ea7c3"
+    },
+    {
+      "registry": "pypi",
+      "crawled": "2026-12-27T10:55:19.538Z",
+      "sha256": "6bfa2f761fe12cf751daffa80be689398c16aa40d56b46917a454b3331e32ebf"
+    },
+    {
+      "registry": "rubygems",
+      "crawled": "2026-12-27T07:02:28.783Z",
+      "sha256": "9852c99b7e91f6f285e8e27c7dcfaf96cd3c80405f44ee5b23f98c4799406597"
+    },
+    {
+      "registry": "crates",
+      "crawled": "2026-12-27T07:03:01.256Z",
+      "sha256": "98a80c0e84c809b96b9bd029ba2c17e08bfe949fd415bc024a20d9ed1c0352f7"
+    },
+    {
+      "registry": "packagist",
+      "crawled": "2026-12-27T10:55:28.595Z",
+      "sha256": "120d0e48b1734ffe6c1f4af5bc0a2f850722d0bfb7da549a4958257bd4f61454"
+    },
+    {
+      "registry": "nuget",
+      "crawled": "2026-12-27T10:55:34.302Z",
+      "sha256": "136910ba1ca00beb5d4eaf803b360ea95b6ea385c665c02db23b498e9a393a96"
+    }
+  ],
+  "excluded": {
+    "no-official-date": 1318,
+    "partly-dated": 75
+  },
+  "items": [
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/drupal/core",
+      "line": "8",
+      "label": "ended",
+      "end": "2021-11-17",
+      "rules": [
+        "php.drupal.end-of-life-8"
+      ],
+      "released": "2021-11-17",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/drupal/core",
+      "line": "9",
+      "label": "ended",
+      "end": "2023-11-01",
+      "rules": [
+        "php.drupal.end-of-life-9"
+      ],
+      "released": "2023-09-19",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/drupal/core",
+      "line": "10",
+      "label": "ended",
+      "end": "2026-12-11",
+      "rules": [
+        "php.drupal.end-of-life-10"
+      ],
+      "released": "2026-12-16",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/auth",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.auth.8.support"
+      ],
+      "released": "2022-09-21",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/broadcasting",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.broadcasting.8.support"
+      ],
+      "released": "2022-01-06",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/bus",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.bus.8.support"
+      ],
+      "released": "2022-03-07",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/cache",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.cache.8.support"
+      ],
+      "released": "2022-07-22",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/collections",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.collections.8.support"
+      ],
+      "released": "2022-06-23",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/config",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.config.8.support"
+      ],
+      "released": "2022-01-31",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/console",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.console.8.support"
+      ],
+      "released": "2022-04-21",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/container",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.container.8.support"
+      ],
+      "released": "2022-02-02",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/contracts",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.contracts.8.support"
+      ],
+      "released": "2022-01-13",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/cookie",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.cookie.8.support"
+      ],
+      "released": "2021-11-30",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/database",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.database.8.support"
+      ],
+      "released": "2022-08-31",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/encryption",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.encryption.8.support"
+      ],
+      "released": "2022-03-14",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/events",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.events.8.support"
+      ],
+      "released": "2021-09-15",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/filesystem",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.filesystem.8.support"
+      ],
+      "released": "2022-01-15",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/hashing",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.hashing.8.support"
+      ],
+      "released": "2021-10-22",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/http",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.http.8.support"
+      ],
+      "released": "2022-06-10",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/log",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.log.8.support"
+      ],
+      "released": "2022-01-10",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/macroable",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.macroable.8.support"
+      ],
+      "released": "2021-11-16",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/mail",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.mail.8.support"
+      ],
+      "released": "2022-01-05",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/notifications",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.notifications.8.support"
+      ],
+      "released": "2021-12-25",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/pagination",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.pagination.8.support"
+      ],
+      "released": "2022-06-27",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/pipeline",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.pipeline.8.support"
+      ],
+      "released": "2021-03-26",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/queue",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.queue.8.support"
+      ],
+      "released": "2022-07-21",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/redis",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.redis.8.support"
+      ],
+      "released": "2022-01-24",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/routing",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.routing.8.support"
+      ],
+      "released": "2022-10-04",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/session",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.session.8.support"
+      ],
+      "released": "2022-01-13",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/support",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.support.8.support"
+      ],
+      "released": "2022-09-21",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/testing",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.testing.8.support"
+      ],
+      "released": "2022-05-24",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/translation",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.translation.8.support"
+      ],
+      "released": "2022-05-02",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/validation",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.validation.8.support"
+      ],
+      "released": "2022-05-30",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/illuminate/view",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.illuminate.view.8.support"
+      ],
+      "released": "2022-04-14",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "5",
+      "label": "ended",
+      "end": "2020-08-30",
+      "rules": [
+        "php.framework.laravel.laravel.framework.5.0.support",
+        "php.framework.laravel.laravel.framework.5.1.support",
+        "php.framework.laravel.laravel.framework.5.2.support",
+        "php.framework.laravel.laravel.framework.5.3.support",
+        "php.framework.laravel.laravel.framework.5.4.support",
+        "php.framework.laravel.laravel.framework.5.5.support",
+        "php.framework.laravel.laravel.framework.5.6.support",
+        "php.framework.laravel.laravel.framework.5.7.support",
+        "php.framework.laravel.laravel.framework.5.8.support"
+      ],
+      "released": "2020-08-18",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "6",
+      "label": "ended",
+      "end": "2022-09-06",
+      "rules": [
+        "php.framework.laravel.laravel.framework.6.support"
+      ],
+      "released": "2024-11-12",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "7",
+      "label": "ended",
+      "end": "2021-03-03",
+      "rules": [
+        "php.framework.laravel.laravel.framework.7.support"
+      ],
+      "released": "2024-11-12",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "8",
+      "label": "ended",
+      "end": "2023-01-24",
+      "rules": [
+        "php.framework.laravel.laravel.framework.8.support"
+      ],
+      "released": "2024-11-20",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "9",
+      "label": "ended",
+      "end": "2024-02-06",
+      "rules": [
+        "php.framework.laravel.laravel.framework.9.support"
+      ],
+      "released": "2026-11-24",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "10",
+      "label": "ended",
+      "end": "2025-02-04",
+      "rules": [
+        "php.package.laravel.framework-10.end-of-support"
+      ],
+      "released": "2026-11-24",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "11",
+      "label": "ended",
+      "end": "2026-03-12",
+      "rules": [
+        "php.package.laravel.framework-11.end-of-support"
+      ],
+      "released": "2026-11-24",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "12",
+      "label": "supported",
+      "end": "2027-02-24",
+      "rules": [
+        "php.package.laravel.framework-12.end-of-support"
+      ],
+      "released": "2026-12-22",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/laravel/framework",
+      "line": "13",
+      "label": "supported",
+      "end": "2028-03-17",
+      "rules": [
+        "php.package.laravel.framework-13.end-of-support"
+      ],
+      "released": "2026-12-22",
+      "higher": false
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/phpunit/phpunit",
+      "line": "3",
+      "label": "ended",
+      "end": "2014-10-17",
+      "rules": [
+        "php.framework.phpunit.phpunit.phpunit.3.support"
+      ],
+      "released": "2014-10-17",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/phpunit/phpunit",
+      "line": "4",
+      "label": "ended",
+      "end": "2017-02-03",
+      "rules": [
+        "php.framework.phpunit.phpunit.phpunit.4.support"
+      ],
+      "released": "2017-06-21",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/phpunit/phpunit",
+      "line": "5",
+      "label": "ended",
+      "end": "2018-02-02",
+      "rules": [
+        "php.framework.phpunit.phpunit.phpunit.5.support"
+      ],
+      "released": "2018-02-01",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/phpunit/phpunit",
+      "line": "6",
+      "label": "ended",
+      "end": "2019-02-01",
+      "rules": [
+        "php.framework.phpunit.phpunit.phpunit.6.support"
+      ],
+      "released": "2019-02-01",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/phpunit/phpunit",
+      "line": "7",
+      "label": "ended",
+      "end": "2020-02-07",
+      "rules": [
+        "php.framework.phpunit.phpunit.phpunit.7.support"
+      ],
+      "released": "2020-01-08",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/symfony/symfony",
+      "line": "2",
+      "label": "ended",
+      "end": "2019-11-30",
+      "rules": [
+        "php.framework.symfony.symfony.symfony.2.0.support",
+        "php.framework.symfony.symfony.symfony.2.1.support",
+        "php.framework.symfony.symfony.symfony.2.2.support",
+        "php.framework.symfony.symfony.symfony.2.3.support",
+        "php.framework.symfony.symfony.symfony.2.4.support",
+        "php.framework.symfony.symfony.symfony.2.5.support",
+        "php.framework.symfony.symfony.symfony.2.6.support",
+        "php.framework.symfony.symfony.symfony.2.7.support",
+        "php.framework.symfony.symfony.symfony.2.8.support"
+      ],
+      "released": "2019-11-13",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/symfony/symfony",
+      "line": "3",
+      "label": "ended",
+      "end": "2021-11-30",
+      "rules": [
+        "php.framework.symfony.symfony.symfony.3.0.support",
+        "php.framework.symfony.symfony.symfony.3.1.support",
+        "php.framework.symfony.symfony.symfony.3.2.support",
+        "php.framework.symfony.symfony.symfony.3.3.support",
+        "php.framework.symfony.symfony.symfony.3.4.support"
+      ],
+      "released": "2021-05-19",
+      "higher": true
+    },
+    {
+      "registry": "packagist",
+      "purl": "pkg:composer/symfony/symfony",
+      "line": "4",
+      "label": "ended",
+      "end": "2023-11-30",
+      "rules": [
+        "php.framework.symfony.symfony.symfony.4.0.support",
+        "php.framework.symfony.symfony.symfony.4.1.support",
+        "php.framework.symfony.symfony.symfony.4.2.support",
+        "php.framework.symfony.symfony.symfony.4.3.support",
+        "php.framework.symfony.symfony.symfony.4.4.support"
+      ],
+      "released": "2023-11-10",
+      "higher": true
+    },
+    {
+      "registry": "rubygems",
+      "purl": "pkg:gem/rails",
+      "line": "8",
+      "label": "supported",
+      "end": "2027-10-10",
+      "rules": [
+        "ruby.gem.rails-8.0.scheduled-end-of-life",
+        "ruby.gem.rails-8.1.scheduled-end-of-life"
+      ],
+      "released": "2026-11-04",
+      "higher": false
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/animations",
+      "line": "20",
+      "label": "ended",
+      "end": "2026-11-28",
+      "rules": [
+        "npm.framework.angular.angular.animations.20.support"
+      ],
+      "released": "2026-12-02",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/common",
+      "line": "20",
+      "label": "ended",
+      "end": "2026-11-28",
+      "rules": [
+        "npm.framework.angular.angular.common.20.support"
+      ],
+      "released": "2026-12-02",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/compiler",
+      "line": "20",
+      "label": "ended",
+      "end": "2026-11-28",
+      "rules": [
+        "npm.framework.angular.angular.compiler.20.support"
+      ],
+      "released": "2026-12-02",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/compiler-cli",
+      "line": "20",
+      "label": "ended",
+      "end": "2026-11-28",
+      "rules": [
+        "npm.framework.angular.angular.compiler-cli.20.support"
+      ],
+      "released": "2026-12-02",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/core",
+      "line": "2",
+      "label": "ended",
+      "end": "2025-11-21",
+      "rules": [
+        "npm.package.angular.core.v18-and-older.end-of-support"
+      ],
+      "released": "2017-03-17",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/core",
+      "line": "4",
+      "label": "ended",
+      "end": "2025-11-21",
+      "rules": [
+        "npm.package.angular.core.v18-and-older.end-of-support"
+      ],
+      "released": "2018-04-16",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/core",
+      "line": "5",
+      "label": "ended",
+      "end": "2025-11-21",
+      "rules": [
+        "npm.package.angular.core.v18-and-older.end-of-support"
+      ],
+      "released": "2018-05-16",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/core",
+      "line": "6",
+      "label": "ended",
+      "end": "2025-11-21",
+      "rules": [
+        "npm.package.angular.core.v18-and-older.end-of-support"
+      ],
+      "released": "2018-10-10",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/core",
+      "line": "7",
+      "label": "ended",
+      "end": "2025-11-21",
+      "rules": [
+        "npm.package.angular.core.v18-and-older.end-of-support"
+      ],
+      "released": "2020-01-08",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/core",
+      "line": "8",
+      "label": "ended",
+      "end": "2025-11-21",
+      "rules": [
+        "npm.package.angular.core.v18-and-older.end-of-support"
+      ],
+      "released": "2019-11-13",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/core",
+      "line": "9",
+      "label": "ended",
+      "end": "2025-11-21",
+      "rules": [
+        "npm.package.angular.core.v18-and-older.end-of-support"
+      ],
+      "released": "2020-12-17",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/core",
+      "line": "10",
+      "label": "ended",
+      "end": "2025-11-21",
+      "rules": [
+        "npm.package.angular.core.v18-and-older.end-of-support"
+      ],
+      "released": "2021-04-14",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/core",
+      "line": "11",
+      "label": "ended",
+      "end": "2025-11-21",
+      "rules": [
+        "npm.package.angular.core.v18-and-older.end-of-support"
+      ],
+      "released": "2021-05-12",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/core",
+      "line": "12",
+      "label": "ended",
+      "end": "2025-11-21",
+      "rules": [
+        "npm.package.angular.core.v18-and-older.end-of-support"
+      ],
+      "released": "2022-11-22",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/core",
+      "line": "13",
+      "label": "ended",
+      "end": "2025-11-21",
+      "rules": [
+        "npm.package.angular.core.v18-and-older.end-of-support"
+      ],
+      "released": "2023-04-06",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/core",
+      "line": "14",
+      "label": "ended",
+      "end": "2025-11-21",
+      "rules": [
+        "npm.package.angular.core.v18-and-older.end-of-support"
+      ],
+      "released": "2023-03-13",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/core",
+      "line": "15",
+      "label": "ended",
+      "end": "2025-11-21",
+      "rules": [
+        "npm.package.angular.core.v18-and-older.end-of-support"
+      ],
+      "released": "2023-10-04",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/core",
+      "line": "16",
+      "label": "ended",
+      "end": "2025-11-21",
+      "rules": [
+        "npm.package.angular.core.v18-and-older.end-of-support"
+      ],
+      "released": "2023-11-02",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/core",
+      "line": "17",
+      "label": "ended",
+      "end": "2025-11-21",
+      "rules": [
+        "npm.package.angular.core.v18-and-older.end-of-support"
+      ],
+      "released": "2024-07-17",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/core",
+      "line": "18",
+      "label": "ended",
+      "end": "2025-11-21",
+      "rules": [
+        "npm.package.angular.core.v18-and-older.end-of-support"
+      ],
+      "released": "2025-09-10",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/core",
+      "line": "19",
+      "label": "ended",
+      "end": "2026-05-19",
+      "rules": [
+        "npm.package.angular.core.v19.end-of-support"
+      ],
+      "released": "2026-06-02",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/core",
+      "line": "20",
+      "label": "ended",
+      "end": "2026-11-28",
+      "rules": [
+        "npm.package.angular.core.v20.scheduled-end-of-life"
+      ],
+      "released": "2026-12-02",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/core",
+      "line": "21",
+      "label": "supported",
+      "end": "2027-06-30",
+      "rules": [
+        "npm.package.angular.core.v21.scheduled-end-of-life"
+      ],
+      "released": "2026-12-17",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/core",
+      "line": "22",
+      "label": "supported",
+      "end": "2028-06-30",
+      "rules": [
+        "npm.package.angular.core.v22.scheduled-end-of-life"
+      ],
+      "released": "2026-12-17",
+      "higher": false
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/elements",
+      "line": "20",
+      "label": "ended",
+      "end": "2026-11-28",
+      "rules": [
+        "npm.framework.angular.angular.elements.20.support"
+      ],
+      "released": "2026-12-02",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/forms",
+      "line": "20",
+      "label": "ended",
+      "end": "2026-11-28",
+      "rules": [
+        "npm.framework.angular.angular.forms.20.support"
+      ],
+      "released": "2026-12-02",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/language-service",
+      "line": "20",
+      "label": "ended",
+      "end": "2026-11-28",
+      "rules": [
+        "npm.framework.angular.angular.language-service.20.support"
+      ],
+      "released": "2026-12-02",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/localize",
+      "line": "20",
+      "label": "ended",
+      "end": "2026-11-28",
+      "rules": [
+        "npm.framework.angular.angular.localize.20.support"
+      ],
+      "released": "2026-12-02",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/platform-browser",
+      "line": "20",
+      "label": "ended",
+      "end": "2026-11-28",
+      "rules": [
+        "npm.framework.angular.angular.platform-browser.20.support"
+      ],
+      "released": "2026-12-02",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/platform-browser-dynamic",
+      "line": "20",
+      "label": "ended",
+      "end": "2026-11-28",
+      "rules": [
+        "npm.framework.angular.angular.platform-browser-dynamic.20.support"
+      ],
+      "released": "2026-12-02",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/platform-server",
+      "line": "20",
+      "label": "ended",
+      "end": "2026-11-28",
+      "rules": [
+        "npm.framework.angular.angular.platform-server.20.support"
+      ],
+      "released": "2026-12-02",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/router",
+      "line": "20",
+      "label": "ended",
+      "end": "2026-11-28",
+      "rules": [
+        "npm.framework.angular.angular.router.20.support"
+      ],
+      "released": "2026-12-02",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/service-worker",
+      "line": "20",
+      "label": "ended",
+      "end": "2026-11-28",
+      "rules": [
+        "npm.framework.angular.angular.service-worker.20.support"
+      ],
+      "released": "2026-12-02",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/%40angular/upgrade",
+      "line": "20",
+      "label": "ended",
+      "end": "2026-11-28",
+      "rules": [
+        "npm.framework.angular.angular.upgrade.20.support"
+      ],
+      "released": "2026-12-02",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/aws-sdk",
+      "line": "2",
+      "label": "ended",
+      "end": "2025-09-08",
+      "rules": [
+        "npm.package.aws-sdk.end-of-support-2"
+      ],
+      "released": "2025-12-09",
+      "higher": false
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "2",
+      "label": "ended",
+      "end": "2019-04-23",
+      "rules": [
+        "npm.framework.electron.electron.2.support"
+      ],
+      "released": "2019-03-08",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "3",
+      "label": "ended",
+      "end": "2019-07-30",
+      "rules": [
+        "npm.framework.electron.electron.3.support"
+      ],
+      "released": "2019-07-31",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "4",
+      "label": "ended",
+      "end": "2019-10-21",
+      "rules": [
+        "npm.framework.electron.electron.4.support"
+      ],
+      "released": "2019-10-16",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "5",
+      "label": "ended",
+      "end": "2020-02-03",
+      "rules": [
+        "npm.framework.electron.electron.5.support"
+      ],
+      "released": "2019-12-17",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "6",
+      "label": "ended",
+      "end": "2020-05-18",
+      "rules": [
+        "npm.framework.electron.electron.6.support"
+      ],
+      "released": "2020-05-18",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "7",
+      "label": "ended",
+      "end": "2020-08-25",
+      "rules": [
+        "npm.framework.electron.electron.7.support"
+      ],
+      "released": "2020-08-25",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "8",
+      "label": "ended",
+      "end": "2020-11-18",
+      "rules": [
+        "npm.framework.electron.electron.8.support"
+      ],
+      "released": "2020-11-18",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "9",
+      "label": "ended",
+      "end": "2021-03-03",
+      "rules": [
+        "npm.framework.electron.electron.9.support"
+      ],
+      "released": "2021-03-03",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "10",
+      "label": "ended",
+      "end": "2021-05-24",
+      "rules": [
+        "npm.framework.electron.electron.10.support"
+      ],
+      "released": "2021-05-24",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "11",
+      "label": "ended",
+      "end": "2021-08-31",
+      "rules": [
+        "npm.framework.electron.electron.11.support"
+      ],
+      "released": "2021-08-31",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "12",
+      "label": "ended",
+      "end": "2021-11-15",
+      "rules": [
+        "npm.framework.electron.electron.12.support"
+      ],
+      "released": "2021-11-15",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "13",
+      "label": "ended",
+      "end": "2022-02-01",
+      "rules": [
+        "npm.framework.electron.electron.13.support"
+      ],
+      "released": "2022-02-01",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "14",
+      "label": "ended",
+      "end": "2022-03-29",
+      "rules": [
+        "npm.framework.electron.electron.14.support"
+      ],
+      "released": "2022-03-30",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "15",
+      "label": "ended",
+      "end": "2022-05-24",
+      "rules": [
+        "npm.framework.electron.electron.15.support"
+      ],
+      "released": "2022-05-24",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "16",
+      "label": "ended",
+      "end": "2022-05-24",
+      "rules": [
+        "npm.framework.electron.electron.16.support"
+      ],
+      "released": "2022-05-24",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "17",
+      "label": "ended",
+      "end": "2022-08-01",
+      "rules": [
+        "npm.framework.electron.electron.17.support"
+      ],
+      "released": "2022-08-01",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "18",
+      "label": "ended",
+      "end": "2022-09-27",
+      "rules": [
+        "npm.framework.electron.electron.18.support"
+      ],
+      "released": "2022-09-27",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "19",
+      "label": "ended",
+      "end": "2022-11-30",
+      "rules": [
+        "npm.framework.electron.electron.19.support"
+      ],
+      "released": "2022-11-30",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "20",
+      "label": "ended",
+      "end": "2023-02-08",
+      "rules": [
+        "npm.framework.electron.electron.20.support"
+      ],
+      "released": "2023-02-09",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "21",
+      "label": "ended",
+      "end": "2023-04-04",
+      "rules": [
+        "npm.framework.electron.electron.21.support"
+      ],
+      "released": "2023-04-04",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "22",
+      "label": "ended",
+      "end": "2023-10-09",
+      "rules": [
+        "npm.framework.electron.electron.22.support"
+      ],
+      "released": "2023-10-09",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "23",
+      "label": "ended",
+      "end": "2023-08-16",
+      "rules": [
+        "npm.framework.electron.electron.23.support"
+      ],
+      "released": "2023-08-16",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "24",
+      "label": "ended",
+      "end": "2023-10-11",
+      "rules": [
+        "npm.framework.electron.electron.24.support"
+      ],
+      "released": "2023-10-11",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "25",
+      "label": "ended",
+      "end": "2023-12-05",
+      "rules": [
+        "npm.framework.electron.electron.25.support"
+      ],
+      "released": "2023-12-06",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "26",
+      "label": "ended",
+      "end": "2024-02-19",
+      "rules": [
+        "npm.framework.electron.electron.26.support"
+      ],
+      "released": "2024-02-19",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "27",
+      "label": "ended",
+      "end": "2024-04-16",
+      "rules": [
+        "npm.framework.electron.electron.27.support"
+      ],
+      "released": "2024-04-16",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "28",
+      "label": "ended",
+      "end": "2024-06-10",
+      "rules": [
+        "npm.framework.electron.electron.28.support"
+      ],
+      "released": "2024-05-23",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "29",
+      "label": "ended",
+      "end": "2024-08-19",
+      "rules": [
+        "npm.framework.electron.electron.29.support"
+      ],
+      "released": "2024-08-17",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "30",
+      "label": "ended",
+      "end": "2024-10-14",
+      "rules": [
+        "npm.framework.electron.electron.30.support"
+      ],
+      "released": "2024-09-13",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "31",
+      "label": "ended",
+      "end": "2025-01-14",
+      "rules": [
+        "npm.framework.electron.electron.31.support"
+      ],
+      "released": "2025-01-14",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "32",
+      "label": "ended",
+      "end": "2025-03-03",
+      "rules": [
+        "npm.framework.electron.electron.32.support"
+      ],
+      "released": "2025-03-03",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "33",
+      "label": "ended",
+      "end": "2025-04-28",
+      "rules": [
+        "npm.framework.electron.electron.33.support"
+      ],
+      "released": "2025-04-26",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "34",
+      "label": "ended",
+      "end": "2025-06-23",
+      "rules": [
+        "npm.framework.electron.electron.34.support"
+      ],
+      "released": "2025-06-04",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "35",
+      "label": "ended",
+      "end": "2025-09-02",
+      "rules": [
+        "npm.framework.electron.electron.35.support"
+      ],
+      "released": "2025-08-19",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "36",
+      "label": "ended",
+      "end": "2025-10-27",
+      "rules": [
+        "npm.framework.electron.electron.36.support"
+      ],
+      "released": "2025-10-15",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "37",
+      "label": "ended",
+      "end": "2026-01-15",
+      "rules": [
+        "npm.framework.electron.electron.37.support"
+      ],
+      "released": "2025-11-26",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "38",
+      "label": "ended",
+      "end": "2026-03-10",
+      "rules": [
+        "npm.framework.electron.electron.38.support"
+      ],
+      "released": "2026-03-11",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "39",
+      "label": "ended",
+      "end": "2026-05-05",
+      "rules": [
+        "npm.framework.electron.electron.39.support"
+      ],
+      "released": "2026-05-05",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "40",
+      "label": "ended",
+      "end": "2026-07-01",
+      "rules": [
+        "npm.framework.electron.electron.40.support"
+      ],
+      "released": "2026-07-01",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "41",
+      "label": "ended",
+      "end": "2026-08-24",
+      "rules": [
+        "npm.framework.electron.electron.41.support"
+      ],
+      "released": "2026-08-25",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/electron",
+      "line": "42",
+      "label": "ended",
+      "end": "2026-10-20",
+      "rules": [
+        "npm.framework.electron.electron.42.support"
+      ],
+      "released": "2026-10-21",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/next",
+      "line": "12",
+      "label": "ended",
+      "end": "2023-10-26",
+      "rules": [
+        "npm.package.next.12.support-end"
+      ],
+      "released": "2025-03-28",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/next",
+      "line": "13",
+      "label": "ended",
+      "end": "2024-10-26",
+      "rules": [
+        "npm.package.next.13.support-end"
+      ],
+      "released": "2025-03-27",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/next",
+      "line": "14",
+      "label": "ended",
+      "end": "2025-10-26",
+      "rules": [
+        "npm.package.next.14.support-end"
+      ],
+      "released": "2025-12-11",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/next",
+      "line": "15",
+      "label": "ended",
+      "end": "2026-10-21",
+      "rules": [
+        "npm.package.next.15.support-end"
+      ],
+      "released": "2026-12-15",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/node-sass",
+      "line": "0.2",
+      "label": "ended",
+      "end": "2024-07-24",
+      "rules": [
+        "npm.package.node-sass.eol"
+      ],
+      "released": "2013-01-12",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/node-sass",
+      "line": "0.3",
+      "label": "ended",
+      "end": "2024-07-24",
+      "rules": [
+        "npm.package.node-sass.eol"
+      ],
+      "released": "2013-02-03",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/node-sass",
+      "line": "0.4",
+      "label": "ended",
+      "end": "2024-07-24",
+      "rules": [
+        "npm.package.node-sass.eol"
+      ],
+      "released": "2013-04-27",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/node-sass",
+      "line": "0.5",
+      "label": "ended",
+      "end": "2024-07-24",
+      "rules": [
+        "npm.package.node-sass.eol"
+      ],
+      "released": "2013-07-12",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/node-sass",
+      "line": "0.6",
+      "label": "ended",
+      "end": "2024-07-24",
+      "rules": [
+        "npm.package.node-sass.eol"
+      ],
+      "released": "2013-10-03",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/node-sass",
+      "line": "0.7",
+      "label": "ended",
+      "end": "2024-07-24",
+      "rules": [
+        "npm.package.node-sass.eol"
+      ],
+      "released": "2013-10-23",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/node-sass",
+      "line": "0.8",
+      "label": "ended",
+      "end": "2024-07-24",
+      "rules": [
+        "npm.package.node-sass.eol"
+      ],
+      "released": "2014-04-22",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/node-sass",
+      "line": "0.9",
+      "label": "ended",
+      "end": "2024-07-24",
+      "rules": [
+        "npm.package.node-sass.eol"
+      ],
+      "released": "2014-10-06",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/node-sass",
+      "line": "1",
+      "label": "ended",
+      "end": "2024-07-24",
+      "rules": [
+        "npm.package.node-sass.eol"
+      ],
+      "released": "2014-11-19",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/node-sass",
+      "line": "2",
+      "label": "ended",
+      "end": "2024-07-24",
+      "rules": [
+        "npm.package.node-sass.eol"
+      ],
+      "released": "2015-03-28",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/node-sass",
+      "line": "3",
+      "label": "ended",
+      "end": "2024-07-24",
+      "rules": [
+        "npm.package.node-sass.eol"
+      ],
+      "released": "2016-12-10",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/node-sass",
+      "line": "4",
+      "label": "ended",
+      "end": "2024-07-24",
+      "rules": [
+        "npm.package.node-sass.eol"
+      ],
+      "released": "2020-05-04",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/node-sass",
+      "line": "5",
+      "label": "ended",
+      "end": "2024-07-24",
+      "rules": [
+        "npm.package.node-sass.eol"
+      ],
+      "released": "2020-10-31",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/node-sass",
+      "line": "6",
+      "label": "ended",
+      "end": "2024-07-24",
+      "rules": [
+        "npm.package.node-sass.eol"
+      ],
+      "released": "2021-06-24",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/node-sass",
+      "line": "7",
+      "label": "ended",
+      "end": "2024-07-24",
+      "rules": [
+        "npm.package.node-sass.eol"
+      ],
+      "released": "2022-09-08",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/node-sass",
+      "line": "8",
+      "label": "ended",
+      "end": "2024-07-24",
+      "rules": [
+        "npm.package.node-sass.eol"
+      ],
+      "released": "2022-11-09",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/node-sass",
+      "line": "9",
+      "label": "ended",
+      "end": "2024-07-24",
+      "rules": [
+        "npm.package.node-sass.eol"
+      ],
+      "released": "2023-05-20",
+      "higher": false
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/react-native",
+      "line": "0.68",
+      "label": "ended",
+      "end": "2023-01-12",
+      "rules": [
+        "npm.framework.react-native.react-native.0.68.support"
+      ],
+      "released": "2023-04-26",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/react-native",
+      "line": "0.69",
+      "label": "ended",
+      "end": "2023-06-21",
+      "rules": [
+        "npm.framework.react-native.react-native.0.69.support"
+      ],
+      "released": "2023-07-04",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/react-native",
+      "line": "0.70",
+      "label": "ended",
+      "end": "2023-12-06",
+      "rules": [
+        "npm.framework.react-native.react-native.0.70.support"
+      ],
+      "released": "2024-01-16",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/react-native",
+      "line": "0.71",
+      "label": "ended",
+      "end": "2024-04-22",
+      "rules": [
+        "npm.framework.react-native.react-native.0.71.support"
+      ],
+      "released": "2024-04-29",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/react-native",
+      "line": "0.72",
+      "label": "ended",
+      "end": "2024-08-14",
+      "rules": [
+        "npm.framework.react-native.react-native.0.72.support"
+      ],
+      "released": "2024-08-19",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/react-native",
+      "line": "0.73",
+      "label": "ended",
+      "end": "2024-10-23",
+      "rules": [
+        "npm.framework.react-native.react-native.0.73.support"
+      ],
+      "released": "2024-11-12",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/react-native",
+      "line": "0.74",
+      "label": "ended",
+      "end": "2025-01-21",
+      "rules": [
+        "npm.framework.react-native.react-native.0.74.support"
+      ],
+      "released": "2025-01-27",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/react-native",
+      "line": "0.75",
+      "label": "ended",
+      "end": "2025-02-19",
+      "rules": [
+        "npm.framework.react-native.react-native.0.75.support"
+      ],
+      "released": "2025-02-06",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/react-native",
+      "line": "0.76",
+      "label": "ended",
+      "end": "2025-04-08",
+      "rules": [
+        "npm.framework.react-native.react-native.0.76.support"
+      ],
+      "released": "2025-04-03",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/react-native",
+      "line": "0.77",
+      "label": "ended",
+      "end": "2026-08-11",
+      "rules": [
+        "npm.package.react-native.0.77-to-0.84.end-of-support"
+      ],
+      "released": "2025-07-21",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/react-native",
+      "line": "0.78",
+      "label": "ended",
+      "end": "2026-08-11",
+      "rules": [
+        "npm.package.react-native.0.77-to-0.84.end-of-support"
+      ],
+      "released": "2025-07-09",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/react-native",
+      "line": "0.79",
+      "label": "ended",
+      "end": "2026-08-11",
+      "rules": [
+        "npm.package.react-native.0.77-to-0.84.end-of-support"
+      ],
+      "released": "2025-10-21",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/react-native",
+      "line": "0.80",
+      "label": "ended",
+      "end": "2026-08-11",
+      "rules": [
+        "npm.package.react-native.0.77-to-0.84.end-of-support"
+      ],
+      "released": "2026-01-26",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/react-native",
+      "line": "0.81",
+      "label": "ended",
+      "end": "2026-08-11",
+      "rules": [
+        "npm.package.react-native.0.77-to-0.84.end-of-support"
+      ],
+      "released": "2026-02-05",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/react-native",
+      "line": "0.82",
+      "label": "ended",
+      "end": "2026-08-11",
+      "rules": [
+        "npm.package.react-native.0.77-to-0.84.end-of-support"
+      ],
+      "released": "2025-10-20",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/react-native",
+      "line": "0.83",
+      "label": "ended",
+      "end": "2026-08-11",
+      "rules": [
+        "npm.package.react-native.0.77-to-0.84.end-of-support"
+      ],
+      "released": "2026-06-25",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/react-native",
+      "line": "0.84",
+      "label": "ended",
+      "end": "2026-08-11",
+      "rules": [
+        "npm.package.react-native.0.77-to-0.84.end-of-support"
+      ],
+      "released": "2026-02-27",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/react-native",
+      "line": "0.85",
+      "label": "ended",
+      "end": "2026-10-19",
+      "rules": [
+        "npm.framework.react-native.react-native.0.85.support"
+      ],
+      "released": "2026-05-05",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/react-native",
+      "line": "0.86",
+      "label": "ended",
+      "end": "2026-12-09",
+      "rules": [
+        "npm.framework.react-native.react-native.0.86.support"
+      ],
+      "released": "2026-08-24",
+      "higher": true
+    },
+    {
+      "registry": "npm",
+      "purl": "pkg:npm/vue",
+      "line": "2",
+      "label": "ended",
+      "end": "2023-12-31",
+      "rules": [
+        "npm.package.vue.eol-2"
+      ],
+      "released": "2023-12-24",
+      "higher": true
+    },
+    {
+      "registry": "nuget",
+      "purl": "pkg:nuget/Microsoft.AspNet.Mvc",
+      "line": "4",
+      "label": "ended",
+      "end": "2019-07-01",
+      "rules": [
+        "dotnet.package.microsoft-aspnet-mvc.end-of-support-4"
+      ],
+      "released": "2014-10-14",
+      "higher": true
+    },
+    {
+      "registry": "nuget",
+      "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+      "line": "1",
+      "label": "ended",
+      "end": "2019-06-27",
+      "rules": [
+        "dotnet.package.microsoft-entityframeworkcore.end-of-support-1.0",
+        "dotnet.package.microsoft-entityframeworkcore.end-of-support-1.1"
+      ],
+      "released": "2018-07-10",
+      "higher": true
+    },
+    {
+      "registry": "nuget",
+      "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+      "line": "3",
+      "label": "ended",
+      "end": "2022-12-13",
+      "rules": [
+        "dotnet.package.microsoft-entityframeworkcore.end-of-support-3.0",
+        "dotnet.package.microsoft-entityframeworkcore.end-of-support-3.1"
+      ],
+      "released": "2022-12-13",
+      "higher": true
+    },
+    {
+      "registry": "nuget",
+      "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+      "line": "5",
+      "label": "ended",
+      "end": "2022-05-10",
+      "rules": [
+        "dotnet.package.microsoft-entityframeworkcore.end-of-support-5.0"
+      ],
+      "released": "2022-05-10",
+      "higher": true
+    },
+    {
+      "registry": "nuget",
+      "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+      "line": "6",
+      "label": "ended",
+      "end": "2024-11-12",
+      "rules": [
+        "dotnet.package.microsoft-entityframeworkcore.end-of-support-6.0"
+      ],
+      "released": "2024-11-12",
+      "higher": true
+    },
+    {
+      "registry": "nuget",
+      "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+      "line": "7",
+      "label": "ended",
+      "end": "2024-05-14",
+      "rules": [
+        "dotnet.package.microsoft-entityframeworkcore.end-of-support-7.0"
+      ],
+      "released": "2024-05-28",
+      "higher": true
+    },
+    {
+      "registry": "nuget",
+      "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+      "line": "8",
+      "label": "ended",
+      "end": "2026-11-10",
+      "rules": [
+        "dotnet.package.microsoft-entityframeworkcore.end-of-support-8.0"
+      ],
+      "released": "2026-11-10",
+      "higher": true
+    },
+    {
+      "registry": "nuget",
+      "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+      "line": "9",
+      "label": "ended",
+      "end": "2026-11-10",
+      "rules": [
+        "dotnet.package.microsoft-entityframeworkcore.end-of-support-9.0"
+      ],
+      "released": "2026-11-10",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/ansible-base",
+      "line": "2",
+      "label": "ended",
+      "end": "2022-05-23",
+      "rules": [
+        "python.package.ansible-base-2.10.eol"
+      ],
+      "released": "2022-01-31",
+      "higher": false
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/azure-graphrbac",
+      "line": "0.30",
+      "label": "ended",
+      "end": "2024-10-31",
+      "rules": [
+        "python.package.azure-graphrbac.archived"
+      ],
+      "released": "2017-04-20",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/azure-graphrbac",
+      "line": "0.31",
+      "label": "ended",
+      "end": "2024-10-31",
+      "rules": [
+        "python.package.azure-graphrbac.archived"
+      ],
+      "released": "2017-08-09",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/azure-graphrbac",
+      "line": "0.32",
+      "label": "ended",
+      "end": "2024-10-31",
+      "rules": [
+        "python.package.azure-graphrbac.archived"
+      ],
+      "released": "2017-09-22",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/azure-graphrbac",
+      "line": "0.33",
+      "label": "ended",
+      "end": "2024-10-31",
+      "rules": [
+        "python.package.azure-graphrbac.archived"
+      ],
+      "released": "2017-11-01",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/azure-graphrbac",
+      "line": "0.40",
+      "label": "ended",
+      "end": "2024-10-31",
+      "rules": [
+        "python.package.azure-graphrbac.archived"
+      ],
+      "released": "2018-02-05",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/azure-graphrbac",
+      "line": "0.50",
+      "label": "ended",
+      "end": "2024-10-31",
+      "rules": [
+        "python.package.azure-graphrbac.archived"
+      ],
+      "released": "2018-10-10",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/azure-graphrbac",
+      "line": "0.51",
+      "label": "ended",
+      "end": "2024-10-31",
+      "rules": [
+        "python.package.azure-graphrbac.archived"
+      ],
+      "released": "2018-10-16",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/azure-graphrbac",
+      "line": "0.52",
+      "label": "ended",
+      "end": "2024-10-31",
+      "rules": [
+        "python.package.azure-graphrbac.archived"
+      ],
+      "released": "2018-10-29",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/azure-graphrbac",
+      "line": "0.53",
+      "label": "ended",
+      "end": "2024-10-31",
+      "rules": [
+        "python.package.azure-graphrbac.archived"
+      ],
+      "released": "2018-11-27",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/azure-graphrbac",
+      "line": "0.60",
+      "label": "ended",
+      "end": "2024-10-31",
+      "rules": [
+        "python.package.azure-graphrbac.archived"
+      ],
+      "released": "2019-03-13",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/azure-graphrbac",
+      "line": "0.61",
+      "label": "ended",
+      "end": "2024-10-31",
+      "rules": [
+        "python.package.azure-graphrbac.archived"
+      ],
+      "released": "2024-10-31",
+      "higher": false
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/django",
+      "line": "2",
+      "label": "ended",
+      "end": "2022-04-11",
+      "rules": [
+        "python.package.django-2.0.eol",
+        "python.package.django-2.1.eol",
+        "python.package.django-2.2.eol"
+      ],
+      "released": "2022-04-11",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/django",
+      "line": "3",
+      "label": "ended",
+      "end": "2024-04-01",
+      "rules": [
+        "python.package.django-3.0.eol",
+        "python.package.django-3.1.eol",
+        "python.package.django-3.2.eol"
+      ],
+      "released": "2024-03-04",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/django",
+      "line": "4",
+      "label": "ended",
+      "end": "2026-04-07",
+      "rules": [
+        "python.package.django-4.0.eol",
+        "python.package.django-4.1.eol",
+        "python.package.django-4.2.eol"
+      ],
+      "released": "2026-04-07",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/gotrue",
+      "line": "0.1",
+      "label": "ended",
+      "end": "2025-08-07",
+      "rules": [
+        "python.package.gotrue.archived"
+      ],
+      "released": "2021-02-05",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/gotrue",
+      "line": "0.2",
+      "label": "ended",
+      "end": "2025-08-07",
+      "rules": [
+        "python.package.gotrue.archived"
+      ],
+      "released": "2021-04-01",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/gotrue",
+      "line": "0.3",
+      "label": "ended",
+      "end": "2025-08-07",
+      "rules": [
+        "python.package.gotrue.archived"
+      ],
+      "released": "2022-01-15",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/gotrue",
+      "line": "0.4",
+      "label": "ended",
+      "end": "2025-08-07",
+      "rules": [
+        "python.package.gotrue.archived"
+      ],
+      "released": "2022-01-17",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/gotrue",
+      "line": "0.5",
+      "label": "ended",
+      "end": "2025-08-07",
+      "rules": [
+        "python.package.gotrue.archived"
+      ],
+      "released": "2022-08-31",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/gotrue",
+      "line": "1",
+      "label": "ended",
+      "end": "2025-08-07",
+      "rules": [
+        "python.package.gotrue.archived"
+      ],
+      "released": "2023-11-29",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/gotrue",
+      "line": "2",
+      "label": "ended",
+      "end": "2025-08-07",
+      "rules": [
+        "python.package.gotrue.archived"
+      ],
+      "released": "2025-08-08",
+      "higher": false
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/grpc-stubs",
+      "line": "1",
+      "label": "ended",
+      "end": "2025-04-28",
+      "rules": [
+        "python.package.grpc-stubs.archived"
+      ],
+      "released": "2025-04-28",
+      "higher": false
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/pycrypto",
+      "line": "2",
+      "label": "ended",
+      "end": "2022-01-27",
+      "rules": [
+        "python.package.pycrypto.obsolete"
+      ],
+      "released": "2014-06-20",
+      "higher": false
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/wagtail",
+      "line": "0.1",
+      "label": "ended",
+      "end": "2014-03-31",
+      "rules": [
+        "python.package.wagtail-0.1.end-of-support"
+      ],
+      "released": "2014-02-07",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/wagtail",
+      "line": "0.2",
+      "label": "ended",
+      "end": "2014-05-31",
+      "rules": [
+        "python.package.wagtail-0.2.end-of-support"
+      ],
+      "released": "2014-03-11",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/wagtail",
+      "line": "0.3",
+      "label": "ended",
+      "end": "2014-07-31",
+      "rules": [
+        "python.package.wagtail-0.3.end-of-support"
+      ],
+      "released": "2014-06-03",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/wagtail",
+      "line": "0.4",
+      "label": "ended",
+      "end": "2014-08-31",
+      "rules": [
+        "python.package.wagtail-0.4.end-of-support"
+      ],
+      "released": "2014-07-14",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/wagtail",
+      "line": "0.5",
+      "label": "ended",
+      "end": "2014-09-30",
+      "rules": [
+        "python.package.wagtail-0.5.end-of-support"
+      ],
+      "released": "2014-08-01",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/wagtail",
+      "line": "0.6",
+      "label": "ended",
+      "end": "2014-10-31",
+      "rules": [
+        "python.package.wagtail-0.6.end-of-support"
+      ],
+      "released": "2014-09-11",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/wagtail",
+      "line": "0.7",
+      "label": "ended",
+      "end": "2014-11-30",
+      "rules": [
+        "python.package.wagtail-0.7.end-of-support"
+      ],
+      "released": "2014-10-09",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/wagtail",
+      "line": "0.8",
+      "label": "ended",
+      "end": "2016-03-31",
+      "rules": [
+        "python.package.wagtail-0.8.end-of-support"
+      ],
+      "released": "2015-09-16",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/wagtail",
+      "line": "3",
+      "label": "ended",
+      "end": "2022-11-01",
+      "rules": [
+        "python.package.wagtail-3.0.end-of-support"
+      ],
+      "released": "2022-09-05",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/wagtail",
+      "line": "4",
+      "label": "ended",
+      "end": "2024-02-01",
+      "rules": [
+        "python.package.wagtail-4.0.end-of-support",
+        "python.package.wagtail-4.1.end-of-support",
+        "python.package.wagtail-4.2.end-of-support"
+      ],
+      "released": "2023-10-19",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/wagtail",
+      "line": "5",
+      "label": "ended",
+      "end": "2025-05-06",
+      "rules": [
+        "python.package.wagtail-5.0.end-of-support",
+        "python.package.wagtail-5.1.end-of-support",
+        "python.package.wagtail-5.2.end-of-support"
+      ],
+      "released": "2025-02-03",
+      "higher": true
+    },
+    {
+      "registry": "pypi",
+      "purl": "pkg:pypi/wagtail",
+      "line": "6",
+      "label": "ended",
+      "end": "2026-05-01",
+      "rules": [
+        "python.package.wagtail-6.0.end-of-support",
+        "python.package.wagtail-6.1.end-of-support",
+        "python.package.wagtail-6.2.end-of-support",
+        "python.package.wagtail-6.3.end-of-support",
+        "python.package.wagtail-6.4.end-of-support"
+      ],
+      "released": "2026-03-03",
+      "higher": true
+    }
+  ]
+}

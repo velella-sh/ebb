@@ -5,7 +5,7 @@ layout: doc
 permalink: /spec/line-states/
 ---
 
-A release line state says whether a line still releases. It is an observation beside the lifecycle status and never changes it: a quiet or superseded line is not end of life. The [shared vectors](https://github.com/velella-sh/ebb/blob/main/tests/conformance/line-states/vectors.json) cover each boundary.
+A release line state says whether a line still releases. [Measured accuracy](../signal-accuracy.md) says where it disagrees with official end dates. It is an observation beside the lifecycle status and never changes it: a quiet or superseded line is not end of life. The [shared vectors](https://github.com/velella-sh/ebb/blob/main/tests/conformance/line-states/vectors.json) cover each boundary.
 
 ## Terms
 
