@@ -10295,13 +10295,157 @@
       "confidenceNote": "Read from the action's tagged manifests and GitHub's runtime removal post."
     },
     {
+      "id": "github-actions.git-auto-commit-action.node12",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/stefanzweifel/git-auto-commit-action",
+      "vers": "vers:semver/>=4.0.0|<4.15.1",
+      "event": "end-of-support",
+      "title": "Unsupported stefanzweifel/git-auto-commit-action Node.js 12 runtime",
+      "summary": "Releases 4.0.0 to 4.15.0 of stefanzweifel/git-auto-commit-action run on Node.js 12. GitHub removed Node.js 12 from Actions runners on 2023-08-14.",
+      "severity": "high",
+      "replacement": "stefanzweifel/git-auto-commit-action@v7 or later",
+      "deadline": "2023-08-14",
+      "sources": [
+        {
+          "title": "Removal of Node12 from the Actions runner",
+          "url": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+          "accessedAt": "2026-12-27",
+          "archiveUrl": "https://web.archive.org/web/20250726114846/https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+          "archivedAt": "2025-07-26"
+        },
+        {
+          "title": "stefanzweifel/git-auto-commit-action v4.0.0 action manifest",
+          "url": "https://raw.githubusercontent.com/stefanzweifel/git-auto-commit-action/v4.0.0/action.yml",
+          "accessedAt": "2026-12-27",
+          "archiveUrl": "https://raw.githubusercontent.com/stefanzweifel/git-auto-commit-action/09d175379e84a3f3276b0168ee5890e96c554838/action.yml",
+          "archivedAt": "2020-02-24"
+        },
+        {
+          "title": "stefanzweifel/git-auto-commit-action v4.15.1 action manifest",
+          "url": "https://raw.githubusercontent.com/stefanzweifel/git-auto-commit-action/v4.15.1/action.yml",
+          "accessedAt": "2026-12-27",
+          "archiveUrl": "https://raw.githubusercontent.com/stefanzweifel/git-auto-commit-action/fd157da78fa13d9383e5580d1fd1184d89554b51/action.yml",
+          "archivedAt": "2022-10-10"
+        },
+        {
+          "title": "stefanzweifel/git-auto-commit-action v7.0.0 action manifest",
+          "url": "https://raw.githubusercontent.com/stefanzweifel/git-auto-commit-action/v7.0.0/action.yml",
+          "accessedAt": "2026-12-27",
+          "archiveUrl": "https://raw.githubusercontent.com/stefanzweifel/git-auto-commit-action/28e16e81777b558cc906c8750092100bbb34c5e3/action.yml",
+          "archivedAt": "2025-10-12"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-27",
+        "reviewedAt": "2026-12-27",
+        "reviewer": "ebb-gates@66",
+        "method": "manual",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:github/stefanzweifel/git-auto-commit-action",
+          "name": "stefanzweifel/git-auto-commit-action",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0"
+        }
+      ],
+      "confidence": "confirmed",
+      "confidenceNote": "Read from the action's tagged manifests and GitHub's runtime removal post."
+    },
+    {
+      "id": "github-actions.git-auto-commit-action.node16",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/stefanzweifel/git-auto-commit-action",
+      "vers": "vers:semver/>=4.15.1|<5.0.0",
+      "event": "end-of-support",
+      "title": "Unsupported stefanzweifel/git-auto-commit-action Node.js 16 runtime",
+      "summary": "Releases 4.15.1 to 4.16.0 of stefanzweifel/git-auto-commit-action run on Node.js 16. GitHub removed Node.js 16 from Actions runners on 2024-11-12.",
+      "severity": "high",
+      "replacement": "stefanzweifel/git-auto-commit-action@v7 or later",
+      "deadline": "2024-11-12",
+      "sources": [
+        {
+          "title": "End of life for Actions Node16",
+          "url": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+          "accessedAt": "2026-12-27",
+          "archiveUrl": "https://web.archive.org/web/20260213155255/https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+          "archivedAt": "2026-02-13"
+        },
+        {
+          "title": "stefanzweifel/git-auto-commit-action v4.15.1 action manifest",
+          "url": "https://raw.githubusercontent.com/stefanzweifel/git-auto-commit-action/v4.15.1/action.yml",
+          "accessedAt": "2026-12-27",
+          "archiveUrl": "https://raw.githubusercontent.com/stefanzweifel/git-auto-commit-action/fd157da78fa13d9383e5580d1fd1184d89554b51/action.yml",
+          "archivedAt": "2022-10-10"
+        },
+        {
+          "title": "stefanzweifel/git-auto-commit-action v5.0.0 action manifest",
+          "url": "https://raw.githubusercontent.com/stefanzweifel/git-auto-commit-action/v5.0.0/action.yml",
+          "accessedAt": "2026-12-27",
+          "archiveUrl": "https://raw.githubusercontent.com/stefanzweifel/git-auto-commit-action/8756aa072ef5b4a080af5dc8fef36c5d586e521d/action.yml",
+          "archivedAt": "2023-10-06"
+        },
+        {
+          "title": "stefanzweifel/git-auto-commit-action v7.0.0 action manifest",
+          "url": "https://raw.githubusercontent.com/stefanzweifel/git-auto-commit-action/v7.0.0/action.yml",
+          "accessedAt": "2026-12-27",
+          "archiveUrl": "https://raw.githubusercontent.com/stefanzweifel/git-auto-commit-action/28e16e81777b558cc906c8750092100bbb34c5e3/action.yml",
+          "archivedAt": "2025-10-12"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-27",
+        "reviewedAt": "2026-12-27",
+        "reviewer": "ebb-gates@66",
+        "method": "manual",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:github/stefanzweifel/git-auto-commit-action",
+          "name": "stefanzweifel/git-auto-commit-action",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0"
+        }
+      ],
+      "confidence": "confirmed",
+      "confidenceNote": "Read from the action's tagged manifests and GitHub's runtime removal post."
+    },
+    {
       "id": "github-actions.git-auto-commit-action.node20",
       "ecosystem": "github-actions",
       "purl": "pkg:github/stefanzweifel/git-auto-commit-action",
-      "vers": "vers:semver/<7.0.0",
+      "vers": "vers:semver/>=5.0.0|<7.0.0",
       "event": "end-of-support",
       "title": "Unsupported stefanzweifel/git-auto-commit-action Node.js 20 runtime",
-      "summary": "Releases before 7.0.0 of stefanzweifel/git-auto-commit-action run on a Node.js runtime that GitHub has retired. GitHub removed Node.js 20 from Actions runners on 2026-09-23.",
+      "summary": "Releases 5.0.0 to 6.0.1 of stefanzweifel/git-auto-commit-action run on Node.js 20. GitHub removed Node.js 20 from Actions runners on 2026-09-23.",
       "severity": "high",
       "replacement": "stefanzweifel/git-auto-commit-action@v7 or later",
       "deadline": "2026-09-23",
@@ -10309,44 +10453,51 @@
         {
           "title": "Node 20 is no longer available in GitHub Actions",
           "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
-          "accessedAt": "2026-12-26",
+          "accessedAt": "2026-12-27",
           "archiveUrl": "https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
           "archivedAt": "2026-10-18"
         },
         {
-          "title": "stefanzweifel/git-auto-commit-action v7.0.0 action manifest",
-          "url": "https://raw.githubusercontent.com/stefanzweifel/git-auto-commit-action/v7.0.0/action.yml",
-          "accessedAt": "2026-12-26",
-          "archiveUrl": "https://raw.githubusercontent.com/stefanzweifel/git-auto-commit-action/28e16e81777b558cc906c8750092100bbb34c5e3/action.yml",
-          "archivedAt": "2025-10-12"
+          "title": "stefanzweifel/git-auto-commit-action v5.0.0 action manifest",
+          "url": "https://raw.githubusercontent.com/stefanzweifel/git-auto-commit-action/v5.0.0/action.yml",
+          "accessedAt": "2026-12-27",
+          "archiveUrl": "https://raw.githubusercontent.com/stefanzweifel/git-auto-commit-action/8756aa072ef5b4a080af5dc8fef36c5d586e521d/action.yml",
+          "archivedAt": "2023-10-06"
         },
         {
           "title": "stefanzweifel/git-auto-commit-action v6.0.0 action manifest",
           "url": "https://raw.githubusercontent.com/stefanzweifel/git-auto-commit-action/v6.0.0/action.yml",
-          "accessedAt": "2026-12-26",
+          "accessedAt": "2026-12-27",
           "archiveUrl": "https://raw.githubusercontent.com/stefanzweifel/git-auto-commit-action/3cc016cfc892e0844046da36fc68da4e525e081f/action.yml",
           "archivedAt": "2025-06-10"
+        },
+        {
+          "title": "stefanzweifel/git-auto-commit-action v7.0.0 action manifest",
+          "url": "https://raw.githubusercontent.com/stefanzweifel/git-auto-commit-action/v7.0.0/action.yml",
+          "accessedAt": "2026-12-27",
+          "archiveUrl": "https://raw.githubusercontent.com/stefanzweifel/git-auto-commit-action/28e16e81777b558cc906c8750092100bbb34c5e3/action.yml",
+          "archivedAt": "2025-10-12"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-26",
-        "reviewedAt": "2026-12-26",
-        "reviewer": "ebb-gates@62",
+        "observedAt": "2026-12-27",
+        "reviewedAt": "2026-12-27",
+        "reviewer": "ebb-gates@66",
         "method": "imported",
         "importer": "github-actions-runtime",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates-authority@15" }
+          { "check": "schema", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates@66" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-27", "tool": "ebb-gates-authority@15" }
         ]
       },
       "replacements": [
