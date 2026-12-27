@@ -936,3 +936,14 @@ test("the fixed address only moves forward, after the dated release is published
     );
   }
 });
+
+test("the line index comes from a crawl of main, is built twice and is signed before attestation", () => {
+  const names = job.steps.map(({ name }) => name);
+  const at = names.indexOf("Build and sign the line index from the newest registry crawl");
+  assert.ok(at >= 0 && at < names.indexOf("Attest every data release payload"));
+  const run = job.steps[at]!.run!;
+  assert.match(run, /branch=main&status=success/u);
+  assert.match(run, /head_repository\.full_name == env\.GITHUB_REPOSITORY/u);
+  assert.match(run, /cmp "\$INDEX" "\$RUNNER_TEMP\/again\.idx"/u);
+  assert.match(run, /cosign sign-blob[^\n]*"\$INDEX"/u);
+});

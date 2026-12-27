@@ -4517,6 +4517,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/release/build-line-index.ts",
+      "folder": "tools/release",
+      "callers": [
+        ".github/workflows/data-release.yml",
+        "tests/conformance/line-index.test.ts"
+      ],
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/release/data-changelog.ts",
       "callers": [
         ".github/workflows/data-release.yml",

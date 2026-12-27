@@ -102,6 +102,7 @@ assert.deepEqual(Object.keys(root).sort(), [
   "checkRange",
   "createEbb",
   "decisionDiff",
+  "openLineIndex",
   "preload",
   "recent",
   "replacementFor",

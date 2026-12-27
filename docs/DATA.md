@@ -25,6 +25,18 @@ Building the bundle is deterministic: the same registry files and build paramete
 
 `registry/osv.json` maps lifecycle rule ids to OSV advisory identifiers that have **no fixed version** for that package. The `osv` [importer](/importers/) drafts those rows at maintainer time from the OSV API; reading the data never calls OSV.
 
+## The line index
+
+A data release also carries `ebb-lines-<version>.idx`, the [release line states](spec/line-states.md) of the crawled packages in the [line index format](spec/line-index.md), with its Sigstore bundle. It is built from the newest [registry crawl](registry-crawl.md) on `main`, so its observation days can be older than the release. A release made before any crawl of `main` succeeded has none. The newest one is also at `data-latest` as `ebb-lines-latest.idx`. Verify it with `cosign verify-blob`, then read it:
+
+```js
+import { readFile } from "node:fs/promises";
+import { openLineIndex } from "@velella/ebb";
+
+const index = await openLineIndex(await readFile("ebb-lines-latest.idx"));
+const states = await index.lookup("pkg:npm/webpack");
+```
+
 ## Trust model and verification
 
 A detached Sigstore bundle binds the downloaded file to the Ebb data release workflow. The [verification guide](verify.md#trust-model-and-verification) explains the trusted issuer, workflow identity, validation steps and rollback checks.

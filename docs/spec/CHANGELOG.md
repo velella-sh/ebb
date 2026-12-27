@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-27 · Line index
+
+The [line index](https://velella.sh/ebb/spec/line-index/) page defines a binary file that carries the release line states of many packages. It is a new, optional data release asset; rules, matching and existing wire formats are unchanged.
+
 ## 2026-12-27 · Release line states
 
 The [release line states](https://velella.sh/ebb/spec/line-states/) page defines `active`, `quiet` and `superseded`. They are optional signals beside a verdict; lifecycle statuses and matching requirements are unchanged.
