@@ -1,8 +1,12 @@
 // Resumable crawl of the top-package cohort: publication dates, abandonment markers and per-line dependencies.
 // Usage: node dist/tools/importers/registry-crawl.js <registry> <state-directory> [--max-minutes N] [--limit N]
-import { appendFile, mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { createReadStream, createWriteStream } from "node:fs";
+import { appendFile, mkdir, readFile, rename, rm, stat } from "node:fs/promises";
 import { join } from "node:path";
-import { gunzipSync, gzipSync } from "node:zlib";
+import { createInterface } from "node:readline";
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
+import { createGzip, gunzipSync } from "node:zlib";
 import { versionScheme } from "../../src/vers.js";
 import { isMain } from "../process/exec.js";
 import { cratesDump, rubygemsDump } from "../top-packages/build.js";
@@ -395,13 +399,11 @@ export async function dumpRecords(
   return cohort.map((name) => found.get(name) ?? { name, checked, missing: true });
 }
 
+// Both directions stream: a full npm crawl is longer than the largest string Node can hold.
 async function readRecords(file: string): Promise<Map<string, PackageRecord>> {
-  const text = await readFile(file, "utf8").catch((error: NodeJS.ErrnoException) => {
-    if (error.code !== "ENOENT") throw error;
-    return "";
-  });
   const records = new Map<string, PackageRecord>();
-  for (const line of text.split("\n")) {
+  if (!(await stat(file).catch(() => undefined))) return records;
+  for await (const line of createInterface({ input: createReadStream(file), crlfDelay: Infinity })) {
     try {
       const entry = JSON.parse(line) as PackageRecord;
       records.set(entry.name, entry);
@@ -412,7 +414,19 @@ async function readRecords(file: string): Promise<Map<string, PackageRecord>> {
   return records;
 }
 
-const lines = (records: Iterable<PackageRecord>) => [...records].map((entry) => `${JSON.stringify(entry)}\n`).join("");
+const line = (entry: PackageRecord) => `${JSON.stringify(entry)}\n`;
+
+/** Replace the file only once every record is written. */
+async function writeRecords(file: string, records: Iterable<PackageRecord>): Promise<void> {
+  const text = Readable.from(
+    (function* () {
+      for (const entry of records) yield line(entry);
+    })(),
+  );
+  const sink = createWriteStream(`${file}.part`);
+  await (file.endsWith(".gz") ? pipeline(text, createGzip(), sink) : pipeline(text, sink));
+  await rename(`${file}.part`, file);
+}
 
 /** Crawl what is missing or changed. Writes `<registry>.jsonl.gz` in cohort order once nothing is left. */
 export async function crawl(
@@ -439,7 +453,7 @@ export async function crawl(
     await writeCache(stateFile, state);
   }
   // Rewrite before appending, so a torn line never joins the next record.
-  await writeFile(recordsFile, lines(records.values()));
+  await writeRecords(recordsFile, records.values());
   const stale = new Set(state.stale);
   const run = state.run;
   const todo = cohort.filter((name) => {
@@ -456,7 +470,7 @@ export async function crawl(
         try {
           const result = await packages[registry](get, name, run, records.get(name));
           records.set(name, result);
-          await appendFile(recordsFile, lines([result]));
+          await appendFile(recordsFile, line(result));
         } catch (error) {
           failed.push(name);
           if (error instanceof ImporterError || failed.length > 100) {
@@ -471,9 +485,9 @@ export async function crawl(
   const attempted = next;
   const complete = attempted >= todo.length;
   if (complete) {
-    await writeCache(stateFile, { ...state, stale: failed, done: true });
     const ordered = cohort.flatMap((name) => records.get(name) ?? []);
-    await writeFile(join(directory, `${registry}.jsonl.gz`), gzipSync(lines(ordered)));
+    await writeRecords(join(directory, `${registry}.jsonl.gz`), ordered);
+    await writeCache(stateFile, { ...state, stale: failed, done: true });
   }
   return { registry, cohort: cohort.length, fetched: attempted - failed.length, failed: failed.length, complete };
 }
@@ -496,7 +510,7 @@ async function crawlDump(registry: "rubygems" | "crates", cohort: readonly strin
   const source = registry === "rubygems" ? await rubygemsDump(archive, work) : await cratesDump(archive, work);
   const run = new Date().toISOString();
   const records = await dumpRecords(registry, source, cohort, run);
-  await writeFile(output, gzipSync(lines(records)));
+  await writeRecords(output, records);
   await rm(work, { recursive: true, force: true });
   await writeCache(stateFile, { run, cursor, stale: [], done: true } satisfies State);
   const fetched = records.filter((entry) => !entry.missing).length;
