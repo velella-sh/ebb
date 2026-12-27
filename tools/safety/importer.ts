@@ -17,11 +17,12 @@ import {
   type QuarantineEvent,
   changeSignatures,
   type Pending,
+  hasContent,
 } from "./anomaly.js";
 import { registryRules } from "../rules/rule-cases.js";
 import { prepareRegistryEvidence } from "./registry-evidence.js";
 import { prepareNpmEvidence } from "./npm-evidence.js";
-import { budget, fitPackageBudget, policy } from "./budget.js";
+import { budget, fitPackageBudget, cleanBatch, policy } from "./budget.js";
 import { checkAccuracy } from "./accuracy.js";
 import { checkCanary } from "./canary.js";
 import { git } from "./git.js";
@@ -80,7 +81,7 @@ export function planImporter(
   let limited = diff ? limit(diff) : undefined;
   const reasons = detectAnomalies(drafts, diff, registry.rules);
   const hash =
-    drafts && (drafts.rules.length > 0 || drafts.supportContext?.claims.length)
+    drafts && (hasContent(drafts) || (drafts.sourceRows && !diff?.removed.length))
       ? sourceHash(drafts, source)
       : undefined;
   const carried = !!limited && Object.values(limited.carried).some(Boolean);
@@ -242,7 +243,7 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
               (state.resumeAfterFailures ??= {})[kind] = last;
           }
         }
-        clean = Object.keys(failed).length === 0;
+        clean = cleanBatch(Object.keys(failed).length, candidate.promoted.length);
         const report = { promoted: candidate.promoted, failed, carried: counts, withdrawals };
         for (const [id, reasons] of Object.entries(failed)) dispositions.set(id, { outcome: "failed-gate", reasons });
         details += `\n${JSON.stringify(report)}`;

@@ -121,6 +121,6 @@ export const ciImagesImporter: Importer = {
         ],
       });
     }
-    return { rules, notes };
+    return { rules, notes, ...(rules.length === 0 && { sourceRows: rows.length }) };
   },
 };

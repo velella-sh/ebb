@@ -10,9 +10,16 @@ export const policy = {
   },
   publisherPackages: 5,
   eventShare: 0.2,
+  // Rejected drafts are never published; this many of them do not make a healthy source unclean.
+  failedDrafts: 10,
   failedRuns: 3,
   cleanDryRuns: 2,
 } as const;
+
+/** A batch where nothing passed points at the source or the pipeline, not at a few drafts. */
+export function cleanBatch(rejected: number, promoted: number): boolean {
+  return rejected === 0 || (rejected <= policy.failedDrafts && promoted > 0);
+}
 
 export const changeKinds = ["added", "changed", "removed"] as const;
 

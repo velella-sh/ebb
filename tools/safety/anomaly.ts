@@ -7,6 +7,9 @@ import { policy } from "./budget.js";
 export type Pending = { hash: string; confirmed: boolean; items?: Record<string, string> };
 export type QuarantineEvent = "held" | "confirmed" | "dropped";
 
+/** Drafts, claims, or a readable source that currently states nothing. */
+export const hasContent = (drafts: DraftRegistry) => drafts.rules.length > 0 || !!drafts.supportContext?.claims.length;
+
 export function sourceHash(drafts: DraftRegistry, source?: string): string {
   const parts: unknown[] = [
     source,
@@ -24,11 +27,21 @@ export function sourceHash(drafts: DraftRegistry, source?: string): string {
   return createHash("sha256").update(JSON.stringify(parts)).digest("hex");
 }
 
+// A source pinned to the vendor's latest commit is the same claim on the next run.
+const unpinned = (rule: RegistryV2Rule) =>
+  fingerprint({
+    ...rule,
+    sources: rule.sources.map(({ archiveUrl: _url, archivedAt: _at, ...source }) => ({
+      ...source,
+      url: source.url.replace(/\/[a-f0-9]{40}\//u, "/"),
+    })),
+  });
+
 /** One signature per proposed change, so a moving source can confirm the changes that stayed. */
 export function changeSignatures(drafts: DraftRegistry, diff: DraftDiff): Record<string, string> {
   const proposed = new Map(drafts.rules.map((rule) => [rule.id, rule]));
   return Object.fromEntries([
-    ...[...diff.added, ...diff.changed].map(({ id }) => [id, fingerprint(proposed.get(id)!)]),
+    ...[...diff.added, ...diff.changed].map(({ id }) => [id, unpinned(proposed.get(id)!)]),
     ...diff.removed.map(({ id }) => [id, "removed"]),
     ...[...(diff.supportContext?.added ?? []), ...(diff.supportContext?.changed ?? []).map(({ after }) => after)].map(
       (claim) => [claim.id, supportContextClaimSignature(claim)],
@@ -41,7 +54,7 @@ export function detectAnomalies(
   diff: DraftDiff | undefined,
   rules: RegistryV2Rule[],
 ) {
-  if (!drafts || (drafts.rules.length === 0 && !drafts.supportContext?.claims.length) || !diff)
+  if (!drafts || !diff || (!hasContent(drafts) && (!drafts.sourceRows || diff.removed.length)))
     return ["empty or failed source"];
   const before = new Map(rules.map((rule) => [rule.id, rule]));
   const replacements = new Map(drafts.rules.map((rule) => [rule.id, rule]));

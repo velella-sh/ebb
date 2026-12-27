@@ -131,9 +131,11 @@ export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | 
       if (data.name !== name) return "unverified";
       const rows = Object.entries<{ deprecated?: string }>(data.versions).map(([version, { deprecated }]) => {
         const message = deprecated?.trim() ?? "";
-        const successor = message.match(
-          /\b(?:use|moved to|renamed to|replaced by)\s+[`'"]?((?:@[\w.-]+\/)?[\w-]+(?:\.[\w-]+)*)/i,
-        )?.[1];
+        // A types stub names the package that ships its own types.
+        const successor = (message.match(/stub types definition\. (\S+) provides its own type definitions/i) ??
+          message.match(
+            /\b(?:use|moved to|renamed to|replaced by)\s+[`'"]?((?:@[\w.-]+\/)?[\w-]+(?:\.[\w-]+)*)/i,
+          ))?.[1];
         return {
           version,
           flag: !!message,

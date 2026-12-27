@@ -445,3 +445,16 @@ test("article text decodes character references once, so an escaped tag stays te
   assert.equal(parsed.articles.length, 1);
   assert.equal(parsed.articles[0]!.text, "A &lt;b&gt; B");
 });
+
+test("the current listing markup is read", () => {
+  const body = `<article class="requirement-item" id="20260428a"><div class="requirement-content">
+    <a href="/support/upcoming-requirements/requirement-20260428a"><h2 class="category-title">SDK minimum requirements</h2></a>
+    <h5 class="rn-date custom-text lighter">Since April 28, 2026</h5>
+    <p class="rn-description"><p>Apps uploaded to App Store Connect must be built with Xcode 26 or later.</p></p>
+    <p style="display:none" class="rn-keywords"></p></div></article>`;
+  const { floors } = xcodeFloors(parseArticles(body).articles);
+  assert.deepEqual(
+    floors.map(({ version, deadline }) => [version, deadline]),
+    [["26", "2026-04-28"]],
+  );
+});
