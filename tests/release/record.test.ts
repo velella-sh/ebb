@@ -34,6 +34,17 @@ test("recording the same version twice keeps one entry", () => {
   assert.equal((twice[1] as { date: string }).date, "2026-12-15");
 });
 
+test("0.3.1 and 0.3.2 keep the compact entry, later versions the full one", () => {
+  for (const [version, full] of [
+    ["0.3.1", false],
+    ["0.3.2", false],
+    ["0.3.3", true],
+  ] as const) {
+    const [entry] = withEntry([], {}, { ...evidence, version }) as { release: object }[];
+    assert.equal("ciLinks" in entry!.release, full, version);
+  }
+});
+
 test("product coverage counts each identity once and separates publication history from rules", () => {
   const catalog = {
     products: 3,
