@@ -1,10 +1,11 @@
 // Measures compressed delivery, bounded memory and reconstruction time for sparse, dense and unchanged inputs.
 // Usage: node dist/tools/release/measure-incremental-updates.js --out metrics/incremental-data-updates/delivery.json
+// Two published bundles: add --base <old.json> --target <new.json>, with <new.json>.sigstore.json beside the target.
 
 import { execFileSync } from "node:child_process";
 import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { gzipSync } from "node:zlib";
 
@@ -176,8 +177,21 @@ export async function measureIncrementalUpdates(root = process.cwd()) {
   }
 }
 
+export async function measurePublishedPair(basePath: string, targetPath: string) {
+  const signaturePath = `${targetPath}.sigstore.json`;
+  const [baseBytes, targetBytes, bytes] = await Promise.all([
+    readFile(basePath),
+    readFile(targetPath),
+    readFile(signaturePath),
+  ]);
+  const label = `${basename(basePath)} -> ${basename(targetPath)}`;
+  return measure(label, baseBytes, targetBytes, { name: basename(signaturePath), bytes });
+}
+
 async function main(argv: string[]): Promise<void> {
-  const report = await measureIncrementalUpdates();
+  const base = option(argv, "--base");
+  const target = option(argv, "--target");
+  const report = base && target ? await measurePublishedPair(base, target) : await measureIncrementalUpdates();
   const out = option(argv, "--out");
   const text = `${JSON.stringify(report, null, 2)}\n`;
   if (out) {
