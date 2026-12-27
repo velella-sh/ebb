@@ -66,6 +66,7 @@ test("every field in result.v1.schema.json has a docs section with a valid JSON 
         "runtimeStatus",
         "stranded",
         "supportContext",
+        "lineState",
       ]),
       hasTag: true,
     },

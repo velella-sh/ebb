@@ -546,6 +546,7 @@ ebb mcp --self-test
 - `--no-color` / `NO_COLOR`: Disables ANSI colors, conforming to the [NO_COLOR specification](https://no-color.org/).
 - `--color`: Forces colored output.
 - `--no-hint`: Deprecated (no-op).
+- `--lines <file>`: Add a [timeline](#timeline-view) to `check` and `check-all`. Text and JSON output only.
 - `--offline`: Run in offline mode; blocks any network requests.
 - `--from <file>`: Update data from a local bundle file and adjacent signature (used with `ebb update`).
 - `-q`, `--quiet`: Silence warnings on stderr.
@@ -553,6 +554,23 @@ ebb mcp --self-test
 
 > [!TIP]
 > In CI workflows, use `--format markdown` to generate clean PR comment summaries, or `--json` to pipe into downstream automation.
+
+---
+
+## Timeline view
+
+`ebb check` and `ebb check-all`, SBOM input included, can show official end dates beside [release line states](spec/line-states.md). Download and verify `ebb-lines-latest.idx` as described in [Data](DATA.md), then pass it with `--lines`, for example `ebb check-all bom.json --lines ebb-lines-latest.idx`. The CLI reads the file locally and does not verify its signature.
+
+Text output keeps the usual report and adds one block per component. Components with an official date come first, earliest first. The view uses words only, no color or columns:
+
+```text
+pkg:npm/demo@1.4.0
+  official: deprecated 2026-05-01
+  releases: superseded (line 1)
+    last 2024-03-02, seen 2026-12-20
+```
+
+`official` is what a lifecycle rule records. `releases` is `active`, `superseded`, `quiet` or `unknown`; a quiet line is not end of life. With `--json`, each result carries the same states in `lineState`. Status and exit codes do not change.
 
 ---
 

@@ -25,6 +25,7 @@ export const commandOptions = {
   signature: { type: "string" },
   "fail-on": { type: "string" },
   "min-confidence": { type: "string" },
+  lines: { type: "string" },
   check: { type: "boolean", default: false },
   rollback: { type: "boolean", default: false },
   "if-older-than": { type: "string" },
