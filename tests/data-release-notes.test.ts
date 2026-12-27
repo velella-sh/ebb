@@ -7,7 +7,7 @@ import { describe, it } from "node:test";
 
 import { diffRules } from "../src/diff.js";
 import type { RegistryV2Rule } from "../src/registry.js";
-import { formatReleaseNotes } from "../tools/release/data-release-notes.js";
+import { formatReleaseNotes, formatReleaseSummary } from "../tools/release/data-release-notes.js";
 
 const unchangedRule: RegistryV2Rule = {
   id: "npm.package.unchanged",
@@ -127,10 +127,42 @@ describe("data-release-notes (release-log-3)", () => {
     assert.ok(!notes.includes("###"));
   });
 
+  it("keeps the summary of a large diff on one page and links the details", () => {
+    const many = (count: number, make: (i: number) => object) =>
+      Array.from({ length: count }, (_, i) => ({ ...unchangedRule, ...make(i) }) as RegistryV2Rule);
+    const kept = (i: number) => ({
+      id: `kept.${i}`,
+      purl: `pkg:npm/kept-${i}`,
+      ecosystem: `eco${i % 40}`,
+    });
+    const gone = (i: number) => ({ id: `gone.${i}`, purl: `pkg:npm/gone-${i}` });
+    const fresh = (i: number) => ({ id: `fresh.${i}`, purl: `pkg:npm/fresh-${i}`, ecosystem: `eco${i % 40}` });
+    const diffResult = diffRules(
+      [...many(500, (i) => ({ ...kept(i), deadline: "2027-01-01" })), ...many(500, gone)],
+      [
+        ...many(500, (i) => ({ ...kept(i), deadline: "2027-02-01" })),
+        ...many(2000, (i) => ({ ...fresh(i), severity: "high" as const })),
+      ],
+    );
+
+    const summary = formatReleaseSummary(diffResult, { detailsUrl: "https://example.com/download/data-v1" });
+
+    assert.equal(summary.split("\n")[0], "2000 added, 500 changed, 500 removed.");
+    assert.ok(summary.split("\n").length <= 70, "summary must fit on one page");
+    assert.ok(summary.length < 8000);
+    assert.match(summary, /### Removed rules \(500\)/);
+    assert.match(summary, /### Changed deadlines \(500\)/);
+    assert.match(summary, /- 495 more in the full notes\./);
+    assert.match(summary, /\| \d+ others \|/);
+    assert.match(summary, /https:\/\/example\.com\/download\/data-v1\/release-notes\.md/);
+    assert.match(summary, /https:\/\/example\.com\/download\/data-v1\/data-diff\.json/);
+  });
+
   it("runs CLI script and writes notes and json-diff files", async () => {
     const tmp = await mkdtemp(join(tmpdir(), "ebb-rel-notes-test-"));
     const outNotes = join(tmp, "release-notes.md");
     const outDiff = join(tmp, "data-diff.json");
+    const outSummary = join(tmp, "release-summary.md");
 
     try {
       execFileSync(
@@ -145,12 +177,18 @@ describe("data-release-notes (release-log-3)", () => {
           outNotes,
           "--json-diff",
           outDiff,
+          "--summary",
+          outSummary,
+          "--details-url",
+          "https://example.com/download",
         ],
         { cwd: resolve("."), encoding: "utf8" },
       );
 
       const notesContent = await readFile(outNotes, "utf8");
       assert.match(notesContent, /^\d+ added, \d+ changed, \d+ removed\./);
+
+      assert.match(await readFile(outSummary, "utf8"), /\[Full release notes\]\(https:/);
 
       const diffContent = await readFile(outDiff, "utf8");
       const parsed = JSON.parse(diffContent);
