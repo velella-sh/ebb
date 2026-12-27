@@ -9,21 +9,32 @@ The `github.com/velella-sh/ebb-go` module reads Ebb lifecycle registries and sig
 
 ## Install
 
-Add a pinned version to your module.
+Add a pinned version to a module. This starts a new one in an empty directory, with Go 1.26 or later.
 
 ```sh
-go get github.com/velella-sh/ebb-go@v0.1.1
+go mod init quickstart
+go get github.com/velella-sh/ebb-go@v0.4.0
 ```
 
 The earlier path `github.com/velella-sh/ebb/readers/go` is deprecated. Replace its imports with `github.com/velella-sh/ebb-go`.
 
 ## Check a component
 
-The module evaluates data you supply. Download a registry file from the Ebb repository, for example the npm registry.
+Download the newest signed data from its fixed address and verify it in an empty directory. This needs curl and [Cosign](https://docs.sigstore.dev/cosign/system_config/installation/).
 
 ```sh
-curl -sSfLO https://raw.githubusercontent.com/velella-sh/ebb/main/registry/npm.json
+base=https://github.com/velella-sh/ebb/releases/download/data-latest
+for file in ebb-data-latest.json ebb-data-latest.json.sigstore.json ebb-data-latest.json.sha256; do
+  curl -fsSLO "$base/$file"
+done
+sha256sum --check ebb-data-latest.json.sha256
+cosign verify-blob --bundle ebb-data-latest.json.sigstore.json \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  --certificate-identity-regexp '^https://github\.com/velella-sh/ebb/\.github/workflows/data-release\.yml@refs/(?:tags/data-v\d{4}\.\d{2}\.\d{2}(?:\.\d+)?|heads/main)$' \
+  ebb-data-latest.json
 ```
+
+Save this as `main.go`.
 
 ```go
 package main
@@ -32,21 +43,26 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"strings"
 
 	ebb "github.com/velella-sh/ebb-go"
 )
 
 func main() {
-	f, err := os.Open("npm.json")
+	sum, err := os.ReadFile("ebb-data-latest.json.sha256")
+	if err != nil {
+		log.Fatal(err)
+	}
+	f, err := os.Open("ebb-data-latest.json")
 	if err != nil {
 		log.Fatal(err)
 	}
 	defer f.Close()
-	registry, err := ebb.LoadRegistry(f)
+	bundle, err := ebb.LoadBundle(f, strings.Fields(string(sum))[0])
 	if err != nil {
 		log.Fatal(err)
 	}
-	checker, err := ebb.NewChecker(ebb.WithRegistry(registry))
+	checker, err := ebb.NewChecker(ebb.WithBundle(bundle))
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -54,18 +70,32 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Println(result.Status, result.Event)
+	fmt.Println(result.Verdict, result.Event)
 	for _, rule := range result.Matches {
 		fmt.Println(rule.ID, rule.Deadline, rule.Sources[0].URL)
 	}
 }
 ```
 
-This prints `affected end-of-support` and the rule `npm.package.next.12.support-end` with its deadline, `2023-10-26`, and its source. The status is `affected`, `not-affected` or `unknown`. Read the error before using the result: `ErrUnsupportedScheme` means the module cannot evaluate the component's version scheme. It supports SemVer, npm, Go and PEP 440 ranges.
+Run it.
+
+```sh
+go mod tidy
+go run .
+```
+
+It prints the same answer as `ebb check`.
+
+```text
+unsupported end-of-support
+npm.package.next.12.support-end 2023-10-26 https://nextjs.org/support-policy
+```
+
+`result.Verdict` is the status word that the Ebb TypeScript package and the other readers use: `deprecated`, `unsupported`, `end-of-life`, `removed` or `scheduled` when a rule matches, `ok` for a known component outside every range, and `no-data` when Ebb has no rules for the component or the version is older than every finished release line. `no-data` is not evidence of support. Read the error before using the result: `ErrUnsupportedScheme` means the module cannot make the comparison.
 
 Create one checker and reuse it across components. The [CycloneDX example](https://github.com/velella-sh/ebb-go/tree/main/examples/sbom) reads an SBOM and reports affected components with their events and evidence.
 
-For signed data releases, verify the bundle with `cosign verify-blob` as described in [Verify a data release](https://velella.sh/ebb/verify/), then pass its `bundleSha256` to `ebb.LoadBundle`. `LoadBundle` checks the bundle's SHA-256, the digest and size of each file and the manifest's content address. Optional predictions go in `ebb.WithPredictions` and appear in the result's separate `Predictions` field. The [README](https://github.com/velella-sh/ebb-go#readme) covers the full API.
+Optional predictions go in `ebb.WithPredictions` and appear in the result's separate `Predictions` field. The [README](https://github.com/velella-sh/ebb-go#readme) covers the full API.
 
 ## Conformance
 

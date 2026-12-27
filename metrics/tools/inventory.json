@@ -1185,6 +1185,7 @@
         "tools/docs-examples/check.ts",
         "tools/docs-examples/consumer.ts",
         "tools/docs-examples/numbers.ts",
+        "tools/docs-examples/quickstart.ts",
         "tools/docs-examples/run-library.ts",
         "tools/docs-examples/run-terminal.ts",
         "tools/docs-examples/validate-json.ts"
@@ -1198,6 +1199,16 @@
       "callers": [
         "tests/docs-examples/numbers.test.ts",
         "tools/docs-examples/check.ts"
+      ],
+      "folder": "tools/docs-examples",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/docs-examples/quickstart.ts",
+      "callers": [
+        ".github/workflows/quickstarts.yml",
+        "tests/docs-examples/quickstart.test.ts"
       ],
       "folder": "tools/docs-examples",
       "unused": false,

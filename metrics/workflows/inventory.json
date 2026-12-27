@@ -12253,6 +12253,48 @@
       "everyRunFailed": false
     },
     {
+      "file": "quickstarts.yml",
+      "triggers": {
+        "pull_request": {
+          "paths": [
+            "docs/python.md",
+            "docs/go.md",
+            "tools/docs-examples/quickstart.ts",
+            "tools/docs-examples/inventory.ts",
+            ".github/workflows/quickstarts.yml"
+          ]
+        },
+        "push": {
+          "branches": [
+            "main"
+          ],
+          "paths": [
+            "docs/python.md",
+            "docs/go.md"
+          ]
+        },
+        "schedule": [
+          {
+            "cron": "41 6 * * *"
+          }
+        ],
+        "workflow_dispatch": null
+      },
+      "permissions": {
+        "contents": "read"
+      },
+      "jobs": {
+        "quickstart": {
+          "permissions": {
+            "contents": "read"
+          }
+        }
+      },
+      "runs": [],
+      "noRuns": true,
+      "everyRunFailed": false
+    },
+    {
       "file": "registry-crawl.yml",
       "triggers": {
         "schedule": [
