@@ -10,6 +10,8 @@ export interface RuleChange {
   file: string;
   rule: RuleDocument;
   before: RuleDocument | undefined;
+  /** Set when the diff spans a data release, where earlier gate versions are still valid reviews. */
+  release?: boolean;
 }
 
 export type RuleCheckResult = Partial<Pick<RuleLintResult, "issues" | "warnings">>;

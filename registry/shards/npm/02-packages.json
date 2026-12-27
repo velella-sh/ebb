@@ -9730,21 +9730,21 @@
       "vers": "vers:npm/8.0.0|8.0.1|8.0.2|8.0.3|8.0.5|8.0.6|8.0.7|8.0.8|9.0.1|9.1.0|9.2.0|9.3.0|9.3.1|9.4.0|10.0.0|10.1.0|10.1.1|11.0.0|11.0.1|11.0.2|12.0.0|12.0.1|12.0.2|13.0.0|13.0.1|13.1.0|13.1.1|14.0.0",
       "event": "deprecated",
       "title": "@koa/router majors 8–14 are deprecated",
-      "summary": "Please upgrade to v15 or higher. All reported bugs in this version are fixed in newer releases, dependencies have been updated, and security has been improved.",
+      "summary": "Security: before 15.7.2, middleware added with router.use() (such as an auth check) can be skipped by a router prefix, a route path, or the case or percent-encoding of a request, and a nested router ignores its host option. Upgrade to 15.7.2 or later: https://github.com/koajs/router/security/advisories",
       "severity": "medium",
       "sources": [
         {
           "title": "@koa/router official npm registry metadata",
           "url": "https://registry.npmjs.org/@koa%2frouter",
-          "accessedAt": "2026-12-19",
-          "archivedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/0d6b927c2dacac4255fa0f8fc1891b40e66c0d7dde66942237fe648b3ed386d0.snapshot"
+          "accessedAt": "2026-12-24",
+          "archivedAt": "2026-12-24",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/64d03e22e9f435313ab1610a50a63a429f64c9e0/importer-evidence/registries-rest/2026-12-24/2b8ca30047745d3578b3aed1607ac28fb9f7f51fa40339657aa36996b5decd0f"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-19",
-        "reviewer": "ebb-gates@23",
+        "reviewedAt": "2026-12-24",
+        "reviewer": "ebb-gates@67",
         "reviewers": [
           "antigravity-agent"
         ],
@@ -9754,67 +9754,67 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-19",
+            "at": "2026-12-24",
             "tool": "ebb-gates-authority@15"
           }
         ]

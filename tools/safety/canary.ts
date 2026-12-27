@@ -182,6 +182,14 @@ export function preservesVectors(before: unknown, after: unknown) {
     if (rest.expected?.status === "ok" && rest.expected.coverage === "none" && next.expected?.status === "no-data") {
       rest.expected = { ...rest.expected, status: "no-data" };
     }
+    // Announced in 0.3.2: a version older than the oldest finished line is unknown, not unmatched.
+    if (
+      rest.expected?.status === "no-match" &&
+      next.expected?.status === "unknown" &&
+      next.expected.reason === "before-oldest-line"
+    ) {
+      rest.expected = { ...rest.expected, status: "unknown", reason: "before-oldest-line" };
+    }
     return (
       nextId === id &&
       isDeepStrictEqual(rest, next) &&
@@ -190,7 +198,7 @@ export function preservesVectors(before: unknown, after: unknown) {
     );
   });
 }
-export async function checkCanary(ref: string, date: string, summaryPath?: string, bridge = false) {
+export async function checkCanary(ref: string, date: string, summaryPath?: string, bridge = false, release = false) {
   const temp = await mkdtemp(join(tmpdir(), "ebb-canary-"));
   try {
     const archive = join(temp, "base.tar");
@@ -252,14 +260,16 @@ export async function checkCanary(ref: string, date: string, summaryPath?: strin
         ? parsed.filter((vector: { id?: string }) => !vector.id?.startsWith("legacy-key-alias-"))
         : parsed;
     };
+    // Across a release the specification may have gained vectors, so only the earlier ones must still hold.
+    const additive = bridge || release;
     const vectorsUnchanged =
-      (bridge
+      (additive
         ? baseVectors.every((name) => candidateVectors.includes(name))
         : isDeepStrictEqual(knownVectors, baseVectors)) &&
       (
         await Promise.all(
           baseVectors.map(async (name) =>
-            (bridge ? preservesVectors : isDeepStrictEqual)(
+            (additive ? preservesVectors : isDeepStrictEqual)(
               await readVector(temp, name),
               await readVector(process.cwd(), name),
             ),
