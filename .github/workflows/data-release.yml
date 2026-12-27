@@ -354,7 +354,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PREVIOUS_TAG: ${{ steps.check_needed.outputs.previous_tag }}
+          TAG: ${{ steps.version.outputs.tag }}
         run: |
+          set -o pipefail
           PREVIOUS_BUNDLE=""
           if [ -n "${PREVIOUS_TAG}" ]; then
             previous_filename="ebb-data-${PREVIOUS_TAG#data-v}.json"
@@ -366,9 +368,12 @@ jobs:
             ${PREVIOUS_BUNDLE:+--from "$PREVIOUS_BUNDLE"} \
             --to "${BUNDLE}" \
             --out out/release-notes.md \
-            --json-diff out/data-diff.json
+            --json-diff out/data-diff.json \
+            --summary out/release-summary.md \
+            --details-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$TAG"
           git fetch --no-tags origin '+refs/heads/safety/state/*:refs/remotes/origin/safety/state/*'
-          node dist/tools/safety/summary.js notes "${PREVIOUS_TAG:-HEAD}" >> out/release-notes.md
+          node dist/tools/safety/summary.js notes "${PREVIOUS_TAG:-HEAD}" |
+            tee -a out/release-notes.md >> out/release-summary.md
 
       - name: Generate data changelog and Atom feed
         if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
@@ -448,22 +453,6 @@ jobs:
           "$ebb" update --offline --from "$BUNDLE" --data-version "$VERSION"
           "$ebb" verify "$EBB_DATA_DIR/data/$VERSION/bundle.json"
 
-      - name: Prepare the GitHub release and pull request notes
-        if: steps.version.outputs.publish == 'true'
-        env:
-          TAG: ${{ steps.version.outputs.tag }}
-        run: |
-          # Both GitHub descriptions use the same body. The full notes are also a release asset.
-          if [ "$(wc -c <out/release-notes.md)" -le 60000 ]; then
-            cp out/release-notes.md github-release-notes.md
-          else
-            {
-              head -n 1 out/release-notes.md
-              printf '\n[Full release notes](%s/%s/releases/download/%s/release-notes.md).\n' \
-                "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$TAG"
-            } > github-release-notes.md
-          fi
-
       - name: Create the tag for a branch release
         if: steps.version.outputs.publish == 'true' && github.ref_type == 'branch'
         env:
@@ -487,7 +476,7 @@ jobs:
           # release: that label is what the GitHub Marketplace listing and visitors read as the Action's version.
           gh release create "$TAG" out/* \
             --title "Lifecycle data ${VERSION}" \
-            --notes-file github-release-notes.md \
+            --notes-file out/release-summary.md \
             --verify-tag \
             --latest=false
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
@@ -554,9 +543,9 @@ jobs:
           git push --force origin "$branch"
           title="chore: patch release with data ${VERSION}"
           if gh pr view "$branch" --json number >/dev/null 2>&1; then
-            gh pr edit "$branch" --title "$title" --body-file github-release-notes.md
+            gh pr edit "$branch" --title "$title" --body-file out/release-summary.md
           else
-            gh pr create --head "$branch" --base main --title "$title" --body-file github-release-notes.md
+            gh pr create --head "$branch" --base main --title "$title" --body-file out/release-summary.md
           fi
 
       - name: Point the fixed address at the newest data release

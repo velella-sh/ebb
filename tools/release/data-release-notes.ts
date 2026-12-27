@@ -1,6 +1,7 @@
-// Generates Markdown release notes and JSON diff asset from data diffs.
+// Generates Markdown release notes, a one-page summary and the JSON diff asset from data diffs.
 //
-//   node dist/tools/release/data-release-notes.js --from previous.json --to active.json --out out/release-notes.md --json-diff out/data-diff.json
+//   node dist/tools/release/data-release-notes.js --from previous.json --to active.json --out out/release-notes.md \
+//     --json-diff out/data-diff.json --summary out/release-summary.md --details-url <release download URL>
 
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
@@ -69,6 +70,86 @@ export function formatReleaseNotes(diffResult: DataDiffResult, options: { baseUr
   return lines.join("\n").trimEnd();
 }
 
+// One page: every list and table is capped, so the size does not grow with the diff.
+const HIGHLIGHTS = 5;
+const ECOSYSTEM_ROWS = 12;
+
+/**
+ * Formats a one-page summary of a diff: the counts, the changes a reader may have to act on,
+ * counts by ecosystem and event, and links to the full notes and JSON diff under `detailsUrl`.
+ */
+export function formatReleaseSummary(
+  diffResult: DataDiffResult,
+  options: { detailsUrl: string; baseUrl?: string | undefined },
+): string {
+  const { summary, added, changed, removed, renamed } = diffResult;
+  const link = (id: string) => ruleLink(id, options.baseUrl);
+  const lines = [`${summary.added} added, ${summary.changed} changed, ${summary.removed} removed.`];
+
+  const highlight = (title: string, items: readonly string[]) => {
+    if (items.length === 0) return;
+    lines.push("", `### ${title} (${items.length})`, "", ...items.slice(0, HIGHLIGHTS).map((item) => `- ${item}`));
+    if (items.length > HIGHLIGHTS) lines.push(`- ${items.length - HIGHLIGHTS} more in the full notes.`);
+  };
+  highlight(
+    "Removed rules",
+    removed.map((rule) => link(rule.id)),
+  );
+  highlight(
+    "Renamed rules",
+    renamed.map((rule) => `${link(rule.fromId)} → ${link(rule.toId)}`),
+  );
+  highlight(
+    "Changed deadlines",
+    changed.flatMap((rule) =>
+      rule.changes.filter((c) => c.field === "deadline").map((c) => `${link(rule.id)}: ${c.description}`),
+    ),
+  );
+  highlight(
+    "New high and critical rules",
+    added
+      .filter((rule) => rule.severity === "critical" || rule.severity === "high")
+      .sort((a, b) => Number(b.severity === "critical") - Number(a.severity === "critical"))
+      .map((rule) => `${link(rule.id)}: ${rule.severity}, ${rule.event}`),
+  );
+
+  const total = (row: { added: number; changed: number; removed: number; renamed?: number }) =>
+    row.added + row.changed + row.removed + (row.renamed ?? 0);
+  const ecosystems = Object.entries(summary.byEcosystem)
+    .filter(([, row]) => total(row) > 0)
+    .sort(([a, x], [b, y]) => total(y) - total(x) || a.localeCompare(b));
+  if (ecosystems.length > 0) {
+    const rest = ecosystems.slice(ECOSYSTEM_ROWS).map(([, row]) => row);
+    const rows = ecosystems.slice(0, ECOSYSTEM_ROWS);
+    if (rest.length > 0) {
+      const sum = (key: "added" | "changed" | "removed" | "renamed") => rest.reduce((n, row) => n + row[key], 0);
+      rows.push([
+        `${rest.length} others`,
+        { added: sum("added"), changed: sum("changed"), removed: sum("removed"), renamed: sum("renamed") },
+      ]);
+    }
+    lines.push("", "### By ecosystem", "", "| Ecosystem | Added | Changed | Removed | Renamed |");
+    lines.push("| --- | ---: | ---: | ---: | ---: |");
+    for (const [name, row] of rows) {
+      lines.push(`| ${name} | ${row.added} | ${row.changed} | ${row.removed} | ${row.renamed} |`);
+    }
+  }
+
+  const events = Object.entries(summary.byEvent)
+    .filter(([, row]) => total(row) > 0)
+    .sort(([a], [b]) => a.localeCompare(b));
+  if (events.length > 0) {
+    lines.push("", "### By event", "", "| Event | Added | Changed | Removed |", "| --- | ---: | ---: | ---: |");
+    for (const [name, row] of events) lines.push(`| ${name} | ${row.added} | ${row.changed} | ${row.removed} |`);
+  }
+
+  lines.push(
+    "",
+    `[Full release notes](${options.detailsUrl}/release-notes.md) · [JSON diff](${options.detailsUrl}/data-diff.json)`,
+  );
+  return lines.join("\n");
+}
+
 export async function generateReleaseNotes(
   from: DiffTarget,
   to: DiffTarget,
@@ -89,6 +170,9 @@ export async function main(argv: string[]): Promise<void> {
   const toTarget = option(argv, "--to") ?? "active";
   const outPath = option(argv, "--out");
   const jsonDiffPath = option(argv, "--json-diff");
+  const summaryPath = option(argv, "--summary");
+  const detailsUrl = option(argv, "--details-url");
+  if (summaryPath && !detailsUrl) throw new Error("--summary needs --details-url.");
 
   const { notes, diffResult } = await generateReleaseNotes(fromTarget, toTarget);
 
@@ -99,6 +183,13 @@ export async function main(argv: string[]): Promise<void> {
     process.stdout.write(`Wrote release notes to ${resolvedOut}\n`);
   } else {
     process.stdout.write(`${notes}\n`);
+  }
+
+  if (summaryPath && detailsUrl) {
+    const resolvedSummary = resolve(summaryPath);
+    await mkdir(dirname(resolvedSummary), { recursive: true });
+    await writeFile(resolvedSummary, `${formatReleaseSummary(diffResult, { detailsUrl })}\n`, "utf8");
+    process.stdout.write(`Wrote release summary to ${resolvedSummary}\n`);
   }
 
   if (jsonDiffPath) {
