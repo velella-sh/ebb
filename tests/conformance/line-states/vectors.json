@@ -1,0 +1,77 @@
+{
+  "observed": "2027-03-10",
+  "cases": [
+    {
+      "name": "released one day inside the year is active",
+      "versions": [["1.0.0", "2026-03-11T00:00:00Z"]],
+      "states": {
+        "1": "active"
+      }
+    },
+    {
+      "name": "released exactly one year ago is quiet",
+      "versions": [["1.0.0", "2026-03-10T23:59:59Z"]],
+      "states": {
+        "1": "quiet"
+      }
+    },
+    {
+      "name": "an old line below a newer stable line is superseded",
+      "versions": [["1.0.0", "2024-01-01T00:00:00Z"], ["2.0.0", "2027-01-01T00:00:00Z"]],
+      "states": {
+        "1": "superseded",
+        "2": "active"
+      }
+    },
+    {
+      "name": "a recent line below a newer line stays active",
+      "versions": [["1.0.0", "2027-01-01T00:00:00Z"], ["2.0.0", "2027-01-02T00:00:00Z"]],
+      "states": {
+        "1": "active",
+        "2": "active"
+      }
+    },
+    {
+      "name": "a higher prerelease does not supersede",
+      "versions": [["1.0.0", "2024-01-01T00:00:00Z"], ["2.0.0-rc.1", "2027-01-01T00:00:00Z"]],
+      "states": {
+        "1": "quiet",
+        "2": "active"
+      }
+    },
+    {
+      "name": "a new release makes a quiet line active",
+      "versions": [["1.0.0", "2024-01-01T00:00:00Z"], ["1.0.1", "2027-03-01T00:00:00Z"]],
+      "states": {
+        "1": "active"
+      }
+    },
+    {
+      "name": "a yanked release does not count",
+      "versions": [["1.0.0", "2024-01-01T00:00:00Z"], ["1.0.1", "2027-03-01T00:00:00Z", true]],
+      "states": {
+        "1": "quiet"
+      }
+    },
+    {
+      "name": "minors below 1.0 are separate lines",
+      "versions": [["0.1.0", "2024-01-01T00:00:00Z"], ["0.2.0", "2024-02-01T00:00:00Z"]],
+      "states": {
+        "0.1": "superseded",
+        "0.2": "quiet"
+      }
+    },
+    {
+      "name": "an undated release leaves an old line unstated",
+      "versions": [["1.0.0", "2024-01-01T00:00:00Z"], ["1.0.1", null]],
+      "states": {}
+    },
+    {
+      "name": "an undated release keeps a recent line active",
+      "versions": [["1.0.0", "2027-01-01T00:00:00Z"], ["1.0.1", null]],
+      "states": {
+        "1": "active"
+      }
+    }
+  ]
+}

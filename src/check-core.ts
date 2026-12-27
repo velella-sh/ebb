@@ -1,3 +1,4 @@
+import { checkLineState, type ReleaseLineState } from "./line-states.js";
 import { unpatchedAfterEol } from "./data-update/unpatched.js";
 import { checkRuntimeSupport, loadedRuntimeSupport, type RuntimeSupport } from "./data-update/runtime-support.js";
 import { fullRule, verdictReaders } from "./packed/verdict-rules.js";
@@ -94,6 +95,8 @@ export interface CheckOptions {
   asOf?: string;
   /** Explicit deployment context for independent support-layer coverage. */
   context?: SupportContext;
+  /** Release line states to report beside the verdict, as `<registry>.lines.jsonl.gz` rows. */
+  lineStates?: readonly ReleaseLineState[];
 }
 
 /** @internal Snapshot identity of the active data being queried. */
@@ -654,6 +657,9 @@ export function check(
     ...(reason !== undefined ? { reason } : {}),
     ...(candidates.length === 0 ? { coverage: "none" as const } : {}),
     ...(supportContext !== undefined ? { supportContext } : {}),
+    ...(typeof options === "object" && options?.lineStates
+      ? checkLineState(options.lineStates, supportContextIdentity(purlOrName, cpe), normalised, asOf)
+      : {}),
   };
 }
 

@@ -5,6 +5,7 @@
  */
 
 export type { RuntimeSupport } from "./data-update/runtime-support.js";
+export type { LineState, ReleaseLineState } from "./line-states.js";
 
 import {
   type CheckEvent,

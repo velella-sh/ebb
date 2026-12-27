@@ -7,6 +7,7 @@ import { createInterface } from "node:readline";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { createGzip, gunzipSync } from "node:zlib";
+import { releaseLineOf } from "../../src/line-states.js";
 import { versionScheme } from "../../src/vers.js";
 import { isMain } from "../process/exec.js";
 import { cratesDump, rubygemsDump } from "../top-packages/build.js";
@@ -25,8 +26,8 @@ export interface PackageRecord {
   missing?: true;
   modified?: string;
   marker?: { kind: "deprecated" | "inactive" | "archived" | "abandoned" | "yanked"; replacement?: string };
-  /** Version and publication date; `null` when the registry gives none. */
-  versions?: [string, string | null][];
+  /** Version and publication date (`null` when the registry gives none), then `true` for a yanked release. */
+  versions?: [string, string | null, true?][];
   /** The newest release of each line (major, or minor below 1.0) and what it depends on. */
   lines?: Record<string, { version: string; dependencies: unknown }>;
 }
@@ -70,9 +71,8 @@ export function releaseLines(registry: CrawlRegistry, releases: readonly Release
   const compare = versionScheme(schemes[registry])!.compare;
   const lines = new Map<string, string>();
   for (const { version, yanked } of releases) {
-    const match = /^v?(\d+)(?:\.(\d+))?/u.exec(version);
-    if (yanked || !match) continue;
-    const line = match[1] === "0" ? `0.${match[2] ?? "0"}` : match[1]!;
+    const line = releaseLineOf(version);
+    if (yanked || line === undefined) continue;
     try {
       compare(version, version);
     } catch {
@@ -96,7 +96,7 @@ function record(
   return {
     name,
     checked,
-    versions: releases.map(({ version, date }) => [version, date]),
+    versions: releases.map(({ version, date, yanked }) => (yanked ? [version, date, true] : [version, date])),
     lines: Object.fromEntries(
       [...releaseLines(registry, releases)].map(([line, version]) => [
         line,
@@ -414,13 +414,13 @@ async function readRecords(file: string): Promise<Map<string, PackageRecord>> {
   return records;
 }
 
-const line = (entry: PackageRecord) => `${JSON.stringify(entry)}\n`;
+const line = (entry: unknown) => `${JSON.stringify(entry)}\n`;
 
 /** Replace the file only once every record is written. */
-async function writeRecords(file: string, records: Iterable<PackageRecord>): Promise<void> {
+export async function writeRecords(file: string, records: Iterable<unknown> | AsyncIterable<unknown>): Promise<void> {
   const text = Readable.from(
-    (function* () {
-      for (const entry of records) yield line(entry);
+    (async function* () {
+      for await (const entry of records) yield line(entry);
     })(),
   );
   const sink = createWriteStream(`${file}.part`);

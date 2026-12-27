@@ -80,6 +80,7 @@ export type CheckMatch = ResultMatch;
 export interface CheckOptions {
     asOf?: string;
     context?: SupportContext;
+    lineStates?: readonly ReleaseLineState[];
 }
 
 // @public
@@ -355,6 +356,9 @@ export interface LifecycleConsequencesDocument {
 export type LifecycleEvent = (typeof lifecycleEvents)[number];
 
 // @public
+export type LineState = "active" | "quiet" | "superseded";
+
+// @public
 export interface MatchConsequences {
     milestones: ConsequenceMilestone[];
     operations: ConsequenceOperationState[];
@@ -523,6 +527,16 @@ export interface ReleaseLine {
 }
 
 // @public
+export interface ReleaseLineState {
+    date: string;
+    line: string;
+    observed: string;
+    purl: string;
+    state: LineState;
+    url: string;
+}
+
+// @public
 export type ReleaseLineStatus = "ended" | "ending" | "no-known-end";
 
 // @public
@@ -578,6 +592,7 @@ export interface Result {
     asOf?: string;
     coverage?: "none";
     extendedSupportUntil?: string;
+    lineState?: ReleaseLineState;
     matches: ResultMatch[];
     reason?: "before-oldest-line";
     runtimeStatus?: "no-data" | "compatible" | "stranded";

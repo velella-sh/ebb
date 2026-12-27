@@ -9,6 +9,10 @@ The registry crawl reads publication dates, abandonment markers and the dependen
 
 A release line is one major version, or one minor version below 1.0. Its entry names the newest stable release of the line, or the newest prerelease when the line has no stable one. A missing date stays `null`.
 
+## Release line states
+
+`node dist/tools/importers/line-states.js <registry> <state-directory>` turns a finished crawl into `<registry>.lines.jsonl.gz`: one row per line with its [state](spec/line-states.md), date and registry link. The weekly workflow runs it after the crawl. Pass the rows you need to `check` as `lineStates`.
+
 ## Sources and terms
 
 Terms were read on 2026-12-27. Each request sends `ebb-importer (+https://github.com/velella-sh/ebb)` as its `User-Agent`, which gives a contact route without a personal address. The crawl sends only the names in the public cohort, never names from a user's project.
