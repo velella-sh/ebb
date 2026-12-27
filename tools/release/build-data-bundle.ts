@@ -17,6 +17,7 @@ import {
   sha256Hex,
   type BundledEcosystem,
 } from "../../src/data-bundle.js";
+import { MAXIMUM_BUNDLE_BYTES } from "../../src/data-update/download.js";
 
 function option(argv: string[], name: string): string | undefined {
   const index = argv.indexOf(name);
@@ -25,6 +26,12 @@ function option(argv: string[], name: string): string | undefined {
 
 function flag(argv: string[], name: string): boolean {
   return argv.includes(name);
+}
+
+/** Released readers refuse a larger download, so publishing one would stop their updates. */
+export function assertDownloadable(bytes: number): void {
+  if (bytes > MAXIMUM_BUNDLE_BYTES)
+    throw new Error(`The bundle is ${bytes} bytes, over the ${MAXIMUM_BUNDLE_BYTES}-byte limit of released readers.`);
 }
 
 export async function main(argv: string[]): Promise<void> {
@@ -51,6 +58,7 @@ export async function main(argv: string[]): Promise<void> {
     minimumEbbVersion: option(argv, "--minimum-version") ?? packageVersion,
   });
   const text = serializeDataBundle(bundle);
+  assertDownloadable(Buffer.byteLength(text));
   const out = option(argv, "--out");
   if (out) {
     await mkdir(dirname(resolve(out)), { recursive: true });

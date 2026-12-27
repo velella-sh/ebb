@@ -43,7 +43,7 @@
   "gaps": [
     "Releases were weekly or manual, so a delta rarely started from the previous day. Closed by the daily schedule.",
     "A change too large to copy gets no delta (2026.12.19 -> 2026.12.27). The full bundle is downloaded, uncompressed.",
-    "Open: a base and target above 32 MiB together get no delta, and older readers refuse one. 28.7 MB is used now.",
+    "A base and target above 32 MiB together get a .delta-large.json that readers up to 0.3.2 ignore; they download the full bundle. 28.7 MB is used now.",
     "Open: only the previous release has a delta. A reader further behind downloads the full bundle."
   ]
 }

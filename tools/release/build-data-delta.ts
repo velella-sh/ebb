@@ -6,6 +6,7 @@ import { basename, dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import {
   createDataDelta,
+  LARGE_DELTA_MEMORY_BYTES,
   MAX_DELTA_MEMORY_BYTES,
   MAX_DELTA_OUTPUT_BYTES,
   serializeDataDelta,
@@ -34,13 +35,15 @@ export async function main(argv: string[]): Promise<void> {
     // The reader limits stop daily deltas for good once bundles outgrow them, so say that louder than one big change.
     const bytes = baseBytes.byteLength + targetBytes.byteLength;
     process.stderr.write(
-      bytes > MAX_DELTA_MEMORY_BYTES || targetBytes.byteLength > MAX_DELTA_OUTPUT_BYTES
+      bytes > LARGE_DELTA_MEMORY_BYTES || targetBytes.byteLength > MAX_DELTA_OUTPUT_BYTES
         ? `::warning::delta omitted: ${basename(targetPath)} and its base (${bytes} bytes) exceed the reader limits\n`
         : `delta omitted: compressed delta is not smaller than the full bundle for ${basename(targetPath)}\n`,
     );
     return;
   }
-  const out = option(argv, "--out");
+  let out = option(argv, "--out");
+  if (baseBytes.byteLength + targetBytes.byteLength > MAX_DELTA_MEMORY_BYTES)
+    out = out?.replace(/\.delta\.json$/u, ".delta-large.json");
   const text = serializeDataDelta(delta);
   if (out) {
     await mkdir(dirname(resolve(out)), { recursive: true });

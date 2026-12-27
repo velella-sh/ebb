@@ -37,6 +37,7 @@ import {
 import {
   checkDeltaTargetSignature,
   deltaBaseMatches,
+  LARGE_DELTA_MEMORY_BYTES,
   parseDataDelta,
   reconstructDataDelta,
 } from "./data-update/delta.js";
@@ -146,7 +147,7 @@ export async function update(options: DataUpdateOptions = {}): Promise<DataUpdat
     } catch (err) {
       throw new DataUpdateError(`Could not read delta file at "${deltaPath}": ${(err as Error).message}`);
     }
-    const delta = parseDataDelta(deltaBytes);
+    const delta = parseDataDelta(deltaBytes, LARGE_DELTA_MEMORY_BYTES);
     let baseBytes: Uint8Array;
     if (options.base) {
       try {
@@ -170,7 +171,7 @@ export async function update(options: DataUpdateOptions = {}): Promise<DataUpdat
     if (!deltaBaseMatches(delta, baseBytes)) {
       throw new DataUpdateError("Refusing delta: the supplied base bundle does not match the delta base identity.");
     }
-    const targetBytes = reconstructDataDelta(delta, baseBytes);
+    const targetBytes = reconstructDataDelta(delta, baseBytes, LARGE_DELTA_MEMORY_BYTES);
     const signaturePath = options.signature ?? join(dirname(deltaPath), delta.manifest.target.signature.name);
     let signature: string;
     try {
@@ -364,7 +365,7 @@ export async function update(options: DataUpdateOptions = {}): Promise<DataUpdat
     }
     if (baseBytes) {
       const deltaDl = await download(latest.deltaUrl, MAXIMUM_DELTA_BYTES, `the delta for ${latest.version}`, request);
-      const delta = parseDataDelta(deltaDl.bytes);
+      const delta = parseDataDelta(deltaDl.bytes, LARGE_DELTA_MEMORY_BYTES);
       if (delta.manifest.target.version !== latest.version) {
         throw new DataUpdateError(
           `Refusing delta: it targets ${delta.manifest.target.version}, not ${latest.version}.`,
@@ -380,7 +381,7 @@ export async function update(options: DataUpdateOptions = {}): Promise<DataUpdat
         const sigBytes = Buffer.from(sigDl.bytes);
         const sigName = basename(new URL(latest.signatureUrl).pathname);
         checkDeltaTargetSignature(delta, sigBytes, sigName);
-        const targetBytes = reconstructDataDelta(delta, baseBytes);
+        const targetBytes = reconstructDataDelta(delta, baseBytes, LARGE_DELTA_MEMORY_BYTES);
         signature = sigBytes.toString("utf8");
         verified = verifyRelease(latest, targetBytes, signature, options);
         bytes = targetBytes;

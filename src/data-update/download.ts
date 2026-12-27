@@ -213,7 +213,10 @@ export function latestDataRelease(
     const bundle = release.assets?.find((asset) => asset.name === `ebb-data-${version}.json`);
     const signature = release.assets?.find((asset) => asset.name === `ebb-data-${version}.json.sigstore.json`);
     if (!bundle || !signature) continue;
-    const delta = release.assets?.find((asset) => asset.name === `ebb-data-${version}.delta.json`);
+    // `.delta-large.json` is over the 0.3.x memory budget; the name hides it from those readers.
+    const delta = ["delta", "delta-large"]
+      .map((kind) => release.assets?.find((asset) => asset.name === `ebb-data-${version}.${kind}.json`))
+      .find(Boolean);
     const releaseLog = release.assets?.find((asset) => asset.name === RELEASE_LOG_FILE);
     const releaseLogSignature = release.assets?.find((asset) => asset.name === RELEASE_LOG_SIGNATURE_FILE);
     if (!best || compareBundleVersions(version, best.version) > 0) {
