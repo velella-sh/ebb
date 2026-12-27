@@ -17,7 +17,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { dockerBases } from "../../.github/action-canary/docker-bases.ts";
-import { capture, check, run, sha256, succeeds } from "../process/exec.ts";
+import { capture, check, networkless, run, sha256 } from "../process/exec.ts";
 import { normalize, sortKeys } from "./normalize-cyclonedx.ts";
 
 const [pinsPath, toolArgument, day, output, fixtureDirectory] = process.argv.slice(2);
@@ -51,21 +51,7 @@ const valid =
   new Set(pins.map((pin) => pin.repository)).size === pins.length;
 if (!valid) usage("The repository list must have unique owner/name pairs and exact commit pins.");
 
-const networkless =
-  process.platform === "darwin"
-    ? ["sandbox-exec", "-p", "(version 1)(allow default)(deny network*)"]
-    : succeeds("unshare", ["--net", "true"])
-      ? ["unshare", "--net"]
-      : [
-          "sudo",
-          "-n",
-          "unshare",
-          "--net",
-          "--setuid",
-          String(process.getuid!()),
-          "--setgid",
-          String(process.getgid!()),
-        ];
+const isolate = networkless();
 const stage = mkdtempSync(join(tmpdir(), "ebb-repo-scan-"));
 try {
   const environment = [
@@ -85,8 +71,8 @@ try {
     "SYFT_PYTHON_SEARCH_REMOTE_LICENSES=false",
   ];
   const offline = (args: string[]): [string, string[]] => [
-    networkless[0]!,
-    [...networkless.slice(1), "env", "-i", ...environment, ...args],
+    isolate[0]!,
+    [...isolate.slice(1), "env", "-i", ...environment, ...args],
   ];
   run(...offline(["true"]));
   const ebb = join(toolDirectory, "node_modules/.bin/ebb");

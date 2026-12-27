@@ -1,0 +1,499 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-27",
+  "commit": "e73db9d0c2f842fa7aa16d84938edac5905b5eb9",
+  "asOf": "2026-12-27",
+  "revision": "e73db9d0c2f842fa7aa16d84938edac5905b5eb9",
+  "inputs": {
+    "sha256": "948ce515e5907ec6652eb8b2c4e41d3ac3071aab5ed737ac1c5e7c97b051d9ce",
+    "lineStatesSha256": "d98d4fc85f6ff070e2ce7fbc785ef60192a80fbb5050b16f46fbd3274d3b4fb7"
+  },
+  "components": 3098,
+  "totals": {
+    "ebb": {
+      "hasData": 1828,
+      "ended": 25,
+      "deprecated": 70,
+      "active": 218,
+      "quiet": 614,
+      "superseded": 970
+    },
+    "endoflife.date": {
+      "hasData": 88,
+      "ended": 86,
+      "deprecated": 0,
+      "active": 0,
+      "quiet": 0,
+      "superseded": 0
+    },
+    "trivy": {
+      "hasData": 0,
+      "ended": 0,
+      "deprecated": 0,
+      "active": 0,
+      "quiet": 0,
+      "superseded": 0
+    },
+    "grype": {
+      "hasData": 0,
+      "ended": 0,
+      "deprecated": 0,
+      "active": 0,
+      "quiet": 0,
+      "superseded": 0
+    }
+  },
+  "sboms": {
+    "cern-lhc-vdm-editor": {
+      "path": "SBOM/cern-lhc-vdm-editor-e564943/bom.json",
+      "specVersion": "1.2",
+      "ebbReads": false,
+      "components": 43,
+      "unidentified": 0,
+      "tools": {
+        "ebb": {
+          "hasData": 43,
+          "ended": 0,
+          "deprecated": 4,
+          "active": 4,
+          "quiet": 19,
+          "superseded": 20
+        },
+        "endoflife.date": {
+          "hasData": 0,
+          "ended": 0,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        },
+        "trivy": {
+          "hasData": 0,
+          "ended": 0,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        },
+        "grype": {
+          "hasData": 0,
+          "ended": 0,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        }
+      }
+    },
+    "dropwizard": {
+      "path": "SBOM/dropwizard-1.3.15/bom.json",
+      "specVersion": "1.2",
+      "ebbReads": false,
+      "components": 167,
+      "unidentified": 0,
+      "tools": {
+        "ebb": {
+          "hasData": 2,
+          "ended": 0,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        },
+        "endoflife.date": {
+          "hasData": 2,
+          "ended": 2,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        },
+        "trivy": {
+          "hasData": 0,
+          "ended": 0,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        },
+        "grype": {
+          "hasData": 0,
+          "ended": 0,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        }
+      }
+    },
+    "juice-shop": {
+      "path": "SBOM/juice-shop/v11.1.2/bom.json",
+      "specVersion": "1.2",
+      "ebbReads": false,
+      "components": 840,
+      "unidentified": 0,
+      "tools": {
+        "ebb": {
+          "hasData": 836,
+          "ended": 6,
+          "deprecated": 29,
+          "active": 58,
+          "quiet": 319,
+          "superseded": 459
+        },
+        "endoflife.date": {
+          "hasData": 2,
+          "ended": 1,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        },
+        "trivy": {
+          "hasData": 0,
+          "ended": 0,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        },
+        "grype": {
+          "hasData": 0,
+          "ended": 0,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        }
+      }
+    },
+    "keycloak": {
+      "path": "SBOM/keycloak-10.0.2/bom.json",
+      "specVersion": "1.2",
+      "ebbReads": false,
+      "components": 902,
+      "unidentified": 0,
+      "tools": {
+        "ebb": {
+          "hasData": 16,
+          "ended": 12,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        },
+        "endoflife.date": {
+          "hasData": 78,
+          "ended": 78,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        },
+        "trivy": {
+          "hasData": 0,
+          "ended": 0,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        },
+        "grype": {
+          "hasData": 0,
+          "ended": 0,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        }
+      }
+    },
+    "laravel": {
+      "path": "SBOM/laravel-7.12.0/bom.1.4.json",
+      "specVersion": "1.4",
+      "ebbReads": true,
+      "components": 62,
+      "unidentified": 0,
+      "tools": {
+        "ebb": {
+          "hasData": 62,
+          "ended": 1,
+          "deprecated": 2,
+          "active": 26,
+          "quiet": 7,
+          "superseded": 29
+        },
+        "endoflife.date": {
+          "hasData": 2,
+          "ended": 2,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        },
+        "trivy": {
+          "hasData": 0,
+          "ended": 0,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        },
+        "grype": {
+          "hasData": 0,
+          "ended": 0,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        }
+      }
+    },
+    "proton-bridge": {
+      "path": "SBOM/proton-bridge/proton-bridge-v1.8.0.bom.json",
+      "specVersion": "1.2",
+      "ebbReads": false,
+      "components": 201,
+      "unidentified": 0,
+      "tools": {
+        "ebb": {
+          "hasData": 7,
+          "ended": 0,
+          "deprecated": 2,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        },
+        "endoflife.date": {
+          "hasData": 1,
+          "ended": 1,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        },
+        "trivy": {
+          "hasData": 0,
+          "ended": 0,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        },
+        "grype": {
+          "hasData": 0,
+          "ended": 0,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        }
+      }
+    },
+    "protonmail-webclient": {
+      "path": "SBOM/protonmail-webclient-v4-0912dff/bom.json",
+      "specVersion": "1.2",
+      "ebbReads": false,
+      "components": 883,
+      "unidentified": 0,
+      "tools": {
+        "ebb": {
+          "hasData": 862,
+          "ended": 6,
+          "deprecated": 33,
+          "active": 130,
+          "quiet": 269,
+          "superseded": 462
+        },
+        "endoflife.date": {
+          "hasData": 3,
+          "ended": 2,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        },
+        "trivy": {
+          "hasData": 0,
+          "ended": 0,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        },
+        "grype": {
+          "hasData": 0,
+          "ended": 0,
+          "deprecated": 0,
+          "active": 0,
+          "quiet": 0,
+          "superseded": 0
+        }
+      }
+    }
+  },
+  "disagreements": {
+    "endedElsewhereNotEbb": [
+      "pkg:composer/guzzlehttp/guzzle@6.5.8",
+      "pkg:golang/github.com/gorilla/websocket@v1.4.1",
+      "pkg:maven/io.dropwizard/dropwizard-core@1.3.15",
+      "pkg:maven/org.apache.ant/ant@1.8.4",
+      "pkg:maven/org.codehaus.groovy/groovy@2.4.10",
+      "pkg:maven/org.codehaus.groovy/groovy@2.4.16",
+      "pkg:maven/org.eclipse.jetty/jetty-server@8.1.17.v20150415",
+      "pkg:maven/org.eclipse.jetty/jetty-server@9.2.4.v20141103",
+      "pkg:maven/org.eclipse.jetty/jetty-server@9.3.9.v20160517",
+      "pkg:maven/org.eclipse.jetty/jetty-server@9.4.18.v20190429",
+      "pkg:maven/org.eclipse.jetty/jetty-server@9.4.2.v20170220",
+      "pkg:maven/org.eclipse.jetty/jetty-server@9.4.27.v20200227",
+      "pkg:maven/org.eclipse.jetty/jetty-server@9.4.6.v20170531",
+      "pkg:maven/org.hibernate/hibernate-core@5.3.15.Final",
+      "pkg:maven/org.keycloak/keycloak-core@10.0.2",
+      "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@1.5.14.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@1.5.16.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@1.5.20.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@2.0.3.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@2.0.5.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-logging@1.5.14.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-logging@1.5.16.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-logging@1.5.20.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-logging@2.0.3.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-logging@2.0.5.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-thymeleaf@1.5.20.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@1.5.16.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@1.5.20.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@2.0.5.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-web@1.5.16.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-web@1.5.20.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-web@2.0.5.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter@1.5.14.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter@1.5.16.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter@1.5.20.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter@2.0.3.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter@2.0.5.RELEASE",
+      "pkg:maven/org.springframework/spring-aop@3.2.13.RELEASE",
+      "pkg:maven/org.springframework/spring-aop@4.3.18.RELEASE",
+      "pkg:maven/org.springframework/spring-aop@4.3.19.RELEASE",
+      "pkg:maven/org.springframework/spring-aop@4.3.23.RELEASE",
+      "pkg:maven/org.springframework/spring-aop@5.0.5.RELEASE",
+      "pkg:maven/org.springframework/spring-aop@5.0.9.RELEASE",
+      "pkg:maven/org.springframework/spring-beans@3.2.13.RELEASE",
+      "pkg:maven/org.springframework/spring-beans@4.3.18.RELEASE",
+      "pkg:maven/org.springframework/spring-beans@4.3.19.RELEASE",
+      "pkg:maven/org.springframework/spring-beans@4.3.23.RELEASE",
+      "pkg:maven/org.springframework/spring-beans@5.0.5.RELEASE",
+      "pkg:maven/org.springframework/spring-beans@5.0.9.RELEASE",
+      "pkg:maven/org.springframework/spring-context@3.2.13.RELEASE",
+      "pkg:maven/org.springframework/spring-context@4.3.18.RELEASE",
+      "pkg:maven/org.springframework/spring-context@4.3.19.RELEASE",
+      "pkg:maven/org.springframework/spring-context@4.3.23.RELEASE",
+      "pkg:maven/org.springframework/spring-context@5.0.5.RELEASE",
+      "pkg:maven/org.springframework/spring-context@5.0.7.RELEASE",
+      "pkg:maven/org.springframework/spring-context@5.0.9.RELEASE",
+      "pkg:maven/org.springframework/spring-core@3.2.13.RELEASE",
+      "pkg:maven/org.springframework/spring-expression@3.2.13.RELEASE",
+      "pkg:maven/org.springframework/spring-expression@4.3.18.RELEASE",
+      "pkg:maven/org.springframework/spring-expression@4.3.19.RELEASE",
+      "pkg:maven/org.springframework/spring-expression@4.3.23.RELEASE",
+      "pkg:maven/org.springframework/spring-expression@5.0.5.RELEASE",
+      "pkg:maven/org.springframework/spring-expression@5.0.9.RELEASE",
+      "pkg:maven/org.springframework/spring-web@3.2.13.RELEASE",
+      "pkg:maven/org.springframework/spring-web@4.3.19.RELEASE",
+      "pkg:maven/org.springframework/spring-web@4.3.23.RELEASE",
+      "pkg:maven/org.springframework/spring-web@5.0.9.RELEASE",
+      "pkg:maven/org.springframework/spring-webmvc@4.3.19.RELEASE",
+      "pkg:maven/org.springframework/spring-webmvc@4.3.23.RELEASE",
+      "pkg:maven/org.springframework/spring-webmvc@5.0.9.RELEASE",
+      "pkg:npm/grunt@1.2.1",
+      "pkg:npm/svelte@3.24.0"
+    ],
+    "dataElsewhereNotEbb": [
+      "pkg:golang/github.com/gorilla/websocket@v1.4.1",
+      "pkg:maven/io.dropwizard/dropwizard-core@1.3.15",
+      "pkg:maven/org.apache.ant/ant@1.8.4",
+      "pkg:maven/org.codehaus.groovy/groovy@2.4.10",
+      "pkg:maven/org.codehaus.groovy/groovy@2.4.16",
+      "pkg:maven/org.eclipse.jetty/jetty-server@8.1.17.v20150415",
+      "pkg:maven/org.eclipse.jetty/jetty-server@9.2.4.v20141103",
+      "pkg:maven/org.eclipse.jetty/jetty-server@9.3.9.v20160517",
+      "pkg:maven/org.eclipse.jetty/jetty-server@9.4.18.v20190429",
+      "pkg:maven/org.eclipse.jetty/jetty-server@9.4.2.v20170220",
+      "pkg:maven/org.eclipse.jetty/jetty-server@9.4.27.v20200227",
+      "pkg:maven/org.eclipse.jetty/jetty-server@9.4.6.v20170531",
+      "pkg:maven/org.keycloak/keycloak-core@10.0.2",
+      "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@1.5.14.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@1.5.16.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@1.5.20.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@2.0.3.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@2.0.5.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-logging@1.5.14.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-logging@1.5.16.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-logging@1.5.20.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-logging@2.0.3.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-logging@2.0.5.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-thymeleaf@1.5.20.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@1.5.16.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@1.5.20.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@2.0.5.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-web@1.5.16.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-web@1.5.20.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-web@2.0.5.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter@1.5.14.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter@1.5.16.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter@1.5.20.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter@2.0.3.RELEASE",
+      "pkg:maven/org.springframework.boot/spring-boot-starter@2.0.5.RELEASE",
+      "pkg:maven/org.springframework/spring-aop@3.2.13.RELEASE",
+      "pkg:maven/org.springframework/spring-aop@4.3.18.RELEASE",
+      "pkg:maven/org.springframework/spring-aop@4.3.19.RELEASE",
+      "pkg:maven/org.springframework/spring-aop@4.3.23.RELEASE",
+      "pkg:maven/org.springframework/spring-aop@5.0.5.RELEASE",
+      "pkg:maven/org.springframework/spring-aop@5.0.9.RELEASE",
+      "pkg:maven/org.springframework/spring-beans@3.2.13.RELEASE",
+      "pkg:maven/org.springframework/spring-beans@4.3.18.RELEASE",
+      "pkg:maven/org.springframework/spring-beans@4.3.19.RELEASE",
+      "pkg:maven/org.springframework/spring-beans@4.3.23.RELEASE",
+      "pkg:maven/org.springframework/spring-beans@5.0.5.RELEASE",
+      "pkg:maven/org.springframework/spring-beans@5.0.9.RELEASE",
+      "pkg:maven/org.springframework/spring-context@3.2.13.RELEASE",
+      "pkg:maven/org.springframework/spring-context@4.3.18.RELEASE",
+      "pkg:maven/org.springframework/spring-context@4.3.19.RELEASE",
+      "pkg:maven/org.springframework/spring-context@4.3.23.RELEASE",
+      "pkg:maven/org.springframework/spring-context@5.0.5.RELEASE",
+      "pkg:maven/org.springframework/spring-context@5.0.7.RELEASE",
+      "pkg:maven/org.springframework/spring-context@5.0.9.RELEASE",
+      "pkg:maven/org.springframework/spring-core@3.2.13.RELEASE",
+      "pkg:maven/org.springframework/spring-expression@3.2.13.RELEASE",
+      "pkg:maven/org.springframework/spring-expression@4.3.18.RELEASE",
+      "pkg:maven/org.springframework/spring-expression@4.3.19.RELEASE",
+      "pkg:maven/org.springframework/spring-expression@4.3.23.RELEASE",
+      "pkg:maven/org.springframework/spring-expression@5.0.5.RELEASE",
+      "pkg:maven/org.springframework/spring-expression@5.0.9.RELEASE",
+      "pkg:maven/org.springframework/spring-web@3.2.13.RELEASE",
+      "pkg:maven/org.springframework/spring-web@4.3.19.RELEASE",
+      "pkg:maven/org.springframework/spring-web@4.3.23.RELEASE",
+      "pkg:maven/org.springframework/spring-web@5.0.9.RELEASE",
+      "pkg:maven/org.springframework/spring-webmvc@4.3.19.RELEASE",
+      "pkg:maven/org.springframework/spring-webmvc@4.3.23.RELEASE",
+      "pkg:maven/org.springframework/spring-webmvc@5.0.9.RELEASE"
+    ],
+    "endedOnlyEbb": [
+      "pkg:npm/angular-aria@1.8.0",
+      "pkg:npm/angular-cookies@1.8.0",
+      "pkg:npm/angular-loader@1.8.0",
+      "pkg:npm/angular-messages@1.8.0",
+      "pkg:npm/angular-sanitize@1.8.0",
+      "pkg:npm/are-we-there-yet@1.1.5",
+      "pkg:npm/fstream@1.0.12",
+      "pkg:npm/gauge@2.7.4",
+      "pkg:npm/npmlog@4.1.2",
+      "pkg:npm/osenv@0.1.5",
+      "pkg:npm/socket.io@2.3.0"
+    ],
+    "withoutLineState": {
+      "golang": 201,
+      "maven": 1054,
+      "npm": 25
+    }
+  }
+}

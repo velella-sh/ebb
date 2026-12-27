@@ -27,4 +27,12 @@ export function check(condition: unknown, message: string): asserts condition {
 
 export const sha256 = (path: string) => createHash("sha256").update(readFileSync(path)).digest("hex");
 
+/** A command prefix under which the operating system denies the network. */
+export function networkless(): string[] {
+  if (process.platform === "darwin") return ["sandbox-exec", "-p", "(version 1)(allow default)(deny network*)"];
+  if (succeeds("unshare", ["--net", "true"])) return ["unshare", "--net"];
+  const [uid, gid] = [String(process.getuid!()), String(process.getgid!())];
+  return ["sudo", "-n", "unshare", "--net", "--setuid", uid, "--setgid", gid];
+}
+
 export const isMain = (url: string) => !!process.argv[1] && url === pathToFileURL(process.argv[1]).href;

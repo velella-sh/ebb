@@ -1,0 +1,63 @@
+{
+  "asOf": "2026-12-27",
+  "ebb": {
+    "repository": "velella-sh/ebb",
+    "commit": "e73db9d0c2f842fa7aa16d84938edac5905b5eb9"
+  },
+  "sboms": {
+    "repository": "CycloneDX/bom-examples",
+    "commit": "7d9172d00c88c05a8f1ccb90589d111870fc9d86",
+    "files": {
+      "cern-lhc-vdm-editor": "SBOM/cern-lhc-vdm-editor-e564943/bom.json",
+      "dropwizard": "SBOM/dropwizard-1.3.15/bom.json",
+      "juice-shop": "SBOM/juice-shop/v11.1.2/bom.json",
+      "keycloak": "SBOM/keycloak-10.0.2/bom.json",
+      "laravel": "SBOM/laravel-7.12.0/bom.1.4.json",
+      "proton-bridge": "SBOM/proton-bridge/proton-bridge-v1.8.0.bom.json",
+      "protonmail-webclient": "SBOM/protonmail-webclient-v4-0912dff/bom.json"
+    }
+  },
+  "endoflife": {
+    "repository": "endoflife-date/endoflife.date",
+    "commit": "e6cb8c81b0baeaba356d41926c9a2b2170b85e3f"
+  },
+  "trivy": {
+    "version": "0.77.0",
+    "repository": "aquasecurity/trivy",
+    "archives": {
+      "darwin_arm64": {
+        "file": "trivy_0.77.0_macOS-ARM64.tar.gz",
+        "sha256": "83a0ed9b360e31c07b9bdfed3dadea01136f83fbe3b7f6f57112b2aa033783c5"
+      },
+      "linux_amd64": {
+        "file": "trivy_0.77.0_Linux-64bit.tar.gz",
+        "sha256": "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6"
+      }
+    }
+  },
+  "grype": {
+    "version": "0.124.0",
+    "repository": "anchore/grype",
+    "archives": {
+      "darwin_arm64": {
+        "file": "grype_0.124.0_darwin_arm64.tar.gz",
+        "sha256": "0b7a3ebc5060c8b5d45c3f888c8d51c7d07b722326618c4bd3b1cfcffc5ed2e8"
+      },
+      "linux_amd64": {
+        "file": "grype_0.124.0_linux_amd64.tar.gz",
+        "sha256": "eac3d7bfde660dcf286c32da3e470e1dd957fe5fe31bf4b32967587b35fb28fe"
+      }
+    }
+  },
+  "crawl": {
+    "run": "https://github.com/velella-sh/ebb/actions/runs/52094990224",
+    "files": {
+      "crates": "98a80c0e84c809b96b9bd029ba2c17e08bfe949fd415bc024a20d9ed1c0352f7",
+      "npm": "c9140f676cb356cb997e5d7523c5e75766bae8453a1c392a5527e6362e5ea7c3",
+      "nuget": "136910ba1ca00beb5d4eaf803b360ea95b6ea385c665c02db23b498e9a393a96",
+      "packagist": "120d0e48b1734ffe6c1f4af5bc0a2f850722d0bfb7da549a4958257bd4f61454",
+      "pypi": "6bfa2f761fe12cf751daffa80be689398c16aa40d56b46917a454b3331e32ebf",
+      "rubygems": "9852c99b7e91f6f285e8e27c7dcfaf96cd3c80405f44ee5b23f98c4799406597"
+    }
+  }
+}
