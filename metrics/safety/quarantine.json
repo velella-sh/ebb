@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 51942977563,
+  "lastRun": 52158147708,
   "events": [
     {
       "at": "2026-12-23T16:25:17.301Z",
@@ -61,10 +61,19 @@
       "reasons": [
         "publisher spike: pypi.org"
       ]
+    },
+    {
+      "at": "2026-12-27T23:54:10.361Z",
+      "run": "52158147708",
+      "event": "confirmed",
+      "hash": "4885657dd6bda70a8355dc441a6a5623fe578bfe319ec0e7428fa42fad5fbe46",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
     }
   ],
   "pending": {
-    "hash": "223431f485617682398d1ba7b4f538a848fd1b4a96a1d460fe9a24a6c737475a",
+    "hash": "4885657dd6bda70a8355dc441a6a5623fe578bfe319ec0e7428fa42fad5fbe46",
     "confirmed": false,
     "items": {
       "python.package.acryl-datahub-classify.deprecated": "3528f285dbed6d87",
@@ -178,11 +187,14 @@
       "python.package.oauth2client.deprecated": "433170e4da3150c5",
       "python.package.pynvml.deprecated": "01bceda1cc82771e",
       "python.package.pytest-forked.deprecated": "2bd6d3fc8e6101d1",
-      "python.package.pytest-runner.deprecated": "06786104ee8f37f3",
       "python.package.python-chess.deprecated": "637dae292c794698",
       "python.package.sqlglotrs.deprecated": "bd6f27a869933c49",
       "python.package.supafunc.deprecated": "9787561de8111549",
       "python.package.svgwrite.deprecated": "e521fac98d5599fd"
     }
+  },
+  "resumeAfterFailures": {
+    "added": "python.package.aws-cdk-aws-autoscaling-hooktargets.deprecated",
+    "changed": "python.package.azure-mgmt-batchai.deprecated"
   }
 }
