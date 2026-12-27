@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-27",
+  "commit": "36456ef0e951389a6bce15ae55509e77c42856e6",
+  "date": "2026-12-27",
+  "checkout": "36456ef0e951389a6bce15ae55509e77c42856e6",
+  "crawl": {
+    "run": "https://github.com/velella-sh/ebb/actions/runs/52094990224",
+    "asOf": "2026-12-27",
+    "sha256": {
+      "npm": "c9140f676cb356cb997e5d7523c5e75766bae8453a1c392a5527e6362e5ea7c3",
+      "pypi": "6bfa2f761fe12cf751daffa80be689398c16aa40d56b46917a454b3331e32ebf",
+      "rubygems": "9852c99b7e91f6f285e8e27c7dcfaf96cd3c80405f44ee5b23f98c4799406597",
+      "crates": "98a80c0e84c809b96b9bd029ba2c17e08bfe949fd415bc024a20d9ed1c0352f7",
+      "packagist": "120d0e48b1734ffe6c1f4af5bc0a2f850722d0bfb7da549a4958257bd4f61454",
+      "nuget": "136910ba1ca00beb5d4eaf803b360ea95b6ea385c665c02db23b498e9a393a96"
+    }
+  },
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v22.23.1",
+    "browser": "Chromium 161.0.8219.4",
+    "go": "go1.27.5",
+    "python": "Python 3.15.3"
+  },
+  "readers": {
+    "ebb-go": "f1f8ae90a8e4abc12aa7e7bde9e1485ce4c12a6d",
+    "ebb-python": "f00266b9f95c33748079f23c8f4694c643c6ba07"
+  },
+  "packages": 99674,
+  "lines": 732176,
+  "size": {
+    "bytes": 3512007,
+    "bytesPerPackage": 35.2
+  },
+  "sizeWithDependencies": {
+    "bytes": 14532369,
+    "bytesPerPackage": 145.8
+  },
+  "lookups": 2000,
+  "answersSha256": "8a1fc45fc2bf55d7e1ae488ee900b2ebf367496551cbbf40dccae7df68dc8168",
+  "environments": {
+    "node": {
+      "openMs": 2.61,
+      "medianUs": 233.58,
+      "p95Us": 313.83
+    },
+    "browser": {
+      "openMs": 1.1,
+      "medianUs": 200,
+      "p95Us": 300
+    },
+    "go": {
+      "openMs": 2.06,
+      "medianUs": 187.71,
+      "p95Us": 317.88
+    },
+    "python": {
+      "openMs": 0.3,
+      "medianUs": 188.79,
+      "p95Us": 224.87
+    }
+  }
+}

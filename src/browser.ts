@@ -1,5 +1,6 @@
 export type { RuntimeSupport } from "./data-update/runtime-support.js";
 export type { LineState, ReleaseLineState } from "./line-states.js";
+export { type LineIndex, openLineIndex } from "./line-index.js";
 /**
  * Browser and Edge entry point for `@velella/ebb`.
  * Zero Node.js dependencies; works in Chromium, Firefox, WebKit,

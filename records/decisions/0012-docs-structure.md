@@ -64,6 +64,7 @@ templates intentionally repeat headings.
 - [/registry-crawl/](/registry-crawl/)
 - [/spec/evidence-resolution/](/spec/evidence-resolution/)
 - [/spec/support-context/](/spec/support-context/)
+- [/spec/line-index/](/spec/line-index/)
 - [/spec/line-states/](/spec/line-states/)
 - [/signal-accuracy/](/signal-accuracy/)
 - [/spec/support-policies/](/spec/support-policies/)

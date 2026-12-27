@@ -401,6 +401,35 @@ jobs:
           cp registry/tables/predictions.json out/prediction-table.json
           cp LICENSE-DATA out/LICENSE-DATA
 
+      - name: Build and sign the line index from the newest registry crawl
+        if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Only crawls this repository ran on main: a pull request run could carry a fork's files.
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/registry-crawl.yml/runs?branch=main&status=success&per_page=30" --jq \
+            '[.workflow_runs[] | select((.event == "schedule" or .event == "workflow_dispatch") and .head_repository.full_name == env.GITHUB_REPOSITORY)][0].id // empty')
+          if [ -z "$run_id" ]; then
+            echo "::warning::No successful registry crawl on main. Released without the line index."
+            exit 0
+          fi
+          lines=()
+          for registry in npm pypi rubygems crates packagist nuget; do
+            gh run download "$run_id" --name "registry-crawl-$registry" --dir "$RUNNER_TEMP/crawl/$registry"
+            lines+=("$RUNNER_TEMP/crawl/$registry/$registry.lines.jsonl.gz")
+          done
+          INDEX="out/ebb-lines-${VERSION}.idx"
+          node dist/tools/release/build-line-index.js --out "$INDEX" "${lines[@]}"
+          node dist/tools/release/build-line-index.js --out "$RUNNER_TEMP/again.idx" "${lines[@]}"
+          cmp "$INDEX" "$RUNNER_TEMP/again.idx"
+          cosign sign-blob --yes --bundle "$INDEX.sigstore.json" "$INDEX"
+          cosign verify-blob \
+            --bundle "$INDEX.sigstore.json" \
+            --certificate-oidc-issuer "${OIDC_ISSUER}" \
+            --certificate-identity-regexp "${IDENTITY_PATTERN}" \
+            "$INDEX"
+
       - name: Checksums
         if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
         run: |
@@ -566,6 +595,10 @@ jobs:
           cp "$BUNDLE.sigstore.json" latest/ebb-data-latest.json.sigstore.json
           cp out/release-log.jsonl out/release-log.jsonl.sigstore.json latest/
           (cd latest && sha256sum ebb-data-latest.json > ebb-data-latest.json.sha256)
+          if [ -f "out/ebb-lines-${VERSION}.idx" ]; then
+            cp "out/ebb-lines-${VERSION}.idx" latest/ebb-lines-latest.idx
+            cp "out/ebb-lines-${VERSION}.idx.sigstore.json" latest/ebb-lines-latest.idx.sigstore.json
+          fi
           if ! gh release view data-latest >/dev/null 2>&1; then
             gh release create data-latest --target "$GITHUB_SHA" --latest=false \
               --title "Latest lifecycle data" \

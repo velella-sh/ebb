@@ -356,6 +356,12 @@ export interface LifecycleConsequencesDocument {
 export type LifecycleEvent = (typeof lifecycleEvents)[number];
 
 // @public
+export interface LineIndex {
+    lookup(purl: string): Promise<ReleaseLineState[]>;
+    observed: Readonly<Record<string, string>>;
+}
+
+// @public
 export type LineState = "active" | "quiet" | "superseded";
 
 // @public
@@ -379,6 +385,9 @@ export interface NormalizedSupportContext {
 
 // @public
 export type NoSuccessor = NonNullable<RegistryV2Rule["noSuccessor"]>;
+
+// @public
+export function openLineIndex(bytes: Uint8Array): Promise<LineIndex>;
 
 // @public
 export function preload(ecosystems?: readonly string[]): Promise<void>;
