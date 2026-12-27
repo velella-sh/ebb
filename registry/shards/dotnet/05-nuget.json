@@ -9144,94 +9144,101 @@
         {
           "title": "HotChocolate.Language NuGet registration page",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.language/page/10.0.0-preview.47/10.4.0-preview.5.json",
-          "accessedAt": "2026-12-19",
+          "accessedAt": "2026-12-24",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.language.json"
         },
         {
           "title": "HotChocolate.Language NuGet registration page",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.language/page/10.4.0-preview.6/11.0.0-dev.15.json",
-          "accessedAt": "2026-12-19",
+          "accessedAt": "2026-12-24",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.language.json"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-19",
-        "reviewer": "ebb-gates@23",
+        "reviewedAt": "2026-12-24",
+        "reviewer": "ebb-gates@67",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-19",
+            "at": "2026-12-24",
             "tool": "ebb-gates-authority@15"
+          },
+          {
+            "tool": "ebb-precision@1",
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-24"
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "tentative",
+      "confidenceNote": "Independent precision audit disagreed. Queued for reverification."
     },
     {
       "id": "dotnet.package.hotchocolate-language.e93928e055b1.deprecated-11-0-0",
@@ -12639,94 +12646,101 @@
         {
           "title": "HotChocolate.AspNetCore NuGet registration page",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.aspnetcore/page/0.1.0/0.7.0-preview.15.json",
-          "accessedAt": "2026-12-19",
+          "accessedAt": "2026-12-24",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.aspnetcore.json"
         },
         {
           "title": "HotChocolate.AspNetCore NuGet registration page",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/hotchocolate.aspnetcore/page/0.7.0-preview.16/1.0.0-preview-0003.json",
-          "accessedAt": "2026-12-19",
+          "accessedAt": "2026-12-24",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/hotchocolate.aspnetcore.json"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-19",
-        "reviewer": "ebb-gates@23",
+        "reviewedAt": "2026-12-24",
+        "reviewer": "ebb-gates@67",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-19",
+            "at": "2026-12-24",
             "tool": "ebb-gates-authority@15"
+          },
+          {
+            "tool": "ebb-precision@1",
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-24"
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "tentative",
+      "confidenceNote": "Independent precision audit disagreed. Queued for reverification."
     },
     {
       "id": "dotnet.package.hotchocolate-aspnetcore.4ba462f85a01.deprecated-10-0-0",

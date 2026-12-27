@@ -3808,15 +3808,15 @@
         {
           "title": "github.com/Azure/azure-event-hubs-go/v3 v3.6.2 go.mod",
           "url": "https://proxy.golang.org/github.com/!azure/azure-event-hubs-go/v3/@v/v3.6.2.mod",
-          "accessedAt": "2026-12-25",
+          "accessedAt": "2026-12-24",
           "archiveUrl": "https://raw.githubusercontent.com/Azure/azure-event-hubs-go/3dc3aeb6144e5d79a70d32f023f9d5990f81569d/go.mod",
           "archivedAt": "2024-01-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-25",
-        "reviewer": "ebb-gates@52",
+        "reviewedAt": "2026-12-24",
+        "reviewer": "ebb-gates@67",
         "reviewers": [
           "codex-agent"
         ],
@@ -3827,72 +3827,78 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-25",
+            "at": "2026-12-24",
             "tool": "ebb-gates-authority@15"
+          },
+          {
+            "tool": "ebb-precision@1",
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-24"
           }
         ]
       },
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/!azure/azure-event-hubs-go/v3/@v/v3.6.2.mod",
@@ -3909,7 +3915,8 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
-      }
+      },
+      "confidenceNote": "Independent precision audit disagreed. Queued for reverification."
     },
     {
       "id": "go.module.github.com.azure.azure.sdk.for.go.sdk.keyvault.azkeys.deprecated",
@@ -4954,15 +4961,15 @@
         {
           "title": "github.com/Azure/go-autorest/autorest/to v0.4.1 go.mod",
           "url": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/to/@v/v0.4.1.mod",
-          "accessedAt": "2026-12-25",
+          "accessedAt": "2026-12-24",
           "archiveUrl": "https://raw.githubusercontent.com/Azure/go-autorest/33e12ab7683c1c236a863ccfbfdd78c626f7fe28/autorest/to/go.mod",
           "archivedAt": "2025-01-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-25",
-        "reviewer": "ebb-gates@52",
+        "reviewedAt": "2026-12-24",
+        "reviewer": "ebb-gates@67",
         "reviewers": [
           "codex-agent"
         ],
@@ -4973,72 +4980,78 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-25",
+            "at": "2026-12-24",
             "tool": "ebb-gates-authority@15"
+          },
+          {
+            "tool": "ebb-precision@1",
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-24"
           }
         ]
       },
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/to/@v/v0.4.1.mod",
@@ -5055,7 +5068,8 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
-      }
+      },
+      "confidenceNote": "Independent precision audit disagreed. Queued for reverification."
     },
     {
       "id": "go.module.github.com.azure.go.autorest.autorest.validation.deprecated",
@@ -8321,15 +8335,15 @@
         {
           "title": "github.com/deepmap/oapi-codegen v1.16.3 go.mod",
           "url": "https://proxy.golang.org/github.com/deepmap/oapi-codegen/@v/v1.16.3.mod",
-          "accessedAt": "2026-12-25",
+          "accessedAt": "2026-12-24",
           "archiveUrl": "https://raw.githubusercontent.com/deepmap/oapi-codegen/a3ecfddb938876274de77c8a13dc61193017e2ec/go.mod",
           "archivedAt": "2024-06-04"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-25",
-        "reviewer": "ebb-gates@52",
+        "reviewedAt": "2026-12-24",
+        "reviewer": "ebb-gates@67",
         "reviewers": [
           "codex-agent"
         ],
@@ -8340,72 +8354,78 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-25",
-            "tool": "ebb-gates@52"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-25",
+            "at": "2026-12-24",
             "tool": "ebb-gates-authority@15"
+          },
+          {
+            "tool": "ebb-precision@1",
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-24"
           }
         ]
       },
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/deepmap/oapi-codegen/@v/v1.16.3.mod",
@@ -8422,7 +8442,8 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
-      }
+      },
+      "confidenceNote": "Independent precision audit disagreed. Queued for reverification."
     },
     {
       "id": "go.module.github.com.dgraph.io.badger.v4.retracted",
@@ -13083,15 +13104,15 @@
         {
           "title": "github.com/lestrrat-go/jwx v1.2.31 go.mod",
           "url": "https://proxy.golang.org/github.com/lestrrat-go/jwx/@v/v1.2.31.mod",
-          "accessedAt": "2026-12-21",
+          "accessedAt": "2026-12-24",
           "archiveUrl": "https://raw.githubusercontent.com/lestrrat-go/jwx/26ecf5d02cf6226f49e703bdddcae54dcf5ae0da/go.mod",
           "archivedAt": "2025-04-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-21",
-        "reviewer": "ebb-gates@33",
+        "reviewedAt": "2026-12-24",
+        "reviewer": "ebb-gates@67",
         "reviewers": [
           "codex-agent"
         ],
@@ -13102,72 +13123,78 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-21",
-            "tool": "ebb-gates@33"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-21",
+            "at": "2026-12-24",
             "tool": "ebb-gates-authority@15"
+          },
+          {
+            "tool": "ebb-precision@1",
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-24"
           }
         ]
       },
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/lestrrat-go/jwx/@v/v1.2.31.mod",
@@ -13184,7 +13211,8 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
-      }
+      },
+      "confidenceNote": "Independent precision audit disagreed. Queued for reverification."
     },
     {
       "id": "go.module.github.com.lestrrat.go.jwx.retracted",
@@ -24378,95 +24406,101 @@
         {
           "title": "github.com/Azure/azure-sdk-for-go/sdk/messaging/azeventhubs v1.4.0 go.mod",
           "url": "https://proxy.golang.org/github.com/!azure/azure-sdk-for-go/sdk/messaging/azeventhubs/@v/v1.4.0.mod",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-24",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/dd79abb1ea3eda325227d48cf72cf57597586989/importer-evidence/registries-rest/2026-12-09/e2d525cc379009f194fb2aa1d0fff248c6dc6d2046bd9e4009fbbed54d5014a2",
           "archivedAt": "2026-12-09"
         },
         {
           "title": "github.com/Azure/azure-sdk-for-go/sdk/messaging/azeventhubs package page",
           "url": "https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/messaging/azeventhubs",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-24",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/dd79abb1ea3eda325227d48cf72cf57597586989/importer-evidence/registries-rest/2026-12-09/c9255c4e0cfdf6a4e4d68d48c173db31d6524db02f3ea1a73f9f0004cc42a24b",
           "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-09",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@7",
+        "reviewedAt": "2026-12-24",
+        "reviewer": "ebb-gates@67",
         "method": "imported",
         "importer": "go-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "at": "2026-12-24",
+            "tool": "ebb-gates@67"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@7"
+            "at": "2026-12-24",
+            "tool": "ebb-gates-authority@15"
+          },
+          {
+            "tool": "ebb-precision@1",
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-24"
           }
         ]
       },
-      "confidence": "confirmed",
-      "confidenceNote": "The package page identifies the module. The author's go.mod supplies the lifecycle notice.",
+      "confidence": "tentative",
+      "confidenceNote": "Independent precision audit disagreed. Queued for reverification.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/!azure/azure-sdk-for-go/sdk/messaging/azeventhubs/@v/v1.4.0.mod",
