@@ -877,6 +877,8 @@ test("the fixed address only moves forward, after the dated release is published
   const publish = job.steps.findIndex(({ id }) => id === "publish");
   const index = job.steps.findIndex(({ name }) => name === "Point the fixed address at the newest data release");
   assert.ok(publish >= 0 && index > publish);
+  // Nothing that can fail for documentation reasons may sit between publication and the fixed address.
+  assert.equal(index, publish + 1);
   const step = job.steps[index]!;
   assert.equal(step.if, "steps.publish.outputs.published == 'true'");
 
