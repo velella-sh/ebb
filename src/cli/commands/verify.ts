@@ -36,6 +36,7 @@ export async function runVerify({
     DataDeltaError,
     checkDeltaTargetSignature,
     deltaBaseMatches,
+    LARGE_DELTA_MEMORY_BYTES,
     parseDataDelta,
     reconstructDataDelta,
   } = await import("../../data-update/delta.js");
@@ -61,7 +62,7 @@ export async function runVerify({
       candidate?.schemaVersion === DATA_DELTA_SCHEMA_VERSION ||
       candidate?.manifest?.schemaVersion === DATA_DELTA_SCHEMA_VERSION
     )
-      deltaPreview = parseDataDelta(fileBytes);
+      deltaPreview = parseDataDelta(fileBytes, LARGE_DELTA_MEMORY_BYTES);
   } catch (err) {
     if (err instanceof Error && err.name === "DataDeltaError") {
       return writeCliError(json ? io.stdout : io.stderr, err, {
@@ -108,7 +109,7 @@ export async function runVerify({
       if (!baseBytes) throw new DataDeltaError("Verify a delta with --base <bundle> or an active cached base.");
       if (!deltaBaseMatches(delta, baseBytes))
         throw new DataDeltaError("The base bundle does not match the delta base identity.");
-      const targetBytes = reconstructDataDelta(delta, baseBytes);
+      const targetBytes = reconstructDataDelta(delta, baseBytes, LARGE_DELTA_MEMORY_BYTES);
       checkDeltaTargetSignature(delta, Buffer.from(signatureJson));
       const target = verifyDataBundle(targetBytes, signatureJson);
       const manifest = target.bundle.manifest;

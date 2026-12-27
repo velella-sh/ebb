@@ -4,7 +4,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { basename, dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { createDataDelta, serializeDataDelta } from "../../src/data-update/delta.js";
+import { createDataDelta, MAX_DELTA_MEMORY_BYTES, serializeDataDelta } from "../../src/data-update/delta.js";
 import { sha256Hex } from "../../src/data-bundle.js";
 
 function option(argv: string[], name: string): string | undefined {
@@ -31,7 +31,9 @@ export async function main(argv: string[]): Promise<void> {
     );
     return;
   }
-  const out = option(argv, "--out");
+  let out = option(argv, "--out");
+  if (baseBytes.byteLength + targetBytes.byteLength > MAX_DELTA_MEMORY_BYTES)
+    out = out?.replace(/\.delta\.json$/u, ".delta-large.json");
   const text = serializeDataDelta(delta);
   if (out) {
     await mkdir(dirname(resolve(out)), { recursive: true });

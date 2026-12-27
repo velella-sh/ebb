@@ -5,7 +5,10 @@ import { DataUpdateError } from "./types.js";
 export const DATA_DELTA_SCHEMA_VERSION = "ebb.data-delta.v1" as const;
 export const MAX_DELTA_OPERATIONS = 100_000;
 export const MAX_DELTA_OUTPUT_BYTES = 20 * 1024 * 1024;
+/** The default budget, and all that 0.3.x readers accept: they fail on more instead of downloading the full bundle. */
 export const MAX_DELTA_MEMORY_BYTES = 32 * 1024 * 1024;
+/** What `ebb update` accepts: two bundles at the output limit, so deltas last as long as full updates do. */
+export const LARGE_DELTA_MEMORY_BYTES = 2 * MAX_DELTA_OUTPUT_BYTES;
 const MAXIMUM_DELTA_BYTES = 8 * 1024 * 1024;
 const BLOCK_BYTES = 32;
 
@@ -84,7 +87,11 @@ function isCount(value: unknown, minimum: number): value is number {
 }
 
 /** Checks the schema, bounds and memory budget without allocating the target. */
-export function validateDataDeltaManifest(value: unknown, baseBytes: number): DataDeltaManifest {
+export function validateDataDeltaManifest(
+  value: unknown,
+  baseBytes: number,
+  memoryBytes = MAX_DELTA_MEMORY_BYTES,
+): DataDeltaManifest {
   if (!value || typeof value !== "object" || Array.isArray(value))
     throw new DataDeltaError("The delta manifest is not an object.");
   const manifest = value as Partial<DataDeltaManifest>;
@@ -129,8 +136,8 @@ export function validateDataDeltaManifest(value: unknown, baseBytes: number): Da
     throw new DataDeltaError("The delta byte counters are invalid.");
   if (manifest.copyBytes + manifest.insertBytes !== target.bytes)
     throw new DataDeltaError("The delta byte counters do not add up to the target size.");
-  if (Math.max(baseBytes, base.bytes) + target.bytes > MAX_DELTA_MEMORY_BYTES)
-    throw new DataDeltaError(`The delta exceeds the ${MAX_DELTA_MEMORY_BYTES}-byte memory budget.`);
+  if (Math.max(baseBytes, base.bytes) + target.bytes > memoryBytes)
+    throw new DataDeltaError(`The delta exceeds the ${memoryBytes}-byte memory budget.`);
   return manifest as DataDeltaManifest;
 }
 
@@ -148,7 +155,7 @@ export function createDataDelta(
   const targetManifest = bundleIdentity(targetBytes, "target");
   if (baseBytes.byteLength > MAX_DELTA_OUTPUT_BYTES || targetBytes.byteLength > MAX_DELTA_OUTPUT_BYTES)
     return undefined;
-  if (baseBytes.byteLength + targetBytes.byteLength > MAX_DELTA_MEMORY_BYTES) return undefined;
+  if (baseBytes.byteLength + targetBytes.byteLength > LARGE_DELTA_MEMORY_BYTES) return undefined;
 
   if (options.signature.name.length === 0) throw new DataDeltaError("The target signature name is required.");
 
@@ -240,13 +247,13 @@ export function createDataDelta(
     },
     operations,
   };
-  validateDataDeltaManifest(delta.manifest, baseBytes.byteLength);
+  validateDataDeltaManifest(delta.manifest, baseBytes.byteLength, LARGE_DELTA_MEMORY_BYTES);
   const deltaText = serializeDataDelta(delta);
   if (gzipSync(deltaText, { level: 9 }).length >= gzipSync(targetBytes, { level: 9 }).length) return undefined;
   return delta;
 }
 
-export function parseDataDelta(bytes: Uint8Array | string): DataDelta {
+export function parseDataDelta(bytes: Uint8Array | string, memoryBytes = MAX_DELTA_MEMORY_BYTES): DataDelta {
   const input = Buffer.from(bytes);
   if (input.byteLength > MAXIMUM_DELTA_BYTES)
     throw new DataDeltaError(`The delta file is larger than the ${MAXIMUM_DELTA_BYTES}-byte limit.`);
@@ -261,7 +268,7 @@ export function parseDataDelta(bytes: Uint8Array | string): DataDelta {
   const row = parsed as { manifest?: unknown; operations?: unknown };
   if (!row.manifest || !Array.isArray(row.operations))
     throw new DataDeltaError("The delta file must have a manifest and operations.");
-  const manifest = validateDataDeltaManifest(row.manifest, 0);
+  const manifest = validateDataDeltaManifest(row.manifest, 0, memoryBytes);
   return { manifest, operations: row.operations as DataDeltaOperation[] };
 }
 
@@ -295,15 +302,16 @@ export function checkDeltaTargetSignature(delta: DataDelta, signatureBytes: Uint
 }
 
 /** Validates all ranges and budgets first, then reconstructs and verifies the exact target bytes. */
-export function reconstructDataDelta(delta: DataDelta, baseBytes: Uint8Array): Uint8Array {
-  const manifest = validateDataDeltaManifest(delta.manifest, baseBytes.byteLength);
+export function reconstructDataDelta(
+  delta: DataDelta,
+  baseBytes: Uint8Array,
+  memoryBytes = MAX_DELTA_MEMORY_BYTES,
+): Uint8Array {
+  const manifest = validateDataDeltaManifest(delta.manifest, baseBytes.byteLength, memoryBytes);
   if (!deltaBaseMatches(delta, baseBytes))
     throw new DataDeltaError("The supplied base bundle does not match the delta base identity.");
   if (delta.operations.length !== manifest.operationCount)
     throw new DataDeltaError("The delta operation count does not match its manifest.");
-  if (Math.max(baseBytes.byteLength, manifest.base.bytes) + manifest.target.bytes > MAX_DELTA_MEMORY_BYTES)
-    throw new DataDeltaError(`The delta exceeds the ${MAX_DELTA_MEMORY_BYTES}-byte memory budget.`);
-
   let offset = 0;
   let copies = 0;
   let inserts = 0;

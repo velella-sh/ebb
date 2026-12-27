@@ -5,6 +5,8 @@ import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { measureIncrementalUpdates } from "../tools/release/measure-incremental-updates.js";
+import { assertDownloadable } from "../tools/release/build-data-bundle.js";
+import { main as buildDataDelta } from "../tools/release/build-data-delta.js";
 
 import {
   buildDataBundle,
@@ -26,6 +28,7 @@ import {
   parseDataDelta,
   reconstructDataDelta,
   serializeDataDelta,
+  latestDataRelease,
   update,
   validateDataDeltaManifest,
 } from "../src/data-update.js";
@@ -648,4 +651,44 @@ test("ELF-INCR-02: delivery measurements cover sparse, dense, unchanged and the 
   assert.equal(uneconomicCounterexample.deltaOmitted, true);
   assert.equal(uneconomicCounterexample.transferredBytes, uneconomicCounterexample.fullCompressedBytes);
   assert.equal(uneconomicCounterexample.savedBytes, 0);
+});
+
+test("a delta over the 0.3.x memory budget is published under a name those readers ignore", async () => {
+  const dir = join(workspace, "large-delta");
+  const padded = (bytes: Uint8Array) =>
+    retarget(bytes, {
+      ...(JSON.parse(Buffer.from(bytes).toString("utf8")) as DataBundle).manifest,
+      mutate: (files) => {
+        files["registry/github-actions-shas.json"]!.padding = "x".repeat(17 * 1024 * 1024 - baseBytes.byteLength);
+      },
+    });
+  const large = padded(targetBytes);
+  const basePath = await writeFixture(dir, "base.json", padded(baseBytes));
+  const targetPath = await writeFixture(dir, "target.json", large);
+  const signaturePath = await writeFixture(dir, targetSigName, targetSignature);
+  const out = join(dir, `ebb-data-${targetVersion}.delta.json`);
+  await buildDataDelta(["--base", basePath, "--target", targetPath, "--signature", signaturePath, "--out", out]);
+
+  await assert.rejects(readFile(out), /ENOENT/u);
+  const largePath = out.replace(".delta.json", ".delta-large.json");
+  await assert.rejects(async () => parseDataDelta(await readFile(largePath)), /memory budget/u);
+  const result = await update({
+    cacheDirectory: await mkdtemp(join(workspace, "large-delta-cache-")),
+    ebbVersion: VERSION,
+    offline: true,
+    delta: largePath,
+    base: basePath,
+    signature: signaturePath,
+    verifySignature,
+  });
+  assert.equal(result.status, "updated");
+
+  const listing = releaseListing({ version: targetVersion });
+  listing[0]!.assets.push(releaseAsset(`ebb-data-${targetVersion}.delta-large.json`));
+  assert.match(latestDataRelease(listing)!.deltaUrl!, /\.delta-large\.json$/u);
+});
+
+test("a bundle that released readers cannot download is not published", () => {
+  assert.doesNotThrow(() => assertDownloadable(20 * 1024 * 1024));
+  assert.throws(() => assertDownloadable(20 * 1024 * 1024 + 1), /released readers/u);
 });

@@ -16,7 +16,12 @@ import {
   sha256Hex,
   type DataBundle,
 } from "../../src/data-bundle.js";
-import { createDataDelta, reconstructDataDelta, serializeDataDelta } from "../../src/data-update/delta.js";
+import {
+  createDataDelta,
+  LARGE_DELTA_MEMORY_BYTES,
+  reconstructDataDelta,
+  serializeDataDelta,
+} from "../../src/data-update/delta.js";
 
 function option(argv: string[], name: string): string | undefined {
   const index = argv.indexOf(name);
@@ -86,7 +91,7 @@ function measure(
   let rebuilt: Uint8Array = new Uint8Array();
   const started = performance.now();
   const runs = 5;
-  for (let index = 0; index < runs; index++) rebuilt = reconstructDataDelta(delta, baseBytes);
+  for (let index = 0; index < runs; index++) rebuilt = reconstructDataDelta(delta, baseBytes, LARGE_DELTA_MEMORY_BYTES);
   const rebuildTimeMs = Number(((performance.now() - started) / runs).toFixed(3));
   if (sha256Hex(rebuilt) !== sha256Hex(targetBytes)) throw new Error(`${label}: reconstruction mismatch`);
   return {
