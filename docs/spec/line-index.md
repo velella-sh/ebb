@@ -41,15 +41,16 @@ The directory and each block are one zlib stream (RFC 1950, `deflate` data with 
 A block is an object whose keys are versionless package URLs in canonical form, in ascending byte order across the whole file. Keys are ASCII. A value is an array: the page name, then one entry per release line.
 
 ```json
-{ "pkg:npm/%40demo/a": ["", ["3", 2, 18262, "3.1.0"], ["4", 0, 20800, "4.0.1"]] }
+{ "pkg:npm/%40demo/a": ["", [2, 18262, "3.1.0"], [0, 2538, "4.0.1"]] }
 ```
 
-| Element | Meaning                                                                                  |
-| ------- | ---------------------------------------------------------------------------------------- |
-| 0       | The release line.                                                                        |
-| 1       | The state: `0` active, `1` quiet, `2` superseded.                                        |
-| 2       | The line date, in days since 1970-01-01.                                                 |
-| 3       | The newest release of the line.                                                          |
+| Element | Meaning                                                                                            |
+| ------- | -------------------------------------------------------------------------------------------------- |
+| 0       | The state: `0` active, `1` quiet, `2` superseded.                                                  |
+| 1       | The line date in days since the line date of the entry before it, or since 1970-01-01 in the first. |
+| 2       | The newest release of the line.                                                                    |
+
+The release line of an entry is that of its version: match `^v?([0-9]+)(\.([0-9]+))?`, then take the first number, or `0.` and the second number (`0` when there is none) when the first is `0`. A version that does not match, or a date before 1970-01-01 or after 9999-12-31, makes the file invalid.
 
 The page URL is the template with `{name}` and then `{version}` replaced. The name is the page name, or, when it is empty, the package URL after `pkg:<type>/` with its percent-encoding decoded.
 
@@ -79,6 +80,10 @@ Check every length against the limits before inflating, and stop inflating when 
 ## Versioning
 
 A new minor version only adds object members, or elements after the ones listed, and a reader ignores what it does not know. Any other change raises the major version.
+
+## Size and lookup time
+
+On the crawl of 99,674 packages and 732,176 release lines observed on 2026-12-27, the file is 3.5 MB (35 bytes per package). Adding the dependencies of every line would make it 14.5 MB. A lookup takes about 0.2 ms in Node.js, Chromium, Go and Python on an Apple silicon laptop, and opening the file under 3 ms. The [measurements](https://github.com/velella-sh/ebb/blob/main/metrics/line-index/benchmark.json) record the inputs and versions; `npm run bench:line-index` repeats them.
 
 ## Integrity
 

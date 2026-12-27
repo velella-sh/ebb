@@ -1,5 +1,5 @@
 import { EbbError } from "./errors.js";
-import type { LineState, ReleaseLineState } from "./line-states.js";
+import { type LineState, releaseLineOf, type ReleaseLineState } from "./line-states.js";
 
 /** The line states of many packages, read from one file. Format: docs/spec/line-index.md. */
 export interface LineIndex {
@@ -108,18 +108,22 @@ export async function openLineIndex(bytes: Uint8Array): Promise<LineIndex> {
       } catch {
         reject("key encoding");
       }
+      let day = 0;
       return entries.map((entry) => {
         if (!Array.isArray(entry)) reject("line entry");
-        const [line, code, day, version] = entry as unknown[];
+        const [code, delta, version] = entry as unknown[];
         const state = STATES[code as number];
-        if (typeof line !== "string" || typeof code !== "number" || !state || typeof version !== "string")
+        if (typeof code !== "number" || !state || !Number.isInteger(delta) || typeof version !== "string")
           reject("line entry");
-        if (!Number.isInteger(day) || (day as number) < 0 || (day as number) > 2_932_896) reject("line date");
+        const line = releaseLineOf(version);
+        if (line === undefined) reject("release version");
+        day += delta as number;
+        if (day < 0 || day > 2_932_896) reject("line date");
         return {
           purl,
           line,
           state,
-          date: new Date((day as number) * 86_400_000).toISOString().slice(0, 10),
+          date: new Date(day * 86_400_000).toISOString().slice(0, 10),
           url: source.url.split("{name}").join(name).split("{version}").join(version),
           observed: source.observed,
         };

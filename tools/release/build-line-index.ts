@@ -4,7 +4,7 @@ import { createReadStream } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { createInterface } from "node:readline";
 import { createGunzip, deflateSync } from "node:zlib";
-import type { ReleaseLineState } from "../../src/line-states.js";
+import { releaseLineOf, type ReleaseLineState } from "../../src/line-states.js";
 import { isMain } from "../process/exec.js";
 
 /** `dependencies` is only used to measure what an index carrying them would weigh. */
@@ -76,14 +76,18 @@ export function buildLineIndex(rows: Iterable<IndexRow>, blockBytes = BLOCK_BYTE
     const template = templates[purl.slice(4, purl.indexOf("/"))]!;
     const derived = decodeURIComponent(purl.slice(purl.indexOf("/") + 1));
     let name = "";
+    let previous = 0;
     const entries = lines.map((row) => {
       const [page, version] = pageParts(row.url, template);
       // One page name per package: the highest line decides.
       name = page === derived ? "" : page;
       const state = states.indexOf(row.state);
       if (state < 0) throw new Error(`Unknown state ${row.state}`);
+      if (releaseLineOf(version) !== row.line) throw new Error(`${row.purl} ${version} is not in line ${row.line}`);
       const day = Date.parse(`${row.date}T00:00:00Z`) / 86_400_000;
-      return [row.line, state, day, version, ...(row.dependencies === undefined ? [] : [row.dependencies])];
+      const delta = day - previous;
+      previous = day;
+      return [state, delta, version, ...(row.dependencies === undefined ? [] : [row.dependencies])];
     });
     const record = `${JSON.stringify(purl)}:${JSON.stringify([name, ...entries])}`;
     if (size + record.length > blockBytes) flush();
