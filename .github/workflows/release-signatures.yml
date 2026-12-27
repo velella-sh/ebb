@@ -40,7 +40,7 @@ jobs:
           if [ -n "$RELEASE_TAG" ]; then
             tags="$RELEASE_TAG"
           else
-            tags=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --limit 5 --json tagName --jq '.[].tagName')
+            tags=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --limit 5 --json tagName --jq '.[].tagName | select(. != "data-latest")')
           fi
           test -n "$tags"
           failure=0

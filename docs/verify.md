@@ -37,6 +37,43 @@ Success requires `Verified OK` for both files. Replace the version when checking
 
 After verifying both signatures, compare the bundle's SHA-256 to the signed log's `bundleSha256` for that version. Consumers can use Ebb's [offline verification and chained release log](https://velella.sh/ebb/verify/#trust-model-and-verification) with a package version that supports the bundle's format.
 
+## Download the newest signed data
+
+The newest data release is also published at one fixed address. It changes with each data release, so use a [dated release](https://github.com/velella-sh/ebb/releases) when you need the same bytes again.
+
+| File      | Address                                                                                                |
+| :-------- | :----------------------------------------------------------------------------------------------------- |
+| Bundle    | `https://github.com/velella-sh/ebb/releases/download/data-latest/ebb-data-latest.json`               |
+| Signature | `https://github.com/velella-sh/ebb/releases/download/data-latest/ebb-data-latest.json.sigstore.json` |
+| SHA-256   | `https://github.com/velella-sh/ebb/releases/download/data-latest/ebb-data-latest.json.sha256`        |
+
+The signed [release log](#release-log) is next to them as `release-log.jsonl` and `release-log.jsonl.sigstore.json`. In an empty directory, with Cosign and Ebb installed:
+
+<!-- example: network downloads the published data release and needs Cosign -->
+```bash
+set -euo pipefail
+base=https://github.com/velella-sh/ebb/releases/download/data-latest
+for file in ebb-data-latest.json ebb-data-latest.json.sigstore.json ebb-data-latest.json.sha256 \
+  release-log.jsonl release-log.jsonl.sigstore.json; do
+  curl --fail --location --silent --show-error --remote-name "$base/$file"
+done
+sha256sum --check ebb-data-latest.json.sha256
+
+issuer=https://token.actions.githubusercontent.com
+identity='^https://github\.com/velella-sh/ebb/\.github/workflows/data-release\.yml@refs/(?:tags/data-v\d{4}\.\d{2}\.\d{2}(?:\.\d+)?|heads/main)$'
+for artifact in ebb-data-latest.json release-log.jsonl; do
+  cosign verify-blob --bundle "${artifact}.sigstore.json" \
+    --certificate-oidc-issuer "$issuer" \
+    --certificate-identity-regexp "$identity" "$artifact"
+done
+
+ebb update --from ebb-data-latest.json
+```
+
+The files are replaced one at a time. If a check fails during a publication, download them all again.
+
+A valid signature does not show that a file is the newest one: an older signed bundle also verifies. `ebb update --from` refuses a bundle older than the data already in its cache, and checks that the release log next to the bundle continues the history it has seen. A first install has nothing to compare with. If you do not use Ebb, store the last `manifest.sequence` you accepted and reject a lower one. Do not pass `--allow-downgrade` in automation.
+
 ## Verify provenance and rebuild an attested data bundle
 
 For data releases that include `release-provenance.sigstore.json`, use the published tag to resolve the exact source commit. Run these commands in Bash with the GitHub CLI, Git, Node.js 24 and npm installed. Replace `VERSION` with the published data version, including its revision suffix if present.
