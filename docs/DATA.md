@@ -29,6 +29,7 @@ Building the bundle is deterministic: the same registry files and build paramete
 
 A data release also carries `ebb-lines-<version>.idx`, the [release line states](spec/line-states.md) of the crawled packages in the [line index format](spec/line-index.md), with its Sigstore bundle. It is built from the newest [registry crawl](registry-crawl.md) on `main`, so its observation days can be older than the release. A release made before any crawl of `main` succeeded has none. The newest one is also at `data-latest` as `ebb-lines-latest.idx`. Verify it with `cosign verify-blob`, then read it:
 
+<!-- example: illustrative reads an index downloaded from a data release -->
 ```js
 import { readFile } from "node:fs/promises";
 import { openLineIndex } from "@velella/ebb";
