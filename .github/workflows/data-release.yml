@@ -5,7 +5,10 @@ name: Data release
 #
 # Push a tag named data-vYYYY.MM.DD (or data-vYYYY.MM.DD.N for a second bundle on the same day) to release.
 # Manual runs on main build and sign a dry-run artifact by default. Set dry_run to false to publish.
+# The daily schedule publishes main when its data changed, so the delta starts from the previous day.
 on:
+  schedule:
+    - cron: "41 22 * * *"
   push:
     tags: ["data-v*"]
   workflow_dispatch:
@@ -32,6 +35,7 @@ concurrency:
 
 jobs:
   release:
+    if: github.event_name != 'schedule' || github.repository == 'velella-sh/ebb'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -163,7 +167,7 @@ jobs:
           else
             : > previous-log.jsonl
           fi
-          if [ -n "${CYCLE_SOURCE_RUN:-}" ] && [ -n "$PREVIOUS_TAG" ]; then
+          if { [ -n "${CYCLE_SOURCE_RUN:-}" ] || [ "$GITHUB_EVENT_NAME" = schedule ]; } && [ -n "$PREVIOUS_TAG" ]; then
             # Pages reads the reviewed index from the release's source tree, outside the data bundle.
             git fetch --no-tags --depth=1 origin "refs/tags/${PREVIOUS_TAG}"
             PREVIOUS_DECLARATION_ENTRY=$(git ls-tree FETCH_HEAD -- registry/declared.json)
@@ -176,6 +180,8 @@ jobs:
           else
             STATUS=$(node dist/tools/release/data-release-needed.js previous-log.jsonl)
           fi
+          # A tag push or a manual release builds even when the data is unchanged.
+          if [ -z "${CYCLE_SOURCE_RUN:-}" ] && [ "$GITHUB_EVENT_NAME" != schedule ]; then STATUS=changed; fi
           echo "needed=${STATUS}" >> "$GITHUB_OUTPUT"
           if [ "${STATUS}" = "unchanged" ]; then
             echo "Data is unchanged since last release."
@@ -211,7 +217,7 @@ jobs:
 
       - name: Work out the version
         id: version
-        if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
+        if: steps.check_needed.outputs.needed == 'changed'
         env:
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
@@ -228,7 +234,8 @@ jobs:
             case "${TAG}" in
               data-v????.??.??.*) REVISION="${TAG##*.}" ;;
             esac
-          elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "${DRY_RUN:-}" = "false" ]; then
+          elif [ "$GITHUB_EVENT_NAME" = "schedule" ] ||
+            { [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "${DRY_RUN:-}" = "false" ]; }; then
             PUBLISH=true
             NEXT_REVISION=$(node dist/tools/release/data-release-log.js next-revision previous-log.jsonl "$DAY")
             if [ "$NEXT_REVISION" -eq 0 ]; then
@@ -250,7 +257,7 @@ jobs:
 
       - name: Build the bundle twice and require identical bytes
         id: bundle
-        if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
+        if: steps.check_needed.outputs.needed == 'changed'
         env:
           CREATED_AT: ${{ steps.version.outputs.created_at }}
           REVISION: ${{ steps.version.outputs.revision }}
@@ -277,7 +284,7 @@ jobs:
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
 
       - name: Build per-ecosystem bundles and compress with gzip
-        if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
+        if: steps.check_needed.outputs.needed == 'changed'
         env:
           CREATED_AT: ${{ steps.version.outputs.created_at }}
           REVISION: ${{ steps.version.outputs.revision }}
@@ -296,12 +303,12 @@ jobs:
           done
 
       - name: Sign the bundle (keyless)
-        if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
+        if: steps.check_needed.outputs.needed == 'changed'
         run: |
           cosign sign-blob --yes --bundle "${BUNDLE}.sigstore.json" "${BUNDLE}"
 
       - name: Verify what was just signed
-        if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
+        if: steps.check_needed.outputs.needed == 'changed'
         run: |
           cosign verify-blob \
             --bundle "${BUNDLE}.sigstore.json" \
@@ -310,7 +317,7 @@ jobs:
             "$BUNDLE"
 
       - name: Build an offline delta from the previous signed bundle
-        if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
+        if: steps.check_needed.outputs.needed == 'changed'
         env:
           GH_TOKEN: ${{ github.token }}
           PREVIOUS_TAG: ${{ steps.check_needed.outputs.previous_tag }}
@@ -327,7 +334,7 @@ jobs:
           fi
 
       - name: Extend the release log
-        if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
+        if: steps.check_needed.outputs.needed == 'changed'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -339,7 +346,7 @@ jobs:
           node dist/tools/release/data-release-log.js check out/release-log.jsonl --previous previous-log.jsonl
 
       - name: Sign the release log (keyless, recorded in the public transparency log)
-        if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
+        if: steps.check_needed.outputs.needed == 'changed'
         run: |
           cosign sign-blob --yes --bundle out/release-log.jsonl.sigstore.json out/release-log.jsonl
           cosign verify-blob \
@@ -350,7 +357,7 @@ jobs:
 
       - name: Generate release notes and diff asset
         id: notes
-        if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
+        if: steps.check_needed.outputs.needed == 'changed'
         env:
           GH_TOKEN: ${{ github.token }}
           PREVIOUS_TAG: ${{ steps.check_needed.outputs.previous_tag }}
@@ -376,7 +383,7 @@ jobs:
             tee -a out/release-notes.md >> out/release-summary.md
 
       - name: Generate data changelog and Atom feed
-        if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
+        if: steps.check_needed.outputs.needed == 'changed'
         env:
           CREATED_AT: ${{ steps.version.outputs.created_at }}
           PREVIOUS_BUNDLE: ${{ steps.notes.outputs.previous_bundle }}
@@ -390,7 +397,7 @@ jobs:
             --out-feed out/data-changelog.atom
 
       - name: Build and replay the research snapshot
-        if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
+        if: steps.check_needed.outputs.needed == 'changed'
         run: |
           node dist/tools/release/dataset-export.js snapshot \
             --bundle "${BUNDLE}" --predictions registry/tables/predictions.json --out out
@@ -402,7 +409,7 @@ jobs:
           cp LICENSE-DATA out/LICENSE-DATA
 
       - name: Build and sign the line index from the newest registry crawl
-        if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
+        if: steps.check_needed.outputs.needed == 'changed'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -431,7 +438,7 @@ jobs:
             "$INDEX"
 
       - name: Checksums
-        if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
+        if: steps.check_needed.outputs.needed == 'changed'
         run: |
           export LC_ALL=C
           (cd out && sha256sum -- \
@@ -461,7 +468,7 @@ jobs:
           export-envelope: "true"
 
       - name: Keep the files as an artifact
-        if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
+        if: steps.check_needed.outputs.needed == 'changed'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: data-bundle-${{ env.VERSION }}
@@ -580,7 +587,8 @@ jobs:
           fi
 
       - name: Open pull request for package patch release
-        if: steps.publish.outputs.published == 'true'
+        # A package patch stays on the weekly cycle; a daily one would open a new pull request every day.
+        if: steps.publish.outputs.published == 'true' && github.event_name != 'schedule'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -633,7 +641,7 @@ jobs:
           if-no-files-found: error
 
       - name: Manage failure issue on scheduled runs
-        if: always() && inputs.source_run != ''
+        if: always() && (inputs.source_run != '' || github.event_name == 'schedule')
         env:
           GH_TOKEN: ${{ github.token }}
           JOB_STATUS: ${{ job.status }}

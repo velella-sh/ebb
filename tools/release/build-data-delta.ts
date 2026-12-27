@@ -4,7 +4,13 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { basename, dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { createDataDelta, MAX_DELTA_MEMORY_BYTES, serializeDataDelta } from "../../src/data-update/delta.js";
+import {
+  createDataDelta,
+  LARGE_DELTA_MEMORY_BYTES,
+  MAX_DELTA_MEMORY_BYTES,
+  MAX_DELTA_OUTPUT_BYTES,
+  serializeDataDelta,
+} from "../../src/data-update/delta.js";
 import { sha256Hex } from "../../src/data-bundle.js";
 
 function option(argv: string[], name: string): string | undefined {
@@ -26,8 +32,12 @@ export async function main(argv: string[]): Promise<void> {
     signature: { name: basename(signaturePath), bytes: signatureBytes },
   });
   if (!delta) {
+    // The reader limits stop daily deltas for good once bundles outgrow them, so say that louder than one big change.
+    const bytes = baseBytes.byteLength + targetBytes.byteLength;
     process.stderr.write(
-      `delta omitted: compressed delta is not smaller than the full bundle for ${basename(targetPath)}\n`,
+      bytes > LARGE_DELTA_MEMORY_BYTES || targetBytes.byteLength > MAX_DELTA_OUTPUT_BYTES
+        ? `::warning::delta omitted: ${basename(targetPath)} and its base (${bytes} bytes) exceed the reader limits\n`
+        : `delta omitted: compressed delta is not smaller than the full bundle for ${basename(targetPath)}\n`,
     );
     return;
   }

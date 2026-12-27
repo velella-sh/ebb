@@ -17,6 +17,8 @@ For new official data releases, the sequence is the one-based position in the si
 
 Releases may also publish `ebb-data-<version>.delta.json`, a bounded copy/insert recipe from the previous signed bundle for offline reconstruction. The full bundle remains the fallback and the only input old readers need. When the base and target together exceed 32 MiB, the asset is named `ebb-data-<version>.delta-large.json`: readers up to 0.3.2 ignore it and download the full bundle. A release stops if the full bundle exceeds 20 MiB. See [incremental data updates](https://velella.sh/ebb/spec/incremental-data-updates/) and the [offline delta workflow](offline.md#2b-apply-an-offline-delta).
 
+A data release is published daily when the data changed, so the delta starts from the previous release. A reader that is further behind downloads the full bundle.
+
 Each release page shows a one-page summary of what changed (`release-summary.md`). The full list is attached as `release-notes.md` and `data-diff.json`.
 
 Building the bundle is deterministic: the same registry files and build parameters yield identical bytes.

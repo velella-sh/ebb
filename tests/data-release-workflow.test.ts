@@ -57,7 +57,7 @@ test("it releases on data tags and weekly schedule, and a manual run is a dry ru
   assert.equal(workflow.on.workflow_dispatch?.inputs?.dry_run?.type, "boolean");
   // data-release-4: weekly schedule
   assert.equal(workflow.on.workflow_dispatch?.inputs?.source_run?.type, "string");
-  assert.equal(workflow.on.schedule, undefined);
+  assert.deepEqual(workflow.on.schedule, [{ cron: "41 22 * * *" }]);
   assert.ok(schedule.on.schedule?.some(({ cron }) => cron === "17 5 * * 1"));
   const dispatch = schedule.jobs["data-release"]!;
   assert.deepEqual(dispatch.permissions, { actions: "write" });
@@ -87,7 +87,7 @@ test("it releases on data tags and weekly schedule, and a manual run is a dry ru
     assert.equal(schedule.jobs[name].needs, order[index - 1]);
   }
   const version = job.steps.find(({ id }) => id === "version");
-  assert.equal(version?.if, "steps.check_needed.outputs.needed == 'changed' || !inputs.source_run");
+  assert.equal(version?.if, "steps.check_needed.outputs.needed == 'changed'");
   assert.equal(version?.env?.DRY_RUN, "${{ inputs.dry_run }}");
 });
 
@@ -602,6 +602,36 @@ test("the release needs the signed log of the latest stable data release", {
       await assert.rejects(readFile(join(cwd, "previous-log.jsonl"), "utf8"), { code: "ENOENT" });
     }
   }
+});
+
+test("the daily schedule publishes changed data and skips unchanged data", {
+  skip: process.platform === "win32",
+}, async (t) => {
+  const cwd = await stepDirectory(t);
+  const check = job.steps.find(({ id }) => id === "check_needed")!;
+  for (const [event, sourceRun, needed] of [
+    ["schedule", "", "unchanged"],
+    ["workflow_dispatch", "45211235089", "unchanged"],
+    ["workflow_dispatch", "", "changed"],
+    ["push", "", "changed"],
+  ] as const) {
+    await writeFile(join(cwd, "output.txt"), "");
+    const result = runStep(cwd, `gh() { :; }\nnode() { echo unchanged; }\n${check.run}`, {
+      GITHUB_EVENT_NAME: event,
+      CYCLE_SOURCE_RUN: sourceRun,
+      GITHUB_REF_NAME: "main",
+    });
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(await readFile(join(cwd, "output.txt"), "utf8"), new RegExp(`^needed=${needed}$`, "mu"), event);
+  }
+  await writeFile(join(cwd, "previous-log.jsonl"), appendReleaseLog("", logEntry("2026.11.11")));
+  await writeFile(join(cwd, "output.txt"), "");
+  const result = runStep(cwd, `git() { printf '%s\\n' '2026-11-21T07:03:01Z'; }\n${versionStep}`, {
+    GITHUB_EVENT_NAME: "schedule",
+    GITHUB_REF_TYPE: "branch",
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(await readFile(join(cwd, "output.txt"), "utf8"), /tag=data-v2026\.11\.21\npublish=true\n/u);
 });
 
 test("run 45668959310's first release that day produces valid GitHub outputs", {

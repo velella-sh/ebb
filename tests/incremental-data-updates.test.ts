@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
 import { Ajv2020 } from "ajv/dist/2020.js";
-import { measureIncrementalUpdates } from "../tools/release/measure-incremental-updates.js";
+import { measureIncrementalUpdates, measurePublishedPair } from "../tools/release/measure-incremental-updates.js";
 import { assertDownloadable } from "../tools/release/build-data-bundle.js";
 import { main as buildDataDelta } from "../tools/release/build-data-delta.js";
 
@@ -633,6 +633,17 @@ test("ELF-INCR-01 to ELF-INCR-04: standalone vectors validate positive, negative
       assert.match(error.message.toLowerCase(), new RegExp(vector.expected.reason!.toLowerCase(), "u"), vector.id);
     }
   }
+});
+
+test("a published pair is measured from its files", async () => {
+  const dir = join(workspace, "measure-pair");
+  const base = await writeFixture(dir, `ebb-data-${baseVersion}.json`, baseBytes);
+  const target = await writeFixture(dir, `ebb-data-${targetVersion}.json`, targetBytes);
+  await writeFixture(dir, targetSigName, targetSignature);
+  const row = await measurePublishedPair(base, target);
+  assert.equal(row.scenario, `ebb-data-${baseVersion}.json -> ebb-data-${targetVersion}.json`);
+  assert.equal(row.inputBytes, targetBytes.byteLength);
+  assert.equal(row.deltaOmitted, false);
 });
 
 test("ELF-INCR-02: delivery measurements cover sparse, dense, unchanged and the uneconomic counterexample", async () => {
