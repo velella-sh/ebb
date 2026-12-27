@@ -137,7 +137,11 @@ const githubActionsImporter = {
         continue;
       }
       const firstSupported = majors[first]!;
-      const olderRetired = majors.slice(0, first).filter((entry) => retired(entry.using));
+      // Docker and composite majors run no Node.js runtime of their own, so the range starts after the last one.
+      // shortcut: one band only; a Node.js major older than such a major goes unreported.
+      const older = majors.slice(0, first);
+      const start = older.map((entry) => entry.using === "docker" || entry.using === "composite").lastIndexOf(true) + 1;
+      const olderRetired = older.slice(start).filter((entry) => retired(entry.using));
       if (first === 0 || olderRetired.length === 0) {
         upToDate.push(action);
         continue;
@@ -150,7 +154,7 @@ const githubActionsImporter = {
         id: `github-actions.${repo.toLowerCase()}.${newest.using}`,
         ecosystem: "github-actions",
         purl: `pkg:github/${action.toLowerCase()}`,
-        vers: `vers:semver/<${firstSupported.major}.0.0`,
+        vers: `vers:semver/${start > 0 ? `>=${olderRetired[0]!.major}.0.0|` : ""}<${firstSupported.major}.0.0`,
         event: "end-of-support",
         title: `Unsupported ${action} runtime`,
         summary: `This release predates the action's Node.js ${nodeVersion(firstSupported.using)} runtime. GitHub no longer provides Node.js ${nodeVersion(newest.using)} on Actions runners.`,

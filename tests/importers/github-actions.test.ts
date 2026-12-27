@@ -204,6 +204,15 @@ test("handles actions that are not plain JavaScript actions or have nothing to r
   );
 });
 
+test("starts the range after Docker and composite majors, which run no Node.js of their own", async () => {
+  const table = Object.fromEntries(
+    ACTION_CANDIDATES.map((name) => [name, { 2: "docker", 3: "composite", 4: "node16", 5: "node20", 6: "node24" }]),
+  );
+  const result = await runImporter(githubActionsRuntimeImporter, actions(table));
+  const rule = result.rules.find((candidate) => candidate.id === "github-actions.checkout.node20")!;
+  assert.equal(rule.vers, "vers:semver/>=4.0.0|<6.0.0");
+});
+
 test("reads action.yaml when an action has no action.yml, and tolerates a missing first major", async () => {
   const table = Object.fromEntries(
     ACTION_CANDIDATES.map((name) => [
