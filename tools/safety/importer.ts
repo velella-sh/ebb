@@ -69,6 +69,12 @@ export function planImporter(
   source?: string,
 ) {
   const diff = drafts ? diffDrafts(drafts, registry, acknowledged) : undefined;
+  // The registry keeps these statements on purpose: they take no budget and are not failed drafts.
+  const retained = new Set(drafts?.rules.filter((rule) => retainedRule(rule, registry.rules)).map(({ id }) => id));
+  if (diff) {
+    diff.added = diff.added.filter(({ id }) => !retained.has(id));
+    diff.changed = diff.changed.filter(({ id }) => !retained.has(id));
+  }
   const limit = (selected: NonNullable<typeof diff>) =>
     budget(selected, registry.rules.length, state.resumeAfterFailures);
   let limited = diff ? limit(diff) : undefined;
@@ -130,7 +136,6 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
     const registry = validateRegistryV2(JSON.parse(original));
     const drafts = alignAdoptedDrafts(observedDrafts, registry.rules, await readOwnership());
     const vendor = vendorFeeds.has(importer);
-    if (vendor) drafts.rules = drafts.rules.filter((rule) => !retainedRule(rule, registry.rules));
     const source = await readFile(join(dir, "source-hash"), "utf8").then(
       (value) => value.trim(),
       (error: NodeJS.ErrnoException) => {
@@ -138,8 +143,11 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
         return undefined;
       },
     );
+    const npm =
+      importer === "npm-deprecated" || importer === "npm-deprecated-versions" || importer === "npm-version-depth";
+    // New drafts have no checked-in evidence, so without the recorded responses every one fails its gates.
     const expanded =
-      (vendor || ["dotnet-2", "go-2", "php-2", "rust-2", "pypi-yanked"].includes(importer)) &&
+      !npm &&
       (await access(join(dir, "registry-evidence.json")).then(
         () => true,
         (error: NodeJS.ErrnoException) => {
@@ -166,8 +174,6 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
     const counts = plan.limited?.carried ?? {};
     details = `Carried ${JSON.stringify(counts)}; ${plan.reasons.join(", ") || "no spike"}`;
     const batch = plan.limited?.batch;
-    const npm =
-      importer === "npm-deprecated" || importer === "npm-deprecated-versions" || importer === "npm-version-depth";
     const reportDispositions =
       npm ||
       expanded ||

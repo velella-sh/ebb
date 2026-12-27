@@ -391,11 +391,75 @@ async function verifyOs(rule: Rule, read: Read): Promise<Answer> {
   return inspectWindows(rule, await read(url), await read(health));
 }
 
+/** An image tag rule states its Java vendor's date for the tags the official image publishes. */
+async function verifyImage(rule: Rule, read: Read): Promise<Answer> {
+  const name = rule.purl.match(/^pkg:docker\/library\/(amazoncorretto|azul-zulu|eclipse-temurin)$/)?.[1];
+  const tags = rule.vers.replace(/^vers:semver\//, "").split("|");
+  const major = Number(tags[0]!.match(/^\d+/)?.[0]);
+  const manifest = rule.sources.find((s) => s.url.endsWith("/library/" + name))?.url;
+  if (!name || !major || !manifest || !tags.every((tag) => tag.split("-")[0] === String(major))) return;
+  const published = new Set(
+    [...(await read(manifest)).matchAll(/^(?:Shared)?Tags: (.+)$/gm)].flatMap((m) => m[1]!.split(", ")),
+  );
+  if (!tags.every((tag) => published.has(tag))) return;
+  const vendor = { ...rule, purl: "pkg:generic/" + name, vers: `vers:semver/>=${major}|<${major + 1}` };
+  const body = await read(rule.sources[0]!.url);
+  return name === "amazoncorretto" ? inspectCorretto(vendor, body) : inspectTable(vendor, body);
+}
+
+export function inspectAzureDatabase(rule: Rule, body: string): Answer {
+  const engine = rule.purl.match(/^pkg:generic\/azure-database-(mysql|postgresql)$/)?.[1];
+  const wanted = line(rule);
+  if (!engine || !wanted || !rule.deadline || !lifecycle.test(rule.event)) return;
+  const label = engine === "mysql" ? /^MySQL (\d+\.\d+)$/ : /^PostgreSQL (\d+)$/;
+  const row = (release: string) => (cells: string[]) => cells[0]?.match(label)?.[1] === release;
+  const extended = rule.event === "end-of-extended-support";
+  const heading = extended ? /Extended Support End Date/ : /Standard Support End Date/;
+  const end = column(body, heading, row(wanted))?.replaceAll("-", " ");
+  const date = end && day(end);
+  if (!date) return;
+  if (date !== rule.deadline) return "disagree";
+  if (!rule.replacement) return "agree";
+  const next = rule.replacement.match(/flexible server (\d+(?:\.\d+)?)\.$/)?.[1];
+  return next && Number(next) > Number(wanted) && column(body, heading, row(next)) ? "agree" : undefined;
+}
+
+export function inspectFunctionRuntime(rule: Rule, body: string): Answer {
+  const date = inspectFunctions(rule, body);
+  if (date !== "agree" || !rule.replacement) return date;
+  const family = (id: string) => id.replace(/\d+$/, "");
+  const own = family(rule.purl.split("/").at(-1)!);
+  const later = rule.replacement.split(" or ").every((id) => {
+    const end = column(body, /^Decommission/, (cells) => cells[2] === id);
+    const last = end && only(end);
+    return family(id) === own && !!last && last > rule.deadline!;
+  });
+  return later ? "agree" : undefined;
+}
+
+/** Sources whose successor claim is readable from the same table as the date. */
+async function verifySuccessorTable(rule: Rule, read: Read): Promise<Answer> {
+  const { url, archiveUrl } = rule.sources[0]!;
+  const check = url.startsWith("https://learn.microsoft.com/en-us/azure/")
+    ? inspectAzureDatabase
+    : url === "https://cloud.google.com/functions/docs/runtime-support"
+      ? inspectFunctionRuntime
+      : undefined;
+  if (!check) return;
+  // Some vendors refuse automated clients; the cited capture is the fallback.
+  for (const at of [url, archiveUrl?.replace(/(\/web\/\d+)\//, "$1id_/")]) {
+    if (!at) continue;
+    const answer = await read(at).then(
+      (body) => check(rule, body),
+      () => undefined,
+    );
+    if (answer) return answer;
+  }
+}
+
 const cache = new WeakMap<Read, Map<string, Promise<string>>>();
 /** Undefined leaves the rule to the next verifier. */
 export async function verifyScattered(rule: Rule, read: Read): Promise<Answer> {
-  // A successor claim needs its own evidence, which these readers do not look for.
-  if (rule.replacement) return;
   const pending = cache.get(read) ?? new Map<string, Promise<string>>();
   cache.set(read, pending);
   const cached: Read = (url) => {
@@ -403,6 +467,14 @@ export async function verifyScattered(rule: Rule, read: Read): Promise<Answer> {
     pending.set(url, response);
     return response;
   };
+  const stated = await verifySuccessorTable(rule, cached);
+  if (stated) return stated;
+  // Any other successor claim needs its own evidence, which these readers do not look for.
+  if (rule.replacement) return;
+  if (rule.purl.startsWith("pkg:docker/")) {
+    const image = await verifyImage(rule, cached).catch(() => undefined);
+    if (image) return image;
+  }
   if (/^pkg:(?:apk|deb|rpm)\//.test(rule.purl)) return verifyDistro(rule, cached);
   // A vendor that cannot be read leaves the rule to the next verifier.
   const os = await verifyOs(rule, cached).catch(() => undefined);
