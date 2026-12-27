@@ -11448,8 +11448,8 @@
     },
     {
       "url": "https://devcenter.heroku.com/articles/heroku-postgres-version-support",
-      "at": "2026-12-20",
-      "sha256": "65598432395a8b847152a8abfe55a1d8227410e9b3c584be1545ce037657ea6b"
+      "sha256": "109113573417badc2f41daffe810c190bf1a4ce3e9a80a145bbaa42f3a22987c",
+      "at": "2026-12-27"
     },
     {
       "url": "https://developer.apple.com/news/?id=ueeok6yw",
@@ -27714,6 +27714,12 @@
       "sha256": "3f650c4b05c88878467eaf17c42876cacdfa8176bdab3a114839c680f773993b"
     },
     {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/82bb13f19d497421e5dd98c3dc66fad52169b225/importer-evidence/registries-rest/2026-12-27/109113573417badc2f41daffe810c190bf1a4ce3e9a80a145bbaa42f3a22987c",
+      "sha256": "109113573417badc2f41daffe810c190bf1a4ce3e9a80a145bbaa42f3a22987c",
+      "at": "2026-12-27",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/82bb13f19d497421e5dd98c3dc66fad52169b225/importer-evidence/registries-rest/2026-12-27/109113573417badc2f41daffe810c190bf1a4ce3e9a80a145bbaa42f3a22987c"
+    },
+    {
       "url": "https://raw.githubusercontent.com/velella-sh/ebb/92f8b53b4eb34d242bd461be203ca232899517ff/importer-evidence/npm-full/2026-12-11/26ac08389c3c7d065d5149245ba55fdd5bb63cd749783edefe492e931dca602e.json",
       "sha256": "26ac08389c3c7d065d5149245ba55fdd5bb63cd749783edefe492e931dca602e",
       "at": "2026-12-11",
@@ -34694,6 +34700,9 @@
     }
   ],
   "claims": {
+    "database.managed.heroku-postgres.13.end-of-life": [],
+    "database.managed.heroku-postgres.14.end-of-life": [],
+    "database.managed.heroku-postgres.15.end-of-life": [],
     "dotnet.package.abcpdf.deprecated-12-5-0": [
       {
         "url": "https://api.nuget.org/v3/registration5-gz-semver2/abcpdf/page/11.3.7/13.1.4.json",
