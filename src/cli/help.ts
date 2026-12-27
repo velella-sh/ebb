@@ -54,6 +54,7 @@ Options:
   --purl <purl>                 Filter by package URL
   --fail-on <threshold>         Fail threshold: scheduled, deprecated, unsupported, end-of-life, removed, error, none (default: deprecated)
   --min-confidence <level>      Filter by minimum confidence: tentative, likely, confirmed
+  --lines <file>                Add a timeline from a line index file (check, check-all; text or JSON)
   --event <name>                Filter rules by event (rules command only)
   --signature <file>            Explicit signature file path (default: <file>.sigstore.json)
   --check                       Check for data updates without downloading
@@ -89,6 +90,7 @@ Examples:
   ebb check node 16.0.0 --format markdown
   ebb check-all bom.json --json
   ebb check-all bom.json sbom.spdx.json
+  ebb check-all bom.json --lines ebb-lines-latest.idx
   cat purls.txt | ebb check-all --fail-on scheduled
   ebb replacement pkg:npm/request 2.88.2
   ebb versions node --as-of 2026-11-15

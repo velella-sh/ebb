@@ -1,6 +1,8 @@
 import { resolveCandidateRules } from "../../check-core.js";
 import { isCpeInput, resolveCpe } from "../../cpe.js";
 import { formatCheckText } from "../format/text.js";
+import { formatTimelineView } from "../format/timeline.js";
+import { readLineStates } from "../line-states.js";
 import { formatCheckMarkdown } from "../format/markdown.js";
 import { extractPurlAndVersion } from "../input.js";
 import { shouldFail } from "../severity.js";
@@ -35,6 +37,12 @@ export async function runCheck({
 
   const { purl, version: suppliedVersion } = extractPurlAndVersion(purlArg, versionArg);
   const asOf = values["as-of"] as string | undefined;
+  const linesFile = values.lines;
+  if (linesFile !== undefined) {
+    if (format !== "text" && format !== "json") return inputError("internal", "--lines needs text or JSON output.");
+    if (suppliedVersion?.startsWith("vers:"))
+      return inputError("internal", "--lines does not apply to a version range.");
+  }
   if (suppliedVersion?.startsWith("vers:")) {
     // A confidence filter would change which part of the range the rules cover.
     if (minConfidence) return inputError("internal", "--min-confidence does not apply to a version range.");
@@ -65,7 +73,8 @@ export async function runCheck({
     return inputError("invalid-version", `Version is required for "${purlArg}".`);
   }
 
-  const rawResult = check(purl, version, asOf);
+  const lineStates = linesFile === undefined ? undefined : await readLineStates(linesFile, [purl]);
+  const rawResult = check(purl, version, { ...(asOf !== undefined && { asOf }), ...(lineStates && { lineStates }) });
   const result = filterResultByMinConfidence(rawResult, minConfidence);
   const maxAgeArg = values["max-age"] ? Number.parseInt(values["max-age"] as string, 10) : undefined;
   const status = dataStatus({ now: asOf, maxAgeDays: maxAgeArg });
@@ -83,6 +92,7 @@ export async function runCheck({
         )
       : undefined;
     io.stdout.write(formatCheckText(purl, version, result, { colors, noHint, dataStatus: status, noDeadlineRuleIds }));
+    if (lineStates) io.stdout.write(formatTimelineView([{ purl, version }], [result]));
   }
 
   return shouldFail(result.status, failOn) ? 1 : 0;

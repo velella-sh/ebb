@@ -220,6 +220,25 @@ Example:
 "2026-04-01"
 ```
 
+### `lineState`
+
+- **Stability:** `@experimental`
+- **Type:** `ReleaseLineState` (optional)
+- **Meaning:** Activity of the version's [release line](spec/line-states.md), present when line states were supplied through `CheckOptions.lineStates` or `ebb check --lines` and they cover the version. A `quiet` line is not end of life, and the state never changes `status`.
+
+Example:
+
+```json
+{
+  "purl": "pkg:npm/request",
+  "line": "2",
+  "state": "quiet",
+  "date": "2020-02-11",
+  "url": "https://www.npmjs.com/package/request/v/2.88.2",
+  "observed": "2026-12-20"
+}
+```
+
 ### `extendedSupportUntil`
 
 - **Stability:** `@experimental`

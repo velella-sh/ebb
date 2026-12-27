@@ -122,7 +122,8 @@ interface DataLoaderWithInfo {
   };
 }
 
-function supportContextIdentity(
+/** @internal */
+export function supportContextIdentity(
   purlOrName: string,
   cpe: ReturnType<typeof resolveCpe> | undefined,
 ): string | undefined {

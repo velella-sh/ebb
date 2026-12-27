@@ -27,6 +27,20 @@
       "description": "Machine-readable reason for no-data when the component has rules. before-oldest-line means the version sorts before the oldest finished release line.",
       "enum": ["before-oldest-line"]
     },
+    "lineState": {
+      "description": "Activity of the version's release line, when line states were supplied. It never changes status. See docs/spec/line-states.md.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["purl", "line", "state", "date", "url", "observed"],
+      "properties": {
+        "purl": { "$ref": "#/$defs/nonEmpty" },
+        "line": { "$ref": "#/$defs/nonEmpty" },
+        "state": { "enum": ["active", "quiet", "superseded"] },
+        "date": { "$ref": "#/$defs/date" },
+        "url": { "type": "string", "pattern": "^https://" },
+        "observed": { "$ref": "#/$defs/date" }
+      }
+    },
     "extendedSupportUntil": {
       "description": "Final date of vendor-backed extended or commercial support (YYYY-MM-DD).",
       "$ref": "#/$defs/date"

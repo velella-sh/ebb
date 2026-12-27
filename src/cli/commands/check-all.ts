@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { CheckAllItem } from "../../check-all.js";
 import { formatCheckAllText } from "../format/text.js";
+import { formatTimelineView } from "../format/timeline.js";
+import { readLineStates } from "../line-states.js";
 import { formatCheckAllMarkdown } from "../format/markdown.js";
 import { parseCheckAllInput } from "../input.js";
 import { shouldFail } from "../severity.js";
@@ -26,6 +28,10 @@ export async function runCheckAll({
   const { checkAll } = await import("../../check-all.js");
   const { dataStatus } = await import("../../data-status.js");
   const { formatCheckAllOpenMetrics } = await import("../format/openmetrics.js");
+  const linesFile = values.lines;
+  if (linesFile !== undefined && format !== "text" && format !== "json") {
+    return inputError("internal", "--lines needs text or JSON output.");
+  }
   const fileArgs = positionals.slice(1);
   const items: CheckAllItem[] = [];
 
@@ -135,7 +141,12 @@ export async function runCheckAll({
 
   const asOf = values["as-of"] as string | undefined;
   const effectiveAsOf = asOf ?? (format === "openmetrics" ? new Date().toISOString().slice(0, 10) : undefined);
-  const rawOutcome = checkAll(items, effectiveAsOf ? { asOf: effectiveAsOf } : undefined);
+  const subjects = items.map((item) => item.purl);
+  const lineStates = linesFile === undefined ? undefined : await readLineStates(linesFile, subjects);
+  const rawOutcome = checkAll(items, {
+    ...(effectiveAsOf !== undefined && { asOf: effectiveAsOf }),
+    ...(lineStates && { lineStates }),
+  });
   const outcome = filterCheckAllByMinConfidence(rawOutcome, minConfidence);
   const maxAgeArg = values["max-age"] ? Number.parseInt(values["max-age"] as string, 10) : undefined;
   const status = dataStatus({ now: asOf, maxAgeDays: maxAgeArg });
@@ -150,6 +161,7 @@ export async function runCheckAll({
     io.stdout.write(formatCheckAllOpenMetrics(items, outcome, { dataStatus: status, asOf: effectiveAsOf }));
   } else {
     io.stdout.write(formatCheckAllText(items, outcome, { colors, noHint, dataStatus: status, asOf }));
+    if (lineStates) io.stdout.write(formatTimelineView(items, outcome.results));
   }
 
   // Check whether any status exceeds failOn threshold
