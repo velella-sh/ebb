@@ -20,8 +20,6 @@ import { annotatePredictionSpdx2, annotateSpdx2, spdx3Annotations } from "./spdx
 const spdx2ReferenceType = "LocationRef-ebb-lifecycle";
 const supportLevel = "endOfSupport";
 
-export { spdxPackageIdentity };
-
 function enrichPackage(
   pkg: JsonRecord,
   summary: SbomSummary,

@@ -26,8 +26,6 @@ export function predictionFor(
 
 export {
   isPredictionStatement,
-  predictionFromProperty,
-  predictionFromStatement,
   predictionProfile,
   predictionStatement,
 } from "./document.js";
