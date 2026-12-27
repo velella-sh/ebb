@@ -1,3 +1,4 @@
+import { checkLineState } from "./line-states.js";
 import { unpatchedAfterEol } from "./data-update/unpatched.js";
 import { checkRuntimeSupport, loadedRuntimeSupport, type RuntimeSupport } from "./data-update/runtime-support.js";
 /**
@@ -321,7 +322,15 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
       ...(reason !== undefined ? { reason } : {}),
       ...(candidates.length === 0 ? { coverage: "none" as const } : {}),
       ...(supportContext ? { supportContext } : {}),
+      ...(typeof checkOptions === "object" && checkOptions.lineStates
+        ? checkLineState(checkOptions.lineStates, lineStatePurl(cpe?.purl ?? purlOrName), normalised, effectiveAsOf)
+        : {}),
     };
+  }
+
+  function lineStatePurl(subject: string): string | undefined {
+    if (!subject.toLowerCase().startsWith("pkg:")) return;
+    return purlIdentity(parsePurl(normalizePurl(subject)));
   }
 
   function instanceRulesFor(purl: string, rulesOptions?: RulesForOptions): Rule[] {

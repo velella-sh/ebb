@@ -1,4 +1,5 @@
 import type { RuntimeSupport } from "./data-update/runtime-support.js";
+import type { ReleaseLineState } from "./line-states.js";
 /**
  * Stable result-model types shared by `check` and later schema work (#110).
  * Fields may grow; status values are never renamed.
@@ -198,6 +199,10 @@ export interface Result {
    * @experimental
    */
   runtimeSupport?: RuntimeSupport;
+  /** Activity of the checked version's release line, when `lineStates` covers it.
+   * @experimental
+   */
+  lineState?: ReleaseLineState;
   /** Runtime compatibility on the observation date.
    * @experimental
    */

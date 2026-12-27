@@ -27,6 +27,7 @@ Stability tags on `CheckResult` and `CheckMatch` match the JSDoc annotations in 
 | `reason` | `"before-oldest-line"` (optional) | `@experimental` | Machine-readable reason for a `"no-data"` answer on a known component: the version sorts before the oldest finished release line. No deadline is synthesized. |
 | `unmaintainedEvidence` | `UnmaintainedEvidence[]` (optional) | `@experimental` | Source-backed maintenance observations for this package. |
 | `runtimeSupport` | `RuntimeSupport` (optional) | `@experimental` | Latest release and runtime sources on the observation day. |
+| `lineState` | `ReleaseLineState` (optional) | `@experimental` | Activity of the version's [release line](spec/line-states.md) from `options.lineStates`. It never changes `status`. |
 | `runtimeStatus` | `string` (optional) | `@experimental` | Whether a declared runtime line was still supported. |
 | `stranded` | `true` (optional) | `@experimental` | Every admitted runtime line had reached end of life. |
 | `supportContext` | `SupportContextReport` (optional) | `@experimental` | Independent upstream, distribution, managed-service and commercial coverage for the requested deployment context. |

@@ -2513,6 +2513,17 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/line-states.ts",
+      "callers": [
+        ".github/workflows/registry-crawl.yml",
+        "docs/registry-crawl.md",
+        "tests/conformance/line-states.test.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/managed-database-depth.ts",
       "callers": [
         "tests/importers/managed-database-depth.test.ts",

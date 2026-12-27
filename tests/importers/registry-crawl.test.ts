@@ -111,7 +111,7 @@ test("both database dumps give dates, yanks and runtime dependencies", async () 
   );
   writeFileSync(join(directory, "dependencies.csv"), "version_id,crate_id,req,kind\n5,2,^1,0\n5,2,^2,1\n");
   const [crate] = await dumpRecords("crates", directory, ["serde"], "now");
-  assert.deepEqual(crate?.versions, [["1.0.0", "2020-01-01T00:00:00.000Z"]]);
+  assert.deepEqual(crate?.versions, [["1.0.0", "2020-01-01T00:00:00.000Z", true]]);
   assert.deepEqual(crate?.marker, { kind: "yanked" });
 });
 

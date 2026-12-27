@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-27 · Release line states
+
+The [release line states](https://velella.sh/ebb/spec/line-states/) page defines `active`, `quiet` and `superseded`. They are optional signals beside a verdict; lifecycle statuses and matching requirements are unchanged.
+
 ## 2026-12-27 · One set of status words
 
 The [status words](https://velella.sh/ebb/spec/status-words/) page names the words that the TypeScript, Python and Go readers report and maps every earlier value. The Python `status` values and the Go `Status` type are deprecated for one release of each reader. Matching requirements and wire formats are unchanged.
