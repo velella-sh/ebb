@@ -4,6 +4,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { verifyArtifactSignature } from "../../src/data-signature.js";
 import { BUNDLED_ECOSYSTEMS } from "../../src/data/ecosystems.js";
 import type { RegistryV2 } from "../../src/registry.js";
 import { readDeclarationIndex } from "../importers/declared-index.js";
@@ -38,8 +39,12 @@ export async function main(argv: string[]): Promise<void> {
   const ruleRoutesOut = getArg(argv, "--rule-routes-out");
   const declarationIndex = getArg(argv, "--declaration-index");
   const asOf = getArg(argv, "--as-of");
+  const lineIndex = getArg(argv, "--line-index");
   const shouldValidate = argv.includes("--validate") || bundlePath !== undefined;
-  if (!bundlePath && (signaturePath || sha256 || historicalVerifier || mizzenOut || cutoffModule || ruleRoutesOut)) {
+  if (
+    !bundlePath &&
+    (signaturePath || sha256 || historicalVerifier || mizzenOut || cutoffModule || ruleRoutesOut || lineIndex)
+  ) {
     throw new Error("Signed release options require --bundle.");
   }
   if (declarationIndex && !mizzenOut) throw new Error("--declaration-index requires signed Mizzen site records.");
@@ -117,6 +122,13 @@ export async function main(argv: string[]): Promise<void> {
     await writeFile(join(mizzenOut, "ai-models.json"), JSON.stringify(models, null, 2) + "\n");
     const entries = declarationIndex ? await readDeclarationIndex(root, declarationIndex) : [];
     await writeDeclarationDirectory(mizzenOut, entries, result.dataVersion);
+    // The time slider declares this file, so an empty one stands for a data version without an index.
+    let lines: Uint8Array = new Uint8Array();
+    if (lineIndex) {
+      lines = await readFile(lineIndex);
+      verifyArtifactSignature(lines, await readFile(`${lineIndex}.sigstore.json`));
+    }
+    await writeFile(join(mizzenOut, "lines.idx"), lines);
   }
   if (ruleRoutesOut) {
     const { records } = JSON.parse(await readFile(join(outDir, "rules.json"), "utf8")) as {

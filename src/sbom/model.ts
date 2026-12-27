@@ -1,21 +1,17 @@
-import { EbbError } from "../errors.js";
 import { check } from "../check.js";
 import { endOfLifeMonthFromRule, resolveCandidateRules } from "../check-core.js";
 import { resolveCpe } from "../cpe.js";
 import type { EbbInstance } from "../create.js";
 import type { UnmaintainedEvidence } from "../data-update/unmaintained.js";
 import type { ReplacementItem } from "../domain.js";
+import { type JsonRecord, isRecord, profilePrefix, records, spdxHasType } from "./document.js";
 import { PurlError, normalizePurl, parsePurl } from "../purl.js";
 import type { LifecycleEvent } from "../registry.js";
 import { VersError } from "../vers.js";
 
-export type JsonRecord = Record<string, unknown>;
-
 export type SbomLifecycle = Pick<EbbInstance, "check" | "rulesFor">;
 
-export function spdxHasType(node: JsonRecord, type: string): boolean {
-  return Array.isArray(node.type) ? node.type.includes(type) : node.type === type;
-}
+export { type JsonRecord, isRecord, profilePrefix, records, spdxHasType };
 
 export interface SbomSummary {
   checked: number;
@@ -27,7 +23,6 @@ const ruleUrlPrefix = "https://velella.sh/ebb/api/v1/rules/";
 const commentPrefix = "Ebb lifecycle: ";
 const ownershipSeparator = "; Ebb fields: ";
 
-export const profilePrefix = "ebb:lifecycle:";
 export const unmaintainedProfile = `${profilePrefix}unmaintained`;
 
 export interface Evidence {
@@ -37,17 +32,6 @@ export interface Evidence {
   evidenceUrls: string[];
   date?: string;
   replacement?: { text?: string; targets?: ReplacementItem[] };
-}
-
-export function isRecord(value: unknown): value is JsonRecord {
-  return value !== null && typeof value === "object" && !Array.isArray(value);
-}
-
-export function records(value: unknown, name: string): JsonRecord[] {
-  if (value === undefined) return [];
-  if (!Array.isArray(value) || !value.every(isRecord))
-    throw new EbbError("data-unavailable", `Invalid SBOM ${name}: expected objects.`);
-  return value;
 }
 
 export function isEbbReference(url: unknown, comment: unknown): boolean {

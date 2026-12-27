@@ -1,9 +1,16 @@
 import { EbbError } from "../errors.js";
 import type { EolPrediction } from "../predict.js";
 import { type DetectedSbom, type SbomFamily, detectSbom } from "./detect.js";
-import { type JsonRecord, isRecord, records, spdxHasType } from "./model.js";
-import { predictionFromProperty, predictionFromStatement, predictionProfile } from "./predictions.js";
-import { spdxPackageIdentity } from "./spdx.js";
+import {
+  type JsonRecord,
+  isRecord,
+  predictionFromProperty,
+  predictionFromStatement,
+  predictionProfile,
+  records,
+  spdxHasType,
+  spdxPackageIdentity,
+} from "./document.js";
 
 /** One software component found in an SBOM, with the exact JSON locations of its identity. */
 export interface SbomComponent {

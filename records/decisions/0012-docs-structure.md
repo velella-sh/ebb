@@ -142,6 +142,7 @@ templates intentionally repeat headings.
 | endoflife-compat.md | Reached from this map · [/endoflife-compat/](/endoflife-compat/) |
 | ERRORS.md | Kept in Start · [/errors/](/errors/) |
 | explorer.md | Kept in Check dependencies · [/explorer/](/explorer/) |
+| time-slider.md | Reached from the Explorer · [/time-slider/](/time-slider/) |
 | extended-support.md | Reached from this map · [/extended-support/](/extended-support/) |
 | formats/compat.v1.md | Reached from this map · [/formats/compat.v1/](/formats/compat.v1/) |
 | formats/image-variants.v1.md | Reached from this map · [/formats/image-variants-v1/](/formats/image-variants-v1/) |

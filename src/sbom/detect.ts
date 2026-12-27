@@ -1,4 +1,4 @@
-import { type JsonRecord, spdxHasType } from "./model.js";
+import { type JsonRecord, spdxHasType } from "./document.js";
 
 /** The JSON SBOM families Ebb can read. */
 export type SbomFamily = "cyclonedx" | "spdx2" | "spdx3";
