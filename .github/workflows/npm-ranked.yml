@@ -85,6 +85,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 100
     permissions:
+      actions: read
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -92,16 +93,48 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - run: npm run build --silent
+      # An artifact, not a cache: the repository's cache limit evicts the checkpoint within a day.
+      - name: Find the latest scan checkpoint
+        id: checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=npm-scan-state&per_page=100" --jq '
+            [.artifacts[] | select((.expired | not) and .workflow_run.head_branch == env.BRANCH
+              and .workflow_run.head_repository_id == .workflow_run.repository_id)]
+            | sort_by(.created_at) | last | .workflow_run.id // empty')
+          echo "run=$run" >> "$GITHUB_OUTPUT"
       - name: Restore compact registry observations
+        if: steps.checkpoint.outputs.run != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: npm-scan-state
+          path: ${{ runner.temp }}/npm-metadata
+          run-id: ${{ steps.checkpoint.outputs.run }}
+          github-token: ${{ github.token }}
+      # shortcut: carries the pre-artifact checkpoint over, delete once an npm-scan-state artifact exists.
+      - name: Restore the cached checkpoint
+        if: steps.checkpoint.outputs.run == ''
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/npm-metadata
           key: npm-metadata-v2-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: npm-metadata-v2-
       - name: Scan the ranking and its runtime dependencies
-        run: node dist/tools/importers/npm-versions.js --mode both --gap-candidates --cache "$RUNNER_TEMP/npm-metadata" --out "$RUNNER_TEMP/npm-observations" --http-metrics importer-http.json
+        id: scan
+        run: |
+          status=0
+          node dist/tools/importers/npm-versions.js --mode both --gap-candidates --cache "$RUNNER_TEMP/npm-metadata" --out "$RUNNER_TEMP/npm-observations" --http-metrics importer-http.json || status=$?
+          if ((status == 75)); then
+            echo "::warning::npm scan paused at the request cap. The next run resumes it."
+          elif ((status)); then
+            exit "$status"
+          else
+            echo "complete=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Record candidate outcomes from the npm scan
-        if: github.ref == 'refs/heads/main'
+        if: steps.scan.outputs.complete == 'true' && github.ref == 'refs/heads/main'
         run: node dist/tools/gap-discovery/observe.js "$RUNNER_TEMP/npm-observations/npm-deprecated/source.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: hashFiles('gap-outcomes.json') != ''
@@ -117,27 +150,34 @@ jobs:
           retention-days: 14
       - name: Save incremental scan progress
         if: ${{ !cancelled() }}
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
+          name: npm-scan-state
           path: ${{ runner.temp }}/npm-metadata
-          key: npm-metadata-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          overwrite: true
       - name: Calculate observed registry coverage
+        if: steps.scan.outputs.complete == 'true'
         run: |
           output="$RUNNER_TEMP/npm-observations"
           node dist/tools/coverage/npm-full.js \
             --latest "$output/npm-deprecated/source.json" \
             --versions "$output/npm-deprecated-versions/source.json" --out "$output/npm-full.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: steps.scan.outputs.complete == 'true'
         with:
           name: safety-observation-npm-deprecated
           path: ${{ runner.temp }}/npm-observations/npm-deprecated/
           if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: steps.scan.outputs.complete == 'true'
         with:
           name: safety-observation-npm-deprecated-versions
           path: ${{ runner.temp }}/npm-observations/npm-deprecated-versions/
           if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: steps.scan.outputs.complete == 'true'
         with:
           name: npm-full-coverage
           path: ${{ runner.temp }}/npm-observations/npm-full.json

@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { compareStrictSemver, isValidStrictSemver } from "../../src/vers/semver.js";
-import { npmCache } from "./npm-cache.js";
+import { npmCache, NPM_PAUSED } from "./npm-cache.js";
 import { NPM_CANDIDATES, runtimeDependencyNames } from "./npm-candidates.js";
 import { npmReplacement, replacementMention } from "./npm-replacement.js";
 import { NPM_NAME, npmDeprecatedImporter, packageMetadataUrl, purlFor, ruleSlug } from "./npm.js";
@@ -433,7 +433,9 @@ async function main(args: string[]): Promise<void> {
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   main(process.argv.slice(2)).catch((error: unknown) => {
-    console.error(error instanceof Error ? error.message : String(error));
-    process.exitCode = 1;
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(message);
+    // 75 (EX_TEMPFAIL): the checkpoint is saved and the next run resumes it.
+    process.exitCode = message.startsWith(NPM_PAUSED) ? 75 : 1;
   });
 }
