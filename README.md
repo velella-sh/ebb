@@ -224,7 +224,7 @@ Audit 2026-12-24: [coverage](docs/accuracy.md#coverage) 81.3% (1673/2059) of sam
 <!-- precision:end -->
 
 <!-- numbers:start -->
-Data 2026.12.19 · 3064 rules · 28 registries · 2052 components · 89.0% date agreement · 1.1 MiB packed
+Data 2026.12.27.1 · 4852 rules · 30 registries · 3099 components · 93.5% date agreement · 1.4 MiB packed
 <!-- numbers:end -->
 
 ## An open format
