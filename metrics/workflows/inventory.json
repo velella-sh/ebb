@@ -12500,6 +12500,7 @@
         },
         "ranked-npm": {
           "permissions": {
+            "actions": "read",
             "contents": "write",
             "pull-requests": "write"
           },
@@ -19322,6 +19323,7 @@
         },
         "review": {
           "permissions": {
+            "actions": "read",
             "contents": "read"
           }
         }

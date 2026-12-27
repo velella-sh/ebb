@@ -117,7 +117,13 @@ test("the weekly workflow runs every schedulable importer whose registry file ex
   const npm = parse(await read(".github/workflows/npm-ranked.yml"));
   assert.equal(workflow.jobs["ranked-npm"].uses, "./.github/workflows/npm-ranked.yml");
   assert.equal(workflow.jobs["ranked-npm"].with.weekly, true);
-  assert.deepEqual(npm.jobs.review.permissions, { contents: "read" });
+  assert.deepEqual(npm.jobs.review.permissions, { actions: "read", contents: "read" });
+  // A scan paused at the request cap (exit 75) keeps its checkpoint as an artifact and does not fail the cycle.
+  const steps = npm.jobs.review.steps as { id?: string; run?: string; if?: string; with?: { name?: string } }[];
+  assert.match(steps.find(({ id }) => id === "scan")!.run!, /status == 75/);
+  assert.equal(steps.filter(({ with: inputs }) => inputs?.name === "npm-scan-state").length, 2);
+  for (const step of steps.filter(({ with: inputs }) => inputs?.name?.startsWith("safety-observation-")))
+    assert.equal(step.if, "steps.scan.outputs.complete == 'true'");
   assert.ok(npm.jobs.review.steps.some(({ run }: { run?: string }) => run?.includes("npm-versions.js --mode both")));
   const acquired = npm.jobs.review.steps.flatMap(
     (step: { with?: { name?: string } }) => /^safety-observation-(npm-.+)$/.exec(step.with?.name ?? "")?.slice(1) ?? [],

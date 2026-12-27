@@ -11,6 +11,7 @@ const replica = "https://replicate.npmjs.com";
 const registry = "https://registry.npmjs.org";
 const downloads = "https://api.npmjs.org";
 export const NPM_WEEKLY_CAP = 15_000;
+export const NPM_PAUSED = "npm scan paused at the request cap";
 const rotationWeeks = 12;
 
 interface Progress {
@@ -57,8 +58,7 @@ export async function npmCache(
   let requests = 0;
   const transport = httpTransport({ onRequest, spacing: (host) => (host === "api.npmjs.org" ? 1000 : 125), wait });
   async function claimRequest() {
-    if (requests >= cap)
-      throw new ImporterError(`npm scan paused at the request cap (${cap}); resume with the same cache.`);
+    if (requests >= cap) throw new ImporterError(`${NPM_PAUSED} (${cap}); resume with the same cache.`);
     requests++;
   }
   async function request(url: string, accept?: string, allowMissing = false) {
