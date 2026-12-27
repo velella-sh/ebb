@@ -6,7 +6,8 @@ import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { validateRegistryV2 } from "../../src/registry.js";
 import type { DraftRegistry } from "../../tools/importers/types.js";
-import { limitFor, policy } from "../../tools/safety/budget.js";
+import { cleanBatch, limitFor, policy } from "../../tools/safety/budget.js";
+import { changeSignatures } from "../../tools/safety/anomaly.js";
 import { planImporter, type SafetyState } from "../../tools/safety/importer.js";
 
 const idle: SafetyState = { version: 1, lastRun: 0, events: [] };
@@ -324,4 +325,30 @@ test("an unchanged draft records a clean run without promoting or modifying the 
   assert.equal(await readFile(join(env.state, "decision"), "utf8"), "clean");
   assert.deepEqual(await readFile(path), original);
   assert.deepEqual(await readFile(join(env.dir, "packed.json")), original);
+});
+
+test("a few rejected drafts keep a run clean only when others passed", () => {
+  assert.equal(cleanBatch(0, 0), true);
+  assert.equal(cleanBatch(policy.failedDrafts, 1), true);
+  assert.equal(cleanBatch(policy.failedDrafts + 1, 9), false);
+  assert.equal(cleanBatch(1, 0), false);
+});
+
+test("a readable source with no drafts is not empty, and a moved source commit is the same change", async () => {
+  const { registry, drafts } = await seededDrafts();
+  const none = { ...drafts, rules: [], observedPurls: [] };
+  assert.deepEqual(planImporter(registry, none, idle).reasons, ["empty or failed source"]);
+  const read = planImporter({ ...registry, rules: [] }, { ...none, sourceRows: 3 }, idle);
+  assert.deepEqual(read.reasons, []);
+  assert.ok(read.hash);
+  const at = (commit: string) => {
+    const rule = drafts.rules[0]!;
+    const url = `https://github.com/o/r/blob/${commit.repeat(40)}/README.md`;
+    return { ...drafts, rules: [{ ...rule, sources: [{ ...rule.sources[0]!, url }] }] };
+  };
+  const signatures = (commit: string) => {
+    const next = at(commit);
+    return changeSignatures(next, planImporter({ ...registry, rules: [] }, next, idle).diff!);
+  };
+  assert.deepEqual(signatures("a"), signatures("b"));
 });

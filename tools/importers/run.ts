@@ -96,6 +96,7 @@ export async function runImporter(importer: Importer, context: ImporterContext):
     observedAt,
     rules,
     notes: output.notes,
+    ...(output.sourceRows !== undefined && { sourceRows: output.sourceRows }),
     ...(output.supportContext !== undefined && { supportContext: output.supportContext }),
     ...(output.observedPurls !== undefined && { observedPurls: output.observedPurls }),
     ...(output.dependencyParents !== undefined && { dependencyParents: output.dependencyParents }),

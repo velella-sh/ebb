@@ -11,7 +11,7 @@ export const MAXIMUM_ARTICLES = 2000;
 const SOURCE_TITLE = "App Store upcoming requirements";
 const SINCE = /^Since ([A-Za-z]+) (\d{1,2}), (\d{4})$/;
 const XCODE_BUILT = /\bbuilt with\s+Xcode\s+(\d+(?:\.\d+)*)(\s+or later)?/i;
-const ARTICLE_ID = /\bid="article-([^"]{1,64})"/i;
+const ARTICLE_ID = /\bid="(?:article-([^"]{1,64})|(\d{8}[a-z]?))"/i;
 const TITLE_HREF = /href="([^"]{1,500})"/i;
 const MONTHS: Record<string, string> = {
   January: "01",
@@ -91,40 +91,39 @@ function articleBlock(body: string, from: number): { block: string; next: number
 function parseArticleBlock(block: string): { article?: Article; note?: string } {
   const idMatch = ARTICLE_ID.exec(block.slice(0, 400));
   if (!idMatch) return {};
-  const id = idMatch[1]!;
+  const id = (idMatch[1] ?? idMatch[2])!;
 
-  const titleMarker = block.indexOf('class="article-title"');
+  // The listing has had two markups: `article-*` classes, then `category-title`, `rn-date` and `rn-description`.
+  const current = block.includes('class="category-title"');
+  const titleMarker = block.indexOf(current ? '<div class="requirement-content">' : 'class="article-title"');
   if (titleMarker < 0) return { note: `Skipped article block id=${id}: missing article-title.` };
   const titleChunk = block.slice(titleMarker, titleMarker + 800);
   const hrefMatch = TITLE_HREF.exec(titleChunk);
-  const h2Open = titleChunk.indexOf("<h2>");
-  const h2Close = h2Open < 0 ? -1 : titleChunk.indexOf("</h2>", h2Open);
-  if (!hrefMatch || h2Open < 0 || h2Close < 0) {
+  const heading = /<h2[^<>]{0,80}>/.exec(titleChunk);
+  const h2Close = heading ? titleChunk.indexOf("</h2>", heading.index) : -1;
+  if (!hrefMatch || !heading || h2Close < 0) {
     return { note: `Skipped article block id=${id}: missing article-title href or h2.` };
   }
-  const title = plainText(titleChunk.slice(h2Open + 4, h2Close));
+  const title = plainText(titleChunk.slice(heading.index + heading[0].length, h2Close));
   if (title === "") return { note: `Skipped article block id=${id}: empty article title.` };
 
-  const dateMarker = block.indexOf('class="lighter');
-  if (dateMarker < 0 || !block.slice(dateMarker, dateMarker + 80).includes("article-date")) {
-    return { note: `Skipped article "${title}" (id=${id}): missing article-date.` };
-  }
-  const dateOpen = block.indexOf(">", dateMarker);
-  const dateClose = dateOpen < 0 ? -1 : block.indexOf("</p>", dateOpen);
+  const dateMarker = block.indexOf(current ? 'class="rn-date' : 'class="lighter');
+  const marked = current || block.slice(dateMarker, dateMarker + 80).includes("article-date");
+  const dateOpen = dateMarker < 0 || !marked ? -1 : block.indexOf(">", dateMarker);
+  const dateClose = dateOpen < 0 ? -1 : block.indexOf(current ? "</h5>" : "</p>", dateOpen);
   if (dateOpen < 0 || dateClose < 0) {
     return { note: `Skipped article "${title}" (id=${id}): missing article-date.` };
   }
   const since = plainText(block.slice(dateOpen + 1, dateClose));
 
-  const textMarker = block.indexOf('class="article-text"');
-  if (textMarker < 0) {
-    return { note: `Skipped article "${title}" (id=${id}): missing article-text.` };
-  }
-  const textOpen = block.indexOf(">", textMarker);
-  const textClose = textOpen < 0 ? -1 : block.indexOf("</span>", textOpen);
+  const textMarker = block.indexOf(current ? 'class="rn-description"' : 'class="article-text"');
+  const textOpen = textMarker < 0 ? -1 : block.indexOf(">", textMarker);
+  // The description nests paragraphs, so it ends where the keywords paragraph starts.
+  const textClose = textOpen < 0 ? -1 : block.indexOf(current ? 'class="rn-keywords"' : "</span>", textOpen);
   if (textOpen < 0 || textClose < 0) {
     return { note: `Skipped article "${title}" (id=${id}): missing article-text.` };
   }
+  const end = current ? block.lastIndexOf("<p", textClose) : textClose;
 
   return {
     article: {
@@ -132,7 +131,7 @@ function parseArticleBlock(block: string): { article?: Article; note?: string } 
       href: absoluteUrl(hrefMatch[1]!),
       title,
       since,
-      text: plainText(block.slice(textOpen + 1, textClose)),
+      text: plainText(block.slice(textOpen + 1, end)),
     },
   };
 }

@@ -16,12 +16,12 @@ Snapshot: importer run 51942977563 (2026-12-26) and `metrics/precision/2026-12-2
 
 | # | Cause | Verified | State |
 | --- | --- | --- | --- |
-| R1 | One failed draft makes the whole run not clean, so a healthy source is switched off. | `clean = Object.keys(failed).length === 0` | Open (step 1) |
+| R1 | One failed draft makes the whole run not clean, so a healthy source is switched off. | `clean = Object.keys(failed).length === 0` | Fixed: at most `failedDrafts` (10) rejections are clean when another draft passed |
 | R2 | Statements the registry keeps on purpose counted as failed drafts. In vendor feeds the same filter ran before anomaly detection, so a feed whose drafts were all retained looked empty. | Replayed `vendor-rhel`: 6 drafts, 6 retained | Fixed with this document |
 | R3 | New drafts had no evidence. `pypi-status`, `pypi-inactive` and `java-2` recorded responses that the safety job ignored; most other importers recorded none. | `importer.ts` `expanded` list and `importers.yml` | Fixed with this document |
 | R4 | Unverified rules count against the floor. Readers skipped every rule with a successor, and image tags had no reader. | Re-run of the 386 unverified rules | Partly fixed; rest open (step 3) |
-| R5 | Publisher spikes stay held (`kubernetes-gates`, `nuget-version-history`). | Run log | Open (step 4) |
-| R6 | A healthy source with nothing to report is "empty or failed" (`swift-1`, `ci-images-1` draft no rules and say why in `notes`). | Replayed both | Open (step 2) |
+| R5 | A `kubernetes-gates` spike is never confirmed: its sources pin the website commit, so all 154 change signatures differ on every run. `nuget-version-history` had only one spike run since #3047. | Compared two state commits: 154 ids, 0 equal signatures | `kubernetes-gates` fixed; `nuget-version-history` to be observed |
+| R6 | A readable source that states nothing is "empty or failed" (`ci-images-1`). `swift-1` looked the same but its parser no longer matched the page. | Replayed both and read the live page | Fixed |
 | R7 | The npm scan stopped at its request cap and uploaded no observation. | Job log | Already fixed on `main` (exit 75, artifact checkpoint) |
 | R8 | A failed `deadlines` job skipped the importers. | Run 51942872848 | Already fixed on `main` |
 | R9 | The switch state keeps a generic reason; the rule-level cause is only in job logs. | `switches.ts` | Open (step 5) |
@@ -43,9 +43,9 @@ Snapshot: importer run 51942977563 (2026-12-26) and `metrics/precision/2026-12-2
 
 ## Migration
 
-Each step is one pull request and one sub-issue.
+Each step is one pull request. Steps 1, 2 and part of 3 are done.
 
-1. Clean means a healthy source and at most N failed drafts. Choose N from four weeks of `promotion-report` artifacts, not from one run.
+1. Clean means a healthy source and at most N failed drafts. Done with N = 10, from a single run of reports; revisit after four weeks of `promotion-report` artifacts.
 2. Importers report parsed row counts; anomaly detection uses them.
 3. Add readers for the groups with no checkable rule, largest off groups first (`database-2`, `terraform-1`, `npm-deprecated`).
 4. Reviewed acknowledgment for publisher spikes.
@@ -69,7 +69,7 @@ Each step is one pull request and one sub-issue.
 | `dotnet-2`, `php-2` | R1; `php-2` needs two audit weeks without disagreements |
 | `container-tags` | R4 (fixed) |
 | `vendor-rhel` | R2 (fixed) |
-| `swift-1`, `ci-images-1` | R6 |
+| `swift-1`, `ci-images-1` | R6 (fixed) |
 | `kubernetes-gates`, `nuget-version-history` | R5 |
 | `npm-deprecated`, `npm-deprecated-versions` | R4, R7 |
 | `dart-1`, `distro-debian`, `managed-azure-kubernetes`, `osv`, `python-release-cycle`, `rust-1`, `vendor-sles` | R4 |

@@ -19,6 +19,13 @@ test("independent readers never depend on importer code or drift locators", () =
 const fixtures = [
   [
     "npm-deprecated",
+    "npm/%40types/demo",
+    "npm/1.0.0",
+    '{"name":"@types/demo","versions":{"1.0.0":{"deprecated":"This is a stub types definition. demo provides its own type definitions."}}}',
+    "demo",
+  ],
+  [
+    "npm-deprecated",
     "npm/demo",
     "npm/1.0.0",
     '{"name":"demo","versions":{"1.0.0":{"deprecated":"use other"},"2.0.0":{}}}',
@@ -60,7 +67,7 @@ for (const [importer, purl, vers, body, replacement] of fixtures)
     assert.equal(await verifyRegistry(rule, read), "agree");
     assert.equal(await verifyRegistry({ ...rule, event: "removed" }, read), "disagree");
     if (replacement) assert.equal(await verifyRegistry({ ...rule, replacement: "unknown" }, read), "disagree");
-    if (importer === "npm-deprecated")
+    if (importer === "npm-deprecated" && body.includes("use other"))
       assert.equal(await verifyRegistry(rule, async () => body.replace("use other", "use changed")), "disagree");
   });
 

@@ -57,6 +57,8 @@ export interface ImporterOutput {
   observedPurls?: string[];
   /** A discovered project name and the project whose metadata brought it into the scan. */
   dependencyParents?: Record<string, string>;
+  /** Rows the importer read from its source, so zero drafts from a readable source is not a failure. */
+  sourceRows?: number;
 }
 
 export interface Importer {
@@ -117,6 +119,7 @@ export interface DraftRegistry {
   observedPurls?: string[];
   /** A discovered project name and the project whose metadata brought it into the scan. */
   dependencyParents?: Record<string, string>;
+  sourceRows?: number;
 }
 
 export async function fetchJson<T>(context: ImporterContext, url: string, options?: FetchOptions): Promise<T> {
