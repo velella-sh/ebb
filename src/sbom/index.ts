@@ -28,7 +28,9 @@ export function enrichSbom(
   const summary: SbomSummary = { checked: 0, enriched: 0, notIdentified: [] };
   const detected = detectSbom(document);
 
-  if (detected?.family === "cyclonedx" && format !== "spdx") enrichCycloneDx(document, summary, options);
+  // CycloneDX 1.2 is read only: its components cannot carry `properties`.
+  if (detected?.family === "cyclonedx" && detected.specVersion !== "1.2" && format !== "spdx")
+    enrichCycloneDx(document, summary, options);
   else if ((detected?.family === "spdx2" || detected?.family === "spdx3") && format !== "cyclonedx")
     enrichSpdx(
       document,

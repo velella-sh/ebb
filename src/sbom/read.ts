@@ -171,7 +171,7 @@ function parseDocument(input: unknown): JsonRecord {
 }
 
 /**
- * Read the components of a CycloneDX 1.3–1.7 JSON, SPDX 2.3 JSON or SPDX 3.0 JSON-LD SBOM.
+ * Read the components of a CycloneDX 1.2–1.7 JSON, SPDX 2.3 JSON or SPDX 3.0 JSON-LD SBOM.
  * Accepts a parsed object, or JSON text. XML and SPDX tag-value are rejected.
  * The input is never changed.
  */
@@ -182,7 +182,7 @@ export function readSbom(input: unknown, options: ReadSbomOptions = {}): SbomRea
   if (!detected || (wanted && (wanted === "cyclonedx") !== (detected.family === "cyclonedx"))) {
     throw new EbbError(
       "data-unavailable",
-      "Expected CycloneDX 1.3–1.7 JSON, SPDX 2.3 JSON, or SPDX 3.0 JSON-LD matching the requested format.",
+      "Expected CycloneDX 1.2–1.7 JSON, SPDX 2.3 JSON, or SPDX 3.0 JSON-LD matching the requested format.",
     );
   }
   const components =

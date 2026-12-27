@@ -50,6 +50,8 @@ PURL or version is missing, invalid or inconsistent. The CLI works offline
 and does not expand remote JSON-LD contexts. Enrichment changes the document
 bytes, so regenerate any signature that covers those bytes.
 
+CycloneDX 1.2 can be [read and checked](#read-and-check-an-sbom) but not enriched, because its components have no `properties`.
+
 ## Use a caller-owned dataset
 
 `enrichSbom` is available from `@velella/ebb/sbom`. Pass an offline `createEbb` instance based on the verified registries you want to use, including any historical formats your reader has already adapted in memory. Load the ecosystems needed by the SBOM. The instance supplies all matching rules and evidence for this call. This example scopes enrichment to the packaged Node.js registry.
@@ -90,7 +92,7 @@ Predictions are planning estimates, separate from the authoritative evidence abo
 
 ## Read and check an SBOM
 
-`readSbom` and `checkSbom` are also available from `@velella/ebb/sbom`. They read CycloneDX 1.3–1.7 JSON, SPDX 2.3 JSON and SPDX 3.0 JSON-LD from a parsed object or JSON text. They never change the document.
+`readSbom` and `checkSbom` are also available from `@velella/ebb/sbom`. They read CycloneDX 1.2–1.7 JSON, SPDX 2.3 JSON and SPDX 3.0 JSON-LD from a parsed object or JSON text. They never change the document.
 
 ```ts
 import { checkSbom, readSbom } from "@velella/ebb/sbom";
