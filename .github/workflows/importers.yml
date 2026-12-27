@@ -210,7 +210,7 @@ jobs:
             dotnet-2|go-2|php-2|rust-2|npm-version-depth|pypi-yanked|nuget-version-history)
               args+=(--scan-checkpoint .cache/ranked-scan --evidence-out registry-evidence.json)
               ;;
-            *) args+=(--source-hash source-hash) ;;
+            *) args+=(--source-hash source-hash --evidence-out registry-evidence.json) ;;
           esac
           case "$IMPORTER" in
             dotnet-2)

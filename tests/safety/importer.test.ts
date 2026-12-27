@@ -42,6 +42,14 @@ test("planImporter holds an empty or failed source and never confirms it", async
   assert.equal(dropped.decision.allow, false);
 });
 
+test("planImporter keeps rules the registry retains out of the batch", async () => {
+  const { registry, drafts } = await seededDrafts();
+  const rule = drafts.rules[0]!;
+  const other = { ...rule, id: rule.id + ".other-source" };
+  const plan = planImporter(registry, { ...drafts, rules: [other] }, idle, {}, "https://example.test/source");
+  assert.ok(!plan.diff?.added.some(({ id }) => id === other.id));
+});
+
 test("planImporter admits an unchanged source, and confirms a held one on the next identical run", async () => {
   const { registry, drafts } = await seededDrafts();
   const first = planImporter(registry, drafts, idle, {}, "https://example.test/source");

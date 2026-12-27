@@ -3,6 +3,8 @@ import { test } from "node:test";
 import {
   day,
   inspectArchived,
+  inspectAzureDatabase,
+  inspectFunctionRuntime,
   inspectCorretto,
   inspectEnvoy,
   inspectFreebsd,
@@ -188,4 +190,50 @@ test("operating system claims follow the vendor's own table, build and phase", (
   const nine = "vers:semver/>=9.0.0|<10.0.0";
   assert.equal(inspectAlma(rule(nine, "end-of-active-support", "2027-05-31"), alma), "agree");
   assert.equal(inspectAlma(rule(nine, "scheduled-end-of-life", "2027-05-31"), alma), "disagree");
+});
+
+test("an image tag rule needs its published tags and the vendor's date", async () => {
+  const azul = "https://www.azul.com/products/azul-support-roadmap/";
+  const manifest = "https://example.org/library/azul-zulu";
+  const read = async (url: string) =>
+    url === manifest
+      ? "Tags: 11-jdk-alpine, 11-alpine\n"
+      : table(["Java SE Release", "Azul Core"], ["Java 11", "Jan 2032 (13.5 yrs)"]);
+  const image = (deadline: string, tags = "11-jdk-alpine") => ({
+    ...rule("pkg:docker/library/azul-zulu", "semver/" + tags, "scheduled-end-of-life", deadline, azul),
+    sources: [{ url: azul }, { url: manifest }] as RegistryV2Rule["sources"],
+  });
+  assert.equal(await verifyScattered(image("2032-01-31"), read), "agree");
+  assert.equal(await verifyScattered(image("2031-01-31"), read), "disagree");
+  assert.equal(await verifyScattered(image("2032-01-31", "11-jre"), read), undefined);
+});
+
+test("an Azure database rule needs its end date and a listed successor", () => {
+  const page = table(
+    ["PostgreSQL Version", "Azure Standard Support End Date"],
+    ["PostgreSQL 18", "14-Nov-2030"],
+    ["PostgreSQL 17", "8-Nov-2029"],
+  );
+  const postgres = (deadline: string, next: string) => ({
+    ...rule("pkg:generic/azure-database-postgresql", "semver/>=17.0.0|<18.0.0", "scheduled-end-of-life", deadline),
+    replacement: `Plan an upgrade to Azure Database for PostgreSQL flexible server ${next}.`,
+  });
+  assert.equal(inspectAzureDatabase(postgres("2029-11-08", "18"), page), "agree");
+  assert.equal(inspectAzureDatabase(postgres("2029-11-09", "18"), page), "disagree");
+  assert.equal(inspectAzureDatabase(postgres("2029-11-08", "19"), page), undefined);
+});
+
+test("a function runtime successor must be a later runtime of the same family", () => {
+  const page = table(
+    ["Runtime", "Generation", "Runtime ID", "Deprecation", "Decommission"],
+    ["Node.js 24", "Run functions", "nodejs24", "2028-04-30", "2028-10-31"],
+    ["Node.js 20", "1st gen", "nodejs20", "2026-04-30", "2026-10-30"],
+  );
+  const runtime = (deadline: string, replacement: string) => ({
+    ...rule("pkg:generic/google-cloud-functions-runtime/nodejs20", "semver/*", "end-of-life", deadline),
+    replacement,
+  });
+  assert.equal(inspectFunctionRuntime(runtime("2026-10-30", "nodejs24"), page), "agree");
+  assert.equal(inspectFunctionRuntime(runtime("2026-10-31", "nodejs24"), page), "disagree");
+  assert.equal(inspectFunctionRuntime(runtime("2026-10-30", "nodejs24 or nodejs26"), page), undefined);
 });
