@@ -22,7 +22,7 @@ import type { RuleChange, RuleDocument } from "../rule-checks/index.js";
 import { gateVersion } from "../rule-checks/gates.js";
 import { readGateEvidence } from "../rule-checks/machine/recording.js";
 import { machineGates } from "../rule-checks/machine/run.js";
-import { gateTrailIssues, isAuxiliaryReviewChange } from "../rule-checks/trail.js";
+import { gateTrailIssues, isAuxiliaryReviewChange, hasEarlierTrail } from "../rule-checks/trail.js";
 
 /** Generated files that live beside the rule registries but are not rule registries. */
 const GENERATED_REGISTRY_FILES = new Set(["registry/sources.lock.json", "registry/github-actions-shas.json"]);
@@ -54,6 +54,11 @@ export interface ChangedRulesOptions {
   root?: string;
   /** When set, the Markdown job summary is appended to this file. */
   summaryPath?: string;
+  /**
+   * The release day, for a diff that spans a data release. Rules reviewed under an earlier gate version
+   * are replayed on this day with today's captures, instead of needing a review by the current version.
+   */
+  releaseDay?: string;
 }
 
 type UnknownRecord = Record<string, unknown>;
@@ -283,7 +288,7 @@ export async function runChangedRules(options: ChangedRulesOptions): Promise<Cha
       const before = baseText(base, path, root);
       for (const change of changedDocuments(before, parsed, moved)) {
         changed.add(change.rule.id);
-        checks.push({ file: path, ...change });
+        checks.push({ file: path, ...change, ...(options.releaseDay ? { release: true } : {}) });
       }
       revisions.push(...calendarRevisionIssues(before, parsed, path));
     }
@@ -301,7 +306,11 @@ export async function runChangedRules(options: ChangedRulesOptions): Promise<Cha
     for (const change of checks) {
       const rule = byId.get(change.rule.id);
       if (!rule || isAuxiliaryReviewChange(change.before, rule)) continue;
-      const at = rule.provenance.checks?.find(({ tool }) => tool === gateVersion)?.at ?? rule.provenance.reviewedAt;
+      // A later refresh replaces the capture an earlier trail read, so that trail replays on the release day.
+      const at =
+        options.releaseDay && hasEarlierTrail(rule)
+          ? options.releaseDay
+          : (rule.provenance.checks?.find(({ tool }) => tool === gateVersion)?.at ?? rule.provenance.reviewedAt);
       const group = byDate.get(at) ?? [];
       group.push(change);
       byDate.set(at, group);

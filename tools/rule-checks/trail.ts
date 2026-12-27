@@ -2,6 +2,8 @@ import { isDeepStrictEqual } from "node:util";
 import { isIsoDate, type RegistryV2Rule } from "../../src/registry.js";
 import type { RuleLintIssue } from "../../src/rule-lint.js";
 import { canonicalByLegacy } from "../importers/canonical.js";
+import { previousGateVersions } from "../../src/evidence-gates.js";
+import { replayProblems } from "../safety/release-replay.js";
 import { authorityTool, gateVersion } from "./gates.js";
 import type { RuleChange, RuleCheck } from "./index.js";
 import type { GateRun } from "./machine/run.js";
@@ -12,6 +14,29 @@ function report(file: string, ruleId: string, message: string): RuleLintIssue {
 
 export function isMachineTool(tool: string): boolean {
   return tool.startsWith("ebb-gates@") || tool.startsWith("ebb-gates-authority@");
+}
+
+const isEarlierGate = (tool: string | undefined) => previousGateVersions.some((version) => version === tool);
+
+/** True when the recorded run comes from an earlier check set only. */
+export function hasEarlierTrail(rule: RegistryV2Rule): boolean {
+  const checks = rule.provenance?.checks ?? [];
+  return !checks.some(({ tool }) => tool === gateVersion) && checks.some(({ tool }) => isEarlierGate(tool));
+}
+
+// A release spans many check-set versions. A rule reviewed under an earlier one keeps that review
+// when today's gates do not regress on it. A new rule also has to pass every current gate.
+function earlierTrailIssues({ file, before }: RuleChange, rule: RegistryV2Rule, evaluated: readonly GateRun[]) {
+  const { reviewer, checks = [] } = rule.provenance;
+  if (!before && !checks.some(({ tool }) => tool === reviewer && isEarlierGate(tool)))
+    return [report(file, rule.id, `A new rule needs a review by ${gateVersion} or an earlier gate version`)];
+  return replayProblems(rule, before !== undefined, [...evaluated]).map((check) =>
+    report(
+      file,
+      rule.id,
+      `${check}: ${evaluated.find(({ entry }) => entry.check === check)?.reason ?? "regressed since its review"}`,
+    ),
+  );
 }
 
 function withoutChecks(rule: RegistryV2Rule) {
@@ -51,10 +76,12 @@ export function isAuxiliaryReviewChange(before: RuleChange["before"], rule: Regi
 }
 
 export function gateTrailIssues(
-  { file, before }: RuleChange,
+  change: RuleChange,
   rule: RegistryV2Rule,
   evaluated: readonly GateRun[],
 ): RuleLintIssue[] {
+  const { file, before } = change;
+  if (change.release && hasEarlierTrail(rule)) return earlierTrailIssues(change, rule, evaluated);
   const issues: RuleLintIssue[] = [];
   const { reviewer, reviewedAt, checks = [] } = rule.provenance;
   const entries = evaluated.map(({ entry }) => entry);
@@ -86,8 +113,8 @@ export function gateTrailIssues(
   return issues;
 }
 
-const trail: RuleCheck = ({ file, rule, before }) => {
-  if (before) return {};
+const trail: RuleCheck = ({ file, rule, before, release }) => {
+  if (before || (release && hasEarlierTrail(rule as unknown as RegistryV2Rule))) return {};
   const provenance = rule.provenance as RegistryV2Rule["provenance"] | undefined;
   if (
     !provenance ||

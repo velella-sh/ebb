@@ -11,7 +11,13 @@ import { restoredBase } from "./revert.js";
 // First supported safety-net baseline. Earlier registry changes were reviewed before these gates existed.
 const adoptionBase = "6ef1234c";
 
-export async function runSafetyChecks(base: string, accuracyBase: string, summaryPath?: string, bridge = false) {
+export async function runSafetyChecks(
+  base: string,
+  accuracyBase: string,
+  summaryPath?: string,
+  bridge = false,
+  release = false,
+) {
   const head = git(["rev-parse", "HEAD"]).trim();
   const rollbackBase = restoredBase(base, head);
   const day = git(["show", "-s", "--format=%cs", head]).trim();
@@ -19,9 +25,10 @@ export async function runSafetyChecks(base: string, accuracyBase: string, summar
   const gates = await runChangedRules({
     ...(rollbackBase ? {} : { base: bridge ? softwareSnapshot : base }),
     ...(summaryPath ? { summaryPath } : {}),
+    ...(release ? { releaseDay: day } : {}),
   });
   const accuracy = await checkAccuracy(rollbackBase ?? accuracyBase, summaryPath);
-  const canary = await checkCanary(rollbackBase ?? base, day, summaryPath, bridge);
+  const canary = await checkCanary(rollbackBase ?? base, day, summaryPath, bridge, release);
   return { gates: replayed && gates.passed, accuracy: accuracy.passed, canary };
 }
 
@@ -40,24 +47,31 @@ async function main() {
     const summary = process.env.GITHUB_STEP_SUMMARY;
     const rollback = restoredBase(base, head);
     const day = git(["show", "-s", "--format=%cs", head]).trim();
+    // These modes diff against the last data release, which can be many gate and vector versions back.
+    const release = mode === "release" || mode === "candidate";
     const result =
       check === "gates"
         ? {
             gates: (
-              await runChangedRules({ ...(rollback ? {} : { base }), ...(summary ? { summaryPath: summary } : {}) })
+              await runChangedRules({
+                ...(rollback ? {} : { base }),
+                ...(summary ? { summaryPath: summary } : {}),
+                ...(release ? { releaseDay: day } : {}),
+              })
             ).passed,
           }
         : check === "accuracy"
           ? { accuracy: (await checkAccuracy(rollback ?? base, summary)).passed }
           : check === "canary"
-            ? { canary: await checkCanary(rollback ?? base, day, summary) }
+            ? { canary: await checkCanary(rollback ?? base, day, summary, false, release) }
             : await runSafetyChecks(
                 base,
-                mode === "release" || mode === "candidate" ? "HEAD" : ref,
+                release ? "HEAD" : ref,
                 summary,
                 mode === "release" &&
                   base === adoptionBase &&
                   spawnSync("git", ["merge-base", "--is-ancestor", softwareSnapshot, head]).status === 0,
+                release,
               );
     const message = `Data safety checks: ${JSON.stringify(result)}\n`;
     process.stdout.write(message);
