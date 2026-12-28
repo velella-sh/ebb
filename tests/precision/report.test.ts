@@ -24,6 +24,18 @@ test("offline audit records unavailable evidence and reuses the weekly sample", 
   assert.equal(group.precision, 0);
   write("tools/rule-checks/evidence.json", "invalid");
   assert.equal(run("precision/report").status, 0);
+
+  write("tools/rule-checks/evidence.json", JSON.stringify({ captures: [] }));
+  registry.rules.push({ ...rule, id: rule.id + ".later" });
+  write("registry/android.json", JSON.stringify(registry));
+  const refreshed = run("precision/report", "--refresh");
+  assert.equal(refreshed.status, 0, refreshed.stderr);
+  assert.deepEqual(readdirSync(cwd + "/metrics/precision"), [name]);
+  const again: Report = JSON.parse(read("metrics/precision/" + name));
+  assert.deepEqual(
+    again.groups.map((g) => g.ids),
+    report.groups.map((g) => g.ids),
+  );
 });
 
 test("measures evidence resolution before and after on one frozen sample", () => {

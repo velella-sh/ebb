@@ -32,7 +32,7 @@ Correctness is confirmed rules divided by checked rules. It shows — when nothi
 
 ### Sampling and gates
 
-Precision counts independent confirmations divided by all sampled rules. Unverified rules remain in the denominator. It drives the floor and gate below. We use a weekly seed to sample up to 97 entries per importer, targeting ±10 percentage points at 95% confidence. Smaller groups use every rule. Intervals use the Wilson method.
+Precision counts independent confirmations divided by all sampled rules. Unverified rules remain in the denominator. It drives the floor and gate below. We use a weekly seed to sample up to 97 entries per importer, targeting ±10 percentage points at 95% confidence. Smaller groups use every rule. Intervals use the Wilson method. After a verifier changes, a maintainer may run the week's audit again: it reads the same sample and replaces that week's report.
 
 The [0.2.7 baseline](https://github.com/velella-sh/ebb/blob/v0.2.7/metrics/precision/2026-12-19.json) separates importers at or below 67.0% from those at or above 95.9%. A 90% floor allows at most one missed confirmation in ten. After four weeks the higher of this floor and the pooled Wilson lower bound applies. Existing rules stay available. A hold or two consecutive weeks with disagreements pause promotion. The pause column shows precision decisions only. Other safety checks can still block promotion. Manual and community submissions use separate review.
 

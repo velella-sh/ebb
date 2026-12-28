@@ -213,18 +213,24 @@ async function run() {
   const seed = "ebb-precision-" + Math.floor((Date.parse(date) - 4 * 86400000) / 604800000);
   await mkdir(dir, { recursive: true });
   const recheck = process.argv[2] === "--recheck";
-  if (!recheck && (await history()).some((r) => r.seed === seed)) return;
-  const groups = sample(await registryRules("."), seed);
+  const week = recheck ? undefined : (await history()).find((r) => r.seed === seed);
+  if (week && process.argv[2] !== "--refresh") return;
+  const rules = await registryRules(".");
+  const byId = new Map(rules.map((rule) => [rule.id, rule]));
+  // A refresh reads the week's own sample again after the verifiers changed; it never draws a new one.
+  const groups = week
+    ? week.groups.map((g) => ({ ...g, rules: g.ids.flatMap((id) => byId.get(id) ?? []) }))
+    : sample(rules, seed);
   const results = await verify(groups.flatMap((g) => g.rules));
   const report: Report = {
-    date,
+    date: week?.date ?? date,
     seed,
     groups: groups.map((g) =>
       summarize(g.importer, g.population, new Map(g.rules.map((r) => [r.id, results.get(r.id)!]))),
     ),
   };
   report.totals = checkCounts(report.groups);
-  const file = recheck ? "recheck-0.2.7" : date;
+  const file = recheck ? "recheck-0.2.7" : report.date;
   if (recheck) {
     const baseline: Report = JSON.parse(await readFile(dir + "/2026-12-19.json", "utf8"));
     if (
