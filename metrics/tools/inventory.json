@@ -3174,6 +3174,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/readable.ts",
+      "callers": [
+        "tests/importers/readable.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/repository-archived.ts",
       "callers": [
         "tests/importers/repository-archived.test.ts",

@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url";
 import { writeFile } from "node:fs/promises";
 import { readFile } from "node:fs/promises";
 import { archivedActionsImporter } from "./actions-archived.js";
+import { readableWhenEmpty } from "./readable.js";
 import { readSelection, repositoryArchivedImporter } from "./repository-archived.js";
 import { cleImporter } from "./cle.js";
 import { androidTargetSdkImporter } from "./android-1.js";
@@ -153,7 +154,7 @@ const implementations: readonly RegisteredImporter[] = [
   pythonReleaseLines,
   archivedActionsImporter,
   repositoryArchivedImporter("gem", gemSelection.packages),
-  repositoryArchivedImporter("swift", swiftSelection.packages),
+  readableWhenEmpty(repositoryArchivedImporter("swift", swiftSelection.packages), swiftSelection.packages.length),
   runnerImagesImporter,
   rubyMaintenanceImporter,
   pythonCompatibilityImporter(pythonCompatibilitySelection),

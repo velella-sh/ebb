@@ -16,9 +16,9 @@ export const policy = {
   cleanDryRuns: 2,
 } as const;
 
-/** A batch where nothing passed points at the source or the pipeline, not at a few drafts. */
-export function cleanBatch(rejected: number, promoted: number): boolean {
-  return rejected === 0 || (rejected <= policy.failedDrafts && promoted > 0);
+/** A run where nothing passed points at the source or the pipeline, not at a few drafts. */
+export function cleanBatch(rejected: number, passed: number): boolean {
+  return rejected === 0 || (rejected <= policy.failedDrafts && passed > 0);
 }
 
 export const changeKinds = ["added", "changed", "removed"] as const;
