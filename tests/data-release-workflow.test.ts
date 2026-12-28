@@ -547,7 +547,7 @@ test("the release needs the signed log of the latest stable data release", {
   git() {
     [ -f log-verified ] || return 1
     case "$*" in
-      'fetch --no-tags --depth=1 origin refs/tags/data-v2026.11.11')
+      'fetch --no-tags origin refs/tags/data-v2026.11.11')
         [ "$SCENARIO" != 'missing-release-tag' ] ;;
       'ls-tree FETCH_HEAD -- registry/declared.json')
         if [ "$SCENARIO" = 'prior-index' ]; then echo registry/declared.json; fi ;;
