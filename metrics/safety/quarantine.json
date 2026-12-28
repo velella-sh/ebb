@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52234334825,
+  "lastRun": 52264916501,
   "events": [
     {
       "at": "2026-12-23T15:54:43.276Z",
@@ -76,14 +76,23 @@
       "reasons": [
         "publisher spike: library"
       ]
+    },
+    {
+      "at": "2026-12-28T09:49:13.668Z",
+      "run": "52264916501",
+      "event": "confirmed",
+      "hash": "8d37effc0524d1575bf395bd4fff449895447929c16765defe3a834f90612aaa",
+      "reasons": [
+        "publisher spike: library"
+      ]
     }
   ],
   "resumeAfterFailures": {
-    "changed": "container.ruby.eol-3.3-and-older"
+    "changed": "container.couchbase.eol-7.2-and-older"
   },
   "pending": {
     "hash": "8d37effc0524d1575bf395bd4fff449895447929c16765defe3a834f90612aaa",
-    "confirmed": false,
+    "confirmed": true,
     "items": {
       "container.amazonlinux.eol-2018.03-and-older": "b47803fd537cd21e",
       "container.clickhouse.eol-26.3-and-older": "9aa15a4d2b974295",
