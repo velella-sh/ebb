@@ -212,7 +212,10 @@ function addDatedLines(rule: RegistryV2Rule, byLine: Map<string, LineCandidate>,
     const upper = minor === undefined ? `${major + 1}.0.0` : `${major}.${minor + 1}.0`;
     const vers = `vers:${scheme}/>=${lower}|<${upper}`;
     if (ruleCoversLineRange(rule.vers, vers)) {
-      byLine.set(id, chooseLine(byLine.get(id), { rule, lower, scheme, vers, deadline, start: lineStart(rule, line) }, asOf));
+      byLine.set(
+        id,
+        chooseLine(byLine.get(id), { rule, lower, scheme, vers, deadline, start: lineStart(rule, line) }, asOf),
+      );
     }
   }
 }

@@ -134,9 +134,7 @@ export function extensionDrafts(responses: Responses) {
   }
   const action = (browser: string) => ({
     replacement: "action",
-    replacements: [
-      { purl: prefix + browser + "/manifest-key/action", name: "action", kind: "successor" as const },
-    ],
+    replacements: [{ purl: prefix + browser + "/manifest-key/action", name: "action", kind: "successor" as const }],
   });
   if (
     read("migration").includes(

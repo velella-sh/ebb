@@ -324,7 +324,7 @@ test("extension claims require exact vendor scope, dates, symbols and successors
     await readFile("registry/shards/infrastructure/06-browser-extensions.json", "utf8"),
   );
   const captures = new Map((await readGateEvidence(".")).captures.map((c) => [c.url, c]));
-  assert.equal(rules.length, 5);
+  assert.equal(rules.length, 9);
   for (const rule of rules) {
     assert.ok(extensionClaim(rule, captures), rule.id);
     for (const patch of [
@@ -402,6 +402,7 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/rule-checks/machine/runner.ts",
   ];
   const digests: Record<string, string> = {
+    "ebb-gates@69": "da0aefe867f365de9c394401ff4400c146cb82caaf8cb3aa038964990fb3d07e",
     "ebb-gates@68": "841c728222c1c13b91298e9a1e0948f424c5cd79a5823d9cd5be3f5ca890dda3",
     "ebb-gates@67": "53dd1a71aaff83087d701ead0a2d3a653b0e14b97a1e59f47858a365e2987d76",
     "ebb-gates@66": "c948593d45df228a9327ad0f167e87fd0c6eaaefc87a571429fd6c13c25bc52b",
