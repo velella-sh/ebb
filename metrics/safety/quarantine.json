@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52234334825,
+  "lastRun": 52264916501,
   "events": [
     {
       "at": "2026-12-27T21:18:11.642Z",
@@ -22,33 +22,51 @@
       "reasons": [
         "publisher spike: github-runner"
       ]
+    },
+    {
+      "at": "2026-12-28T09:59:00.799Z",
+      "run": "52264916501",
+      "event": "confirmed",
+      "hash": "5619e43e1b289ea9dc4668c1b59558b56d0c5a5f420a8b74ad74c09a8a7feb36",
+      "reasons": [
+        "publisher spike: github-runner"
+      ]
+    },
+    {
+      "at": "2026-12-28T09:59:00.799Z",
+      "run": "52264916501",
+      "event": "held",
+      "hash": "5619e43e1b289ea9dc4668c1b59558b56d0c5a5f420a8b74ad74c09a8a7feb36",
+      "reasons": [
+        "publisher spike: github-runner"
+      ]
     }
   ],
-  "pending": {
-    "hash": "fd4545ded0171773119a20c5e19346844779723401e8bd1fb012051be19c2d86",
-    "confirmed": true,
-    "items": {
-      "github-actions.runner.macos-10-15": "db48ea500a9e98f7",
-      "github-actions.runner.macos-11": "4fc63c3cf5d58add",
-      "github-actions.runner.macos-12": "42c430c4341852be",
-      "github-actions.runner.macos-13": "b0ecb9902a84372c",
-      "github-actions.runner.macos-14": "e9589d959399e601",
-      "github-actions.runner.macos-14-large": "01eaa0774b2fa986",
-      "github-actions.runner.macos-14-xlarge": "49de03ad4e2fe1ef",
-      "github-actions.runner.macos-15": "776c4ad97cc29630",
-      "github-actions.runner.macos-15-intel": "208e7b1c1588a6be",
-      "github-actions.runner.macos-15-large": "8610b6ae0fa523b5",
-      "github-actions.runner.macos-15-xlarge": "be08d60a70d71ad4",
-      "github-actions.runner.ubuntu-16-04": "b09657db0e4172cd",
-      "github-actions.runner.ubuntu-18-04": "de7c19622e20315c",
-      "github-actions.runner.ubuntu-20-04": "f5db2ab7e554720b",
-      "github-actions.runner.ubuntu-22-04": "d009ccafe5146f74",
-      "github-actions.runner.ubuntu-22-04-arm": "bc1e3605cb07e85f",
-      "github-actions.runner.windows-2016": "6e8610481e36303d",
-      "github-actions.runner.windows-2019": "493c8045217aabc5"
-    }
-  },
   "resumeAfterFailures": {
     "changed": "github-actions.runner.macos-13"
+  },
+  "pending": {
+    "hash": "5619e43e1b289ea9dc4668c1b59558b56d0c5a5f420a8b74ad74c09a8a7feb36",
+    "confirmed": false,
+    "items": {
+      "github-actions.runner.macos-10-15": "d43e8b928089a99d",
+      "github-actions.runner.macos-11": "fce3fcd8476666c8",
+      "github-actions.runner.macos-12": "011052045924d14c",
+      "github-actions.runner.macos-13": "b271e84bd6f8474f",
+      "github-actions.runner.macos-14": "464a408c9fe3b2d6",
+      "github-actions.runner.macos-14-large": "01eaa0774b2fa986",
+      "github-actions.runner.macos-14-xlarge": "e9f9693662ac4720",
+      "github-actions.runner.macos-15": "2be2d6369ad8f551",
+      "github-actions.runner.macos-15-intel": "208e7b1c1588a6be",
+      "github-actions.runner.macos-15-large": "8610b6ae0fa523b5",
+      "github-actions.runner.macos-15-xlarge": "05bc4750ec532ec6",
+      "github-actions.runner.ubuntu-16-04": "e208c1c22adeedf6",
+      "github-actions.runner.ubuntu-18-04": "7d6d18ba1a9c5bbb",
+      "github-actions.runner.ubuntu-20-04": "eafa47e82d260877",
+      "github-actions.runner.ubuntu-22-04": "bab3efa30d0c4805",
+      "github-actions.runner.ubuntu-22-04-arm": "e9278088ed5291d3",
+      "github-actions.runner.windows-2016": "cdf451279c3cc386",
+      "github-actions.runner.windows-2019": "77ec8db6ecb68089"
+    }
   }
 }
