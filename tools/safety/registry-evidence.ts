@@ -101,7 +101,9 @@ export async function prepareRegistryEvidence(
     async fetchText(url: string, options?: FetchOptions) {
       const prior = replies.get(url);
       if (prior && !options?.refresh) return prior.body;
-      const body = await live.fetchText(url, { ...options, redirect: "error" });
+      // The vendor moved this page under /en/latest/ on its own host; every other redirect is refused.
+      const redirect = url.startsWith("https://packaging.python.org/") ? "same-origin" : "error";
+      const body = await live.fetchText(url, { ...options, redirect });
       replies.set(url, { url, body, sha256: sha256(body), at: day });
       return body;
     },

@@ -160,6 +160,26 @@ export function compareCanary(
   return { caseChanges, scanChanges, passed: caseChanges.length === 0 && scanChanges.every(({ allowed }) => allowed) };
 }
 
+/** Promoted rules that would change the verdict of a reviewed case. They are held back one by one. */
+export function caseBreakers(
+  before: RegistryV2Rule[],
+  after: RegistryV2Rule[],
+  cases: RuleCase[],
+  promoted: readonly string[],
+): string[] {
+  const matchBefore = caseMatcher(before);
+  const matchAfter = caseMatcher(after);
+  const ids = new Set(promoted);
+  return [
+    ...new Set(
+      cases.flatMap((item) => {
+        const old = matchBefore(item);
+        return matchAfter(item).filter((id) => ids.has(id) && !old.includes(id));
+      }),
+    ),
+  ];
+}
+
 // A release can span specification additions. Preserve every previous input and verdict.
 export function preservesVectors(before: unknown, after: unknown) {
   if (isDeepStrictEqual(before, after)) return true;
