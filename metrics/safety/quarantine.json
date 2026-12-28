@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52234334825,
+  "lastRun": 52264916501,
   "events": [
     {
       "at": "2026-12-23T15:52:55.464Z",
@@ -103,14 +103,32 @@
       "reasons": [
         "publisher spike: www.nuget.org"
       ]
+    },
+    {
+      "at": "2026-12-28T12:32:58.135Z",
+      "run": "52264916501",
+      "event": "confirmed",
+      "hash": "0c2fa4bb8e046072773e2c479c5a4e5c573f755973d9dabf848b7722ba9c542f",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
+    },
+    {
+      "at": "2026-12-28T12:32:58.135Z",
+      "run": "52264916501",
+      "event": "held",
+      "hash": "0c2fa4bb8e046072773e2c479c5a4e5c573f755973d9dabf848b7722ba9c542f",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
     "added": "dotnet.package.acme-efcore.7f94bb1226b1.deprecated-1-1-1",
-    "changed": "dotnet.package.aspire-hosting-azure-storage.27b33a2c9325.deprecated-8-0-0"
+    "changed": "dotnet.package.aspire-hosting-orchestration-linux-x64.250732f61c00.deprecated-8-0-0"
   },
   "pending": {
-    "hash": "7056eff53c407aabc5299adad34d4683803115b55b70c2df89e92719ba34e9d5",
+    "hash": "0c2fa4bb8e046072773e2c479c5a4e5c573f755973d9dabf848b7722ba9c542f",
     "confirmed": false,
     "items": {
       "dotnet.package.a3-backend-persistence.1e807c0f985f.deprecated-2-0-9": "1836110cefae4bb7",
@@ -397,6 +415,7 @@
       "dotnet.package.customenvironmentconfig.deprecated-1-0-0": "3e76ece1bb5e8214",
       "dotnet.package.datadog-azureappservices-dotnet.384562009b2d.deprecated-1-0-0": "666d1f44996b9295",
       "dotnet.package.dbfacade.deprecated-0-0-1": "7ecaa8332c313a4c",
+      "dotnet.package.deepseek-ocr2-bundled.83c62a45af94.deprecated-1-0-0": "f797fae1b87c3374",
       "dotnet.package.devprime-cli.66a2a89f6580.deprecated-5-5-100": "036868eb9dd2817b",
       "dotnet.package.devprime-cli.66a2a89f6580.deprecated-9-0-0": "da2ec921e0e1beb2",
       "dotnet.package.devsoftxela-librarydsx.5b6bbe13e21b.deprecated-1-0-21": "1e7b73060d3816d8",
