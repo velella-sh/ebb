@@ -4306,6 +4306,17 @@
       "path": "tools/precision/verify-frameworks.ts",
       "callers": [
         "tests/precision/verify-frameworks.test.ts",
+        "tools/precision/report.ts",
+        "tools/precision/verify-lines.ts"
+      ],
+      "folder": "tools/precision",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/precision/verify-lines.ts",
+      "callers": [
+        "tests/precision/verify-lines.test.ts",
         "tools/precision/report.ts"
       ],
       "folder": "tools/precision",
@@ -4341,7 +4352,8 @@
         "tools/precision/verify-models.ts",
         "tools/precision/verify-scattered.ts",
         "tools/precision/verify-vendor.ts",
-        "tools/precision/verify-manual.ts"
+        "tools/precision/verify-manual.ts",
+        "tools/precision/verify-lines.ts"
       ],
       "folder": "tools/precision",
       "unused": false,
@@ -4352,7 +4364,8 @@
       "callers": [
         "tests/precision/verify-scattered.test.ts",
         "tools/precision/report.ts",
-        "tools/precision/verify-manual.ts"
+        "tools/precision/verify-manual.ts",
+        "tools/precision/verify-lines.ts"
       ],
       "folder": "tools/precision",
       "unused": false,
@@ -4368,7 +4381,8 @@
         "tools/precision/verify-frameworks.ts",
         "tools/precision/verify-models.ts",
         "tools/precision/verify-scattered.ts",
-        "tools/precision/verify-manual.ts"
+        "tools/precision/verify-manual.ts",
+        "tools/precision/verify-lines.ts"
       ],
       "folder": "tools/precision",
       "unused": false,
