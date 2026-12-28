@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52158147708,
+  "lastRun": 52234334825,
   "events": [
     {
       "at": "2026-12-23T16:03:32.093Z",
@@ -85,10 +85,19 @@
       "reasons": [
         "publisher spike: kubernetes/feature-gate"
       ]
+    },
+    {
+      "at": "2026-12-28T07:03:20.634Z",
+      "run": "52234334825",
+      "event": "confirmed",
+      "hash": "49867ff272a7db05a15147070533969a5b906884c12b3f752880a247bb741944",
+      "reasons": [
+        "publisher spike: kubernetes/feature-gate"
+      ]
     }
   ],
   "pending": {
-    "hash": "87305f048a3180b84f9c0e6490f1a86afc84b21a5cacdfe0c12bdce11c0c8543",
+    "hash": "49867ff272a7db05a15147070533969a5b906884c12b3f752880a247bb741944",
     "confirmed": false,
     "items": {
       "kubernetes.feature-gate.admissionwebhookmatchconditions.removed": "d6cce1374e7896be",
@@ -246,5 +255,8 @@
       "kubernetes.feature-gate.workloadawarepreemption.removed": "b2ca3b03cdb224ee",
       "kubernetes.feature-gate.zerolimitednominalconcurrencyshares.removed": "b2f2691a76665436"
     }
+  },
+  "resumeAfterFailures": {
+    "changed": "kubernetes.feature-gate.allowservicelbstatusonnonlb.removed"
   }
 }
