@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52158147708,
+  "lastRun": 52234334825,
   "events": [
     {
       "at": "2026-12-23T16:34:49.434Z",
@@ -60,14 +60,38 @@
         "publisher spike: api.osv.dev",
         "publisher spike: index.crates.io"
       ]
+    },
+    {
+      "at": "2026-12-28T07:34:15.645Z",
+      "run": "52234334825",
+      "event": "confirmed",
+      "hash": "5d40106a2d30db7719755de5623bfb385f847f29eb010b65773865f9c386036e",
+      "reasons": [
+        "event share shifted: deprecated",
+        "event share shifted: removed",
+        "publisher spike: api.osv.dev",
+        "publisher spike: index.crates.io"
+      ]
+    },
+    {
+      "at": "2026-12-28T07:34:15.645Z",
+      "run": "52234334825",
+      "event": "held",
+      "hash": "5d40106a2d30db7719755de5623bfb385f847f29eb010b65773865f9c386036e",
+      "reasons": [
+        "event share shifted: deprecated",
+        "event share shifted: removed",
+        "publisher spike: api.osv.dev",
+        "publisher spike: index.crates.io"
+      ]
     }
   ],
   "resumeAfterFailures": {
     "changed": "rust.crate.ansi-term.unmaintained"
   },
   "pending": {
-    "hash": "c478c809749796b0f74a9b8ba5b821240c0d0d79199949e6cb085a968d0231b0",
-    "confirmed": true,
+    "hash": "5d40106a2d30db7719755de5623bfb385f847f29eb010b65773865f9c386036e",
+    "confirmed": false,
     "items": {
       "rust.crate.aead.yanked": "f34e29b20493dfe5",
       "rust.crate.aes-gcm.yanked": "fe6b918c21be0609",
@@ -298,6 +322,7 @@
       "rust.crate.fastrand.yanked": "600ea9844874accc",
       "rust.crate.fehler.unmaintained": "1f1317556edd02e0",
       "rust.crate.ffi-utils.unmaintained": "07d4a9059364b190",
+      "rust.crate.field-offset.yanked": "43f9704db1b3352b",
       "rust.crate.filesystem.unmaintained": "14a659ff99d45fba",
       "rust.crate.filetime.yanked": "7508f94442d4bf68",
       "rust.crate.fixedbitset.yanked": "fb37222833e958fe",
