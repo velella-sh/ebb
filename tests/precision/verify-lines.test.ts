@@ -98,3 +98,45 @@ test("Laravel 5 releases are read one minor line at a time", async () => {
   assert.equal(await verifyFramework(subject("2020-08-30"), vendor), "agree");
   assert.equal(await verifyFramework(subject("2020-02-29"), vendor), "disagree");
 });
+
+test("Ubuntu, RabbitMQ, AWS Java and Node 20 readers confirm and contradict claims", async () => {
+  const ubuntu = "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv";
+  const rabbitmq = "https://www.rabbitmq.com/release-information";
+  const aws = "https://raw.githubusercontent.com/aws/aws-sdk-java/master/README.md";
+  const blog = "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/";
+  const action = (tag: string) => `https://raw.githubusercontent.com/o/a/${tag}/action.yml`;
+  const sources: Record<string, string> = {
+    [ubuntu]: "version,codename,series,created,release,eol\n25.04,Plucky,plucky,2024-10-31,2025-04-17,2026-01-15",
+    [rabbitmq]: "<p> 4.3.0 </p><p>Release Notes</p> <b>23 Apr 2026</b> <b>31 Jan 2027</b> <b>30 Apr 2028</b>",
+    [aws]: "[The AWS SDK for Java 1.x reached end-of-support on December 31, 2025][post]",
+    "https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-ec2/maven-metadata.xml":
+      "<artifactId>aws-java-sdk-ec2</artifactId>",
+    [blog]: "<h1>Node 20 is no longer available in GitHub Actions</h1>",
+    [action("v1.0.0")]: 'runs:\n  using: "node20"\n',
+    [action("v2.0.0")]: 'runs:\n  using: "node24"\n',
+  };
+  const vendor = async (url: string) => sources[url]!;
+  const runtime = (vers: string) => ({
+    ...rule(blog, "pkg:github/o/a", vers, "end-of-support", "2026-09-23", "o/a@v2.0.0 or later"),
+    sources: [blog, action("v1.0.0"), action("v2.0.0")].map((url) => ({ url })),
+  });
+  const cases: [RegistryV2Rule, string | undefined][] = [
+    [rule(ubuntu, "pkg:generic/ubuntu", "semver/>=25.4.0|<25.5.0", "end-of-life", "2026-01-15"), "agree"],
+    [rule(ubuntu, "pkg:generic/ubuntu", "semver/>=25.4.0|<25.5.0", "end-of-life", "2026-01-16"), "disagree"],
+    [rule(rabbitmq, "pkg:generic/rabbitmq", "semver/>=4.3.0|<4.4.0", "scheduled-end-of-life", "2027-01-31"), "agree"],
+    [rule(rabbitmq, "pkg:generic/rabbitmq", "semver/>=4.3.0|<4.4.0", "end-of-life", "2027-01-31"), "disagree"],
+    [
+      rule(aws, "pkg:maven/com.amazonaws/aws-java-sdk-ec2", "maven/>=1.0.0|<2.0.0", "end-of-support", "2025-12-31"),
+      "agree",
+    ],
+    [
+      rule(aws, "pkg:maven/com.amazonaws/aws-java-sdk-ec2", "maven/>=1.0.0|<2.0.0", "end-of-support", "2026-01-01"),
+      "disagree",
+    ],
+    [runtime("semver/<2.0.0") as RegistryV2Rule, "agree"],
+    // A range that reaches the successor is not the claim the manifests support.
+    [runtime("semver/<=2.0.0") as RegistryV2Rule, undefined],
+  ];
+  for (const [subject, expected] of cases)
+    assert.equal(await verifyLines(subject, vendor), expected, `${subject.purl} ${subject.vers} ${subject.deadline}`);
+});
