@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52234334825,
+  "lastRun": 52264916501,
   "events": [
     {
       "at": "2026-12-23T15:53:53.640Z",
@@ -73,13 +73,31 @@
       "reasons": [
         "publisher spike: www.nuget.org"
       ]
+    },
+    {
+      "at": "2026-12-28T09:47:17.537Z",
+      "run": "52264916501",
+      "event": "confirmed",
+      "hash": "069be5d0bb781a8449f6657c561d44d6b0cbad7e8af7b37e2eb307f693af783b",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
+    },
+    {
+      "at": "2026-12-28T09:47:17.537Z",
+      "run": "52264916501",
+      "event": "held",
+      "hash": "069be5d0bb781a8449f6657c561d44d6b0cbad7e8af7b37e2eb307f693af783b",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
     "added": "dotnet.package.acl-core.cc1f45615f2b.deprecated-3-3-23"
   },
   "pending": {
-    "hash": "28936f9f2fa196ef8a932f6168fc4ae51cd90547724e5e863399080cfaf11b77",
+    "hash": "069be5d0bb781a8449f6657c561d44d6b0cbad7e8af7b37e2eb307f693af783b",
     "confirmed": false,
     "items": {
       "dotnet.package.a3-backend-persistence.1e807c0f985f.deprecated-2-0-9": "47ad7ed210b24ac4",
@@ -713,6 +731,7 @@
       "dotnet.package.datadog-azureappservices-dotnet.384562009b2d.deprecated-1-3-3": "9a193afedc3526a0",
       "dotnet.package.datadog-trace.28f50f6db46d.deprecated-1-26-3": "7d35ae4d28c6f296",
       "dotnet.package.dbfacade.deprecated-0-0-1": "ffb4f86b7d2d4327",
+      "dotnet.package.deepseek-ocr2-bundled.83c62a45af94.deprecated-1-0-0": "8e3c95644c5479a4",
       "dotnet.package.defement-shortcuts.d6115060b871.deprecated-1-0-0": "f7d30f07ab141454",
       "dotnet.package.devprime-cli.66a2a89f6580.deprecated-5-5-100": "60c48b2215e47d59",
       "dotnet.package.devprime-cli.66a2a89f6580.deprecated-6-0-72": "c3022d13b05cf490",
@@ -1120,6 +1139,7 @@
       "dotnet.package.heroicsoft-netforge-results.54c6bb874c30.deprecated-1-0-0": "1850d2f1b130e60e",
       "dotnet.package.hi-ltd-windows.7f2904a4e1d3.deprecated-2026-7-14-1607": "bdcae77ad2f8d60a",
       "dotnet.package.highcharts-js.ae3cc4983142.deprecated-7-1-2": "5b9dadaff4716294",
+      "dotnet.package.hitsexportengine.deprecated-2-8-15": "dc83be5c7eeba228",
       "dotnet.package.honu-maui-wizard.a4411af513a5.deprecated-10-0-1": "c4884b78b7592eab",
       "dotnet.package.hopex-applicationserver-commons.0405e0ef1c8f.deprecated-0-85-31922": "cd394df7bf66899a",
       "dotnet.package.hopex-applicationserver-sitemodule.2a9e676d7160.deprecated-0-85-31922": "5c2a78f487b46468",
@@ -1326,6 +1346,8 @@
       "dotnet.package.lime-transport-tcp.cf7c9d4b63b1.deprecated-0-2-171": "7979a354c2abfb78",
       "dotnet.package.lime-transport-tcp.cf7c9d4b63b1.deprecated-0-4-25": "0044a63cd5863b72",
       "dotnet.package.lime-transport-tcp.cf7c9d4b63b1.deprecated-0-7-26": "76e9ab814794c4dd",
+      "dotnet.package.ling-audit.b13d080a085c.deprecated-1-0-0": "1d830e6bbc62f88c",
+      "dotnet.package.ling-audit.b13d080a085c.deprecated-1-1-0": "ff23b04b77f31e5c",
       "dotnet.package.lingfan-media-avalonia-android.67e3f24849f2.deprecated-0-2-0": "e7788622520adb90",
       "dotnet.package.lingfan-media-avalonia.f958bf760951.deprecated-0-2-0": "9b9e6048a020d6e1",
       "dotnet.package.lingfan-media-maui.b10b7f53e602.deprecated-0-2-1": "f3def0838d5fb55c",
