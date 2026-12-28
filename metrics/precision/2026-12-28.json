@@ -360,10 +360,10 @@
     },
     {
       "sampled": 62,
-      "checked": 47,
-      "confirmed": 47,
+      "checked": 31,
+      "confirmed": 31,
       "disagreed": 0,
-      "coverage": 0.7580645161290323,
+      "coverage": 0.5,
       "correctness": 1,
       "importer": "dev-tools",
       "population": 62,
@@ -432,27 +432,43 @@
         "infrastructure.perl.end-of-life-5.22"
       ],
       "size": 62,
-      "precision": 0.7580645161290323,
+      "precision": 0.5,
       "interval": [
-        0.6384725574675496,
-        0.8475423631905146
+        0.37922532216457727,
+        0.6207746778354227
       ],
       "disagreements": [],
       "unverified": [
         "infrastructure.nixos.end-of-life-26.05",
+        "infrastructure.godot.end-of-life-4.1",
+        "infrastructure.godot.end-of-life-1.1",
+        "infrastructure.godot.end-of-life-4.2",
+        "infrastructure.godot.end-of-life-2.1",
         "infrastructure.nixos.end-of-life-26.11",
         "infrastructure.julia.end-of-life-1.6",
         "infrastructure.nixos.end-of-life-25.05",
+        "infrastructure.godot.end-of-life-3.3",
+        "infrastructure.godot.end-of-life-3.5",
+        "infrastructure.godot.end-of-life-2.0",
         "php.drupal.end-of-life-9",
         "php.magento.end-of-life-2.3",
+        "infrastructure.godot.end-of-life-4.4",
+        "infrastructure.godot.end-of-life-3.4",
         "infrastructure.unity.end-of-life-2021.3",
+        "infrastructure.godot.end-of-life-4.5",
         "php.wordpress.end-of-life-4.1-4.6",
         "infrastructure.nixos.end-of-life-25.11",
         "php.drupal.end-of-life-7",
         "php.drupal.end-of-life-6",
         "php.drupal.end-of-life-8",
+        "infrastructure.godot.end-of-life-1.0",
+        "infrastructure.godot.end-of-life-3.0",
         "infrastructure.unity.end-of-life-6000.0",
+        "infrastructure.godot.end-of-life-4.0",
         "infrastructure.nixos.end-of-life-24.11",
+        "infrastructure.godot.end-of-life-3.1",
+        "infrastructure.godot.end-of-life-3.2",
+        "infrastructure.godot.end-of-life-4.3",
         "infrastructure.unity.end-of-life-6000.3"
       ]
     },
@@ -626,10 +642,10 @@
     },
     {
       "sampled": 8,
-      "checked": 1,
-      "confirmed": 1,
+      "checked": 8,
+      "confirmed": 8,
       "disagreed": 0,
-      "coverage": 0.125,
+      "coverage": 1,
       "correctness": 1,
       "importer": "distro-ubuntu",
       "population": 8,
@@ -644,21 +660,13 @@
         "container.host-ubuntu.eol-22.10"
       ],
       "size": 8,
-      "precision": 0.125,
+      "precision": 1,
       "interval": [
-        0.02241690886329618,
-        0.4708948057698615
+        0.6755843804891231,
+        1
       ],
       "disagreements": [],
-      "unverified": [
-        "container.host-ubuntu.eol-25.04",
-        "container.host-ubuntu.eol-25.10",
-        "container.host-ubuntu.eol-27.04",
-        "container.host-ubuntu.eol-24.10",
-        "container.host-ubuntu.eol-23.10",
-        "container.host-ubuntu.eol-23.04",
-        "container.host-ubuntu.eol-22.10"
-      ]
+      "unverified": []
     },
     {
       "sampled": 6,
@@ -1392,11 +1400,11 @@
     },
     {
       "sampled": 15,
-      "checked": 0,
-      "confirmed": 0,
+      "checked": 5,
+      "confirmed": 5,
       "disagreed": 0,
-      "coverage": 0,
-      "correctness": null,
+      "coverage": 0.3333333333333333,
+      "correctness": 1,
       "importer": "github-actions-runtime",
       "population": 15,
       "ids": [
@@ -1417,28 +1425,23 @@
         "github-actions.github-profile-summary-cards.node20"
       ],
       "size": 15,
-      "precision": 0,
+      "precision": 0.3333333333333333,
       "interval": [
-        0,
-        0.20388926630434784
+        0.15176100694691236,
+        0.5828687484878702
       ],
       "disagreements": [],
       "unverified": [
         "github-actions.wrangler-action.node20",
-        "github-actions.actions-gh-pages.node20",
-        "github-actions.ftp-deploy-action.node20",
         "github-actions.git-auto-commit-action.node20",
         "github-actions.paths-filter.node20",
         "github-actions.setup-php.node20",
         "github-actions.create-pull-request.node20",
         "github-actions.setup-php.node12",
         "github-actions.wrangler-action.node16",
-        "github-actions.github-profile-3d-contrib.node20",
         "github-actions.actions-gh-pages.node16",
         "github-actions.setup-php.node16",
-        "github-actions.setup-gcloud.node20",
-        "github-actions.github-pages-deploy-action.node20",
-        "github-actions.github-profile-summary-cards.node20"
+        "github-actions.setup-gcloud.node20"
       ]
     },
     {
@@ -2231,10 +2234,10 @@
     },
     {
       "sampled": 97,
-      "checked": 38,
-      "confirmed": 38,
+      "checked": 40,
+      "confirmed": 40,
       "disagreed": 0,
-      "coverage": 0.3917525773195876,
+      "coverage": 0.41237113402061853,
       "correctness": 1,
       "importer": "manual",
       "population": 959,
@@ -2338,17 +2341,16 @@
         "kubernetes.rbac-authorization-k8s-io.role.v1beta1.removed"
       ],
       "size": 97,
-      "precision": 0.3917525773195876,
+      "precision": 0.41237113402061853,
       "interval": [
-        0.3005113767877911,
-        0.49124123324616303
+        0.31957165687936323,
+        0.5118471226719331
       ],
       "disagreements": [],
       "unverified": [
         "npm.package.left-pad.deprecated",
         "java.cle.maven.28287.36d4cb9d46b0e878",
         "java.api.sun-misc-base64.removed",
-        "serverless.google-appengine-runtime.go113",
         "terraform.cli.end-of-support-1.15",
         "infrastructure.linux.lts-eol-6.12",
         "npm.package.react-native.0.77-to-0.84.end-of-support",
@@ -2398,7 +2400,6 @@
         "java.cle.maven.28278.18dc95cae120f2e3",
         "python.symbol.gettext.codeset.removed",
         "java.cle.maven.28283.fbe2bd3ac3ee066f",
-        "serverless.google-appengine-runtime.nodejs18",
         "ruby.runtime.eol-2.2",
         "ruby.gem.rails-8.1.scheduled-end-of-life",
         "github-actions.go-dependency-submission.node20",
@@ -2959,10 +2960,10 @@
     },
     {
       "sampled": 97,
-      "checked": 88,
-      "confirmed": 88,
+      "checked": 89,
+      "confirmed": 89,
       "disagreed": 0,
-      "coverage": 0.9072164948453608,
+      "coverage": 0.9175257731958762,
       "correctness": 1,
       "importer": "npm-deprecated-versions",
       "population": 160,
@@ -3066,14 +3067,13 @@
         "npm.package.command-exists.major-0.deprecated"
       ],
       "size": 97,
-      "precision": 0.9072164948453608,
+      "precision": 0.9175257731958762,
       "interval": [
-        0.8329895046109212,
-        0.9504173433565841
+        0.8456221298338819,
+        0.9576178028922946
       ],
       "disagreements": [],
       "unverified": [
-        "npm.package.react-native.major-1000.deprecated",
         "npm.package.wrangler.major-2.deprecated",
         "npm.package.passkit-generator.major-1.deprecated",
         "npm.package.parse-json.major-1.deprecated",
@@ -3109,10 +3109,10 @@
     },
     {
       "sampled": 58,
-      "checked": 34,
-      "confirmed": 34,
+      "checked": 45,
+      "confirmed": 45,
       "disagreed": 0,
-      "coverage": 0.5862068965517241,
+      "coverage": 0.7758620689655172,
       "correctness": 1,
       "importer": "os-releases",
       "population": 58,
@@ -3177,35 +3177,24 @@
         "container.host-windows-server.end-of-active-support-2019"
       ],
       "size": 58,
-      "precision": 0.5862068965517241,
+      "precision": 0.7758620689655172,
       "interval": [
-        0.4579817755925391,
-        0.7037216732186171
+        0.6533863695244156,
+        0.8640646666712843
       ],
       "disagreements": [],
       "unverified": [
-        "container.host-freebsd.end-of-life-13.5",
-        "container.host-freebsd.end-of-life-15.2",
         "container.host-oracle-linux.end-of-active-support-10",
-        "container.host-freebsd.end-of-life-14.3",
-        "container.host-freebsd.end-of-life-15.1",
-        "container.host-freebsd.end-of-life-14.1",
+        "container.host-windows-11-enterprise-education.end-of-life-26h1",
         "container.host-oracle-linux.end-of-active-support-6",
-        "container.host-freebsd.end-of-life-13.4",
         "container.host-oracle-linux.end-of-active-support-7",
-        "container.host-freebsd.end-of-life-15.0",
         "container.host-oracle-linux.end-of-active-support-3",
         "container.host-oracle-linux.end-of-active-support-8",
         "container.host-opensuse-leap.end-of-life-15.6",
-        "container.host-freebsd.end-of-life-13.1",
-        "container.host-freebsd.end-of-life-14.4",
-        "container.host-freebsd.end-of-life-14.2",
-        "container.host-freebsd.end-of-life-14.0",
-        "container.host-freebsd.end-of-life-13.3",
-        "container.host-freebsd.end-of-life-13.0",
-        "container.host-freebsd.end-of-life-14.5",
-        "container.host-freebsd.end-of-life-13.2",
+        "container.host-windows-11-enterprise-education.end-of-life-26h2",
+        "container.host-windows-11-enterprise-education.end-of-life-24h2",
         "container.host-oracle-linux.end-of-active-support-5",
+        "container.host-windows-11-enterprise-education.end-of-life-25h2",
         "container.host-oracle-linux.end-of-active-support-9",
         "container.host-oracle-linux.end-of-active-support-4"
       ]
@@ -3385,11 +3374,11 @@
     },
     {
       "sampled": 6,
-      "checked": 0,
-      "confirmed": 0,
+      "checked": 5,
+      "confirmed": 5,
       "disagreed": 0,
-      "coverage": 0,
-      "correctness": null,
+      "coverage": 0.8333333333333334,
+      "correctness": 1,
       "importer": "platform-aws-java",
       "population": 6,
       "ids": [
@@ -3401,18 +3390,13 @@
         "java.aws-java-sdk.end-of-support-1"
       ],
       "size": 6,
-      "precision": 0,
+      "precision": 0.8333333333333334,
       "interval": [
-        0,
-        0.3903430336530645
+        0.4364905634363539,
+        0.9699474141282696
       ],
       "disagreements": [],
       "unverified": [
-        "java.aws-java-sdk-ec2.end-of-support-1",
-        "java.aws-java-sdk-core.end-of-support-1",
-        "java.aws-java-sdk-dynamodb.end-of-support-1",
-        "java.aws-java-sdk-bom.end-of-support-1",
-        "java.aws-java-sdk-s3.end-of-support-1",
         "java.aws-java-sdk.end-of-support-1"
       ]
     },
@@ -3900,11 +3884,11 @@
     },
     {
       "sampled": 11,
-      "checked": 0,
-      "confirmed": 0,
+      "checked": 4,
+      "confirmed": 4,
       "disagreed": 0,
-      "coverage": 0,
-      "correctness": null,
+      "coverage": 0.36363636363636365,
+      "correctness": 1,
       "importer": "server-software-container",
       "population": 11,
       "ids": [
@@ -3921,23 +3905,19 @@
         "container.server.rabbitmq.4.0"
       ],
       "size": 11,
-      "precision": 0,
+      "precision": 0.36363636363636365,
       "interval": [
-        2.057132194452876e-17,
-        0.2588400172488141
+        0.15166223614131386,
+        0.6462032231083628
       ],
       "disagreements": [],
       "unverified": [
         "container.server.tomcat.9.0",
-        "container.server.rabbitmq.4.3",
         "container.server.cassandra.3.0",
         "container.server.elasticsearch.8",
-        "container.server.rabbitmq.3.12",
         "container.server.rabbitmq.3.13",
         "container.server.rabbitmq.4.1",
-        "container.server.rabbitmq.4.2",
         "container.server.cassandra.3.11",
-        "container.server.rabbitmq.4.4",
         "container.server.rabbitmq.4.0"
       ]
     },
@@ -3996,10 +3976,10 @@
     },
     {
       "sampled": 59,
-      "checked": 47,
-      "confirmed": 47,
+      "checked": 51,
+      "confirmed": 51,
       "disagreed": 0,
-      "coverage": 0.7966101694915254,
+      "coverage": 0.864406779661017,
       "correctness": 1,
       "importer": "server-software-infrastructure",
       "population": 59,
@@ -4065,22 +4045,18 @@
         "infrastructure.server.istio.1.13"
       ],
       "size": 59,
-      "precision": 0.7966101694915254,
+      "precision": 0.864406779661017,
       "interval": [
-        0.6773174503671768,
-        0.8796384514558194
+        0.7546010154508226,
+        0.9296590925031444
       ],
       "disagreements": [],
       "unverified": [
-        "infrastructure.server.rabbitmq.4.3",
-        "infrastructure.server.rabbitmq.4.2",
         "infrastructure.server.apache-http-server.2.2",
         "infrastructure.server.rabbitmq.4.1",
         "infrastructure.server.hashicorp-vault-enterprise.1.21",
         "infrastructure.server.rabbitmq.3.13",
-        "infrastructure.server.rabbitmq.3.12",
         "infrastructure.server.rabbitmq.4.0",
-        "infrastructure.server.rabbitmq.4.4",
         "infrastructure.server.keycloak.26.8",
         "infrastructure.server.hashicorp-vault-enterprise.1.16",
         "infrastructure.server.hashicorp-vault-enterprise.1.19"
@@ -4407,10 +4383,10 @@
   ],
   "totals": {
     "sampled": 2274,
-    "checked": 1905,
-    "confirmed": 1903,
+    "checked": 1928,
+    "confirmed": 1926,
     "disagreed": 2,
-    "coverage": 0.837730870712401,
-    "correctness": 0.9989501312335958
+    "coverage": 0.8478452066842568,
+    "correctness": 0.9989626556016598
   }
 }
