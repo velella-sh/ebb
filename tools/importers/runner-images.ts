@@ -78,9 +78,12 @@ interface ReviewedAnnouncement {
   deadline?: string;
   reason?: string;
   additionalSources?: DraftRule["sources"];
+  labelSources?: Record<string, DraftRule["sources"]>;
   // Labels the announcement tells users to move to, without the ones retired since.
   replacements?: string[];
   alternatives?: string[];
+  // The one label a workflow can be rewritten to, keyed by retiring label; none when the sources name no match.
+  replacement?: Record<string, string>;
   // For a notice that names different moves per label; a label left out gets none.
   byLabel?: Record<string, { replacements: string[]; alternatives?: string[] }>;
 }
@@ -88,15 +91,27 @@ interface ReviewedAnnouncement {
 const reviewedAnnouncements: readonly ReviewedAnnouncement[] = [
   {
     issue: 3287,
+    replacement: { "ubuntu-16.04": "ubuntu-latest" },
     replacements: ["ubuntu-latest"],
     labels: ["ubuntu-16.04"],
     deadline: "2021-09-20",
     bodySha256: "33074468d9996e1a637ceda8530ff62e437a4b58c2e50ee842ef77e431132f66",
   },
-  { issue: 5238, replacements: ["windows-latest", "windows-2022"], labels: ["windows-2016"] },
-  { issue: 5583, replacements: ["macos-latest"], labels: ["macos-10.15"] },
+  {
+    issue: 5238,
+    replacement: { "windows-2016": "windows-2022 or later" },
+    replacements: ["windows-latest", "windows-2022"],
+    labels: ["windows-2016"],
+  },
+  {
+    issue: 5583,
+    replacement: { "macos-10.15": "macos-latest" },
+    replacements: ["macos-latest"],
+    labels: ["macos-10.15"],
+  },
   {
     issue: 6002,
+    replacement: { "ubuntu-18.04": "ubuntu-latest" },
     replacements: ["ubuntu-latest", "ubuntu-22.04"],
     labels: ["ubuntu-18.04"],
     deadline: "2023-04-03",
@@ -110,6 +125,7 @@ const reviewedAnnouncements: readonly ReviewedAnnouncement[] = [
   },
   {
     issue: 10097,
+    replacement: { "macos-11": "macos-latest" },
     replacements: ["macos-latest"],
     labels: ["macos-11"],
     deadline: "2024-06-28",
@@ -129,11 +145,27 @@ const reviewedAnnouncements: readonly ReviewedAnnouncement[] = [
       },
     ],
   },
-  { issue: 10721, replacements: ["macos-latest", "macos-15"], labels: ["macos-12"] },
-  { issue: 11101, replacements: ["ubuntu-latest", "ubuntu-22.04", "ubuntu-24.04"], labels: ["ubuntu-20.04"] },
-  { issue: 12045, replacements: ["windows-2022", "windows-2025"], labels: ["windows-2019"] },
+  {
+    issue: 10721,
+    replacement: { "macos-12": "macos-latest" },
+    replacements: ["macos-latest", "macos-15"],
+    labels: ["macos-12"],
+  },
+  {
+    issue: 11101,
+    replacement: { "ubuntu-20.04": "ubuntu-24.04 or later" },
+    replacements: ["ubuntu-latest", "ubuntu-22.04", "ubuntu-24.04"],
+    labels: ["ubuntu-20.04"],
+  },
+  {
+    issue: 12045,
+    replacement: { "windows-2019": "windows-2022 or later" },
+    replacements: ["windows-2022", "windows-2025"],
+    labels: ["windows-2019"],
+  },
   {
     issue: 13046,
+    replacement: { "macos-13": "macos-15-intel" },
     replacements: ["macos-latest", "macos-15"],
     alternatives: ["macos-15-intel"],
     labels: ["macos-13"],
@@ -143,11 +175,26 @@ const reviewedAnnouncements: readonly ReviewedAnnouncement[] = [
   },
   {
     issue: 13518,
+    replacement: { "macos-14": "macos-26 or later", "macos-14-xlarge": "macos-26-xlarge" },
     replacements: ["macos-latest", "macos-15", "macos-26"],
     labels: ["macos-14", "macos-14-large", "macos-14-xlarge"],
+    byLabel: {
+      "macos-14": { replacements: ["macos-latest", "macos-15", "macos-26"] },
+      "macos-14-large": { replacements: ["macos-latest", "macos-15", "macos-26"] },
+      "macos-14-xlarge": { replacements: ["macos-15-xlarge", "macos-26-xlarge"] },
+    },
+    labelSources: {
+      "macos-14-xlarge": [
+        {
+          title: "GitHub Changelog: macOS 14 runner image retirement",
+          url: "https://github.blog/changelog/2026-10-01-github-actions-macos-14-runner-image-retirement/",
+        },
+      ],
+    },
   },
   {
     issue: 14254,
+    replacement: { "ubuntu-22.04": "ubuntu-24.04 or later", "ubuntu-22.04-arm": "ubuntu-24.04-arm or later" },
     labels: ["ubuntu-22.04", "ubuntu-22.04-arm"],
     byLabel: {
       "ubuntu-22.04": { replacements: ["ubuntu-24.04", "ubuntu-26.04", "ubuntu-latest"] },
@@ -156,6 +203,7 @@ const reviewedAnnouncements: readonly ReviewedAnnouncement[] = [
   },
   {
     issue: 15456,
+    replacement: { "macos-15": "macos-26 or later", "macos-15-xlarge": "macos-26-xlarge" },
     labels: ["macos-15", "macos-15-intel", "macos-15-large", "macos-15-xlarge"],
     byLabel: {
       "macos-15": { replacements: ["macos-26", "macos-latest"], alternatives: ["xcode-27"] },
@@ -307,6 +355,7 @@ export function createRunnerImagesImporter(reviewed = reviewedAnnouncements): Im
           deadline,
           confidence: "likely",
           confidenceNote: "The retirement date comes from one GitHub announcement for this exact runner label.",
+          ...(entry?.replacement?.[label] ? { replacement: entry.replacement[label] } : {}),
           ...(replacements.length ? { replacements } : {}),
           sources: [
             {
@@ -314,6 +363,7 @@ export function createRunnerImagesImporter(reviewed = reviewedAnnouncements): Im
               url: `https://github.com/${REPO}/issues/${issue}`,
             },
             ...(entry?.additionalSources ?? []),
+            ...(entry?.labelSources?.[label] ?? []),
           ],
           "x-github-runners": { labels: [label] },
         });
