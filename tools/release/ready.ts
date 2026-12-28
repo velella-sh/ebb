@@ -185,15 +185,24 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
   if (safety === null) conditions.push(missing("safety-checks", "The safety summary"));
   else {
     const age = input.now - Date.parse(`${safety.weekEnding}T00:00:00Z`);
-    const problems = [
+    const counts = [
       ...(safety.quarantines > 0 ? [`${safety.quarantines} quarantines`] : []),
       ...(safety.importersOff > 0 ? [`${safety.importersOff} importers switched off`] : []),
+    ];
+    // Owner decision for 0.3.3 only: the counts are reported and do not block. Remove with #2914.
+    const accepted = input.version === "0.3.3" ? counts : [];
+    const problems = [
+      ...(accepted.length ? [] : counts),
       ...(!Number.isFinite(age) || age > 14 * day ? ["a summary older than 14 days"] : []),
     ];
     conditions.push({
       id: "safety-checks",
       ok: problems.length === 0,
-      detail: problems.length ? `Safety summary shows ${problems.join(", ")}.` : "Safety checks are green.",
+      detail: problems.length
+        ? `Safety summary shows ${problems.join(", ")}.`
+        : accepted.length
+          ? `Accepted for ${input.version} (#2914): ${accepted.join(", ")}.`
+          : "Safety checks are green.",
     });
   }
 
