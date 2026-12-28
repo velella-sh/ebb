@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "21 3 * * 1"
   workflow_dispatch:
+    inputs:
+      refresh:
+        description: Verify this week's sample again and replace its report
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -23,7 +28,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - run: npm run build --silent
-      - run: node dist/tools/precision/report.js
+      - run: node dist/tools/precision/report.js ${{ inputs.refresh && '--refresh' || '' }}
       - run: node dist/tools/contrib/weekly.js
         env:
           GH_TOKEN: ${{ github.token }}
