@@ -319,3 +319,12 @@ test("dotnet-2 follows a package that was renamed after an upgrade notice", asyn
   assert.equal(await verifyRegistry(rule, page("Demo")), "agree");
   assert.equal(await verifyRegistry(rule, page("demo.dll")), "disagree");
 });
+
+test("a contributed rule that rests on a document is not judged by the registry flag", async () => {
+  const rule = {
+    purl: "pkg:nuget/EntityFramework",
+    provenance: { importer: "contrib" },
+    sources: [{ url: "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/support.md" }],
+  } as unknown as Parameters<typeof verifyRegistry>[0];
+  assert.equal(await verifyRegistry(rule, async () => assert.fail("no registry read")), undefined);
+});

@@ -93,6 +93,8 @@ export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | 
   const owner = rule.provenance.importer === "contrib" ? byType[type] : rule.provenance.importer;
   const name = decodeURIComponent(rule.purl.replace(/^pkg:[^/]+\//, ""));
   const source = rule.sources[0]!.url;
+  // A registry flag says nothing about a hand-written claim that rests on a vendor's document.
+  if (rule.provenance.importer === "contrib" && /^https:\/\/raw\.githubusercontent\.com\/.+\.md$/.test(source)) return;
   const compare = (range: string, successor?: string, event = "deprecated"): Verdict =>
     rule.event === event && rule.vers === range && rule.replacement === successor ? "agree" : "disagree";
   switch (owner) {
