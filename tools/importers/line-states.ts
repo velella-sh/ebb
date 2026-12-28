@@ -26,13 +26,19 @@ const higher = (line: string, than: string) => {
   return a[0]! > b[0]! || (a[0] === b[0] && (a[1] ?? 0) > (b[1] ?? 0));
 };
 
+/** Canonical package identity shared by the state and dependency indexes. */
+export function crawlPackagePurl(registry: CrawlRegistry, name: string): string {
+  const { type } = registries[registry];
+  const pageName = type === "npm" ? name.replace(/^@/u, "%40") : name;
+  return purlIdentity(parsePurl(normalizePurl(`pkg:${type}/${pageName}`)));
+}
+
 /** The states of one package on `asOf`; a line whose activity cannot be dated has none. */
 export function lineStates(registry: CrawlRegistry, record: PackageRecord, asOf: string): ReleaseLineState[] {
-  const { type, url } = registries[registry];
+  const { url } = registries[registry];
   const lines = Object.entries(record.lines ?? {});
   if (!lines.length) return [];
-  const npmName = record.name.replace(/^@/u, "%40");
-  const purl = purlIdentity(parsePurl(normalizePurl(`pkg:${type}/${type === "npm" ? npmName : record.name}`)));
+  const purl = crawlPackagePurl(registry, record.name);
   // The same day one year earlier; a release on or before it is a year old.
   const cutoff = `${Number(asOf.slice(0, 4)) - 1}${asOf.slice(4)}`;
   const newest = new Map<string, { date: string; version: string }>();

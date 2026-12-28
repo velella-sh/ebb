@@ -42,6 +42,7 @@ test("root entry exports only the public functions at runtime", () => {
     "checkRange",
     "createEbb",
     "decisionDiff",
+    "openDependencyGraph",
     "openLineIndex",
     "preload",
     "recent",

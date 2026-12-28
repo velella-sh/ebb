@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-28T21:32:25.086Z",
+  "commit": "bc0448fb9becc9d76fd223ea4a37777f18137024",
+  "crawl": {
+    "run": "https://github.com/velella-sh/ebb/actions/runs/52094990224",
+    "sha256": {
+      "npm": "c9140f676cb356cb997e5d7523c5e75766bae8453a1c392a5527e6362e5ea7c3",
+      "pypi": "6bfa2f761fe12cf751daffa80be689398c16aa40d56b46917a454b3331e32ebf",
+      "rubygems": "9852c99b7e91f6f285e8e27c7dcfaf96cd3c80405f44ee5b23f98c4799406597",
+      "crates": "98a80c0e84c809b96b9bd029ba2c17e08bfe949fd415bc024a20d9ed1c0352f7",
+      "packagist": "120d0e48b1734ffe6c1f4af5bc0a2f850722d0bfb7da549a4958257bd4f61454",
+      "nuget": "136910ba1ca00beb5d4eaf803b360ea95b6ea385c665c02db23b498e9a393a96"
+    }
+  },
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v22.23.1",
+    "zlib": "1.3.1-e00f703"
+  },
+  "combined": {
+    "bytes": 15593949,
+    "packages": 99893,
+    "lines": 734978,
+    "openMs": 181.04
+  },
+  "items": [
+    {
+      "registry": "npm",
+      "packages": 60981,
+      "lines": 431048,
+      "standaloneBytes": 7935486,
+      "lookups": 859,
+      "medianUs": 1983.63,
+      "p95Us": 26281.29
+    },
+    {
+      "registry": "pypi",
+      "packages": 14991,
+      "lines": 124090,
+      "standaloneBytes": 4150246,
+      "lookups": 212,
+      "medianUs": 1886.25,
+      "p95Us": 13877.58
+    },
+    {
+      "registry": "rubygems",
+      "packages": 7960,
+      "lines": 54334,
+      "standaloneBytes": 640803,
+      "lookups": 113,
+      "medianUs": 5555.96,
+      "p95Us": 41408
+    },
+    {
+      "registry": "crates",
+      "packages": 6999,
+      "lines": 78596,
+      "standaloneBytes": 1736007,
+      "lookups": 99,
+      "medianUs": 1311.08,
+      "p95Us": 27661.33
+    },
+    {
+      "registry": "packagist",
+      "packages": 4962,
+      "lines": 24712,
+      "standaloneBytes": 536987,
+      "lookups": 70,
+      "medianUs": 821.08,
+      "p95Us": 5473.29
+    },
+    {
+      "registry": "nuget",
+      "packages": 4000,
+      "lines": 22198,
+      "standaloneBytes": 593321,
+      "lookups": 57,
+      "medianUs": 1040.08,
+      "p95Us": 44628.25
+    }
+  ]
+}
