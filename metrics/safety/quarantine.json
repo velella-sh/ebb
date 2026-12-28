@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52158147708,
+  "lastRun": 52234334825,
   "events": [
     {
       "at": "2026-12-23T16:25:17.301Z",
@@ -70,10 +70,23 @@
       "reasons": [
         "publisher spike: pypi.org"
       ]
+    },
+    {
+      "at": "2026-12-28T09:01:16.123Z",
+      "run": "52234334825",
+      "event": "confirmed",
+      "hash": "48103125813c2d365f03e3893e9ad7af55321b3c2a62e7370710f5302a5fae38",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
     }
   ],
+  "resumeAfterFailures": {
+    "added": "python.package.aws-cdk-aws-cognito-identitypool-alpha.deprecated",
+    "changed": "python.package.azure-mgmt-batchai.deprecated"
+  },
   "pending": {
-    "hash": "4885657dd6bda70a8355dc441a6a5623fe578bfe319ec0e7428fa42fad5fbe46",
+    "hash": "48103125813c2d365f03e3893e9ad7af55321b3c2a62e7370710f5302a5fae38",
     "confirmed": false,
     "items": {
       "python.package.acryl-datahub-classify.deprecated": "3528f285dbed6d87",
@@ -192,9 +205,5 @@
       "python.package.supafunc.deprecated": "9787561de8111549",
       "python.package.svgwrite.deprecated": "e521fac98d5599fd"
     }
-  },
-  "resumeAfterFailures": {
-    "added": "python.package.aws-cdk-aws-autoscaling-hooktargets.deprecated",
-    "changed": "python.package.azure-mgmt-batchai.deprecated"
   }
 }
