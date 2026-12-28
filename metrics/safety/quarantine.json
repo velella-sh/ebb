@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52264916501,
+  "lastRun": 52282208490,
   "events": [
     {
       "at": "2026-12-23T15:53:53.640Z",
@@ -91,13 +91,31 @@
       "reasons": [
         "publisher spike: www.nuget.org"
       ]
+    },
+    {
+      "at": "2026-12-28T13:06:41.273Z",
+      "run": "52282208490",
+      "event": "confirmed",
+      "hash": "69d5ddbb5601e81300d46533a847e347079fc2dbfede3afbb4cfb7f4892661b8",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
+    },
+    {
+      "at": "2026-12-28T13:06:41.273Z",
+      "run": "52282208490",
+      "event": "held",
+      "hash": "69d5ddbb5601e81300d46533a847e347079fc2dbfede3afbb4cfb7f4892661b8",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
     "added": "dotnet.package.acl-core.cc1f45615f2b.deprecated-3-3-23"
   },
   "pending": {
-    "hash": "069be5d0bb781a8449f6657c561d44d6b0cbad7e8af7b37e2eb307f693af783b",
+    "hash": "69d5ddbb5601e81300d46533a847e347079fc2dbfede3afbb4cfb7f4892661b8",
     "confirmed": false,
     "items": {
       "dotnet.package.a3-backend-persistence.1e807c0f985f.deprecated-2-0-9": "47ad7ed210b24ac4",
@@ -731,7 +749,6 @@
       "dotnet.package.datadog-azureappservices-dotnet.384562009b2d.deprecated-1-3-3": "9a193afedc3526a0",
       "dotnet.package.datadog-trace.28f50f6db46d.deprecated-1-26-3": "7d35ae4d28c6f296",
       "dotnet.package.dbfacade.deprecated-0-0-1": "ffb4f86b7d2d4327",
-      "dotnet.package.deepseek-ocr2-bundled.83c62a45af94.deprecated-1-0-0": "8e3c95644c5479a4",
       "dotnet.package.defement-shortcuts.d6115060b871.deprecated-1-0-0": "f7d30f07ab141454",
       "dotnet.package.devprime-cli.66a2a89f6580.deprecated-5-5-100": "60c48b2215e47d59",
       "dotnet.package.devprime-cli.66a2a89f6580.deprecated-6-0-72": "c3022d13b05cf490",
@@ -2941,6 +2958,8 @@
       "dotnet.package.secureexchanges.deprecated-5-2-3-2": "e53687d5830e5d3f",
       "dotnet.package.secureexchanges.deprecated-5-3-4-2": "62aaad6e250fe17d",
       "dotnet.package.securevalue.deprecated-1-0-0": "eeb2580901f75d30",
+      "dotnet.package.sentry-bindings-cocoa.5ea4514d8795.deprecated-4-12-0": "d4693960c42abece",
+      "dotnet.package.sentry.deprecated-4-6-2": "230ed6289529780f",
       "dotnet.package.ser-lib.0a165957b56a.deprecated-1-0-11-d0a96ff859894505d98546cb8040ef8a72757ae4": "54735c06f4389bb7",
       "dotnet.package.serender-exceptionhandling.ca7f36bad44e.deprecated-1-0-0": "39b9816b35264241",
       "dotnet.package.serender-keycloak.a36cd680d0e3.deprecated-1-0-0": "d0ad6a5233ec3bda",
@@ -2992,6 +3011,7 @@
       "dotnet.package.simpleunit.deprecated-1-0-0": "02fb5af72882e807",
       "dotnet.package.singleinstanceprogram.deprecated-1-0-0": "271c74586af94b53",
       "dotnet.package.skcustomtable-pdf.7d74a54dbdba.deprecated-1-12-0": "2384fce5ee1d2ec5",
+      "dotnet.package.skit-flurlhttpclient-wechat-tenpaybusiness.3205b1a86cba.deprecated-2-0-1": "cccf29dda1e0d64e",
       "dotnet.package.skyline-dataminer-utils-securecoding.76ae59f33a97.deprecated-1-0-0": "74659fe1793ea231",
       "dotnet.package.sm-commonlib.2b3cb06fbf8b.deprecated-1-0-1": "e18fb74cca1c6422",
       "dotnet.package.sm-commonlib.2b3cb06fbf8b.deprecated-2-0-0": "9e5eee51529d366f",
