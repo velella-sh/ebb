@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52158147708,
+  "lastRun": 52234334825,
   "events": [
     {
       "at": "2026-12-23T16:26:20.799Z",
@@ -67,10 +67,23 @@
       "reasons": [
         "publisher spike: pypi.org"
       ]
+    },
+    {
+      "at": "2026-12-28T09:03:52.805Z",
+      "run": "52234334825",
+      "event": "confirmed",
+      "hash": "444ba91257fcfaf67d17eaeec4ab4fbf3a5fcdb54097fba3f9195cc6cea172e9",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
     }
   ],
+  "resumeAfterFailures": {
+    "added": "python.package.everett.archived",
+    "changed": "python.package.braintrust-langchain.archived"
+  },
   "pending": {
-    "hash": "116d780d872b979207f40e133f9b3443f267799eab517623b651486ecb1b39c7",
+    "hash": "444ba91257fcfaf67d17eaeec4ab4fbf3a5fcdb54097fba3f9195cc6cea172e9",
     "confirmed": false,
     "items": {
       "python.package.ai-api-client-sdk.archived": "7b32b46ec7be2bee",
@@ -170,9 +183,5 @@
       "python.package.typed-ast.archived": "e6d4d18853741ec2",
       "python.package.verspec.archived": "3c4e0be7553de33f"
     }
-  },
-  "resumeAfterFailures": {
-    "added": "python.package.browserstack-sdk.archived",
-    "changed": "python.package.azure-graphrbac.archived"
   }
 }
