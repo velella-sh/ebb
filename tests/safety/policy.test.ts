@@ -11,7 +11,7 @@ import { budget, limitFor, policy } from "../../tools/safety/budget.js";
 import { readCalendars } from "../../tools/importers/managed-calendars.js";
 import { managedCalendarEvidence } from "../../tools/rule-checks/machine/managed.js";
 import { readGateEvidence } from "../../tools/rule-checks/machine/recording.js";
-import { compareCanary } from "../../tools/safety/canary.js";
+import { caseBreakers, compareCanary } from "../../tools/safety/canary.js";
 import { type SafetySummary, renderSafety, verifyPublishedCounts } from "../../tools/safety/summary.js";
 import { nextSwitch, type ImporterSwitch } from "../../tools/safety/switches.js";
 
@@ -267,4 +267,17 @@ test("the canary accepts a confirmed, passed removal only for a source rule", ()
   const recorded = [{ ...whole, rules: [rule.id] }];
   assert.equal(compareCanary([], [unscoped], [whole], [], rule.deadline!, new Set(), recorded).passed, false);
   assert.equal(passed({ ...rule, confidence: "likely" }), false);
+});
+
+test("caseBreakers names only the promoted rules that change a reviewed case", () => {
+  const rule = {
+    id: "a",
+    purl: "pkg:npm/a",
+    vers: "vers:npm/*",
+    ecosystem: "npm",
+    event: "deprecated",
+  } as RegistryV2Rule;
+  const other = { ...rule, id: "b", purl: "pkg:npm/b" };
+  const cases = [{ purl: "pkg:npm/a", version: "1.0.0", rules: [] }];
+  assert.deepEqual(caseBreakers([], [rule, other], cases, ["a", "b"]), ["a"]);
 });

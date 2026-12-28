@@ -19,12 +19,12 @@ import {
   type Pending,
   hasContent,
 } from "./anomaly.js";
-import { registryRules } from "../rules/rule-cases.js";
+import { readCases, registryRules } from "../rules/rule-cases.js";
 import { prepareRegistryEvidence } from "./registry-evidence.js";
 import { prepareNpmEvidence } from "./npm-evidence.js";
 import { budget, fitPackageBudget, cleanBatch, policy } from "./budget.js";
 import { checkAccuracy } from "./accuracy.js";
-import { checkCanary } from "./canary.js";
+import { caseBreakers, checkCanary } from "./canary.js";
 import { git } from "./git.js";
 import { packRelease } from "../build/pack-minify.js";
 import { packagedRegistries, readSizeBudget, registryPackageBudgets } from "../bench/size-budget.js";
@@ -212,30 +212,47 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
           ? (await registryRules(process.cwd())).filter(({ ecosystem }) => ecosystem !== drafts.ecosystem)
           : undefined;
         const admittedIds = prepared?.drafts.rules.map(({ id }) => id) ?? ids;
-        const { candidate, carried, reasons } = await fitPackageBudget(
-          admittedIds,
-          (selected) =>
-            promoteDrafts(
-              process.cwd(),
-              registry,
-              prepared?.drafts ?? drafts,
-              selected,
-              day,
-              other,
-              prepared?.validation,
-            ),
-          async ({ registry: proposed, promoted }) => {
-            await writeFile(path, renderPromotion(original, proposed, promoted));
-            packRoutes();
-            const pack = packRelease();
-            const limits = registryPackageBudgets(readSizeBudget(), packagedRegistries(pack.files));
-            const errors = [...limits.ruleErrors, ...packageBudgetErrors(pack, limits)];
-            if (errors.length) return errors;
-            return npm ? npmBundleBudgetErrors() : workerBundleBudgetErrors();
-          },
-        );
+        // A vendor run records its new cases first, so only its own canary can judge them.
+        const reviewed = vendor
+          ? undefined
+          : { rules: await registryRules(process.cwd()), cases: [...(await readCases(process.cwd())).values()].flat() };
+        const fit = (selected: string[]) =>
+          fitPackageBudget(
+            selected,
+            (selected) =>
+              promoteDrafts(
+                process.cwd(),
+                registry,
+                prepared?.drafts ?? drafts,
+                selected,
+                day,
+                other,
+                prepared?.validation,
+              ),
+            async ({ registry: proposed, promoted }) => {
+              await writeFile(path, renderPromotion(original, proposed, promoted));
+              packRoutes();
+              const pack = packRelease();
+              const limits = registryPackageBudgets(readSizeBudget(), packagedRegistries(pack.files));
+              const errors = [...limits.ruleErrors, ...packageBudgetErrors(pack, limits)];
+              if (errors.length) return errors;
+              return npm ? npmBundleBudgetErrors() : workerBundleBudgetErrors();
+            },
+          );
+        let { candidate, carried, reasons } = await fit(admittedIds);
+        const blocked: Record<string, Record<string, string>> = {};
+        if (reviewed) {
+          const after = [
+            ...reviewed.rules.filter(({ ecosystem }) => ecosystem !== drafts.ecosystem),
+            ...candidate.registry.rules,
+          ];
+          for (const id of caseBreakers(reviewed.rules, after, reviewed.cases, candidate.promoted))
+            blocked[id] = { canary: "Changes the verdict of a reviewed case" };
+          if (Object.keys(blocked).length)
+            ({ candidate, carried, reasons } = await fit(admittedIds.filter((id) => !Object.hasOwn(blocked, id))));
+        }
         const withdrawals = plan.diff?.removed.map(({ id }) => id) ?? [];
-        const failed = { ...prepared?.failed, ...candidate.failed };
+        const failed = { ...prepared?.failed, ...candidate.failed, ...blocked };
         if (expanded) {
           for (const kind of ["added", "changed"] as const) {
             const last = batch[kind].at(-1)?.id;
