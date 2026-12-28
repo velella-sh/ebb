@@ -171,10 +171,10 @@
     },
     {
       "sampled": 4,
-      "checked": 2,
-      "confirmed": 2,
+      "checked": 4,
+      "confirmed": 4,
       "disagreed": 0,
-      "coverage": 0.5,
+      "coverage": 1,
       "correctness": 1,
       "importer": "container-official-images",
       "population": 4,
@@ -185,16 +185,13 @@
         "container.python.eol-3.11-and-older"
       ],
       "size": 4,
-      "precision": 0.5,
+      "precision": 1,
       "interval": [
-        0.15003570882017145,
-        0.8499642911798285
+        0.5100999795960008,
+        1
       ],
       "disagreements": [],
-      "unverified": [
-        "container.node.eol-22-and-older",
-        "container.node.eol-21-and-older"
-      ]
+      "unverified": []
     },
     {
       "sampled": 12,
@@ -2198,10 +2195,10 @@
     },
     {
       "sampled": 97,
-      "checked": 40,
-      "confirmed": 40,
+      "checked": 39,
+      "confirmed": 39,
       "disagreed": 0,
-      "coverage": 0.41237113402061853,
+      "coverage": 0.4020618556701031,
       "correctness": 1,
       "importer": "manual",
       "population": 959,
@@ -2305,15 +2302,16 @@
         "kubernetes.rbac-authorization-k8s-io.role.v1beta1.removed"
       ],
       "size": 97,
-      "precision": 0.41237113402061853,
+      "precision": 0.4020618556701031,
       "interval": [
-        0.31957165687936323,
-        0.5118471226719331
+        0.3100204025376806,
+        0.5015652922549447
       ],
       "disagreements": [],
       "unverified": [
         "npm.package.left-pad.deprecated",
         "java.cle.maven.28287.36d4cb9d46b0e878",
+        "serverless.google-cloud-functions.nodejs8",
         "java.api.sun-misc-base64.removed",
         "terraform.cli.end-of-support-1.15",
         "infrastructure.linux.lts-eol-6.12",
@@ -2785,10 +2783,10 @@
     },
     {
       "sampled": 97,
-      "checked": 76,
-      "confirmed": 76,
+      "checked": 88,
+      "confirmed": 88,
       "disagreed": 0,
-      "coverage": 0.7835051546391752,
+      "coverage": 0.9072164948453608,
       "correctness": 1,
       "importer": "npm-deprecated",
       "population": 142,
@@ -2892,42 +2890,30 @@
         "npm.package.is-finite.deprecated"
       ],
       "size": 97,
-      "precision": 0.7835051546391752,
+      "precision": 0.9072164948453608,
       "interval": [
-        0.6915965374341109,
-        0.8538132934293423
+        0.8329895046109212,
+        0.9504173433565841
       ],
       "disagreements": [],
       "unverified": [
-        "npm.package.abab.deprecated",
         "npm.package.tslint.deprecated",
-        "npm.package.node-pre-gyp.deprecated",
-        "npm.package.modelcontextprotocol.inspector-server.deprecated",
         "npm.package.nomnom.deprecated",
         "npm.package.nuxt.types.deprecated",
-        "npm.package.lodash-get.deprecated",
         "npm.package.boom.deprecated",
-        "npm.package.source-map-url.deprecated",
         "npm.package.q.deprecated",
         "npm.package.nuxt.typescript-build.deprecated",
-        "npm.package.w3c-hr-time.deprecated",
         "npm.package.crypto-js.deprecated",
-        "npm.package.stable.deprecated",
         "npm.package.cryptiles.deprecated",
-        "npm.package.resolve-url.deprecated",
-        "npm.package.istanbul.deprecated",
-        "npm.package.header-case.deprecated",
-        "npm.package.node-domexception.deprecated",
-        "npm.package.lodash-isequal.deprecated",
         "npm.package.babel-preset-es2015.deprecated"
       ]
     },
     {
       "sampled": 97,
-      "checked": 90,
-      "confirmed": 90,
+      "checked": 95,
+      "confirmed": 95,
       "disagreed": 0,
-      "coverage": 0.9278350515463918,
+      "coverage": 0.979381443298969,
       "correctness": 1,
       "importer": "npm-deprecated-versions",
       "population": 160,
@@ -3031,44 +3017,37 @@
         "npm.package.command-exists.major-0.deprecated"
       ],
       "size": 97,
-      "precision": 0.9278350515463918,
+      "precision": 0.979381443298969,
       "interval": [
-        0.8584667254568301,
-        0.9646062920280176
+        0.9279110074824456,
+        0.9943274337957568
       ],
       "disagreements": [],
       "unverified": [
         "npm.package.passkit-generator.major-1.deprecated",
-        "npm.package.parse-json.major-1.deprecated",
-        "npm.package.octokit.app.major-1.deprecated",
-        "npm.package.auth0.major-6.deprecated",
-        "npm.package.is64bit.major-1.deprecated",
-        "npm.package.motion.major-0.deprecated",
-        "npm.package.sentry.cli.major-1.deprecated"
+        "npm.package.motion.major-0.deprecated"
       ]
     },
     {
       "sampled": 1,
-      "checked": 0,
-      "confirmed": 0,
+      "checked": 1,
+      "confirmed": 1,
       "disagreed": 0,
-      "coverage": 0,
-      "correctness": null,
+      "coverage": 1,
+      "correctness": 1,
       "importer": "npm-version-depth",
       "population": 1,
       "ids": [
         "npm.package.rimraf.major-4.deprecated"
       ],
       "size": 1,
-      "precision": 0,
+      "precision": 1,
       "interval": [
-        0,
-        0.7934567085261071
+        0.20654329147389294,
+        1
       ],
       "disagreements": [],
-      "unverified": [
-        "npm.package.rimraf.major-4.deprecated"
-      ]
+      "unverified": []
     },
     {
       "sampled": 58,
@@ -4078,11 +4057,11 @@
     },
     {
       "sampled": 25,
-      "checked": 24,
-      "confirmed": 24,
+      "checked": 0,
+      "confirmed": 0,
       "disagreed": 0,
-      "coverage": 0.96,
-      "correctness": 1,
+      "coverage": 0,
+      "correctness": null,
       "importer": "serverless-2",
       "population": 25,
       "ids": [
@@ -4113,14 +4092,38 @@
         "serverless.google-cloud-functions.ruby30"
       ],
       "size": 25,
-      "precision": 0.96,
+      "precision": 0,
       "interval": [
-        0.8045552759497747,
-        0.9929039496133009
+        0,
+        0.13319649395317873
       ],
       "disagreements": [],
       "unverified": [
-        "serverless.google-cloud-functions.java11"
+        "serverless.google-cloud-functions.nodejs10",
+        "serverless.google-cloud-functions.python38",
+        "serverless.google-cloud-functions.python37",
+        "serverless.google-cloud-functions.dotnet3",
+        "serverless.google-cloud-functions.go121",
+        "serverless.google-cloud-functions.java11",
+        "serverless.google-cloud-functions.go119",
+        "serverless.google-cloud-functions.nodejs12",
+        "serverless.google-cloud-functions.php74",
+        "serverless.google-cloud-functions.ruby27",
+        "serverless.google-cloud-functions.go122",
+        "serverless.google-cloud-functions.dotnet6",
+        "serverless.google-cloud-functions.go116",
+        "serverless.google-cloud-functions.nodejs14",
+        "serverless.google-cloud-functions.php81",
+        "serverless.google-cloud-functions.python39",
+        "serverless.google-cloud-functions.ruby32",
+        "serverless.google-cloud-functions.go113",
+        "serverless.google-cloud-functions.go118",
+        "serverless.google-cloud-functions.ruby26",
+        "serverless.google-cloud-functions.nodejs16",
+        "serverless.google-cloud-functions.go123",
+        "serverless.google-cloud-functions.nodejs20",
+        "serverless.google-cloud-functions.go120",
+        "serverless.google-cloud-functions.ruby30"
       ]
     },
     {
@@ -4321,10 +4324,10 @@
   ],
   "totals": {
     "sampled": 2274,
-    "checked": 1982,
-    "confirmed": 1981,
+    "checked": 1977,
+    "confirmed": 1976,
     "disagreed": 1,
-    "coverage": 0.8715919085312225,
-    "correctness": 0.9994954591321897
+    "coverage": 0.8693931398416886,
+    "correctness": 0.9994941831057157
   }
 }
