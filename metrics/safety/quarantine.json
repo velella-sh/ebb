@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52282208490,
+  "lastRun": 52299265419,
   "events": [
     {
       "at": "2026-12-23T16:26:20.799Z",
@@ -94,14 +94,23 @@
       "reasons": [
         "publisher spike: pypi.org"
       ]
+    },
+    {
+      "at": "2026-12-28T19:15:47.125Z",
+      "run": "52299265419",
+      "event": "confirmed",
+      "hash": "31f25bedd78d74e94e9ae3c9fcedcfb9f06134162da7a3cb9e26947eb94eeb1f",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
-    "added": "python.package.openbb-congress-gov.archived",
-    "changed": "python.package.rsa.archived"
+    "added": "python.package.pyevmasm.archived",
+    "changed": "python.package.asyncio-mqtt.archived"
   },
   "pending": {
-    "hash": "a47844506b9723db0a90af63ab7659676502a5dab5e764a4d5e8e5e1b0a3d506",
+    "hash": "31f25bedd78d74e94e9ae3c9fcedcfb9f06134162da7a3cb9e26947eb94eeb1f",
     "confirmed": false,
     "items": {
       "python.package.ai-api-client-sdk.archived": "7b32b46ec7be2bee",
