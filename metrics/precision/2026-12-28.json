@@ -360,10 +360,10 @@
     },
     {
       "sampled": 62,
-      "checked": 47,
-      "confirmed": 47,
+      "checked": 31,
+      "confirmed": 31,
       "disagreed": 0,
-      "coverage": 0.7580645161290323,
+      "coverage": 0.5,
       "correctness": 1,
       "importer": "dev-tools",
       "population": 62,
@@ -432,27 +432,43 @@
         "infrastructure.perl.end-of-life-5.22"
       ],
       "size": 62,
-      "precision": 0.7580645161290323,
+      "precision": 0.5,
       "interval": [
-        0.6384725574675496,
-        0.8475423631905146
+        0.37922532216457727,
+        0.6207746778354227
       ],
       "disagreements": [],
       "unverified": [
         "infrastructure.nixos.end-of-life-26.05",
+        "infrastructure.godot.end-of-life-4.1",
+        "infrastructure.godot.end-of-life-1.1",
+        "infrastructure.godot.end-of-life-4.2",
+        "infrastructure.godot.end-of-life-2.1",
         "infrastructure.nixos.end-of-life-26.11",
         "infrastructure.julia.end-of-life-1.6",
         "infrastructure.nixos.end-of-life-25.05",
+        "infrastructure.godot.end-of-life-3.3",
+        "infrastructure.godot.end-of-life-3.5",
+        "infrastructure.godot.end-of-life-2.0",
         "php.drupal.end-of-life-9",
         "php.magento.end-of-life-2.3",
+        "infrastructure.godot.end-of-life-4.4",
+        "infrastructure.godot.end-of-life-3.4",
         "infrastructure.unity.end-of-life-2021.3",
+        "infrastructure.godot.end-of-life-4.5",
         "php.wordpress.end-of-life-4.1-4.6",
         "infrastructure.nixos.end-of-life-25.11",
         "php.drupal.end-of-life-7",
         "php.drupal.end-of-life-6",
         "php.drupal.end-of-life-8",
+        "infrastructure.godot.end-of-life-1.0",
+        "infrastructure.godot.end-of-life-3.0",
         "infrastructure.unity.end-of-life-6000.0",
+        "infrastructure.godot.end-of-life-4.0",
         "infrastructure.nixos.end-of-life-24.11",
+        "infrastructure.godot.end-of-life-3.1",
+        "infrastructure.godot.end-of-life-3.2",
+        "infrastructure.godot.end-of-life-4.3",
         "infrastructure.unity.end-of-life-6000.3"
       ]
     },
@@ -2218,10 +2234,10 @@
     },
     {
       "sampled": 97,
-      "checked": 38,
-      "confirmed": 38,
+      "checked": 39,
+      "confirmed": 39,
       "disagreed": 0,
-      "coverage": 0.3917525773195876,
+      "coverage": 0.4020618556701031,
       "correctness": 1,
       "importer": "manual",
       "population": 959,
@@ -2325,16 +2341,15 @@
         "kubernetes.rbac-authorization-k8s-io.role.v1beta1.removed"
       ],
       "size": 97,
-      "precision": 0.3917525773195876,
+      "precision": 0.4020618556701031,
       "interval": [
-        0.3005113767877911,
-        0.49124123324616303
+        0.3100204025376806,
+        0.5015652922549447
       ],
       "disagreements": [],
       "unverified": [
         "npm.package.left-pad.deprecated",
         "java.cle.maven.28287.36d4cb9d46b0e878",
-        "serverless.google-cloud-functions.nodejs8",
         "java.api.sun-misc-base64.removed",
         "terraform.cli.end-of-support-1.15",
         "infrastructure.linux.lts-eol-6.12",
@@ -4118,11 +4133,11 @@
     },
     {
       "sampled": 25,
-      "checked": 0,
-      "confirmed": 0,
+      "checked": 24,
+      "confirmed": 24,
       "disagreed": 0,
-      "coverage": 0,
-      "correctness": null,
+      "coverage": 0.96,
+      "correctness": 1,
       "importer": "serverless-2",
       "population": 25,
       "ids": [
@@ -4153,38 +4168,14 @@
         "serverless.google-cloud-functions.ruby30"
       ],
       "size": 25,
-      "precision": 0,
+      "precision": 0.96,
       "interval": [
-        0,
-        0.13319649395317873
+        0.8045552759497747,
+        0.9929039496133009
       ],
       "disagreements": [],
       "unverified": [
-        "serverless.google-cloud-functions.nodejs10",
-        "serverless.google-cloud-functions.python38",
-        "serverless.google-cloud-functions.python37",
-        "serverless.google-cloud-functions.dotnet3",
-        "serverless.google-cloud-functions.go121",
-        "serverless.google-cloud-functions.java11",
-        "serverless.google-cloud-functions.go119",
-        "serverless.google-cloud-functions.nodejs12",
-        "serverless.google-cloud-functions.php74",
-        "serverless.google-cloud-functions.ruby27",
-        "serverless.google-cloud-functions.go122",
-        "serverless.google-cloud-functions.dotnet6",
-        "serverless.google-cloud-functions.go116",
-        "serverless.google-cloud-functions.nodejs14",
-        "serverless.google-cloud-functions.php81",
-        "serverless.google-cloud-functions.python39",
-        "serverless.google-cloud-functions.ruby32",
-        "serverless.google-cloud-functions.go113",
-        "serverless.google-cloud-functions.go118",
-        "serverless.google-cloud-functions.ruby26",
-        "serverless.google-cloud-functions.nodejs16",
-        "serverless.google-cloud-functions.go123",
-        "serverless.google-cloud-functions.nodejs20",
-        "serverless.google-cloud-functions.go120",
-        "serverless.google-cloud-functions.ruby30"
+        "serverless.google-cloud-functions.java11"
       ]
     },
     {
@@ -4388,10 +4379,10 @@
   ],
   "totals": {
     "sampled": 2274,
-    "checked": 1923,
-    "confirmed": 1921,
+    "checked": 1932,
+    "confirmed": 1930,
     "disagreed": 2,
-    "coverage": 0.8456464379947229,
-    "correctness": 0.998959958398336
+    "coverage": 0.8496042216358839,
+    "correctness": 0.9989648033126294
   }
 }
