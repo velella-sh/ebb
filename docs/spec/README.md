@@ -47,7 +47,7 @@ The Lifecycle Format has no version number. Producers and consumers MUST NOT ide
 | [Versioning and extensions](https://velella.sh/ebb/spec/versioning/) | Compatibility policy |
 | [Predictions](https://velella.sh/ebb/spec/predictions/) | Optional profile |
 | [Component data profiles](https://velella.sh/ebb/spec/component-data/) | Optional runtime support, upgrade evidence and image variant profiles |
-| [Package maintenance classification](/spec/package-maintenance/) | Classifying packages as finished, abandoned or unknown from recorded evidence |
+| [Package maintenance classification](https://velella.sh/ebb/spec/package-maintenance/) | Classifying packages as finished, abandoned or unknown from recorded evidence |
 | [Maintainer declarations](https://velella.sh/ebb/spec/declaration/) | Optional profile for JSON, npm and Python declarations |
 | [Interchange mappings](https://velella.sh/ebb/spec/mapping/) | Informative projections and the optional SBOM lifecycle profile |
 | [Evidence resolution](https://velella.sh/ebb/spec/evidence-resolution/) | Additive offline compatibility evidence-resolution contract |
