@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52264916501,
+  "lastRun": 52282208490,
   "events": [
     {
       "at": "2026-12-23T16:03:32.093Z",
@@ -103,14 +103,23 @@
       "reasons": [
         "publisher spike: kubernetes/feature-gate"
       ]
+    },
+    {
+      "at": "2026-12-28T13:22:45.780Z",
+      "run": "52282208490",
+      "event": "confirmed",
+      "hash": "3b84cfd56a4214b04baf97b9352b3b0b0f9543ba31bfa1b5156bd928c9891f00",
+      "reasons": [
+        "publisher spike: kubernetes/feature-gate"
+      ]
     }
   ],
   "resumeAfterFailures": {
-    "changed": "kubernetes.feature-gate.apparmorfields.removed"
+    "changed": "kubernetes.feature-gate.controllermanagerleadermigration.removed"
   },
   "pending": {
     "hash": "3b84cfd56a4214b04baf97b9352b3b0b0f9543ba31bfa1b5156bd928c9891f00",
-    "confirmed": false,
+    "confirmed": true,
     "items": {
       "kubernetes.feature-gate.admissionwebhookmatchconditions.removed": "d6cce1374e7896be",
       "kubernetes.feature-gate.advancedauditing.removed": "d78c96e8321cab16",
