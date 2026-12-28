@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52264916501,
+  "lastRun": 52282208490,
   "events": [
     {
       "at": "2026-12-23T16:25:17.301Z",
@@ -88,14 +88,23 @@
       "reasons": [
         "publisher spike: pypi.org"
       ]
+    },
+    {
+      "at": "2026-12-28T15:56:04.769Z",
+      "run": "52282208490",
+      "event": "confirmed",
+      "hash": "b8574f20babf6924b5cfd99a436c78d586ccc6e9d30adc77222624bd2b22fee7",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
-    "added": "python.package.aws-cdk-aws-events.deprecated",
+    "added": "python.package.aws-cdk-aws-route53.deprecated",
     "changed": "python.package.azure-mgmt-batchai.deprecated"
   },
   "pending": {
-    "hash": "b59fac0c64cb18e51030ed6a711906ee87a7ccfe59370eade7dc7903d64bc224",
+    "hash": "b8574f20babf6924b5cfd99a436c78d586ccc6e9d30adc77222624bd2b22fee7",
     "confirmed": false,
     "items": {
       "python.package.acryl-datahub-classify.deprecated": "3528f285dbed6d87",
