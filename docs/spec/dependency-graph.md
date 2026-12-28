@@ -15,7 +15,7 @@ All integers are unsigned big-endian.
 | --- | --- | --- |
 | 0 | 4 | ASCII `EBDG` |
 | 4 | 1 | Major version, 1 |
-| 5 | 1 | Minor version, 0 |
+| 5 | 1 | Minor version, 1 for blocks with historical release catalogs |
 | 6 | 2 | Reserved, zero |
 | 8 | 4 | Compressed directory length |
 | 12 | 4 | Total file length |
@@ -34,6 +34,20 @@ Requirements have three shapes.
 | `nuget` | Object mapping target frameworks to dependency-name/constraint objects. The empty framework key applies to ungrouped requirements. |
 
 An empty object or array records a release with a known empty set of direct requirements. An absent key means the input crawl did not supply requirements for that line. Crawls that normalize to the same package and line use the newest check date with requirements. Equal check dates use the lexicographically larger serialized record after recursively sorting requirement object keys.
+
+## Historical releases
+
+Minor version 1 can append a catalog to each line entry. The catalog is an array of
+`{ version, published, requirements, omissions? }` objects. `published` is the release's UTC
+calendar day, or null when the registry supplied no date. Requirements are a name-to-range
+object for npm and crates.io, an array of requirement strings for PyPI, or null when the crawl
+did not collect that release's metadata. An omission is a pair of declaration text and a
+reason. Yanked releases in the crawl are excluded from the catalog. Catalogs remain attached
+to their package, including when a release's own line had no direct requirements to index.
+
+`graph.releases(purl)` collects the catalogs for the package. Graphs with minor version 0 have
+no catalogs and do not expose this method. Existing line lookups continue to read the first three entry fields. See
+[dependency trees at a date](tree-at-date.md) for selection and diagnostic rules.
 
 ## Lookup and validation
 

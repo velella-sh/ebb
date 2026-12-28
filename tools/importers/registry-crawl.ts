@@ -1,3 +1,4 @@
+import type { DependencyRelease } from "../../src/dependency-graph.js";
 // Resumable crawl of the top-package cohort: publication dates, abandonment markers and per-line dependencies.
 // Usage: node dist/tools/importers/registry-crawl.js <registry> <state-directory> [--max-minutes N] [--limit N]
 import { createReadStream, createWriteStream } from "node:fs";
@@ -19,6 +20,8 @@ import { pageItems, registrationUrl, type RegistrationPage } from "./nuget-depre
 import { normalizeProject } from "./pypi.js";
 import { ImporterError, type ImporterContext } from "./types.js";
 
+type ResolutionMetadata = Pick<DependencyRelease, "requirements" | "omissions">;
+
 export interface PackageRecord {
   name: string;
   /** Start of the run that read this record, so an interrupted and resumed run writes the same bytes. */
@@ -30,6 +33,8 @@ export interface PackageRecord {
   versions?: [string, string | null, true?][];
   /** The newest release of each line (major, or minor below 1.0) and what it depends on. */
   lines?: Record<string, { version: string; dependencies: unknown }>;
+  /** Historical runtime requirements available in the registry response. */
+  resolution?: Record<string, ResolutionMetadata>;
 }
 
 interface State {
@@ -37,6 +42,7 @@ interface State {
   cursor?: string | number | undefined;
   stale: string[];
   done: boolean;
+  historicalDependencies?: true;
 }
 
 export interface CrawlOptions {
@@ -202,11 +208,33 @@ async function npmPackage(get: Get, name: string, checked: string): Promise<Pack
   const body = JSON.parse(response.body) as {
     "dist-tags"?: { latest?: string };
     time?: Record<string, string>;
-    versions?: Record<string, { dependencies?: Record<string, string>; deprecated?: string }>;
+    versions?: Record<
+      string,
+      {
+        dependencies?: Record<string, string>;
+        optionalDependencies?: Record<string, string>;
+        peerDependencies?: Record<string, string>;
+        deprecated?: string;
+      }
+    >;
   };
   const versions = body.versions ?? {};
   const releases = Object.keys(versions).map((version) => ({ version, date: body.time?.[version] ?? null }));
   const result = record("npm", name, checked, releases, (version) => versions[version]?.dependencies ?? {});
+  result.resolution = Object.fromEntries(
+    Object.entries(versions).map(([version, metadata]) => {
+      const optional = metadata.optionalDependencies ?? {};
+      const peers = metadata.peerDependencies ?? {};
+      const requirements = Object.fromEntries(
+        Object.entries(metadata.dependencies ?? {}).filter(([dependency]) => !Object.hasOwn(optional, dependency)),
+      );
+      const omissions = [
+        ...Object.entries(optional).map(([dependency, range]) => [`${dependency} ${range}`, "npm-optional"] as const),
+        ...Object.entries(peers).map(([dependency, range]) => [`${dependency} ${range}`, "npm-peer"] as const),
+      ];
+      return [version, { requirements, ...(omissions.length && { omissions }) }];
+    }),
+  );
   if (versions[body["dist-tags"]?.latest ?? ""]?.deprecated) result.marker = { kind: "deprecated" };
   return result;
 }
@@ -228,8 +256,10 @@ async function pypiPackage(get: Get, name: string, checked: string, prior?: Pack
       yanked: files.every((file) => file.yanked),
     }));
   const known = new Map<string, unknown>(
-    Object.values(prior?.lines ?? {}).map(({ version, dependencies }) => [version, dependencies]),
+    Object.entries(prior?.resolution ?? {}).map(([version, { requirements }]) => [version, requirements]),
   );
+  for (const { version, dependencies } of Object.values(prior?.lines ?? {}))
+    if (dependencies !== undefined && !known.has(version)) known.set(version, dependencies);
   if (body.info.version) known.set(body.info.version, body.info.requires_dist ?? []);
   // Only the newest release's requirements come with the project; every other line needs one request.
   for (const version of releaseLines("pypi", releases).values())
@@ -238,6 +268,11 @@ async function pypiPackage(get: Get, name: string, checked: string, prior?: Pack
       known.set(version, release.info.requires_dist ?? []);
     }
   const result = record("pypi", name, checked, releases, (version) => known.get(version));
+  result.resolution = Object.fromEntries(
+    [...known]
+      .filter(([, requirements]) => Array.isArray(requirements))
+      .map(([version, requirements]) => [version, { requirements: requirements as string[] }]),
+  );
   const simple = await json<{ "project-status"?: { status?: string } }>(get, `https://pypi.org/simple/${name}/`, {
     accept: "application/vnd.pypi.simple.v1+json",
   });
@@ -330,6 +365,64 @@ const packages = { npm: npmPackage, pypi: pypiPackage, packagist: packagistPacka
 /** A database timestamp; one without a zone is UTC. */
 const utc = (value: string) => new Date(/[+Z]/u.test(value) ? value : `${value}Z`).toISOString();
 
+type CargoDependency = {
+  name: string;
+  range: string;
+  optional: boolean;
+  activationName: string;
+  target: boolean;
+  customFeatures: boolean;
+};
+
+function cargoResolution(
+  features: Record<string, string[]>,
+  dependencies: readonly CargoDependency[],
+): ResolutionMetadata {
+  const active = new Set<string>();
+  const visited = new Set<string>();
+  const omissions: [string, string][] = [];
+  const pending = ["default"];
+  for (let feature = pending.pop(); feature !== undefined; feature = pending.pop()) {
+    if (visited.has(feature)) continue;
+    visited.add(feature);
+    if (feature.includes("/")) {
+      omissions.push([feature, "cargo-feature-expression"]);
+      // Strong dep/feature references activate the optional dependency even though its feature is unsupported.
+      const owner = feature.split("/", 1)[0]!;
+      if (!owner.endsWith("?")) active.add(owner);
+    } else if (feature.startsWith("dep:")) {
+      active.add(feature.slice(4));
+    } else if (Object.hasOwn(features, feature)) {
+      for (const member of features[feature]!) pending.push(member);
+    } else if (feature !== "default") {
+      active.add(feature);
+    }
+  }
+
+  const declarations = new Map<string, string[]>();
+  for (const { name, range, activationName, optional, target, customFeatures } of dependencies) {
+    const reason = target
+      ? "cargo-target"
+      : optional && !active.has(activationName)
+        ? "cargo-optional"
+        : customFeatures
+          ? "cargo-custom-features"
+          : undefined;
+    if (reason) omissions.push([`${name} ${range}`, reason]);
+    else {
+      const ranges = declarations.get(name) ?? [];
+      ranges.push(range);
+      declarations.set(name, ranges);
+    }
+  }
+  return {
+    requirements: Object.fromEntries(
+      [...declarations].map(([name, ranges]) => [name, [...new Set(ranges)].sort().join(", ")]),
+    ),
+    ...(omissions.length && { omissions }),
+  };
+}
+
 /** RubyGems and crates.io publish whole-database dumps, so their records need no per-package request. */
 export async function dumpRecords(
   registry: "rubygems" | "crates",
@@ -341,6 +434,8 @@ export async function dumpRecords(
   const names = new Map<string, string>(); // package id to name
   const releases = new Map<string, Release & { id: string; package: string }>(); // version id to release
   const dependencies = new Map<string, Record<string, string>>(); // version id to requirements
+  const cargoDependencies = new Map<string, CargoDependency[]>();
+  const cargoFeatures = new Map<string, Record<string, string[]>>();
   const required = new Map<string, string>(); // dependency package id to name, for crates
   const addVersion = (id: string, owner: string, version: string, date: string | undefined, yanked: boolean) => {
     if (names.has(owner)) releases.set(id, { id, package: owner, version, date: date ? utc(date) : null, yanked });
@@ -369,11 +464,26 @@ export async function dumpRecords(
       required.set(row.id!, row.name!);
       if (wanted.has(row.name!)) names.set(row.id!, row.name!);
     }
-    for await (const row of csvFile(join(source, "versions.csv")))
+    for await (const row of csvFile(join(source, "versions.csv"))) {
       addVersion(row.id!, row.crate_id!, row.num!, row.created_at, row.yanked === "t");
-    // Kind 0 is a normal dependency; build and development dependencies are not.
-    for await (const row of csvFile(join(source, "dependencies.csv")))
-      if (row.kind === "0") addDependency(row.version_id!, row.crate_id!, row.req!);
+      if (releases.has(row.id!) && row.features) cargoFeatures.set(row.id!, JSON.parse(row.features));
+    }
+    // Kind 0 is a normal runtime dependency.
+    for await (const row of csvFile(join(source, "dependencies.csv"))) {
+      if (row.kind !== "0" || !releases.has(row.version_id!)) continue;
+      addDependency(row.version_id!, row.crate_id!, row.req!);
+      const name = required.get(row.crate_id!) ?? row.crate_id!;
+      const entries = cargoDependencies.get(row.version_id!) ?? [];
+      entries.push({
+        name,
+        range: row.req!,
+        activationName: row.explicit_name || name,
+        optional: row.optional === "t",
+        target: Boolean(row.target),
+        customFeatures: row.default_features === "f" || !["", "{}", "[]"].includes(row.features ?? ""),
+      });
+      cargoDependencies.set(row.version_id!, entries);
+    }
   }
   const byPackage = new Map<string, (Release & { id: string })[]>();
   for (const release of releases.values()) {
@@ -393,6 +503,16 @@ export async function dumpRecords(
         ]),
       ),
     );
+    if (registry === "crates") {
+      result.resolution = Object.fromEntries(
+        own
+          .filter(({ yanked }) => !yanked)
+          .map(({ id, version }) => [
+            version,
+            cargoResolution(cargoFeatures.get(id) ?? {}, cargoDependencies.get(id) ?? []),
+          ]),
+      );
+    }
     if (own.length && own.every((release) => release.yanked)) result.marker = { kind: "yanked" };
     found.set(name, result);
   }
@@ -458,7 +578,9 @@ export async function crawl(
   const run = state.run;
   const todo = cohort.filter((name) => {
     const prior = records.get(name);
-    return !prior || (stale.has(name) && prior.checked < run);
+    if (!prior) return true;
+    const needsHistory = registry === "npm" && !prior.missing && prior.resolution === undefined;
+    return (stale.has(name) || needsHistory) && prior.checked < run;
   });
   const queue = todo.slice(0, options.limit);
   const failed: string[] = [];
@@ -500,7 +622,11 @@ async function crawlDump(registry: "rubygems" | "crates", cohort: readonly strin
   const stateFile = join(directory, "state.json");
   const output = join(directory, `${registry}.jsonl.gz`);
   const prior = await readCache<State>(stateFile);
-  if (prior?.cursor === cursor && (await stat(output).catch(() => undefined)))
+  if (
+    prior?.cursor === cursor &&
+    (registry !== "crates" || prior.historicalDependencies) &&
+    (await stat(output).catch(() => undefined))
+  )
     return { registry, cohort: cohort.length, fetched: 0, failed: 0, complete: true };
   const work = join(directory, "dump");
   await rm(work, { recursive: true, force: true });
@@ -512,7 +638,13 @@ async function crawlDump(registry: "rubygems" | "crates", cohort: readonly strin
   const records = await dumpRecords(registry, source, cohort, run);
   await writeRecords(output, records);
   await rm(work, { recursive: true, force: true });
-  await writeCache(stateFile, { run, cursor, stale: [], done: true } satisfies State);
+  await writeCache(stateFile, {
+    run,
+    cursor,
+    stale: [],
+    done: true,
+    ...(registry === "crates" && { historicalDependencies: true }),
+  } satisfies State);
   const fetched = records.filter((entry) => !entry.missing).length;
   return { registry, cohort: cohort.length, fetched, failed: cohort.length - fetched, complete: true };
 }
