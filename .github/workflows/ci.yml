@@ -251,7 +251,8 @@ jobs:
   site:
     name: site doctor
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # The doctor over the whole site ran past 45 minutes on the 0.3.3 release pull request.
+    timeout-minutes: 150
     permissions:
       contents: read
     env:
@@ -287,7 +288,7 @@ jobs:
           node dist/tools/site-data/index.js --bundle "$release/$bundle" --signature "$release/$bundle.sigstore.json" \
             --sha256 "$sha256" --data-version "$version" --as-of "$(date -u +%F)" \
             --out "$RUNNER_TEMP/site-records" --mizzen-out docs/_data/site-records --package-maintenance
-          "$tools/node_modules/.bin/mizzen" doctor docs --theme "$tools/node_modules/@velella/lateen" --out "$RUNNER_TEMP/site"
+          "$tools/node_modules/.bin/mizzen" doctor docs --workers auto --theme "$tools/node_modules/@velella/lateen" --out "$RUNNER_TEMP/site"
 
   # The required status check. It passes only when every job it waits for passed.
   check:
