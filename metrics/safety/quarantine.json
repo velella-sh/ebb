@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52234334825,
+  "lastRun": 52264916501,
   "events": [
     {
       "at": "2026-12-23T16:26:20.799Z",
@@ -76,14 +76,23 @@
       "reasons": [
         "publisher spike: pypi.org"
       ]
+    },
+    {
+      "at": "2026-12-28T12:39:32.431Z",
+      "run": "52264916501",
+      "event": "confirmed",
+      "hash": "1e7a471b728d50b5c750ad737556b0bbef5cd916afd70e28640449a5fe036144",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
-    "added": "python.package.everett.archived",
-    "changed": "python.package.braintrust-langchain.archived"
+    "added": "python.package.jaeger-client.archived",
+    "changed": "python.package.importlib.archived"
   },
   "pending": {
-    "hash": "444ba91257fcfaf67d17eaeec4ab4fbf3a5fcdb54097fba3f9195cc6cea172e9",
+    "hash": "1e7a471b728d50b5c750ad737556b0bbef5cd916afd70e28640449a5fe036144",
     "confirmed": false,
     "items": {
       "python.package.ai-api-client-sdk.archived": "7b32b46ec7be2bee",
