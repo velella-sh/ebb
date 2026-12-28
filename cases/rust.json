@@ -159,6 +159,16 @@
       "purl": "pkg:cargo/tower",
       "version": "0.0.1",
       "rules": []
+    },
+    {
+      "purl": "pkg:cargo/aead",
+      "version": "0.0.0",
+      "rules": ["rust.crate.aead.yanked"]
+    },
+    {
+      "purl": "pkg:cargo/aead",
+      "version": "0.1.0",
+      "rules": []
     }
   ]
 }
