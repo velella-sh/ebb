@@ -8,7 +8,7 @@ on:
     - cron: "17 3 * * *"
   push:
     branches: [main]
-    paths: ["evals/cutoff/models.json", "docs/**", "registry/**", "tools/cards/**", "tools/coverage/**", "metrics/top-packages/**", "tools/static-api/**", "tools/site-data/**", "schemas/site-data.v1.schema.json", "schemas/prediction.v1.schema.json", "schemas/lifecycle/**", "src/**", "examples/stacks/**", "llms.txt", "llms-full.txt", ".github/workflows/deploy-site.yml"]
+    paths: ["evals/cutoff/models.json", "docs/**", "registry/**", "tools/cards/**", "tools/coverage/**", "metrics/top-packages/**", "tools/static-api/**", "tools/site-data/**", "tests/site-*.test.ts", "schemas/site-data.v1.schema.json", "schemas/prediction.v1.schema.json", "schemas/lifecycle/**", "src/**", "examples/stacks/**", "llms.txt", "llms-full.txt", ".github/workflows/deploy-site.yml"]
 
 permissions: {}
 
