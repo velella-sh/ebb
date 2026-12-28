@@ -30,6 +30,11 @@ import { setNodeLoaderProvider } from "./data/load.js";
 setNodeLoaderProvider(getActiveDataSync);
 
 export type { UnmaintainedEvidence } from "./data-update/unmaintained.js";
+export {
+  classifyPackageMaintenance,
+  type PackageMaintenance,
+  type PackageMaintenanceEvidence,
+} from "./package-maintenance.js";
 export type { CheckEvent, CheckMatch, CheckOptions, CheckResult, CheckStatus, VersionlessCheckResult };
 export type {
   NormalizedSupportContext,

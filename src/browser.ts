@@ -31,6 +31,11 @@ import { setDataLoader } from "./data/load.js";
 setDataLoader(createBundledLoader());
 
 export type { UnmaintainedEvidence } from "./data-update/unmaintained.js";
+export {
+  classifyPackageMaintenance,
+  type PackageMaintenance,
+  type PackageMaintenanceEvidence,
+} from "./package-maintenance.js";
 export type { CheckEvent, CheckMatch, CheckOptions, CheckResult, CheckStatus, VersionlessCheckResult };
 export type {
   NormalizedSupportContext,

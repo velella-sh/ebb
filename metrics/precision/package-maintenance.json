@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "ebb.package-maintenance-accuracy.v1",
+  "measuredAt": "2026-12-28",
+  "commit": null,
+  "asOf": "2026-12-28",
+  "sample": "metrics/precision/package-maintenance-sample.json",
+  "packages": 12,
+  "matrix": {
+    "finished": {
+      "finished": 4,
+      "abandoned": 0,
+      "unknown": 0
+    },
+    "abandoned": {
+      "finished": 0,
+      "abandoned": 4,
+      "unknown": 0
+    },
+    "unknown": {
+      "finished": 0,
+      "abandoned": 0,
+      "unknown": 4
+    }
+  },
+  "finishedAsAbandoned": {
+    "count": 0,
+    "total": 4,
+    "rate": 0
+  },
+  "abandonedAsFinished": {
+    "count": 0,
+    "total": 4,
+    "rate": 0
+  },
+  "abstainedOnKnown": {
+    "count": 0,
+    "total": 8,
+    "rate": 0
+  },
+  "classifiedWithoutClearLabel": {
+    "count": 0,
+    "total": 4,
+    "rate": 0
+  }
+}

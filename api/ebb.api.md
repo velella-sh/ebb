@@ -92,6 +92,9 @@ export type CheckResult = Result;
 // @public
 export type CheckStatus = ResultStatus;
 
+// @public
+export function classifyPackageMaintenance(evidence: readonly PackageMaintenanceEvidence[], asOf?: string): PackageMaintenance;
+
 // Warning: (ae-forgotten-export) The symbol "consequencePrecisionValues" needs to be exported by the entry point index.d.ts
 //
 // @public
@@ -408,6 +411,14 @@ export function openDependencyGraph(source: DependencyGraphSource): Promise<Depe
 
 // @public
 export function openLineIndex(bytes: Uint8Array): Promise<LineIndex>;
+
+// @public
+export type PackageMaintenance = "finished" | "abandoned" | "unknown";
+
+// @public
+export type PackageMaintenanceEvidence = UnmaintainedEvidence | (Pick<UnmaintainedEvidence, "observedAt" | "source"> & {
+    kind: "feature-complete-with-maintenance" | "maintainer-ended-maintenance";
+});
 
 // @public
 export function preload(ecosystems?: readonly string[]): Promise<void>;
