@@ -243,7 +243,9 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
               (state.resumeAfterFailures ??= {})[kind] = last;
           }
         }
-        clean = cleanBatch(Object.keys(failed).length, candidate.promoted.length);
+        // Drafts the registry already states show a healthy source even when nothing new passed.
+        const stated = drafts.rules.length - (plan.diff?.added.length ?? 0) - (plan.diff?.changed.length ?? 0);
+        clean = cleanBatch(Object.keys(failed).length, candidate.promoted.length + Math.max(0, stated));
         const report = { promoted: candidate.promoted, failed, carried: counts, withdrawals };
         for (const [id, reasons] of Object.entries(failed)) dispositions.set(id, { outcome: "failed-gate", reasons });
         details += `\n${JSON.stringify(report)}`;
