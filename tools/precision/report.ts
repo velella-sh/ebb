@@ -141,13 +141,18 @@ async function read(url: string, attempt = 0): Promise<string> {
   const timeout = setTimeout(() => controller.abort(), url.startsWith("https://web.archive.org/") ? 30_000 : 7000);
   try {
     const response = await fetch(url, { signal: controller.signal });
-    // The web archive limits bursts, and many rules cite it at once.
-    if (response.status === 429 && attempt < 4) {
+    // The web archive limits bursts, and many rules cite it at once. A server error says nothing about the claim.
+    if ((response.status === 429 && attempt < 4) || (response.status >= 500 && attempt < 2)) {
       await new Promise((resume) => setTimeout(resume, 5000 * 2 ** attempt));
       return read(url, attempt + 1);
     }
     if (!response.ok || Number(response.headers.get("content-length")) > 16_777_216) throw Error("Unavailable");
     return await response.text();
+  } catch (error) {
+    // Neither does a timeout or a dropped connection. The archive is left alone: its timeout is already long.
+    const failed = (error as Error).name === "Error";
+    if (failed || attempt >= 2 || url.startsWith("https://web.archive.org/")) throw error;
+    return read(url, attempt + 1);
   } finally {
     clearTimeout(timeout);
   }
