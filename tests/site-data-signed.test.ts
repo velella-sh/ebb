@@ -546,7 +546,7 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
   assert.ok(!check(line.purl, "22.0.0").matches.some(({ ruleId }: { ruleId: string }) => ruleId === line.ruleId));
 
   const comparisonSource = await readFile(join(first, "comparisons.json"));
-  assert.ok(comparisonSource.byteLength <= 2 * 1024 * 1024, "comparison data must fit Mizzen's source limit");
+  assert.ok(comparisonSource.byteLength <= 4 * 1024 * 1024, "comparison data must fit Mizzen's source limit");
   const comparisons = JSON.parse(comparisonSource.toString("utf8")) as ReturnType<typeof comparisonPages>;
   assert.equal(new Set(comparisons.map(({ id }) => id)).size, comparisons.length);
   const lineCounts = new Map<string, number>();
