@@ -1685,6 +1685,121 @@
         "reason": "sole-publisher",
         "note": "crates.io publishes the yank flag for these versions."
       }
+    },
+    {
+      "id": "rust.crate.aead.yanked",
+      "ecosystem": "rust",
+      "purl": "pkg:cargo/aead",
+      "vers": "vers:cargo/0.0.0|0.1.2|0.4.0|0.5.0",
+      "event": "removed",
+      "title": "4 versions of aead are yanked",
+      "summary": "crates.io lists these versions of aead as yanked: 0.0.0, 0.1.2, 0.4.0, 0.5.0. A yanked version has been withdrawn by its maintainers: new projects cannot depend on it, and a lockfile that pins one should move to a version that is not yanked.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "aead versions in the crates.io sparse index",
+          "url": "https://index.crates.io/ae/ad/aead",
+          "accessedAt": "2026-12-28",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8e9854d25f2b747dbeb11a217bf313ef53607b3c/importer-evidence/registries-rest/2026-12-28/94bf8555853bea6878ca8d495272004e66298a8f6da1febda5b14ced60a5eb4e",
+          "archivedAt": "2026-12-28"
+        },
+        {
+          "title": "Cargo: yanking a version",
+          "url": "https://doc.rust-lang.org/cargo/commands/cargo-yank.html",
+          "accessedAt": "2026-12-28",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8e9854d25f2b747dbeb11a217bf313ef53607b3c/importer-evidence/registries-rest/2026-12-28/e22e8700d43ab59656a72e1d1f44d226044f66254d2e98549ec425efdb5faca3",
+          "archivedAt": "2026-12-28"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-28",
+        "reviewedAt": "2026-12-28",
+        "reviewer": "ebb-gates@69",
+        "method": "imported",
+        "importer": "rust-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://index.crates.io/ae/ad/aead",
+        "checkedAt": "2026-12-28"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://index.crates.io/ae/ad/aead"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "crates.io publishes the yank flag for these versions."
+      }
     }
   ]
 }
