@@ -52,6 +52,7 @@ The Lifecycle Format has no version number. Producers and consumers MUST NOT ide
 | [Evidence resolution](https://velella.sh/ebb/spec/evidence-resolution/) | Additive offline compatibility evidence-resolution contract |
 | [Release line states](https://velella.sh/ebb/spec/line-states/) | When a release line is active, quiet or superseded |
 | [Line index](https://velella.sh/ebb/spec/line-index/) | The binary file that carries every release line state for offline lookup |
+| [Dependency graph](https://velella.sh/ebb/spec/dependency-graph/) | The binary file for looking up direct registry dependencies by release line |
 | [Rolling support policies](https://velella.sh/ebb/spec/support-policies/) | How a rolling policy and publication dates date a release line |
 | [Support context](https://velella.sh/ebb/spec/support-context/) | Additive offline deployment support-context contract |
 | [Lifecycle consequences](https://velella.sh/ebb/spec/lifecycle-consequences/) | Additive offline operational consequence contract |

@@ -979,3 +979,18 @@ test("the line index comes from a crawl of main, is built twice and is signed be
   assert.match(run, /cmp "\$INDEX" "\$RUNNER_TEMP\/again\.idx"/u);
   assert.match(run, /cosign sign-blob[^\n]*"\$INDEX"/u);
 });
+
+test("the dependency graph is built from raw crawl packages, replayed and verified before publication", () => {
+  const at = job.steps.findIndex(({ name }) => name === "Build and sign the line index from the newest registry crawl");
+  const release = job.steps.findIndex(({ id }) => id === "publish");
+  assert.ok(at >= 0 && at < release);
+  const run = job.steps[at]!.run!;
+  assert.match(run, /packages\+=\("\$RUNNER_TEMP\/crawl\/\$registry\/\$registry\.jsonl\.gz"\)/u);
+  assert.equal(
+    run.match(/node dist\/tools\/release\/build-dependency-graph\.js[^\n]*"\$\{packages\[@\]\}"/gu)?.length,
+    2,
+  );
+  assert.match(run, /cmp "\$GRAPH" "\$RUNNER_TEMP\/again-dependencies\.idx"\n\s*cosign sign-blob/u);
+  assert.match(run, /cosign verify-blob\s+\\\n\s*--bundle "\$GRAPH\.sigstore\.json"[\s\S]*"\$GRAPH"/u);
+  assert.match(commands, /latest\/ebb-dependencies-latest\.idx\.sigstore\.json/u);
+});

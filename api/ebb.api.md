@@ -300,6 +300,17 @@ export interface DecisionDiffSnapshotIdentity {
     readonly version: string | null;
 }
 
+// @public
+export interface DependencyGraph {
+    lookup(purl: string, line: string): Promise<LineDependencies | null>;
+}
+
+// @public
+export interface DependencyGraphSource {
+    read(offset: number, length: number): Promise<Uint8Array>;
+    size: number;
+}
+
 // Warning: (ae-forgotten-export) The symbol "EBB_ERROR_CODES" needs to be exported by the entry point index.d.ts
 //
 // @public
@@ -356,6 +367,12 @@ export interface LifecycleConsequencesDocument {
 export type LifecycleEvent = (typeof lifecycleEvents)[number];
 
 // @public
+export interface LineDependencies {
+    requirements: Record<string, string> | string[] | Record<string, Record<string, string>>;
+    version: string;
+}
+
+// @public
 export interface LineIndex {
     lookup(purl: string): Promise<ReleaseLineState[]>;
     observed: Readonly<Record<string, string>>;
@@ -385,6 +402,9 @@ export interface NormalizedSupportContext {
 
 // @public
 export type NoSuccessor = NonNullable<RegistryV2Rule["noSuccessor"]>;
+
+// @public
+export function openDependencyGraph(source: DependencyGraphSource): Promise<DependencyGraph>;
 
 // @public
 export function openLineIndex(bytes: Uint8Array): Promise<LineIndex>;

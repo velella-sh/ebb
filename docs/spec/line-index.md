@@ -81,6 +81,10 @@ Check every length against the limits before inflating, and stop inflating when 
 
 A new minor version only adds object members, or elements after the ones listed, and a reader ignores what it does not know. Any other change raises the major version.
 
+## Dependency blocks
+
+The [dependency graph](dependency-graph.md) is a companion file for reading the direct requirements of one release line. Each file has its own directory, version, and signature.
+
 ## Size and lookup time
 
 On the crawl of 99,674 packages and 732,176 release lines observed on 2026-12-27, the file is 3.5 MB (35 bytes per package). Adding the dependencies of every line would make it 14.5 MB. A lookup takes about 0.2 ms in Node.js, Chromium, Go and Python on an Apple silicon laptop, and opening the file under 3 ms. The [measurements](https://github.com/velella-sh/ebb/blob/main/metrics/line-index/benchmark.json) record the inputs and versions; `npm run bench:line-index` repeats them.

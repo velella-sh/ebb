@@ -65,6 +65,7 @@ templates intentionally repeat headings.
 - [/spec/evidence-resolution/](/spec/evidence-resolution/)
 - [/spec/support-context/](/spec/support-context/)
 - [/spec/line-index/](/spec/line-index/)
+- [/spec/dependency-graph/](/spec/dependency-graph/)
 - [/spec/line-states/](/spec/line-states/)
 - [/open-benchmark/](/open-benchmark/)
 - [/signal-accuracy/](/signal-accuracy/)
