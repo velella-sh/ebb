@@ -1,0 +1,99 @@
+{
+  "files": [
+    {
+      "name": "1.0",
+      "file": "RUJERwEAAAAAAABUAAABKHicq1ZKyslPzi5WsoqOVirITrfKK8jVVzUxSEnNzddPjCkx0DNR0jEz0zEzjtWBKihNTy3RB8nHlBhB5AxgcgWVBZlQKWOglImOqVlsbC0ANnIfHXici45WKshOt8oryNVXNTFISc3N10+MKTHQM1HSUQKSekZKOtVKiTkFGYlKVkpxhkDRpNQSELvOSKk2NhYAShER4nici45WKshOt8orTU8t0U9Jzc2PKTFS0lEy0jPUM1DSqVbKSy2xALKsqpUccwoyEpWslKINdYw0lWprY2MBNEURu3ici45WKshOtyqoLMjUT0nNzY8pMVbSUTLWM1TSiVaqsLM1tFZIrSgpSlSwtVWIUUrJTy6OUVKKjY0FAPD4EPY="
+    },
+    {
+      "name": "1.1 additive extension",
+      "file": "RUJERwEBAAAAAABVAAABOXicq1ZKyslPzi5WsoqOVirITrfKK8jVVzUxSEnNzddPjCkx0DNR0jEz0zEzjtWBKihNTy3RB8nHlBhB5AxgcgWVBZlQKWMlHQsDHXOj2NhaADZgHxl4nIuOVirITrfKK8jVVzUxSEnNzddPjCkx0DNR0lECknpGSjrVSok5BRmJSlZKcYZA0aTUEhC7zkipNjYWAEoREeJ4nIuOVirITrfKK01PLdFPSc3NjykxUtJRMtIz1DNQ0qlWykstsQCyrKqVHHMKMhKVrJSiDXWMNJVqa2NjATRFEbt4nIuOVirITrcqqCzI1E9Jzc2PKTFW0lEy1jNU0olWqrCzNbRWSK0oKUpUsLVViFFKyU8ujlFSitWpVkorLSktSlWyKikqTa2NjQUAMP8W8w=="
+    }
+  ],
+  "queries": [
+    {
+      "purl": "pkg:npm/%40demo/a",
+      "line": "0.4",
+      "answer": {
+        "version": "0.4.2",
+        "requirements": {
+          "alpha": "^1",
+          "beta": "~2"
+        }
+      }
+    },
+    {
+      "purl": "pkg:nuget/demo",
+      "line": "2",
+      "answer": {
+        "version": "2.1.0",
+        "requirements": {
+          "net8.0": {
+            "Alpha": "[1,2)"
+          }
+        }
+      }
+    },
+    {
+      "purl": "pkg:pypi/demo",
+      "line": "3",
+      "answer": {
+        "version": "3.1",
+        "requirements": ["x>=1; extra == \"docs\""]
+      }
+    },
+    {
+      "purl": "pkg:npm/%40demo/a",
+      "line": "0.5",
+      "answer": null
+    },
+    {
+      "purl": "pkg:cargo/absent",
+      "line": "1",
+      "answer": null
+    }
+  ],
+  "reject": [
+    {
+      "name": "truncated header",
+      "file": "RUJERwEAAAA=",
+      "purl": "pkg:npm/%40demo/a",
+      "line": "0.4"
+    },
+    {
+      "name": "truncated file",
+      "file": "RUJERwEAAAAAAABUAAABKHicq1ZKyslPzi5WsoqOVirITrfKK8jVVzUxSEnNzddPjCkx0DNR0jEz0zEzjtWBKihNTy3RB8nHlBhB5AxgcgWVBZlQKWOglImOqVlsbC0ANnIfHXici45WKshOt8oryNVXNTFISc3N10+MKTHQM1HSUQKSekZKOtVKiTkFGYlKVkpxhkDRpNQSELvOSKk2NhYAShER4nici45WKshOt8orTU8t0U9Jzc2PKTFS0lEy0jPUM1DSqVbKSy2xALKsqpUccwoyEpWslKINdYw0lWprY2MBNEURu3ici45WKshOtyqoLMjUT0nNzY8pMVbSUTLWM1TSiVaqsLM1tFZIrSgpSlSwtVWIUUrJTy6OUVKKjY0FAPD4EA==",
+      "purl": "pkg:pypi/demo",
+      "line": "3"
+    },
+    {
+      "name": "invalid range in later block",
+      "file": "RUJERwEAAAAAAABZAAABLXicq1ZKyslPzi5WsoqOVirITrfKK8jVVzUxSEnNzddPjCkx0DNR0jEz0zEzjtWBKihNTy3RB8nHlBhB5AxgcgWVBZlQKWOglImOiaGlibGBaWxsLQDR4yAceJyLjlYqyE63yivI1Vc1MUhJzc3XT4wpMdAzUdJRApJ6Rko61UqJOQUZiUpWSnGGQNGk1BIQu85IqTY2FgBKERHieJyLjlYqyE63yitNTy3RT0nNzY8pMVLSUTLSM9QzUNKpVspLLbEAsqyqlRxzCjISlayUog11jDSVamtjYwE0RRG7eJyLjlYqyE63KqgsyNRPSc3NjykxVtJRMtYzVNKJVqqwszW0VkitKClKVLC1VYhRSslPLo5RUoqNjQUA8PgQ9g==",
+      "purl": "pkg:npm/%40demo/a",
+      "line": "0.4"
+    },
+    {
+      "name": "corrupt later block",
+      "file": "RUJERwEAAAAAAABUAAABKHicq1ZKyslPzi5WsoqOVirITrfKK8jVVzUxSEnNzddPjCkx0DNR0jEz0zEzjtWBKihNTy3RB8nHlBhB5AxgcgWVBZlQKWOglImOqVlsbC0ANnIfHXici45WKshOt8oryNVXNTFISc3N10+MKTHQM1HSUQKSekZKOtVKiTkFGYlKVkpxhkDRpNQSELvOSKk2NhYAShER4nici45WKshOt8orTU8t0U9Jzc2PKTFS0lEy0jPUM1DSqVbKSy2xALKsqpUccwoyEpWslKINdYw0lWprY2MBNEURu3ici45WKshOtyqoLMjUT0nNzY8pMVbSUTLWM1TSiVaqsLM1tFZIrSgpSlSwtVWIUUrJTy6OUVKKjY0FAPD4EAk=",
+      "purl": "pkg:pypi/demo",
+      "line": "3"
+    },
+    {
+      "name": "inflates past declared size",
+      "file": "RUJERwEAAAAAAABUAAABKHicq1ZKyslPzi5WsoqOVirITrfKK8jVVzUxSEnNzddPjCkx0DNR0jEz0zEzjtWBKihNTy3RB8nHlBhB5AxgcgWVBZlQKWOglImOqWlsbC0ANm4fHHici45WKshOt8oryNVXNTFISc3N10+MKTHQM1HSUQKSekZKOtVKiTkFGYlKVkpxhkDRpNQSELvOSKk2NhYAShER4nici45WKshOt8orTU8t0U9Jzc2PKTFS0lEy0jPUM1DSqVbKSy2xALKsqpUccwoyEpWslKINdYw0lWprY2MBNEURu3ici45WKshOtyqoLMjUT0nNzY8pMVbSUTLWM1TSiVaqsLM1tFZIrSgpSlSwtVWIUUrJTy6OUVKKjY0FAPD4EPY=",
+      "purl": "pkg:pypi/demo",
+      "line": "3"
+    },
+    {
+      "name": "wrong version for line",
+      "file": "RUJERwEAAAAAAABVAAABEHicq1ZKyslPzi5WsoqOVirITrfKK8jVVzUxSEnNzddPjCkx0DNR0jEz0zEzjtWBKihNTy3RB8nHlBhB5AxgcgWVBZlQKWMlHWNLHWPD2NhaADZfHxh4nIuOVirITrfKK8jVVzUxSEnNzddPjCkx0DNR0lECknpGSjrVSok5BRmJSlZKcYZA0aTUEhC7zkipNjYWAEoREeJ4nIuOVirITrfKK01PLdFPSc3NjykxUtJRMtIz1DNQ0qlWykstsQCyrKqVHHMKMhKVrJSiDXWMNJVqa2NjATRFEbt4nIuOVirITrcqqCzI1E9Jzc2PKTFW0lEy0TNU0omOjY0FAKZMCbE=",
+      "purl": "pkg:pypi/demo",
+      "line": "3"
+    },
+    {
+      "name": "overlapping block keys",
+      "file": "RUJERwEAAAAAAABZAAABXHicq1ZKyslPzi5WsoqOVirITrfKK8jVVzUxSEnNzddPjCkx0DNR0jE0NAZii1gdqJLS9NQSfZCKmBIjJR0zMx0zA5hcQWVBJlTKGChlomNqFhtbCwBkjh93eJyLjlYqyE63yivI1Vc1MUhJzc3XT4wpMdAzUdJRApJ6Rko61UqJOQUZiUpWSnGGQNGk1BIQu85IqTZWB6K7oLIgUx+kN6bEGKjCWA+oLlqpws7W0FohtaKkKFHB1lYhRiklP7k4RkkpNjYWAPP7Ikt4nIuOVirITrfKK01PLdFPSc3NjykxUtJRMtIz1DNQ0qlWykstsQCyrKqVHHMKMhKVrJSiDXWMNJVqa2NjATRFEbt4nIuOVirITrcqqCzI1E9Jzc2PKTFW0lEy1jNU0olWqrCzNbRWSK0oKUpUsLVViFFKyU8ujlFSio2NBQDw+BD2",
+      "purl": "pkg:npm/%40demo/a",
+      "line": "0.4"
+    }
+  ]
+}

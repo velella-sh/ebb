@@ -4562,6 +4562,17 @@
       "oneOff": false
     },
     {
+      "path": "tools/release/build-dependency-graph.ts",
+      "folder": "tools/release",
+      "callers": [
+        ".github/workflows/data-release.yml",
+        "bench/dependency-graph.ts",
+        "tests/conformance/dependency-graph.test.ts"
+      ],
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/release/build-line-index.ts",
       "folder": "tools/release",
       "callers": [
