@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52158147708,
+  "lastRun": 52234334825,
   "events": [
     {
       "at": "2026-12-23T16:16:08.952Z",
@@ -69,11 +69,24 @@
         "publisher spike: registry.npmjs.org",
         "publisher spike: www.npmjs.com"
       ]
+    },
+    {
+      "at": "2026-12-28T07:17:41.008Z",
+      "run": "52234334825",
+      "event": "confirmed",
+      "hash": "120262e508f7f57db3709035427166320b12be088081dfff6944dfd641c471c8",
+      "reasons": [
+        "publisher spike: %40babel",
+        "publisher spike: %40ldapjs",
+        "publisher spike: %40types",
+        "publisher spike: registry.npmjs.org",
+        "publisher spike: www.npmjs.com"
+      ]
     }
   ],
   "pending": {
     "hash": "120262e508f7f57db3709035427166320b12be088081dfff6944dfd641c471c8",
-    "confirmed": false,
+    "confirmed": true,
     "items": {
       "npm.package.abstract-leveldown.deprecated": "c4e7ca602b62171a",
       "npm.package.acorn-dynamic-import.deprecated": "0e13205dfb587cb1",
