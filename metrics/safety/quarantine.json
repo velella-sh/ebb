@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52234334825,
+  "lastRun": 52264916501,
   "events": [
     {
       "at": "2026-12-23T16:34:49.434Z",
@@ -84,6 +84,18 @@
         "publisher spike: api.osv.dev",
         "publisher spike: index.crates.io"
       ]
+    },
+    {
+      "at": "2026-12-28T10:53:14.756Z",
+      "run": "52264916501",
+      "event": "confirmed",
+      "hash": "5d40106a2d30db7719755de5623bfb385f847f29eb010b65773865f9c386036e",
+      "reasons": [
+        "event share shifted: deprecated",
+        "event share shifted: removed",
+        "publisher spike: api.osv.dev",
+        "publisher spike: index.crates.io"
+      ]
     }
   ],
   "resumeAfterFailures": {
@@ -91,7 +103,7 @@
   },
   "pending": {
     "hash": "5d40106a2d30db7719755de5623bfb385f847f29eb010b65773865f9c386036e",
-    "confirmed": false,
+    "confirmed": true,
     "items": {
       "rust.crate.aead.yanked": "f34e29b20493dfe5",
       "rust.crate.aes-gcm.yanked": "fe6b918c21be0609",
