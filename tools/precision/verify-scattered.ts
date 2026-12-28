@@ -465,6 +465,7 @@ export async function verifyScattered(rule: Rule, read: Read): Promise<Answer> {
   const cached: Read = (url) => {
     const response = pending.get(url) ?? read(url);
     pending.set(url, response);
+    response.catch(() => pending.delete(url));
     return response;
   };
   const stated = await verifySuccessorTable(rule, cached);

@@ -149,9 +149,9 @@ async function read(url: string, attempt = 0): Promise<string> {
     if (!response.ok || Number(response.headers.get("content-length")) > 16_777_216) throw Error("Unavailable");
     return await response.text();
   } catch (error) {
-    // Neither does a timeout or a dropped connection. The archive is left alone: its timeout is already long.
-    const failed = (error as Error).name === "Error";
-    if (failed || attempt >= 2 || url.startsWith("https://web.archive.org/")) throw error;
+    // Neither does a timeout or a dropped connection. The archive gets one retry: its timeout is already long.
+    const retries = url.startsWith("https://web.archive.org/") ? 1 : 2;
+    if ((error as Error).name === "Error" || attempt >= retries) throw error;
     return read(url, attempt + 1);
   } finally {
     clearTimeout(timeout);
@@ -171,6 +171,8 @@ async function verify(rules: Awaited<ReturnType<typeof registryRules>>) {
     if (!url.startsWith("https://web.archive.org/")) return read(url);
     const response = requests.get(url) ?? read(url);
     requests.set(url, response);
+    // A failed fetch must not decide every rule that cites the same page.
+    response.catch(() => requests.delete(url));
     return response;
   };
   const queue = [...rules];
