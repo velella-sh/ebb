@@ -323,3 +323,45 @@ test("an unsafe archive repository name is rejected and nothing is archived with
     await rm(temp, { recursive: true, force: true });
   }
 });
+
+test("an anchored response is replaced only while the claims resting on it still hold", async () => {
+  const url = "https://registry.npmjs.org/widget";
+  const body = (flag?: string) =>
+    JSON.stringify({ name: "widget", versions: { "1.0.0": flag ? { deprecated: flag } : {} } });
+  const npm = (id: string) => rule(id, "pkg:npm/widget", url, { ecosystem: "npm", vers: "vers:npm/1.0.0" });
+  const owner: RegistryV2Rule = {
+    ...npm("npm.package.widget.deprecated"),
+    // Only a registry file that validates is read.
+    provenance: { observedAt: day, reviewedAt: day, reviewer: "test", method: "imported" },
+  };
+  for (const [flag, blocked] of [
+    ["use another", false],
+    [undefined, true],
+  ] as const) {
+    const { temp } = await workspace("npm");
+    try {
+      await mkdir(join(temp, "registry"));
+      await writeFile(
+        join(temp, "registry", "npm.json"),
+        JSON.stringify({ ...JSON.parse(await readFile("registry/npm.json", "utf8")), rules: [owner] }),
+      );
+      await saveGateEvidence(temp, {
+        captures: [{ url, sha256: "e".repeat(64), at: "2026-01-01", body: body("old") }],
+        claims: { [owner.id]: [{ url, sha256: "e".repeat(64), pointer: "/versions/1.0.0/deprecated" }] },
+      });
+      await record(temp, importer, { [url]: body(flag) });
+      const next = npm("npm.package.widget.support-policy");
+      const prepared = await prepareRegistryEvidence(
+        temp,
+        temp,
+        { ...draft([next]), ecosystem: "npm" },
+        [next.id],
+        day,
+      );
+      assert.equal(next.id in prepared.failed, blocked);
+      if (!blocked) assert.notEqual(prepared.validation.evidence.claims[owner.id]![0]!.sha256, "e".repeat(64));
+    } finally {
+      await rm(temp, { recursive: true, force: true });
+    }
+  }
+});
