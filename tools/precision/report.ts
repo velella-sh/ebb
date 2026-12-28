@@ -9,6 +9,7 @@ import { verifyRegistry, type Verdict } from "./verify-registry.js";
 import { verifyScattered } from "./verify-scattered.js";
 import { verifyVendor } from "./verify-vendor.js";
 import { verifyFramework } from "./verify-frameworks.js";
+import { verifyLines } from "./verify-lines.js";
 import { verifyModels } from "./verify-models.js";
 import { shape, verifyManual } from "./verify-manual.js";
 
@@ -177,6 +178,7 @@ async function verify(rules: Awaited<ReturnType<typeof registryRules>>) {
             rule.id,
             (await verifyRegistry(rule, read)) ??
               (await verifyFramework(rule, read)) ??
+              (await verifyLines(rule, read)) ??
               (await verifyScattered(rule, cached)) ??
               (await verifyModels(rule, read)) ??
               (await verifyManual(rule, cached)) ??

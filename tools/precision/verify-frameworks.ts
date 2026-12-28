@@ -6,7 +6,7 @@ const GITHUB = "https://raw.githubusercontent.com/";
 
 // Hundreds of rules share a page, so fetch each one once per reader.
 const pages = new WeakMap<Read, Map<string, Promise<string>>>();
-function once(read: Read, url: string) {
+export function once(read: Read, url: string) {
   const known = pages.get(read) ?? new Map<string, Promise<string>>();
   pages.set(read, known);
   let page = known.get(url);
@@ -106,13 +106,18 @@ export async function verifyFramework(rule: Rule, read: Read): Promise<Verdict |
       return claim(`vers:npm/>=${line}.0|<${next}-0`, undefined, member);
     }
     case "framework-laravel": {
-      const notes = await once(read, `${GITHUB}laravel/docs/${major}.x/releases.md`);
+      // Before 6.0 each minor was its own release line, all listed by the last 5.x notes.
+      const old = major === 5;
+      const notes = await once(read, `${GITHUB}laravel/docs/${old ? "5.8" : major + ".x"}/releases.md`);
       const cells = notes.split("\n").map((text) => text.split("|").map((cell) => cell.trim()));
       const column = cells.find((row) => row.includes("Security Fixes Until"))?.indexOf("Security Fixes Until");
-      const end = column && cells.find((row) => row[1] === String(major))?.[column];
+      const release = old ? line : String(major);
+      const end = column && cells.find((row) => (old ? row[1]?.replace(" (LTS)", "") : row[1]) === release)?.[column];
       if (!end) return "unverified";
-      const member = await composerMember(read, name, `${GITHUB}laravel/framework/${major}.x/composer.json`);
-      return claim(`vers:composer/>=${major}.0.0|<${major + 1}.0.0-0`, day(end), member);
+      const branch = old ? line : `${major}.x`;
+      const member = await composerMember(read, name, `${GITHUB}laravel/framework/${branch}/composer.json`);
+      const range = old ? `>=${line}.0|<${next}-0` : `>=${major}.0.0|<${major + 1}.0.0-0`;
+      return claim(`vers:composer/${range}`, day(end), member);
     }
     case "framework-symfony": {
       const status = JSON.parse(await once(read, `https://symfony.com/releases/${line}.json`)) as { eol?: string };
