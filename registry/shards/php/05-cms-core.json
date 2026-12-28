@@ -6725,6 +6725,336 @@
         ]
       },
       "confidence": "confirmed"
+    },
+    {
+      "id": "php.adobe-commerce.end-of-life-2.4.6",
+      "ecosystem": "php",
+      "purl": "pkg:composer/magento/product-enterprise-edition",
+      "vers": "vers:semver/>=2.4.6-0|<2.4.7-0",
+      "event": "end-of-support",
+      "title": "Adobe Commerce 2.4.6 end of support",
+      "summary": "Adobe's lifecycle policy lists 2026-08-11 as the end of support for Adobe Commerce 2.4.6; extended and security-only periods are separate.",
+      "severity": "high",
+      "deadline": "2026-08-11",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://experienceleague.adobe.com/en/docs/commerce-operations/release/planning/lifecycle-policy"
+      },
+      "sources": [
+        {
+          "title": "Adobe Commerce lifecycle policy",
+          "url": "https://experienceleague.adobe.com/en/docs/commerce-operations/release/planning/lifecycle-policy",
+          "accessedAt": "2026-12-28",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/d9d51fd0af6e46fa5a4b8a9e2a043f97ed289e61/importer-evidence/vendor-feeds/2026-12-28/eae5897cc94c1cd1ffee1d63ea864422f83f8a34fb204083ff8010d25cb15a99-5c42dd62502bc403577274d458fb84cf4feb39b1bd82da091858e6d2514de92b",
+          "archivedAt": "2026-12-28"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-28",
+        "reviewedAt": "2026-12-28",
+        "reviewer": "ebb-gates@68",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "php.adobe-commerce.end-of-life-2.4.5",
+      "ecosystem": "php",
+      "purl": "pkg:composer/magento/product-enterprise-edition",
+      "vers": "vers:semver/>=2.4.5-0|<2.4.6-0",
+      "event": "end-of-support",
+      "title": "Adobe Commerce 2.4.5 end of support",
+      "summary": "Adobe's lifecycle policy lists 2025-08-12 as the end of support for Adobe Commerce 2.4.5; extended and security-only periods are separate.",
+      "severity": "high",
+      "deadline": "2025-08-12",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://experienceleague.adobe.com/en/docs/commerce-operations/release/planning/lifecycle-policy"
+      },
+      "sources": [
+        {
+          "title": "Adobe Commerce lifecycle policy",
+          "url": "https://experienceleague.adobe.com/en/docs/commerce-operations/release/planning/lifecycle-policy",
+          "accessedAt": "2026-12-28",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/d9d51fd0af6e46fa5a4b8a9e2a043f97ed289e61/importer-evidence/vendor-feeds/2026-12-28/eae5897cc94c1cd1ffee1d63ea864422f83f8a34fb204083ff8010d25cb15a99-5c42dd62502bc403577274d458fb84cf4feb39b1bd82da091858e6d2514de92b",
+          "archivedAt": "2026-12-28"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-28",
+        "reviewedAt": "2026-12-28",
+        "reviewer": "ebb-gates@68",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "php.adobe-commerce.end-of-life-2.4.4",
+      "ecosystem": "php",
+      "purl": "pkg:composer/magento/product-enterprise-edition",
+      "vers": "vers:semver/>=2.4.4-0|<2.4.5-0",
+      "event": "end-of-support",
+      "title": "Adobe Commerce 2.4.4 end of support",
+      "summary": "Adobe's lifecycle policy lists 2025-04-12 as the end of support for Adobe Commerce 2.4.4; extended and security-only periods are separate.",
+      "severity": "high",
+      "deadline": "2025-04-12",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://experienceleague.adobe.com/en/docs/commerce-operations/release/planning/lifecycle-policy"
+      },
+      "sources": [
+        {
+          "title": "Adobe Commerce lifecycle policy",
+          "url": "https://experienceleague.adobe.com/en/docs/commerce-operations/release/planning/lifecycle-policy",
+          "accessedAt": "2026-12-28",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/d9d51fd0af6e46fa5a4b8a9e2a043f97ed289e61/importer-evidence/vendor-feeds/2026-12-28/eae5897cc94c1cd1ffee1d63ea864422f83f8a34fb204083ff8010d25cb15a99-5c42dd62502bc403577274d458fb84cf4feb39b1bd82da091858e6d2514de92b",
+          "archivedAt": "2026-12-28"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-28",
+        "reviewedAt": "2026-12-28",
+        "reviewer": "ebb-gates@68",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
     }
   ],
   "runtimeSupport": [

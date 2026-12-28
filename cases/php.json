@@ -2752,6 +2752,26 @@
       "purl": "pkg:composer/drupal/core",
       "version": "11.0.1",
       "rules": []
+    },
+    {
+      "purl": "pkg:composer/magento/product-enterprise-edition",
+      "version": "2.4.4-p1",
+      "rules": ["php.adobe-commerce.end-of-life-2.4.4"]
+    },
+    {
+      "purl": "pkg:composer/magento/product-enterprise-edition",
+      "version": "2.4.5",
+      "rules": ["php.adobe-commerce.end-of-life-2.4.5"]
+    },
+    {
+      "purl": "pkg:composer/magento/product-enterprise-edition",
+      "version": "2.4.6-p3",
+      "rules": ["php.adobe-commerce.end-of-life-2.4.6"]
+    },
+    {
+      "purl": "pkg:composer/magento/product-enterprise-edition",
+      "version": "2.4.7",
+      "rules": []
     }
   ]
 }

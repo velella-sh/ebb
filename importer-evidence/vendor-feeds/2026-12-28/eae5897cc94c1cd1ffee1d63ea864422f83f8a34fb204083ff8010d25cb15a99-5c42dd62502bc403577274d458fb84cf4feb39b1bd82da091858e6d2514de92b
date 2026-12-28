@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Software lifecycle policy | Adobe Commerce</title>
+    <link rel="canonical" href="https://experienceleague.adobe.com/en/docs/commerce-operations/release/planning/lifecycle-policy">
+    <meta name="description" content="Learn about Adobe Commerce standard support, extended support, and the security-only transitional period, with end-of-support dates for each release line.">
+    <meta property="og:title" content="Software lifecycle policy | Adobe Commerce">
+    <meta property="og:description" content="Learn about Adobe Commerce standard support, extended support, and the security-only transitional period, with end-of-support dates for each release line.">
+    <meta property="og:url" content="https://experienceleague.adobe.com/en/docs/commerce-operations/release/planning/lifecycle-policy">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Software lifecycle policy | Adobe Commerce">
+    <meta name="twitter:description" content="Learn about Adobe Commerce standard support, extended support, and the security-only transitional period, with end-of-support dates for each release line.">
+    <meta name="feature-flags" content="isPremiumLearningEnabled, isEventsV2, isHeaderV2">
+    <meta name="header-fragment" content="/en/global-fragments/header">
+    <meta name="footer-fragment" content="/en/global-fragments/footer">
+    <meta name="theme" content="docs">
+    <meta name="last-update" content="2026-12-15T00:00:00.000Z">
+    <meta name="git-commit-file" content="d7dd142eecb0bd7c25087703ebadbbfc0a817eec">
+    <meta name="cloud" content="Experience Cloud">
+    <meta name="feature-set" content="Commerce">
+    <meta name="git-repo" content="https://github.com/AdobeDocs/commerce-operations.en">
+    <meta name="index" content="true">
+    <meta name="level" content="Experienced">
+    <meta name="landing-page-name" content="commerce">
+    <meta name="landing-page-breadcrumb-title" content="Commerce">
+    <meta name="mini-toc-levels" content="2">
+    <meta name="product" content="Commerce">
+    <meta name="role" content="Admin, Developer">
+    <meta name="solution" content="Commerce">
+    <meta name="usetq" content="true">
+    <meta name="solution-title" content="Commerce">
+    <meta name="topic" content="Administration, Commerce, Development">
+    <meta name="type" content="Documentation">
+    <meta name="badgepaas" content="label=&#x22;PaaS only&#x22; type=&#x22;Informative&#x22; url=&#x22;https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions&#x22; tooltip=&#x22;Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only.&#x22;">
+    <meta name="git-filename" content="https://github.com/AdobeDocs/commerce-operations.en/help/release/lifecycle-policy.md">
+    <meta name="user-guide-title" content="Release information">
+    <meta name="user-guide-description" content="Access all release information for Adobe Commerce patches and services in one place.">
+    <meta name="feature" content="Release Notes">
+    <meta name="recommendations" content="noDisplay, noCatalog">
+    <meta name="nudge" content="true">
+    <meta name="exl-id" content="9ee4ecc8-d893-412a-a605-5a8606a1b9a9">
+    <meta name="coveo-content-type" content="Documentation">
+    <meta name="landing-page-description" content="Learn about Adobe Commerce standard support, extended support, and the security-only transitional period, with end-of-support dates for each release line.">
+    <meta name="git-commit" content="135c10faa3548e319c6a0320bc66a340618aa70b">
+    <meta name="pipeline_filename" content="help/release/lifecycle-policy.md">
+    <meta name="git-edit" content="https://github.com/AdobeDocs/commerce-operations.en/blob/main/help/release/lifecycle-policy.md">
+    <meta name="git-issue" content="https://github.com/AdobeDocs/commerce-operations.en/issues/new?body=File%3A%20help/release/lifecycle-policy.md">
+    <meta name="toc" content="commerce-operations-help-release">
+    <meta name="product_v1" content="magento">
+    <meta name="role_v1" content="Admin, Developer">
+    <meta name="level_v1" content="Experienced">
+    <meta name="coveo-solution" content="Commerce">
+    <meta name="created-time" content="2026-05-20T17:30:15.000Z">
+    <meta name="published-time" content="2026-05-20T17:30:15.000Z">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://experienceleague.adobe.com/en/docs/commerce-operations/release/planning/lifecycle-policy#/schema",
+  "url": "https://experienceleague.adobe.com/en/docs/commerce-operations/release/planning/lifecycle-policy",
+  "name": "Software lifecycle policy | Adobe Commerce",
+  "headline": "Software lifecycle policy | Adobe Commerce",
+  "description": "Learn about Adobe Commerce standard support, extended support, and the security-only transitional period, with end-of-support dates for each release line.",
+  "inLanguage": "en",
+  "dateCreated": "2026-05-20",
+  "datePublished": "2026-05-20",
+  "dateModified": "2026-12-15",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Adobe",
+    "url": "https://experienceleague.adobe.com"
+  },
+  "audience": {
+    "@type": "Audience",
+    "audienceType": [
+      "Admin",
+      "Developer"
+    ]
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Commerce"
+  },
+  "keywords": [
+    "Commerce",
+    "Release Notes",
+    "Administration",
+    "Development"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://experienceleague.adobe.com/en/docs/commerce-operations/release/planning/lifecycle-policy",
+    "url": "https://experienceleague.adobe.com/en/docs/commerce-operations/release/planning/lifecycle-policy",
+    "name": "Software lifecycle policy | Adobe Commerce",
+    "description": "Learn about Adobe Commerce standard support, extended support, and the security-only transitional period, with end-of-support dates for each release line."
+  }
+}</script>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#EAEAEA">
+    <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
+    <meta name="msvalidate.01" content="4A06753A9B5F813EC3822353ABE2550E">
+    <meta property="og:type" content="website">
+    <script src="/scripts/lib-franklin.js" type="module"></script>
+    <script src="/scripts/scripts.js" type="module"></script>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <script>
+  /*to prevent Firefox FOUC, this must be here*/
+  let FF_FOUC_FIX;
+</script>
+  </head>
+  <body>
+    <header></header>
+    <main>
+      <div>
+        <div class="back-to-browsing">
+          <div>
+            <div><a href="#"></a></div>
+          </div>
+        </div>
+        <div class="breadcrumbs">
+          <div>
+            <div><a href="/en/docs">Documentation</a><a href="/en/docs/commerce">Commerce</a><a href="/en/docs/commerce-operations/release/notes/overview">Release information</a></div>
+          </div>
+        </div>
+        <h1 id="adobe-commerce-lifecycle-policy">Adobe Commerce lifecycle policy</h1>
+        <div class="article-metadata">
+          <div>
+            <div>Last update: December 15, 2026</div>
+          </div>
+        </div>
+        <div class="article-metadata-topics">
+          <div>
+            <div>
+              <ul>
+                <li>Topics:</li>
+                <li><a href="#">Release Notes</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="article-metadata-createdby">
+          <div>
+            <div>
+              <p>CREATED FOR:</p>
+              <ul>
+                <li>Experienced</li>
+                <li>Admin</li>
+                <li>Developer</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p>To streamline the Adobe Commerce lifecycle policy and support the mission-critical needs of customers, Adobe offers a three-year standard support window from the General Availability (GA) date for each version and releases quality fixes during this period. For dates and details on the end of software support for each release, see the <a href="#end-of-support-dates">End of support dates</a> table.</p>
+        <p>Adobe does not provide security and quality fixes for third-party services and software dependencies (such as PHP and MySQL) that may reach end of life while customers are in the three-year or extended support period for Adobe Commerce. See the <a href="/en/docs/commerce-operations/installation-guide/system-requirements">system requirements</a> for a full list of tested and supported third-party technologies.</p>
+        <h2 id="standard-support">Standard support</h2>
+        <p>The standard three-year support period from the General Availability (GA) date. Standard support includes quality fixes, security patches, and full Adobe Commerce on-call support.</p>
+        <div class="list">
+          <div>
+            <div>
+              <ul>
+                <li>
+                  <p><strong>Quality fixes</strong> – Customers can access quality fixes by contacting <a href="/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide">Adobe Commerce Support</a> or through the self-serve <a href="/tools/commerce-quality-patches/index.html">Quality Patches Tool</a>.</p>
+                </li>
+                <li>
+                  <p><strong>Security fixes</strong> – Adobe provides security fixes through cumulative <a href="/en/docs/commerce-operations/release/planning/versioning-policy#security-patch-release">security patches</a> for the three-year support period. For critical vulnerabilities with a high Common Vulnerability Scoring System (CVSS) score, Adobe also releases optional <a href="/en/docs/commerce-operations/release/planning/versioning-policy#isolated-critical-security-fix">isolated critical security fixes</a>.</p>
+                </li>
+                <li>
+                  <p><strong>Hotfixes</strong> – For critical security issues, such as zero-day vulnerabilities, Adobe provides <a href="https://support.magento.com/hc/en-us/sections/360003869892-Known-issues-patches-attached-">hotfixes</a> for all customers on a supported version, even if they are not on the latest patch or security patch release. Note that a hotfix is not comprehensive and does not address all security issues that would be resolved by upgrading to the latest release.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 id="extended-support">Extended support</h2>
+        <div class="list">
+          <div>
+            <div>
+              <ul>
+                <li>Adobe encourages customers to upgrade as soon as possible. However, to provide greater flexibility to align with upgrade plans and business needs, Adobe offers one year of additional support at no additional cost for Adobe Commerce customers on versions 2.4.6 and 2.4.7. The support extension includes quality and security patches for the core application. Adobe does not provide security and quality fixes for third-party services and software dependencies during this period. Extended support for Adobe Commerce 2.4.4 and 2.4.5 versions ends in April and August 2026 as planned.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="note">
+          <div>
+            <div><span class="icon icon-info"></span>NOTE</div>
+          </div>
+          <div>
+            <div>Adobe is introducing an enforced version upgrade policy for Adobe Commerce on Cloud to help every customer stay on a secure, supported platform. Starting <strong>June 1, 2027</strong>, Adobe will no longer maintain Cloud environments running unsupported Commerce versions and will be forced to take appropriate action to guarantee security of the Adobe Commerce platform and its customers. This includes suspending traffic to the affected infrastructure. As a result, your ecommerce storefront will go offline. If you run on Cloud, you must move to a supported Adobe Commerce version or migrate to Adobe Commerce as a Cloud Service before the published <a href="/en/docs/commerce-operations/release/planning/lifecycle-policy#end-of-support-dates">end of extended support</a> date for your release line. If you are on version 2.4.4 through 2.4.9, see the <a href="/en/docs/commerce-operations/release/planning/security-enforcement-policy">Security and Compliance Notice</a> for the specific actions and deadlines that apply to your environment.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 id="security-only-transitional-period">Security-only transitional period</h2>
+        <p>A one-time, time-limited transitional period available only for versions 2.4.4, 2.4.5 whose extended support ended in 2025 or 2026, and 2.4.6 whose extended support ends on August 31, 2027. The security-only transitional period provides limited isolated security fixes only (no quality fixes) for 2.4.4 and 2.4.5, and security-only -p patches for 2.4.6.</p>
+        <p>For Adobe Commerce 2.4.6, this period runs from September 1, 2027, through May 31, 2028. Adobe continues to release security-only <code>-p</code> patches, such as <code>2.4.6-p24</code>, <code>2.4.6-p25</code>, and <code>2.4.6-p26</code>, without new quality fixes. Adobe Commerce Support does not provide fixes for functional bugs escalated during this period.<br>During this period:</p>
+        <div class="list">
+          <div>
+            <div>
+              <ul>
+                <li>Adobe releases isolated security patches for 2.4.4 and 2.4.5, and security-only <code>-p</code> patches for 2.4.6.</li>
+                <li>Adobe does not provide quality fixes, Quality Patches Tool patches, or engineering assistance through Adobe Commerce Support.</li>
+                <li>Adobe does not provide security fixes for third-party services and software dependencies during this period.</li>
+                <li>PCI compliance is not guaranteed. See <a href="#php-end-of-life-and-pci-compliance">PHP end of life and PCI compliance</a>.</li>
+                <li>Isolated security patches are available to Adobe Commerce customers only, not Magento Open Source.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="note important">
+          <div>
+            <div><span class="icon icon-alert"></span>IMPORTANT</div>
+          </div>
+          <div>
+            <div>The security-only transitional period is a one-time exception. It will not be extended beyond the published dates. Treat the security-only period as migration time, not as a long-term support tier. Contact your account team if you’d like help building a migration plan.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 id="end-of-support-dates">End of support dates</h2>
+        <p>The following table shows the full lifecycle for each Adobe Commerce version, including the new version upgrade enforcement dates for Adobe Commerce on Cloud environments.</p>
+        <div class="table 0-row-6 1-row-6 2-row-6 3-row-6 4-row-6 5-row-6 6-row-6">
+          <div>
+            <div>Release</div>
+            <div>General Availability</div>
+            <div>End of standard support</div>
+            <div>End of extended support</div>
+            <div>End of security-only period</div>
+            <div><a href="/en/docs/commerce-operations/release/planning/security-enforcement-policy">Security requirements and deadlines (Cloud only)</a></div>
+          </div>
+          <div>
+            <div>Adobe Commerce 2.4.9</div>
+            <div>May 12, 2026</div>
+            <div>May 31, 2029</div>
+            <div>TBD</div>
+            <div>N/A</div>
+            <div>TBD</div>
+          </div>
+          <div>
+            <div>Adobe Commerce 2.4.8</div>
+            <div>April  8, 2025</div>
+            <div>May 31, 2028</div>
+            <div>TBD</div>
+            <div>N/A</div>
+            <div>TBD</div>
+          </div>
+          <div>
+            <div>Adobe Commerce 2.4.7</div>
+            <div>April  9, 2024</div>
+            <div>May 31, 2027</div>
+            <div>May 31, 2028</div>
+            <div>N/A</div>
+            <div>June  1, 2028</div>
+          </div>
+          <div>
+            <div>Adobe Commerce 2.4.6</div>
+            <div>March 14, 2023</div>
+            <div>August 11, 2026</div>
+            <div>August 31, 2027</div>
+            <div>May 31, 2028</div>
+            <div>June  1, 2028</div>
+          </div>
+          <div>
+            <div>Adobe Commerce 2.4.5</div>
+            <div>August  9, 2022</div>
+            <div>August 12, 2025</div>
+            <div>August 11, 2026</div>
+            <div>May 31, 2027</div>
+            <div>June  1, 2027</div>
+          </div>
+          <div>
+            <div>Adobe Commerce 2.4.4</div>
+            <div>April 12, 2022</div>
+            <div>April 12, 2025</div>
+            <div>April 14, 2026</div>
+            <div>May 31, 2027</div>
+            <div>June  1, 2027</div>
+          </div>
+        </div>
+        <h2 id="support-timeline">Support timeline</h2>
+        <p>The support timeline maps support periods quarter by quarter for each Adobe Commerce release line. Use the tables provided earlier in this topic for exact end dates.</p>
+        <p>For Adobe Commerce 2.4.6, Q3 2027 includes extended support through August 31 and the start of the security-only transitional period on September 1. Security-only <code>-p</code> patches continue through May 31, 2028, without new quality fixes.</p>
+        <div class="table 0-row-8 1-row-29 2-row-6 3-row-6 4-row-7 5-row-5 6-row-4 1-colspan-1 2-colspan-4 3-colspan-4 4-colspan-4 5-colspan-4 6-colspan-4 7-colspan-4 8-colspan-4 42-colspan-13 42-bgcolor-67ac68 43-colspan-4 43-bgcolor-ffd700 44-colspan-5 44-bgcolor-ffbf00 45-colspan-10 48-colspan-2 49-colspan-13 49-bgcolor-67ac68 50-colspan-4 50-bgcolor-ffd700 51-colspan-4 51-bgcolor-ffbf00 52-colspan-9 55-colspan-4 56-colspan-15 56-bgcolor-67ac68 57-colspan-3 57-bgcolor-ffd700 58-bgcolor-ffd700 59-colspan-3 59-bgcolor-ffbf00 60-colspan-2 63-colspan-9 64-colspan-13 64-bgcolor-67ac68 65-colspan-4 65-bgcolor-ffd700 66-colspan-2 69-colspan-13 70-colspan-13 70-bgcolor-67ac68 71-colspan-2 layout-auto">
+          <div>
+            <div></div>
+            <div>2022</div>
+            <div>2023</div>
+            <div>2024</div>
+            <div>2025</div>
+            <div>2026</div>
+            <div>2027</div>
+            <div>2028</div>
+          </div>
+          <div>
+            <div>Commerce</div>
+            <div>Q1</div>
+            <div>Q2</div>
+            <div>Q3</div>
+            <div>Q4</div>
+            <div>Q1</div>
+            <div>Q2</div>
+            <div>Q3</div>
+            <div>Q4</div>
+            <div>Q1</div>
+            <div>Q2</div>
+            <div>Q3</div>
+            <div>Q4</div>
+            <div>Q1</div>
+            <div>Q2</div>
+            <div>Q3</div>
+            <div>Q4</div>
+            <div>Q1</div>
+            <div>Q2</div>
+            <div>Q3</div>
+            <div>Q4</div>
+            <div>Q1</div>
+            <div>Q2</div>
+            <div>Q3</div>
+            <div>Q4</div>
+            <div>Q1</div>
+            <div>Q2</div>
+            <div>Q3</div>
+            <div>Q4</div>
+          </div>
+          <div>
+            <div>2.4.4</div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+          <div>
+            <div>2.4.5</div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+          <div>
+            <div>2.4.6</div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div>Extended support through August 31; security-only from September 1</div>
+            <div>Security-only -p patches through May 31, 2028; no new quality fixes</div>
+            <div></div>
+          </div>
+          <div>
+            <div>2.4.7</div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+          <div>
+            <div>2.4.8</div>
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+        <p><strong>Key</strong></p>
+        <div class="table 0-row-2 1-row-2 2-row-2 1-bgcolor-67ac68 4-bgcolor-ffd700 7-bgcolor-ffbf00 layout-auto html-authored no-header">
+          <div>
+            <div></div>
+            <div>Standard support</div>
+          </div>
+          <div>
+            <div></div>
+            <div>Extended support</div>
+          </div>
+          <div>
+            <div></div>
+            <div>Extended security fixes</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 id="platform-dependencies">Platform dependencies</h2>
+        <p>Staying on a supported Commerce release also requires supported platform dependencies. Adobe does not provide security and quality fixes for third-party services and software dependencies — such as MariaDB, OpenSearch, Redis, Valkey, RabbitMQ, and others — that may reach end of life while you are on the three-year or extended support period for Adobe Commerce. See <a href="/en/docs/commerce-operations/security-and-compliance/shared-responsibility">Shared responsibility security and operational model</a> for details.</p>
+        <p>You are responsible for maintaining all third-party dependencies and platform services on versions that are actively supported. See <a href="/en/docs/commerce-operations/installation-guide/system-requirements">System requirements</a> for the full list of tested and supported third-party technologies.</p>
+        <div class="note important">
+          <div>
+            <div><span class="icon icon-alert"></span>IMPORTANT</div>
+          </div>
+          <div>
+            <div>Running unsupported dependency versions may result in a security vulnerability on your Cloud instance that Adobe is unable to resolve. In such cases, Adobe will be forced to take appropriate action to maintain the security of the Adobe Commerce platform and its customers. This includes suspending traffic to the affected infrastructure. As a result, your ecommerce storefront will go offline.</div>
+          </div>
+          <div>
+            <div>If an environment continues to remain non-compliant following traffic suspension, Adobe may terminate cloud services, initiating the decommissioning process. As a result of decommissioning, all data and assets within the hosted ecommerce environment, including all instances, environments, and branches, will be permanently deleted and cannot be restored. See the <a href="/en/docs/commerce-operations/release/planning/security-enforcement-policy">Required actions and deadlines to secure Commerce environments</a> for how these upgrades are scheduled and the support available to you throughout the process.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 id="php-end-of-life-and-pci-compliance">PHP end of life and PCI compliance</h2>
+        <p>You are responsible for monitoring the support status of PHP versions used in your environments.</p>
+        <p>The following PHP versions used by older Commerce release lines have reached or will reach end of life, which has direct implications for PCI compliance.</p>
+        <div class="table 0-row-4 1-row-4 2-row-4 layout-auto">
+          <div>
+            <div>PHP version</div>
+            <div>End of life date</div>
+            <div>Affected Commerce versions</div>
+            <div>PCI compliance impact</div>
+          </div>
+          <div>
+            <div>PHP 8.1</div>
+            <div>December 31, 2025</div>
+            <div>2.4.4, 2.4.5, and 2.4.6 (where PHP 8.1 is used)</div>
+            <div>PCI compliance at risk — running PHP 8.1 past its end-of-life date means security vulnerabilities in PHP may not receive fixes, which puts PCI compliance at risk. Assess compliance status and prioritize upgrading.</div>
+          </div>
+          <div>
+            <div>PHP 8.2</div>
+            <div>December 31, 2026</div>
+            <div>2.4.6 (where PHP 8.2 is used)</div>
+            <div>PCI compliance at risk from end of 2026 — plan upgrade or migration before the end of 2026 to maintain PCI compliance.</div>
+          </div>
+        </div>
+        <div class="note important">
+          <div>
+            <div><span class="icon icon-alert"></span>IMPORTANT</div>
+          </div>
+          <div>
+            <div><strong>PCI compliance notice:</strong> PCI compliance is the merchant’s responsibility to assess. Adobe strongly recommends that merchants on affected versions consult with their qualified security assessor and prioritize moving to a supported Commerce version and a supported PHP version as soon as possible. For PHP support timelines, see <a href="https://www.php.net/supported-versions.php">PHP supported versions</a> and <a href="https://www.php.net/eol.php">PHP end of life</a>.</div>
+          </div>
+        </div>
+        <h2 id="upgrade-and-migration-options">Upgrade and migration options</h2>
+        <p>If you are on a version approaching or past its end of support dates, take action now. Remaining on an unsupported version puts your store at risk of security vulnerabilities, compliance issues, and loss of support. Adobe provides the following paths to move to a supported release.</p>
+      </div>
+      <div>
+        <h3 id="recommended-path-migrate-to-adobe-commerce-as-a-cloud-service">Recommended path: migrate to Adobe Commerce as a Cloud Service</h3>
+        <p>Adobe Commerce as a Cloud Service is Adobe’s next-generation hosted commerce platform and Adobe’s recommended long-term destination for all Adobe Commerce on Cloud customers.</p>
+        <div class="list">
+          <div>
+            <div>
+              <ul>
+                <li>Adobe manages all infrastructure, patching, and upgrades automatically.</li>
+                <li>You are always on supported, compliant infrastructure — the end-of-life situation does not recur.</li>
+                <li>You get access to Adobe’s latest capabilities: AI-powered merchandising, composable storefront architecture, and native Adobe Experience Cloud integrations.</li>
+                <li>You eliminate recurring upgrade cycles.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p>Contact your Adobe account team to begin a migration assessment. See <a href="/en/docs/commerce/cloud-service/overview">Adobe Commerce as a Cloud Service</a> for product overview.</p>
+        <h3 id="alternative-path-upgrade-to-a-supported-adobe-commerce-on-cloud-or-on-premises-release">Alternative path: upgrade to a supported Adobe Commerce on cloud or on-premises release</h3>
+        <p>If you cannot migrate to Adobe Commerce as a Cloud Service immediately, you can upgrade to the latest currently supported Adobe Commerce on Cloud release. This moves you to a fully supported, modern infrastructure stack while preserving your existing Commerce on Cloud deployment model.</p>
+        <p>Note that this path does not eliminate future upgrade obligations. Customers with Adobe Commerce on Cloud deployments must continue upgrading as release lines reach their version upgrade enforcement dates.</p>
+        <div class="target-insertion">
+          <div>
+            <div>recommendation-more-help</div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="toc">
+          <div>
+            <div>commerce-operations-help-release</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="doc-actions">
+          <div>
+            <div></div>
+          </div>
+        </div>
+        <div class="mini-toc">
+          <div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer></footer>
+  </body>
+</html>
