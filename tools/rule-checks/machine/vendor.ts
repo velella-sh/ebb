@@ -65,6 +65,13 @@ function describesRange(rule: RegistryV2Rule, targets: readonly Target[]): boole
         merged.push(interval);
       }
     }
+    // A grouped "<X" range needs every dated line in the vendor's blocks and the newest one ending at X.
+    const [only, ...more] = range.constraints;
+    const dated = Object.keys(rule.releaseLineDeadlines ?? {});
+    if (only?.comparator === "<" && more.length === 0 && dated.length > 0) {
+      const newest = merged.at(-1);
+      return !!newest && dated.every((line) => values.includes(line)) && compare(only.version, newest.to) === 0;
+    }
     return (
       range.constraints.length === merged.length * 2 &&
       range.constraints.every(({ comparator, version }, index) => {
@@ -786,17 +793,19 @@ export function vendorClaim(
     for (const locator of locators[archiveUrl ?? ""] ?? locators[url] ?? []) {
       const targets = locator.targets.filter(({ ruleId }) => ruleId === rule.id);
       if (!targets.length) continue;
-      const nodeSchedule =
-        url === "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json" &&
+      // Each schedule maps a release line straight to its end day or month.
+      const schedule =
         locator.kind === "json-pointer" &&
-        locator.pointer === "/{line}/end";
-      if (locator.kind === "json-pointer" && !nodeSchedule) continue;
+        ((url === "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json" &&
+          locator.pointer === "/{line}/end") ||
+          (url === "https://peps.python.org/api/release-cycle.json" && locator.pointer === "/{line}/end_of_life"));
+      if (locator.kind === "json-pointer" && !schedule) continue;
       const policy =
         locator.kind === "text-near" && locator.policySource ? captures.get(locator.policySource)?.body : undefined;
       for (const match of locate(capture.body, { ...locator, targets }, policy)) {
         if (!("block" in match)) continue;
         const block =
-          nodeSchedule && match.dates?.length === 1
+          schedule && match.dates?.length === 1
             ? `${match.target.line} | End of life: ${match.dates[0]!.iso}`
             : match.block;
         if (!block) continue;
