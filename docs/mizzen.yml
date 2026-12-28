@@ -117,7 +117,7 @@ collections:
     schema: _data/data-release.schema.json
   products:
     limits:
-      bytes: 4194304
+      bytes: 8388608
     source: _data/site-records/products.json
     template: _templates/product.md
     permalink: /products/{slug}/
@@ -150,7 +150,7 @@ collections:
       product: products
   rules:
     limits:
-      bytes: 10485760
+      bytes: 16777216
     source: _data/site-records/rules.json
     template: _templates/rule.md
     permalink: /rules/{slug}/
@@ -196,6 +196,8 @@ collections:
     id: id
     markdown: [table]
   release-comparisons:
+    limits:
+      bytes: 4194304
     source: _data/site-records/comparisons.json
     template: _templates/release-comparison.md
     permalink: /release-comparisons/{productSlug}/{slug}/
