@@ -13390,9 +13390,8 @@
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
-      "at": "2026-12-09",
-      "finalUrl": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-version-policy",
-      "sha256": "8fbcbac0e11d77d9b30a71a1d2bc9ade452e827bc049206290c4eb015f00df7c"
+      "sha256": "18f366147fd56a9548560fffbd491d47b4e41b54a4f989bf8b64b9d5a876e138",
+      "at": "2026-12-28"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-amqp-dotnet",
@@ -28803,6 +28802,12 @@
       "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/cbcecc3ef99d680d5ddb69fac73b8046df3354b9/importer-evidence/registries-rest/2026-12-22/a677bda24f329319071fa6de2e6dd6f4f21e6e73f0e8d0309abfbbee9951b87d"
     },
     {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/d94c4674bbced4ef7aef0f78fcb29a3d5bbac97c/importer-evidence/registries-rest/2026-12-28/18f366147fd56a9548560fffbd491d47b4e41b54a4f989bf8b64b9d5a876e138",
+      "sha256": "18f366147fd56a9548560fffbd491d47b4e41b54a4f989bf8b64b9d5a876e138",
+      "at": "2026-12-28",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/d94c4674bbced4ef7aef0f78fcb29a3d5bbac97c/importer-evidence/registries-rest/2026-12-28/18f366147fd56a9548560fffbd491d47b4e41b54a4f989bf8b64b9d5a876e138"
+    },
+    {
       "url": "https://raw.githubusercontent.com/velella-sh/ebb/d9d51fd0af6e46fa5a4b8a9e2a043f97ed289e61/importer-evidence/vendor-feeds/2026-12-28/007f0515186d6bb86aae07aca5e1f876765561e2cc61acc62904ead57c65b254-e41e8199d91b392f08f5c42d38bac2c531ea43379d0e69f7ef21b749f22d25ce",
       "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/d9d51fd0af6e46fa5a4b8a9e2a043f97ed289e61/importer-evidence/vendor-feeds/2026-12-28/007f0515186d6bb86aae07aca5e1f876765561e2cc61acc62904ead57c65b254-e41e8199d91b392f08f5c42d38bac2c531ea43379d0e69f7ef21b749f22d25ce",
       "sha256": "e41e8199d91b392f08f5c42d38bac2c531ea43379d0e69f7ef21b749f22d25ce",
@@ -34998,6 +35003,10 @@
     }
   ],
   "claims": {
+    "database.managed.azure-database-postgresql.15.0.0.standard": [],
+    "database.managed.azure-database-postgresql.16.0.0.standard": [],
+    "database.managed.azure-database-postgresql.17.0.0.standard": [],
+    "database.managed.azure-database-postgresql.18.0.0.standard": [],
     "database.managed.google-cloud-sql-mysql.5.6.0.deprecated": [],
     "database.managed.google-cloud-sql-mysql.5.7.0.deprecated": [],
     "database.managed.google-cloud-sql-mysql.8.0.0.deprecated": [],
