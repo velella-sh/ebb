@@ -37,7 +37,7 @@ An empty object or array records a release with a known empty set of direct requ
 
 ## Lookup and validation
 
-Read the header and directory, then binary search for the last directory key at or below the lookup key. Read and inflate just that block. Return its matching entry, if present. An empty graph has an empty directory and no blocks. The writer targets 32 KiB of uncompressed data per block, and a single large record may occupy a block by itself.
+Read the header and directory, then binary search for the last directory key at or below the lookup key. Read and inflate just that block. Return its matching entry, or `null` for an absent key. An empty graph has an empty directory and no blocks. The writer targets 32 KiB of uncompressed data per block, and a single large record may occupy a block by itself.
 
 | Part | Compressed limit | Uncompressed limit |
 | --- | --- | --- |

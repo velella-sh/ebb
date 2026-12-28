@@ -302,7 +302,7 @@ export interface DecisionDiffSnapshotIdentity {
 
 // @public
 export interface DependencyGraph {
-    lookup(purl: string, line: string): Promise<LineDependencies | undefined>;
+    lookup(purl: string, line: string): Promise<LineDependencies | null>;
 }
 
 // @public

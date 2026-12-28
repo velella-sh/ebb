@@ -34,7 +34,7 @@ async function replay(open: typeof openDependencyGraph, { files, queries, reject
     const opened = input.reads.slice();
     const results = [];
     for (const { purl, line } of queries) {
-      const answer = (await graph.lookup(purl, line)) ?? null;
+      const answer = await graph.lookup(purl, line);
       results.push({ answer, reads: input.reads.slice(at) });
       at = input.reads.length;
     }
@@ -171,9 +171,8 @@ test("the release writer is deterministic and preserves empty versus missing req
     size: bytes.length,
     read: async (at, count) => bytes.subarray(at, at + count),
   });
-  for (const { purl, line, answer } of vectors.queries)
-    assert.deepEqual((await graph.lookup(purl, line)) ?? null, answer);
-  assert.deepEqual(await graph.lookup(records[0].record.name, "1"), undefined);
+  for (const { purl, line, answer } of vectors.queries) assert.deepEqual(await graph.lookup(purl, line), answer);
+  assert.deepEqual(await graph.lookup(records[0].record.name, "1"), null);
   assert.deepEqual(await graph.lookup("pkg:npm/%40demo/a", "1"), { version: "1.1.0", requirements: {} });
-  assert.equal(await graph.lookup("pkg:npm/%40demo/a", "2"), undefined);
+  assert.equal(await graph.lookup("pkg:npm/%40demo/a", "2"), null);
 });

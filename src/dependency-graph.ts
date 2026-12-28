@@ -22,7 +22,7 @@ export interface DependencyGraphSource {
 /** A graph opened from its header and directory. */
 export interface DependencyGraph {
   /** Direct requirements for a canonical versionless purl and release line, if the crawl collected them. */
-  lookup(purl: string, line: string): Promise<LineDependencies | undefined>;
+  lookup(purl: string, line: string): Promise<LineDependencies | null>;
 }
 
 /** @internal Shared with the release writer. */
@@ -136,7 +136,7 @@ export async function openDependencyGraph(source: DependencyGraphSource): Promis
   return {
     async lookup(purl, line) {
       const key = `${purl}\t${line}`;
-      if (!keyPattern.test(key)) return undefined;
+      if (!keyPattern.test(key)) return null;
       let low = 0;
       for (let high = blocks.length; low < high; ) {
         const middle = (low + high) >>> 1;
@@ -144,12 +144,12 @@ export async function openDependencyGraph(source: DependencyGraphSource): Promis
         else high = middle;
       }
       const block = blocks[low - 1];
-      if (!block) return undefined;
+      if (!block) return null;
       const end = blocks[low]?.first;
       const entries = await inflate(await read(block.start, block.compressed), block.raw, true);
       if (!Array.isArray(entries) || entries[0]?.[0] !== block.first) reject("block start");
       let previousKey = "";
-      let result: LineDependencies | undefined;
+      let result: LineDependencies | null = null;
       for (const entry of entries as unknown[]) {
         if (!Array.isArray(entry) || typeof entry[0] !== "string" || typeof entry[1] !== "string") reject("line entry");
         const [entryKey, version] = entry as [string, string, ...unknown[]];
