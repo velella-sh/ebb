@@ -157,3 +157,5 @@ The confirmed GitHub Actions rules, their evidence trails and 15 new Action rule
 The same rules take the gzipped all-rules response to 727,370 bytes, so `ebb.staticApiBudgets.allGzip` rises from 720,000 to 730,000 bytes, and generated site data to 34,092,918 bytes, so `ebb.siteDataBudget` rises from 34,000,000 to 34,300,000 bytes.
 
 The 12 Java removals of JDK 9 to 17, merged with the Hibernate lines, take the gzipped all-rules response to 730,314 bytes, so `ebb.staticApiBudgets.allGzip` rises from 730,000 to 732,000 bytes.
+
+The seven NixOS and Adobe Commerce rules take the gzipped all-rules response to 732,581 bytes, so `ebb.staticApiBudgets.allGzip` rises from 732,000 to 735,000 bytes, and the combined Worker to 721,038 gzip bytes, so its budget rises from 720,000 to 724,000 bytes.

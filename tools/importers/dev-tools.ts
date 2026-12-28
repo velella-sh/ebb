@@ -7,18 +7,30 @@ import type { DraftRule } from "./types.js";
 type Citation = DraftRule["sources"][number];
 
 export const devToolSources = {
-  unityPolicy: { title: "Unity 6 release support", url: "https://unity.com/releases/unity-6/support" },
+  unityPolicy: {
+    title: "Unity 6 release support",
+    url: "https://unity.com/releases/unity-6/support",
+  },
   unity2021: {
     title: "Unity 2021 LTS support extension",
     url: "https://unity.com/blog/unity-2021-long-term-support-extended",
   },
-  unity6: { title: "Unity 6 release announcement", url: "https://unity.com/blog/unity-6-features-announcement" },
-  godot: { title: "Godot release policy", url: "https://docs.godotengine.org/en/stable/about/release_policy.html" },
+  unity6: {
+    title: "Unity 6 release announcement",
+    url: "https://unity.com/blog/unity-6-features-announcement",
+  },
+  godot: {
+    title: "Godot release policy",
+    url: "https://docs.godotengine.org/en/stable/about/release_policy.html",
+  },
   julia: {
     title: "Julia 1.11 and Julia 1.10 LTS announcement",
     url: "https://discourse.julialang.org/t/julia-v1-11-0-has-been-released-and-v1-10-is-now-lts/121064.json",
   },
-  lua: { title: "Lua version history", url: "https://www.lua.org/versions.html" },
+  lua: {
+    title: "Lua version history",
+    url: "https://www.lua.org/versions.html",
+  },
   perl: {
     title: "Perl 5.44 maintenance and support policy",
     url: "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
@@ -27,7 +39,10 @@ export const devToolSources = {
     title: "WordPress 4.1 through 4.6 security update notice",
     url: "https://make.wordpress.org/security/2025/06/18/security-updates-will-cease-for-wordpress-versions-4-1-through-4-6/",
   },
-  bazel: { title: "Bazel release model and support matrix", url: "https://bazel.build/release" },
+  bazel: {
+    title: "Bazel release model and support matrix",
+    url: "https://bazel.build/release",
+  },
   drupal: {
     title: "Drupal core release schedule",
     url: "https://www.drupal.org/about/core/policies/core-release-cycles/schedule",
@@ -36,14 +51,25 @@ export const devToolSources = {
     title: "Adobe Commerce and Magento Open Source 2.3 documentation notice",
     url: "https://raw.githubusercontent.com/magento/devdocs/master/README.md",
   },
+  commerce: {
+    title: "Adobe Commerce lifecycle policy",
+    url: "https://experienceleague.adobe.com/en/docs/commerce-operations/release/planning/lifecycle-policy",
+  },
 } satisfies Record<string, Citation>;
 
 export const nixosAnnouncements = [
+  ["22.11", "https://nixos.org/blog/announcements/2022/nixos-2211/"],
+  ["23.05", "https://nixos.org/blog/announcements/2023/nixos-2305/"],
+  ["23.11", "https://nixos.org/blog/announcements/2023/nixos-2311/"],
+  ["24.05", "https://nixos.org/blog/announcements/2024/nixos-2405/"],
   ["25.05", "https://nixos.org/blog/announcements/2025/nixos-2505/"],
   ["25.11", "https://nixos.org/blog/announcements/2025/nixos-2511/"],
   ["26.05", "https://nixos.org/blog/announcements/2026/nixos-2605/"],
   ["26.11", "https://nixos.org/blog/announcements/2026/nixos-2611/"],
-].map(([line, url]) => ({ title: `NixOS ${line} release announcement`, url: url! }));
+].map(([line, url]) => ({
+  title: `NixOS ${line} release announcement`,
+  url: url!,
+}));
 
 const allSources = [...Object.values(devToolSources), ...nixosAnnouncements];
 export const isDevToolSource = (url: string) => allSources.some((source) => source.url === url);
@@ -75,11 +101,28 @@ const products = {
   julia: { name: "Julia", purl: "pkg:github/julialang/julia" },
   lua: { name: "Lua", purl: "pkg:generic/lua" },
   perl: { name: "Perl", purl: "pkg:generic/perl" },
-  wordpress: { name: "WordPress core", purl: "pkg:github/wordpress/wordpress-develop", ecosystem: "php" },
+  wordpress: {
+    name: "WordPress core",
+    purl: "pkg:github/wordpress/wordpress-develop",
+    ecosystem: "php",
+  },
   nixos: { name: "NixOS", purl: "pkg:generic/nixos" },
   bazel: { name: "Bazel LTS", purl: "pkg:github/bazelbuild/bazel" },
-  drupal: { name: "Drupal core", purl: "pkg:composer/drupal/core", ecosystem: "php" },
-  magento: { name: "Magento Open Source", purl: "pkg:github/magento/magento2", ecosystem: "php" },
+  drupal: {
+    name: "Drupal core",
+    purl: "pkg:composer/drupal/core",
+    ecosystem: "php",
+  },
+  magento: {
+    name: "Magento Open Source",
+    purl: "pkg:github/magento/magento2",
+    ecosystem: "php",
+  },
+  "adobe-commerce": {
+    name: "Adobe Commerce",
+    purl: "pkg:composer/magento/product-enterprise-edition",
+    ecosystem: "php",
+  },
 } satisfies Record<string, Product>;
 
 export function devToolDrafts(url: string, body: string, asOf: string, read: (url: string) => string | undefined) {
@@ -117,7 +160,15 @@ export function devToolDrafts(url: string, body: string, asOf: string, read: (ur
       title: `${name} ${line} ${supportOnly ? "end of support" : "end of life"}`,
       summary,
       severity: scheduled ? "low" : "high",
-      ...(deadline ? { deadline } : { noDeadline: { reason: "vendor-gives-no-date", source: url, checkedAt: asOf } }),
+      ...(deadline
+        ? { deadline }
+        : {
+            noDeadline: {
+              reason: "vendor-gives-no-date",
+              source: url,
+              checkedAt: asOf,
+            },
+          }),
       ...(endOfLifeMonth && { endOfLifeMonth }),
       ...(key === "bazel" && { lts: true as const }),
       ...(sources.length === 1 && {
@@ -175,8 +226,11 @@ export function devToolDrafts(url: string, body: string, asOf: string, read: (ur
         );
     }
   } else if (url === s.julia.url) {
-    const first = (JSON.parse(body) as { post_stream: { posts: { created_at: string; cooked: string }[] } }).post_stream
-      .posts[0];
+    const first = (
+      JSON.parse(body) as {
+        post_stream: { posts: { created_at: string; cooked: string }[] };
+      }
+    ).post_stream.posts[0];
     if (first && /Julia 1\.6 is now officially unmaintained/u.test(pageText(first.cooked))) {
       add(
         "julia",
@@ -265,6 +319,24 @@ export function devToolDrafts(url: string, body: string, asOf: string, read: (ur
         true,
       );
     }
+  } else if (url === s.commerce.url) {
+    for (const [, line, ended] of text.matchAll(
+      /Adobe Commerce (2\.4\.\d+) [A-Z][a-z]+ \d{1,2}, \d{4} ([A-Z][a-z]+ \d{1,2}, \d{4})/gu,
+    )) {
+      const day = evidenceDates(ended!)[0]?.iso;
+      // Only lines whose regular support is over; later columns are paid or security-only extensions.
+      if (day && day <= asOf)
+        add(
+          "adobe-commerce",
+          line!,
+          `Adobe's lifecycle policy lists ${day} as the end of support for Adobe Commerce ${line}; extended and security-only periods are separate.`,
+          day,
+          // A -0 floor keeps patch releases such as 2.4.4-p1 inside the line.
+          `vers:semver/>=${line}-0|<${nextLine(line!)}-0`,
+          [source],
+          true,
+        );
+    }
   } else {
     for (const [, line, day] of text.matchAll(
       /The old release (\d+\.\d+) “[^”]+” is now officially deprecated and will reach its end-of-life (?:and stop receiving security updates )?after (\d{4}-\d{2}-\d{2})/gu,
@@ -281,7 +353,9 @@ export function devToolDrafts(url: string, body: string, asOf: string, read: (ur
     const day = /will receive bugfixes and security updates for seven months \(up until (\d{4}-\d{2}-\d{2})\)/u.exec(
       text,
     )?.[1];
-    if (url === nixosAnnouncements.at(-1)?.url && current && day) {
+    // Releases older than 24.11 state their own end; later ones are dated by their successor's notice.
+    const own = url === nixosAnnouncements.at(-1)?.url || (current !== undefined && current < "24.11");
+    if (own && current && day) {
       add(
         "nixos",
         current,

@@ -1202,6 +1202,31 @@
       "purl": "pkg:generic/web-api/chrome/window/symbol/NavigateEvent.restoreScroll",
       "version": "105",
       "rules": ["web-api.chrome.window.navigateevent-restorescroll.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/nixos",
+      "version": "22.11",
+      "rules": ["infrastructure.nixos.end-of-life-22.11"]
+    },
+    {
+      "purl": "pkg:generic/nixos",
+      "version": "23.05",
+      "rules": ["infrastructure.nixos.end-of-life-23.05"]
+    },
+    {
+      "purl": "pkg:generic/nixos",
+      "version": "23.11",
+      "rules": ["infrastructure.nixos.end-of-life-23.11"]
+    },
+    {
+      "purl": "pkg:generic/nixos",
+      "version": "24.05",
+      "rules": ["infrastructure.nixos.end-of-life-24.05"]
+    },
+    {
+      "purl": "pkg:generic/nixos",
+      "version": "22.05",
+      "rules": []
     }
   ]
 }
