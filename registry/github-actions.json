@@ -5680,39 +5680,94 @@
         {
           "title": "GitHub repository: 8398a7/action-slack",
           "url": "https://github.com/8398a7/action-slack",
-          "accessedAt": "2026-12-26",
-          "archiveUrl": "https://web.archive.org/web/20260707133939/https://github.com/8398a7/action-slack",
-          "archivedAt": "2026-07-07"
+          "accessedAt": "2026-12-28",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/57152a6e3a1df1c6e09a61a9bc813a0793942c62/importer-evidence/registries-rest/2026-12-28/d2f80956adb20b04bc1dab3951a513bb5bdb057b1e6b9478b9f934b8a396ac9f",
+          "archivedAt": "2026-12-28"
         },
         {
           "title": "GitHub archived flag: 8398a7/action-slack",
           "url": "https://api.github.com/repos/8398a7/action-slack",
-          "accessedAt": "2026-12-26",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/83a832b748d53de4685a3ea82717e12a69fb4a12811c746f6c3049ab64b965d5",
-          "archivedAt": "2026-12-26"
+          "accessedAt": "2026-12-28",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/57152a6e3a1df1c6e09a61a9bc813a0793942c62/importer-evidence/registries-rest/2026-12-28/13971038d9f867e32f3e93ad691c9024a2779ed534ad073911a8a7a385717d62",
+          "archivedAt": "2026-12-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-26",
-        "reviewer": "ebb-gates@62",
+        "reviewedAt": "2026-12-28",
+        "reviewer": "ebb-gates@68",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "actions-archived",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates-authority@15" }
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates-authority@15"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -5720,14 +5775,14 @@
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://api.github.com/repos/8398a7/action-slack",
-        "checkedAt": "2026-12-06"
-      },
-      "x-github-actions": {
-        "repositoryDescription": "Provides the function of slack notification to GitHub Actions."
+        "checkedAt": "2026-12-28"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://github.com/8398a7/action-slack"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "Provides the function of slack notification to GitHub Actions."
       }
     },
     {
@@ -5743,39 +5798,94 @@
         {
           "title": "GitHub repository: actions-rs/cargo",
           "url": "https://github.com/actions-rs/cargo",
-          "accessedAt": "2026-12-26",
-          "archiveUrl": "https://web.archive.org/web/20261202060515/https://github.com/actions-rs/cargo",
-          "archivedAt": "2026-12-02"
+          "accessedAt": "2026-12-28",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/57152a6e3a1df1c6e09a61a9bc813a0793942c62/importer-evidence/registries-rest/2026-12-28/a9204087730beb8d3b120d53adf3433638c7da5781a83fb26d86b655caf492ce",
+          "archivedAt": "2026-12-28"
         },
         {
           "title": "GitHub archived flag: actions-rs/cargo",
           "url": "https://api.github.com/repos/actions-rs/cargo",
-          "accessedAt": "2026-12-26",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/fde06179fde2586be4aaa997fd3ec41c00e0571070594b014acbc0c8e38c016e",
-          "archivedAt": "2026-12-26"
+          "accessedAt": "2026-12-28",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/57152a6e3a1df1c6e09a61a9bc813a0793942c62/importer-evidence/registries-rest/2026-12-28/e68de7fc6ced60f2f6d5e2bb07b81029ffefdac82a195531a3fa50fc91df6221",
+          "archivedAt": "2026-12-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-26",
-        "reviewer": "ebb-gates@62",
+        "reviewedAt": "2026-12-28",
+        "reviewer": "ebb-gates@68",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "actions-archived",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates-authority@15" }
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates-authority@15"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -5783,14 +5893,14 @@
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://api.github.com/repos/actions-rs/cargo",
-        "checkedAt": "2026-12-06"
-      },
-      "x-github-actions": {
-        "repositoryDescription": "📦 GitHub Action for Rust `cargo` command"
+        "checkedAt": "2026-12-28"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://github.com/actions-rs/cargo"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "📦 GitHub Action for Rust `cargo` command"
       }
     },
     {
@@ -5882,39 +5992,94 @@
         {
           "title": "GitHub repository: actions-rs/toolchain",
           "url": "https://github.com/actions-rs/toolchain",
-          "accessedAt": "2026-12-26",
-          "archiveUrl": "https://web.archive.org/web/20261122223142/https://github.com/actions-rs/toolchain",
-          "archivedAt": "2026-11-22"
+          "accessedAt": "2026-12-28",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/57152a6e3a1df1c6e09a61a9bc813a0793942c62/importer-evidence/registries-rest/2026-12-28/0a0cd0bedfd3ea52cab56953be3064cdb4964e877c73308f88497d32fb23c7b6",
+          "archivedAt": "2026-12-28"
         },
         {
           "title": "GitHub archived flag: actions-rs/toolchain",
           "url": "https://api.github.com/repos/actions-rs/toolchain",
-          "accessedAt": "2026-12-26",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/324f9b8d72ac71079b46e902a3d3ad1de7273beceeedd8590736020e8679ffa2",
-          "archivedAt": "2026-12-26"
+          "accessedAt": "2026-12-28",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/57152a6e3a1df1c6e09a61a9bc813a0793942c62/importer-evidence/registries-rest/2026-12-28/039333ca69120a985ba1f7fcb424e8a604a54dc06a9f164992b2195e7d45d5eb",
+          "archivedAt": "2026-12-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-26",
-        "reviewer": "ebb-gates@62",
+        "reviewedAt": "2026-12-28",
+        "reviewer": "ebb-gates@68",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "actions-archived",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates-authority@15" }
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates-authority@15"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -5922,14 +6087,14 @@
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://api.github.com/repos/actions-rs/toolchain",
-        "checkedAt": "2026-12-06"
-      },
-      "x-github-actions": {
-        "repositoryDescription": "🛠️ GitHub Action for `rustup` commands"
+        "checkedAt": "2026-12-28"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://github.com/actions-rs/toolchain"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "🛠️ GitHub Action for `rustup` commands"
       }
     },
     {
@@ -5945,39 +6110,94 @@
         {
           "title": "GitHub repository: actions/create-release",
           "url": "https://github.com/actions/create-release",
-          "accessedAt": "2026-12-26",
-          "archiveUrl": "https://web.archive.org/web/20260721193621/https://github.com/actions/create-release",
-          "archivedAt": "2026-07-21"
+          "accessedAt": "2026-12-28",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/57152a6e3a1df1c6e09a61a9bc813a0793942c62/importer-evidence/registries-rest/2026-12-28/c2dccb6f20c24c02b7d3de323db6643d9ea919d4034d3c37baa7d3655aae41e3",
+          "archivedAt": "2026-12-28"
         },
         {
           "title": "GitHub archived flag: actions/create-release",
           "url": "https://api.github.com/repos/actions/create-release",
-          "accessedAt": "2026-12-26",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a1c40b44409c4bd7f4e6428ba52a65317eb6ed36/importer-evidence/registries-rest/2026-12-26/d8cebf90840fe685714451bc49a03f09dcc241f51ade49c02f76202a32754df9",
-          "archivedAt": "2026-12-26"
+          "accessedAt": "2026-12-28",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/57152a6e3a1df1c6e09a61a9bc813a0793942c62/importer-evidence/registries-rest/2026-12-28/2baf018b31d540603d66768d43ff338b978e5542e099f373ce4171a9f9f9c1a5",
+          "archivedAt": "2026-12-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-26",
-        "reviewer": "ebb-gates@62",
+        "reviewedAt": "2026-12-28",
+        "reviewer": "ebb-gates@68",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "actions-archived",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates@62" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-26", "tool": "ebb-gates-authority@15" }
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@68"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates-authority@15"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -5985,14 +6205,14 @@
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://api.github.com/repos/actions/create-release",
-        "checkedAt": "2026-12-06"
-      },
-      "x-github-actions": {
-        "repositoryDescription": "An Action to create releases via the GitHub Release API"
+        "checkedAt": "2026-12-28"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://github.com/actions/create-release"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "An Action to create releases via the GitHub Release API"
       }
     },
     {
