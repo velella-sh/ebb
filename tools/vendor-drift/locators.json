@@ -2036,10 +2036,6 @@
         {
           "ruleId": "container.node.eol-22-and-older",
           "line": "v22"
-        },
-        {
-          "ruleId": "nodejs.runtime.eol-27",
-          "line": "v27"
         }
       ]
     }
@@ -3185,6 +3181,10 @@
         {
           "ruleId": "python.runtime.eol-3.16",
           "line": "3.16"
+        },
+        {
+          "ruleId": "python.runtime.eol-3.10-and-older",
+          "line": "3.10"
         }
       ]
     }
@@ -3318,6 +3318,10 @@
         {
           "ruleId": "nodejs.runtime.legacy",
           "line": "v16"
+        },
+        {
+          "ruleId": "nodejs.runtime.eol-27",
+          "line": "v27"
         }
       ]
     }

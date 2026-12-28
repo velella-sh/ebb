@@ -34,7 +34,16 @@ For API usage, append the exact, case-sensitive global symbol to `pkg:generic/br
 | `pkg:generic/browser-extension/edge/symbol/chrome.browserAction` | 3 | [Edge lists browserAction for MV2 and action for MV3](https://learn.microsoft.com/en-us/microsoft-edge/extensions/developer-guide/api-support). Use `chrome.action`. |
 | `pkg:generic/browser-extension/firefox/symbol/browser.extension.getURL` | 2 and 3 | [Deprecated by Mozilla](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/extension/getURL). Use `browser.runtime.getURL`. |
 
-These API notices give no exact event day. A response with `coverage: "none"` leaves the lifecycle unknown.
+For a deprecated `manifest.json` key, append the key exactly as the manifest spells it to `pkg:generic/browser-extension/<browser>/manifest-key/` and pass the extension's `manifest_version`. A property nested in another key, such as `options_ui.browser_style`, uses its own name.
+
+| Manifest key PURL | Manifest versions | Status and replacement |
+| --- | --- | --- |
+| `pkg:generic/browser-extension/chrome/manifest-key/browser_action` | 3 | [Replaced by `action`](https://developer.chrome.com/docs/extensions/develop/migrate/api-calls) |
+| `pkg:generic/browser-extension/chrome/manifest-key/page_action` | 3 | [Replaced by `action`](https://developer.chrome.com/docs/extensions/develop/migrate/api-calls) |
+| `pkg:generic/browser-extension/firefox/manifest-key/browser_action` | 3 | [Replaced by `action`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action) |
+| `pkg:generic/browser-extension/firefox/manifest-key/browser_style` | 3 | [Deprecated by Mozilla](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/user_interface/Browser_styles). Ship your own CSS. |
+
+These API and manifest key notices give no exact event day. A response with `coverage: "none"` leaves the lifecycle unknown.
 
 ## Web APIs
 

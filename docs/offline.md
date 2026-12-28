@@ -14,6 +14,7 @@ Ebb is designed and tested to operate completely offline. Lifecycle rules ship d
 <!-- test: tests/offline/no-network.test.ts -->
 The entire core API runs without network access:
 - `check(purl, version)`: Evaluates deprecation, support status, and end-of-life dates against local lifecycle rules.
+- `checkRange(purl, range)`: Judges a declared VERS range. A match with `overlap: "full"` covers every version in it, such as both ends of a floating line or each entry of a list (`vers:semver/14.0.0|16.0.0`); `partial` means the rule reaches only some of it. Write the range in the scheme of the component's rules (`vers:pypi/…` for Python). Filter `matches` by `ruleId` to judge a subset of rules.
 - `createEbb({ ecosystems })`: Instantiates isolated, scoped lifecycle evaluators.
 - `checkAll(items)`: Batch-evaluates dependencies from lists or CycloneDX SBOM manifests.
 - `replacementFor(purl, version)`: Resolves recommended migration targets and replacements.

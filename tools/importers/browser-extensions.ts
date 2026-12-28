@@ -13,6 +13,10 @@ export const extensionSources = {
   apis: microsoft + "api-support.md",
   firefox:
     "https://raw.githubusercontent.com/mdn/content/1423d75af3a0c074689bcc2fc39b48650f7ae7c4/files/en-us/mozilla/add-ons/webextensions/api/extension/geturl/index.md",
+  firefoxAction:
+    "https://raw.githubusercontent.com/mdn/content/ad10f9545044bd5f60fdd6530acc6a4e106df6b2/files/en-us/mozilla/add-ons/webextensions/manifest.json/browser_action/index.md",
+  firefoxStyles:
+    "https://raw.githubusercontent.com/mdn/content/ad10f9545044bd5f60fdd6530acc6a4e106df6b2/files/en-us/mozilla/add-ons/webextensions/user_interface/browser_styles/index.md",
 };
 type Key = keyof typeof extensionSources;
 type Responses = ReadonlyMap<string, { body: string }>;
@@ -114,6 +118,59 @@ export function extensionDrafts(responses: Responses) {
       event: "deprecated",
       title: "Firefox extension.getURL is deprecated",
       summary: "Mozilla marks browser.extension.getURL as deprecated and directs extensions to browser.runtime.getURL.",
+    });
+  }
+  function key(browser: string, keys: Key[], name: string, details: Partial<RegistryV2Rule>) {
+    const base = prefix + browser + "/manifest-key/";
+    drafts.push({
+      keys,
+      claim: {
+        id: "browser-extension." + browser + ".manifest-key." + name.replaceAll("_", "-"),
+        purl: base + name,
+        vers: "vers:intdot/3",
+        ...details,
+      },
+    });
+  }
+  const action = (browser: string) => ({
+    replacement: "action",
+    replacements: [{ purl: prefix + browser + "/manifest-key/action", name: "action", kind: "successor" as const }],
+  });
+  if (
+    read("migration").includes(
+      'In the `manifest.json` replace the `"browser_action"` and `"page_action"` fields with the `"action"` field.',
+    )
+  ) {
+    for (const [name, keys] of [
+      ["browser_action", ["availability", "migration"]],
+      ["page_action", ["migration"]],
+    ] as [string, Key[]][]) {
+      if (name === "browser_action" && !read("availability").includes("## Availability ≤ MV2 ")) continue;
+      key("chrome", keys, name, {
+        event: "removed",
+        title: "Chrome Manifest V3 replaces the " + name + " key",
+        summary: 'Chrome directs Manifest V3 extensions to replace the "' + name + '" manifest field with "action".',
+        ...action("chrome"),
+      });
+    }
+  }
+  if (
+    /<th scope="row">Manifest version<\/th> <td>2<\/td>/u.test(read("firefoxAction")) &&
+    read("firefoxAction").includes("This key is replaced by [`action`]")
+  ) {
+    key("firefox", ["firefoxAction"], "browser_action", {
+      event: "removed",
+      title: "Firefox Manifest V3 replaces the browser_action key",
+      summary: 'Mozilla documents "browser_action" for Manifest V2 and replaces it with "action" in Manifest V3.',
+      ...action("firefox"),
+    });
+  }
+  if (read("firefoxStyles").includes("Support for `browser_style` in Manifest V3 is deprecated.")) {
+    key("firefox", ["firefoxStyles"], "browser_style", {
+      event: "deprecated",
+      title: "Firefox browser_style is deprecated in Manifest V3",
+      summary: "Mozilla states that support for the browser_style manifest property is deprecated in Manifest V3.",
+      replacement: "Extension-provided CSS",
     });
   }
   return drafts;

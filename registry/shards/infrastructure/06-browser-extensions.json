@@ -625,6 +625,454 @@
         ]
       },
       "confidence": "confirmed"
+    },
+    {
+      "id": "browser-extension.chrome.manifest-key.browser-action",
+      "purl": "pkg:generic/browser-extension/chrome/manifest-key/browser_action",
+      "vers": "vers:intdot/3",
+      "event": "removed",
+      "title": "Chrome Manifest V3 replaces the browser_action key",
+      "summary": "Chrome directs Manifest V3 extensions to replace the \"browser_action\" manifest field with \"action\".",
+      "replacement": "action",
+      "replacements": [
+        {
+          "purl": "pkg:generic/browser-extension/chrome/manifest-key/action",
+          "name": "action",
+          "kind": "successor"
+        }
+      ],
+      "ecosystem": "infrastructure",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "Chrome browserAction availability",
+          "url": "https://developer.chrome.com/docs/extensions/mv2/reference/browserAction.md",
+          "accessedAt": "2026-12-28",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/711450c9490d83d1d87a9f6a494aaacb0abf1e21/importer-evidence/vendor-feeds/2026-12-20/0147a9384103e8cfb312496f1bf5e125f76aeccb058ec6bb8583c7a46ea1be40-723f70002352e18fb8379b9233e67230f28a7f19ca37d40340fa1566524bb73d",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Chrome migration to the action API",
+          "url": "https://developer.chrome.com/docs/extensions/develop/migrate/api-calls.md",
+          "accessedAt": "2026-12-28",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/711450c9490d83d1d87a9f6a494aaacb0abf1e21/importer-evidence/vendor-feeds/2026-12-20/f1eebcddadb6ad2e565a7b6817ab5cd969b16a04dd6be564035a5f2c5c6f17ce-3bda56c64239d247b253dbe5a8e342db9f28f61b817319e641a7a2771d7cce0c",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://developer.chrome.com/docs/extensions/mv2/reference/browserAction.md",
+        "checkedAt": "2026-12-28"
+      },
+      "provenance": {
+        "observedAt": "2026-12-28",
+        "reviewedAt": "2026-12-28",
+        "method": "imported",
+        "importer": "browser-extensions",
+        "reviewer": "ebb-gates@69",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "browser-extension.chrome.manifest-key.page-action",
+      "purl": "pkg:generic/browser-extension/chrome/manifest-key/page_action",
+      "vers": "vers:intdot/3",
+      "event": "removed",
+      "title": "Chrome Manifest V3 replaces the page_action key",
+      "summary": "Chrome directs Manifest V3 extensions to replace the \"page_action\" manifest field with \"action\".",
+      "replacement": "action",
+      "replacements": [
+        {
+          "purl": "pkg:generic/browser-extension/chrome/manifest-key/action",
+          "name": "action",
+          "kind": "successor"
+        }
+      ],
+      "ecosystem": "infrastructure",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "Chrome migration to the action API",
+          "url": "https://developer.chrome.com/docs/extensions/develop/migrate/api-calls.md",
+          "accessedAt": "2026-12-28",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/711450c9490d83d1d87a9f6a494aaacb0abf1e21/importer-evidence/vendor-feeds/2026-12-20/f1eebcddadb6ad2e565a7b6817ab5cd969b16a04dd6be564035a5f2c5c6f17ce-3bda56c64239d247b253dbe5a8e342db9f28f61b817319e641a7a2771d7cce0c",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://developer.chrome.com/docs/extensions/develop/migrate/api-calls.md",
+        "checkedAt": "2026-12-28"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The browser vendor maintains the cited notice."
+      },
+      "provenance": {
+        "observedAt": "2026-12-28",
+        "reviewedAt": "2026-12-28",
+        "method": "imported",
+        "importer": "browser-extensions",
+        "reviewer": "ebb-gates@69",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "browser-extension.firefox.manifest-key.browser-action",
+      "purl": "pkg:generic/browser-extension/firefox/manifest-key/browser_action",
+      "vers": "vers:intdot/3",
+      "event": "removed",
+      "title": "Firefox Manifest V3 replaces the browser_action key",
+      "summary": "Mozilla documents \"browser_action\" for Manifest V2 and replaces it with \"action\" in Manifest V3.",
+      "replacement": "action",
+      "replacements": [
+        {
+          "purl": "pkg:generic/browser-extension/firefox/manifest-key/action",
+          "name": "action",
+          "kind": "successor"
+        }
+      ],
+      "ecosystem": "infrastructure",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "MDN browser_action manifest key",
+          "url": "https://raw.githubusercontent.com/mdn/content/ad10f9545044bd5f60fdd6530acc6a4e106df6b2/files/en-us/mozilla/add-ons/webextensions/manifest.json/browser_action/index.md",
+          "accessedAt": "2026-12-28",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/32043d3e5166f35e9511b1cb5686f9f18c905968/importer-evidence/vendor-feeds/2026-12-28/38735ec7efe7abc103e7c62cb3fad254a5d430637ead80acdacc5e2a5172b7fb-4d9b89e53a152555bca1d5c5b3bedf33af76c82ce6235ffd8188060e9273b5f3",
+          "archivedAt": "2026-12-28"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/mdn/content/ad10f9545044bd5f60fdd6530acc6a4e106df6b2/files/en-us/mozilla/add-ons/webextensions/manifest.json/browser_action/index.md",
+        "checkedAt": "2026-12-28"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The browser vendor maintains the cited notice."
+      },
+      "provenance": {
+        "observedAt": "2026-12-28",
+        "reviewedAt": "2026-12-28",
+        "method": "imported",
+        "importer": "browser-extensions",
+        "reviewer": "ebb-gates@69",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "browser-extension.firefox.manifest-key.browser-style",
+      "purl": "pkg:generic/browser-extension/firefox/manifest-key/browser_style",
+      "vers": "vers:intdot/3",
+      "event": "deprecated",
+      "title": "Firefox browser_style is deprecated in Manifest V3",
+      "summary": "Mozilla states that support for the browser_style manifest property is deprecated in Manifest V3.",
+      "replacement": "Extension-provided CSS",
+      "ecosystem": "infrastructure",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "MDN browser styles deprecation",
+          "url": "https://raw.githubusercontent.com/mdn/content/ad10f9545044bd5f60fdd6530acc6a4e106df6b2/files/en-us/mozilla/add-ons/webextensions/user_interface/browser_styles/index.md",
+          "accessedAt": "2026-12-28",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/32043d3e5166f35e9511b1cb5686f9f18c905968/importer-evidence/vendor-feeds/2026-12-28/ab5c5f08861c4f40e4716fe2b366128b5a7ea6493589238f517003074d22b448-13dc534e3d9830b1238b1365def3363914d9bf3f25ff0525d956f285015b3b15",
+          "archivedAt": "2026-12-28"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/mdn/content/ad10f9545044bd5f60fdd6530acc6a4e106df6b2/files/en-us/mozilla/add-ons/webextensions/user_interface/browser_styles/index.md",
+        "checkedAt": "2026-12-28"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/mdn/content/ad10f9545044bd5f60fdd6530acc6a4e106df6b2/files/en-us/mozilla/add-ons/webextensions/user_interface/browser_styles/index.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The browser vendor maintains the cited notice."
+      },
+      "provenance": {
+        "observedAt": "2026-12-28",
+        "reviewedAt": "2026-12-28",
+        "method": "imported",
+        "importer": "browser-extensions",
+        "reviewer": "ebb-gates@69",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-28",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
     }
   ]
 }

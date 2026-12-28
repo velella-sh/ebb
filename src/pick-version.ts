@@ -173,6 +173,15 @@ interface LineCandidate {
   readonly scheme: string;
   readonly vers: string;
   readonly deadline: string | undefined;
+  /** Start day of one line inside a grouped rule. */
+  readonly start?: string | undefined;
+}
+
+/** A grouped rule records per-line start days under `x-release-line.lines`. */
+function lineStart(rule: RegistryV2Rule, line: string): string | undefined {
+  const lines = rule["x-release-line"]?.lines as Record<string, { releaseDate?: unknown }> | undefined;
+  const day = lines?.[line]?.releaseDate;
+  return typeof day === "string" && isIsoDate(day) ? day : undefined;
 }
 
 function chooseLine(current: LineCandidate | undefined, candidate: LineCandidate, asOf: string): LineCandidate {
@@ -203,7 +212,10 @@ function addDatedLines(rule: RegistryV2Rule, byLine: Map<string, LineCandidate>,
     const upper = minor === undefined ? `${major + 1}.0.0` : `${major}.${minor + 1}.0`;
     const vers = `vers:${scheme}/>=${lower}|<${upper}`;
     if (ruleCoversLineRange(rule.vers, vers)) {
-      byLine.set(id, chooseLine(byLine.get(id), { rule, lower, scheme, vers, deadline }, asOf));
+      byLine.set(
+        id,
+        chooseLine(byLine.get(id), { rule, lower, scheme, vers, deadline, start: lineStart(rule, line) }, asOf),
+      );
     }
   }
 }
@@ -412,7 +424,9 @@ function evaluate(
           event,
           ...(chosen.vers === chosen.rule.vers && chosen.rule.releaseDate !== undefined
             ? { releaseDate: chosen.rule.releaseDate }
-            : {}),
+            : chosen.start !== undefined
+              ? { releaseDate: chosen.start }
+              : {}),
           ...(chosen.vers === chosen.rule.vers && chosen.rule.lts === true ? { lts: true as const } : {}),
         },
       };
