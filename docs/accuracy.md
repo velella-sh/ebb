@@ -20,7 +20,7 @@ An endoflife.date value never becomes evidence for an Ebb rule. Each disagreemen
 
 Audit date 2026-12-28 · [Download the sample and results](https://github.com/velella-sh/ebb/blob/main/metrics/precision/2026-12-28.json)
 
-Audit 2026-12-28: [coverage](#coverage) 79.4% (1805/2274) of sampled rules could be checked · [correctness](#correctness) 99.9% (1803/1805) of checked rules were right.
+Audit 2026-12-28: [coverage](#coverage) 83.8% (1905/2274) of sampled rules could be checked · [correctness](#correctness) 99.9% (1903/1905) of checked rules were right.
 
 ### Coverage
 
@@ -32,7 +32,7 @@ Correctness is confirmed rules divided by checked rules. It shows — when nothi
 
 ### Sampling and gates
 
-Precision counts independent confirmations divided by all sampled rules. Unverified rules remain in the denominator. It drives the floor and gate below. We use a weekly seed to sample up to 97 entries per importer, targeting ±10 percentage points at 95% confidence. Smaller groups use every rule. Intervals use the Wilson method.
+Precision counts independent confirmations divided by all sampled rules. Unverified rules remain in the denominator. It drives the floor and gate below. We use a weekly seed to sample up to 97 entries per importer, targeting ±10 percentage points at 95% confidence. Smaller groups use every rule. Intervals use the Wilson method. After a verifier changes, a maintainer may run the week's audit again: it reads the same sample and replaces that week's report.
 
 The [0.2.7 baseline](https://github.com/velella-sh/ebb/blob/v0.2.7/metrics/precision/2026-12-19.json) separates importers at or below 67.0% from those at or above 95.9%. A 90% floor allows at most one missed confirmation in ten. After four weeks the higher of this floor and the pooled Wilson lower bound applies. Existing rules stay available. A hold or two consecutive weeks with disagreements pause promotion. The pause column shows precision decisions only. Other safety checks can still block promotion. Manual and community submissions use separate review.
 
@@ -48,7 +48,7 @@ The [0.2.7 baseline](https://github.com/velella-sh/ebb/blob/v0.2.7/metrics/preci
 | dart-1 | 1 | 0.0% (0/1) | — | 0.0% | 0.0% to 79.3% | 0 | 1 | 1 | 0.0% | 90.0% | Hold | below precision floor | — |
 | database-1 | 5 | 100.0% (5/5) | 100.0% (5/5) | 100.0% | 56.6% to 100.0% | 0 | 0 | 5 | 100.0% | 90.0% | Pass | — | — |
 | database-2 | 18 | 0.0% (0/18) | — | 0.0% | 0.0% to 17.6% | 0 | 18 | 18 | 0.0% | 90.0% | Hold | below precision floor | — |
-| dev-tools | 62 | 48.4% (30/62) | 100.0% (30/30) | 48.4% | 36.4% to 60.6% | 0 | 32 | — | — | 90.0% | Hold | below precision floor | — |
+| dev-tools | 62 | 75.8% (47/62) | 100.0% (47/47) | 75.8% | 63.8% to 84.8% | 0 | 15 | — | — | 90.0% | Hold | below precision floor | — |
 | distro-alpine | 4 | 75.0% (3/4) | 100.0% (3/3) | 75.0% | 30.1% to 95.4% | 0 | 1 | 3 | 100.0% | 90.0% | Hold | below precision floor | — |
 | distro-debian | 2 | 0.0% (0/2) | — | 0.0% | 0.0% to 65.8% | 0 | 2 | 2 | 0.0% | 90.0% | Hold | below precision floor | — |
 | distro-packages | 97 | 100.0% (97/97) | 100.0% (97/97) | 100.0% | 96.2% to 100.0% | 0 | 0 | 97 | 0.0% | 90.0% | Pass | — | — |
@@ -58,8 +58,8 @@ The [0.2.7 baseline](https://github.com/velella-sh/ebb/blob/v0.2.7/metrics/preci
 | endoflife-date | 21 | 9.5% (2/21) | 100.0% (2/2) | 9.5% | 2.7% to 28.9% | 0 | 19 | 21 | 9.5% | 90.0% | Hold | below precision floor | — |
 | framework-angular | 14 | 100.0% (14/14) | 100.0% (14/14) | 100.0% | 78.5% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
 | framework-angularjs | 12 | 100.0% (12/12) | 100.0% (12/12) | 100.0% | 75.7% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
-| framework-electron | 41 | 0.0% (0/41) | — | 0.0% | 0.0% to 8.6% | 0 | 41 | — | — | 90.0% | Hold | below precision floor | — |
-| framework-laravel | 44 | 77.3% (34/44) | 100.0% (34/34) | 77.3% | 63.0% to 87.2% | 0 | 10 | — | — | 90.0% | Hold | below precision floor | — |
+| framework-electron | 41 | 100.0% (41/41) | 100.0% (41/41) | 100.0% | 91.4% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
+| framework-laravel | 44 | 97.7% (43/44) | 100.0% (43/43) | 97.7% | 88.2% to 99.6% | 0 | 1 | — | — | 90.0% | Pass | — | — |
 | framework-phpunit | 7 | 100.0% (7/7) | 100.0% (7/7) | 100.0% | 64.6% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
 | framework-quarkus | 3 | 0.0% (0/3) | — | 0.0% | 0.0% to 56.2% | 0 | 3 | — | — | 90.0% | Hold | below precision floor | — |
 | framework-rails | 23 | 56.5% (13/23) | 100.0% (13/13) | 56.5% | 36.8% to 74.4% | 0 | 10 | — | — | 90.0% | Hold | below precision floor | — |
@@ -72,7 +72,7 @@ The [0.2.7 baseline](https://github.com/velella-sh/ebb/blob/v0.2.7/metrics/preci
 | helm-deprecated | 40 | 97.5% (39/40) | 100.0% (39/39) | 97.5% | 87.1% to 99.6% | 0 | 1 | 40 | 0.0% | 90.0% | Pass | — | — |
 | java-2 | 5 | 100.0% (5/5) | 100.0% (5/5) | 100.0% | 56.6% to 100.0% | 0 | 0 | 5 | 100.0% | 90.0% | Pass | — | — |
 | jvm-vendors | 56 | 94.6% (53/56) | 100.0% (53/53) | 94.6% | 85.4% to 98.2% | 0 | 3 | — | — | 90.0% | Pass | — | — |
-| kubernetes-2 | 8 | 0.0% (0/8) | — | 0.0% | 0.0% to 32.4% | 0 | 8 | 8 | 0.0% | 90.0% | Hold | below precision floor | — |
+| kubernetes-2 | 8 | 100.0% (8/8) | 100.0% (8/8) | 100.0% | 67.6% to 100.0% | 0 | 0 | 8 | 0.0% | 90.0% | Pass | — | — |
 | kubernetes-gates | 97 | 100.0% (97/97) | 100.0% (97/97) | 100.0% | 96.2% to 100.0% | 0 | 0 | 97 | 0.0% | 90.0% | Pass | — | — |
 | library-api-removals | 8 | 0.0% (0/8) | — | 0.0% | 0.0% to 32.4% | 0 | 8 | — | — | 90.0% | Hold | below precision floor | — |
 | managed-aws-database | 97 | 100.0% (97/97) | 100.0% (97/97) | 100.0% | 96.2% to 100.0% | 0 | 0 | 97 | 10.3% | 90.0% | Pass | — | — |
@@ -82,7 +82,7 @@ The [0.2.7 baseline](https://github.com/velella-sh/ebb/blob/v0.2.7/metrics/preci
 | managed-google-database | 11 | 90.9% (10/11) | 100.0% (10/10) | 90.9% | 62.3% to 98.4% | 0 | 1 | — | — | 90.0% | Pass | — | — |
 | managed-google-kubernetes | 12 | 100.0% (12/12) | 100.0% (12/12) | 100.0% | 75.7% to 100.0% | 0 | 0 | 12 | 0.0% | 90.0% | Pass | — | — |
 | managed-heroku-database | 3 | 100.0% (3/3) | 100.0% (3/3) | 100.0% | 43.8% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
-| manual | 97 | 41.2% (40/97) | 100.0% (40/40) | 41.2% | 32.0% to 51.2% | 0 | 57 | 97 | 4.1% | — | — | — | — |
+| manual | 97 | 39.2% (38/97) | 100.0% (38/38) | 39.2% | 30.1% to 49.1% | 0 | 59 | 97 | 4.1% | — | — | — | — |
 | maven-relocations | 5 | 100.0% (5/5) | 100.0% (5/5) | 100.0% | 56.6% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
 | models-anthropic-api | 24 | 100.0% (24/24) | 100.0% (24/24) | 100.0% | 86.2% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
 | models-aws-bedrock | 97 | 100.0% (97/97) | 100.0% (97/97) | 100.0% | 96.2% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
@@ -90,9 +90,9 @@ The [0.2.7 baseline](https://github.com/velella-sh/ebb/blob/v0.2.7/metrics/preci
 | models-openai-api | 97 | 100.0% (97/97) | 100.0% (97/97) | 100.0% | 96.2% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
 | nodejs-schedule | 7 | 100.0% (7/7) | 100.0% (7/7) | 100.0% | 64.6% to 100.0% | 0 | 0 | 7 | 100.0% | 90.0% | Pass | — | — |
 | npm-deprecated | 97 | 78.4% (76/97) | 100.0% (76/76) | 78.4% | 69.2% to 85.4% | 0 | 21 | 97 | 51.5% | 90.0% | Hold | below precision floor | — |
-| npm-deprecated-versions | 97 | 91.8% (89/97) | 100.0% (89/89) | 91.8% | 84.6% to 95.8% | 0 | 8 | 97 | 95.9% | 90.0% | Pass | — | — |
+| npm-deprecated-versions | 97 | 90.7% (88/97) | 100.0% (88/88) | 90.7% | 83.3% to 95.0% | 0 | 9 | 97 | 95.9% | 90.0% | Pass | — | — |
 | npm-version-depth | 1 | 0.0% (0/1) | — | 0.0% | 0.0% to 79.3% | 0 | 1 | — | — | 90.0% | Hold | below precision floor | — |
-| os-releases | 58 | 84.5% (49/58) | 100.0% (49/49) | 84.5% | 73.1% to 91.6% | 0 | 9 | — | — | 90.0% | Hold | below precision floor | — |
+| os-releases | 58 | 58.6% (34/58) | 100.0% (34/34) | 58.6% | 45.8% to 70.4% | 0 | 24 | — | — | 90.0% | Hold | below precision floor | — |
 | osv | 2 | 0.0% (0/2) | — | 0.0% | 0.0% to 65.8% | 0 | 2 | 2 | 0.0% | 90.0% | Hold | below precision floor | — |
 | php-2 | 97 | 96.9% (94/97) | 100.0% (94/94) | 96.9% | 91.3% to 98.9% | 0 | 3 | 97 | 97.9% | 90.0% | Pass | — | — |
 | platform-ad-manager | 3 | 0.0% (0/3) | — | 0.0% | 0.0% to 56.2% | 0 | 3 | — | — | 90.0% | Hold | below precision floor | — |
@@ -105,9 +105,9 @@ The [0.2.7 baseline](https://github.com/velella-sh/ebb/blob/v0.2.7/metrics/preci
 | pypi-status | 22 | 100.0% (22/22) | 100.0% (22/22) | 100.0% | 85.1% to 100.0% | 0 | 0 | 22 | 0.0% | 90.0% | Pass | — | — |
 | pypi-yanked | 10 | 100.0% (10/10) | 100.0% (10/10) | 100.0% | 72.2% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
 | python-release-cycle | 1 | 0.0% (0/1) | — | 0.0% | 0.0% to 79.3% | 0 | 1 | 1 | 0.0% | 90.0% | Hold | below precision floor | — |
-| python-release-lines | 69 | 11.6% (8/69) | 100.0% (8/8) | 11.6% | 6.0% to 21.2% | 0 | 61 | — | — | 90.0% | Hold | below precision floor | — |
+| python-release-lines | 69 | 92.8% (64/69) | 100.0% (64/64) | 92.8% | 84.1% to 96.9% | 0 | 5 | — | — | 90.0% | Pass | — | — |
 | rubygems-archived | 2 | 0.0% (0/2) | — | 0.0% | 0.0% to 65.8% | 0 | 2 | — | — | 90.0% | Hold | below precision floor | — |
-| runner-images | 18 | 88.9% (16/18) | 100.0% (16/16) | 88.9% | 67.2% to 96.9% | 0 | 2 | 18 | 0.0% | 90.0% | Hold | below precision floor | — |
+| runner-images | 18 | 16.7% (3/18) | 100.0% (3/3) | 16.7% | 5.8% to 39.2% | 0 | 15 | 18 | 0.0% | 90.0% | Hold | below precision floor | — |
 | rust-1 | 1 | 0.0% (0/1) | — | 0.0% | 0.0% to 79.3% | 0 | 1 | 1 | 0.0% | 90.0% | Hold | below precision floor | — |
 | rust-2 | 9 | 100.0% (9/9) | 100.0% (9/9) | 100.0% | 70.1% to 100.0% | 0 | 0 | 4 | 100.0% | 90.0% | Pass | — | — |
 | security-md-lines | 2 | 100.0% (2/2) | 100.0% (2/2) | 100.0% | 34.2% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
