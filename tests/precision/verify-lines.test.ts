@@ -196,3 +196,19 @@ test("Debian, Alpine, PowerShell, AKS, Python, RubyGems and runner readers confi
     undefined,
   );
 });
+
+test("Node image lines take the newest end in the release schedule", async () => {
+  const url = "https://nodejs.org/en/about/eol";
+  const schedule = JSON.stringify({
+    v20: { end: "2026-04-30" },
+    v21: { end: "2024-06-01" },
+    v22: { end: "2027-04-30" },
+  });
+  const ask = (deadline: string) =>
+    verifyLines(
+      rule(url, "pkg:docker/library/node", "semver/<22.0.0", "end-of-life", deadline, "A line, such as node:22"),
+      async () => schedule,
+    );
+  assert.equal(await ask("2026-04-30"), "agree");
+  assert.equal(await ask("2024-06-01"), "disagree");
+});

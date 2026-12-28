@@ -265,6 +265,24 @@ function inspectPython(rule: Rule, body: string): Answer {
   return date ? verdict(tense(rule, /^end-of-life$/) && date === rule.deadline) : undefined;
 }
 
+/** "Every line up to 21" ends on the day the last of them does; the project's schedule lists each line's end. */
+async function inspectNodeImage(rule: Rule, _page: string, read: Read): Promise<Answer> {
+  const range = rule.vers.match(/^vers:semver\/(?:>=(\d+)\.0\.0\|)?<(\d+)\.0\.0$/);
+  const next = rule.replacement?.match(/such as node:(\d+)$/)?.[1];
+  if (!range || !next || !rule.deadline || !/end-of-life$/.test(rule.event)) return;
+  const schedule = JSON.parse(
+    await read("https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"),
+  ) as Record<string, { end: string }>;
+  const ends = Object.entries(schedule)
+    .filter(([line]) => /^v\d+$/.test(line))
+    .filter(([line]) => +line.slice(1) >= +(range[1] ?? 0) && +line.slice(1) < +range[2]!)
+    .map(([, { end }]) => end)
+    .sort();
+  const end = ends.at(-1);
+  if (!end || !(schedule["v" + next]?.end! > end)) return;
+  return verdict(tense(rule, /^end-of-life$/) && end === rule.deadline);
+}
+
 function inspectArchivedGem(rule: Rule, body: string): Answer {
   const gem = rule.purl.match(/^pkg:gem\/([^@]+)$/)?.[1];
   if (!gem || rule.deadline || rule.replacement || rule.event !== "end-of-life") return;
@@ -289,6 +307,7 @@ const readers: Record<string, [purl: RegExp, inspect: Inspect]> = {
     inspectPowershell,
   ],
   "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions": [/^pkg:generic\/azure-aks$/, inspectAks],
+  "https://nodejs.org/en/about/eol": [/^pkg:docker\/library\/node$/, inspectNodeImage],
   "https://devguide.python.org/versions/": [/^pkg:(?:github\/python\/cpython|docker\/library\/python)$/, inspectPython],
   "https://releases.electronjs.org/schedule": [/^pkg:npm\/electron$/, inspectElectron],
   "https://github.com/wagtail/wagtail/wiki/Release-schedule": [/^pkg:pypi\/wagtail$/, inspectWagtail],
