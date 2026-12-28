@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52158147708,
+  "lastRun": 52234334825,
   "events": [
     {
       "at": "2026-12-27T21:18:11.642Z",
@@ -13,11 +13,20 @@
       "reasons": [
         "publisher spike: github-runner"
       ]
+    },
+    {
+      "at": "2026-12-28T06:56:31.616Z",
+      "run": "52234334825",
+      "event": "confirmed",
+      "hash": "fd4545ded0171773119a20c5e19346844779723401e8bd1fb012051be19c2d86",
+      "reasons": [
+        "publisher spike: github-runner"
+      ]
     }
   ],
   "pending": {
     "hash": "fd4545ded0171773119a20c5e19346844779723401e8bd1fb012051be19c2d86",
-    "confirmed": false,
+    "confirmed": true,
     "items": {
       "github-actions.runner.macos-10-15": "db48ea500a9e98f7",
       "github-actions.runner.macos-11": "4fc63c3cf5d58add",
@@ -38,5 +47,8 @@
       "github-actions.runner.windows-2016": "6e8610481e36303d",
       "github-actions.runner.windows-2019": "493c8045217aabc5"
     }
+  },
+  "resumeAfterFailures": {
+    "changed": "github-actions.runner.macos-13"
   }
 }
