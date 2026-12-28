@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import {
@@ -117,4 +118,14 @@ test("an inaccessible announcement is not an unannounced retirement", async () =
     }),
     /HTTP 403/,
   );
+});
+
+test("runner replacements are single hosted labels that a workflow can be rewritten to", () => {
+  const { rules } = JSON.parse(readFileSync("registry/github-actions.json", "utf8")) as {
+    rules: { id: string; replacement?: string }[];
+  };
+  const moves = rules.filter((rule) => rule.id.startsWith("github-actions.runner.") && rule.replacement);
+  assert.ok(moves.length > 0);
+  for (const { id, replacement } of moves)
+    assert.match(replacement!, /^(ubuntu|windows|macos)-[a-z0-9.-]*[a-z0-9]( or later)?$/u, id);
 });
