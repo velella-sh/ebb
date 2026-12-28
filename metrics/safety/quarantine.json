@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52234334825,
+  "lastRun": 52264916501,
   "events": [
     {
       "at": "2026-12-23T16:25:17.301Z",
@@ -79,14 +79,23 @@
       "reasons": [
         "publisher spike: pypi.org"
       ]
+    },
+    {
+      "at": "2026-12-28T12:37:21.817Z",
+      "run": "52264916501",
+      "event": "confirmed",
+      "hash": "b59fac0c64cb18e51030ed6a711906ee87a7ccfe59370eade7dc7903d64bc224",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
-    "added": "python.package.aws-cdk-aws-cognito-identitypool-alpha.deprecated",
+    "added": "python.package.aws-cdk-aws-events.deprecated",
     "changed": "python.package.azure-mgmt-batchai.deprecated"
   },
   "pending": {
-    "hash": "48103125813c2d365f03e3893e9ad7af55321b3c2a62e7370710f5302a5fae38",
+    "hash": "b59fac0c64cb18e51030ed6a711906ee87a7ccfe59370eade7dc7903d64bc224",
     "confirmed": false,
     "items": {
       "python.package.acryl-datahub-classify.deprecated": "3528f285dbed6d87",
