@@ -71,4 +71,6 @@ In Node.js, pass the same interface backed by positional reads on a local file.
 
 ## Measurements
 
+The six-ecosystem crawl produced a 15.6 MB graph for 99,893 packages and 734,978 release lines. The Node.js timings were recorded on a machine also running the project test suite.
+
 The [benchmark report](https://github.com/velella-sh/ebb/blob/main/metrics/dependency-graph/benchmark.json) records the total size, size per ecosystem, and measured lookup times. Run `npm run bench:dependency-graph` to repeat the measurement on the pinned registry crawl. An optional directory argument caches the six crawl artifacts so subsequent runs work offline.
