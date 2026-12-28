@@ -13,8 +13,8 @@ import { cargoIndexDocument, cargoIndexUrl, isCanonicalCargoVersion } from "../i
 import { readRecording } from "../importers/recording.js";
 import { liveContext } from "../importers/run.js";
 import type { DraftRegistry, FetchOptions } from "../importers/types.js";
-import { caseMatcher, type RuleCase } from "../rules/rule-cases.js";
-import { matchingClaimReferences, recordsClaim, type Capture } from "../rule-checks/machine/claim.js";
+import { caseMatcher, registryRules, type RuleCase } from "../rules/rule-cases.js";
+import { matchingClaimReferences, recordsClaim, registryClaim, type Capture } from "../rule-checks/machine/claim.js";
 import { readGateEvidence, saveGateEvidence, type GateEvidence } from "../rule-checks/machine/recording.js";
 import { nugetInventory, recordsSuccessor, successorEvidenceUrls } from "../rule-checks/machine/successor.js";
 import { vendorArchiveName, vendorFeeds } from "../rule-checks/machine/vendor-feed.js";
@@ -108,8 +108,32 @@ export async function prepareRegistryEvidence(
   };
   const failed: Record<string, Record<string, string>> = {};
   const files = new Map<string, string>();
-  const prepared = new Map<string, { rule: RegistryV2Rule; captures: Capture[]; versions: string[] }>();
+  const prepared = new Map<
+    string,
+    { rule: RegistryV2Rule; captures: Capture[]; versions: string[]; repointed: RegistryV2Rule[] }
+  >();
   const archivePaths = new Map<string, string>();
+  let registry: Promise<Map<string, RegistryV2Rule>> | undefined;
+  /** The rules whose claims rest on a URL, if every one of them still holds against its newer response. */
+  async function stillHeld(capture: Capture): Promise<RegistryV2Rule[] | undefined> {
+    // Vendor feeds record no claims, and a pinned raw file is meant never to change.
+    if (vendor || capture.url.startsWith("https://raw.githubusercontent.com/")) return;
+    const owners = Object.entries(current.claims).filter(([, refs]) => refs.some(({ url }) => url === capture.url));
+    // An unreadable registry keeps the old response anchored.
+    registry ??= registryRules(root).then(
+      (all) => new Map(all.map((rule) => [rule.id, rule])),
+      () => new Map(),
+    );
+    const rules = await registry;
+    const captures = new Map(archived).set(capture.url, capture);
+    const held = owners.flatMap(([id]) => {
+      const rule = rules.get(id);
+      if (!rule) return [];
+      const refs = matchingClaimReferences(rule, captures);
+      return refs.some(({ url }) => url === capture.url) && !registryClaim(rule, refs, captures).reason ? [rule] : [];
+    });
+    return owners.length && held.length === owners.length ? held : undefined;
+  }
   function remember(capture: Capture) {
     const path = vendor
       ? `importer-evidence/vendor-feeds/${day}/${vendorArchiveName(capture.url, capture.sha256)}`
@@ -140,9 +164,14 @@ export async function prepareRegistryEvidence(
       const relevant = [...replies.values()].filter(
         ({ url }) => recordsClaim(rule, url) || recordsSuccessor(rule, url),
       );
-      const changed = relevant.find(
-        ({ url, sha256 }) => protectedUrls.has(url) && archived.get(url)?.sha256 !== sha256,
-      );
+      const repointed: RegistryV2Rule[] = [];
+      let changed: Capture | undefined;
+      for (const capture of relevant) {
+        if (!protectedUrls.has(capture.url) || archived.get(capture.url)?.sha256 === capture.sha256) continue;
+        const held = await stillHeld(capture);
+        if (held) repointed.push(...held);
+        else changed = capture;
+      }
       if (changed) {
         failed[rule.id] = {
           "claim-on-source": `A checked-in claim still uses the previous capture of ${changed.url}.`,
@@ -153,7 +182,7 @@ export async function prepareRegistryEvidence(
         ? parseVers(rule.vers).constraints.flatMap((entry) => ("version" in entry ? [entry.version] : []))
         : sampleVersions(rule, new Map(relevant.map((capture) => [capture.url, capture])));
       for (const source of sources) remember(replies.get(source.url)!);
-      prepared.set(rule.id, { rule: { ...rule, sources }, captures: relevant, versions });
+      prepared.set(rule.id, { rule: { ...rule, sources }, captures: relevant, versions, repointed });
     } catch (error) {
       failed[rule.id] = { "source-reachable": (error as Error).message };
     }
@@ -178,7 +207,13 @@ export async function prepareRegistryEvidence(
     for (const rule of rules) {
       for (const capture of prepared.get(rule.id)?.captures ?? []) captures.set(capture.url, capture);
     }
-    if (!vendor) for (const rule of rules) claims[rule.id] = matchingClaimReferences(rule, captures);
+    if (!vendor) {
+      // A replaced response takes the claims that rested on the old one with it.
+      for (const rule of rules)
+        for (const owner of prepared.get(rule.id)?.repointed ?? [])
+          claims[owner.id] = matchingClaimReferences(owner, captures);
+      for (const rule of rules) claims[rule.id] = matchingClaimReferences(rule, captures);
+    }
     return { captures: [...captures.values()], claims } satisfies GateEvidence;
   }
 
