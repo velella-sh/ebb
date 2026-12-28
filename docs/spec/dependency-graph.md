@@ -58,13 +58,15 @@ For a verified Blob in a browser:
 ```ts
 import { openDependencyGraph } from "@velella/ebb/browser";
 
-const graph = await openDependencyGraph({
-  size: blob.size,
-  async read(offset, length) {
-    return new Uint8Array(await blob.slice(offset, offset + length).arrayBuffer());
-  },
-});
-const dependencies = await graph.lookup("pkg:npm/example", "2");
+export async function dependenciesOf(blob: Blob) {
+  const graph = await openDependencyGraph({
+    size: blob.size,
+    async read(offset, length) {
+      return new Uint8Array(await blob.slice(offset, offset + length).arrayBuffer());
+    },
+  });
+  return graph.lookup("pkg:npm/example", "2");
+}
 ```
 
 In Node.js, pass the same interface backed by positional reads on a local file.
