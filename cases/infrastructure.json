@@ -1227,6 +1227,46 @@
       "purl": "pkg:generic/nixos",
       "version": "22.05",
       "rules": []
+    },
+    {
+      "purl": "pkg:generic/browser-extension/chrome/manifest-key/browser_action",
+      "version": "3",
+      "rules": ["browser-extension.chrome.manifest-key.browser-action"]
+    },
+    {
+      "purl": "pkg:generic/browser-extension/chrome/manifest-key/browser_action",
+      "version": "2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/browser-extension/chrome/manifest-key/page_action",
+      "version": "3",
+      "rules": ["browser-extension.chrome.manifest-key.page-action"]
+    },
+    {
+      "purl": "pkg:generic/browser-extension/chrome/manifest-key/page_action",
+      "version": "2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/browser-extension/firefox/manifest-key/browser_action",
+      "version": "3",
+      "rules": ["browser-extension.firefox.manifest-key.browser-action"]
+    },
+    {
+      "purl": "pkg:generic/browser-extension/firefox/manifest-key/browser_action",
+      "version": "2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/browser-extension/firefox/manifest-key/browser_style",
+      "version": "3",
+      "rules": ["browser-extension.firefox.manifest-key.browser-style"]
+    },
+    {
+      "purl": "pkg:generic/browser-extension/firefox/manifest-key/browser_style",
+      "version": "2",
+      "rules": []
     }
   ]
 }

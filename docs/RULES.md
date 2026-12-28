@@ -212,7 +212,7 @@ Run `npm run build` after checkout or editing shards. It assembles ignored `regi
 | `replacements` | no | Machine-readable replacement candidates (purl, version range, name, kind, note). See [Structured replacements](#structured-replacements). |
 | `requires` | no | The lowest runtime versions the replacement works on, such as `{ "node": "18.0.0" }`. Only `node` and `python` are known. A consumer can warn when a project pins an older runtime. |
 | `deadline` | no | The date from the source, as `YYYY-MM-DD`. Omit it when the source gives none. |
-| `releaseDate` | no | The UTC day the vendor started this release line, as `YYYY-MM-DD`, for a rule that covers one line. It must not be later than `deadline`. Cite the vendor source for it in `x-release-line`. |
+| `releaseDate` | no | The UTC day the vendor started this release line, as `YYYY-MM-DD`, for a rule that covers one line. A vendor's official schedule may plan a future day; record it as published. It must not be later than `deadline`. Cite the vendor source for it in `x-release-line`. A rule that groups several lines records a line's start under `x-release-line.lines.<line>` as `releaseDate`, `source` and `pointer`. |
 | `lts` | no | `true` only when a cited vendor source designates the line long-term support. Omit it otherwise, and never write `false`: absent means unknown or not designated. |
 | `singleSource` | no | A `reason` (`sole-publisher` or `second-source-unavailable`) and a `note` explaining dependence on a single source. |
 | `noDeadline` | no | A `reason` (`vendor-states-no-date` or `vendor-gives-no-date`), cited `source` URL and UTC `checkedAt` day. Omit `deadline` when present. |

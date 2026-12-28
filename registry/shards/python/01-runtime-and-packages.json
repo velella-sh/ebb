@@ -5617,6 +5617,15 @@
         }
       ],
       "deadline": "2026-10-01",
+      "x-release-line": {
+        "lines": {
+          "3.10": {
+            "releaseDate": "2021-10-04",
+            "source": "https://peps.python.org/api/release-cycle.json",
+            "pointer": "/3.10/first_release"
+          }
+        }
+      },
       "sources": [
         {
           "title": "Status of Python versions",
@@ -6668,6 +6677,13 @@
       "severity": "low",
       "replacement": "A supported Python release",
       "deadline": "2032-10-31",
+      "releaseDate": "2027-10-06",
+      "x-release-line": {
+        "releaseDate": {
+          "source": "https://peps.python.org/api/release-cycle.json",
+          "pointer": "/3.16/first_release"
+        }
+      },
       "sources": [
         {
           "title": "Status of Python versions",

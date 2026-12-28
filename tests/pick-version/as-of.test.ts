@@ -46,3 +46,15 @@ describe("supportedVersions as of a date", () => {
     assert.equal(result.recommendation, null);
   });
 });
+
+describe("release line start dates", () => {
+  it("gives every Node.js 26-27 and Python 3.10-3.16 line a start date", () => {
+    for (const [product, ids] of [
+      ["node", ["26.x", "27.x"]],
+      ["python", ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15", "3.16"]],
+    ] as const) {
+      const lines = supportedVersions(product, { asOf: "2026-12-28" }).lines;
+      for (const id of ids) assert.ok(lines.find((line) => line.id === id)?.releaseDate, `${product} ${id}`);
+    }
+  });
+});

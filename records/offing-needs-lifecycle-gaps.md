@@ -37,3 +37,40 @@ start at 22.11.
 The [Adobe lifecycle policy](https://experienceleague.adobe.com/en/docs/commerce-operations/release/planning/lifecycle-policy)
 dates Adobe Commerce lines only. The rules therefore use
 `pkg:composer/magento/product-enterprise-edition` and are not applied to Magento Open Source.
+
+## GHC (#3329)
+
+[GHC versions](https://gitlab.haskell.org/ghc/ghc/-/wikis/GHC-Status) marks 9.4 and 9.2 "Not recommended for
+use" with no further release planned. It states no end of support or end of life for any series, and no
+day. The same page guarantees LTS releases a support window of at least two years, which is a minimum and
+not an end date. No GHC rules added.
+
+## Unreal Engine (#3333)
+
+Epic's [release documentation](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-releases)
+publishes no support policy and no end of support statement for any engine version. No Unreal rules added.
+
+## Unity (#3334)
+
+[Unity 6 release support](https://unity.com/releases/unity-6/support) dates only 6.0 and 6.3 LTS, which
+have rules, as does 2021.3. The [2022 LTS page](https://unity.com/releases/2022-lts) says monthly updates
+ran "until mid-2024", which names no month and no end of support. No end statement was found for 2020.3 and
+older. Update releases (6.1, 6.2 and so on) are not LTS lines. No further Unity rules added.
+
+## Browser extension manifest keys and permissions (#3338)
+
+Rules cover `browser_action` (Chrome, Firefox), `page_action` (Chrome) and `browser_style` (Firefox).
+Left out:
+
+- Edge: its [Manifest V3 timeline](https://learn.microsoft.com/en-us/microsoft-edge/extensions/developer-guide/manifest-v3)
+  and API table name no manifest key or permission. Manifest V2 itself already has a rule.
+- Chrome `webRequestBlocking`: [still available](https://developer.chrome.com/docs/extensions/develop/migrate/blocking-web-requests)
+  to policy-installed Manifest V3 extensions, so no version range describes its removal.
+- Chrome `background.scripts`, `background.page` and `background.persistent`: the
+  [service worker migration page](https://developer.chrome.com/docs/extensions/develop/migrate/to-service-workers)
+  refused automated reads (HTTP 403) on 2026-12-28, so no live response could be recorded.
+- `content_security_policy`, `web_accessible_resources` and host patterns in `permissions`: the keys remain
+  in Manifest V3; only the value format changes.
+- Firefox host patterns in `optional_permissions`: a value format, not a key or permission.
+- Firefox `page_action.pinned`: an ignored property since Firefox 89, unrelated to the manifest version that
+  these ranges describe.

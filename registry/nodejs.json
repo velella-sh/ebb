@@ -1014,6 +1014,13 @@
       "severity": "low",
       "replacement": "Node.js 26 LTS or later",
       "deadline": "2030-04-30",
+      "releaseDate": "2027-04-22",
+      "x-release-line": {
+        "releaseDate": {
+          "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+          "pointer": "/v27/start"
+        }
+      },
       "sources": [
         {
           "title": "Node.js Release Working Group schedule",
