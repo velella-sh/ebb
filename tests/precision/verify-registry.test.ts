@@ -328,3 +328,29 @@ test("a contributed rule that rests on a document is not judged by the registry 
   } as unknown as Parameters<typeof verifyRegistry>[0];
   assert.equal(await verifyRegistry(rule, async () => assert.fail("no registry read")), undefined);
 });
+
+test("an npm successor written as prose or in a linked README is confirmed only when every message states it", async () => {
+  const rule = (replacement: string) =>
+    ({
+      purl: "pkg:npm/old",
+      vers: "vers:npm/*",
+      event: "deprecated",
+      replacement,
+      sources: [{ url: "https://www.npmjs.com/package/old" }],
+      provenance: { importer: "npm-deprecated" },
+    }) as unknown as Parameters<typeof verifyRegistry>[0];
+  const ask = (replacement: string, ...messages: string[]) =>
+    verifyRegistry(rule(replacement), async (url) =>
+      url.endsWith("readme.md")
+        ? "Deprecated\n==========\n\nTo resolve URLs, use [URL](https://example.test).\n\nOverview\n========\n"
+        : JSON.stringify({
+            name: "old",
+            versions: Object.fromEntries(messages.map((deprecated, i) => [`1.0.${i}`, { deprecated }])),
+          }),
+    );
+  assert.equal(await ask("Native atob()", "Use your platform's native atob() instead"), "agree");
+  assert.equal(await ask("@hapi/boom", "This module is now available at @hapi/boom."), "agree");
+  assert.equal(await ask("URL", "https://github.com/o/r#deprecated"), "agree");
+  assert.equal(await ask("@hapi/boom", "Now available at @hapi/boom.", "Please upgrade."), "unverified");
+  assert.equal(await ask("convert-source-map", "https://github.com/o/r#deprecated"), "unverified");
+});
