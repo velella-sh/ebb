@@ -4,7 +4,7 @@ import type { RegistryV2Rule as Rule } from "../../src/registry.js";
 import { versContains } from "../../src/vers.js";
 import { once } from "./verify-frameworks.js";
 import type { Read, Verdict } from "./verify-registry.js";
-import { column, day, line } from "./verify-scattered.js";
+import { column, day, inspectRunner, line } from "./verify-scattered.js";
 import { tables } from "./verify-vendor.js";
 
 type Answer = Verdict | undefined;
@@ -142,30 +142,135 @@ async function inspectAwsJava(rule: Rule, body: string, read: Read): Promise<Ans
   return verdict(rule.event === "end-of-support" && day(ended) === rule.deadline);
 }
 
-/** The announcement ends Node 20; each action's own pinned manifest says which runtime a release uses. */
-async function inspectNode20(rule: Rule, body: string, read: Read): Promise<Answer> {
+/** When GitHub stopped running each Node runtime, in the words of its own announcement. */
+const runtimes: Record<string, { node: number; heading: RegExp; deadline: string }> = {
+  "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/": {
+    node: 20,
+    heading: /Node 20 is no longer available in GitHub Actions/i,
+    deadline: "2026-09-23",
+  },
+  "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/": {
+    node: 16,
+    heading: /End of life for Actions Node16/i,
+    deadline: "2024-11-12",
+  },
+  "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/": {
+    node: 12,
+    heading: /Removal of Node12 from the Actions Runner/i,
+    deadline: "2023-08-14",
+  },
+};
+
+/** A tag as three numbers, so that "v4" and "v4.0.0" name one release. */
+const release = (tag: string) => {
+  const [major = 0, minor = 0, patch = 0] = tag.replace(/^v/, "").split(".").map(Number);
+  return `${major}.${minor}.${patch}`;
+};
+
+/** The announcement ends a runtime; each action's own pinned manifest says which runtime a release uses. */
+async function inspectRuntime(rule: Rule, body: string, read: Read): Promise<Answer> {
+  const ended = runtimes[rule.sources[0]!.url]!;
   const repo = rule.purl.match(/^pkg:github\/([^@]+)$/)?.[1];
   const next = rule.replacement?.match(/^([^@]+)@(v[\d.]+) or later$/);
-  if (!repo || !next || next[1] !== repo || rule.event !== "end-of-support") return;
-  if (!body.includes("Node 20 is no longer available in GitHub Actions")) return;
+  if (!repo || !next || next[1] !== repo || rule.event !== "end-of-support" || !ended.heading.test(body)) return;
   const prefix = `https://raw.githubusercontent.com/${repo}/`;
-  const runtimes = await Promise.all(
+  const manifests = await Promise.all(
     rule.sources
       .map((source) => source.url)
       .filter((url) => url.toLowerCase().startsWith(prefix.toLowerCase()) && url.endsWith("/action.yml"))
       .map(async (url) => ({
-        tag: url.slice(prefix.length).split("/")[0]!,
-        node: (await once(read, url)).match(/^\s+using:\s*["']?(node\d+)/m)?.[1],
+        version: release(url.slice(prefix.length).split("/")[0]!),
+        node: Number((await once(read, url)).match(/^\s+using:\s*["']?node(\d+)/m)?.[1]),
       })),
   );
-  const old = runtimes.filter(({ tag }) => tag !== next[2]);
-  const successor = runtimes.find(({ tag }) => tag === next[2]);
-  const inside = (tag: string) => {
-    const [major = 0, minor = 0, patch = 0] = tag.slice(1).split(".").map(Number);
-    return versContains(rule.vers, `${major}.${minor}.${patch}`);
+  const old = manifests.filter(({ version }) => versContains(rule.vers, version));
+  const successor = manifests.find(({ version }) => version === release(next[2]!));
+  if (!old.length || !successor || !(successor.node > ended.node) || versContains(rule.vers, successor.version)) return;
+  return verdict(rule.deadline === ended.deadline && old.every(({ node }) => node === ended.node));
+}
+
+/** A runner notice states the date, and the line that tells users which label to move to. */
+function inspectRunnerSuccessor(rule: Rule, body: string): Answer {
+  const label = rule.replacement?.replace(/ or later$/, "");
+  if (!label || !/^(?:macos|ubuntu|windows)-[\w.-]+$/.test(label)) return;
+  const answer = inspectRunner(rule, body);
+  if (answer !== "agree") return answer;
+  const json = body.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+  const notice = (JSON.parse(json!) as { articleBody?: string }).articleBody ?? "";
+  const named = new RegExp(`(?<![\\w.-])${label.replaceAll(".", "\\.")}(?![\\w-]|\\.\\d)`);
+  const moved = notice.split("\n").some((row) => /updated to|migrat/i.test(row) && named.test(row));
+  return moved ? answer : undefined;
+}
+
+/** The release page states both ends in one sentence about the life cycle. */
+function inspectDebian(rule: Rule, body: string): Answer {
+  if (rule.replacement || rule.vers !== "vers:semver/>=13.0.0|<14.0.0") return;
+  const text = body
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/(\d)(?:st|nd|rd|th)\b/g, "$1");
+  if (!/The Debian 13 life cycle/.test(text)) return;
+  const active = rule.event === "end-of-active-support";
+  if (!active && rule.event !== "scheduled-end-of-life") return;
+  const phrase = active ? /full Debian support, until (\w+ \d{1,2}, \d{4})/ : /\(LTS\), until (\w+ \d{1,2}, \d{4})/;
+  const end = text.match(phrase)?.[1];
+  return end ? verdict(day(end) === rule.deadline) : undefined;
+}
+
+function inspectAlpine(rule: Rule, body: string): Answer {
+  const wanted = line(rule);
+  if (!wanted || rule.replacement || !/end-of-life$/.test(rule.event)) return;
+  const { release_branches: branches } = JSON.parse(body) as {
+    release_branches: { rel_branch: string; eol_date?: string }[];
   };
-  if (!old.length || !old.every(({ tag }) => inside(tag)) || successor?.node !== "node24" || inside(next[2]!)) return;
-  return verdict(rule.deadline === "2026-09-23" && old.every(({ node }) => node === "node20"));
+  const end = branches.find(({ rel_branch: branch }) => branch === "v" + wanted)?.eol_date;
+  return end ? verdict(tense(rule, /^end-of-life$/) && end === rule.deadline) : undefined;
+}
+
+function inspectPowershell(rule: Rule, body: string): Answer {
+  const wanted = line(rule);
+  if (!wanted || rule.event !== "end-of-life") return;
+  const end = (version: string) =>
+    column(body, /^End-of-support$/, (cells) => cells[0]?.replace(" (LTS)", "") === "PowerShell " + version);
+  const date = day(end(wanted)?.replace(/^(\d\d)-(\w{3})-(\d{4})$/, "$1 $2 $3") ?? "");
+  if (!date) return;
+  if (date !== rule.deadline) return "disagree";
+  if (!rule.replacement) return "agree";
+  const next = rule.replacement.match(/^PowerShell ([\d.]+)(?: \(LTS\))? or later$/)?.[1];
+  const later = next && day(end(next)?.replace(/^(\d\d)-(\w{3})-(\d{4})$/, "$1 $2 $3") ?? "");
+  return later && later > date ? "agree" : undefined;
+}
+
+function inspectAks(rule: Rule, body: string): Answer {
+  const wanted = line(rule);
+  if (!wanted || rule.event !== "end-of-support") return;
+  const row = (version: string) => (cells: string[]) => cells[0] === version;
+  const end = stated(column(body, /^End of life$/, row(wanted)));
+  if (!end) return;
+  if (end !== rule.deadline) return "disagree";
+  if (!rule.replacement) return "agree";
+  const next = rule.replacement.match(/^Plan an upgrade to Azure Kubernetes Service ([\d.]+)\.$/)?.[1];
+  return next && column(body, /^Kubernetes version$/, row(next)) ? "agree" : undefined;
+}
+
+/** "Every branch up to 3.10" ends on the day the newest of them does. */
+function inspectPython(rule: Rule, body: string): Answer {
+  const upper = rule.vers.match(/^vers:(?:pypi|semver)\/<3\.(\d+)(?:\.0)?$/)?.[1];
+  const own = rule.vers.match(/^vers:semver\/>=3\.(\d+)\.0\|<3\.(\d+)\.0$/);
+  const minor = upper ? Number(upper) - 1 : own && Number(own[2]) === Number(own[1]) + 1 ? Number(own[1]) : undefined;
+  if (minor === undefined || !rule.deadline || !/end-of-life$/.test(rule.event)) return;
+  const end = column(body, /^End of life$/, (cells) => cells[0] === "3." + minor);
+  const month = end?.match(/^(\d{4})-(\d\d)$/);
+  const date = month ? new Date(Date.UTC(+month[1]!, +month[2]!, 0)).toISOString().slice(0, 10) : day(end ?? "");
+  return date ? verdict(tense(rule, /^end-of-life$/) && date === rule.deadline) : undefined;
+}
+
+function inspectArchivedGem(rule: Rule, body: string): Answer {
+  const gem = rule.purl.match(/^pkg:gem\/([^@]+)$/)?.[1];
+  if (!gem || rule.deadline || rule.replacement || rule.event !== "end-of-life") return;
+  const repository = JSON.parse(body) as { name?: string; archived?: boolean };
+  if (repository.name?.toLowerCase() !== gem.toLowerCase() || typeof repository.archived !== "boolean") return;
+  return verdict(repository.archived);
 }
 
 type Inspect = (rule: Rule, body: string, read: Read) => Answer | Promise<Answer>;
@@ -176,10 +281,15 @@ const readers: Record<string, [purl: RegExp, inspect: Inspect]> = {
     /^pkg:maven\/com\.amazonaws\//,
     inspectAwsJava,
   ],
-  "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/": [
-    /^pkg:github\//,
-    inspectNode20,
+  ...Object.fromEntries(Object.keys(runtimes).map((url) => [url, [/^pkg:github\//, inspectRuntime]])),
+  "https://www.debian.org/releases/trixie/": [/^pkg:generic\/debian$/, inspectDebian],
+  "https://alpinelinux.org/releases.json": [/^pkg:(?:generic|docker\/library)\/alpine$/, inspectAlpine],
+  "https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle": [
+    /^pkg:github\/powershell\/powershell$/,
+    inspectPowershell,
   ],
+  "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions": [/^pkg:generic\/azure-aks$/, inspectAks],
+  "https://devguide.python.org/versions/": [/^pkg:(?:github\/python\/cpython|docker\/library\/python)$/, inspectPython],
   "https://releases.electronjs.org/schedule": [/^pkg:npm\/electron$/, inspectElectron],
   "https://github.com/wagtail/wagtail/wiki/Release-schedule": [/^pkg:pypi\/wagtail$/, inspectWagtail],
   "https://docs.ansible.com/projects/ansible/latest/reference_appendices/release_and_maintenance.html": [
@@ -193,7 +303,13 @@ const perlPolicy = /^https:\/\/raw\.githubusercontent\.com\/Perl\/perl5\/v[\d.]+
 /** Undefined leaves the rule to the next verifier. */
 export async function verifyLines(rule: Rule, read: Read): Promise<Answer> {
   const url = rule.sources[0]!.url;
-  const [purl, inspect] = perlPolicy.test(url) ? [/^pkg:generic\/perl$/, inspectPerl] : (readers[url] ?? []);
+  const [purl, inspect] = perlPolicy.test(url)
+    ? [/^pkg:generic\/perl$/, inspectPerl]
+    : url.startsWith("https://github.com/actions/runner-images/issues/")
+      ? [/^pkg:generic\/github-runner\//, inspectRunnerSuccessor]
+      : url.startsWith("https://api.github.com/repos/")
+        ? [/^pkg:gem\//, inspectArchivedGem]
+        : (readers[url] ?? []);
   if (!inspect || !purl!.test(rule.purl)) return;
   // A vendor that cannot be read leaves the rule to the next verifier.
   return once(read, url).then(

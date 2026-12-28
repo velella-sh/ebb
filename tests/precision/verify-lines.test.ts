@@ -140,3 +140,59 @@ test("Ubuntu, RabbitMQ, AWS Java and Node 20 readers confirm and contradict clai
   for (const [subject, expected] of cases)
     assert.equal(await verifyLines(subject, vendor), expected, `${subject.purl} ${subject.vers} ${subject.deadline}`);
 });
+
+test("Debian, Alpine, PowerShell, AKS, Python, RubyGems and runner readers confirm and contradict claims", async () => {
+  const debian = "https://www.debian.org/releases/trixie/";
+  const alpine = "https://alpinelinux.org/releases.json";
+  const powershell = "https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle";
+  const aks = "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions";
+  const python = "https://devguide.python.org/versions/";
+  const gem = "https://api.github.com/repos/o/htmlentities";
+  const runner = "https://github.com/actions/runner-images/issues/1";
+  const notice = JSON.stringify({
+    headline: "macOS 12 will be fully unsupported by 12/3/24",
+    articleBody:
+      "The image will be fully unsupported by 12/3/24.\nWorkflows using `macos-12` should be updated to `macos-14`.",
+  });
+  const pages: Record<string, string> = {
+    [debian]:
+      "<p>The Debian 13 life cycle encompasses five years: full Debian support, until August 9th, 2028, and LTS (LTS), until June 30th, 2030.</p>",
+    [alpine]: JSON.stringify({ release_branches: [{ rel_branch: "v3.25", eol_date: "2028-11-01" }] }),
+    [powershell]: table(
+      ["Version", "End-of-support"],
+      ["PowerShell 7.6 (LTS)", "14-Nov-2028"],
+      ["PowerShell 7.5", "10-Nov-2026"],
+    ),
+    [aks]: table(["Kubernetes version", "End of life"], ["1.30", "Aug 22, 2025"]),
+    [python]: table(["Branch", "End of life"], ["3.10", "2026-10-01"]),
+    [gem]: JSON.stringify({ name: "htmlentities", archived: true }),
+    [runner]: `<script type="application/ld+json">${notice}</script>`,
+  };
+  const ask = (item: RegistryV2Rule) => verifyLines(item, async (url) => pages[url]!);
+  const cases: [string, string, string, string, string | undefined, string | undefined][] = [
+    [debian, "pkg:generic/debian", "semver/>=13.0.0|<14.0.0", "end-of-active-support", "2028-08-09", undefined],
+    [alpine, "pkg:generic/alpine", "semver/>=3.25.0|<3.26.0", "scheduled-end-of-life", "2028-11-01", undefined],
+    [
+      powershell,
+      "pkg:github/powershell/powershell",
+      "semver/>=7.5.0|<7.6.0",
+      "end-of-life",
+      "2026-11-10",
+      "PowerShell 7.6 (LTS) or later",
+    ],
+    [aks, "pkg:generic/azure-aks", "semver/>=1.30.0|<1.31.0", "end-of-support", "2025-08-22", undefined],
+    [python, "pkg:github/python/cpython", "pypi/<3.11", "end-of-life", "2026-10-01", undefined],
+    [gem, "pkg:gem/htmlentities", "semver/*", "end-of-life", undefined, undefined],
+    [runner, "pkg:generic/github-runner/macos-12", "semver/*", "removed", "2024-12-03", "macos-14"],
+  ];
+  for (const [url, purl, vers, event, deadline, replacement] of cases)
+    assert.equal(await ask(rule(url, purl, vers, event, deadline, replacement)), "agree", url);
+  assert.equal(
+    await ask(rule(runner, "pkg:generic/github-runner/macos-12", "semver/*", "removed", "2024-12-04", "macos-14")),
+    "disagree",
+  );
+  assert.equal(
+    await ask(rule(runner, "pkg:generic/github-runner/macos-12", "semver/*", "removed", "2024-12-03", "macos-15")),
+    undefined,
+  );
+});
