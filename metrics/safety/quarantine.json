@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52282208490,
+  "lastRun": 52299265419,
   "events": [
     {
       "at": "2026-12-23T16:04:37.480Z",
@@ -104,14 +104,24 @@
         "publisher spike: helm-chart/bitnami",
         "publisher spike: helm-chart/grafana"
       ]
+    },
+    {
+      "at": "2026-12-28T16:46:57.661Z",
+      "run": "52299265419",
+      "event": "confirmed",
+      "hash": "97446111c0f1e527297acb26a0a276d65ca0f5a7e822cd120624e784d1c0e378",
+      "reasons": [
+        "publisher spike: helm-chart/bitnami",
+        "publisher spike: helm-chart/grafana"
+      ]
     }
   ],
   "resumeAfterFailures": {
     "added": "kubernetes.helm-chart.dependencytrack.dependency-track.deprecated",
-    "changed": "kubernetes.helm-chart.argo.argocd-notifications.deprecated"
+    "changed": "kubernetes.helm-chart.aws.csi-secrets-store-provider-aws.deprecated"
   },
   "pending": {
-    "hash": "d19ab3bc3b068c527e6996b7b3aa52a014d1e118993f6c30f30abbb5f4834ee5",
+    "hash": "97446111c0f1e527297acb26a0a276d65ca0f5a7e822cd120624e784d1c0e378",
     "confirmed": false,
     "items": {
       "kubernetes.helm-chart.dependencytrack.dependency-track.deprecated": "d1a13ba8a05a42b3",
