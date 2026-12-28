@@ -11673,8 +11673,8 @@
     },
     {
       "url": "https://docs.cloud.google.com/sql/docs/db-versions",
-      "at": "2026-12-20",
-      "sha256": "9b41fef6476d174f80ff45ffe06f459532b69e0f081ca281e9f3a96017d0525e"
+      "sha256": "19e1208abf99cbf0898c0b9c6154aa21164effd06e8bb8022063cad5d66ce0e4",
+      "at": "2026-12-28"
     },
     {
       "url": "https://docs.github.com/en/rest/about-the-rest-api/api-versions",
@@ -21632,6 +21632,12 @@
       "at": "2026-12-09",
       "sha256": "3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
       "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/16f135d465dc40cdc869e8262fb2d016973628c7/importer-evidence/vendor-feeds/2026-12-09/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/201b356f236be6afa99b5d6b73246c7e4141490b/importer-evidence/registries-rest/2026-12-28/19e1208abf99cbf0898c0b9c6154aa21164effd06e8bb8022063cad5d66ce0e4",
+      "sha256": "19e1208abf99cbf0898c0b9c6154aa21164effd06e8bb8022063cad5d66ce0e4",
+      "at": "2026-12-28",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/201b356f236be6afa99b5d6b73246c7e4141490b/importer-evidence/registries-rest/2026-12-28/19e1208abf99cbf0898c0b9c6154aa21164effd06e8bb8022063cad5d66ce0e4"
     },
     {
       "url": "https://raw.githubusercontent.com/velella-sh/ebb/2477e6b001d0967d4e5ec7e974f7d058a662dbe6/importer-evidence/registries-rest/2026-12-09/c9255c4e0cfdf6a4e4d68d48c173db31d6524db02f3ea1a73f9f0004cc42a24b",
@@ -34867,6 +34873,11 @@
     }
   ],
   "claims": {
+    "database.managed.google-cloud-sql-mysql.5.6.0.deprecated": [],
+    "database.managed.google-cloud-sql-mysql.5.7.0.deprecated": [],
+    "database.managed.google-cloud-sql-mysql.8.0.0.deprecated": [],
+    "database.managed.google-cloud-sql-postgresql.10.0.0.deprecated": [],
+    "database.managed.google-cloud-sql-postgresql.11.0.0.deprecated": [],
     "database.managed.heroku-postgres.13.end-of-life": [],
     "database.managed.heroku-postgres.14.end-of-life": [],
     "database.managed.heroku-postgres.15.end-of-life": [],
