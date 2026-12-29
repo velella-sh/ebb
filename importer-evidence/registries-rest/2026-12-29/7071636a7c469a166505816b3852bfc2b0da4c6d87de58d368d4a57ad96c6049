@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+
+        <title>2amigos/yii2-multi-select-widget - Packagist.org</title>
+        <meta name="description" content="Multiselect Bootstrap widget for Yii2." />
+        <meta name="author" content="Jordi Boggiano" />
+            <link rel="canonical" href="https://packagist.org/packages/2amigos/yii2-multi-select-widget" />
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <link rel="shortcut icon" href="/favicon.ico?v=1797767757" />
+
+        <link rel="stylesheet" href="/build/app.css?v=1797767757" />
+        
+            <link rel="alternate" type="application/rss+xml" title="New Releases - 2amigos/yii2-multi-select-widget" href="https://packagist.org/feeds/package.2amigos/yii2-multi-select-widget.rss" />
+    <link rel="alternate" type="application/rss+xml" title="New Releases - 2amigos" href="https://packagist.org/feeds/vendor.2amigos.rss" />
+            <link rel="alternate" type="application/rss+xml" title="Newly Submitted Packages - Packagist.org" href="https://packagist.org/feeds/packages.rss" />
+        <link rel="alternate" type="application/rss+xml" title="New Releases - Packagist.org" href="https://packagist.org/feeds/releases.rss" />
+        
+
+        <link rel="search" type="application/opensearchdescription+xml" href="/search.osd?v=1797767757" title="Packagist.org" />
+
+        <script nonce="R7y5ILRHgVq/at9OB2yUug==">
+            var onloadRecaptchaCallback = function() {
+                document.querySelectorAll('.recaptcha-protected').forEach((el) => {
+                    el.closest('form').querySelectorAll('button, input[type="submit"]').forEach((submit) => {
+                        grecaptcha.render(submit, {
+                            'sitekey' : '6LfKiPoUAAAAAGlKWkhEEx7X8muIVYy6oA0GNdX0',
+                            'callback' : function (token) {
+                                submit.form.submit();
+                            }
+                        });
+                    })
+                });
+            };
+        </script>
+        
+            <link rel="stylesheet" href="/css/github/markdown.css?v=1797767757">
+        </head>
+    <body>
+    <section class="wrap">
+        <header class="navbar-wrapper fixed-top">
+                                                <nav class="container">
+                <div class="navbar navbar-expand-md" role="navigation">                        <h1 class="navbar-brand"><a href="/">Packagist</a> <em class="d-none d-lg-inline">The PHP Package Repository</em></h1>                    <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navigation" aria-controls="main-navigation" aria-expanded="false">
+                        <span class="visually-hidden">Toggle navigation</span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="main-navigation">
+                        <ul class="nav navbar-nav">
+                            <li>
+                                <a href="/explore/">Browse</a>
+                            </li>
+                            <li>
+                                <a href="/about">About Packagist.org</a>
+                            </li>
+                            <li>
+                                <a href="/packages/submit">Submit</a>
+                            </li>                            <li>
+                                <a href="/register/">Create account</a>
+                            </li>
+                            <li class="nav-user">
+                                <section class="nav-user-signin">
+                                    <a href="/login/">Sign in</a>
+
+                                    <section class="signin-box">
+                                        <form action="/login/" method="POST" id="nav_login">
+                                            <div class="input-group">
+                                                <span class="input-group-text"><span class="icon-user"></span></span>
+                                                <input class="form-control" type="text" id="_username" name="_username" placeholder="Username / Email">
+                                            </div>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><span class="icon-lock"></span></span>
+                                                <input class="form-control" type="password" id="_password" name="_password" placeholder="Password">
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="_remember_me" name="_remember_me" value="on" checked="checked" />
+                                                <label class="form-check-label" for="_remember_me">Remember me</label>
+                                            </div>
+                                            <div class="signin-box-buttons">
+                                                <a href="/login/github" class="float-end btn btn-github"><span class="icon-github"></span>Use Github</a>
+                                                <button type="submit" class="btn btn-primary" id="_submit_mini" name="_submit">Log in</button>
+                                            </div>
+                                        </form>
+
+                                        <div class="signin-box-register">
+                                            <a href="/register/">No account yet? Create one now!</a>
+                                        </div>
+                                    </section>
+                                </section>
+                            </li>                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <section class="wrapper wrapper-search">
+    <div class="container ">
+        <form name="search_query" method="get" action="/search/" id="search-form" autocomplete="off">
+            <div class="sortable row">
+                <div class="col-12 js-search-field-wrapper col-lg-9">
+                    <input type="search" id="search_query_query" name="query" required="required" autocomplete="off" placeholder="Search packages..." tabindex="1" class=" form-control" value="" />
+                </div>
+            </div>
+        </form>    </div>
+</section>
+
+
+                
+        
+        <section class="wrapper">
+            <section class="container content" role="main">
+                                    <div id="search-container" class="d-none">
+                        <div class="row">
+                            <div class="search-list col-lg-9"></div>
+
+                            <div class="search-facets col-lg-3">
+                                <div class="search-facets-active-filters-wrapper" style="display:none">
+                                    <div class="search-facets-active-filters-header">
+                                        <span>Active filters</span>
+                                        <div class="search-facets-clear-all"></div>
+                                    </div>
+                                    <div class="search-facets-active-filters"></div>
+                                </div>
+                                <div class="search-facets-type"></div>
+                                <div class="search-facets-tags"></div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-9">
+                                <div id="powered-by">
+                                    Search by <a href="https://www.algolia.com/"><img src="/img/sponsors/algolia-logo-light.svg?v=1797767757"></a>
+                                </div>
+                                <div id="pagination-container">
+                                    <div class="pagination-mount"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="row" id="view-package-page">
+        <div class="col-12 package">
+            <div class="package-header">
+                <div class="row align-items-end g-2">
+                    <div class="col-12 col-md">
+                        <h2 class="title">
+                                                        <span><a href="/packages/2amigos/">2amigos<span class="d-none"> </span>/</a><span class="d-none"> </span>yii2-multi-select-widget</span>
+                        </h2>
+                    </div>
+                                            <div class="col-12 col-md-auto package-maintainers">
+                            <p class="maintainers"><a href="/users/tonydspaniard/" title="tonydspaniard"><img width="40" height="40" alt="tonydspaniard" src="https://www.gravatar.com/avatar/c9de1efeed9addf953c85ec233a8fbd19f116b6cb29a0f1e2da71025e6e283dc?s=40&amp;d=identicon" srcset="https://www.gravatar.com/avatar/c9de1efeed9addf953c85ec233a8fbd19f116b6cb29a0f1e2da71025e6e283dc?s=80&amp;d=identicon 2x"></a></p>
+                        </div>
+                                    </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-9">
+                    <p class="requireme">
+                        <i class="bi bi-terminal"></i>
+                        <input type="text" readonly="readonly" style="--requireme-length: 49" value="composer require 2amigos/yii2-multi-select-widget" />
+                        <button type="button" class="requireme-copy" aria-label="Copy to clipboard">
+                            <i class="bi bi-clipboard"></i>
+                            <i class="bi bi-check2"></i>
+                            <span class="requireme-copy-label">Copied to clipboard</span>
+                        </button>
+                    </p>
+
+                    
+                    
+                                            <div class="alert alert-danger">
+                            This package is <strong>abandoned</strong> and no longer maintained.
+                                                            No replacement package was suggested.
+                                                                                    </div>
+                                        
+                    
+                    <p class="description">Multiselect Bootstrap widget for Yii2.</p>
+
+                                    </div>
+
+                <div class="col-lg-3">
+                    
+                                            <div class="package-aside facts">
+                            <div class="package-downloads-chart js-downloads-chart"></div>
+                        </div>
+                                    </div>
+            </div>
+
+            <div class="row package-facts">
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside details">
+                        <h5>Package info</h5>
+                        <p class="canonical">
+                            <a href="https://github.com/2amigos/yii2-multi-select-widget" title="Canonical Repository URL">github.com/2amigos/yii2-multi-select-widget</a>
+                        </p>
+
+                                                                                                                                                                                                                                                    <p><span>Type:</span>yii2-extension</p>
+                                                                        <p class="purl"><span title="PURL / Package-URL">pkg:composer/2amigos/yii2-multi-select-widget</span></p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside facts">
+                        <h5>Security</h5>
+                                                    <p>
+                                <span>
+                                    <a href="/packages/2amigos/yii2-multi-select-widget/advisories" rel="nofollow">Advisories</a>:
+                                </span>
+                                0
+                            </p>
+                                                                        <p>
+                            <a rel="nofollow noopener external noindex ugc" href="https://intel.aikido.dev/packages/packagist/2amigos/yii2-multi-select-widget">
+                                Aikido package health analysis
+                            </a>
+                        </p>
+                        <p>
+                            <a href="/transparency-log?package=2amigos/yii2-multi-select-widget" rel="nofollow noindex">Transparency log</a>
+                        </p>
+                                            </div>
+                </div>
+
+                
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside facts">
+                        <h5>Statistics</h5>
+                        <p>
+                            <span>
+                                <a href="/packages/2amigos/yii2-multi-select-widget/stats" rel="nofollow">Installs</a>:
+                            </span>
+                            443&#8201;092                        </p>
+                                                    <p>
+                                <span>
+                                    <a href="/packages/2amigos/yii2-multi-select-widget/dependents?order_by=downloads" rel="nofollow">Dependents</a>:
+                                </span>
+                                6
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a href="/packages/2amigos/yii2-multi-select-widget/suggesters" rel="nofollow">Suggesters</a>:
+                                </span>
+                                0
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a href="https://github.com/2amigos/yii2-multi-select-widget/stargazers">Stars</a>:
+                                </span>
+                                45
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a rel="nofollow noopener external noindex ugc" href="https://github.com/2amigos/yii2-multi-select-widget/issues">Open Issues</a>:
+                                </span>
+                                10
+                            </p>
+                                            </div>
+                </div>
+            </div>
+
+                            <div class="row versions-section">
+                    <div class="version-details col-lg-9">
+                                                    
+
+<div class="title">
+    <span class="version-number">1.0.0</span>
+
+    <span class="release-date">
+        <time class="js-date" datetime="2017-12-10T12:35:01Z" title="Release Date (can be forged)">2017-12-10 12:35 UTC</time>
+    </span>
+    </div>
+
+<div class="clearfix package-links">
+            <div class="row">
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                <div class="clearfix d-none d-lg-block"></div>                <div class="requires col-md-6 col-lg-4 ">
+                    <p class="link-type">Requires</p>
+                                            <ul><li>bower-asset/bootstrap-multiselect: 0.9.*</li><li>bower-asset/multiselect: 0.9.*</li><li><a href="/packages/yiisoft/yii2">yiisoft/yii2</a>: *</li><li><a href="/packages/yiisoft/yii2-bootstrap">yiisoft/yii2-bootstrap</a>: *</li></ul>
+                                    </div>
+                                                            <div class="devRequires col-md-6 col-lg-4 ">
+                    <p class="link-type">Requires (Dev)</p>
+                                            <ul><li><a href="/packages/friendsofphp/php-cs-fixer">friendsofphp/php-cs-fixer</a>: ^2.0</li><li><a href="/packages/phpmd/phpmd">phpmd/phpmd</a>: @stable</li><li><a href="/packages/phpunit/phpunit">phpunit/phpunit</a>: ~6.0</li><li><a href="/packages/squizlabs/php_codesniffer">squizlabs/php_codesniffer</a>: *</li></ul>
+                                    </div>
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                                <div class="suggests col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Suggests</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                                            <div class="clearfix d-none d-lg-block"></div>                <div class="provides col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Provides</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                                <div class="conflicts col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Conflicts</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                                                            <div class="replaces col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Replaces</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                    </div>
+    </div>
+
+<div class="metadata">
+    <p class="license"><i class="bi bi-c-circle" title="License"></i> BSD-3-Clause <span class="source-reference"><i class="bi bi-bookmark-fill" title="Source Reference"></i> e9ae0b23aa5a96230f26a37b121efc726b635ed1</span></p>
+
+            <i class="bi bi-person-fill" title="Authors"></i>
+        <ul class="authors">
+                            <li><a rel="nofollow noopener external noindex ugc" href="http://2amigos.us">2amigOS! Consulting Group</a>                        <span class="d-none d-md-inline">&lt;hola<span style="display:none">.woop</span>@2amigos.us&gt;</span></li>
+                    </ul>
+    
+            <p class="tags">
+            <i class="bi bi-tag-fill" title="Tags"></i>
+            <a rel="nofollow noindex" href="https://packagist.org/search/?tags=extension">extension</a><a rel="nofollow noindex" href="https://packagist.org/search/?tags=yii">yii</a><a rel="nofollow noindex" href="https://packagist.org/search/?tags=widget">widget</a><a rel="nofollow noindex" href="https://packagist.org/search/?tags=multiselect">multiselect</a></p>
+    
+    <p class="publish-time"><i class="bi bi-clock-fill"></i> Published on Packagist: <time class="js-date" datetime="2017-12-10T12:38:01Z">2017-12-10 12:38 UTC</time></p>
+</div>
+
+                                            </div>
+                    <div class="col-lg-3">
+                        <div class="package-aside versions-wrapper">
+        <ul class="versions">
+                                                        
+            <li class="details-toggler version" data-version-id="dev-master" data-load-more="/versions/4256677.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-master" >dev-master                        / 1.0.x-dev
+                    </a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version open" data-version-id="1.0.0" data-load-more="/versions/1776191.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.0.0" >1.0.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="0.1.1" data-load-more="/versions/170654.json">
+                <a class="version-number" rel="nofollow noindex" href="#0.1.1" >0.1.1</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version last" data-version-id="0.1.0" data-load-more="/versions/161297.json">
+                <a class="version-number" rel="nofollow noindex" href="#0.1.0" >0.1.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+            </ul>
+</div>
+
+    <div class="last-update">
+                    <p class="auto-update-success">This package is auto-updated.</p>
+                <p>Last update: <time class="js-date" datetime="2023-08-16T02:59:53Z">2023-08-16 02:59:53 UTC</time> </p>
+            </div>
+                    </div>
+                </div>
+            
+                            <hr class="clearfix">
+                <div class="readme markdown-body">
+                    <h1>README</h1>
+                    
+<p><a href="https://packagist.org/packages/2amigos/yii2-multi-select-widget" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/e1e7298df660df48d662565a20155f9a9841addb3b781b79e7060525c8d287ec/68747470733a2f2f706f7365722e707567782e6f72672f32616d69676f732f796969322d6d756c74692d73656c6563742d7769646765742f76657273696f6e" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/2amigos/yii2-multi-select-widget" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/9587bdfce7ae05f622ffa63637116e53a6a68023f78ebc41bc24f598384d01dd/68747470733a2f2f706f7365722e707567782e6f72672f32616d69676f732f796969322d6d756c74692d73656c6563742d7769646765742f646f776e6c6f616473" alt="Total Downloads"></a>
+<a href="https://travis-ci.org/2amigos/yii2-multi-select-widget" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/5c6c70b3243b61a617e11db1a5e448df9af738a22a5376b712ec4f0a32e865f9/68747470733a2f2f7472617669732d63692e6f72672f32616d69676f732f796969322d6d756c74692d73656c6563742d7769646765742e7376673f6272616e63683d6d6173746572" alt="Build Status"></a>
+<a href="//packagist.org/packages/2amigos/yii2-multi-select-widget" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/caffe25fb68975b724fb290d40df83eb7e1289409b2211d35bc6132d44769d37/68747470733a2f2f706f7365722e707567782e6f72672f32616d69676f732f796969322d6d756c74692d73656c6563742d7769646765742f762f756e737461626c65" alt="Latest Unstable Version"></a><br>
+<a href="https://scrutinizer-ci.com/g/2amigos/multi-select-widget/?branch=master" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/8fe509b3621224470240a0db0a64a467395dcdf472e2acd04cb19bf6e04587df/68747470733a2f2f7363727574696e697a65722d63692e636f6d2f672f32616d69676f732f796969322d6d756c74692d73656c6563742d7769646765742f6261646765732f7175616c6974792d73636f72652e706e673f623d6d6173746572" alt="Scrutinizer Code Quality"></a></p>
+<p>This library contains two of the most useful bootstrap multi-select plugins. One is the  <a href="http://davidstutz.github.io/bootstrap-multiselect" rel="nofollow noindex noopener external ugc">MultiSelect Bootstrap plugin</a> from David Stutz and the other is
+the <a href="http://loudev.com/" rel="nofollow noindex noopener external ugc">MultiSelect.js plugin</a> from Loudev.</p>
+<h2><a id="user-content-installation" class="anchor" href="#user-content-installation" rel="nofollow noindex noopener external ugc"></a>Installation</h2>
+<p>The preferred way to install this extension is through <a href="http://getcomposer.org/download/" rel="nofollow noindex noopener external ugc">composer</a>.</p>
+<p>Either run</p>
+<pre class="notranslate"><code>php composer.phar require 2amigos/yii2-multi-select-widget "*"
+</code></pre>
+<p>or add</p>
+<pre><span class="pl-ent">"2amigos/yii2-multi-select-widget"</span> : <span class="pl-s"><span class="pl-pds">"</span>*<span class="pl-pds">"</span></span></pre>
+<p>to the require section of your application's <code>composer.json</code> file.</p>
+<h2><a id="user-content-usage-for-multiselect-bootstrap-plugin" class="anchor" href="#user-content-usage-for-multiselect-bootstrap-plugin" rel="nofollow noindex noopener external ugc"></a>Usage for MultiSelect Bootstrap Plugin</h2>
+<p><a target="_blank" href="https://github.com/2amigos/yii2-multi-select-widget/blob/HEAD/bootstrap-multiselect.png" rel="nofollow noindex noopener external ugc"><img src="https://rawcdn.githack.com/2amigos/yii2-multi-select-widget/HEAD/bootstrap-multiselect.png" alt="Bootstrap multiselect plugin"></a></p>
+<p><strong>Using a model</strong></p>
+<pre class="notranslate"><code>use dosamigos\multiselect\MultiSelect;
+
+&lt;?= $form-&gt;field($model, 'attribute')-&gt;widget(MultiSelect::className(),[
+    'data' =&gt; ['super', 'natural'],
+]) ?&gt;
+</code></pre>
+<p><strong>Using it as standalone widget</strong></p>
+<pre class="notranslate"><code>echo MultiSelect::widget([
+    'id'=&gt;"multiXX",
+    "options" =&gt; ['multiple'=&gt;"multiple"], // for the actual multiselect
+    'data' =&gt; [ 0 =&gt; 'super', 2 =&gt; 'natural'], // data as array
+    'value' =&gt; [ 0, 2], // if preselected
+    'name' =&gt; 'multti', // name for the form
+    "clientOptions" =&gt; 
+        [
+            "includeSelectAllOption" =&gt; true,
+            'numberDisplayed' =&gt; 2
+        ], 
+]);
+</code></pre>
+<h2><a id="user-content-usage-for-multiselectlistbox-bootstrap-plugin" class="anchor" href="#user-content-usage-for-multiselectlistbox-bootstrap-plugin" rel="nofollow noindex noopener external ugc"></a>Usage for MultiSelectListBox Bootstrap Plugin</h2>
+<p><a target="_blank" href="https://github.com/2amigos/yii2-multi-select-widget/blob/HEAD/multiselect.png" rel="nofollow noindex noopener external ugc"><img src="https://rawcdn.githack.com/2amigos/yii2-multi-select-widget/HEAD/multiselect.png" alt="Bootstrap multiselect plugin"></a></p>
+<p>The functionality to use this plugin is actually the same as its an extension of the previous one. The only thing that
+changes its use is its set of configuration options.</p>
+<pre class="notranslate"><code>use dosamigos\multiselect\MultiSelectListBox;
+use yii\web\JsExpression;
+
+&lt;?= $form-&gt;field($model, 'attribute')-&gt;widget(MultiSelectListBox::className(),[
+    'data' =&gt; ['super', 'natural'],
+    'clientOptions' =&gt; [
+        'selectableHeader' =&gt; "&lt;input type='text' class='search-input' autocomplete='off' placeholder='try \"12\"'&gt;",
+        // yep, events MUST use JsExpression
+        'afterInit' =&gt; new JsExpression('function(ms){ // ... }')
+    ]
+]) ?&gt;
+</code></pre>
+<h2><a id="user-content-further-information" class="anchor" href="#user-content-further-information" rel="nofollow noindex noopener external ugc"></a>Further Information</h2>
+<p>I highly recommend you to visit both sites:</p>
+<ul>
+<li><a href="http://davidstutz.github.io/bootstrap-multiselect" rel="nofollow noindex noopener external ugc">MultiSelect Bootstrap plugin</a></li>
+<li><a href="http://loudev.com/" rel="nofollow noindex noopener external ugc">MultiSelect.js plugin</a></li>
+</ul>
+<p>Then, check what are the options that would allow you to create one or the other. I have never used both on the same
+UI and I am not sure whether they can be used together or not. The <code>MultiSelectListBox</code> has a different constructor
+function name but very similar (<code>multiSelect</code> vs <code>multiselect</code>), but we are not sure whether they are compatible or not.</p>
+<p>If you have the experience and willing to share, let us know on the issues and we will update this README file
+accordingly.</p>
+<h2><a id="user-content-contributing" class="anchor" href="#user-content-contributing" rel="nofollow noindex noopener external ugc"></a>Contributing</h2>
+<p>Please see <a href="https://github.com/2amigos/yii2-multi-select-widget/blob/HEAD/CONTRIBUTING.md" rel="nofollow noindex noopener external ugc">CONTRIBUTING</a> for details.</p>
+<h2><a id="user-content-credits" class="anchor" href="#user-content-credits" rel="nofollow noindex noopener external ugc"></a>Credits</h2>
+<ul>
+<li><a href="https://github.com/tonydspaniard" rel="nofollow noindex noopener external ugc">Antonio Ramirez</a></li>
+<li><a href="https://github.com/2amigos/yii2-multi-select-widget/blob/HEAD/../../contributors" rel="nofollow noindex noopener external ugc">All Contributors</a></li>
+</ul>
+<h2><a id="user-content-license" class="anchor" href="#user-content-license" rel="nofollow noindex noopener external ugc"></a>License</h2>
+<p>The BSD License (BSD). Please see <a href="https://github.com/2amigos/yii2-multi-select-widget/blob/HEAD/LICENSE.md" rel="nofollow noindex noopener external ugc">License File</a> for more information.</p>
+<blockquote>
+<p><a href="http://www.2amigos.us" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/3b8bc39612ba769c77e53b60d0d3746367819645bbddf4751585c20feefd551d/687474703a2f2f7777772e67726176617461722e636f6d2f6176617461722f35353336333339346437323934356666376564333132353536656330343165302e706e67" alt="2amigOS!"></a><br>
+<i>Web development has never been so fun!</i>
+<a href="http://www.2amigos.us" rel="nofollow noindex noopener external ugc">www.2amigos.us</a></p>
+</blockquote>
+
+                </div>
+                    </div>
+    </div>
+    
+                </section>
+        </section>
+    </section>
+
+        <footer class="wrapper-footer">
+            <nav class="container">
+                <div class="row">
+                    <div class="col-8 col-md-9 col-lg-10">
+                        <div class="row">
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/about">About Packagist.org</a></li>
+                                <li><a href="/feeds/" rel="nofollow">Atom/RSS Feeds</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/statistics" rel="nofollow">Statistics</a></li>
+                                <li><a href="/explore/">Browse Packages</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/apidoc">API</a></li>
+                                <li><a href="/mirrors">Mirrors</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="https://status.packagist.org/">Status</a></li>
+                                <li><a href="https://p.datadoghq.com/sb/x98w56x71erzshui-4a54c45f82bacc991e83302548934b6a">Dashboard</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-4 col-md-3 col-lg-2">
+                        <ul class="social">
+                            <li><a href="http://github.com/composer/packagist" title="GitHub"><span class="icon-github"></span></a></li>
+                            <li><a href="/contact" title="Contact"><span class="icon-mail"></span></a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="row sponsor">
+                    <p class="col-12 col-lg-6"><a class="short" href="https://packagist.com/"><img alt="Private Packagist" src="/img/sponsors/private-packagist.svg?v=1797767757" /></a> provides maintenance and hosting</p>
+                    <p class="col-12 col-lg-6"><a class="long" href="https://bunny.net/"><img alt="Bunny.net" src="/img/sponsors/bunny-net.svg?v=1797767757" /></a> provides bandwidth and CDN</p>
+                    <p class="col-12 col-lg-6"><a class="short" href="https://www.aikido.dev/"><img alt="Aikido" src="/img/sponsors/aikido.svg?v=1797767757" /></a> provides malware detection</p>
+                    <p class="col-12 text-center"><a href="/sponsor/">Sponsor Packagist &amp; Composer</a></p>
+                </div>
+            </nav>
+        </footer>
+
+        <div class="notifications-container toast-container position-fixed top-0 start-50 translate-middle-x p-3"></div>
+
+        <script nonce="R7y5ILRHgVq/at9OB2yUug==">
+                        var algoliaConfig = {"app_id":"M58222SH95","search_key":"0cdb98d788b15a422a65e7f2fcecff5b","index_name":"packagist"};
+                    </script>
+        
+        <script nonce="R7y5ILRHgVq/at9OB2yUug==" src="/build/app.js?v=1797767757"></script>
+
+                    <script nonce="R7y5ILRHgVq/at9OB2yUug==" src="/build/package_downloads.js?v=1797767757"></script>
+        <script nonce="R7y5ILRHgVq/at9OB2yUug==">
+            (function () {
+                var statsUrl = "\/packages\/2amigos\/yii2-multi-select-widget\/stats\/all.json";
+                initPackageDownloads('.js-downloads-chart', statsUrl + '?average=weekly&from=2025-12-29', "%count% installs\/day (weekly avg.)");
+            }());
+        </script>
+        </body>
+</html>

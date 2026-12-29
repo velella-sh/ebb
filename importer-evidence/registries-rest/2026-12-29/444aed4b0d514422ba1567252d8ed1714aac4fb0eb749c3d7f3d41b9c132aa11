@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+
+        <title>2amigos/yii2-google-maps-library - Packagist.org</title>
+        <meta name="description" content="Google Maps API library for Yii2." />
+        <meta name="author" content="Jordi Boggiano" />
+            <link rel="canonical" href="https://packagist.org/packages/2amigos/yii2-google-maps-library" />
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <link rel="shortcut icon" href="/favicon.ico?v=1797767757" />
+
+        <link rel="stylesheet" href="/build/app.css?v=1797767757" />
+        
+            <link rel="alternate" type="application/rss+xml" title="New Releases - 2amigos/yii2-google-maps-library" href="https://packagist.org/feeds/package.2amigos/yii2-google-maps-library.rss" />
+    <link rel="alternate" type="application/rss+xml" title="New Releases - 2amigos" href="https://packagist.org/feeds/vendor.2amigos.rss" />
+            <link rel="alternate" type="application/rss+xml" title="Newly Submitted Packages - Packagist.org" href="https://packagist.org/feeds/packages.rss" />
+        <link rel="alternate" type="application/rss+xml" title="New Releases - Packagist.org" href="https://packagist.org/feeds/releases.rss" />
+        
+
+        <link rel="search" type="application/opensearchdescription+xml" href="/search.osd?v=1797767757" title="Packagist.org" />
+
+        <script nonce="yS65WrSbqbPH8atlhJ6P6w==">
+            var onloadRecaptchaCallback = function() {
+                document.querySelectorAll('.recaptcha-protected').forEach((el) => {
+                    el.closest('form').querySelectorAll('button, input[type="submit"]').forEach((submit) => {
+                        grecaptcha.render(submit, {
+                            'sitekey' : '6LfKiPoUAAAAAGlKWkhEEx7X8muIVYy6oA0GNdX0',
+                            'callback' : function (token) {
+                                submit.form.submit();
+                            }
+                        });
+                    })
+                });
+            };
+        </script>
+        
+            <link rel="stylesheet" href="/css/github/markdown.css?v=1797767757">
+        </head>
+    <body>
+    <section class="wrap">
+        <header class="navbar-wrapper fixed-top">
+                                                <nav class="container">
+                <div class="navbar navbar-expand-md" role="navigation">                        <h1 class="navbar-brand"><a href="/">Packagist</a> <em class="d-none d-lg-inline">The PHP Package Repository</em></h1>                    <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navigation" aria-controls="main-navigation" aria-expanded="false">
+                        <span class="visually-hidden">Toggle navigation</span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="main-navigation">
+                        <ul class="nav navbar-nav">
+                            <li>
+                                <a href="/explore/">Browse</a>
+                            </li>
+                            <li>
+                                <a href="/about">About Packagist.org</a>
+                            </li>
+                            <li>
+                                <a href="/packages/submit">Submit</a>
+                            </li>                            <li>
+                                <a href="/register/">Create account</a>
+                            </li>
+                            <li class="nav-user">
+                                <section class="nav-user-signin">
+                                    <a href="/login/">Sign in</a>
+
+                                    <section class="signin-box">
+                                        <form action="/login/" method="POST" id="nav_login">
+                                            <div class="input-group">
+                                                <span class="input-group-text"><span class="icon-user"></span></span>
+                                                <input class="form-control" type="text" id="_username" name="_username" placeholder="Username / Email">
+                                            </div>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><span class="icon-lock"></span></span>
+                                                <input class="form-control" type="password" id="_password" name="_password" placeholder="Password">
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="_remember_me" name="_remember_me" value="on" checked="checked" />
+                                                <label class="form-check-label" for="_remember_me">Remember me</label>
+                                            </div>
+                                            <div class="signin-box-buttons">
+                                                <a href="/login/github" class="float-end btn btn-github"><span class="icon-github"></span>Use Github</a>
+                                                <button type="submit" class="btn btn-primary" id="_submit_mini" name="_submit">Log in</button>
+                                            </div>
+                                        </form>
+
+                                        <div class="signin-box-register">
+                                            <a href="/register/">No account yet? Create one now!</a>
+                                        </div>
+                                    </section>
+                                </section>
+                            </li>                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <section class="wrapper wrapper-search">
+    <div class="container ">
+        <form name="search_query" method="get" action="/search/" id="search-form" autocomplete="off">
+            <div class="sortable row">
+                <div class="col-12 js-search-field-wrapper col-lg-9">
+                    <input type="search" id="search_query_query" name="query" required="required" autocomplete="off" placeholder="Search packages..." tabindex="1" class=" form-control" value="" />
+                </div>
+            </div>
+        </form>    </div>
+</section>
+
+
+                
+        
+        <section class="wrapper">
+            <section class="container content" role="main">
+                                    <div id="search-container" class="d-none">
+                        <div class="row">
+                            <div class="search-list col-lg-9"></div>
+
+                            <div class="search-facets col-lg-3">
+                                <div class="search-facets-active-filters-wrapper" style="display:none">
+                                    <div class="search-facets-active-filters-header">
+                                        <span>Active filters</span>
+                                        <div class="search-facets-clear-all"></div>
+                                    </div>
+                                    <div class="search-facets-active-filters"></div>
+                                </div>
+                                <div class="search-facets-type"></div>
+                                <div class="search-facets-tags"></div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-9">
+                                <div id="powered-by">
+                                    Search by <a href="https://www.algolia.com/"><img src="/img/sponsors/algolia-logo-light.svg?v=1797767757"></a>
+                                </div>
+                                <div id="pagination-container">
+                                    <div class="pagination-mount"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="row" id="view-package-page">
+        <div class="col-12 package">
+            <div class="package-header">
+                <div class="row align-items-end g-2">
+                    <div class="col-12 col-md">
+                        <h2 class="title">
+                                                        <span><a href="/packages/2amigos/">2amigos<span class="d-none"> </span>/</a><span class="d-none"> </span>yii2-google-maps-library</span>
+                        </h2>
+                    </div>
+                                            <div class="col-12 col-md-auto package-maintainers">
+                            <p class="maintainers"><a href="/users/tonydspaniard/" title="tonydspaniard"><img width="40" height="40" alt="tonydspaniard" src="https://www.gravatar.com/avatar/c9de1efeed9addf953c85ec233a8fbd19f116b6cb29a0f1e2da71025e6e283dc?s=40&amp;d=identicon" srcset="https://www.gravatar.com/avatar/c9de1efeed9addf953c85ec233a8fbd19f116b6cb29a0f1e2da71025e6e283dc?s=80&amp;d=identicon 2x"></a></p>
+                        </div>
+                                    </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-9">
+                    <p class="requireme">
+                        <i class="bi bi-terminal"></i>
+                        <input type="text" readonly="readonly" style="--requireme-length: 49" value="composer require 2amigos/yii2-google-maps-library" />
+                        <button type="button" class="requireme-copy" aria-label="Copy to clipboard">
+                            <i class="bi bi-clipboard"></i>
+                            <i class="bi bi-check2"></i>
+                            <span class="requireme-copy-label">Copied to clipboard</span>
+                        </button>
+                    </p>
+
+                    
+                    
+                                            <div class="alert alert-danger">
+                            This package is <strong>abandoned</strong> and no longer maintained.
+                                                            No replacement package was suggested.
+                                                                                    </div>
+                                        
+                    
+                    <p class="description">Google Maps API library for Yii2.</p>
+
+                                    </div>
+
+                <div class="col-lg-3">
+                    
+                                            <div class="package-aside facts">
+                            <div class="package-downloads-chart js-downloads-chart"></div>
+                        </div>
+                                    </div>
+            </div>
+
+            <div class="row package-facts">
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside details">
+                        <h5>Package info</h5>
+                        <p class="canonical">
+                            <a href="https://github.com/2amigos/yii2-google-maps-library" title="Canonical Repository URL">github.com/2amigos/yii2-google-maps-library</a>
+                        </p>
+
+                                                                                                                                                                                                                                                    <p><span>Type:</span>yii-extension</p>
+                                                                        <p class="purl"><span title="PURL / Package-URL">pkg:composer/2amigos/yii2-google-maps-library</span></p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside facts">
+                        <h5>Security</h5>
+                                                    <p>
+                                <span>
+                                    <a href="/packages/2amigos/yii2-google-maps-library/advisories" rel="nofollow">Advisories</a>:
+                                </span>
+                                0
+                            </p>
+                                                                        <p>
+                            <a rel="nofollow noopener external noindex ugc" href="https://intel.aikido.dev/packages/packagist/2amigos/yii2-google-maps-library">
+                                Aikido package health analysis
+                            </a>
+                        </p>
+                        <p>
+                            <a href="/transparency-log?package=2amigos/yii2-google-maps-library" rel="nofollow noindex">Transparency log</a>
+                        </p>
+                                            </div>
+                </div>
+
+                
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside facts">
+                        <h5>Statistics</h5>
+                        <p>
+                            <span>
+                                <a href="/packages/2amigos/yii2-google-maps-library/stats" rel="nofollow">Installs</a>:
+                            </span>
+                            405&#8201;005                        </p>
+                                                    <p>
+                                <span>
+                                    <a href="/packages/2amigos/yii2-google-maps-library/dependents?order_by=downloads" rel="nofollow">Dependents</a>:
+                                </span>
+                                14
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a href="/packages/2amigos/yii2-google-maps-library/suggesters" rel="nofollow">Suggesters</a>:
+                                </span>
+                                0
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a href="https://github.com/2amigos/yii2-google-maps-library/stargazers">Stars</a>:
+                                </span>
+                                106
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a rel="nofollow noopener external noindex ugc" href="https://github.com/2amigos/yii2-google-maps-library/issues">Open Issues</a>:
+                                </span>
+                                53
+                            </p>
+                                            </div>
+                </div>
+            </div>
+
+                            <div class="row versions-section">
+                    <div class="version-details col-lg-9">
+                                                    
+
+<div class="title">
+    <span class="version-number">1.1.9</span>
+
+    <span class="release-date">
+        <time class="js-date" datetime="2019-04-15T16:51:02Z" title="Release Date (can be forged)">2019-04-15 16:51 UTC</time>
+    </span>
+    </div>
+
+<div class="clearfix package-links">
+            <div class="row">
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                <div class="clearfix d-none d-lg-block"></div>                <div class="requires col-md-6 col-lg-4 ">
+                    <p class="link-type">Requires</p>
+                                            <ul><li><a href="/providers/ext-json">ext-json</a>: *</li><li>ext-simplexml: ^7.2</li><li><a href="/packages/guzzlehttp/guzzle">guzzlehttp/guzzle</a>: 6.*</li><li><a href="/packages/yiisoft/yii2">yiisoft/yii2</a>: &gt;=2.0.13</li></ul>
+                                    </div>
+                                                            <div class="devRequires col-md-6 col-lg-4 ">
+                    <p class="link-type">Requires (Dev)</p>
+                                            <ul><li><a href="/packages/friendsofphp/php-cs-fixer">friendsofphp/php-cs-fixer</a>: ^2.10@dev</li><li><a href="/packages/roave/security-advisories">roave/security-advisories</a>: dev-master</li></ul>
+                                    </div>
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                                <div class="suggests col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Suggests</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                                            <div class="clearfix d-none d-lg-block"></div>                <div class="provides col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Provides</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                                <div class="conflicts col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Conflicts</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                                                            <div class="replaces col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Replaces</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                    </div>
+    </div>
+
+<div class="metadata">
+    <p class="license"><i class="bi bi-c-circle" title="License"></i> BSD-3-Clause <span class="source-reference"><i class="bi bi-bookmark-fill" title="Source Reference"></i> fc6f2e302a2d205631c8d4d145415abe11fca3a6</span></p>
+
+            <i class="bi bi-person-fill" title="Authors"></i>
+        <ul class="authors">
+                            <li><a rel="nofollow noopener external noindex ugc" href="http://2amigos.us">2amigos</a>                        <span class="d-none d-md-inline">&lt;hola<span style="display:none">.woop</span>@2amigos.us&gt;</span></li>
+                            <li><a rel="nofollow noopener external noindex ugc" href="https://2amigos.us">Antonio Ramirez</a>                        <span class="d-none d-md-inline">&lt;hola<span style="display:none">.woop</span>@2amigos.us&gt;</span></li>
+                    </ul>
+    
+            <p class="tags">
+            <i class="bi bi-tag-fill" title="Tags"></i>
+            <a rel="nofollow noindex" href="https://packagist.org/search/?tags=library">library</a><a rel="nofollow noindex" href="https://packagist.org/search/?tags=extension">extension</a><a rel="nofollow noindex" href="https://packagist.org/search/?tags=google">google</a><a rel="nofollow noindex" href="https://packagist.org/search/?tags=maps">maps</a><a rel="nofollow noindex" href="https://packagist.org/search/?tags=yii">yii</a></p>
+    
+    <p class="publish-time"><i class="bi bi-clock-fill"></i> Published on Packagist: <time class="js-date" datetime="2019-04-15T16:58:01Z">2019-04-15 16:58 UTC</time></p>
+</div>
+
+                                            </div>
+                    <div class="col-lg-3">
+                        <div class="package-aside versions-wrapper">
+            <div class="versions-filter">
+            <div class="versions-filter-field">
+                <input type="search" class="form-control form-control-sm" placeholder="Filter, e.g. ^2.1 || ^3.0@dev" aria-label="Filter versions by constraint" autocomplete="off" spellcheck="false" data-url="/packages/2amigos/yii2-google-maps-library/versions.json">
+                <a class="versions-filter-help" href="https://getcomposer.org/doc/articles/versions.md#writing-version-constraints" target="_blank" rel="noopener" title="How to write version constraints" aria-label="How to write version constraints"><i class="bi bi-question-circle"></i></a>
+            </div>
+            <div class="versions-filter-hint d-none"></div>
+        </div>
+        <ul class="versions">
+                                                        
+            <li class="details-toggler version" data-version-id="dev-master" data-load-more="/versions/4263714.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-master" >dev-master</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version open" data-version-id="1.1.9" data-load-more="/versions/2900639.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.1.9" >1.1.9</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="1.1.8" data-load-more="/versions/2387889.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.1.8" >1.1.8</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="1.1.7" data-load-more="/versions/2032881.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.1.7" >1.1.7</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="1.1.6" data-load-more="/versions/2024202.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.1.6" >1.1.6</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="1.1.5" data-load-more="/versions/1995583.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.1.5" >1.1.5</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="1.1.4" data-load-more="/versions/1953670.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.1.4" >1.1.4</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="1.1.3" data-load-more="/versions/1844229.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.1.3" >1.1.3</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="1.0.2" data-load-more="/versions/1031003.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.0.2" >1.0.2</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="1.0.1" data-load-more="/versions/894704.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.0.1" >1.0.1</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="1.0.0" data-load-more="/versions/568639.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.0.0" >1.0.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="0.1.2" data-load-more="/versions/285536.json">
+                <a class="version-number" rel="nofollow noindex" href="#0.1.2" >0.1.2</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="0.1.1" data-load-more="/versions/252350.json">
+                <a class="version-number" rel="nofollow noindex" href="#0.1.1" >0.1.1</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version last" data-version-id="0.1.0" data-load-more="/versions/241787.json">
+                <a class="version-number" rel="nofollow noindex" href="#0.1.0" >0.1.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+            </ul>
+</div>
+
+    <div class="last-update">
+                    <p class="auto-update-success">This package is auto-updated.</p>
+                <p>Last update: <time class="js-date" datetime="2023-08-18T11:37:50Z">2023-08-18 11:37:50 UTC</time> </p>
+            </div>
+                    </div>
+                </div>
+            
+                            <hr class="clearfix">
+                <div class="readme markdown-body">
+                    <h1>README</h1>
+                    
+<p>Google Maps API library for Yii2</p>
+<p><a href="https://packagist.org/packages/2amigos/yii2-google-maps-library" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/32b99111abfe6960fa8ef0a9002c895c9cd19d7dba9a58083a55a73805ed3b9a/68747470733a2f2f706f7365722e707567782e6f72672f32616d69676f732f796969322d676f6f676c652d6d6170732d6c6962726172792f762f737461626c652e737667" alt="Latest Stable Version"></a> <a href="https://packagist.org/packages/2amigos/yii2-google-maps-library" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/c8301d7963b86a64dda5ba95e8577751270afc513b6eb4e308b247f545f0dd8c/68747470733a2f2f706f7365722e707567782e6f72672f32616d69676f732f796969322d676f6f676c652d6d6170732d6c6962726172792f646f776e6c6f6164732e737667" alt="Total Downloads"></a> <a href="https://packagist.org/packages/2amigos/yii2-google-maps-library" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/0405dd7988eeb93fdf7d05dcec2a96127bb6c6f7be7f23b2b6a9a9c0548a96de/68747470733a2f2f706f7365722e707567782e6f72672f32616d69676f732f796969322d676f6f676c652d6d6170732d6c6962726172792f762f756e737461626c652e737667" alt="Latest Unstable Version"></a> <a href="https://packagist.org/packages/2amigos/yii2-google-maps-library" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/26e3b139665d7dbdefa66f6052fb35ee2ef33b2c1fd57102d3b2f4fa683008e9/68747470733a2f2f706f7365722e707567782e6f72672f32616d69676f732f796969322d676f6f676c652d6d6170732d6c6962726172792f6c6963656e73652e737667" alt="License"></a></p>
+<h2><a id="user-content-introduction" class="anchor" href="#user-content-introduction" rel="nofollow noindex noopener external ugc"></a>Introduction</h2>
+<p>Even though we already created an extension to display maps that are away from Google's policies and works with
+<a href="http://leafletjs.com/" rel="nofollow noindex noopener external ugc">LeafLetJs</a> library, we still received requests to have
+<a href="http://www.yiiframework.com/extension/egmap" rel="nofollow noindex noopener external ugc">EGMap extension for Yii1</a> updated. So we thought that we should update
+this library and make it work with Yii2 if we were to update it. Thats the reason behind the creation of this extension.</p>
+<p>Nevertheless, it is important to note that we didn't have time (<strong>yet</strong>) to write any good documentation about it.
+We wanted to publish it already, just in case somebody working with Yii2 was missing the EGMap library for its projects,
+and wishes to update us with its tests and bug findings.</p>
+<p>The github repository will keep being updated, and documentation well written for its usage. So please, do not be
+impatient. If you do, any help will be highly appreciated.</p>
+<h2><a id="user-content-installation" class="anchor" href="#user-content-installation" rel="nofollow noindex noopener external ugc"></a>Installation</h2>
+<p>The preferred way to install this extension is through <a href="http://getcomposer.org/download/" rel="nofollow noindex noopener external ugc">composer</a>.</p>
+<p>Either run</p>
+<pre class="notranslate"><code>php composer.phar require "2amigos/yii2-google-maps-library" "*"
+</code></pre>
+<p>or add</p>
+<pre><span class="pl-ent">"2amigos/yii2-google-maps-library"</span> : <span class="pl-s"><span class="pl-pds">"</span>*<span class="pl-pds">"</span></span></pre>
+<p>to the require section of your application's <code>composer.json</code> file.</p>
+<h2><a id="user-content-usage" class="anchor" href="#user-content-usage" rel="nofollow noindex noopener external ugc"></a>Usage</h2>
+<p>Even though there will be plenty of examples on how to use it, here is one that will provide you with a glimpse of its
+usage:</p>
+<h2><a id="user-content-service" class="anchor" href="#user-content-service" rel="nofollow noindex noopener external ugc"></a>Service</h2>
+<pre><span class="pl-k">use</span> dosamigos\google\maps\<span class="pl-v">LatLng</span>;
+<span class="pl-k">use</span> dosamigos\google\maps\services\<span class="pl-v">DirectionsWayPoint</span>;
+<span class="pl-k">use</span> dosamigos\google\maps\services\<span class="pl-v">TravelMode</span>;
+<span class="pl-k">use</span> dosamigos\google\maps\overlays\<span class="pl-v">PolylineOptions</span>;
+<span class="pl-k">use</span> dosamigos\google\maps\services\<span class="pl-v">DirectionsRenderer</span>;
+<span class="pl-k">use</span> dosamigos\google\maps\services\<span class="pl-v">DirectionsService</span>;
+<span class="pl-k">use</span> dosamigos\google\maps\overlays\<span class="pl-v">InfoWindow</span>;
+<span class="pl-k">use</span> dosamigos\google\maps\overlays\<span class="pl-v">Marker</span>;
+<span class="pl-k">use</span> dosamigos\google\maps\<span class="pl-v">Map</span>;
+<span class="pl-k">use</span> dosamigos\google\maps\services\<span class="pl-v">DirectionsRequest</span>;
+<span class="pl-k">use</span> dosamigos\google\maps\overlays\<span class="pl-v">Polygon</span>;
+<span class="pl-k">use</span> dosamigos\google\maps\layers\<span class="pl-v">BicyclingLayer</span>;
+
+<span class="pl-s1"><span class="pl-c1">$</span>coord</span> = <span class="pl-k">new</span> <span class="pl-v">LatLng</span>([<span class="pl-s">'lat'</span> =&gt; <span class="pl-c1">39.720089311812094</span>, <span class="pl-s">'lng'</span> =&gt; <span class="pl-c1">2.91165944519042</span>]);
+<span class="pl-s1"><span class="pl-c1">$</span>map</span> = <span class="pl-k">new</span> <span class="pl-v">Map</span>([
+    <span class="pl-s">'center'</span> =&gt; <span class="pl-s1"><span class="pl-c1">$</span>coord</span>,
+    <span class="pl-s">'zoom'</span> =&gt; <span class="pl-c1">14</span>,
+]);
+
+<span class="pl-c">// lets use the directions renderer</span>
+<span class="pl-s1"><span class="pl-c1">$</span>home</span> = <span class="pl-k">new</span> <span class="pl-v">LatLng</span>([<span class="pl-s">'lat'</span> =&gt; <span class="pl-c1">39.720991014764536</span>, <span class="pl-s">'lng'</span> =&gt; <span class="pl-c1">2.911801719665541</span>]);
+<span class="pl-s1"><span class="pl-c1">$</span>school</span> = <span class="pl-k">new</span> <span class="pl-v">LatLng</span>([<span class="pl-s">'lat'</span> =&gt; <span class="pl-c1">39.719456079114956</span>, <span class="pl-s">'lng'</span> =&gt; <span class="pl-c1">2.8979293346405166</span>]);
+<span class="pl-s1"><span class="pl-c1">$</span>santo_domingo</span> = <span class="pl-k">new</span> <span class="pl-v">LatLng</span>([<span class="pl-s">'lat'</span> =&gt; <span class="pl-c1">39.72118906848983</span>, <span class="pl-s">'lng'</span> =&gt; <span class="pl-c1">2.907628202438368</span>]);
+
+<span class="pl-c">// setup just one waypoint (Google allows a max of 8)</span>
+<span class="pl-s1"><span class="pl-c1">$</span>waypoints</span> = [
+    <span class="pl-k">new</span> <span class="pl-v">DirectionsWayPoint</span>([<span class="pl-s">'location'</span> =&gt; <span class="pl-s1"><span class="pl-c1">$</span>santo_domingo</span>])
+];
+
+<span class="pl-s1"><span class="pl-c1">$</span>directionsRequest</span> = <span class="pl-k">new</span> <span class="pl-v">DirectionsRequest</span>([
+    <span class="pl-s">'origin'</span> =&gt; <span class="pl-s1"><span class="pl-c1">$</span>home</span>,
+    <span class="pl-s">'destination'</span> =&gt; <span class="pl-s1"><span class="pl-c1">$</span>school</span>,
+    <span class="pl-s">'waypoints'</span> =&gt; <span class="pl-s1"><span class="pl-c1">$</span>waypoints</span>,
+    <span class="pl-s">'travelMode'</span> =&gt; <span class="pl-v">TravelMode</span>::<span class="pl-c1">DRIVING</span>
+]);
+
+<span class="pl-c">// Lets configure the polyline that renders the direction</span>
+<span class="pl-s1"><span class="pl-c1">$</span>polylineOptions</span> = <span class="pl-k">new</span> <span class="pl-v">PolylineOptions</span>([
+    <span class="pl-s">'strokeColor'</span> =&gt; <span class="pl-s">'#FFAA00'</span>,
+    <span class="pl-s">'draggable'</span> =&gt; <span class="pl-c1">true</span>
+]);
+
+<span class="pl-c">// Now the renderer</span>
+<span class="pl-s1"><span class="pl-c1">$</span>directionsRenderer</span> = <span class="pl-k">new</span> <span class="pl-v">DirectionsRenderer</span>([
+    <span class="pl-s">'map'</span> =&gt; <span class="pl-s1"><span class="pl-c1">$</span>map</span>-&gt;<span class="pl-en">getName</span>(),
+    <span class="pl-s">'polylineOptions'</span> =&gt; <span class="pl-s1"><span class="pl-c1">$</span>polylineOptions</span>
+]);
+
+<span class="pl-c">// Finally the directions service</span>
+<span class="pl-s1"><span class="pl-c1">$</span>directionsService</span> = <span class="pl-k">new</span> <span class="pl-v">DirectionsService</span>([
+    <span class="pl-s">'directionsRenderer'</span> =&gt; <span class="pl-s1"><span class="pl-c1">$</span>directionsRenderer</span>,
+    <span class="pl-s">'directionsRequest'</span> =&gt; <span class="pl-s1"><span class="pl-c1">$</span>directionsRequest</span>
+]);
+
+<span class="pl-c">// Thats it, append the resulting script to the map</span>
+<span class="pl-s1"><span class="pl-c1">$</span>map</span>-&gt;<span class="pl-en">appendScript</span>(<span class="pl-s1"><span class="pl-c1">$</span>directionsService</span>-&gt;<span class="pl-en">getJs</span>());
+
+<span class="pl-c">// Lets add a marker now</span>
+<span class="pl-s1"><span class="pl-c1">$</span>marker</span> = <span class="pl-k">new</span> <span class="pl-v">Marker</span>([
+    <span class="pl-s">'position'</span> =&gt; <span class="pl-s1"><span class="pl-c1">$</span>coord</span>,
+    <span class="pl-s">'title'</span> =&gt; <span class="pl-s">'My Home Town'</span>,
+]);
+
+<span class="pl-c">// Provide a shared InfoWindow to the marker</span>
+<span class="pl-s1"><span class="pl-c1">$</span>marker</span>-&gt;<span class="pl-en">attachInfoWindow</span>(
+    <span class="pl-k">new</span> <span class="pl-v">InfoWindow</span>([
+        <span class="pl-s">'content'</span> =&gt; <span class="pl-s">'&lt;p&gt;This is my super cool content&lt;/p&gt;'</span>
+    ])
+);
+
+<span class="pl-c">// Add marker to the map</span>
+<span class="pl-s1"><span class="pl-c1">$</span>map</span>-&gt;<span class="pl-en">addOverlay</span>(<span class="pl-s1"><span class="pl-c1">$</span>marker</span>);
+
+<span class="pl-c">// Now lets write a polygon</span>
+<span class="pl-s1"><span class="pl-c1">$</span>coords</span> = [
+    <span class="pl-k">new</span> <span class="pl-v">LatLng</span>([<span class="pl-s">'lat'</span> =&gt; <span class="pl-c1">25.774252</span>, <span class="pl-s">'lng'</span> =&gt; -<span class="pl-c1">80.190262</span>]),
+    <span class="pl-k">new</span> <span class="pl-v">LatLng</span>([<span class="pl-s">'lat'</span> =&gt; <span class="pl-c1">18.466465</span>, <span class="pl-s">'lng'</span> =&gt; -<span class="pl-c1">66.118292</span>]),
+    <span class="pl-k">new</span> <span class="pl-v">LatLng</span>([<span class="pl-s">'lat'</span> =&gt; <span class="pl-c1">32.321384</span>, <span class="pl-s">'lng'</span> =&gt; -<span class="pl-c1">64.75737</span>]),
+    <span class="pl-k">new</span> <span class="pl-v">LatLng</span>([<span class="pl-s">'lat'</span> =&gt; <span class="pl-c1">25.774252</span>, <span class="pl-s">'lng'</span> =&gt; -<span class="pl-c1">80.190262</span>])
+];
+
+<span class="pl-s1"><span class="pl-c1">$</span>polygon</span> = <span class="pl-k">new</span> <span class="pl-v">Polygon</span>([
+    <span class="pl-s">'paths'</span> =&gt; <span class="pl-s1"><span class="pl-c1">$</span>coords</span>
+]);
+
+<span class="pl-c">// Add a shared info window</span>
+<span class="pl-s1"><span class="pl-c1">$</span>polygon</span>-&gt;<span class="pl-en">attachInfoWindow</span>(<span class="pl-k">new</span> <span class="pl-v">InfoWindow</span>([
+        <span class="pl-s">'content'</span> =&gt; <span class="pl-s">'&lt;p&gt;This is my super cool Polygon&lt;/p&gt;'</span>
+    ]));
+
+<span class="pl-c">// Add it now to the map</span>
+<span class="pl-s1"><span class="pl-c1">$</span>map</span>-&gt;<span class="pl-en">addOverlay</span>(<span class="pl-s1"><span class="pl-c1">$</span>polygon</span>);
+
+
+<span class="pl-c">// Lets show the BicyclingLayer :)</span>
+<span class="pl-s1"><span class="pl-c1">$</span>bikeLayer</span> = <span class="pl-k">new</span> <span class="pl-v">BicyclingLayer</span>([<span class="pl-s">'map'</span> =&gt; <span class="pl-s1"><span class="pl-c1">$</span>map</span>-&gt;<span class="pl-en">getName</span>()]);
+
+<span class="pl-c">// Append its resulting script</span>
+<span class="pl-s1"><span class="pl-c1">$</span>map</span>-&gt;<span class="pl-en">appendScript</span>(<span class="pl-s1"><span class="pl-c1">$</span>bikeLayer</span>-&gt;<span class="pl-en">getJs</span>());
+
+<span class="pl-c">// Display the map -finally :)</span>
+<span class="pl-k">echo</span> <span class="pl-s1"><span class="pl-c1">$</span>map</span>-&gt;<span class="pl-en">display</span>();</pre>
+<h2><a id="user-content-client" class="anchor" href="#user-content-client" rel="nofollow noindex noopener external ugc"></a>Client</h2>
+<pre><span class="pl-k">use</span> dosamigos\google\maps\services\<span class="pl-v">DirectionsClient</span>;
+
+<span class="pl-s1"><span class="pl-c1">$</span>direction</span> = <span class="pl-k">new</span> <span class="pl-v">DirectionsClient</span>([
+    <span class="pl-s">'params'</span> =&gt; [
+        <span class="pl-s">'language'</span> =&gt; <span class="pl-v">Yii</span>::<span class="pl-s1"><span class="pl-c1">$</span>app</span>-&gt;<span class="pl-c1">language</span>,
+        <span class="pl-s">'origin'</span> =&gt; <span class="pl-s">'street from'</span>,
+        <span class="pl-s">'destination'</span> =&gt; <span class="pl-s">'street to'</span>
+    ]
+]);
+
+<span class="pl-s1"><span class="pl-c1">$</span>data</span> = <span class="pl-s1"><span class="pl-c1">$</span>direction</span>-&gt;<span class="pl-en">lookup</span>(); <span class="pl-c">//get data from google.maps API</span></pre>
+<p>This extension has also a plugin architecture that allow us to enhance it, so expect plugins to be developed in near
+future too.</p>
+<h2><a id="user-content-configuration" class="anchor" href="#user-content-configuration" rel="nofollow noindex noopener external ugc"></a>Configuration</h2>
+<p>To configure the Google Map key or other options like language, version, library, use the <a href="http://www.yiiframework.com/doc-2.0/guide-structure-assets.html#customizing-asset-bundles" rel="nofollow noindex noopener external ugc">Asset Bundle customization</a> feature.</p>
+<pre><span class="pl-s">'components'</span> =&gt; [
+    <span class="pl-s">'assetManager'</span> =&gt; [
+        <span class="pl-s">'bundles'</span> =&gt; [
+            <span class="pl-s">'dosamigos\google\maps\MapAsset'</span> =&gt; [
+                <span class="pl-s">'options'</span> =&gt; [
+                    <span class="pl-s">'key'</span> =&gt; <span class="pl-s">'this_is_my_key'</span>,
+                    <span class="pl-s">'language'</span> =&gt; <span class="pl-s">'id'</span>,
+                    <span class="pl-s">'version'</span> =&gt; <span class="pl-s">'3.1.18'</span>
+                ]
+            ]
+        ]
+    ],
+],</pre>
+<p>To get key, please visit <a href="https://code.google.com/apis/console/" rel="nofollow noindex noopener external ugc">https://code.google.com/apis/console/</a></p>
+<h2><a id="user-content-using-code-sniffer" class="anchor" href="#user-content-using-code-sniffer" rel="nofollow noindex noopener external ugc"></a>Using code sniffer</h2>
+<p>Once you do <code>composer install -o</code>, the <code>php-cs-fixer</code> tool will be added to your vendor file. To fix the formatting of
+your php files, simply do:</p>
+<pre> ./vendor/bin/php-cs-fixer --config=.php_cs.dist fix</pre>
+<h2><a id="user-content-resources" class="anchor" href="#user-content-resources" rel="nofollow noindex noopener external ugc"></a>Resources</h2>
+<ul>
+<li><a href="https://developers.google.com/maps/documentation/" rel="nofollow noindex noopener external ugc">Google Maps API Reference</a></li>
+<li><a href="https://github.com/2amigos/yii2-google-maps-library" rel="nofollow noindex noopener external ugc">GitHub</a></li>
+<li><a href="https://packagist.org/packages/2amigos/" rel="nofollow noindex noopener external ugc">2amigOS Packagist Profile</a></li>
+</ul>
+<blockquote>
+<p><a href="http://www.2amigos.us" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/3b8bc39612ba769c77e53b60d0d3746367819645bbddf4751585c20feefd551d/687474703a2f2f7777772e67726176617461722e636f6d2f6176617461722f35353336333339346437323934356666376564333132353536656330343165302e706e67" alt="2amigOS!"></a><br>
+<i>beyond software</i><br>
+<a href="http://www.2amigos.us" rel="nofollow noindex noopener external ugc">www.2amigos.us</a></p>
+</blockquote>
+
+                </div>
+                    </div>
+    </div>
+    
+                </section>
+        </section>
+    </section>
+
+        <footer class="wrapper-footer">
+            <nav class="container">
+                <div class="row">
+                    <div class="col-8 col-md-9 col-lg-10">
+                        <div class="row">
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/about">About Packagist.org</a></li>
+                                <li><a href="/feeds/" rel="nofollow">Atom/RSS Feeds</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/statistics" rel="nofollow">Statistics</a></li>
+                                <li><a href="/explore/">Browse Packages</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/apidoc">API</a></li>
+                                <li><a href="/mirrors">Mirrors</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="https://status.packagist.org/">Status</a></li>
+                                <li><a href="https://p.datadoghq.com/sb/x98w56x71erzshui-4a54c45f82bacc991e83302548934b6a">Dashboard</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-4 col-md-3 col-lg-2">
+                        <ul class="social">
+                            <li><a href="http://github.com/composer/packagist" title="GitHub"><span class="icon-github"></span></a></li>
+                            <li><a href="/contact" title="Contact"><span class="icon-mail"></span></a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="row sponsor">
+                    <p class="col-12 col-lg-6"><a class="short" href="https://packagist.com/"><img alt="Private Packagist" src="/img/sponsors/private-packagist.svg?v=1797767757" /></a> provides maintenance and hosting</p>
+                    <p class="col-12 col-lg-6"><a class="long" href="https://bunny.net/"><img alt="Bunny.net" src="/img/sponsors/bunny-net.svg?v=1797767757" /></a> provides bandwidth and CDN</p>
+                    <p class="col-12 col-lg-6"><a class="short" href="https://www.aikido.dev/"><img alt="Aikido" src="/img/sponsors/aikido.svg?v=1797767757" /></a> provides malware detection</p>
+                    <p class="col-12 text-center"><a href="/sponsor/">Sponsor Packagist &amp; Composer</a></p>
+                </div>
+            </nav>
+        </footer>
+
+        <div class="notifications-container toast-container position-fixed top-0 start-50 translate-middle-x p-3"></div>
+
+        <script nonce="yS65WrSbqbPH8atlhJ6P6w==">
+                        var algoliaConfig = {"app_id":"M58222SH95","search_key":"0cdb98d788b15a422a65e7f2fcecff5b","index_name":"packagist"};
+                    </script>
+        
+        <script nonce="yS65WrSbqbPH8atlhJ6P6w==" src="/build/app.js?v=1797767757"></script>
+
+                    <script nonce="yS65WrSbqbPH8atlhJ6P6w==" src="/build/package_downloads.js?v=1797767757"></script>
+        <script nonce="yS65WrSbqbPH8atlhJ6P6w==">
+            (function () {
+                var statsUrl = "\/packages\/2amigos\/yii2-google-maps-library\/stats\/all.json";
+                initPackageDownloads('.js-downloads-chart', statsUrl + '?average=weekly&from=2025-12-29', "%count% installs\/day (weekly avg.)");
+            }());
+        </script>
+        </body>
+</html>
