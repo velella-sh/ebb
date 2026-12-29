@@ -333,6 +333,116 @@
         ]
       },
       "confidence": "confirmed"
+    },
+    {
+      "id": "npm.package.eslint.9.support-policy",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/eslint",
+      "vers": "vers:npm/>=9.0.0|<10.0.0-0",
+      "event": "end-of-life",
+      "title": "ESLint 9 is no longer supported",
+      "summary": "The ESLint support policy and npm publication dates put the end of ESLint 9 support on 2026-08-06.",
+      "severity": "high",
+      "deadline": "2026-08-06",
+      "sources": [
+        {
+          "title": "ESLint version support",
+          "url": "https://eslint.org/version-support/",
+          "accessedAt": "2026-12-29",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/83649d2b83029e05081e217ac2f23150c5a8e9cd/importer-evidence/registries-rest/2026-12-29/775b81eadf2aea83229b99dca4a324fed03c6ec0d597767d09a46d5523a10f78",
+          "archivedAt": "2026-12-29"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-29",
+        "reviewedAt": "2026-12-29",
+        "reviewer": "ebb-gates@69",
+        "method": "imported",
+        "importer": "support-policies",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://eslint.org/version-support/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The ESLint maintainers publish the support policy for their package."
+      }
     }
   ]
 }
