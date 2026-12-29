@@ -202,7 +202,8 @@ export async function prepareRegistryEvidence(
       }
       const versions = vendor
         ? parseVers(rule.vers).constraints.flatMap((entry) => ("version" in entry ? [entry.version] : []))
-        : sampleVersions(rule, new Map(relevant.map((capture) => [capture.url, capture])));
+        : // A version inventory can be a response the rule does not cite, such as PyPI's Simple index.
+          sampleVersions(rule, replies);
       for (const source of sources) if (!pinnedArchive(source)) remember(replies.get(source.url)!);
       prepared.set(rule.id, { rule: { ...rule, sources }, captures: relevant, versions, repointed });
     } catch (error) {
