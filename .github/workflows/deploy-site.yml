@@ -395,6 +395,8 @@ jobs:
           node dist/tools/static-api/index.js --out "$RUNNER_TEMP/site/api/v1" \
             --eol-compat-out "$RUNNER_TEMP/site/api/eol-compat/v1" \
             --lifecycle-schemas-out "$RUNNER_TEMP/site/schemas/lifecycle" "${args[@]}"
+      - name: Build the dependency tree badges
+        run: node dist/tools/site-data/xray/badges.js docs/_data/site-records/xray.bin "$RUNNER_TEMP/site/api/v1"
       - name: Compare signed cutoff files with the installed MCP server
         id: cutoffs
         run: |

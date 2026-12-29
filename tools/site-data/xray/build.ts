@@ -58,7 +58,12 @@ export async function xrayData(
         ...dependencies.map((child) => index.get(child)!),
       ];
     });
-    return { asOf: day, releases: rows, roots: tops.map((id) => index.get(id)!) };
+    return {
+      asOf: day,
+      releases: rows,
+      roots: tops.map((id) => index.get(id)!),
+      ...(day === asOf && { partial: ids.flatMap((id, i) => (releases.get(id)!.missing ? [i] : [])) }),
+    };
   }
 
   const today = await snapshot(asOf);

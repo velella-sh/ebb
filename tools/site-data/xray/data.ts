@@ -5,6 +5,8 @@ export interface XraySnapshot {
   releases: [number, string, number, number, ...number[]][];
   /** The release resolved for each crawled package name. */
   roots: number[];
+  /** Releases with a declared dependency the crawl cannot resolve. Only the newest day of a current build has it. */
+  partial?: number[];
 }
 
 /** The data file of the dependency X-ray page: gzip JSON, so the reader's browser holds the whole npm graph.
