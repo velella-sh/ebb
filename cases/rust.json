@@ -199,6 +199,16 @@
       "purl": "pkg:cargo/aesni",
       "version": "0.99.99",
       "rules": ["rust.crate.aesni.unmaintained"]
+    },
+    {
+      "purl": "pkg:cargo/ahash",
+      "version": "0.1.0",
+      "rules": ["rust.crate.ahash.yanked"]
+    },
+    {
+      "purl": "pkg:cargo/ahash",
+      "version": "0.3.5",
+      "rules": []
     }
   ]
 }
