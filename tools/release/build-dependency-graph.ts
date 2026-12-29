@@ -34,7 +34,7 @@ function publicationDay(date: string | null) {
   return day?.length === 10 ? day : null;
 }
 
-function historicalReleases(record: PackageRecord, purl: string, lines: string[]) {
+export function historicalReleases(record: PackageRecord, purl: string, lines: string[]) {
   const history = new Map<string, DependencyRelease[]>();
   if (!/^pkg:(npm|pypi|cargo)\//u.test(purl) || !record.versions) return history;
   const indexed = new Set(lines);
