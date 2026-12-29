@@ -15,7 +15,9 @@ export interface RootEvidence {
   error?: string;
 }
 
-export interface Evidence {
+export interface Measurement {
+  measuredAt: string;
+  commit: string | null;
   asOf: string;
   environment: Record<string, string>;
   roots: RootEvidence[];
@@ -91,11 +93,6 @@ function summarizeRegistry(roots: readonly RootEvidence[]) {
     missingByCause: count(missing),
     extraByCause: count(extra),
   };
-}
-
-export interface Measurement extends Evidence {
-  measuredAt: string;
-  commit: string | null;
 }
 
 export function summarize(evidence: Measurement) {
