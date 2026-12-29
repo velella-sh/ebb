@@ -6,6 +6,7 @@ permalink: /registry-crawl/
 ---
 
 The registry crawl reads publication dates, abandonment markers and the dependencies of each release line for 100,000 popular packages. It is maintainer tooling: scans never run it and never read its output. It records registry facts only and drafts no rules.
+[How much of npm sits on old lines](ecosystem-report.md) is computed from one crawl.
 
 A release line is one major version, or one minor version below 1.0. Its entry names the newest stable release of the line, or the newest prerelease when the line has no stable one. A missing date stays `null`.
 

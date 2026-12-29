@@ -248,7 +248,7 @@ templates intentionally repeat headings.
 | ci-surface-migration.md | Reached from this map · [/ci-surface-migration/](/ci-surface-migration/) · [xeol](/ci-surface-migration/#xeol-replacement-workflow) · [pre-commit](/ci-surface-migration/#pre-commit-hooks) |
 | formats/release-history.v1.md | Reached from this map · [/formats/release-history/](/formats/release-history/) |
 | formats/release-metadata.v1.md | Reached from this map · [/formats/release-metadata/](/formats/release-metadata/) |
-| ecosystem-report.md | Added in Use and verify data · [/ecosystem-report/](/ecosystem-report/) |
+| ecosystem-report.md | Reached from the registry crawl page · [/ecosystem-report/](/ecosystem-report/) |
 | helm-charts.md | Kept in Standard and contribute · [/helm-charts/](/helm-charts/) |
 | pep440.md | Kept in Check dependencies · [/pep440/](/pep440/) |
 | read-cle-openeox.md | Reached from this map · [/read-cle-openeox/](/read-cle-openeox/) |

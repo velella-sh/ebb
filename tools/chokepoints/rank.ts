@@ -198,7 +198,10 @@ export async function resolveReleases(
     for (const [id, { purl, version }] of round) {
       if (releases.has(id)) continue;
       const exact = purl.startsWith("pkg:npm/") ? version : `${purl.startsWith("pkg:cargo/") ? "=" : "=="}${version}`;
-      releases.set(id, (await expand(purl, exact)) ?? { purl, version, dependencies: [], issues: true, unknown: true, missing: false });
+      releases.set(
+        id,
+        (await expand(purl, exact)) ?? { purl, version, dependencies: [], issues: true, unknown: true, missing: false },
+      );
     }
   }
 
