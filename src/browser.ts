@@ -21,6 +21,12 @@ export {
   type FirstCleanVersionResult,
   findFirstCleanVersion,
 } from "./first-clean-version.js";
+export {
+  type DependencyPathStep,
+  type OldLineDependency,
+  type OldLineIntroducer,
+  oldLineIntroducers,
+} from "./chokepoints.js";
 /**
  * Browser and Edge entry point for `@velella/ebb`.
  * Zero Node.js dependencies; works in Chromium, Firefox, WebKit,

@@ -1,0 +1,4758 @@
+{
+  "schemaVersion": "ebb.chokepoints.v1",
+  "measuredAt": "2026-12-27",
+  "commit": "f3d253b4ca07d8d5ec1cbc804b03636d024bf4f8",
+  "asOf": "2026-12-27",
+  "revision": "f3d253b4ca07d8d5ec1cbc804b03636d024bf4f8",
+  "crawlRun": "52094990224",
+  "inputs": [
+    {
+      "registry": "npm",
+      "crawled": "2026-12-27T10:55:56.824Z",
+      "sha256": "c9140f676cb356cb997e5d7523c5e75766bae8453a1c392a5527e6362e5ea7c3"
+    },
+    {
+      "registry": "pypi",
+      "crawled": "2026-12-27T10:55:19.538Z",
+      "sha256": "6bfa2f761fe12cf751daffa80be689398c16aa40d56b46917a454b3331e32ebf"
+    },
+    {
+      "registry": "crates",
+      "crawled": "2026-12-27T07:03:01.256Z",
+      "sha256": "98a80c0e84c809b96b9bd029ba2c17e08bfe949fd415bc024a20d9ed1c0352f7"
+    }
+  ],
+  "pythonEnvironment": {
+    "implementation_name": "cpython",
+    "os_name": "posix",
+    "platform_python_implementation": "CPython",
+    "platform_system": "Linux",
+    "python_full_version": "3.13.0",
+    "python_version": "3.13",
+    "sys_platform": "linux"
+  },
+  "totals": {
+    "npm": {
+      "packages": 61000,
+      "resolved": 60358,
+      "treesWithIssues": 60358,
+      "treesWithOldLines": 31667,
+      "releases": 89387,
+      "releasesWithoutRequirements": 10432
+    },
+    "pypi": {
+      "packages": 15000,
+      "resolved": 14991,
+      "treesWithIssues": 10374,
+      "treesWithOldLines": 6214,
+      "releases": 17246,
+      "releasesWithoutRequirements": 1312
+    },
+    "crates": {
+      "packages": 7000,
+      "resolved": 6981,
+      "treesWithIssues": 6981,
+      "treesWithOldLines": 0,
+      "releases": 6981,
+      "releasesWithoutRequirements": 6981
+    }
+  },
+  "introducerCount": 40509,
+  "items": [
+    {
+      "purl": "pkg:npm/debug",
+      "line": "4",
+      "trees": 6032,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/ms",
+          "line": "2",
+          "state": "quiet",
+          "date": "2020-12-08",
+          "trees": 6032,
+          "path": [
+            {
+              "purl": "pkg:npm/debug",
+              "version": "4.4.3"
+            },
+            {
+              "purl": "pkg:npm/ms",
+              "version": "2.1.3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/hasown",
+      "line": "2",
+      "trees": 4789,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/function-bind",
+          "line": "1",
+          "state": "quiet",
+          "date": "2023-10-12",
+          "trees": 4789,
+          "path": [
+            {
+              "purl": "pkg:npm/hasown",
+              "version": "2.0.4"
+            },
+            {
+              "purl": "pkg:npm/function-bind",
+              "version": "1.1.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/call-bind-apply-helpers",
+      "line": "1",
+      "trees": 3557,
+      "oldLineCount": 2,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/es-errors",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-05",
+          "trees": 3557,
+          "path": [
+            {
+              "purl": "pkg:npm/call-bind-apply-helpers",
+              "version": "1.0.2"
+            },
+            {
+              "purl": "pkg:npm/es-errors",
+              "version": "1.3.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/function-bind",
+          "line": "1",
+          "state": "quiet",
+          "date": "2023-10-12",
+          "trees": 3557,
+          "path": [
+            {
+              "purl": "pkg:npm/call-bind-apply-helpers",
+              "version": "1.0.2"
+            },
+            {
+              "purl": "pkg:npm/function-bind",
+              "version": "1.1.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/dunder-proto",
+      "line": "1",
+      "trees": 3556,
+      "oldLineCount": 3,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/call-bind-apply-helpers",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-02-12",
+          "trees": 3556,
+          "path": [
+            {
+              "purl": "pkg:npm/dunder-proto",
+              "version": "1.0.1"
+            },
+            {
+              "purl": "pkg:npm/call-bind-apply-helpers",
+              "version": "1.0.2"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/es-errors",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-05",
+          "trees": 3556,
+          "path": [
+            {
+              "purl": "pkg:npm/dunder-proto",
+              "version": "1.0.1"
+            },
+            {
+              "purl": "pkg:npm/es-errors",
+              "version": "1.3.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/gopd",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-12-04",
+          "trees": 3556,
+          "path": [
+            {
+              "purl": "pkg:npm/dunder-proto",
+              "version": "1.0.1"
+            },
+            {
+              "purl": "pkg:npm/gopd",
+              "version": "1.2.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/es-object-atoms",
+      "line": "1",
+      "trees": 3556,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/es-errors",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-05",
+          "trees": 3556,
+          "path": [
+            {
+              "purl": "pkg:npm/es-object-atoms",
+              "version": "1.1.2"
+            },
+            {
+              "purl": "pkg:npm/es-errors",
+              "version": "1.3.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/get-proto",
+      "line": "1",
+      "trees": 3553,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/dunder-proto",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-12-17",
+          "trees": 3553,
+          "path": [
+            {
+              "purl": "pkg:npm/get-proto",
+              "version": "1.0.1"
+            },
+            {
+              "purl": "pkg:npm/dunder-proto",
+              "version": "1.0.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/get-intrinsic",
+      "line": "1",
+      "trees": 3550,
+      "oldLineCount": 11,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/async-function",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-01-23",
+          "trees": 3550,
+          "path": [
+            {
+              "purl": "pkg:npm/get-intrinsic",
+              "version": "1.3.1"
+            },
+            {
+              "purl": "pkg:npm/async-function",
+              "version": "1.0.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/async-generator-function",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-02-14",
+          "trees": 3550,
+          "path": [
+            {
+              "purl": "pkg:npm/get-intrinsic",
+              "version": "1.3.1"
+            },
+            {
+              "purl": "pkg:npm/async-generator-function",
+              "version": "1.0.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/call-bind-apply-helpers",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-02-12",
+          "trees": 3550,
+          "path": [
+            {
+              "purl": "pkg:npm/get-intrinsic",
+              "version": "1.3.1"
+            },
+            {
+              "purl": "pkg:npm/call-bind-apply-helpers",
+              "version": "1.0.2"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/es-define-property",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-12-06",
+          "trees": 3550,
+          "path": [
+            {
+              "purl": "pkg:npm/get-intrinsic",
+              "version": "1.3.1"
+            },
+            {
+              "purl": "pkg:npm/es-define-property",
+              "version": "1.0.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/es-errors",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-05",
+          "trees": 3550,
+          "path": [
+            {
+              "purl": "pkg:npm/get-intrinsic",
+              "version": "1.3.1"
+            },
+            {
+              "purl": "pkg:npm/es-errors",
+              "version": "1.3.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/function-bind",
+          "line": "1",
+          "state": "quiet",
+          "date": "2023-10-12",
+          "trees": 3550,
+          "path": [
+            {
+              "purl": "pkg:npm/get-intrinsic",
+              "version": "1.3.1"
+            },
+            {
+              "purl": "pkg:npm/function-bind",
+              "version": "1.1.2"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/generator-function",
+          "line": "2",
+          "state": "quiet",
+          "date": "2025-09-30",
+          "trees": 3550,
+          "path": [
+            {
+              "purl": "pkg:npm/get-intrinsic",
+              "version": "1.3.1"
+            },
+            {
+              "purl": "pkg:npm/generator-function",
+              "version": "2.0.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/get-proto",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-01-02",
+          "trees": 3550,
+          "path": [
+            {
+              "purl": "pkg:npm/get-intrinsic",
+              "version": "1.3.1"
+            },
+            {
+              "purl": "pkg:npm/get-proto",
+              "version": "1.0.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/gopd",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-12-04",
+          "trees": 3550,
+          "path": [
+            {
+              "purl": "pkg:npm/get-intrinsic",
+              "version": "1.3.1"
+            },
+            {
+              "purl": "pkg:npm/gopd",
+              "version": "1.2.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/has-symbols",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-12-02",
+          "trees": 3550,
+          "path": [
+            {
+              "purl": "pkg:npm/get-intrinsic",
+              "version": "1.3.1"
+            },
+            {
+              "purl": "pkg:npm/has-symbols",
+              "version": "1.1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/color-convert",
+      "line": "2",
+      "trees": 3108,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/color-name",
+          "line": "1",
+          "state": "superseded",
+          "date": "2018-09-21",
+          "trees": 3108,
+          "path": [
+            {
+              "purl": "pkg:npm/%40visactor/vrender-core",
+              "version": "1.1.19"
+            },
+            {
+              "purl": "pkg:npm/color-convert",
+              "version": "2.0.1"
+            },
+            {
+              "purl": "pkg:npm/color-name",
+              "version": "1.1.4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/ansi-styles",
+      "line": "4",
+      "trees": 2994,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/color-convert",
+          "line": "2",
+          "state": "superseded",
+          "date": "2019-08-19",
+          "trees": 2994,
+          "path": [
+            {
+              "purl": "pkg:npm/%40ant-design/tools",
+              "version": "19.3.0"
+            },
+            {
+              "purl": "pkg:npm/ansi-styles",
+              "version": "4.3.0"
+            },
+            {
+              "purl": "pkg:npm/color-convert",
+              "version": "2.0.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/once",
+      "line": "1",
+      "trees": 2870,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/wrappy",
+          "line": "1",
+          "state": "quiet",
+          "date": "2016-05-17",
+          "trees": 2870,
+          "path": [
+            {
+              "purl": "pkg:npm/once",
+              "version": "1.4.0"
+            },
+            {
+              "purl": "pkg:npm/wrappy",
+              "version": "1.0.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/has-tostringtag",
+      "line": "1",
+      "trees": 2669,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/has-symbols",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-12-02",
+          "trees": 2669,
+          "path": [
+            {
+              "purl": "pkg:npm/has-tostringtag",
+              "version": "1.0.2"
+            },
+            {
+              "purl": "pkg:npm/has-symbols",
+              "version": "1.1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/call-bound",
+      "line": "1",
+      "trees": 2612,
+      "oldLineCount": 2,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/call-bind-apply-helpers",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-02-12",
+          "trees": 2612,
+          "path": [
+            {
+              "purl": "pkg:npm/call-bound",
+              "version": "1.0.4"
+            },
+            {
+              "purl": "pkg:npm/call-bind-apply-helpers",
+              "version": "1.0.2"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/get-intrinsic",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-09-29",
+          "trees": 2612,
+          "path": [
+            {
+              "purl": "pkg:npm/call-bound",
+              "version": "1.0.4"
+            },
+            {
+              "purl": "pkg:npm/get-intrinsic",
+              "version": "1.3.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/strip-ansi",
+      "line": "6",
+      "trees": 2411,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/ansi-regex",
+          "line": "5",
+          "state": "superseded",
+          "date": "2021-09-14",
+          "trees": 2411,
+          "path": [
+            {
+              "purl": "pkg:npm/%40cdktf/cli-core",
+              "version": "0.21.0"
+            },
+            {
+              "purl": "pkg:npm/strip-ansi",
+              "version": "6.0.1"
+            },
+            {
+              "purl": "pkg:npm/ansi-regex",
+              "version": "5.0.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/which",
+      "line": "2",
+      "trees": 2166,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/isexe",
+          "line": "2",
+          "state": "superseded",
+          "date": "2017-03-23",
+          "trees": 2166,
+          "path": [
+            {
+              "purl": "pkg:npm/%40aws-amplify/amplify-cli-core",
+              "version": "4.6.1"
+            },
+            {
+              "purl": "pkg:npm/which",
+              "version": "2.0.2"
+            },
+            {
+              "purl": "pkg:npm/isexe",
+              "version": "2.0.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/string_decoder",
+      "line": "1",
+      "trees": 2155,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/safe-buffer",
+          "line": "5",
+          "state": "quiet",
+          "date": "2020-05-10",
+          "trees": 2155,
+          "path": [
+            {
+              "purl": "pkg:npm/string_decoder",
+              "version": "1.4.0"
+            },
+            {
+              "purl": "pkg:npm/safe-buffer",
+              "version": "5.2.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/mime-types",
+      "line": "2",
+      "trees": 2148,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/mime-db",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-03-18",
+          "trees": 2148,
+          "path": [
+            {
+              "purl": "pkg:npm/%40activepieces/pieces-common",
+              "version": "0.12.5"
+            },
+            {
+              "purl": "pkg:npm/mime-types",
+              "version": "2.1.35"
+            },
+            {
+              "purl": "pkg:npm/mime-db",
+              "version": "1.52.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/shebang-command",
+      "line": "2",
+      "trees": 2105,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/shebang-regex",
+          "line": "3",
+          "state": "superseded",
+          "date": "2019-04-27",
+          "trees": 2105,
+          "path": [
+            {
+              "purl": "pkg:npm/shebang-command",
+              "version": "2.0.0"
+            },
+            {
+              "purl": "pkg:npm/shebang-regex",
+              "version": "3.0.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/cross-spawn",
+      "line": "7",
+      "trees": 2098,
+      "oldLineCount": 3,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/path-key",
+          "line": "3",
+          "state": "superseded",
+          "date": "2019-11-22",
+          "trees": 2098,
+          "path": [
+            {
+              "purl": "pkg:npm/%407nohe/openapi-react-query-codegen",
+              "version": "4.0.0"
+            },
+            {
+              "purl": "pkg:npm/cross-spawn",
+              "version": "7.1.2"
+            },
+            {
+              "purl": "pkg:npm/path-key",
+              "version": "3.1.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/shebang-command",
+          "line": "2",
+          "state": "quiet",
+          "date": "2019-09-06",
+          "trees": 2098,
+          "path": [
+            {
+              "purl": "pkg:npm/%407nohe/openapi-react-query-codegen",
+              "version": "4.0.0"
+            },
+            {
+              "purl": "pkg:npm/cross-spawn",
+              "version": "7.1.2"
+            },
+            {
+              "purl": "pkg:npm/shebang-command",
+              "version": "2.0.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/which",
+          "line": "2",
+          "state": "superseded",
+          "date": "2019-11-18",
+          "trees": 2098,
+          "path": [
+            {
+              "purl": "pkg:npm/%407nohe/openapi-react-query-codegen",
+              "version": "4.0.0"
+            },
+            {
+              "purl": "pkg:npm/cross-spawn",
+              "version": "7.1.2"
+            },
+            {
+              "purl": "pkg:npm/which",
+              "version": "2.0.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/supports-color",
+      "line": "7",
+      "trees": 2089,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/has-flag",
+          "line": "4",
+          "state": "superseded",
+          "date": "2019-04-06",
+          "trees": 2089,
+          "path": [
+            {
+              "purl": "pkg:npm/%40jupyter/builder",
+              "version": "1.4.0"
+            },
+            {
+              "purl": "pkg:npm/supports-color",
+              "version": "7.2.0"
+            },
+            {
+              "purl": "pkg:npm/has-flag",
+              "version": "4.0.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/string-width",
+      "line": "4",
+      "trees": 2081,
+      "oldLineCount": 3,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/emoji-regex",
+          "line": "8",
+          "state": "superseded",
+          "date": "2019-03-05",
+          "trees": 2081,
+          "path": [
+            {
+              "purl": "pkg:npm/%40aws-cdk/cloudformation-diff",
+              "version": "2.188.0"
+            },
+            {
+              "purl": "pkg:npm/string-width",
+              "version": "4.2.3"
+            },
+            {
+              "purl": "pkg:npm/emoji-regex",
+              "version": "8.0.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/is-fullwidth-code-point",
+          "line": "3",
+          "state": "superseded",
+          "date": "2019-03-18",
+          "trees": 2081,
+          "path": [
+            {
+              "purl": "pkg:npm/%40aws-cdk/cloudformation-diff",
+              "version": "2.188.0"
+            },
+            {
+              "purl": "pkg:npm/string-width",
+              "version": "4.2.3"
+            },
+            {
+              "purl": "pkg:npm/is-fullwidth-code-point",
+              "version": "3.0.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/strip-ansi",
+          "line": "6",
+          "state": "superseded",
+          "date": "2021-09-23",
+          "trees": 2081,
+          "path": [
+            {
+              "purl": "pkg:npm/%40aws-cdk/cloudformation-diff",
+              "version": "2.188.0"
+            },
+            {
+              "purl": "pkg:npm/string-width",
+              "version": "4.2.3"
+            },
+            {
+              "purl": "pkg:npm/strip-ansi",
+              "version": "6.0.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/%40babel/code-frame",
+      "line": "7",
+      "trees": 1979,
+      "oldLineCount": 2,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/js-tokens",
+          "line": "4",
+          "state": "superseded",
+          "date": "2018-01-28",
+          "trees": 1979,
+          "path": [
+            {
+              "purl": "pkg:npm/%40antiwork/shortest",
+              "version": "0.4.9"
+            },
+            {
+              "purl": "pkg:npm/%40babel/code-frame",
+              "version": "7.29.20"
+            },
+            {
+              "purl": "pkg:npm/js-tokens",
+              "version": "4.0.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/picocolors",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-10-16",
+          "trees": 1979,
+          "path": [
+            {
+              "purl": "pkg:npm/%40antiwork/shortest",
+              "version": "0.4.9"
+            },
+            {
+              "purl": "pkg:npm/%40babel/code-frame",
+              "version": "7.29.20"
+            },
+            {
+              "purl": "pkg:npm/picocolors",
+              "version": "1.1.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/chalk",
+      "line": "4",
+      "trees": 1928,
+      "oldLineCount": 2,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/ansi-styles",
+          "line": "4",
+          "state": "superseded",
+          "date": "2020-10-04",
+          "trees": 1928,
+          "path": [
+            {
+              "purl": "pkg:npm/%4047ng/cloak",
+              "version": "1.2.0"
+            },
+            {
+              "purl": "pkg:npm/chalk",
+              "version": "4.1.2"
+            },
+            {
+              "purl": "pkg:npm/ansi-styles",
+              "version": "4.3.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/supports-color",
+          "line": "7",
+          "state": "superseded",
+          "date": "2020-08-28",
+          "trees": 1928,
+          "path": [
+            {
+              "purl": "pkg:npm/%4047ng/cloak",
+              "version": "1.2.0"
+            },
+            {
+              "purl": "pkg:npm/chalk",
+              "version": "4.1.2"
+            },
+            {
+              "purl": "pkg:npm/supports-color",
+              "version": "7.2.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/es-set-tostringtag",
+      "line": "2",
+      "trees": 1918,
+      "oldLineCount": 3,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/es-errors",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-05",
+          "trees": 1918,
+          "path": [
+            {
+              "purl": "pkg:npm/es-set-tostringtag",
+              "version": "2.1.0"
+            },
+            {
+              "purl": "pkg:npm/es-errors",
+              "version": "1.3.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/get-intrinsic",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-09-29",
+          "trees": 1918,
+          "path": [
+            {
+              "purl": "pkg:npm/es-set-tostringtag",
+              "version": "2.1.0"
+            },
+            {
+              "purl": "pkg:npm/get-intrinsic",
+              "version": "1.3.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/has-tostringtag",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-01",
+          "trees": 1918,
+          "path": [
+            {
+              "purl": "pkg:npm/es-set-tostringtag",
+              "version": "2.1.0"
+            },
+            {
+              "purl": "pkg:npm/has-tostringtag",
+              "version": "1.0.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/loose-envify",
+      "line": "1",
+      "trees": 1880,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/js-tokens",
+          "line": "4",
+          "state": "superseded",
+          "date": "2018-01-28",
+          "trees": 1880,
+          "path": [
+            {
+              "purl": "pkg:npm/loose-envify",
+              "version": "1.4.0"
+            },
+            {
+              "purl": "pkg:npm/js-tokens",
+              "version": "4.0.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/brace-expansion",
+      "line": "1",
+      "trees": 1815,
+      "oldLineCount": 2,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/balanced-match",
+          "line": "1",
+          "state": "superseded",
+          "date": "2021-04-06",
+          "trees": 1815,
+          "path": [
+            {
+              "purl": "pkg:npm/%4011ty/eleventy",
+              "version": "3.2.0"
+            },
+            {
+              "purl": "pkg:npm/%4011ty/recursive-copy",
+              "version": "4.0.6"
+            },
+            {
+              "purl": "pkg:npm/brace-expansion",
+              "version": "1.1.22"
+            },
+            {
+              "purl": "pkg:npm/balanced-match",
+              "version": "1.0.2"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/concat-map",
+          "line": "0.0",
+          "state": "quiet",
+          "date": "2022-10-12",
+          "trees": 1815,
+          "path": [
+            {
+              "purl": "pkg:npm/%4011ty/eleventy",
+              "version": "3.2.0"
+            },
+            {
+              "purl": "pkg:npm/%4011ty/recursive-copy",
+              "version": "4.0.6"
+            },
+            {
+              "purl": "pkg:npm/brace-expansion",
+              "version": "1.1.22"
+            },
+            {
+              "purl": "pkg:npm/concat-map",
+              "version": "0.0.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/readable-stream",
+      "line": "3",
+      "trees": 1803,
+      "oldLineCount": 2,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/inherits",
+          "line": "2",
+          "state": "quiet",
+          "date": "2019-06-19",
+          "trees": 1803,
+          "path": [
+            {
+              "purl": "pkg:npm/%40aws-crypto/decrypt-node",
+              "version": "5.0.2"
+            },
+            {
+              "purl": "pkg:npm/readable-stream",
+              "version": "3.6.2"
+            },
+            {
+              "purl": "pkg:npm/inherits",
+              "version": "2.0.4"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/util-deprecate",
+          "line": "1",
+          "state": "quiet",
+          "date": "2015-10-07",
+          "trees": 1803,
+          "path": [
+            {
+              "purl": "pkg:npm/%40aws-crypto/decrypt-node",
+              "version": "5.0.2"
+            },
+            {
+              "purl": "pkg:npm/readable-stream",
+              "version": "3.6.2"
+            },
+            {
+              "purl": "pkg:npm/util-deprecate",
+              "version": "1.0.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/define-data-property",
+      "line": "1",
+      "trees": 1754,
+      "oldLineCount": 3,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/es-define-property",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-12-06",
+          "trees": 1754,
+          "path": [
+            {
+              "purl": "pkg:npm/define-data-property",
+              "version": "1.1.4"
+            },
+            {
+              "purl": "pkg:npm/es-define-property",
+              "version": "1.0.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/es-errors",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-05",
+          "trees": 1754,
+          "path": [
+            {
+              "purl": "pkg:npm/define-data-property",
+              "version": "1.1.4"
+            },
+            {
+              "purl": "pkg:npm/es-errors",
+              "version": "1.3.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/gopd",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-12-04",
+          "trees": 1754,
+          "path": [
+            {
+              "purl": "pkg:npm/define-data-property",
+              "version": "1.1.4"
+            },
+            {
+              "purl": "pkg:npm/gopd",
+              "version": "1.2.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/resolve",
+      "line": "1",
+      "trees": 1754,
+      "oldLineCount": 3,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/es-errors",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-05",
+          "trees": 1754,
+          "path": [
+            {
+              "purl": "pkg:npm/resolve",
+              "version": "1.22.14"
+            },
+            {
+              "purl": "pkg:npm/es-errors",
+              "version": "1.3.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/path-parse",
+          "line": "1",
+          "state": "quiet",
+          "date": "2021-05-25",
+          "trees": 1754,
+          "path": [
+            {
+              "purl": "pkg:npm/resolve",
+              "version": "1.22.14"
+            },
+            {
+              "purl": "pkg:npm/path-parse",
+              "version": "1.0.7"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/supports-preserve-symlinks-flag",
+          "line": "1",
+          "state": "quiet",
+          "date": "2022-01-03",
+          "trees": 1754,
+          "path": [
+            {
+              "purl": "pkg:npm/resolve",
+              "version": "1.22.14"
+            },
+            {
+              "purl": "pkg:npm/supports-preserve-symlinks-flag",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/has-property-descriptors",
+      "line": "1",
+      "trees": 1732,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/es-define-property",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-12-06",
+          "trees": 1732,
+          "path": [
+            {
+              "purl": "pkg:npm/has-property-descriptors",
+              "version": "1.0.2"
+            },
+            {
+              "purl": "pkg:npm/es-define-property",
+              "version": "1.0.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/%40jridgewell/gen-mapping",
+      "line": "0.3",
+      "trees": 1702,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/%40jridgewell/trace-mapping",
+          "line": "0.3",
+          "state": "quiet",
+          "date": "2025-09-10",
+          "trees": 1702,
+          "path": [
+            {
+              "purl": "pkg:npm/%40jridgewell/gen-mapping",
+              "version": "0.3.13"
+            },
+            {
+              "purl": "pkg:npm/%40jridgewell/trace-mapping",
+              "version": "0.3.31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/is-glob",
+      "line": "4",
+      "trees": 1661,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/is-extglob",
+          "line": "2",
+          "state": "quiet",
+          "date": "2016-12-11",
+          "trees": 1661,
+          "path": [
+            {
+              "purl": "pkg:npm/is-glob",
+              "version": "4.0.3"
+            },
+            {
+              "purl": "pkg:npm/is-extglob",
+              "version": "2.1.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/set-function-length",
+      "line": "1",
+      "trees": 1658,
+      "oldLineCount": 6,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/define-data-property",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-13",
+          "trees": 1658,
+          "path": [
+            {
+              "purl": "pkg:npm/set-function-length",
+              "version": "1.2.2"
+            },
+            {
+              "purl": "pkg:npm/define-data-property",
+              "version": "1.1.4"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/es-errors",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-05",
+          "trees": 1658,
+          "path": [
+            {
+              "purl": "pkg:npm/set-function-length",
+              "version": "1.2.2"
+            },
+            {
+              "purl": "pkg:npm/es-errors",
+              "version": "1.3.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/function-bind",
+          "line": "1",
+          "state": "quiet",
+          "date": "2023-10-12",
+          "trees": 1658,
+          "path": [
+            {
+              "purl": "pkg:npm/set-function-length",
+              "version": "1.2.2"
+            },
+            {
+              "purl": "pkg:npm/function-bind",
+              "version": "1.1.2"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/get-intrinsic",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-09-29",
+          "trees": 1658,
+          "path": [
+            {
+              "purl": "pkg:npm/set-function-length",
+              "version": "1.2.2"
+            },
+            {
+              "purl": "pkg:npm/get-intrinsic",
+              "version": "1.3.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/gopd",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-12-04",
+          "trees": 1658,
+          "path": [
+            {
+              "purl": "pkg:npm/set-function-length",
+              "version": "1.2.2"
+            },
+            {
+              "purl": "pkg:npm/gopd",
+              "version": "1.2.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/has-property-descriptors",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-13",
+          "trees": 1658,
+          "path": [
+            {
+              "purl": "pkg:npm/set-function-length",
+              "version": "1.2.2"
+            },
+            {
+              "purl": "pkg:npm/has-property-descriptors",
+              "version": "1.0.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/call-bind",
+      "line": "1",
+      "trees": 1657,
+      "oldLineCount": 4,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/call-bind-apply-helpers",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-02-12",
+          "trees": 1657,
+          "path": [
+            {
+              "purl": "pkg:npm/call-bind",
+              "version": "1.0.9"
+            },
+            {
+              "purl": "pkg:npm/call-bind-apply-helpers",
+              "version": "1.0.2"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/es-define-property",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-12-06",
+          "trees": 1657,
+          "path": [
+            {
+              "purl": "pkg:npm/call-bind",
+              "version": "1.0.9"
+            },
+            {
+              "purl": "pkg:npm/es-define-property",
+              "version": "1.0.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/get-intrinsic",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-09-29",
+          "trees": 1657,
+          "path": [
+            {
+              "purl": "pkg:npm/call-bind",
+              "version": "1.0.9"
+            },
+            {
+              "purl": "pkg:npm/get-intrinsic",
+              "version": "1.3.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/set-function-length",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-03-09",
+          "trees": 1657,
+          "path": [
+            {
+              "purl": "pkg:npm/call-bind",
+              "version": "1.0.9"
+            },
+            {
+              "purl": "pkg:npm/set-function-length",
+              "version": "1.2.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/side-channel-map",
+      "line": "1",
+      "trees": 1626,
+      "oldLineCount": 3,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/call-bound",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-03-03",
+          "trees": 1626,
+          "path": [
+            {
+              "purl": "pkg:npm/side-channel-map",
+              "version": "1.0.1"
+            },
+            {
+              "purl": "pkg:npm/call-bound",
+              "version": "1.0.4"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/es-errors",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-05",
+          "trees": 1626,
+          "path": [
+            {
+              "purl": "pkg:npm/side-channel-map",
+              "version": "1.0.1"
+            },
+            {
+              "purl": "pkg:npm/es-errors",
+              "version": "1.3.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/get-intrinsic",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-09-29",
+          "trees": 1626,
+          "path": [
+            {
+              "purl": "pkg:npm/side-channel-map",
+              "version": "1.0.1"
+            },
+            {
+              "purl": "pkg:npm/get-intrinsic",
+              "version": "1.3.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/side-channel-weakmap",
+      "line": "1",
+      "trees": 1625,
+      "oldLineCount": 4,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/call-bound",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-03-03",
+          "trees": 1625,
+          "path": [
+            {
+              "purl": "pkg:npm/side-channel-weakmap",
+              "version": "1.0.2"
+            },
+            {
+              "purl": "pkg:npm/call-bound",
+              "version": "1.0.4"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/es-errors",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-05",
+          "trees": 1625,
+          "path": [
+            {
+              "purl": "pkg:npm/side-channel-weakmap",
+              "version": "1.0.2"
+            },
+            {
+              "purl": "pkg:npm/es-errors",
+              "version": "1.3.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/get-intrinsic",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-09-29",
+          "trees": 1625,
+          "path": [
+            {
+              "purl": "pkg:npm/side-channel-weakmap",
+              "version": "1.0.2"
+            },
+            {
+              "purl": "pkg:npm/get-intrinsic",
+              "version": "1.3.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/side-channel-map",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-12-11",
+          "trees": 1625,
+          "path": [
+            {
+              "purl": "pkg:npm/side-channel-weakmap",
+              "version": "1.0.2"
+            },
+            {
+              "purl": "pkg:npm/side-channel-map",
+              "version": "1.0.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/side-channel-list",
+      "line": "1",
+      "trees": 1625,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/es-errors",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-05",
+          "trees": 1625,
+          "path": [
+            {
+              "purl": "pkg:npm/side-channel-list",
+              "version": "1.0.1"
+            },
+            {
+              "purl": "pkg:npm/es-errors",
+              "version": "1.3.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/side-channel",
+      "line": "1",
+      "trees": 1624,
+      "oldLineCount": 3,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/es-errors",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-05",
+          "trees": 1624,
+          "path": [
+            {
+              "purl": "pkg:npm/side-channel",
+              "version": "1.1.1"
+            },
+            {
+              "purl": "pkg:npm/es-errors",
+              "version": "1.3.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/side-channel-map",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-12-11",
+          "trees": 1624,
+          "path": [
+            {
+              "purl": "pkg:npm/side-channel",
+              "version": "1.1.1"
+            },
+            {
+              "purl": "pkg:npm/side-channel-map",
+              "version": "1.0.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/side-channel-weakmap",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-12-11",
+          "trees": 1624,
+          "path": [
+            {
+              "purl": "pkg:npm/side-channel",
+              "version": "1.1.1"
+            },
+            {
+              "purl": "pkg:npm/side-channel-weakmap",
+              "version": "1.0.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/combined-stream",
+      "line": "1",
+      "trees": 1621,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/delayed-stream",
+          "line": "1",
+          "state": "quiet",
+          "date": "2015-04-30",
+          "trees": 1621,
+          "path": [
+            {
+              "purl": "pkg:npm/combined-stream",
+              "version": "1.0.8"
+            },
+            {
+              "purl": "pkg:npm/delayed-stream",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/to-regex-range",
+      "line": "5",
+      "trees": 1577,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/is-number",
+          "line": "7",
+          "state": "quiet",
+          "date": "2018-07-04",
+          "trees": 1577,
+          "path": [
+            {
+              "purl": "pkg:npm/to-regex-range",
+              "version": "5.0.1"
+            },
+            {
+              "purl": "pkg:npm/is-number",
+              "version": "7.0.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/fill-range",
+      "line": "7",
+      "trees": 1576,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/to-regex-range",
+          "line": "5",
+          "state": "quiet",
+          "date": "2019-04-07",
+          "trees": 1576,
+          "path": [
+            {
+              "purl": "pkg:npm/fill-range",
+              "version": "7.1.1"
+            },
+            {
+              "purl": "pkg:npm/to-regex-range",
+              "version": "5.0.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/braces",
+      "line": "3",
+      "trees": 1575,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/fill-range",
+          "line": "7",
+          "state": "quiet",
+          "date": "2024-05-21",
+          "trees": 1575,
+          "path": [
+            {
+              "purl": "pkg:npm/braces",
+              "version": "3.0.3"
+            },
+            {
+              "purl": "pkg:npm/fill-range",
+              "version": "7.1.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/whatwg-url",
+      "line": "5",
+      "trees": 1550,
+      "oldLineCount": 2,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/tr46",
+          "line": "0.0",
+          "state": "superseded",
+          "date": "2016-01-20",
+          "trees": 1550,
+          "path": [
+            {
+              "purl": "pkg:npm/%40supabase/node-fetch",
+              "version": "2.6.15"
+            },
+            {
+              "purl": "pkg:npm/whatwg-url",
+              "version": "5.0.0"
+            },
+            {
+              "purl": "pkg:npm/tr46",
+              "version": "0.0.3"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/webidl-conversions",
+          "line": "3",
+          "state": "superseded",
+          "date": "2016-01-04",
+          "trees": 1550,
+          "path": [
+            {
+              "purl": "pkg:npm/%40supabase/node-fetch",
+              "version": "2.6.15"
+            },
+            {
+              "purl": "pkg:npm/whatwg-url",
+              "version": "5.0.0"
+            },
+            {
+              "purl": "pkg:npm/webidl-conversions",
+              "version": "3.0.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/node-fetch",
+      "line": "2",
+      "trees": 1548,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/whatwg-url",
+          "line": "5",
+          "state": "superseded",
+          "date": "2017-05-26",
+          "trees": 1548,
+          "path": [
+            {
+              "purl": "pkg:npm/%402captcha/captcha-solver",
+              "version": "1.4.0"
+            },
+            {
+              "purl": "pkg:npm/node-fetch",
+              "version": "2.7.0"
+            },
+            {
+              "purl": "pkg:npm/whatwg-url",
+              "version": "5.0.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/readable-stream",
+      "line": "2",
+      "trees": 1453,
+      "oldLineCount": 6,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/core-util-is",
+          "line": "1",
+          "state": "quiet",
+          "date": "2021-08-31",
+          "trees": 1453,
+          "path": [
+            {
+              "purl": "pkg:npm/%40httptoolkit/websocket-stream",
+              "version": "6.0.1"
+            },
+            {
+              "purl": "pkg:npm/readable-stream",
+              "version": "2.3.8"
+            },
+            {
+              "purl": "pkg:npm/core-util-is",
+              "version": "1.0.3"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/inherits",
+          "line": "2",
+          "state": "quiet",
+          "date": "2019-06-19",
+          "trees": 1453,
+          "path": [
+            {
+              "purl": "pkg:npm/%40httptoolkit/websocket-stream",
+              "version": "6.0.1"
+            },
+            {
+              "purl": "pkg:npm/readable-stream",
+              "version": "2.3.8"
+            },
+            {
+              "purl": "pkg:npm/inherits",
+              "version": "2.0.4"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/isarray",
+          "line": "1",
+          "state": "superseded",
+          "date": "2015-12-10",
+          "trees": 1453,
+          "path": [
+            {
+              "purl": "pkg:npm/%40httptoolkit/websocket-stream",
+              "version": "6.0.1"
+            },
+            {
+              "purl": "pkg:npm/readable-stream",
+              "version": "2.3.8"
+            },
+            {
+              "purl": "pkg:npm/isarray",
+              "version": "1.0.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/process-nextick-args",
+          "line": "2",
+          "state": "quiet",
+          "date": "2019-06-19",
+          "trees": 1453,
+          "path": [
+            {
+              "purl": "pkg:npm/%40httptoolkit/websocket-stream",
+              "version": "6.0.1"
+            },
+            {
+              "purl": "pkg:npm/readable-stream",
+              "version": "2.3.8"
+            },
+            {
+              "purl": "pkg:npm/process-nextick-args",
+              "version": "2.0.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/safe-buffer",
+          "line": "5",
+          "state": "quiet",
+          "date": "2020-05-10",
+          "trees": 1453,
+          "path": [
+            {
+              "purl": "pkg:npm/%40httptoolkit/websocket-stream",
+              "version": "6.0.1"
+            },
+            {
+              "purl": "pkg:npm/readable-stream",
+              "version": "2.3.8"
+            },
+            {
+              "purl": "pkg:npm/safe-buffer",
+              "version": "5.1.2"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/util-deprecate",
+          "line": "1",
+          "state": "quiet",
+          "date": "2015-10-07",
+          "trees": 1453,
+          "path": [
+            {
+              "purl": "pkg:npm/%40httptoolkit/websocket-stream",
+              "version": "6.0.1"
+            },
+            {
+              "purl": "pkg:npm/readable-stream",
+              "version": "2.3.8"
+            },
+            {
+              "purl": "pkg:npm/util-deprecate",
+              "version": "1.0.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/inflight",
+      "line": "1",
+      "trees": 1453,
+      "oldLineCount": 2,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/once",
+          "line": "1",
+          "state": "quiet",
+          "date": "2016-09-06",
+          "trees": 1453,
+          "path": [
+            {
+              "purl": "pkg:npm/inflight",
+              "version": "1.0.6"
+            },
+            {
+              "purl": "pkg:npm/once",
+              "version": "1.4.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/wrappy",
+          "line": "1",
+          "state": "quiet",
+          "date": "2016-05-17",
+          "trees": 1453,
+          "path": [
+            {
+              "purl": "pkg:npm/inflight",
+              "version": "1.0.6"
+            },
+            {
+              "purl": "pkg:npm/wrappy",
+              "version": "1.0.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/wrap-ansi",
+      "line": "7",
+      "trees": 1407,
+      "oldLineCount": 3,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/ansi-styles",
+          "line": "4",
+          "state": "superseded",
+          "date": "2020-10-04",
+          "trees": 1407,
+          "path": [
+            {
+              "purl": "pkg:npm/%40aws-cdk/toolkit-lib",
+              "version": "1.49.0"
+            },
+            {
+              "purl": "pkg:npm/wrap-ansi",
+              "version": "7.0.0"
+            },
+            {
+              "purl": "pkg:npm/ansi-styles",
+              "version": "4.3.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/string-width",
+          "line": "4",
+          "state": "superseded",
+          "date": "2021-09-23",
+          "trees": 1407,
+          "path": [
+            {
+              "purl": "pkg:npm/%40aws-cdk/toolkit-lib",
+              "version": "1.49.0"
+            },
+            {
+              "purl": "pkg:npm/wrap-ansi",
+              "version": "7.0.0"
+            },
+            {
+              "purl": "pkg:npm/string-width",
+              "version": "4.2.3"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/strip-ansi",
+          "line": "6",
+          "state": "superseded",
+          "date": "2021-09-23",
+          "trees": 1407,
+          "path": [
+            {
+              "purl": "pkg:npm/%40aws-cdk/toolkit-lib",
+              "version": "1.49.0"
+            },
+            {
+              "purl": "pkg:npm/wrap-ansi",
+              "version": "7.0.0"
+            },
+            {
+              "purl": "pkg:npm/strip-ansi",
+              "version": "6.0.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/micromatch",
+      "line": "4",
+      "trees": 1400,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/braces",
+          "line": "3",
+          "state": "quiet",
+          "date": "2024-05-21",
+          "trees": 1400,
+          "path": [
+            {
+              "purl": "pkg:npm/micromatch",
+              "version": "4.0.8"
+            },
+            {
+              "purl": "pkg:npm/braces",
+              "version": "3.0.3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/debug",
+      "line": "2",
+      "trees": 1383,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/ms",
+          "line": "2",
+          "state": "quiet",
+          "date": "2020-12-08",
+          "trees": 1383,
+          "path": [
+            {
+              "purl": "pkg:npm/%40alicloud/log",
+              "version": "1.2.7"
+            },
+            {
+              "purl": "pkg:npm/debug",
+              "version": "2.6.9"
+            },
+            {
+              "purl": "pkg:npm/ms",
+              "version": "2.0.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/glob",
+      "line": "7",
+      "trees": 1366,
+      "oldLineCount": 5,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/fs.realpath",
+          "line": "1",
+          "state": "quiet",
+          "date": "2016-06-15",
+          "trees": 1366,
+          "path": [
+            {
+              "purl": "pkg:npm/%40alexlafroscia/yaml-merge",
+              "version": "4.1.0"
+            },
+            {
+              "purl": "pkg:npm/glob",
+              "version": "7.2.3"
+            },
+            {
+              "purl": "pkg:npm/fs.realpath",
+              "version": "1.0.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/inflight",
+          "line": "1",
+          "state": "quiet",
+          "date": "2016-10-13",
+          "trees": 1366,
+          "path": [
+            {
+              "purl": "pkg:npm/%40alexlafroscia/yaml-merge",
+              "version": "4.1.0"
+            },
+            {
+              "purl": "pkg:npm/glob",
+              "version": "7.2.3"
+            },
+            {
+              "purl": "pkg:npm/inflight",
+              "version": "1.0.6"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/inherits",
+          "line": "2",
+          "state": "quiet",
+          "date": "2019-06-19",
+          "trees": 1366,
+          "path": [
+            {
+              "purl": "pkg:npm/%40alexlafroscia/yaml-merge",
+              "version": "4.1.0"
+            },
+            {
+              "purl": "pkg:npm/glob",
+              "version": "7.2.3"
+            },
+            {
+              "purl": "pkg:npm/inherits",
+              "version": "2.0.4"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/once",
+          "line": "1",
+          "state": "quiet",
+          "date": "2016-09-06",
+          "trees": 1366,
+          "path": [
+            {
+              "purl": "pkg:npm/%40alexlafroscia/yaml-merge",
+              "version": "4.1.0"
+            },
+            {
+              "purl": "pkg:npm/glob",
+              "version": "7.2.3"
+            },
+            {
+              "purl": "pkg:npm/once",
+              "version": "1.4.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/path-is-absolute",
+          "line": "1",
+          "state": "superseded",
+          "date": "2016-09-30",
+          "trees": 1366,
+          "path": [
+            {
+              "purl": "pkg:npm/%40alexlafroscia/yaml-merge",
+              "version": "4.1.0"
+            },
+            {
+              "purl": "pkg:npm/glob",
+              "version": "7.2.3"
+            },
+            {
+              "purl": "pkg:npm/path-is-absolute",
+              "version": "1.0.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/prop-types",
+      "line": "15",
+      "trees": 1364,
+      "oldLineCount": 3,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/loose-envify",
+          "line": "1",
+          "state": "quiet",
+          "date": "2018-07-10",
+          "trees": 1364,
+          "path": [
+            {
+              "purl": "pkg:npm/prop-types",
+              "version": "15.8.1"
+            },
+            {
+              "purl": "pkg:npm/loose-envify",
+              "version": "1.4.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/object-assign",
+          "line": "4",
+          "state": "quiet",
+          "date": "2017-01-16",
+          "trees": 1364,
+          "path": [
+            {
+              "purl": "pkg:npm/prop-types",
+              "version": "15.8.1"
+            },
+            {
+              "purl": "pkg:npm/object-assign",
+              "version": "4.1.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/react-is",
+          "line": "16",
+          "state": "superseded",
+          "date": "2020-03-19",
+          "trees": 1364,
+          "path": [
+            {
+              "purl": "pkg:npm/prop-types",
+              "version": "15.8.1"
+            },
+            {
+              "purl": "pkg:npm/react-is",
+              "version": "16.13.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/glob-parent",
+      "line": "5",
+      "trees": 1358,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/is-glob",
+          "line": "4",
+          "state": "quiet",
+          "date": "2021-09-29",
+          "trees": 1358,
+          "path": [
+            {
+              "purl": "pkg:npm/%40lerna/project",
+              "version": "6.4.1"
+            },
+            {
+              "purl": "pkg:npm/glob-parent",
+              "version": "5.1.2"
+            },
+            {
+              "purl": "pkg:npm/is-glob",
+              "version": "4.0.3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/%40babel/generator",
+      "line": "7",
+      "trees": 1322,
+      "oldLineCount": 3,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/%40jridgewell/gen-mapping",
+          "line": "0.3",
+          "state": "quiet",
+          "date": "2025-08-12",
+          "trees": 1322,
+          "path": [
+            {
+              "purl": "pkg:npm/%40ant-design/pro-cli",
+              "version": "3.4.0"
+            },
+            {
+              "purl": "pkg:npm/%40babel/generator",
+              "version": "7.29.21"
+            },
+            {
+              "purl": "pkg:npm/%40jridgewell/gen-mapping",
+              "version": "0.3.13"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/%40jridgewell/trace-mapping",
+          "line": "0.3",
+          "state": "quiet",
+          "date": "2025-09-10",
+          "trees": 1322,
+          "path": [
+            {
+              "purl": "pkg:npm/%40ant-design/pro-cli",
+              "version": "3.4.0"
+            },
+            {
+              "purl": "pkg:npm/%40babel/generator",
+              "version": "7.29.21"
+            },
+            {
+              "purl": "pkg:npm/%40jridgewell/trace-mapping",
+              "version": "0.3.31"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/jsesc",
+          "line": "3",
+          "state": "quiet",
+          "date": "2024-12-11",
+          "trees": 1322,
+          "path": [
+            {
+              "purl": "pkg:npm/%40ant-design/pro-cli",
+              "version": "3.4.0"
+            },
+            {
+              "purl": "pkg:npm/%40babel/generator",
+              "version": "7.29.21"
+            },
+            {
+              "purl": "pkg:npm/jsesc",
+              "version": "3.1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/end-of-stream",
+      "line": "1",
+      "trees": 1313,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/once",
+          "line": "1",
+          "state": "quiet",
+          "date": "2016-09-06",
+          "trees": 1313,
+          "path": [
+            {
+              "purl": "pkg:npm/end-of-stream",
+              "version": "1.4.5"
+            },
+            {
+              "purl": "pkg:npm/once",
+              "version": "1.4.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/%40babel/traverse",
+      "line": "7",
+      "trees": 1307,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/debug",
+          "line": "4",
+          "state": "quiet",
+          "date": "2025-09-13",
+          "trees": 1307,
+          "path": [
+            {
+              "purl": "pkg:npm/%40amplitude/ampli",
+              "version": "1.36.11"
+            },
+            {
+              "purl": "pkg:npm/%40babel/traverse",
+              "version": "7.29.20"
+            },
+            {
+              "purl": "pkg:npm/debug",
+              "version": "4.4.3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/for-each",
+      "line": "0.3",
+      "trees": 1264,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/is-callable",
+          "line": "1",
+          "state": "quiet",
+          "date": "2022-09-23",
+          "trees": 1264,
+          "path": [
+            {
+              "purl": "pkg:npm/for-each",
+              "version": "0.3.5"
+            },
+            {
+              "purl": "pkg:npm/is-callable",
+              "version": "1.2.7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/available-typed-arrays",
+      "line": "1",
+      "trees": 1263,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/possible-typed-array-names",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-02-07",
+          "trees": 1263,
+          "path": [
+            {
+              "purl": "pkg:npm/available-typed-arrays",
+              "version": "1.0.7"
+            },
+            {
+              "purl": "pkg:npm/possible-typed-array-names",
+              "version": "1.1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/which-typed-array",
+      "line": "1",
+      "trees": 1262,
+      "oldLineCount": 6,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/available-typed-arrays",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-19",
+          "trees": 1262,
+          "path": [
+            {
+              "purl": "pkg:npm/which-typed-array",
+              "version": "1.1.24"
+            },
+            {
+              "purl": "pkg:npm/available-typed-arrays",
+              "version": "1.0.7"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/call-bound",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-03-03",
+          "trees": 1262,
+          "path": [
+            {
+              "purl": "pkg:npm/which-typed-array",
+              "version": "1.1.24"
+            },
+            {
+              "purl": "pkg:npm/call-bound",
+              "version": "1.0.4"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/for-each",
+          "line": "0.3",
+          "state": "quiet",
+          "date": "2025-02-11",
+          "trees": 1262,
+          "path": [
+            {
+              "purl": "pkg:npm/which-typed-array",
+              "version": "1.1.24"
+            },
+            {
+              "purl": "pkg:npm/for-each",
+              "version": "0.3.5"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/get-proto",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-01-02",
+          "trees": 1262,
+          "path": [
+            {
+              "purl": "pkg:npm/which-typed-array",
+              "version": "1.1.24"
+            },
+            {
+              "purl": "pkg:npm/get-proto",
+              "version": "1.0.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/gopd",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-12-04",
+          "trees": 1262,
+          "path": [
+            {
+              "purl": "pkg:npm/which-typed-array",
+              "version": "1.1.24"
+            },
+            {
+              "purl": "pkg:npm/gopd",
+              "version": "1.2.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/has-tostringtag",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-01",
+          "trees": 1262,
+          "path": [
+            {
+              "purl": "pkg:npm/which-typed-array",
+              "version": "1.1.24"
+            },
+            {
+              "purl": "pkg:npm/has-tostringtag",
+              "version": "1.0.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/ajv",
+      "line": "8",
+      "trees": 1238,
+      "oldLineCount": 2,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/json-schema-traverse",
+          "line": "1",
+          "state": "quiet",
+          "date": "2020-12-13",
+          "trees": 1238,
+          "path": [
+            {
+              "purl": "pkg:npm/ajv",
+              "version": "8.21.0"
+            },
+            {
+              "purl": "pkg:npm/json-schema-traverse",
+              "version": "1.0.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/require-from-string",
+          "line": "2",
+          "state": "quiet",
+          "date": "2018-04-09",
+          "trees": 1238,
+          "path": [
+            {
+              "purl": "pkg:npm/ajv",
+              "version": "8.21.0"
+            },
+            {
+              "purl": "pkg:npm/require-from-string",
+              "version": "2.0.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/fastq",
+      "line": "1",
+      "trees": 1236,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/reusify",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-02-25",
+          "trees": 1236,
+          "path": [
+            {
+              "purl": "pkg:npm/fastq",
+              "version": "1.20.5"
+            },
+            {
+              "purl": "pkg:npm/reusify",
+              "version": "1.1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/form-data",
+      "line": "4",
+      "trees": 1220,
+      "oldLineCount": 4,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/asynckit",
+          "line": "0.4",
+          "state": "superseded",
+          "date": "2016-06-14",
+          "trees": 1220,
+          "path": [
+            {
+              "purl": "pkg:npm/form-data",
+              "version": "4.0.7"
+            },
+            {
+              "purl": "pkg:npm/asynckit",
+              "version": "0.4.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/combined-stream",
+          "line": "1",
+          "state": "quiet",
+          "date": "2019-05-12",
+          "trees": 1220,
+          "path": [
+            {
+              "purl": "pkg:npm/form-data",
+              "version": "4.0.7"
+            },
+            {
+              "purl": "pkg:npm/combined-stream",
+              "version": "1.0.8"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/es-set-tostringtag",
+          "line": "2",
+          "state": "quiet",
+          "date": "2025-01-02",
+          "trees": 1220,
+          "path": [
+            {
+              "purl": "pkg:npm/form-data",
+              "version": "4.0.7"
+            },
+            {
+              "purl": "pkg:npm/es-set-tostringtag",
+              "version": "2.1.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/mime-types",
+          "line": "2",
+          "state": "superseded",
+          "date": "2022-03-12",
+          "trees": 1220,
+          "path": [
+            {
+              "purl": "pkg:npm/form-data",
+              "version": "4.0.7"
+            },
+            {
+              "purl": "pkg:npm/mime-types",
+              "version": "2.1.35"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/update-browserslist-db",
+      "line": "1",
+      "trees": 1212,
+      "oldLineCount": 2,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/escalade",
+          "line": "3",
+          "state": "quiet",
+          "date": "2024-08-29",
+          "trees": 1212,
+          "path": [
+            {
+              "purl": "pkg:npm/update-browserslist-db",
+              "version": "1.4.1"
+            },
+            {
+              "purl": "pkg:npm/escalade",
+              "version": "3.2.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/picocolors",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-10-16",
+          "trees": 1212,
+          "path": [
+            {
+              "purl": "pkg:npm/update-browserslist-db",
+              "version": "1.4.1"
+            },
+            {
+              "purl": "pkg:npm/picocolors",
+              "version": "1.1.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/run-parallel",
+      "line": "1",
+      "trees": 1164,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/queue-microtask",
+          "line": "1",
+          "state": "quiet",
+          "date": "2021-03-22",
+          "trees": 1164,
+          "path": [
+            {
+              "purl": "pkg:npm/run-parallel",
+              "version": "1.2.0"
+            },
+            {
+              "purl": "pkg:npm/queue-microtask",
+              "version": "1.2.3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/%40nodelib/fs.scandir",
+      "line": "2",
+      "trees": 1145,
+      "oldLineCount": 2,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/%40nodelib/fs.stat",
+          "line": "2",
+          "state": "superseded",
+          "date": "2021-06-04",
+          "trees": 1145,
+          "path": [
+            {
+              "purl": "pkg:npm/%40toptal/davinci-monorepo",
+              "version": "13.0.1"
+            },
+            {
+              "purl": "pkg:npm/%40nodelib/fs.walk",
+              "version": "1.2.8"
+            },
+            {
+              "purl": "pkg:npm/%40nodelib/fs.scandir",
+              "version": "2.1.5"
+            },
+            {
+              "purl": "pkg:npm/%40nodelib/fs.stat",
+              "version": "2.0.5"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/run-parallel",
+          "line": "1",
+          "state": "quiet",
+          "date": "2021-02-10",
+          "trees": 1145,
+          "path": [
+            {
+              "purl": "pkg:npm/%40toptal/davinci-monorepo",
+              "version": "13.0.1"
+            },
+            {
+              "purl": "pkg:npm/%40nodelib/fs.walk",
+              "version": "1.2.8"
+            },
+            {
+              "purl": "pkg:npm/%40nodelib/fs.scandir",
+              "version": "2.1.5"
+            },
+            {
+              "purl": "pkg:npm/run-parallel",
+              "version": "1.2.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/%40nodelib/fs.walk",
+      "line": "1",
+      "trees": 1145,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/%40nodelib/fs.scandir",
+          "line": "2",
+          "state": "superseded",
+          "date": "2021-06-04",
+          "trees": 1145,
+          "path": [
+            {
+              "purl": "pkg:npm/%40toptal/davinci-monorepo",
+              "version": "13.0.1"
+            },
+            {
+              "purl": "pkg:npm/%40nodelib/fs.walk",
+              "version": "1.2.8"
+            },
+            {
+              "purl": "pkg:npm/%40nodelib/fs.scandir",
+              "version": "2.1.5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/fast-glob",
+      "line": "3",
+      "trees": 1132,
+      "oldLineCount": 5,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/%40nodelib/fs.stat",
+          "line": "2",
+          "state": "superseded",
+          "date": "2021-06-04",
+          "trees": 1132,
+          "path": [
+            {
+              "purl": "pkg:npm/fast-glob",
+              "version": "3.3.3"
+            },
+            {
+              "purl": "pkg:npm/%40nodelib/fs.stat",
+              "version": "2.0.5"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/%40nodelib/fs.walk",
+          "line": "1",
+          "state": "superseded",
+          "date": "2021-07-08",
+          "trees": 1132,
+          "path": [
+            {
+              "purl": "pkg:npm/fast-glob",
+              "version": "3.3.3"
+            },
+            {
+              "purl": "pkg:npm/%40nodelib/fs.walk",
+              "version": "1.2.8"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/glob-parent",
+          "line": "5",
+          "state": "superseded",
+          "date": "2021-03-06",
+          "trees": 1132,
+          "path": [
+            {
+              "purl": "pkg:npm/fast-glob",
+              "version": "3.3.3"
+            },
+            {
+              "purl": "pkg:npm/glob-parent",
+              "version": "5.1.2"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/merge2",
+          "line": "1",
+          "state": "quiet",
+          "date": "2020-06-03",
+          "trees": 1132,
+          "path": [
+            {
+              "purl": "pkg:npm/fast-glob",
+              "version": "3.3.3"
+            },
+            {
+              "purl": "pkg:npm/merge2",
+              "version": "1.4.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/micromatch",
+          "line": "4",
+          "state": "quiet",
+          "date": "2024-08-23",
+          "trees": 1132,
+          "path": [
+            {
+              "purl": "pkg:npm/fast-glob",
+              "version": "3.3.3"
+            },
+            {
+              "purl": "pkg:npm/micromatch",
+              "version": "4.0.8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/jsonfile",
+      "line": "6",
+      "trees": 1117,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/universalify",
+          "line": "2",
+          "state": "quiet",
+          "date": "2023-11-01",
+          "trees": 1117,
+          "path": [
+            {
+              "purl": "pkg:npm/jsonfile",
+              "version": "6.2.1"
+            },
+            {
+              "purl": "pkg:npm/universalify",
+              "version": "2.0.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/cliui",
+      "line": "8",
+      "trees": 1105,
+      "oldLineCount": 3,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/string-width",
+          "line": "4",
+          "state": "superseded",
+          "date": "2021-09-23",
+          "trees": 1105,
+          "path": [
+            {
+              "purl": "pkg:npm/meta-bolt",
+              "version": "0.0.17"
+            },
+            {
+              "purl": "pkg:npm/cliui",
+              "version": "8.0.1"
+            },
+            {
+              "purl": "pkg:npm/string-width",
+              "version": "4.2.3"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/strip-ansi",
+          "line": "6",
+          "state": "superseded",
+          "date": "2021-09-23",
+          "trees": 1105,
+          "path": [
+            {
+              "purl": "pkg:npm/meta-bolt",
+              "version": "0.0.17"
+            },
+            {
+              "purl": "pkg:npm/cliui",
+              "version": "8.0.1"
+            },
+            {
+              "purl": "pkg:npm/strip-ansi",
+              "version": "6.0.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/wrap-ansi",
+          "line": "7",
+          "state": "superseded",
+          "date": "2020-04-22",
+          "trees": 1105,
+          "path": [
+            {
+              "purl": "pkg:npm/meta-bolt",
+              "version": "0.0.17"
+            },
+            {
+              "purl": "pkg:npm/cliui",
+              "version": "8.0.1"
+            },
+            {
+              "purl": "pkg:npm/wrap-ansi",
+              "version": "7.0.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/buffer",
+      "line": "6",
+      "trees": 1083,
+      "oldLineCount": 2,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/base64-js",
+          "line": "1",
+          "state": "quiet",
+          "date": "2020-11-11",
+          "trees": 1083,
+          "path": [
+            {
+              "purl": "pkg:npm/buffer",
+              "version": "6.0.3"
+            },
+            {
+              "purl": "pkg:npm/base64-js",
+              "version": "1.5.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/ieee754",
+          "line": "1",
+          "state": "quiet",
+          "date": "2020-10-27",
+          "trees": 1083,
+          "path": [
+            {
+              "purl": "pkg:npm/buffer",
+              "version": "6.0.3"
+            },
+            {
+              "purl": "pkg:npm/ieee754",
+              "version": "1.2.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/error-ex",
+      "line": "1",
+      "trees": 1080,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/is-arrayish",
+          "line": "0.2",
+          "state": "superseded",
+          "date": "2015-08-31",
+          "trees": 1080,
+          "path": [
+            {
+              "purl": "pkg:npm/error-ex",
+              "version": "1.3.4"
+            },
+            {
+              "purl": "pkg:npm/is-arrayish",
+              "version": "0.2.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/yargs",
+      "line": "17",
+      "trees": 1067,
+      "oldLineCount": 7,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/cliui",
+          "line": "8",
+          "state": "superseded",
+          "date": "2022-10-01",
+          "trees": 1067,
+          "path": [
+            {
+              "purl": "pkg:npm/%40aklinker1/rollup-plugin-visualizer",
+              "version": "5.12.0"
+            },
+            {
+              "purl": "pkg:npm/yargs",
+              "version": "17.7.3"
+            },
+            {
+              "purl": "pkg:npm/cliui",
+              "version": "8.0.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/escalade",
+          "line": "3",
+          "state": "quiet",
+          "date": "2024-08-29",
+          "trees": 1067,
+          "path": [
+            {
+              "purl": "pkg:npm/%40aklinker1/rollup-plugin-visualizer",
+              "version": "5.12.0"
+            },
+            {
+              "purl": "pkg:npm/yargs",
+              "version": "17.7.3"
+            },
+            {
+              "purl": "pkg:npm/escalade",
+              "version": "3.2.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/get-caller-file",
+          "line": "2",
+          "state": "quiet",
+          "date": "2019-03-09",
+          "trees": 1067,
+          "path": [
+            {
+              "purl": "pkg:npm/%40aklinker1/rollup-plugin-visualizer",
+              "version": "5.12.0"
+            },
+            {
+              "purl": "pkg:npm/yargs",
+              "version": "17.7.3"
+            },
+            {
+              "purl": "pkg:npm/get-caller-file",
+              "version": "2.0.5"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/require-directory",
+          "line": "2",
+          "state": "quiet",
+          "date": "2015-05-28",
+          "trees": 1067,
+          "path": [
+            {
+              "purl": "pkg:npm/%40aklinker1/rollup-plugin-visualizer",
+              "version": "5.12.0"
+            },
+            {
+              "purl": "pkg:npm/yargs",
+              "version": "17.7.3"
+            },
+            {
+              "purl": "pkg:npm/require-directory",
+              "version": "2.1.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/string-width",
+          "line": "4",
+          "state": "superseded",
+          "date": "2021-09-23",
+          "trees": 1067,
+          "path": [
+            {
+              "purl": "pkg:npm/%40aklinker1/rollup-plugin-visualizer",
+              "version": "5.12.0"
+            },
+            {
+              "purl": "pkg:npm/yargs",
+              "version": "17.7.3"
+            },
+            {
+              "purl": "pkg:npm/string-width",
+              "version": "4.2.3"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/y18n",
+          "line": "5",
+          "state": "superseded",
+          "date": "2021-04-07",
+          "trees": 1067,
+          "path": [
+            {
+              "purl": "pkg:npm/%40aklinker1/rollup-plugin-visualizer",
+              "version": "5.12.0"
+            },
+            {
+              "purl": "pkg:npm/yargs",
+              "version": "17.7.3"
+            },
+            {
+              "purl": "pkg:npm/y18n",
+              "version": "5.0.8"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/yargs-parser",
+          "line": "21",
+          "state": "superseded",
+          "date": "2022-08-04",
+          "trees": 1067,
+          "path": [
+            {
+              "purl": "pkg:npm/%40aklinker1/rollup-plugin-visualizer",
+              "version": "5.12.0"
+            },
+            {
+              "purl": "pkg:npm/yargs",
+              "version": "17.7.3"
+            },
+            {
+              "purl": "pkg:npm/yargs-parser",
+              "version": "21.1.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/is-regex",
+      "line": "1",
+      "trees": 1063,
+      "oldLineCount": 3,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/call-bound",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-03-03",
+          "trees": 1063,
+          "path": [
+            {
+              "purl": "pkg:npm/is-regex",
+              "version": "1.2.1"
+            },
+            {
+              "purl": "pkg:npm/call-bound",
+              "version": "1.0.4"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/gopd",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-12-04",
+          "trees": 1063,
+          "path": [
+            {
+              "purl": "pkg:npm/is-regex",
+              "version": "1.2.1"
+            },
+            {
+              "purl": "pkg:npm/gopd",
+              "version": "1.2.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/has-tostringtag",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-01",
+          "trees": 1063,
+          "path": [
+            {
+              "purl": "pkg:npm/is-regex",
+              "version": "1.2.1"
+            },
+            {
+              "purl": "pkg:npm/has-tostringtag",
+              "version": "1.0.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/qs",
+      "line": "6",
+      "trees": 1063,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/es-define-property",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-12-06",
+          "trees": 1063,
+          "path": [
+            {
+              "purl": "pkg:npm/qs",
+              "version": "6.17.2"
+            },
+            {
+              "purl": "pkg:npm/es-define-property",
+              "version": "1.0.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/agent-base",
+      "line": "6",
+      "trees": 1054,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/debug",
+          "line": "4",
+          "state": "quiet",
+          "date": "2025-09-13",
+          "trees": 1054,
+          "path": [
+            {
+              "purl": "pkg:npm/browserstack-local",
+              "version": "1.5.17"
+            },
+            {
+              "purl": "pkg:npm/agent-base",
+              "version": "6.0.2"
+            },
+            {
+              "purl": "pkg:npm/debug",
+              "version": "4.4.3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/https-proxy-agent",
+      "line": "5",
+      "trees": 1051,
+      "oldLineCount": 2,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/agent-base",
+          "line": "6",
+          "state": "superseded",
+          "date": "2020-10-23",
+          "trees": 1051,
+          "path": [
+            {
+              "purl": "pkg:npm/%40achingbrain/semantic-release-github",
+              "version": "0.0.2"
+            },
+            {
+              "purl": "pkg:npm/https-proxy-agent",
+              "version": "5.0.1"
+            },
+            {
+              "purl": "pkg:npm/agent-base",
+              "version": "6.0.2"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/debug",
+          "line": "4",
+          "state": "quiet",
+          "date": "2025-09-13",
+          "trees": 1051,
+          "path": [
+            {
+              "purl": "pkg:npm/%40achingbrain/semantic-release-github",
+              "version": "0.0.2"
+            },
+            {
+              "purl": "pkg:npm/https-proxy-agent",
+              "version": "5.0.1"
+            },
+            {
+              "purl": "pkg:npm/debug",
+              "version": "4.4.3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/define-properties",
+      "line": "1",
+      "trees": 1021,
+      "oldLineCount": 3,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/define-data-property",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-13",
+          "trees": 1021,
+          "path": [
+            {
+              "purl": "pkg:npm/define-properties",
+              "version": "1.2.1"
+            },
+            {
+              "purl": "pkg:npm/define-data-property",
+              "version": "1.1.4"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/has-property-descriptors",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-13",
+          "trees": 1021,
+          "path": [
+            {
+              "purl": "pkg:npm/define-properties",
+              "version": "1.2.1"
+            },
+            {
+              "purl": "pkg:npm/has-property-descriptors",
+              "version": "1.0.2"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/object-keys",
+          "line": "1",
+          "state": "quiet",
+          "date": "2019-04-07",
+          "trees": 1021,
+          "path": [
+            {
+              "purl": "pkg:npm/define-properties",
+              "version": "1.2.1"
+            },
+            {
+              "purl": "pkg:npm/object-keys",
+              "version": "1.1.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/tinyglobby",
+      "line": "0.2",
+      "trees": 1020,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/fdir",
+          "line": "6",
+          "state": "quiet",
+          "date": "2025-08-14",
+          "trees": 1020,
+          "path": [
+            {
+              "purl": "pkg:npm/tinyglobby",
+              "version": "0.2.17"
+            },
+            {
+              "purl": "pkg:npm/fdir",
+              "version": "6.5.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/http-errors",
+      "line": "2",
+      "trees": 1015,
+      "oldLineCount": 5,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/depd",
+          "line": "2",
+          "state": "quiet",
+          "date": "2018-10-26",
+          "trees": 1015,
+          "path": [
+            {
+              "purl": "pkg:npm/http-errors",
+              "version": "2.0.1"
+            },
+            {
+              "purl": "pkg:npm/depd",
+              "version": "2.0.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/inherits",
+          "line": "2",
+          "state": "quiet",
+          "date": "2019-06-19",
+          "trees": 1015,
+          "path": [
+            {
+              "purl": "pkg:npm/http-errors",
+              "version": "2.0.1"
+            },
+            {
+              "purl": "pkg:npm/inherits",
+              "version": "2.0.4"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/setprototypeof",
+          "line": "1",
+          "state": "quiet",
+          "date": "2019-07-18",
+          "trees": 1015,
+          "path": [
+            {
+              "purl": "pkg:npm/http-errors",
+              "version": "2.0.1"
+            },
+            {
+              "purl": "pkg:npm/setprototypeof",
+              "version": "1.2.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/statuses",
+          "line": "2",
+          "state": "superseded",
+          "date": "2025-06-06",
+          "trees": 1015,
+          "path": [
+            {
+              "purl": "pkg:npm/http-errors",
+              "version": "2.0.1"
+            },
+            {
+              "purl": "pkg:npm/statuses",
+              "version": "2.0.2"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/toidentifier",
+          "line": "1",
+          "state": "quiet",
+          "date": "2021-11-14",
+          "trees": 1015,
+          "path": [
+            {
+              "purl": "pkg:npm/http-errors",
+              "version": "2.0.1"
+            },
+            {
+              "purl": "pkg:npm/toidentifier",
+              "version": "1.0.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/%40jridgewell/remapping",
+      "line": "2",
+      "trees": 1012,
+      "oldLineCount": 2,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/%40jridgewell/gen-mapping",
+          "line": "0.3",
+          "state": "quiet",
+          "date": "2025-08-12",
+          "trees": 1012,
+          "path": [
+            {
+              "purl": "pkg:npm/%40jridgewell/remapping",
+              "version": "2.3.5"
+            },
+            {
+              "purl": "pkg:npm/%40jridgewell/gen-mapping",
+              "version": "0.3.13"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/%40jridgewell/trace-mapping",
+          "line": "0.3",
+          "state": "quiet",
+          "date": "2025-09-10",
+          "trees": 1012,
+          "path": [
+            {
+              "purl": "pkg:npm/%40jridgewell/remapping",
+              "version": "2.3.5"
+            },
+            {
+              "purl": "pkg:npm/%40jridgewell/trace-mapping",
+              "version": "0.3.31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/typed-array-buffer",
+      "line": "1",
+      "trees": 1004,
+      "oldLineCount": 3,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/call-bound",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-03-03",
+          "trees": 1004,
+          "path": [
+            {
+              "purl": "pkg:npm/typed-array-buffer",
+              "version": "1.0.3"
+            },
+            {
+              "purl": "pkg:npm/call-bound",
+              "version": "1.0.4"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/es-errors",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-05",
+          "trees": 1004,
+          "path": [
+            {
+              "purl": "pkg:npm/typed-array-buffer",
+              "version": "1.0.3"
+            },
+            {
+              "purl": "pkg:npm/es-errors",
+              "version": "1.3.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/is-typed-array",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-12-18",
+          "trees": 1004,
+          "path": [
+            {
+              "purl": "pkg:npm/typed-array-buffer",
+              "version": "1.0.3"
+            },
+            {
+              "purl": "pkg:npm/is-typed-array",
+              "version": "1.1.15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/onetime",
+      "line": "5",
+      "trees": 1004,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/mimic-fn",
+          "line": "2",
+          "state": "superseded",
+          "date": "2019-03-31",
+          "trees": 1004,
+          "path": [
+            {
+              "purl": "pkg:npm/webpack-plugin-serve",
+              "version": "1.6.0"
+            },
+            {
+              "purl": "pkg:npm/onetime",
+              "version": "5.1.2"
+            },
+            {
+              "purl": "pkg:npm/mimic-fn",
+              "version": "2.1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/safe-regex-test",
+      "line": "1",
+      "trees": 993,
+      "oldLineCount": 3,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/call-bound",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-03-03",
+          "trees": 993,
+          "path": [
+            {
+              "purl": "pkg:npm/safe-regex-test",
+              "version": "1.1.0"
+            },
+            {
+              "purl": "pkg:npm/call-bound",
+              "version": "1.0.4"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/es-errors",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-05",
+          "trees": 993,
+          "path": [
+            {
+              "purl": "pkg:npm/safe-regex-test",
+              "version": "1.1.0"
+            },
+            {
+              "purl": "pkg:npm/es-errors",
+              "version": "1.3.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/is-regex",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-12-12",
+          "trees": 993,
+          "path": [
+            {
+              "purl": "pkg:npm/safe-regex-test",
+              "version": "1.1.0"
+            },
+            {
+              "purl": "pkg:npm/is-regex",
+              "version": "1.2.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/brace-expansion",
+      "line": "2",
+      "trees": 993,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/balanced-match",
+          "line": "1",
+          "state": "superseded",
+          "date": "2021-04-06",
+          "trees": 993,
+          "path": [
+            {
+              "purl": "pkg:npm/%40aws/aws-distro-opentelemetry-node-autoinstrumentation",
+              "version": "0.15.0"
+            },
+            {
+              "purl": "pkg:npm/minimatch",
+              "version": "9.0.9"
+            },
+            {
+              "purl": "pkg:npm/brace-expansion",
+              "version": "2.1.8"
+            },
+            {
+              "purl": "pkg:npm/balanced-match",
+              "version": "1.0.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/https-proxy-agent",
+      "line": "7",
+      "trees": 971,
+      "oldLineCount": 2,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/agent-base",
+          "line": "7",
+          "state": "superseded",
+          "date": "2025-07-07",
+          "trees": 971,
+          "path": [
+            {
+              "purl": "pkg:npm/%40activepieces/pieces-common",
+              "version": "0.12.5"
+            },
+            {
+              "purl": "pkg:npm/https-proxy-agent",
+              "version": "7.0.6"
+            },
+            {
+              "purl": "pkg:npm/agent-base",
+              "version": "7.1.4"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/debug",
+          "line": "4",
+          "state": "quiet",
+          "date": "2025-09-13",
+          "trees": 971,
+          "path": [
+            {
+              "purl": "pkg:npm/%40activepieces/pieces-common",
+              "version": "0.12.5"
+            },
+            {
+              "purl": "pkg:npm/https-proxy-agent",
+              "version": "7.0.6"
+            },
+            {
+              "purl": "pkg:npm/debug",
+              "version": "4.4.3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/on-finished",
+      "line": "2",
+      "trees": 956,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/ee-first",
+          "line": "1",
+          "state": "quiet",
+          "date": "2015-05-25",
+          "trees": 956,
+          "path": [
+            {
+              "purl": "pkg:npm/on-finished",
+              "version": "2.4.2"
+            },
+            {
+              "purl": "pkg:npm/ee-first",
+              "version": "1.1.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/markdown-it-py",
+      "line": "4",
+      "trees": 937,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:pypi/mdurl",
+          "line": "0.1",
+          "state": "quiet",
+          "date": "2022-08-14",
+          "trees": 937,
+          "path": [
+            {
+              "purl": "pkg:pypi/markdown-it-py",
+              "version": "4.4.0"
+            },
+            {
+              "purl": "pkg:pypi/mdurl",
+              "version": "0.1.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/lru-cache",
+      "line": "5",
+      "trees": 926,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/yallist",
+          "line": "3",
+          "state": "superseded",
+          "date": "2019-09-30",
+          "trees": 926,
+          "path": [
+            {
+              "purl": "pkg:npm/%40adobe/aio-lib-ims",
+              "version": "8.1.2"
+            },
+            {
+              "purl": "pkg:npm/lru-cache",
+              "version": "5.1.1"
+            },
+            {
+              "purl": "pkg:npm/yallist",
+              "version": "3.1.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/is-generator-function",
+      "line": "1",
+      "trees": 919,
+      "oldLineCount": 5,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/call-bound",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-03-03",
+          "trees": 919,
+          "path": [
+            {
+              "purl": "pkg:npm/is-generator-function",
+              "version": "1.1.2"
+            },
+            {
+              "purl": "pkg:npm/call-bound",
+              "version": "1.0.4"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/generator-function",
+          "line": "2",
+          "state": "quiet",
+          "date": "2025-09-30",
+          "trees": 919,
+          "path": [
+            {
+              "purl": "pkg:npm/is-generator-function",
+              "version": "1.1.2"
+            },
+            {
+              "purl": "pkg:npm/generator-function",
+              "version": "2.0.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/get-proto",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-01-02",
+          "trees": 919,
+          "path": [
+            {
+              "purl": "pkg:npm/is-generator-function",
+              "version": "1.1.2"
+            },
+            {
+              "purl": "pkg:npm/get-proto",
+              "version": "1.0.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/has-tostringtag",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-02-01",
+          "trees": 919,
+          "path": [
+            {
+              "purl": "pkg:npm/is-generator-function",
+              "version": "1.1.2"
+            },
+            {
+              "purl": "pkg:npm/has-tostringtag",
+              "version": "1.0.2"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/safe-regex-test",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-12-12",
+          "trees": 919,
+          "path": [
+            {
+              "purl": "pkg:npm/is-generator-function",
+              "version": "1.1.2"
+            },
+            {
+              "purl": "pkg:npm/safe-regex-test",
+              "version": "1.1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/parse-json",
+      "line": "5",
+      "trees": 913,
+      "oldLineCount": 3,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/error-ex",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-09-15",
+          "trees": 913,
+          "path": [
+            {
+              "purl": "pkg:npm/%40amoo-miki/jest-config",
+              "version": "27.5.1"
+            },
+            {
+              "purl": "pkg:npm/parse-json",
+              "version": "5.2.0"
+            },
+            {
+              "purl": "pkg:npm/error-ex",
+              "version": "1.3.4"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/json-parse-even-better-errors",
+          "line": "2",
+          "state": "superseded",
+          "date": "2020-09-02",
+          "trees": 913,
+          "path": [
+            {
+              "purl": "pkg:npm/%40amoo-miki/jest-config",
+              "version": "27.5.1"
+            },
+            {
+              "purl": "pkg:npm/parse-json",
+              "version": "5.2.0"
+            },
+            {
+              "purl": "pkg:npm/json-parse-even-better-errors",
+              "version": "2.3.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/lines-and-columns",
+          "line": "1",
+          "state": "superseded",
+          "date": "2021-11-21",
+          "trees": 913,
+          "path": [
+            {
+              "purl": "pkg:npm/%40amoo-miki/jest-config",
+              "version": "27.5.1"
+            },
+            {
+              "purl": "pkg:npm/parse-json",
+              "version": "5.2.0"
+            },
+            {
+              "purl": "pkg:npm/lines-and-columns",
+              "version": "1.2.4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/js-yaml",
+      "line": "4",
+      "trees": 900,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/argparse",
+          "line": "2",
+          "state": "superseded",
+          "date": "2020-08-28",
+          "trees": 900,
+          "path": [
+            {
+              "purl": "pkg:npm/%4011ty/eleventy",
+              "version": "3.2.0"
+            },
+            {
+              "purl": "pkg:npm/js-yaml",
+              "version": "4.3.3"
+            },
+            {
+              "purl": "pkg:npm/argparse",
+              "version": "2.0.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/pump",
+      "line": "3",
+      "trees": 889,
+      "oldLineCount": 2,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/end-of-stream",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-06-16",
+          "trees": 889,
+          "path": [
+            {
+              "purl": "pkg:npm/pump",
+              "version": "3.0.4"
+            },
+            {
+              "purl": "pkg:npm/end-of-stream",
+              "version": "1.4.5"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/once",
+          "line": "1",
+          "state": "quiet",
+          "date": "2016-09-06",
+          "trees": 889,
+          "path": [
+            {
+              "purl": "pkg:npm/pump",
+              "version": "3.0.4"
+            },
+            {
+              "purl": "pkg:npm/once",
+              "version": "1.4.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/ecdsa-sig-formatter",
+      "line": "1",
+      "trees": 887,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/safe-buffer",
+          "line": "5",
+          "state": "quiet",
+          "date": "2020-05-10",
+          "trees": 887,
+          "path": [
+            {
+              "purl": "pkg:npm/ecdsa-sig-formatter",
+              "version": "1.0.11"
+            },
+            {
+              "purl": "pkg:npm/safe-buffer",
+              "version": "5.2.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/%40babel/helper-compilation-targets",
+      "line": "7",
+      "trees": 866,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/lru-cache",
+          "line": "5",
+          "state": "superseded",
+          "date": "2018-11-21",
+          "trees": 866,
+          "path": [
+            {
+              "purl": "pkg:npm/%40babel/plugin-proposal-object-rest-spread",
+              "version": "7.20.7"
+            },
+            {
+              "purl": "pkg:npm/%40babel/helper-compilation-targets",
+              "version": "7.29.17"
+            },
+            {
+              "purl": "pkg:npm/lru-cache",
+              "version": "5.1.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/postcss",
+      "line": "8",
+      "trees": 861,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/picocolors",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-10-16",
+          "trees": 861,
+          "path": [
+            {
+              "purl": "pkg:npm/postcss",
+              "version": "8.5.35"
+            },
+            {
+              "purl": "pkg:npm/picocolors",
+              "version": "1.1.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/jwa",
+      "line": "2",
+      "trees": 860,
+      "oldLineCount": 3,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/buffer-equal-constant-time",
+          "line": "1",
+          "state": "quiet",
+          "date": "2013-12-16",
+          "trees": 860,
+          "path": [
+            {
+              "purl": "pkg:npm/jwa",
+              "version": "2.0.2"
+            },
+            {
+              "purl": "pkg:npm/buffer-equal-constant-time",
+              "version": "1.0.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/ecdsa-sig-formatter",
+          "line": "1",
+          "state": "quiet",
+          "date": "2019-01-25",
+          "trees": 860,
+          "path": [
+            {
+              "purl": "pkg:npm/jwa",
+              "version": "2.0.2"
+            },
+            {
+              "purl": "pkg:npm/ecdsa-sig-formatter",
+              "version": "1.0.11"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/safe-buffer",
+          "line": "5",
+          "state": "quiet",
+          "date": "2020-05-10",
+          "trees": 860,
+          "path": [
+            {
+              "purl": "pkg:npm/jwa",
+              "version": "2.0.2"
+            },
+            {
+              "purl": "pkg:npm/safe-buffer",
+              "version": "5.2.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/jws",
+      "line": "4",
+      "trees": 859,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/safe-buffer",
+          "line": "5",
+          "state": "quiet",
+          "date": "2020-05-10",
+          "trees": 859,
+          "path": [
+            {
+              "purl": "pkg:npm/jws",
+              "version": "4.0.1"
+            },
+            {
+              "purl": "pkg:npm/safe-buffer",
+              "version": "5.2.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/object.assign",
+      "line": "4",
+      "trees": 844,
+      "oldLineCount": 4,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/call-bound",
+          "line": "1",
+          "state": "quiet",
+          "date": "2025-03-03",
+          "trees": 844,
+          "path": [
+            {
+              "purl": "pkg:npm/object.assign",
+              "version": "4.1.7"
+            },
+            {
+              "purl": "pkg:npm/call-bound",
+              "version": "1.0.4"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/define-properties",
+          "line": "1",
+          "state": "quiet",
+          "date": "2023-09-13",
+          "trees": 844,
+          "path": [
+            {
+              "purl": "pkg:npm/object.assign",
+              "version": "4.1.7"
+            },
+            {
+              "purl": "pkg:npm/define-properties",
+              "version": "1.2.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/has-symbols",
+          "line": "1",
+          "state": "quiet",
+          "date": "2024-12-02",
+          "trees": 844,
+          "path": [
+            {
+              "purl": "pkg:npm/object.assign",
+              "version": "4.1.7"
+            },
+            {
+              "purl": "pkg:npm/has-symbols",
+              "version": "1.1.0"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/object-keys",
+          "line": "1",
+          "state": "quiet",
+          "date": "2019-04-07",
+          "trees": 844,
+          "path": [
+            {
+              "purl": "pkg:npm/object.assign",
+              "version": "4.1.7"
+            },
+            {
+              "purl": "pkg:npm/object-keys",
+              "version": "1.1.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/httpcore",
+      "line": "1",
+      "trees": 844,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:pypi/h11",
+          "line": "0.16",
+          "state": "quiet",
+          "date": "2025-04-24",
+          "trees": 844,
+          "path": [
+            {
+              "purl": "pkg:pypi/httpcore",
+              "version": "1.0.9"
+            },
+            {
+              "purl": "pkg:pypi/h11",
+              "version": "0.16.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/p-limit",
+      "line": "2",
+      "trees": 838,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/p-try",
+          "line": "2",
+          "state": "superseded",
+          "date": "2019-03-31",
+          "trees": 838,
+          "path": [
+            {
+              "purl": "pkg:npm/%40graphql-toolkit/core",
+              "version": "0.10.7"
+            },
+            {
+              "purl": "pkg:npm/p-limit",
+              "version": "2.3.0"
+            },
+            {
+              "purl": "pkg:npm/p-try",
+              "version": "2.2.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/iconv-lite",
+      "line": "0.7",
+      "trees": 831,
+      "oldLineCount": 1,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/safer-buffer",
+          "line": "2",
+          "state": "quiet",
+          "date": "2018-04-08",
+          "trees": 831,
+          "path": [
+            {
+              "purl": "pkg:npm/iconv-lite",
+              "version": "0.7.3"
+            },
+            {
+              "purl": "pkg:npm/safer-buffer",
+              "version": "2.1.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/buffer",
+      "line": "5",
+      "trees": 809,
+      "oldLineCount": 2,
+      "oldLines": [
+        {
+          "purl": "pkg:npm/base64-js",
+          "line": "1",
+          "state": "quiet",
+          "date": "2020-11-11",
+          "trees": 809,
+          "path": [
+            {
+              "purl": "pkg:npm/%40microsoft/dev-tunnels-connections",
+              "version": "1.3.82"
+            },
+            {
+              "purl": "pkg:npm/buffer",
+              "version": "5.7.1"
+            },
+            {
+              "purl": "pkg:npm/base64-js",
+              "version": "1.5.1"
+            }
+          ]
+        },
+        {
+          "purl": "pkg:npm/ieee754",
+          "line": "1",
+          "state": "quiet",
+          "date": "2020-10-27",
+          "trees": 809,
+          "path": [
+            {
+              "purl": "pkg:npm/%40microsoft/dev-tunnels-connections",
+              "version": "1.3.82"
+            },
+            {
+              "purl": "pkg:npm/buffer",
+              "version": "5.7.1"
+            },
+            {
+              "purl": "pkg:npm/ieee754",
+              "version": "1.2.1"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

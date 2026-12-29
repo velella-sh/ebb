@@ -318,6 +318,12 @@ export interface DependencyGraphSource {
 }
 
 // @public
+export interface DependencyPathStep {
+    purl: string;
+    version: string;
+}
+
+// @public
 export interface DependencyRelease {
     omissions?: readonly (readonly [requirement: string, reason: string])[];
     published: string | null;
@@ -444,6 +450,25 @@ export interface NormalizedSupportContext {
 
 // @public
 export type NoSuccessor = NonNullable<RegistryV2Rule["noSuccessor"]>;
+
+// @public
+export interface OldLineDependency extends DependencyPathStep {
+    date: string;
+    line: string;
+    path: DependencyPathStep[];
+    state: "quiet" | "superseded";
+    url: string;
+}
+
+// @public
+export interface OldLineIntroducer {
+    introduces: OldLineDependency[];
+    line: string;
+    purl: string;
+}
+
+// @public
+export function oldLineIntroducers(root: TreeAtDateNode, lines: readonly ReleaseLineState[]): OldLineIntroducer[];
 
 // @public
 export function openDependencyGraph(source: DependencyGraphSource): Promise<DependencyGraph>;
