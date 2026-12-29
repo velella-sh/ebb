@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52476683874,
+  "lastRun": 52503731065,
   "events": [
     {
       "at": "2026-12-23T15:52:55.464Z",
@@ -247,6 +247,24 @@
       "reasons": [
         "publisher spike: www.nuget.org"
       ]
+    },
+    {
+      "at": "2026-12-29T17:22:06.386Z",
+      "run": "52503731065",
+      "event": "confirmed",
+      "hash": "14e4b27efd86f0815dc15b67dabc7e2ff988bdd4c6e9d23d0daceefb7f4324e0",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
+    },
+    {
+      "at": "2026-12-29T17:22:06.386Z",
+      "run": "52503731065",
+      "event": "held",
+      "hash": "14e4b27efd86f0815dc15b67dabc7e2ff988bdd4c6e9d23d0daceefb7f4324e0",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
@@ -254,7 +272,7 @@
     "changed": "dotnet.package.aspire-hosting-orchestration-linux-x64.250732f61c00.deprecated-8-0-0"
   },
   "pending": {
-    "hash": "c12ab20ad7f8eb3b755407c93b8cedabb5bd374237be3008bed04724f4ef3d79",
+    "hash": "14e4b27efd86f0815dc15b67dabc7e2ff988bdd4c6e9d23d0daceefb7f4324e0",
     "confirmed": false,
     "items": {
       "dotnet.package.a3-backend-persistence.1e807c0f985f.deprecated-2-0-9": "1836110cefae4bb7",
@@ -1835,6 +1853,12 @@
       "dotnet.package.xtate-ioc.455a4d4fe2c0.deprecated-0-1-8": "3515783f207872d7",
       "dotnet.package.xtate.deprecated-0-0-62": "796af99c2819430f",
       "dotnet.package.xxhash4net.deprecated": "52fe4cb341c401d8",
+      "dotnet.package.ziggycreatures-fusioncache-backplane-memory.bd0fde30fd6c.deprecated-0-25-0": "d0fd30de61f95a72",
+      "dotnet.package.ziggycreatures-fusioncache-chaos.c3d899e2c5b8.deprecated-0-25-0": "717a902fafac34af",
+      "dotnet.package.ziggycreatures-fusioncache-serialization-cysharpmemorypack.6d929ab4b8c7.deprecated-0-25-0": "cbdbdde59ceaaac2",
+      "dotnet.package.ziggycreatures-fusioncache-serialization-neueccmessagepack.6b2a64f739c0.deprecated-0-25-0": "05ec67dbbc5dc7f3",
+      "dotnet.package.ziggycreatures-fusioncache-serialization-protobufnet.c2dfb44c8afe.deprecated-0-25-0": "9a473639477b4c8b",
+      "dotnet.package.ziggycreatures-fusioncache-serialization-servicestackjson.a1c05a78b33f.deprecated-0-25-0": "2c514a721d073c18",
       "dotnet.package.zimlabs-tablecreator.8620eccea6d7.deprecated-1-2-2": "d953e2204065a429",
       "dotnet.package.zipstorer.deprecated-2-38-0": "4565c6256d90e5e1",
       "dotnet.package.zipstorer.deprecated-4-0-1": "77436a53968b08f6",
@@ -2229,7 +2253,12 @@
       "dotnet.package.ximage-barcodegenerator.be85f2a6139c.deprecated-12-1-7-4": "f560baee54112d09",
       "dotnet.package.ximage-barcodereader.526935ef9f96.deprecated-12-1-7-4": "afaa53d1036f9afc",
       "dotnet.package.ximage-ocr.f2dc49f944e1.deprecated-12-1-7-4": "166b88e59b5e24c3",
-      "dotnet.package.ximage-raster.09f481c17ea7.deprecated-12-1-7-4": "61c30c664268ef93"
+      "dotnet.package.ximage-raster.09f481c17ea7.deprecated-12-1-7-4": "61c30c664268ef93",
+      "dotnet.package.ziggycreatures-fusioncache-backplane-stackexchangeredis.a9117d72a166.deprecated-0-25-0": "f0bebc0de57853d0",
+      "dotnet.package.ziggycreatures-fusioncache-opentelemetry.1659648a4441.deprecated-0-25-0": "7e74ba15ec838edc",
+      "dotnet.package.ziggycreatures-fusioncache-serialization-newtonsoftjson.f0b20c587558.deprecated-0-25-0": "00e99cb0d7150eff",
+      "dotnet.package.ziggycreatures-fusioncache-serialization-systemtextjson.36e9163a307d.deprecated-0-25-0": "b9a35a87a669f8f6",
+      "dotnet.package.ziggycreatures-fusioncache.fba7304757d9.deprecated-0-25-0": "0aae6f13f1361d6a"
     }
   }
 }
