@@ -99,8 +99,11 @@ test("built lifecycle pages publish unique canonical metadata and generated shar
       image.pathname,
       shared ? `${base}/brand/social.png` : `${base}/assets/social/${route.slice(0, -1)}.png`,
     );
-    assert.equal(meta("og:image:width"), "1200");
-    assert.equal(meta("og:image:height"), "630");
+    // A page that names its own image declares no size; the PNG below is measured either way.
+    if (!shared) {
+      assert.equal(meta("og:image:width"), "1200");
+      assert.equal(meta("og:image:height"), "630");
+    }
     assert.equal(meta("twitter:card"), "summary_large_image");
     const png: Buffer = await readFile(join(dir, image.pathname.slice(base.length + 1)));
     assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");

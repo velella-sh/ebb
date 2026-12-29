@@ -412,7 +412,7 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
       const html = await readFile(`${htmlDir}/${path}index.html`, "utf8");
       assert.ok(html.includes(page.summary) && html.includes(version));
       assert.ok(sitemap.includes(`https://velella.sh/ebb/${path}`));
-      assert.ok(html.includes(`assets/social/images/${page.id}.png`));
+      assert.ok(html.includes("brand/social.png"));
       const href = page.successor.match(/\((.+)\)/u)?.[1];
       if (href) assert.ok(html.includes(`href="${href}"`));
     }
