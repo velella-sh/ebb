@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-29T10:38:11.717Z",
+  "commit": "b84b8916cf494a1c27b72591624db82d9d77c62e",
+  "run": "https://github.com/velella-sh/ebb/actions/runs/52502527916",
+  "version": "0.3.3",
+  "packageDigest": {
+    "integrity": "sha512-ht98XEVxZkwhy7HR7ICK0DBT1LdoDJHDNepXIYTF8/XL8c8/dG3cC+J+M3ZYedH78QCxRq2Qq9bky2gmxuosbw=="
+  },
+  "dataVersion": "2026.12.28",
+  "indexBytes": null,
+  "guides": [
+    {
+      "guide": "python",
+      "output": [
+        "Successfully installed velella-ebb-0.4.0",
+        "ebb-data-latest.json: OK",
+        "unsupported end-of-support 2023-10-26",
+        "npm.package.next.12.support-end https://nextjs.org/support-policy"
+      ],
+      "javascript": [
+        "unsupported",
+        "npm.package.next.12.support-end",
+        "2023-10-26",
+        "https://nextjs.org/support-policy"
+      ]
+    },
+    {
+      "guide": "go",
+      "output": [
+        "ebb-data-latest.json: OK",
+        "unsupported end-of-support",
+        "npm.package.next.12.support-end 2023-10-26 https://nextjs.org/support-policy"
+      ],
+      "javascript": [
+        "unsupported",
+        "npm.package.next.12.support-end",
+        "2023-10-26",
+        "https://nextjs.org/support-policy"
+      ]
+    }
+  ],
+  "failures": [],
+  "result": "pass"
+}
