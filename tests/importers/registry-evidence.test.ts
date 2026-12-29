@@ -385,3 +385,34 @@ test("a file cited at a commit keeps its raw address and is recorded under both"
     await rm(temp, { recursive: true, force: true });
   }
 });
+
+test("cases take versions from an inventory the rule does not cite", async () => {
+  const { temp } = await workspace("python");
+  try {
+    const page = "https://pypi.org/project/gone/";
+    const index = "https://pypi.org/simple/gone/";
+    await record(temp, importer, {
+      [page]: "<html></html>",
+      [index]: JSON.stringify({ name: "gone", files: [{ filename: "gone-1.0.0.tar.gz" }] }),
+    });
+    await saveGateEvidence(temp, { captures: [], claims: {} });
+    const input = rule("python.package.gone.deprecated", "pkg:pypi/gone", page, {
+      ecosystem: "python",
+      vers: "vers:pypi/*",
+    });
+    const prepared = await prepareRegistryEvidence(
+      temp,
+      temp,
+      { ...draft([input]), ecosystem: "python" },
+      [input.id],
+      day,
+    );
+    assert.deepEqual(prepared.failed, {});
+    const cases = await prepared.validation.withCases(prepared.drafts.rules, () =>
+      readFile(join(temp, "cases", "python.json"), "utf8"),
+    );
+    assert.match(cases, /"version": "1\.0\.0"/u);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});

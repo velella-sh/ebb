@@ -522,7 +522,7 @@ Call to find the first release of a package that no longer brings in a dependenc
 - **Parameters**:
   - `purl` *(string, required)*: Versionless package URL to walk.
   - `dependency` *(string, required)*: Versionless package URL of the dependency, in the same registry.
-  - `graph` *(string, required)*: Path to `ebb-dependency-history-<version>.idx` from a data release. [Verify its signature](data-releases.md) first.
+  - `graph` *(string, required)*: Path to `ebb-dependency-history-<version>.idx` from a data release. [Verify its signature](data-releases.md) first. Data releases [do not publish this file yet](https://github.com/velella-sh/ebb/issues/3470).
   - `as_of` *(string, optional)*: Reference date `YYYY-MM-DD`, default today. `asOf` is an alias.
   - `pythonEnvironment` *(object, optional)*: PEP 508 marker values.
 
