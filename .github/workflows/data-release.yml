@@ -37,7 +37,7 @@ jobs:
   release:
     if: github.event_name != 'schedule' || github.repository == 'velella-sh/ebb'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     permissions:
       actions: read
       attestations: write
