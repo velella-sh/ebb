@@ -35,12 +35,19 @@ const goAnswers = answers(go, ["registry", aliases]);
 let differences = 0;
 cases.forEach(({ purl, version }, index) => {
   let typescript: string;
+  let unstated = false;
   try {
-    typescript = check(purl, version).status;
+    const result = check(purl, version);
+    typescript = result.status;
+    unstated = result.reason === "support-not-stated";
   } catch (error) {
     typescript = `error: ${String(error)}`;
   }
   if (typescript === pythonAnswers[index] && typescript === goAnswers[index]) return;
+  // Support statements live in the TypeScript library (decision 0015), so the other readers, which only
+  // see the registry, find no rule where TypeScript reports that the vendor says nothing.
+  const other = pythonAnswers[index];
+  if (unstated && other === goAnswers[index] && (other === "ok" || other === "no-data")) return;
   differences++;
   console.error(`${purl}@${version}: typescript=${typescript} python=${pythonAnswers[index]} go=${goAnswers[index]}`);
 });
