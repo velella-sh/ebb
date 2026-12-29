@@ -27,6 +27,12 @@ export {
   type FirstCleanVersionResult,
   findFirstCleanVersion,
 } from "./first-clean-version.js";
+export {
+  type DependencyPathStep,
+  type OldLineDependency,
+  type OldLineIntroducer,
+  oldLineIntroducers,
+} from "./chokepoints.js";
 
 import {
   type CheckEvent,

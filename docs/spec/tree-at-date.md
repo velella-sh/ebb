@@ -82,6 +82,31 @@ the dependency. `firstClean` is the first `absent` release after a `present` one
 
 The MCP tool `first_clean_version` takes the same query and the path of a verified history file.
 
+## Old lines and what brings them in
+
+`oldLineIntroducers(tree.root, lines)` groups the direct parents of releases whose
+[line state](line-states.md) is `quiet` or `superseded`. `lines` comes from a line index observed
+on the day of the tree: collect `lookup(purl)` for the packages in the tree. Each entry has the
+shortest path from the root. A release reached through several parents appears under each of them.
+The root's own line has no parent and is not listed. The result states which lines had no release
+for a year. It does not say they are end of life and it recommends no change.
+
+[The cohort ranking](https://github.com/velella-sh/ebb/blob/main/metrics/chokepoints/ranking.json)
+applies the same rule to every npm, PyPI and crates.io package of one release crawl. Each release is
+resolved once and counted in every tree that reaches it, so the ranking has no depth or node limit.
+Its `pythonEnvironment` field gives the marker values used.
+
+The ranking is only as complete as the crawl it reads. `releasesWithoutRequirements` counts releases
+whose dependencies are unknown. Run `52094990224` predates the collection of historical requirements:
+it holds npm and PyPI requirements for the newest release of each line and none for crates.io, so
+crates.io adds nothing to that ranking. It records
+the crawl run, the SHA-256 of each input and the day. To reproduce it, download the run's
+`registry-crawl-<registry>` artifacts into one directory and run:
+
+```bash
+node dist/tools/chokepoints/rank.js <crawl-directory> <crawl-run-id>
+```
+
 See the registry specifications for [npm ranges](https://github.com/npm/node-semver#ranges),
 [Python dependency specifiers](https://packaging.python.org/en/latest/specifications/dependency-specifiers/),
 and [Cargo requirements](https://docs.rs/semver/latest/semver/struct.VersionReq.html).

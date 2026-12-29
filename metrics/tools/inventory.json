@@ -361,6 +361,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/chokepoints/rank.ts",
+      "callers": [
+        "tests/conformance/chokepoints-ranking.test.ts",
+        "docs/spec/tree-at-date.md"
+      ],
+      "folder": "tools/chokepoints",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/ci-pins/install-ebb.ts",
       "callers": [
         ".github/workflows/_e2e.yml",

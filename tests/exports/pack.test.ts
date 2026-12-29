@@ -104,6 +104,7 @@ assert.deepEqual(Object.keys(root).sort(), [
   "createEbb",
   "decisionDiff",
   "findFirstCleanVersion",
+  "oldLineIntroducers",
   "openDependencyGraph",
   "openLineIndex",
   "preload",
