@@ -179,6 +179,11 @@
       "purl": "pkg:cargo/aes-gcm",
       "version": "0.2.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:cargo/aes-soft",
+      "version": "0.99.99",
+      "rules": ["rust.crate.aes-soft.unmaintained"]
     }
   ]
 }
