@@ -2517,6 +2517,17 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/line-states.ts",
+      "callers": [
+        ".github/workflows/registry-crawl.yml",
+        "docs/registry-crawl.md",
+        "tests/conformance/line-states.test.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/managed-calendars.ts",
       "callers": [
         "tests/importers/managed-versions.test.ts",
@@ -2528,17 +2539,6 @@
         "tools/rule-checks/machine/managed.ts",
         "tools/rule-checks/machine/run.ts",
         "tools/sources/reverify.ts"
-      ],
-      "folder": "tools/importers",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/importers/line-states.ts",
-      "callers": [
-        ".github/workflows/registry-crawl.yml",
-        "docs/registry-crawl.md",
-        "tests/conformance/line-states.test.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -3099,6 +3099,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/readable.ts",
+      "callers": [
+        "tests/importers/readable.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/recording.ts",
       "callers": [
         "tests/importers/container-tags.test.ts",
@@ -3178,16 +3188,6 @@
       "callers": [
         "docs/formats/release-metadata.v1.md",
         "tests/release-metadata/release-metadata.test.ts"
-      ],
-      "folder": "tools/importers",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/importers/readable.ts",
-      "callers": [
-        "tests/importers/readable.test.ts",
-        "tools/importers/manifest.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -6525,6 +6525,27 @@
         "tools/top-packages/dumps.ts"
       ],
       "folder": "tools/top-packages",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/tree-accuracy/compare.ts",
+      "callers": [
+        "tests/tree-accuracy/compare.test.ts",
+        "tools/tree-accuracy/harness.ts"
+      ],
+      "folder": "tools/tree-accuracy",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/tree-accuracy/harness.ts",
+      "callers": [
+        ".github/workflows/tree-accuracy.yml",
+        "docs/tree-accuracy.md",
+        "tests/tree-accuracy/compare.test.ts"
+      ],
+      "folder": "tools/tree-accuracy",
       "unused": false,
       "oneOff": false
     },
