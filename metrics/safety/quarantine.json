@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52476683874,
+  "lastRun": 52503731065,
   "events": [
     {
       "at": "2026-12-23T16:25:17.301Z",
@@ -151,14 +151,23 @@
       "reasons": [
         "publisher spike: pypi.org"
       ]
+    },
+    {
+      "at": "2026-12-29T17:27:03.394Z",
+      "run": "52503731065",
+      "event": "confirmed",
+      "hash": "32b63bad2cd1d0653a3cd765aec804967c823b208ec095b55eb33f95e1cdec40",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
-    "added": "python.package.aws-cdk-aws-batch.deprecated",
-    "changed": "python.package.aws-cdk-aws-cloudfront.deprecated"
+    "added": "python.package.aws-cdk-aws-dynamodb.deprecated",
+    "changed": "python.package.azure-mgmt.deprecated"
   },
   "pending": {
-    "hash": "65b582ffb722b95f483c6f47c0d3a22c56ad695e036fd87bdec518757d659b61",
+    "hash": "32b63bad2cd1d0653a3cd765aec804967c823b208ec095b55eb33f95e1cdec40",
     "confirmed": false,
     "items": {
       "python.package.acryl-datahub-classify.deprecated": "3528f285dbed6d87",
