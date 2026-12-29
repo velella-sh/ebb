@@ -9,7 +9,7 @@ permalink: /spec/tree-at-date/
 [historical dependency graph](dependency-graph.md#historical-releases) in Node.js, browsers and workers. Pass a versionless
 package URL. The optional root range uses the registry's version syntax. With identical graph
 bytes and arguments, the result is identical. The asset is named
-`ebb-dependency-history-<version>.idx`; data releases [do not publish it yet](https://github.com/velella-sh/ebb/issues/3470). The inclusive cutoff is a UTC calendar day.
+`ebb-dependency-history-<version>.idx`. The inclusive cutoff is a UTC calendar day.
 
 Each edge independently selects the highest matching version published on or before that day.
 Ties use the registry version string in descending ASCII order. Yanked releases in the snapshot

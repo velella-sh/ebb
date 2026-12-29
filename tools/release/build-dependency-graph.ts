@@ -113,7 +113,7 @@ export async function buildDependencyGraph(
   function flush() {
     if (!records.length) return;
     if (size > limits.raw) throw new Error(`Block at ${first} is too large`);
-    const compressed = deflateSync(`[${records.join(",")}]`, { level: includeHistory ? 6 : 9 });
+    const compressed = deflateSync(`[${records.join(",")}]`, { level: 9 });
     if (compressed.length > limits.compressed) throw new Error(`Compressed block at ${first} is too large`);
     blocks.push(compressed);
     directory.push([first, compressed.length, size]);
@@ -174,7 +174,7 @@ if (isMain(import.meta.url)) {
     throw new Error("Usage: build-dependency-graph [--history] --out <file> <registry>.jsonl.gz...");
   const { bytes } = await buildDependencyGraph(
     readCrawlPackages(files),
-    history ? 3 * BLOCK_BYTES : BLOCK_BYTES,
+    history ? 8 * BLOCK_BYTES : BLOCK_BYTES,
     history,
   );
   await writeFile(out, bytes);

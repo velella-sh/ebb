@@ -52,7 +52,7 @@ no catalogs and do not expose this method. Existing line lookups continue to rea
 
 ## Lookup and validation
 
-Read the header and directory, then binary search for the last directory key at or below the lookup key. Read and inflate just that block. Return its matching entry, or `null` for an absent key. An empty graph has an empty directory and no blocks. The writer targets 32 KiB of uncompressed data per block for the release line graph and 96 KiB for the historical graph, and a single large record may occupy a block by itself.
+Read the header and directory, then binary search for the last directory key at or below the lookup key. Read and inflate just that block. Return its matching entry, or `null` for an absent key. An empty graph has an empty directory and no blocks. The writer targets 32 KiB of uncompressed data per block for the release line graph and 256 KiB for the historical graph, and a single large record may occupy a block by itself.
 
 | Part | Compressed limit | Uncompressed limit |
 | --- | --- | --- |

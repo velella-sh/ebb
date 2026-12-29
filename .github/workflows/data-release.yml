@@ -441,14 +441,18 @@ jobs:
             --certificate-identity-regexp "${IDENTITY_PATTERN}" \
             "$INDEX"
 
-          # shortcut: the history graph is over the size limits readers enforce; add dependency-history when #3470 is done.
-          kinds=(dependencies)
-          for kind in "${kinds[@]}"; do
+          # shortcut: the history graph is close to the size limit readers enforce; when it no longer fits, the release goes
+          # out without it until the format carries less.
+          for kind in dependencies dependency-history; do
             graph="out/ebb-${kind}-${VERSION}.idx"
             options=()
             if [ "$kind" = dependency-history ]; then options+=(--history); fi
             replay="$RUNNER_TEMP/again-${kind}.idx"
-            node dist/tools/release/build-dependency-graph.js "${options[@]}" --out "$graph" "${packages[@]}"
+            if ! node dist/tools/release/build-dependency-graph.js "${options[@]}" --out "$graph" "${packages[@]}"; then
+              [ "$kind" = dependency-history ] || exit 1
+              echo "::warning::The dependency history graph failed to build. Released without it."
+              continue
+            fi
             node dist/tools/release/build-dependency-graph.js "${options[@]}" --out "$replay" "${packages[@]}"
             cmp "$graph" "$replay"
             cosign sign-blob --yes --bundle "$graph.sigstore.json" "$graph"

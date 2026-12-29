@@ -43,9 +43,8 @@ const states = await index.lookup("pkg:npm/webpack");
 ## The dependency graph
 
 Data releases with a completed registry crawl also include the signed
-[dependency graph](spec/dependency-graph.md). `ebb-dependency-history-<version>.idx`, which
-[resolves a dependency tree at a date](spec/tree-at-date.md) for npm, PyPI or crates.io, is
-[not published yet](https://github.com/velella-sh/ebb/issues/3470).
+[dependency graph](spec/dependency-graph.md). `ebb-dependency-history-<version>.idx`
+[resolves a dependency tree at a date](spec/tree-at-date.md) for npm, PyPI or crates.io.
 
 ## Trust model and verification
 
