@@ -2406,11 +2406,21 @@
     {
       "purl": "pkg:github/wordpress/wordpress-develop",
       "version": "4.7.0",
-      "rules": []
+      "rules": ["php.wordpress.end-of-support-4.7-7.1"]
     },
     {
       "purl": "pkg:github/wordpress/wordpress-develop",
       "version": "7.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:github/wordpress/wordpress-develop",
+      "version": "7.1.5",
+      "rules": ["php.wordpress.end-of-support-4.7-7.1"]
+    },
+    {
+      "purl": "pkg:github/wordpress/wordpress-develop",
+      "version": "7.2.0",
       "rules": []
     },
     {

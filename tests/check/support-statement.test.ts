@@ -24,6 +24,18 @@ test("a line with no end date is judged by what the vendor says", () => {
   assert.deepEqual(answer("pkg:generic/zig", "0.11.0"), unknown);
 });
 
+test("WordPress and Magento Open Source lines", () => {
+  const core = "pkg:github/wordpress/wordpress-develop";
+  for (const version of ["4.7.0", "6.9.12", "7.1.5"])
+    assert.deepEqual(answer(core, version), ["unsupported", undefined]);
+  assert.deepEqual(answer(core, "7.2.0"), ["ok", undefined]);
+  assert.deepEqual(answer(core, "7.3.0"), unknown);
+  for (const purl of ["pkg:composer/magento/product-community-edition", "pkg:github/magento/magento2"]) {
+    assert.deepEqual(answer(purl, "2.4.7"), unknown);
+  }
+  assert.deepEqual(answer("pkg:github/magento/magento2", "2.3.7"), ["unsupported", undefined]);
+});
+
 test("the answer cites the page the statement was read from", () => {
   const result = check("pkg:generic/zig", "0.11.0");
   assert.deepEqual(result.supportStatement, { url: "https://ziglang.org/download/", accessedAt: "2026-12-29" });

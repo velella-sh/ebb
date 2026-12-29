@@ -193,6 +193,21 @@ test("a verified end of life with a passed vendor date needs an explicit verdict
   assert.equal(compare({ ...rule, provenance: { ...rule.provenance, reviewer: "unreviewed" } }), false);
 });
 
+test("a confirmed undated end of support needs an explicit verdict case", () => {
+  const php = JSON.parse(readFileSync("registry/php.json", "utf8")) as { rules: RegistryV2Rule[] };
+  const rule = php.rules.find(({ id }) => id === "php.wordpress.end-of-support-4.7-7.1");
+  assert.ok(rule);
+  const query = { purl: rule.purl, version: "4.7.0", rules: [] };
+  const updated = { ...query, rules: [rule.id] };
+  const compare = (candidate: RegistryV2Rule, recorded = [updated]) =>
+    compareCanary([], [candidate], [query], [], "2026-12-29", new Set(), recorded).passed;
+  assert.equal(compare(rule), true);
+  assert.equal(compare(rule, []), false);
+  const { noDeadline: _, ...unstated } = rule;
+  assert.equal(compare(unstated as RegistryV2Rule), false);
+  assert.equal(compare({ ...rule, provenance: { ...rule.provenance, reviewer: "unreviewed" } }), false);
+});
+
 test("a passed rolling policy date needs an explicit verdict case", () => {
   const npm = JSON.parse(readFileSync("registry/npm.json", "utf8")) as { rules: RegistryV2Rule[] };
   const rule = npm.rules.find(({ id }) => id === "npm.package.eslint.9.support-policy");
