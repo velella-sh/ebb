@@ -86,6 +86,21 @@ test("one refused package is left for the next run, and a long cooldown stops th
           )
         : registry.request(input, init)) as typeof fetch;
   };
+  // npm's five minutes for a very large package are waited out, then the package is read.
+  let refused = false;
+  const registry = npmRegistry(10);
+  const once = ((input, init) => {
+    if (!String(input).endsWith("/alpha") || refused) return registry.request(input, init);
+    refused = true;
+    return Promise.resolve(new Response("", { status: 429, headers: { "retry-after": "300" } }));
+  }) as typeof fetch;
+  const waited: number[] = [];
+  const read = await crawl("npm", names, temporary(), {
+    ...options(once),
+    wait: async (ms) => void waited.push(ms),
+  });
+  assert.deepEqual([read.complete, read.failed], [true, 0]);
+  assert.ok(waited.includes(300_000));
   const summary = await crawl("npm", names, temporary(), options(refuse()));
   assert.deepEqual([summary.complete, summary.failed], [true, 1]);
   await assert.rejects(crawl("npm", names, temporary(), options(refuse("3600"))), /cooldown|HTTP 429/u);
