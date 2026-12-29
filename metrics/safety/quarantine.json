@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52422149766,
+  "lastRun": 52446477741,
   "events": [
     {
       "at": "2026-12-23T15:53:53.640Z",
@@ -181,13 +181,31 @@
       "reasons": [
         "publisher spike: www.nuget.org"
       ]
+    },
+    {
+      "at": "2026-12-29T07:55:39.679Z",
+      "run": "52446477741",
+      "event": "confirmed",
+      "hash": "9121a5f28dcf1a98f6120d1412d39550b17c3c9665a09b170a66d39af7e4a790",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
+    },
+    {
+      "at": "2026-12-29T07:55:39.679Z",
+      "run": "52446477741",
+      "event": "held",
+      "hash": "9121a5f28dcf1a98f6120d1412d39550b17c3c9665a09b170a66d39af7e4a790",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
     "added": "dotnet.package.acl-core.cc1f45615f2b.deprecated-3-3-23"
   },
   "pending": {
-    "hash": "91ed931909459354ba90e3b40a8619302ce4736a65cc647c54133178ba5bd0bb",
+    "hash": "9121a5f28dcf1a98f6120d1412d39550b17c3c9665a09b170a66d39af7e4a790",
     "confirmed": false,
     "items": {
       "dotnet.package.a3-backend-persistence.1e807c0f985f.deprecated-2-0-9": "47ad7ed210b24ac4",
@@ -1433,6 +1451,9 @@
       "dotnet.package.laiscosta-simplemapper.4994c409ee3c.deprecated-1-4-0": "c350b68d040fd8cd",
       "dotnet.package.laiscosta-simplemapper.4994c409ee3c.deprecated-1-5-1": "da9112ace3ac1405",
       "dotnet.package.lan-lib.b1a97105cbd1.deprecated-1-0-11-713955dba380174ae490bc43312899f023e3563e": "c994ca54dbb73582",
+      "dotnet.package.larasharp-cache-postgres.85f8aa9ace3a.deprecated-0-4-0": "a1e530ffe613e3eb",
+      "dotnet.package.larasharp-framework.08dbf4a2fa45.deprecated-0-4-0": "6e8011132904af6e",
+      "dotnet.package.larasharp-queue-postgres.e1dc37b26c54.deprecated-0-4-0": "8e7530b1065966f6",
       "dotnet.package.leafletforblazor.deprecated-1-0-0": "cd65da097a83c7c7",
       "dotnet.package.leduftw-monad-linux-arm64.f0e113c7faa7.deprecated-2-2-0": "4b46527386f644fd",
       "dotnet.package.leduftw-monad-linux-x64.52c85ede4cdc.deprecated-2-2-0": "78e3af68dccbb9d0",
@@ -2256,7 +2277,8 @@
       "dotnet.package.muify.deprecated-0-3-0": "d403fa72ee704773",
       "dotnet.package.multiconnect-cli.1b0de1c401a1.deprecated-1-0-0": "9c4fba659b7b0cd2",
       "dotnet.package.muonroi-basetemplate.3eb35ccfdca1.deprecated-1-0-0": "017d7a18e5f0955d",
-      "dotnet.package.muonroi-data-entityframeworkcore.fc21bedc6d72.deprecated-2-0-0": "a57a3bbb94e21805",
+      "dotnet.package.muonroi-buildingblock.b0b564511073.deprecated-1-0-0": "c79a30d1292bc4bc",
+      "dotnet.package.muonroi-ruleengine-nrules.1caf2e7196fb.deprecated-1-0-0": "82401c9b284c33e1",
       "dotnet.package.murphy-symboliclink.0917ed613d34.deprecated-1-0-0": "8320b662e0f9a6d2",
       "dotnet.package.mutagen-bethesda-synthesis.9dca0905ecc0.deprecated-0-10-8": "4baedc7092611a12",
       "dotnet.package.mvcfrontendkit-cli.2c5c3fdcc6eb.deprecated-1-1-0": "a23b7d6f1a514ed8",
