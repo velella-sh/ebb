@@ -12,6 +12,9 @@ on:
 
 permissions: {}
 
+# The tip gate is GitHub's own: with cancel-in-progress off, a group keeps one running and one pending run, and a
+# newer push replaces the pending one before it starts. The running deploy always finishes, so a busy day of data
+# merges cannot starve the site. Do not compare with main's head: a newer commit may not match the paths above.
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: false
@@ -56,6 +59,14 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            .github/npm/site/package-lock.json
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('.github/npm/site/package-lock.json') }}
       - name: Install the site tools
         run: |
           echo "EBB_SITE_TOOLS=$RUNNER_TEMP/site-tools/node_modules" >> "$GITHUB_ENV"
@@ -144,8 +155,18 @@ jobs:
           node dist/tools/safety/summary.js build
       - name: Build and check the site
         # build fails on errors too, and renders in parallel. The full doctor runs on release pull requests.
+        # The runner is thrown away, so --no-cache skips writing a cache nobody reads. --diagnose records where time goes.
         run: |
-          "$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" build docs --workers auto --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --out "$RUNNER_TEMP/site"
+          "$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" build docs --workers auto --no-cache --diagnose --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --out "$RUNNER_TEMP/site"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-build-profile
+          path: |
+            docs/.mizzen/build-report.json
+            docs/.mizzen/build-stages.json
+          include-hidden-files: true
+          if-no-files-found: ignore
       - name: Check the homepage against the signed release metrics
         run: node dist/tools/docs/docs-public.js --built "$RUNNER_TEMP/site/index.html"
       - name: Publish the weekly safety data
@@ -347,6 +368,14 @@ jobs:
         with:
           path: ${{ runner.temp }}/site
           include-hidden-files: true
+      # The deploy job's checks run these built tools, so it does not compile them a second time.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-tools-dist
+          path: |
+            dist
+            registry/*.json
+          retention-days: 1
 
   deploy:
     if: github.ref == 'refs/heads/main'
@@ -369,10 +398,12 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
+          cache: npm
       - name: Install dependencies
-        run: npm ci
-      - name: Build tools
-        run: npm run build --silent
+        run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site-tools-dist
       - name: Smoke test deployed static API
         env:
           PAGE_URL: ${{ steps.deploy.outputs.page_url }}
