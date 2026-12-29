@@ -75,7 +75,10 @@ test("drafts a rule for every candidate that still has releases on a retired run
 test("reproduces the registry's ranges for checkout, setup-node, and cache", async () => {
   const existing = JSON.parse(await readFile(resolve("registry/github-actions.json"), "utf8")) as RegistryV2;
   const diff = diffDrafts(await execute(githubActionsRuntimeImporter, { replay: recording }), existing);
-  assert.deepEqual(diff.duplicates, []);
+  // cache's Node.js 12 band is the range the registry records as the v1–v2 cache service.
+  assert.deepEqual(diff.duplicates, [
+    { draft: "github-actions.cache.node12", existing: "github-actions.cache.service-v1-v2" },
+  ]);
   for (const id of ["checkout.node20", "setup-node.node20", "cache.node20"].map((name) => `github-actions.${name}`)) {
     const change = diff.changed.find((entry) => entry.id === id);
     assert.deepEqual([change?.dates ?? [], change?.fields.filter((field) => field.field === "vers") ?? []], [[], []]);
