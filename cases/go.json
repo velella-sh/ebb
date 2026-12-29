@@ -1900,6 +1900,46 @@
       "purl": "pkg:golang/github.com/andybalholm/brotli",
       "version": "v1.3.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/anacrolix/torrent",
+      "version": "v1.66.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/anchore/syft",
+      "version": "v1.58.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/git.sr.ht/~nelsam/hel",
+      "version": "v1.0.0",
+      "rules": ["go.module.git.sr.ht.nelsam.hel.retracted"]
+    },
+    {
+      "purl": "pkg:golang/git.sr.ht/~nelsam/hel",
+      "version": "v0.10.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/anacrolix/squirrel",
+      "version": "v0.6.2",
+      "rules": ["go.module.github.com.anacrolix.squirrel.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/anacrolix/squirrel",
+      "version": "v0.6.4",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/attestantio/go-eth2-client",
+      "version": "v1.15.2",
+      "rules": ["go.module.github.com.attestantio.go.eth2.client.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/attestantio/go-eth2-client",
+      "version": "v0.30.4",
+      "rules": []
     }
   ]
 }
