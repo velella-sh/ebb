@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52446477741,
+  "lastRun": 52476683874,
   "events": [
     {
       "at": "2026-12-23T16:04:37.480Z",
@@ -154,15 +154,25 @@
         "publisher spike: helm-chart/bitnami",
         "publisher spike: helm-chart/grafana"
       ]
+    },
+    {
+      "at": "2026-12-29T11:48:59.680Z",
+      "run": "52476683874",
+      "event": "confirmed",
+      "hash": "db6925d54b8085837032e6436a428ffbe06bf146a917e68a59ec7d6238195b32",
+      "reasons": [
+        "publisher spike: helm-chart/bitnami",
+        "publisher spike: helm-chart/grafana"
+      ]
     }
   ],
   "resumeAfterFailures": {
     "added": "kubernetes.helm-chart.dependencytrack.dependency-track.deprecated",
-    "changed": "kubernetes.helm-chart.bitnami.magento.deprecated"
+    "changed": "kubernetes.helm-chart.bitnami.mediawiki.deprecated"
   },
   "pending": {
-    "hash": "53fdb8574852bfb0ac85cf1f0da6e0e4da5025a89d69171877151ae126782b67",
-    "confirmed": true,
+    "hash": "db6925d54b8085837032e6436a428ffbe06bf146a917e68a59ec7d6238195b32",
+    "confirmed": false,
     "items": {
       "kubernetes.helm-chart.dependencytrack.dependency-track.deprecated": "d1a13ba8a05a42b3",
       "kubernetes.helm-chart.airbyte.airbyte.deprecated": "192e0f5c965dfc0d",
