@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52503731065,
+  "lastRun": 52539414104,
   "events": [
     {
       "at": "2026-12-23T15:54:43.276Z",
@@ -103,14 +103,23 @@
       "reasons": [
         "publisher spike: library"
       ]
+    },
+    {
+      "at": "2026-12-29T18:14:17.858Z",
+      "run": "52539414104",
+      "event": "confirmed",
+      "hash": "81933bf65bb398b85bc17970db84cf16179d19821dd4f2b49673cdcf5e882ae5",
+      "reasons": [
+        "publisher spike: library"
+      ]
     }
   ],
   "resumeAfterFailures": {
-    "changed": "container.phpmyadmin.eol-4.8-and-older"
+    "changed": "container.zookeeper.eol-3.7-and-older"
   },
   "pending": {
-    "hash": "27bb269cf5ef5476b7d629db0e10c9920fb9cb6ab20d81311c82ba087649a6ed",
-    "confirmed": true,
+    "hash": "81933bf65bb398b85bc17970db84cf16179d19821dd4f2b49673cdcf5e882ae5",
+    "confirmed": false,
     "items": {
       "container.amazonlinux.eol-2018.03-and-older": "b47803fd537cd21e",
       "container.clickhouse.eol-26.3-and-older": "9aa15a4d2b974295",
