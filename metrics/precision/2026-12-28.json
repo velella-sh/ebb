@@ -2195,10 +2195,10 @@
     },
     {
       "sampled": 97,
-      "checked": 39,
-      "confirmed": 39,
+      "checked": 40,
+      "confirmed": 40,
       "disagreed": 0,
-      "coverage": 0.4020618556701031,
+      "coverage": 0.41237113402061853,
       "correctness": 1,
       "importer": "manual",
       "population": 959,
@@ -2302,16 +2302,15 @@
         "kubernetes.rbac-authorization-k8s-io.role.v1beta1.removed"
       ],
       "size": 97,
-      "precision": 0.4020618556701031,
+      "precision": 0.41237113402061853,
       "interval": [
-        0.3100204025376806,
-        0.5015652922549447
+        0.31957165687936323,
+        0.5118471226719331
       ],
       "disagreements": [],
       "unverified": [
         "npm.package.left-pad.deprecated",
         "java.cle.maven.28287.36d4cb9d46b0e878",
-        "serverless.google-cloud-functions.nodejs8",
         "java.api.sun-misc-base64.removed",
         "terraform.cli.end-of-support-1.15",
         "infrastructure.linux.lts-eol-6.12",
@@ -4057,11 +4056,11 @@
     },
     {
       "sampled": 25,
-      "checked": 0,
-      "confirmed": 0,
+      "checked": 24,
+      "confirmed": 24,
       "disagreed": 0,
-      "coverage": 0,
-      "correctness": null,
+      "coverage": 0.96,
+      "correctness": 1,
       "importer": "serverless-2",
       "population": 25,
       "ids": [
@@ -4092,38 +4091,14 @@
         "serverless.google-cloud-functions.ruby30"
       ],
       "size": 25,
-      "precision": 0,
+      "precision": 0.96,
       "interval": [
-        0,
-        0.13319649395317873
+        0.8045552759497747,
+        0.9929039496133009
       ],
       "disagreements": [],
       "unverified": [
-        "serverless.google-cloud-functions.nodejs10",
-        "serverless.google-cloud-functions.python38",
-        "serverless.google-cloud-functions.python37",
-        "serverless.google-cloud-functions.dotnet3",
-        "serverless.google-cloud-functions.go121",
-        "serverless.google-cloud-functions.java11",
-        "serverless.google-cloud-functions.go119",
-        "serverless.google-cloud-functions.nodejs12",
-        "serverless.google-cloud-functions.php74",
-        "serverless.google-cloud-functions.ruby27",
-        "serverless.google-cloud-functions.go122",
-        "serverless.google-cloud-functions.dotnet6",
-        "serverless.google-cloud-functions.go116",
-        "serverless.google-cloud-functions.nodejs14",
-        "serverless.google-cloud-functions.php81",
-        "serverless.google-cloud-functions.python39",
-        "serverless.google-cloud-functions.ruby32",
-        "serverless.google-cloud-functions.go113",
-        "serverless.google-cloud-functions.go118",
-        "serverless.google-cloud-functions.ruby26",
-        "serverless.google-cloud-functions.nodejs16",
-        "serverless.google-cloud-functions.go123",
-        "serverless.google-cloud-functions.nodejs20",
-        "serverless.google-cloud-functions.go120",
-        "serverless.google-cloud-functions.ruby30"
+        "serverless.google-cloud-functions.java11"
       ]
     },
     {
@@ -4324,10 +4299,10 @@
   ],
   "totals": {
     "sampled": 2274,
-    "checked": 1977,
-    "confirmed": 1976,
+    "checked": 2002,
+    "confirmed": 2001,
     "disagreed": 1,
-    "coverage": 0.8693931398416886,
-    "correctness": 0.9994941831057157
+    "coverage": 0.8803869832893579,
+    "correctness": 0.9995004995004995
   }
 }
