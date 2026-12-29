@@ -48,6 +48,7 @@ test("root entry exports only the public functions at runtime", () => {
     "recent",
     "replacementFor",
     "replacementsFor",
+    "resolveTreeAtDate",
     "rulesFor",
     "sourcesOf",
     "stale",

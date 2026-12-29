@@ -40,6 +40,12 @@ const index = await openLineIndex(await readFile("ebb-lines-latest.idx"));
 const states = await index.lookup("pkg:npm/webpack");
 ```
 
+## The dependency graph
+
+Data releases with a completed registry crawl also include the signed
+[dependency graph](spec/dependency-graph.md) and `ebb-dependency-history-<version>.idx`. Use the historical graph to
+[resolve a dependency tree at a date](spec/tree-at-date.md) for npm, PyPI or crates.io.
+
 ## Trust model and verification
 
 A detached Sigstore bundle binds the downloaded file to the Ebb data release workflow. The [verification guide](verify.md#trust-model-and-verification) explains the trusted issuer, workflow identity, validation steps and rollback checks.

@@ -108,6 +108,7 @@ assert.deepEqual(Object.keys(root).sort(), [
   "recent",
   "replacementFor",
   "replacementsFor",
+  "resolveTreeAtDate",
   "rulesFor",
   "sourcesOf",
   "stale",

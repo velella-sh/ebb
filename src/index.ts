@@ -10,9 +10,17 @@ export { type LineIndex, openLineIndex } from "./line-index.js";
 export {
   type DependencyGraph,
   type DependencyGraphSource,
+  type DependencyRelease,
   type LineDependencies,
   openDependencyGraph,
 } from "./dependency-graph.js";
+export {
+  type TreeAtDateIssue,
+  type TreeAtDateNode,
+  type TreeAtDateOptions,
+  type TreeAtDateResult,
+  resolveTreeAtDate,
+} from "./dependency-tree.js";
 
 import {
   type CheckEvent,

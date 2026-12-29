@@ -303,12 +303,21 @@ export interface DecisionDiffSnapshotIdentity {
 // @public
 export interface DependencyGraph {
     lookup(purl: string, line: string): Promise<LineDependencies | null>;
+    releases?(purl: string): Promise<DependencyRelease[]>;
 }
 
 // @public
 export interface DependencyGraphSource {
     read(offset: number, length: number): Promise<Uint8Array>;
     size: number;
+}
+
+// @public
+export interface DependencyRelease {
+    omissions?: readonly (readonly [requirement: string, reason: string])[];
+    published: string | null;
+    requirements: Readonly<Record<string, string>> | readonly string[] | null;
+    version: string;
 }
 
 // Warning: (ae-forgotten-export) The symbol "EBB_ERROR_CODES" needs to be exported by the entry point index.d.ts
@@ -615,6 +624,9 @@ export type ReplacementKind = "successor" | "alternative" | "upgrade";
 
 // @public
 export function replacementsFor(purl: string, version: string): RelocatedReplacement[];
+
+// @public
+export function resolveTreeAtDate(graph: DependencyGraph, purl: string, options: TreeAtDateOptions): Promise<TreeAtDateResult>;
 
 // @public @deprecated
 export interface Result {
@@ -941,6 +953,41 @@ export interface ToICalOptions {
     readonly rules?: readonly RegistryV2Rule[] | undefined;
     readonly stamp?: string | undefined;
     readonly within?: string | number | undefined;
+}
+
+// @public
+export interface TreeAtDateIssue {
+    path: {
+        purl: string;
+        version: string;
+    }[];
+    purl?: string;
+    reason: string;
+    requirement: string;
+}
+
+// @public
+export interface TreeAtDateNode {
+    dependencies: TreeAtDateNode[];
+    published: string;
+    purl: string;
+    version: string;
+}
+
+// @public
+export interface TreeAtDateOptions {
+    asOf: string;
+    maxDepth?: number;
+    maxNodes?: number;
+    maxRequirements?: number;
+    pythonEnvironment?: Readonly<Record<string, string>>;
+    range?: string;
+}
+
+// @public
+export interface TreeAtDateResult {
+    issues: TreeAtDateIssue[];
+    root: TreeAtDateNode | null;
 }
 
 // @public
