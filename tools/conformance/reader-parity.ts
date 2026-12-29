@@ -36,7 +36,9 @@ let differences = 0;
 cases.forEach(({ purl, version }, index) => {
   let typescript: string;
   try {
-    typescript = check(purl, version).status;
+    const { status, reason } = check(purl, version);
+    // Support statements live only in the TypeScript library (decision 0015), so the others answer ok.
+    typescript = reason === "support-not-stated" ? "ok" : status;
   } catch (error) {
     typescript = `error: ${String(error)}`;
   }
