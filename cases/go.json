@@ -2007,6 +2007,36 @@
       "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/aws/aws-sdk-go/v2",
       "version": "v2.12.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/aws/aws-sdk-go-v2/v2",
+      "version": "v2.12.0-dev",
+      "rules": ["go.module.github.com.datadog.dd.trace.go.contrib.aws.aws.sdk.go.v2.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/aws/aws-sdk-go-v2/v2",
+      "version": "v2.12.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/bradfitz/gomemcache/v2",
+      "version": "v2.12.0-dev",
+      "rules": ["go.module.github.com.datadog.dd.trace.go.contrib.bradfitz.gomemcache.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/bradfitz/gomemcache/v2",
+      "version": "v2.12.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/cloud.google.com/go/pubsub.v1/v2",
+      "version": "v2.12.0-dev",
+      "rules": ["go.module.github.com.datadog.dd.trace.go.contrib.cloud.google.com.go.pubsub.v1.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/cloud.google.com/go/pubsub.v1/v2",
+      "version": "v2.12.0",
+      "rules": []
     }
   ]
 }
