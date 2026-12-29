@@ -184,6 +184,16 @@
       "purl": "pkg:cargo/aes-soft",
       "version": "0.99.99",
       "rules": ["rust.crate.aes-soft.unmaintained"]
+    },
+    {
+      "purl": "pkg:cargo/aes",
+      "version": "0.0.0",
+      "rules": ["rust.crate.aes.yanked"]
+    },
+    {
+      "purl": "pkg:cargo/aes",
+      "version": "0.4.0",
+      "rules": []
     }
   ]
 }
