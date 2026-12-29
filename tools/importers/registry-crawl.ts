@@ -20,7 +20,7 @@ import { pageItems, registrationUrl, type RegistrationPage } from "./nuget-depre
 import { normalizeProject } from "./pypi.js";
 import { ImporterError, type ImporterContext } from "./types.js";
 
-type ResolutionMetadata = Pick<DependencyRelease, "requirements" | "omissions">;
+type ResolutionMetadata = Pick<DependencyRelease, "requirements" | "omissions" | "cargo">;
 
 export interface PackageRecord {
   name: string;
@@ -371,8 +371,45 @@ export type CargoDependency = {
   optional: boolean;
   activationName: string;
   target: boolean;
-  customFeatures: boolean;
+  defaultFeatures: boolean;
+  features: string[];
 };
+
+/** What the resolver needs to apply requested features, or nothing when no request can change the dependencies. */
+function cargoFeatureData(
+  features: Record<string, string[]>,
+  dependencies: readonly CargoDependency[],
+): ResolutionMetadata["cargo"] {
+  const optional = new Set(dependencies.flatMap((item) => (item.optional ? [item.activationName] : [])));
+  const relevant = new Set<string>();
+  const matters = (member: string) =>
+    member.startsWith("dep:") || member.includes("/") || relevant.has(member) || optional.has(member);
+  for (let size = -1; size !== relevant.size; ) {
+    size = relevant.size;
+    for (const [name, members] of Object.entries(features)) if (members.some(matters)) relevant.add(name);
+  }
+  const requests = dependencies.some((item) => !item.defaultFeatures || item.features.length);
+  if (!relevant.size && !optional.size && !requests) return;
+  return {
+    features: Object.fromEntries(
+      [...relevant].sort().map((name) => [name, features[name]!.filter(matters).sort()] as const),
+    ),
+    dependencies: dependencies
+      .map(
+        (item) =>
+          [
+            item.name,
+            item.range,
+            item.activationName === item.name ? "" : item.activationName,
+            item.optional,
+            item.target,
+            item.defaultFeatures,
+            [...item.features].sort(),
+          ] as const,
+      )
+      .sort((a, b) => (JSON.stringify(a) < JSON.stringify(b) ? -1 : 1)),
+  };
+}
 
 export function cargoResolution(
   features: Record<string, string[]>,
@@ -400,18 +437,20 @@ export function cargoResolution(
   }
 
   const declarations = new Map<string, string[]>();
-  for (const { name, range, activationName, optional, target, customFeatures } of dependencies) {
+  for (const { name, range, activationName, optional, target, defaultFeatures, features } of dependencies) {
     const reason = target ? "cargo-target" : optional && !active.has(activationName) ? "cargo-optional" : undefined;
     if (reason) omissions.push([`${name} ${range}`, reason]);
     else {
-      // Followed with the crate's default features; the requested ones are not applied.
-      if (customFeatures) omissions.push([`${name} ${range}`, "cargo-custom-features"]);
+      // For readers without feature support: followed with the crate's default features.
+      if (!defaultFeatures || features.length) omissions.push([`${name} ${range}`, "cargo-custom-features"]);
       const ranges = declarations.get(name) ?? [];
       ranges.push(range);
       declarations.set(name, ranges);
     }
   }
+  const cargo = cargoFeatureData(features, dependencies);
   return {
+    ...(cargo && { cargo }),
     requirements: Object.fromEntries(
       [...declarations].map(([name, ranges]) => [name, [...new Set(ranges)].sort().join(", ")]),
     ),
@@ -476,7 +515,12 @@ export async function dumpRecords(
         activationName: row.explicit_name || name,
         optional: row.optional === "t",
         target: Boolean(row.target),
-        customFeatures: row.default_features === "f" || !["", "{}", "[]"].includes(row.features ?? ""),
+        defaultFeatures: row.default_features !== "f",
+        // A PostgreSQL text array such as `{derive,std}`.
+        features: (row.features ?? "")
+          .replace(/[{}[\]"]/gu, "")
+          .split(",")
+          .filter(Boolean),
       });
       cargoDependencies.set(row.version_id!, entries);
     }

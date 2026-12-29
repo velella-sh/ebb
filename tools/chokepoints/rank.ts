@@ -156,7 +156,7 @@ export async function resolveReleases(
     if (rows.length) states.set(purl, rows);
   }
 
-  // Every edge of a release is the same in every tree on one day, so each release is resolved once.
+  // Each release is resolved once, with its default features, and shared by every tree on the day.
   const releases = new Map<string, Release>();
   const pending = new Map<string, DependencyPathStep>();
   async function expand(purl: string, range?: string) {

@@ -6,7 +6,7 @@ import {
   openDependencyGraph,
   resolveTreeAtDate,
 } from "../../src/index.js";
-import type { PackageRecord } from "../../tools/importers/registry-crawl.js";
+import { cargoResolution, type CargoDependency, type PackageRecord } from "../../tools/importers/registry-crawl.js";
 import { buildDependencyGraph } from "../../tools/release/build-dependency-graph.js";
 import { semverRange } from "../../src/dependency-tree/semver-range.js";
 
@@ -257,4 +257,65 @@ test("a shallower occurrence is expanded again when the depth limit cut it", asy
   const direct = result.root!.dependencies[1]!;
   assert.equal(direct.repeated, undefined);
   assert.equal(direct.dependencies[0]?.purl, "pkg:npm/leaf");
+});
+
+test("Cargo requested features activate optional dependencies through a built graph", async () => {
+  const dependency = (name: string, extra: Partial<CargoDependency> = {}): CargoDependency => ({
+    name,
+    range: "^1",
+    activationName: name,
+    optional: false,
+    target: false,
+    defaultFeatures: true,
+    features: [],
+    ...extra,
+  });
+  const crate = (
+    name: string,
+    features: Record<string, string[]> = {},
+    dependencies: CargoDependency[] = [],
+  ): PackageRecord => ({
+    name,
+    checked: after,
+    versions: [["1.0.0", before]],
+    lines: { "1": { version: "1.0.0", dependencies: {} } },
+    resolution: { "1.0.0": cargoResolution(features, dependencies) },
+  });
+  const records = [
+    crate("root", {}, [
+      dependency("first", { defaultFeatures: false }),
+      dependency("second", { features: ["extra", "forward"] }),
+    ]),
+    crate("second", { forward: ["first/named", "weak?/unused"] }, [dependency("first", { defaultFeatures: false })]),
+    crate("first", { default: ["dep:by-default"], extra: ["dep:added"], named: ["other"], idle: [] }, [
+      dependency("by-default", { optional: true }),
+      dependency("added", { optional: true }),
+      dependency("other", { optional: true }),
+    ]),
+    crate("by-default"),
+    crate("added"),
+    crate("other"),
+  ];
+  const { bytes } = await buildDependencyGraph(
+    (async function* () {
+      for (const record of records) yield { registry: "crates" as const, record };
+    })(),
+    undefined,
+    true,
+  );
+  const graph = await openDependencyGraph({
+    size: bytes.length,
+    read: async (start, size) => bytes.subarray(start, start + size),
+  });
+  const result = await resolveTreeAtDate(graph, "pkg:cargo/root", { asOf: cutoff });
+  const [first, second] = result.root!.dependencies;
+  assert.deepEqual(first!.dependencies, []);
+  // `second` requests `named` on its own edge to `first`, which is expanded again with it.
+  assert.equal(second!.dependencies[0]!.repeated, undefined);
+  assert.deepEqual(
+    second!.dependencies[0]!.dependencies.map((node) => node.purl),
+    ["pkg:cargo/other"],
+  );
+  assert.ok(!JSON.stringify(result.root).includes("by-default"));
+  assert.ok(!JSON.stringify(result.root).includes("added"));
 });

@@ -155,7 +155,17 @@ test("the crates dump projects each release's default feature dependencies", asy
       "1,2,^1,0,t,alias,,t,{}\n1,3,^1,0,t,,,t,{}\n1,4,^1,0,f,,cfg(windows),t,{}\n1,5,^1,0,f,,,f,{}\n",
   );
   const [record] = await dumpRecords("crates", directory, ["root"], "now");
-  assert.deepEqual(record?.resolution?.["1.0.0"], {
+  const { cargo, ...projection } = record!.resolution!["1.0.0"]!;
+  assert.deepEqual(cargo, {
+    features: { default: ["nested"], nested: ["dep:alias"] },
+    dependencies: [
+      ["custom", "^1", "", false, false, false, []],
+      ["enabled", "^1", "alias", true, false, true, []],
+      ["inactive", "^1", "", true, false, true, []],
+      ["targeted", "^1", "", false, true, true, []],
+    ],
+  });
+  assert.deepEqual(projection, {
     requirements: { custom: "^1", enabled: "^1" },
     omissions: [
       ["inactive ^1", "cargo-optional"],

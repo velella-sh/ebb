@@ -58,6 +58,12 @@ export function historicalReleases(record: PackageRecord, purl: string, lines: s
       requirements: stableRequirements(
         recorded ? recorded.requirements : purl.startsWith("pkg:cargo/") ? null : (legacy ?? null),
       ) as DependencyRelease["requirements"],
+      ...(recorded?.cargo && {
+        cargo: {
+          features: stableRequirements(recorded.cargo.features) as typeof recorded.cargo.features,
+          dependencies: recorded.cargo.dependencies,
+        },
+      }),
       ...(omissions?.length && {
         omissions: [...omissions].sort(([a, ar], [b, br]) => compareText(a, b) || compareText(ar, br)),
       }),
@@ -96,6 +102,8 @@ export async function buildDependencyGraph(
         JSON.stringify([key, version, stableRequirements(dependencies), ...(releases ? [releases] : [])]);
       let entry = encode(catalog);
       // shortcut: a catalog too large for one block keeps versions and dates only; split catalogs need a new format.
+      if (catalog && Buffer.byteLength(entry) + 2 > limits.raw)
+        entry = encode(catalog.map(({ cargo: _, ...release }) => release));
       if (catalog && Buffer.byteLength(entry) + 2 > limits.raw)
         entry = encode(catalog.map(({ version, published }) => ({ version, published, requirements: null })));
       const prior = byKey.get(key);
