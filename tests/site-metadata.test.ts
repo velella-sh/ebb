@@ -93,7 +93,12 @@ test("built lifecycle pages publish unique canonical metadata and generated shar
 
     const image = new URL(meta("og:image"));
     assert.equal(image.origin, origin);
-    assert.equal(image.pathname, `${base}/assets/social/${route.slice(0, -1)}.png`);
+    // Record pages share one card; only docs pages draw their own.
+    const shared = !route.startsWith("products/by-");
+    assert.equal(
+      image.pathname,
+      shared ? `${base}/brand/social.png` : `${base}/assets/social/${route.slice(0, -1)}.png`,
+    );
     assert.equal(meta("og:image:width"), "1200");
     assert.equal(meta("og:image:height"), "630");
     assert.equal(meta("twitter:card"), "summary_large_image");
@@ -136,11 +141,15 @@ test("built lifecycle pages publish unique canonical metadata and generated shar
 
     titles.add(decoded(title));
     descriptions.add(description);
-    images.add(image.href);
-    imageDigests.add(createHash("sha256").update(png).digest("hex"));
+    if (!shared) {
+      images.add(image.href);
+      imageDigests.add(createHash("sha256").update(png).digest("hex"));
+    }
   }
 
-  for (const distinct of [titles, descriptions, images, imageDigests]) assert.equal(distinct.size, routes.length);
+  for (const distinct of [titles, descriptions]) assert.equal(distinct.size, routes.length);
+  const drawn = routes.filter((route) => route.startsWith("products/by-")).length;
+  for (const distinct of [images, imageDigests]) assert.equal(distinct.size, drawn);
   const { record } = JSON.parse(await readFile(join(dir, routes[1]!, "index.json"), "utf8")) as {
     record: { fields: { reviewedAt: string } };
   };

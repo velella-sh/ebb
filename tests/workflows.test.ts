@@ -362,3 +362,14 @@ test("Daily and push Pages builds both require a confirmed main merge", async ()
   const lookup = jobs.merged.steps[0].run;
   assert.match(lookup, /\.base.ref == "main" and \.merged_at != null and \.merge_commit_sha == \$sha/);
 });
+
+test("The Pages deploy reuses the built tools and never cancels a running deploy", async () => {
+  const { concurrency, jobs } = parse(await readFile(".github/workflows/deploy-site.yml", "utf8"));
+  assert.equal(concurrency["cancel-in-progress"], false);
+  const runs = jobs.deploy.steps.map((step: { run?: string }) => step.run ?? "").join("\n");
+  assert.doesNotMatch(runs, /npm run build/);
+  const artifact = (steps: { uses?: string; with?: { name?: string } }[], action: string) =>
+    steps.some((step) => step.uses?.startsWith(`actions/${action}@`) && step.with?.name === "site-tools-dist");
+  assert.ok(artifact(jobs.build.steps, "upload-artifact"));
+  assert.ok(artifact(jobs.deploy.steps, "download-artifact"));
+});
