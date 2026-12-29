@@ -8,6 +8,8 @@ on:
       - ".github/workflows/acceptance.yml"
       - ".github/npm/acceptance/**"
       - "tools/release/accept-published.ts"
+      - "docs/go.md"
+      - "docs/python.md"
 
 permissions: {}
 
@@ -15,7 +17,7 @@ jobs:
   accept:
     name: Accept the published package
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
       contents: read
     steps:
@@ -25,7 +27,17 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
+      # The Go and Python quick starts need their toolchains and cosign.
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.26.x
+          cache: false
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
       - run: npm ci
+      - run: ./node_modules/.bin/playwright install --with-deps chromium
       - run: npm run build --silent
       # Pinned by lockfile: npm ci rejects any other bytes for this version.
       - run: npm ci --prefix .github/npm/acceptance --ignore-scripts --no-audit --no-fund
