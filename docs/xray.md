@@ -13,7 +13,7 @@ Type an npm package name, such as `react-scripts`. No file is needed. Your brows
 
 The result shows the dependency tree of the newest release and the share of it on old lines, with the date of the registry data. Open a branch to see what it brings in. The table below the tree lists every release once, with its shallowest depth.
 
-**Old** means a release line had no release for a year (quiet), or also has a higher stable line (superseded). Old is not end of life, and the page recommends no upgrade.
+An **old** line had no release for a year and has a higher stable line. A **quiet** line had no release for a year and no higher line, and is counted apart. Neither is end of life, and the page recommends no upgrade.
 
 The tree is a projection from registry metadata: the highest version that matches each requirement on the data date, runtime dependencies only. It is not a lockfile. It covers the most downloaded npm packages.
 :::

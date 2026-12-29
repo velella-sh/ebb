@@ -25,7 +25,7 @@ async function* crawl() {
 test("a crawl becomes a tree that lists each release once and marks old lines", async () => {
   const result = xray("pkg:npm/App", await xrayData(crawl, "2026-12-01"));
   assert.equal(result.status, "ok");
-  assert.match(result.message, /^app 2\.0\.0: 2 dependencies, 50% on old lines, in npm data of 2026-12-01\.$/u);
+  assert.match(result.message, /^app 2\.0\.0: 2 dependencies, 0% on old lines and 1 on quiet lines, in npm data of 2026-12-01\.$/u);
   assert.ok("records" in result);
   const rows = result.records as { Package: string; Depth: number; State: string; tree: { children: number[] } }[];
   assert.deepEqual(
@@ -36,7 +36,7 @@ test("a crawl becomes a tree that lists each release once and marks old lines", 
       ["old-lib", 1, [1]],
     ],
   );
-  assert.equal(rows[2]!.State, "Old: quiet (not end of life)");
+  assert.equal(rows[2]!.State, "Quiet line (not end of life)");
 });
 
 test("a name outside the data, an empty name and a build without data say so", async () => {

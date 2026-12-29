@@ -3,11 +3,11 @@
 
 import type { XrayData } from "./data.js";
 
-/** Quiet and superseded describe release activity; neither is end of life. */
+/** Old means superseded by a higher line. Quiet is counted apart, and neither is end of life. */
 const LABELS = [
   { label: "Current line", tone: "ok" },
-  { label: "Old: quiet (not end of life)", tone: "warning" },
-  { label: "Old: superseded line", tone: "info" },
+  { label: "Quiet line (not end of life)", tone: "info" },
+  { label: "Old line (not end of life)", tone: "warning" },
 ] as const;
 
 const failed = (status: "error" | "no-data", message: string) => ({ status, message, records: [] });
@@ -31,11 +31,13 @@ export function xray(text: string, data: XrayData) {
       if (!found.has(child)) found.set(child, { record: found.size, depth: depth + 1 });
 
   let old = 0;
+  let quiet = 0;
   let unknown = 0;
   const records = [...found].map(([release, { depth }]) => {
     const [nameId, version, state, missing, ...children] = data.releases[release]!;
     const { label, tone } = LABELS[state]!;
-    if (depth > 0 && state > 0) old++;
+    if (depth > 0 && state === 1) quiet++;
+    if (depth > 0 && state === 2) old++;
     if (missing) unknown++;
     return {
       Package: data.names[nameId]!,
@@ -56,11 +58,12 @@ export function xray(text: string, data: XrayData) {
   const gaps = unknown ? ` ${unknown} releases have unknown dependencies, so the tree may be incomplete.` : "";
   return {
     status: "ok" as const,
-    message: `${name} ${records[0]!.Version}: ${total} dependencies, ${share}% on old lines, in npm data of ${data.asOf}.${gaps}`,
+    message: `${name} ${records[0]!.Version}: ${total} dependencies, ${share}% on old lines and ${quiet} on quiet lines, in npm data of ${data.asOf}.${gaps}`,
     summary: [
       { label: "Dependencies", value: total },
       { label: "On old lines", value: old },
       { label: "Share on old lines (%)", value: share },
+      { label: "On quiet lines", value: quiet },
     ],
     records,
   };
