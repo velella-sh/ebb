@@ -1374,6 +1374,17 @@
       "oneOff": false
     },
     {
+      "path": "tools/ecosystem-report/report.ts",
+      "callers": [
+        "tests/conformance/ecosystem-report.test.ts",
+        "package.json",
+        "docs/ecosystem-report.md"
+      ],
+      "folder": "tools/ecosystem-report",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/gap-discovery/apply.ts",
       "callers": [
         "tests/gap-discovery/apply.test.ts",
