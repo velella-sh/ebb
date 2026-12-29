@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Release calendars for Aurora PostgreSQL - Amazon Aurora</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="aurorapostgresql-release-calendar" /><meta name="default_state" content="aurorapostgresql-release-calendar" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.md" title="Markdown version" /><meta name="description" content="Plan your deployments and updates by understanding the release calendars for PostgreSQL versions." /><meta name="deployment_region" content="IAD" /><meta name="product" content="Amazon Aurora" /><meta name="guide" content="Release Notes for Aurora PostgreSQL" /><meta name="abstract" content="Learn about the Amazon Aurora PostgreSQL-Compatible Edition versions that are supported by Amazon Aurora." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" hreflang="x-default" /><meta name="feedback-item" content="RDS" /><meta name="this_doc_product" content="Amazon Aurora" /><meta name="this_doc_guide" content="Release Notes for Aurora PostgreSQL" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'rds'}"></script><meta id="panorama-serviceSubSection" value="Release Notes for Aurora PostgreSQL" /><meta id="panorama-serviceConsolePage" value="Release calendars for Aurora PostgreSQL" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="aurorapostgresql-release-calendar.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Release calendars for Aurora PostgreSQL - Amazon Aurora</title><meta name="pdf" content="/pdfs/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurora-postgresql-relnotes.pdf#aurorapostgresql-release-calendar" /><meta name="rss" content="aurora-postgresql-relnotes.rss" /><meta name="forums" content="https://repost.aws/tags/TAsibBK6ZeQYihN9as4S_psg" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=RDS&amp;topic_url=https://docs.aws.amazon.com/en_us/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html" /><meta name="keywords" content="Amazon RDS,AmazonRDS,Amazon Aurora" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "Amazon RDS",
+        "item" : "https://docs.aws.amazon.com/rds/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "Release Notes for Aurora PostgreSQL",
+        "item" : "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "Release calendars for Aurora PostgreSQL",
+        "item" : "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurora-postgresql-relnotes.pdf#aurorapostgresql-release-calendar" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/rds/index.html">Amazon RDS</a><a href="Welcome.html">Release Notes for Aurora PostgreSQL</a></div><div id="page-toc-src"><a href="#aurorapostgresql.version.currency.timelines">Version currency timelines</a><a href="#aurorapostgresql.major.versions.supported">Aurora PostgreSQL release calendar for major versions</a><a href="#aurorapostgresql.minor.versions.supported">Aurora PostgreSQL release calendar for minor versions</a><a href="#aurorapostgresql.limitless.minor.versions.supported">Amazon Aurora PostgreSQL Limitless Database release calendar for minor versions</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="aurorapostgresql-release-calendar">Release calendars for Aurora PostgreSQL</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>The release calendars on this page can help you plan your major and minor version upgrades. For more information on Amazon Aurora upgrades, versioning, 
+        and lifecycle, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.VersionPolicy.html">Amazon Aurora versions</a>.</p><div class="highlights" id="inline-topiclist"><h2 class="awsdocs-topiclist-title">Topics</h2><ul><li><p><a href="#aurorapostgresql.version.currency.timelines">Version currency timelines</a></p></li><li><p><a href="#aurorapostgresql.major.versions.supported">Release calendar for Aurora PostgreSQL major versions</a></p></li><li><p><a href="#aurorapostgresql.minor.versions.supported">Release calendar for Aurora PostgreSQL minor versions</a></p></li><li><p><a href="#aurorapostgresql.limitless.minor.versions.supported">Release calendar for Amazon Aurora PostgreSQL Limitless Database minor versions</a></p></li></ul></div>
+        <h2 id="aurorapostgresql.version.currency.timelines">Version currency timelines</h2>
+        <p>Aurora PostgreSQL tracks community database engine releases on a defined cadence.
+            These version currency timelines are published to give you transparency into that
+            cadence. You can use these timelines to:</p>
+        <div class="itemizedlist">
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>Plan major version upgrades and estimate when a new Aurora PostgreSQL major
+                    version will be available.</p>
+            </li><li class="listitem">
+                <p>Schedule minor version upgrades during your maintenance windows.</p>
+            </li><li class="listitem">
+                <p>Select the right Aurora Long-Term Support (LTS) version for workloads that
+                    require staying on the same minor version across multiple release
+                    cycles.</p>
+            </li></ul></div>
+        <p>The following table lists the version currency timelines for Aurora PostgreSQL.</p>
+        <div class="table-container"><div class="table-contents"><table id="d0e1"><thead>
+                    <tr>
+                        <th>Release type</th>
+                        <th>Timelines</th>
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1">Major versions</td>
+                        <td tabindex="-1">Within 8 months of the community's first minor release for
+                            the new major version
+                            &lt;major&gt;.1</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Minor versions</td>
+                        <td tabindex="-1">Within 3 months of the community release</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1"><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.Updates.LTS.html">Aurora LTS</a> (per major)</td>
+                        <td tabindex="-1">Within 12 months of the Aurora major version release</td>
+                    </tr>
+                </table></div></div>
+     
+        <h2 id="aurorapostgresql.major.versions.supported">Release calendar for Aurora PostgreSQL major versions</h2>                   
+        <p>Aurora PostgreSQL major versions are available under standard support at least until
+            community end of life for the corresponding community version. You can continue running
+            a major version past its Aurora end of standard support date for a fee. For more
+            information, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html">Using Amazon RDS Extended Support</a> and <a href="https://aws.amazon.com/rds/aurora/" rel="noopener noreferrer" target="_blank"><span>Aurora pricing</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>. </p>
+        <p>You can use the following dates to plan your testing and upgrade cycles. </p>
+        
+        <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>Dates with only a month and a year are approximate and are updated with an exact date when it's known.</p><p>You can also view information about support dates for major engine
+                versions by using the AWS CLI or the RDS API. For more information,
+                see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support-viewing-support-dates.html">Viewing support dates for engine versions in Amazon RDS Extended Support</a>.</p></div></div>
+        
+        <div class="table-container"><div class="table-contents"><table id="d0e2"><thead>
+                    <tr><th>PostgreSQL major version</th>
+                        <th>Community release date</th>
+                        <th>Community end of life date</th>
+                        <th>Aurora major version</th>
+                        <th>Aurora PostgreSQL LTS version</th>
+                        <th>Aurora release date</th>                       
+                        <th>Aurora end of standard support date</th>
+                        <th>Start of RDS Extended Support year 1 pricing</th>
+                        <th>Start of RDS Extended Support year 3 pricing</th>
+                        <th>End of RDS Extended Support date</th>
+                        <th>Minor versions eligible for RDS Extended Support</th>
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1">PostgreSQL 11</td>
+                        <td tabindex="-1">18 October 2018</td>                        
+                        <td tabindex="-1">November 2023</td>
+                        <td tabindex="-1">Aurora PostgreSQL 3. Applies to PostgreSQL 11.12 and older versions only. For version 11.13 and higher versions, the Aurora
+                            version is the same as the <code class="replaceable">major</code>.<code class="replaceable">minor</code> version of the
+                            PostgreSQL community version, with a third digit in the <code class="replaceable">patch</code> location.</td>
+                        <td tabindex="-1">Aurora PostgreSQL 11.9</td>
+                        <td tabindex="-1">26 November 2019</td>
+                        <td tabindex="-1">29 February 2024</td>
+                        <td tabindex="-1">1 April 2024</td>
+                        <td tabindex="-1">1 April 2026</td>
+                        <td tabindex="-1">31 March 2027</td>
+                        <td tabindex="-1">Aurora PostgreSQL 11.9 and 11.21</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">PostgreSQL 12</td> 
+                        <td tabindex="-1">14 November 2019</td>
+                        <td tabindex="-1">November 2024</td>
+                        <td tabindex="-1">Aurora PostgreSQL 4. Applies to PostgreSQL 12.7 and older versions only. For version 12.8 and higher versions, the Aurora
+                            version is the same as the <code class="replaceable">major</code>.<code class="replaceable">minor</code> version of the
+                            PostgreSQL community version, with a third digit in the <code class="replaceable">patch</code> location.</td>
+                        <td tabindex="-1">Aurora PostgreSQL 12.9</td>
+                        <td tabindex="-1">23 December 2020</td>
+                        <td tabindex="-1">28 February 2025</td>
+                        <td tabindex="-1">1 March 2025</td>
+                        <td tabindex="-1">1 March 2027</td>
+                        <td tabindex="-1">29 February 2028</td>
+                        <td tabindex="-1">Aurora PostgreSQL 12.9 and 12.22</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">PostgreSQL 13</td>  
+                        <td tabindex="-1">24 September 2020</td>
+                        <td tabindex="-1">November 2025</td>
+                        <td tabindex="-1">Aurora PostgreSQL 13. For version 13.3 and higher versions, the Aurora version is the same
+                            as the <code class="replaceable">major</code>.<code class="replaceable">minor</code> version of the 
+                            PostgreSQL community version, with a third digit in the 
+                            <code class="replaceable">patch</code> location when patches to Aurora are released.</td>
+                        <td tabindex="-1">Aurora PostgreSQL 13.9</td>
+                        <td tabindex="-1">26 August 2021</td>
+                        <td tabindex="-1">28 February 2026</td>
+                        <td tabindex="-1">1 March 2026</td>
+                        <td tabindex="-1">1 March 2028</td>
+                        <td tabindex="-1">28 February 2029</td>
+                        <td tabindex="-1">Aurora PostgreSQL 13.9 and 13.23</td>
+                    </tr>
+                    
+                    <tr>
+                        <td tabindex="-1">PostgreSQL 14</td>
+                        <td tabindex="-1">30 September 2021</td>                        
+                        <td tabindex="-1">November 2026</td>
+                        <td tabindex="-1">Aurora PostgreSQL 14.3 and higher. The Aurora version is the same as the
+                            <code class="replaceable">major</code>.<code class="replaceable">minor</code> version of the
+                            PostgreSQL community version, with a third digit in the
+                            <code class="replaceable">patch</code> location when patches to Aurora are released.</td>
+                        <td tabindex="-1">Aurora PostgreSQL 14.6</td>
+                        <td tabindex="-1">24 February 2022</td>
+                        <td tabindex="-1">28 February 2027</td>
+                        <td tabindex="-1">1 March 2027</td>
+                        <td tabindex="-1">1 March 2029</td>
+                        <td tabindex="-1">28 February 2030</td>
+                        <td tabindex="-1">Aurora PostgreSQL 14.6. Other eligible minor versions are to be determined.</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">PostgreSQL 15</td> 
+                        <td tabindex="-1">13 October 2022</td>
+                        <td tabindex="-1">November 2027</td>
+                        <td tabindex="-1">Aurora PostgreSQL 15.2 and higher. The Aurora version is the same as the
+                            <code class="replaceable">major</code>.<code class="replaceable">minor</code> version of the
+                            PostgreSQL community version, with a third digit in the
+                            <code class="replaceable">patch</code> location when patches to Aurora are released.</td>
+                        <td tabindex="-1">Aurora PostgreSQL 15.10</td>
+                        <td tabindex="-1">8 February 2023</td>
+                        <td tabindex="-1">29 February 2028</td>
+                        <td tabindex="-1">1 March 2028</td>
+                        <td tabindex="-1">1 March 2030</td>
+                        <td tabindex="-1">28 February 2031</td>
+                        <td tabindex="-1">Aurora PostgreSQL 15.10. Other eligible minor versions are to be determined.</td>
+                    </tr>  
+                    <tr>
+                        <td tabindex="-1">PostgreSQL 16</td>
+                        <td tabindex="-1">14 September 2023</td>                        
+                        <td tabindex="-1">9 November 2028</td>
+                        <td tabindex="-1">Aurora PostgreSQL 16.1 and higher. The Aurora version is the same as the
+                            <code class="replaceable">major</code>.<code class="replaceable">minor</code> version of the
+                            PostgreSQL community version, with a third digit in the
+                            <code class="replaceable">patch</code> location when patches to Aurora are released.</td>
+                        <td tabindex="-1">Aurora PostgreSQL 16.8</td>
+                        <td tabindex="-1">31 January 2024</td>
+                        <td tabindex="-1">28 February 2029</td>
+                        <td tabindex="-1">1 March 2029</td>                        
+                        <td tabindex="-1">1 March 2031</td>
+                        <td tabindex="-1">28 February 2032</td>
+                        <td tabindex="-1">Aurora PostgreSQL 16.8. Other eligible minor versions are to be determined.</td>
+                    </tr> 
+                    <tr>
+                        <td tabindex="-1">PostgreSQL 17</td>
+                        <td tabindex="-1">26 September 2024</td>                        
+                        <td tabindex="-1">November 2029</td>
+                        <td tabindex="-1">Aurora PostgreSQL 17.4 and higher. The Aurora version is the same as the
+                            <code class="replaceable">major</code>.<code class="replaceable">minor</code> version of the
+                            PostgreSQL community version, with a third digit in the
+                            <code class="replaceable">patch</code> location when patches to Aurora are released.</td>
+                        <td tabindex="-1">Aurora PostgreSQL 17.7</td>
+                        <td tabindex="-1">1 May 2025</td>
+                        <td tabindex="-1">28 February 2030</td>
+                        <td tabindex="-1">1 March 2030</td>                        
+                        <td tabindex="-1">1 March 2032</td>
+                        <td tabindex="-1">28 February 2033</td>
+                        <td tabindex="-1">Aurora PostgreSQL 17.7. Other eligible minor versions are to be determined.</td>
+                    </tr>
+                                        <tr>
+                        <td tabindex="-1">PostgreSQL 18</td>
+                        <td tabindex="-1">26 February 2026</td>                        
+                        <td tabindex="-1">November 2030</td>
+                        <td tabindex="-1">Aurora PostgreSQL 18.3 and higher. The Aurora version is the same as the
+                            <code class="replaceable">major</code>.<code class="replaceable">minor</code> version of the
+                            PostgreSQL community version, with a third digit in the
+                            <code class="replaceable">patch</code> location when patches to Aurora are released.</td>
+                        <td tabindex="-1">–</td>
+                        <td tabindex="-1">11 June 2026</td>
+                        <td tabindex="-1">28 February 2031</td>
+                        <td tabindex="-1">1 March 2031</td>                        
+                        <td tabindex="-1">1 March 2033</td>
+                        <td tabindex="-1">28 February 2034</td>
+                        <td tabindex="-1">To be determined</td>
+                    </tr>
+                </table></div></div>
+        <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>RDS Extended Support charges only apply after a major version reaches end of standard support. RDS Extended Support for PostgreSQL 11 starts on March 1, 2024, 
+                but will not be charged until April 1, 2024. Between March 1 and March 31, all PostgreSQL version 11 DB instances and clusters on RDS are covered under RDS Extended Support.</p></div></div>
+     
+        <h2 id="aurorapostgresql.minor.versions.supported">Release calendar for Aurora PostgreSQL minor versions</h2>
+        
+        <p>Aurora currently supports the following minor versions of PostgreSQL.
+        </p>
+        <p>In general, Aurora minor versions are released quarterly. The release schedule might vary to pick up additional features or fixes.</p>
+        <p>Amazon RDS Extended Support charges apply only to certain minor versions after a major version is eligible for Extended Support. For more information, see <a href="#aurorapostgresql.major.versions.supported">Release calendar for Aurora PostgreSQL major versions</a>.</p>
+        <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>Dates with only a month and a year are approximate, and will be updated with an exact date when it’s known.</p></div></div>
+        
+        <div class="table-container"><div class="table-contents"><table id="d0e3"><thead>
+                    <tr>
+                        <th>PostgreSQL minor engine version</th>
+                        <th>Community release date</th>
+                        <th>Aurora release date</th>
+                        <th>Aurora end of standard support date</th>                        
+                    </tr>
+                </thead>
+                                    <tr>
+                        <td colspan="4" tabindex="-1"><b>18</b></td>
+                    </tr>  
+                    <tr>
+                        <td tabindex="-1">
+                            <p>18.7</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>12 November 2026</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>23 December 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>30 April 2028</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>18.6</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>13 August 2026</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>29 September 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>28 February 2028</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>18.4</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>May 2026</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>21 August 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>31 December 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>18.3</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>26 February 2026</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>11 June 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>30 November 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="4" tabindex="-1"><b>17</b></td>
+                    </tr>  
+                    <tr>
+                        <td tabindex="-1">
+                            <p>17.12</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>12 November 2026</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>23 December 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>30 April 2028</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>17.11</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>13 August 2026</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>29 September 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>28 February 2028</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>17.10</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>May 2026</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>21 August 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>31 December 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>17.9</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>26 February 2026</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>6 April 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>30 September 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>17.7 (LTS)*</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>13 November 2025</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>18 December 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>28 February 2030</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>17.6</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>14 August 2025</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>25 November 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>30 April 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>17.5</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>8 May 2025</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>30 June 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>31 December 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>17.4</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>20 February 2025</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>1 May 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>30 November 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="4" tabindex="-1"><b>16</b></td>
+                    </tr>  
+                    <tr>
+                        <td tabindex="-1">
+                            <p>16.16</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>12 November 2026</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>23 December 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>30 April 2028</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>16.15</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>13 August 2026</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>29 September 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>28 February 2028</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>16.14</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>May 2026</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>21 August 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>31 December 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>16.13</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>26 February 2026</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>6 April 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>30 September 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>16.11</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>13 November 2025</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>18 December 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>31 May 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>16.10</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>14 August 2025</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>25 November 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>30 April 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>16.9</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>8 May 2025</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>30 June 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>31 December 2026</p>
+                        </td>
+                    </tr>                    
+                    <tr>
+                        <td tabindex="-1">
+                            <p>16.8 (LTS)*</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>20 February 2025</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>8 April 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>28 February 2029</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="4" tabindex="-1"><b>15</b></td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>15.20</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>12 November 2026</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>23 December 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>29 February 2028</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>15.19</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>13 August 2026</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>29 September 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>29 February 2028</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>15.18</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>May 2026</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>21 August 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>31 December 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>15.17</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>26 February 2026</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>6 April 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>30 September 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>15.15</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>13 November 2025</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>18 December 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>31 May 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>15.14</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>14 August 2025</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>25 November 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>30 April 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>15.13</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>8 May 2025</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>30 June 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>31 December 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>15.12</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>20 February 2025</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>8 April 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>30 November 2026</p>
+                        </td>
+                    </tr>
+					<tr>
+                        <td tabindex="-1">
+                            <p>15.10 (LTS)*</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>21 November 2024</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>13 December 2024</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>29 February 2028</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="4" tabindex="-1"><b>14</b></td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>14.25</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>12 November 2026</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>23 December 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>28 February 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>14.24</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>13 August 2026</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>29 September 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>28 February 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>14.23</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>May 2026</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>21 August 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>28 February 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>14.22</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>26 February 2026</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>6 April 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>28 February 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>14.20</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>13 November 2025</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>18 December 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>28 February 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>14.19</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>14 August 2025</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>25 November 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>28 February 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>14.18</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>8 May 2025</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>30 June 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>31 December 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>14.17</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>20 February 2025</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>8 April 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>30 November 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>14.6 (LTS)*</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>10 November 2022</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>23 January 2023</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>28 February 2027</p>
+                        </td>
+                    </tr>                     
+                    <tr>
+                        <td colspan="4" tabindex="-1"><b>13</b></td>
+                    </tr> 
+                    <tr>
+                        <td tabindex="-1">
+                            <p>13.23*</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>13 November 2025</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>18 December 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>28 February 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>13.9 (LTS)*</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>10 November 2022</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>23 January 2023</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>28 February 2026</p>
+                        </td>
+                    </tr>                    
+                    <tr>
+                        <td colspan="4" tabindex="-1"><b>12</b></td>
+                    </tr>
+					<tr>
+                        <td tabindex="-1">
+                            <p>12.22*</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>21 November 2024</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>13 December 2024</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>28 February 2025</p>
+                        </td>
+                    </tr>					                  
+                    <tr>
+                        <td tabindex="-1">
+                            <p>12.9* (LTS)</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>11 November 2021</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>25 February 2022</p>
+                        </td>
+                        <td tabindex="-1"><p>28 February 2025</p></td>                        
+                    </tr>
+                    <tr>
+                        <td colspan="4" tabindex="-1"><b>11</b></td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>11.21*</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>10 August 2023</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>7 September 2023</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>29 February 2024</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>11.9* (LTS)</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>13 August 2020</p> 
+                        </td>
+                        <td tabindex="-1">
+                            <p>11 December 2020</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>29 February 2024</p>
+                        </td>
+                    </tr>
+                    
+                </table></div></div>
+        <p>* Amazon RDS Extended Support eligible minor engine version. For more information, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html">Using Amazon RDS Extended Support</a>.</p>
+        <p>LTS - Aurora PostgreSQL long-term support (LTS) releases. For more information see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.Updates.LTS.html">Aurora PostgreSQL long-term support (LTS) releases</a>.</p>
+        
+     
+        <h2 id="aurorapostgresql.limitless.minor.versions.supported">Release calendar for Amazon Aurora PostgreSQL Limitless Database minor versions</h2>
+        
+        <p>Aurora currently supports the following Aurora PostgreSQL Limitless Database minor versions of PostgreSQL.</p>
+        <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>Dates with only a month and a year are approximate, and will be updated with an exact date when it's known.</p></div></div>
+        
+        <div class="table-container"><div class="table-contents"><table id="d0e4"><thead>
+                    <tr>
+                        <th>PostgreSQL Limitless minor engine version</th>
+                        <th>Aurora release date</th>
+                        <th>Aurora end of standard support date</th>
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>16.11-limitless</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>February 25, 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>October 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>16.10-limitless</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>February 24, 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>September 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>16.9-limitless</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>September 5, 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>March 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>16.8-limitless</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>May 8, 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>November 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>16.6-limitless</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>January 24, 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>September 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>16.4-limitless</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>October 31, 2024</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>September 2026</p>
+                        </td>
+                    </tr>
+                </table></div></div>
+        
+    <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./Welcome.html">Aurora PostgreSQL release notes</div><div id="next" class="next-link" accesskey="n" href="./AuroraPostgreSQL.Updates.html">Aurora PostgreSQL updates</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=RDS&amp;topic_url=https://docs.aws.amazon.com/en_us/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=RDS&amp;topic_url=https://docs.aws.amazon.com/en_us/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>
