@@ -91,18 +91,28 @@ Lines without a rule answer `no-data` with `reason: "support-not-stated"`.
 
 ## Browser extension manifest keys and permissions (#3338)
 
-Rules cover `browser_action` (Chrome, Firefox), `page_action` (Chrome) and `browser_style` (Firefox).
+Rules cover `browser_action` (Chrome, Firefox), `page_action` (Chrome), `browser_style` (Firefox) and
+Chrome `background.scripts`, `background.page` and `background.persistent` (#3464). developer.chrome.com
+refused automated reads of the service worker migration page (HTTP 403), so the background rules cite
+[its source in Google's repository](https://github.com/GoogleChrome/developer.chrome.com/blob/c3430fa52f4a9140873be6313e06ae27786059fd/site/en/docs/extensions/migrating/to-service-workers/index.md).
 Left out:
 
 - Edge: its [Manifest V3 timeline](https://learn.microsoft.com/en-us/microsoft-edge/extensions/developer-guide/manifest-v3)
   and API table name no manifest key or permission. Manifest V2 itself already has a rule.
 - Chrome `webRequestBlocking`: [still available](https://developer.chrome.com/docs/extensions/develop/migrate/blocking-web-requests)
   to policy-installed Manifest V3 extensions, so no version range describes its removal.
-- Chrome `background.scripts`, `background.page` and `background.persistent`: the
-  [service worker migration page](https://developer.chrome.com/docs/extensions/develop/migrate/to-service-workers)
-  refused automated reads (HTTP 403) on 2026-12-28, so no live response could be recorded.
 - `content_security_policy`, `web_accessible_resources` and host patterns in `permissions`: the keys remain
   in Manifest V3; only the value format changes.
 - Firefox host patterns in `optional_permissions`: a value format, not a key or permission.
 - Firefox `page_action.pinned`: an ignored property since Firefox 89, unrelated to the manifest version that
   these ranges describe.
+- Permission names, checked again on 2026-12-29: no page read documents one as deprecated or removed for a
+  manifest version. Sources: Chrome's [declare permissions](https://github.com/GoogleChrome/developer.chrome.com/blob/main/site/en/docs/extensions/mv3/declare_permissions/index.md),
+  [permission warnings](https://github.com/GoogleChrome/developer.chrome.com/blob/main/site/en/docs/extensions/mv3/permission_warnings/index.md)
+  and [manifest migration](https://github.com/GoogleChrome/developer.chrome.com/blob/main/site/en/docs/extensions/migrating/manifest/index.md)
+  sources (archived in 2024; developer.chrome.com's permission list refused automated reads), Edge's
+  [declare permissions](https://learn.microsoft.com/en-us/microsoft-edge/extensions/developer-guide/declare-permissions)
+  and MDN's [permissions](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions).
+  MDN's [compatibility data](https://github.com/mdn/browser-compat-data/blob/main/webextensions/manifest/permissions.json)
+  records `browsingData` and `topSites` as removed from Firefox for Android in version 79. That is a platform
+  gap with no date or manifest version, and Ebb has no Firefox for Android extension identity. No rules added.

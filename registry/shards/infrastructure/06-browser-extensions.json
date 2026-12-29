@@ -1073,6 +1073,326 @@
         ]
       },
       "confidence": "confirmed"
+    },
+    {
+      "id": "browser-extension.chrome.manifest-key.background-scripts",
+      "purl": "pkg:generic/browser-extension/chrome/manifest-key/background.scripts",
+      "vers": "vers:intdot/3",
+      "event": "removed",
+      "title": "Chrome Manifest V3 drops the background.scripts key",
+      "summary": "Chrome replaces background pages with a service worker in Manifest V3. Use \"background.service_worker\" instead of \"background.scripts\".",
+      "replacement": "background.service_worker",
+      "replacements": [
+        {
+          "purl": "pkg:generic/browser-extension/chrome/manifest-key/background.service_worker",
+          "name": "background.service_worker",
+          "kind": "successor"
+        }
+      ],
+      "ecosystem": "infrastructure",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "Chrome service worker migration (page source)",
+          "url": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/c3430fa52f4a9140873be6313e06ae27786059fd/site/en/docs/extensions/migrating/to-service-workers/index.md",
+          "accessedAt": "2026-12-29",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e7c6912a0f4a545e883e877a3d14ca082250603e/importer-evidence/vendor-feeds/2026-12-29/96aeac142f48e160a63a016204d1596a5261e9071817b917c202e3b3ed167b3b-6cdc34a4cb2d7e1467ad66931efde5cb9800e717ff2ed035763ce9b19f852fbe",
+          "archivedAt": "2026-12-29"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/c3430fa52f4a9140873be6313e06ae27786059fd/site/en/docs/extensions/migrating/to-service-workers/index.md",
+        "checkedAt": "2026-12-29"
+      },
+      "provenance": {
+        "observedAt": "2026-12-29",
+        "reviewedAt": "2026-12-29",
+        "method": "imported",
+        "importer": "browser-extensions",
+        "reviewer": "ebb-gates@73",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "browser-extension.chrome.manifest-key.background-page",
+      "purl": "pkg:generic/browser-extension/chrome/manifest-key/background.page",
+      "vers": "vers:intdot/3",
+      "event": "removed",
+      "title": "Chrome Manifest V3 drops the background.page key",
+      "summary": "Chrome replaces background pages with a service worker in Manifest V3. Use \"background.service_worker\" instead of \"background.page\".",
+      "replacement": "background.service_worker",
+      "replacements": [
+        {
+          "purl": "pkg:generic/browser-extension/chrome/manifest-key/background.service_worker",
+          "name": "background.service_worker",
+          "kind": "successor"
+        }
+      ],
+      "ecosystem": "infrastructure",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "Chrome service worker migration (page source)",
+          "url": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/c3430fa52f4a9140873be6313e06ae27786059fd/site/en/docs/extensions/migrating/to-service-workers/index.md",
+          "accessedAt": "2026-12-29",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e7c6912a0f4a545e883e877a3d14ca082250603e/importer-evidence/vendor-feeds/2026-12-29/96aeac142f48e160a63a016204d1596a5261e9071817b917c202e3b3ed167b3b-6cdc34a4cb2d7e1467ad66931efde5cb9800e717ff2ed035763ce9b19f852fbe",
+          "archivedAt": "2026-12-29"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/c3430fa52f4a9140873be6313e06ae27786059fd/site/en/docs/extensions/migrating/to-service-workers/index.md",
+        "checkedAt": "2026-12-29"
+      },
+      "provenance": {
+        "observedAt": "2026-12-29",
+        "reviewedAt": "2026-12-29",
+        "method": "imported",
+        "importer": "browser-extensions",
+        "reviewer": "ebb-gates@73",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "browser-extension.chrome.manifest-key.background-persistent",
+      "purl": "pkg:generic/browser-extension/chrome/manifest-key/background.persistent",
+      "vers": "vers:intdot/3",
+      "event": "removed",
+      "title": "Chrome Manifest V3 drops the background.persistent key",
+      "summary": "Chrome directs Manifest V3 extensions to remove \"background.persistent\" from the manifest.",
+      "ecosystem": "infrastructure",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "Chrome service worker migration (page source)",
+          "url": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/c3430fa52f4a9140873be6313e06ae27786059fd/site/en/docs/extensions/migrating/to-service-workers/index.md",
+          "accessedAt": "2026-12-29",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e7c6912a0f4a545e883e877a3d14ca082250603e/importer-evidence/vendor-feeds/2026-12-29/96aeac142f48e160a63a016204d1596a5261e9071817b917c202e3b3ed167b3b-6cdc34a4cb2d7e1467ad66931efde5cb9800e717ff2ed035763ce9b19f852fbe",
+          "archivedAt": "2026-12-29"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/c3430fa52f4a9140873be6313e06ae27786059fd/site/en/docs/extensions/migrating/to-service-workers/index.md",
+        "checkedAt": "2026-12-29"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/c3430fa52f4a9140873be6313e06ae27786059fd/site/en/docs/extensions/migrating/to-service-workers/index.md"
+      },
+      "provenance": {
+        "observedAt": "2026-12-29",
+        "reviewedAt": "2026-12-29",
+        "method": "imported",
+        "importer": "browser-extensions",
+        "reviewer": "ebb-gates@73",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
     }
   ]
 }

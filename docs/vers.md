@@ -49,6 +49,12 @@ Output:
 }
 ```
 
+## Judge one rule
+
+`ruleCovers(rule, version)` and `ruleCoversRange(rule, range)` from `@velella/ebb/purl` answer for a rule you already hold. They load no data, so they also work on a rule that only names symbol usage.
+
+`ruleCovers` normalises the version as `check` does, but it cannot map a GitHub commit SHA and throws `VersError` for one. `ruleCoversRange` gives the statuses of `checkRange` without vendor support statements. An `npm` range does not count a prerelease that npm cannot pick.
+
 ## Supported schemes
 
 All built-in schemes are defined in [`SUPPORTED_SCHEMES`](https://github.com/velella-sh/ebb/blob/main/src/vers/schemes.ts):

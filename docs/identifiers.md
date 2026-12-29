@@ -40,6 +40,9 @@ For a deprecated `manifest.json` key, append the key exactly as the manifest spe
 | --- | --- | --- |
 | `pkg:generic/browser-extension/chrome/manifest-key/browser_action` | 3 | [Replaced by `action`](https://developer.chrome.com/docs/extensions/develop/migrate/api-calls) |
 | `pkg:generic/browser-extension/chrome/manifest-key/page_action` | 3 | [Replaced by `action`](https://developer.chrome.com/docs/extensions/develop/migrate/api-calls) |
+| `pkg:generic/browser-extension/chrome/manifest-key/background.scripts` | 3 | [Replaced by `background.service_worker`](https://github.com/GoogleChrome/developer.chrome.com/blob/c3430fa52f4a9140873be6313e06ae27786059fd/site/en/docs/extensions/migrating/to-service-workers/index.md) |
+| `pkg:generic/browser-extension/chrome/manifest-key/background.page` | 3 | [Replaced by `background.service_worker`](https://github.com/GoogleChrome/developer.chrome.com/blob/c3430fa52f4a9140873be6313e06ae27786059fd/site/en/docs/extensions/migrating/to-service-workers/index.md) |
+| `pkg:generic/browser-extension/chrome/manifest-key/background.persistent` | 3 | [Removed from the manifest](https://github.com/GoogleChrome/developer.chrome.com/blob/c3430fa52f4a9140873be6313e06ae27786059fd/site/en/docs/extensions/migrating/to-service-workers/index.md) |
 | `pkg:generic/browser-extension/firefox/manifest-key/browser_action` | 3 | [Replaced by `action`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action) |
 | `pkg:generic/browser-extension/firefox/manifest-key/browser_style` | 3 | [Deprecated by Mozilla](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/user_interface/Browser_styles). Ship your own CSS. |
 

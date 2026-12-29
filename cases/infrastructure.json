@@ -1282,6 +1282,36 @@
       "purl": "pkg:generic/browser-extension/firefox/manifest-key/browser_style",
       "version": "2",
       "rules": []
+    },
+    {
+      "purl": "pkg:generic/browser-extension/chrome/manifest-key/background.scripts",
+      "version": "3",
+      "rules": ["browser-extension.chrome.manifest-key.background-scripts"]
+    },
+    {
+      "purl": "pkg:generic/browser-extension/chrome/manifest-key/background.scripts",
+      "version": "2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/browser-extension/chrome/manifest-key/background.page",
+      "version": "3",
+      "rules": ["browser-extension.chrome.manifest-key.background-page"]
+    },
+    {
+      "purl": "pkg:generic/browser-extension/chrome/manifest-key/background.page",
+      "version": "2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/browser-extension/chrome/manifest-key/background.persistent",
+      "version": "3",
+      "rules": ["browser-extension.chrome.manifest-key.background-persistent"]
+    },
+    {
+      "purl": "pkg:generic/browser-extension/chrome/manifest-key/background.persistent",
+      "version": "2",
+      "rules": []
     }
   ]
 }

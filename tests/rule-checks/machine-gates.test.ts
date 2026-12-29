@@ -126,7 +126,7 @@ test("the versioned map covers both rule kinds and dated claims", () => {
     "no-duplicate",
     "successor-valid",
   ];
-  assert.equal(gateVersion, "ebb-gates@72");
+  assert.equal(gateVersion, "ebb-gates@73");
   for (const kind of Object.keys(gateSets) as (keyof typeof gateSets)[]) {
     assert.deepEqual(requiredGates(kind, {}), undated);
     assert.deepEqual(requiredGates(kind, { deadline: at }), [...undated, "date-on-source"]);
@@ -324,7 +324,7 @@ test("extension claims require exact vendor scope, dates, symbols and successors
     await readFile("registry/shards/infrastructure/06-browser-extensions.json", "utf8"),
   );
   const captures = new Map((await readGateEvidence(".")).captures.map((c) => [c.url, c]));
-  assert.equal(rules.length, 9);
+  assert.equal(rules.length, 12);
   for (const rule of rules) {
     assert.ok(extensionClaim(rule, captures), rule.id);
     for (const patch of [
@@ -402,6 +402,7 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/rule-checks/machine/runner.ts",
   ];
   const digests: Record<string, string> = {
+    "ebb-gates@73": "b446cc8a4a758655c52fd26bf1a1776c27d4b3dc9f869b94f569f7ce36e54683",
     "ebb-gates@72": "63c5e789a235d27a1de51e2bbeab12b4997f50794aeca215cc016cb8d4f6c8bd",
     "ebb-gates@71": "b5cc3a3304ccc2d2cd0ce1122ae7523c2b14eb04db8417d17604776c462ac097",
     "ebb-gates@70": "c209d2ce46f19c7140a6268e269935dcf298e86899dab129c97f6f3bc55ed1a1",
