@@ -309,3 +309,17 @@ test("caseBreakers names only the promoted rules that change a reviewed case", (
   const cases = [{ purl: "pkg:npm/a", version: "1.0.0", rules: [] }];
   assert.deepEqual(caseBreakers([], [rule, other], cases, ["a", "b"]), ["a"]);
 });
+
+test("a release accepts the case verdicts the tree now records, and nothing else", () => {
+  const npm = JSON.parse(readFileSync("registry/npm.json", "utf8")) as { rules: RegistryV2Rule[] };
+  const rule = npm.rules.find(({ id }) => id === "npm.package.request.deprecated");
+  assert.ok(rule);
+  const item = { purl: "pkg:npm/request", version: "2.88.2" };
+  const base = [{ ...item, rules: [rule.id] }];
+  const passed = (recorded: typeof base, release: boolean) =>
+    compareCanary([rule], [], base, [], "2026-12-29", new Set(), recorded, undefined, release).passed;
+  assert.equal(passed([{ ...item, rules: [] }], true), true);
+  assert.equal(passed([], true), true);
+  assert.equal(passed(base, true), false);
+  assert.equal(passed([{ ...item, rules: [] }], false), false);
+});

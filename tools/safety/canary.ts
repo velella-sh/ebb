@@ -84,6 +84,8 @@ export function compareCanary(
   retired: ReadonlySet<string> = new Set(),
   recordedCases: readonly RuleCase[] = [],
   managed?: ReturnType<typeof managedCalendarEvidence>,
+  // A release spans many pull requests: each reviewed its own case edits, so the tree's cases settle a difference.
+  release = false,
 ) {
   const touched = touchedPurls(before, after);
   const matchBefore = caseMatcher(before);
@@ -136,6 +138,8 @@ export function compareCanary(
     const next = matchAfter(item);
     const previous = old.filter((id) => !retired.has(id));
     if (isDeepStrictEqual(previous, next)) return [];
+    const now = recorded.get(caseKey(item));
+    if (release && (now === undefined || isDeepStrictEqual(now, next))) return [];
     // A verified, newly published or newly covered vendor date can add a match only when the
     // PR updates the affected case to record exactly that expected verdict.
     if (
@@ -266,6 +270,7 @@ export async function checkCanary(ref: string, date: string, summaryPath?: strin
       await verifiedRetirements(process.cwd(), before, after),
       [...recordedCases.values()].flat(),
       managed,
+      release,
     );
     const details = JSON.stringify({ cases: result.caseChanges, repoScan: result.scanChanges }, null, 2);
     const report = `### Registry canary\n\n${cases.size} case files and ${sample.length} pinned scan findings.\n\n~~~json\n${details}\n~~~\n`;
