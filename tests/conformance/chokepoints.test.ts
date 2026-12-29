@@ -62,3 +62,17 @@ test("active and undated lines are not old", () => {
   const root = node("app", "1.0.0", node("a", "1.0.0"), node("b", "1.0.0"));
   assert.deepEqual(oldLineIntroducers(root, [state("a", "1", "active")]), []);
 });
+
+test("the path to a release goes through its shortest occurrence, expanded or repeated", () => {
+  const leaf = node("leaf", "1.0.0");
+  const shared = node("shared", "1.0.0", leaf);
+  const root = node("root", "1.0.0", node("a", "1.0.0", node("b", "1.0.0", shared)), {
+    ...node("shared", "1.0.0"),
+    repeated: true,
+  });
+  const [introducer] = oldLineIntroducers(root, [state("leaf", "1", "quiet")]);
+  assert.deepEqual(
+    introducer?.introduces[0]?.path.map((step) => step.purl),
+    ["pkg:npm/root", "pkg:npm/shared", "pkg:npm/leaf"],
+  );
+});

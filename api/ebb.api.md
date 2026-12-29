@@ -1041,6 +1041,7 @@ export interface TreeAtDateNode {
     dependencies: TreeAtDateNode[];
     published: string;
     purl: string;
+    repeated?: true;
     version: string;
 }
 

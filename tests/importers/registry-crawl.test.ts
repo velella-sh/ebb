@@ -156,7 +156,7 @@ test("the crates dump projects each release's default feature dependencies", asy
   );
   const [record] = await dumpRecords("crates", directory, ["root"], "now");
   assert.deepEqual(record?.resolution?.["1.0.0"], {
-    requirements: { enabled: "^1" },
+    requirements: { custom: "^1", enabled: "^1" },
     omissions: [
       ["inactive ^1", "cargo-optional"],
       ["targeted ^1", "cargo-target"],

@@ -14,7 +14,9 @@ bytes and arguments, the result is identical. The asset is named
 Each edge independently selects the highest matching version published on or before that day.
 Ties use the registry version string in descending ASCII order. Yanked releases in the snapshot
 are excluded. The tree keeps independent branches and stops a cycle when the selected package
-and version already occur on that path. The result is a snapshot-based projection. Installer
+and version already occur on that path. Each selected release is expanded once. A later
+occurrence is a node with `repeated: true` and no dependencies, and its issues are not reported
+again. When a depth limit has cut a branch, a shallower occurrence is expanded again. The result is a snapshot-based projection. Installer
 deduplication, backtracking, lockfiles, platform-specific artifacts, and the historical timing
 of yanks are outside its scope.
 [Measured accuracy](../tree-accuracy.md) says how far the result is from real installs.
@@ -23,7 +25,7 @@ of yanks are outside its scope.
 | --- | --- | --- |
 | npm | Runtime dependencies, SemVer ranges with wildcards, caret, tilde, hyphen, comparison and OR | Optional and peer dependencies, tags, aliases and non-registry references |
 | PyPI | PEP 440 specifiers; PEP 508 marker conditions over explicit environment values | Extras, direct references and missing marker inputs. The crawl has requirements for selected releases and can report missing requirements for older releases. |
-| crates.io | Cargo comparators and normal dependencies with the crate's default features | Inactive optional dependencies, target-specific dependencies, requested non-default feature sets, and feature expressions outside the supported subset |
+| crates.io | Cargo comparators and normal dependencies with the crate's default features | Inactive optional dependencies, target-specific dependencies, requested non-default feature sets (the dependency is followed with its default features), and feature expressions outside the supported subset |
 
 The graph covers the release crawl's package cohort. Legacy graphs and crawl records can lack
 historical requirements or dated releases. Selected versions with missing requirements are
@@ -38,7 +40,7 @@ Explicit feature requests and target selectors are reported. Development and bui
 dependencies are outside the runtime tree. No package is downloaded or executed by the reader.
 
 Traversal is depth first. Declared requirements and notices are sorted by name and text.
-The root is depth zero. Defaults are 32 levels, 1,000 selected nodes, and 5,000 attempted
+The root is depth zero. Defaults are 32 levels, 1,000 selected releases, and 5,000 attempted
 requirements. The caller can lower these limits. The resolver returns the explored portion and
 records the reason at the first stopped edge when the requirement budget is exhausted.
 

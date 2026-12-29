@@ -45,11 +45,24 @@ const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 export function oldLineIntroducers(root: TreeAtDateNode, lines: readonly ReleaseLineState[]): OldLineIntroducer[] {
   const states = new Map(lines.map((row) => [`${row.purl}\t${row.line}`, row]));
   const introducers = new Map<string, { purl: string; line: string; found: Map<string, OldLineDependency> }>();
+  // A repeated release has its dependencies at one occurrence only.
+  const dependencies = new Map<string, TreeAtDateNode[]>();
+  const release = ({ purl, version }: DependencyPathStep) => `${purl}\t${version}`;
+  const index = [root];
+  for (const node of index) {
+    if (node.dependencies.length > (dependencies.get(release(node))?.length ?? 0))
+      dependencies.set(release(node), node.dependencies);
+    index.push(...node.dependencies);
+  }
+  // Following repeats can lead back to a release, so each one is followed at most once.
+  const walked = new Set<string>();
   // Breadth first, so the first path to a release is a shortest one.
   const queue = [{ node: root, path: [{ purl: root.purl, version: root.version }] }];
   for (const { node, path } of queue) {
+    if (node.repeated && walked.has(release(node))) continue;
+    walked.add(release(node));
     const parentLine = releaseLineOf(node.version);
-    for (const child of node.dependencies) {
+    for (const child of node.repeated ? (dependencies.get(release(node)) ?? []) : node.dependencies) {
       const childPath = [...path, { purl: child.purl, version: child.version }];
       queue.push({ node: child, path: childPath });
       const line = releaseLineOf(child.version);
@@ -58,9 +71,8 @@ export function oldLineIntroducers(root: TreeAtDateNode, lines: readonly Release
       const key = `${node.purl}\t${parentLine}`;
       const introducer = introducers.get(key) ?? { purl: node.purl, line: parentLine, found: new Map() };
       introducers.set(key, introducer);
-      const release = `${child.purl}\t${child.version}`;
-      if (!introducer.found.has(release))
-        introducer.found.set(release, {
+      if (!introducer.found.has(release(child)))
+        introducer.found.set(release(child), {
           purl: child.purl,
           version: child.version,
           line,

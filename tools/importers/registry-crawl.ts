@@ -401,15 +401,11 @@ export function cargoResolution(
 
   const declarations = new Map<string, string[]>();
   for (const { name, range, activationName, optional, target, customFeatures } of dependencies) {
-    const reason = target
-      ? "cargo-target"
-      : optional && !active.has(activationName)
-        ? "cargo-optional"
-        : customFeatures
-          ? "cargo-custom-features"
-          : undefined;
+    const reason = target ? "cargo-target" : optional && !active.has(activationName) ? "cargo-optional" : undefined;
     if (reason) omissions.push([`${name} ${range}`, reason]);
     else {
+      // Followed with the crate's default features; the requested ones are not applied.
+      if (customFeatures) omissions.push([`${name} ${range}`, "cargo-custom-features"]);
       const ranges = declarations.get(name) ?? [];
       ranges.push(range);
       declarations.set(name, ranges);

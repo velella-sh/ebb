@@ -17,7 +17,7 @@ export interface TreeAtDateOptions {
   pythonEnvironment?: Readonly<Record<string, string>>;
   /** Maximum expanded depth, with the root at depth zero. Defaults to 32. */
   maxDepth?: number;
-  /** Maximum number of selected nodes, including the root. Defaults to 1,000. */
+  /** Maximum number of selected releases, including the root. Repeats do not count. Defaults to 1,000. */
   maxNodes?: number;
   /** Maximum attempted requirements and reported omissions. Defaults to 5,000. */
   maxRequirements?: number;
@@ -33,6 +33,8 @@ export interface TreeAtDateNode {
   published: string;
   /** Selected direct dependencies in deterministic order. */
   dependencies: TreeAtDateNode[];
+  /** Set when this release is expanded at another occurrence, so `dependencies` is empty here. */
+  repeated?: true;
 }
 
 /** A declaration or branch the projection could not expand. */
@@ -153,7 +155,9 @@ export async function resolveTreeAtDate(
     };
   const history = new Map<string, Candidate[]>();
   const path: TreeAtDateIssue["path"] = [];
-  let nodes = 0;
+  // The shallowest depth each release was expanded at.
+  const expanded = new Map<string, number>();
+  let depthLimited = false;
   let attempted = 0;
   let exhausted = false;
 
@@ -194,8 +198,10 @@ export async function resolveTreeAtDate(
   }
 
   async function visit(dependency: string, text: string, requirement: string): Promise<TreeAtDateNode | null> {
-    if (path.length > maxDepth) return report("depth-limit", requirement, dependency);
-    if (nodes >= maxNodes) return report("node-limit", requirement, dependency);
+    if (path.length > maxDepth) {
+      depthLimited = true;
+      return report("depth-limit", requirement, dependency);
+    }
     const compiled = constraint(ecosystem, text);
     if (!compiled) return report("unsupported-requirement", requirement, dependency);
     const available = await candidates(dependency);
@@ -212,8 +218,13 @@ export async function resolveTreeAtDate(
     if (path.some((ancestor) => ancestor.purl === dependency && ancestor.version === version))
       return report("cycle", requirement, dependency);
 
-    nodes++;
     const node: TreeAtDateNode = { purl: dependency, version, published, dependencies: [] };
+    const key = `${dependency}@${version}`;
+    const depth = expanded.get(key);
+    // A shallower occurrence can reach branches that the depth limit cut off before.
+    if (depth !== undefined && (!depthLimited || path.length >= depth)) return { ...node, repeated: true };
+    if (depth === undefined && expanded.size >= maxNodes) return report("node-limit", requirement, dependency);
+    expanded.set(key, path.length);
     path.push({ purl: dependency, version });
     for (const [omitted, reason] of [...(selected.omissions ?? [])].sort(
       ([a, ar], [b, br]) => byText(a, b) || byText(ar, br),

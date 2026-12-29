@@ -229,3 +229,32 @@ test("a legacy graph without a release catalog reports the missing capability", 
   assert.equal(result.root, null);
   assert.equal(result.issues[0]?.reason, "history-unavailable");
 });
+
+test("a repeated release is expanded once and counts once against the node limit", async () => {
+  const names = Array.from({ length: 20 }, (_, index) => `p${index}`);
+  const graph = fixture({
+    "pkg:npm/root": [release("1.0.0", Object.fromEntries(names.map((name) => [name, "^1"])))],
+    ...Object.fromEntries(names.map((name) => [`pkg:npm/${name}`, [release("1.0.0", { shared: "^1" })]])),
+    "pkg:npm/shared": [release("1.0.0", { leaf: "^1" })],
+    "pkg:npm/leaf": [release("1.0.0", {})],
+  });
+  const result = await resolveTreeAtDate(graph, "pkg:npm/root", { asOf: cutoff, maxNodes: 23 });
+  assert.deepEqual(result.issues, []);
+  const shared = result.root!.dependencies.map((node) => node.dependencies[0]!);
+  assert.equal(shared.length, 20);
+  assert.equal(shared.filter((node) => node.repeated).length, 19);
+  assert.ok(shared.every((node) => (node.repeated ? !node.dependencies.length : node.dependencies.length === 1)));
+});
+
+test("a shallower occurrence is expanded again when the depth limit cut it", async () => {
+  const graph = fixture({
+    "pkg:npm/root": [release("1.0.0", { a: "^1", z: "^1" })],
+    "pkg:npm/a": [release("1.0.0", { z: "^1" })],
+    "pkg:npm/z": [release("1.0.0", { leaf: "^1" })],
+    "pkg:npm/leaf": [release("1.0.0", {})],
+  });
+  const result = await resolveTreeAtDate(graph, "pkg:npm/root", { asOf: cutoff, maxDepth: 2 });
+  const direct = result.root!.dependencies[1]!;
+  assert.equal(direct.repeated, undefined);
+  assert.equal(direct.dependencies[0]?.purl, "pkg:npm/leaf");
+});
