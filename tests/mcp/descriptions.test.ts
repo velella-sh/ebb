@@ -14,6 +14,8 @@ const EXPECTED_SNAPSHOT: Record<string, string> = {
   decision_diff:
     'Call to explain why a lifecycle verdict differs: elapsed time, revised evidence, or both. Evaluates one version on two days against two local snapshots, offline. Example: {"purl":"pkg:npm/request","version":"2.88.2","from":"2026-06-01","to":"2026-07-01","fromData":"bundled","toData":"bundled"}.',
   diff: 'Call to compare lifecycle datasets. Reports added, changed, renamed and removed rules. Text defaults to Markdown. Use format json for JSON text. Example: {"from":"bundled","to":"active"}.',
+  first_clean_version:
+    'Call to find the first release of a package that no longer brings in a dependency. Reads a verified local dependency history file, offline. npm, PyPI and Cargo. Example: {"purl":"pkg:npm/express","dependency":"pkg:npm/qs","graph":"ebb-dependency-history.idx","as_of":"2026-12-01"}.',
   pick_version:
     'Call before choosing a runtime or a major version. Compare known release lines, sources and coverage gaps. A recommendation may be absent. Example: {"purl":"node","as_of":"2026-11-15"}.',
   predict_eol:

@@ -58,6 +58,30 @@ export async function dependenciesAt(blob: Blob) {
 }
 ```
 
+## First clean version
+
+`findFirstCleanVersion(graph, purl, { dependency, asOf, pythonEnvironment })` reports the first
+release of a package whose runtime tree no longer brings in a dependency, directly or
+transitively. Both identifiers are versionless package URLs of the same registry. It walks the
+final releases published on or before `asOf` in version order, and resolves each tree with the
+rules above at `asOf`. Prereleases and yanked releases are not walked.
+
+Each release is `present`, `absent`, or `unknown`. A release is `unknown` when the dependency was
+not found and the tree has an omission that could hide it. Optional, peer and target-specific
+declarations, and extra-only markers, are outside the runtime tree and count only when they name
+the dependency. `firstClean` is the first `absent` release after a `present` one, and
+`reintroduced` lists the later releases where the dependency came back.
+
+| Status | Meaning |
+| --- | --- |
+| `dropped` | `firstClean` is the first clean release |
+| `unverified` | `firstClean` is clean, but an earlier release is `unknown` |
+| `never-dropped` | No release after the ones that brought it in is clean |
+| `never-present` | No walked release brought it in |
+| `unknown` | The records cannot decide; `reason` says why when nothing could be walked |
+
+The MCP tool `first_clean_version` takes the same query and the path of a verified history file.
+
 See the registry specifications for [npm ranges](https://github.com/npm/node-semver#ranges),
 [Python dependency specifiers](https://packaging.python.org/en/latest/specifications/dependency-specifiers/),
 and [Cargo requirements](https://docs.rs/semver/latest/semver/struct.VersionReq.html).

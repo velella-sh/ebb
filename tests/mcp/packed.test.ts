@@ -10,6 +10,7 @@ import { markdown, type Digest } from "../../tools/site-data/cutoff.js";
 import { cutoffData } from "../../src/mcp/resources/cutoff-data.js";
 import { packageTarball } from "../package-tarball.js";
 import { StdioJsonRpcSession } from "./stdio-wait.js";
+import { historyGraph } from "../first-clean-version/graph.js";
 
 const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
 const repoRoot = resolve(".");
@@ -141,7 +142,7 @@ describe("MCP packed tarball stdio", () => {
       };
       const manifest = JSON.parse(readFileSync(join(repoRoot, "server.json"), "utf8"));
       const snapshot = manifest._meta["io.modelcontextprotocol.registry/publisher-provided"].toolDescriptions;
-      assert.equal(available.result.tools.length, 12);
+      assert.equal(available.result.tools.length, 13);
       assert.deepEqual(
         Object.fromEntries(available.result.tools.map(({ name, description }) => [name, description])),
         snapshot,
@@ -164,6 +165,12 @@ describe("MCP packed tarball stdio", () => {
         const example = /Example: (.+)\.$/u.exec(description);
         assert.ok(example, name);
         const params = { name, arguments: JSON.parse(example[1]!) };
+        // This example names a downloaded history file, so it runs against a generated one.
+        if (name === "first_clean_version") {
+          const graph = join(tempRoot, "history.idx");
+          writeFileSync(graph, await historyGraph());
+          params.arguments = { ...params.arguments, purl: "pkg:npm/root", dependency: "pkg:npm/old", graph };
+        }
         const id = "example-" + name;
         session.write({ jsonrpc: "2.0", id, method: "tools/call", params });
         const response = (await session.waitForResponse(id)) as { result: McpToolResult };

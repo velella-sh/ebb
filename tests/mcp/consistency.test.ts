@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import test from "node:test";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test, { after } from "node:test";
+import { historyGraph } from "../first-clean-version/graph.js";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import type { ToolTask } from "../../evals/agents/score.js";
 import { McpServer } from "../../src/mcp/index.js";
@@ -12,8 +15,18 @@ const definitions = await server.handleMessage({ jsonrpc: "2.0", id: 1, method: 
 const tools = (definitions?.result as { tools: McpToolDefinition[] }).tools;
 const ajv = new Ajv2020({ strict: false, validateFormats: false });
 
-test("all twelve MCP tools use the same structured result context", async () => {
-  assert.equal(tools.length, 12);
+const directory = mkdtempSync(join(tmpdir(), "ebb-consistency-"));
+const graph = join(directory, "history.idx");
+writeFileSync(graph, await historyGraph());
+after(() => rmSync(directory, { recursive: true, force: true }));
+tasks.push({
+  id: "first-clean-version",
+  expectTool: "first_clean_version",
+  toolInput: { purl: "pkg:npm/root", dependency: "pkg:npm/old", graph, as_of: "2026-01-01" },
+} as unknown as ToolTask);
+
+test("all thirteen MCP tools use the same structured result context", async () => {
+  assert.equal(tools.length, 13);
   for (const { name, outputSchema } of tools) {
     const task = tasks.find(({ expectTool }) => expectTool === name);
     assert.ok(task);

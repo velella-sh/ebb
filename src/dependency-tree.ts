@@ -84,7 +84,8 @@ function constraint(registry: Registry, range: string): Constraint | undefined {
   if (match) return { match, prereleases: true };
 }
 
-function target(registry: Registry, name: string): string | undefined {
+/** @internal Canonical package URL of a registry dependency name. */
+export function dependencyPurl(registry: string, name: string): string | undefined {
   if (registry === "pypi" && PYTHON_PACKAGE.exec(name)?.[1] === name) {
     return formatPurl({ type: registry, name });
   }
@@ -229,11 +230,11 @@ export async function resolveTreeAtDate(
           const applies = pythonMarker(marker, pythonEnvironment);
           if (applies === false) continue;
           if (applies === undefined) {
-            report("python-marker-unavailable", declaration.requirement, target(ecosystem, name));
+            report("python-marker-unavailable", declaration.requirement, dependencyPurl(ecosystem, name));
             continue;
           }
         }
-        const child = target(ecosystem, name);
+        const child = dependencyPurl(ecosystem, name);
         if (!child || reason) report(reason ?? "unsupported-requirement", declaration.requirement, child);
         else {
           const result = await visit(child, range, declaration.requirement);

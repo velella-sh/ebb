@@ -313,7 +313,10 @@ const toolTasks: ToolTask[] = JSON.parse(readFileSync("evals/agents/tools.json",
 test("60 natural-language tool tasks cover the twelve MCP tools and replay against their live schemas", async () => {
   const server = new McpServer();
   const list = await server.handleMessage({ jsonrpc: "2.0", id: 1, method: "tools/list" });
-  const tools = (list?.result as { tools: McpToolDefinition[] }).tools;
+  // first_clean_version needs a downloaded history file, so the benchmark leaves it out.
+  const tools = (list?.result as { tools: McpToolDefinition[] }).tools.filter(
+    ({ name }) => name !== "first_clean_version",
+  );
   const ajv = new Ajv2020({ strict: false });
   ajv.addSchema(schema);
   const validateTasks = ajv.getSchema(`${schema.$id}#/$defs/toolTasks`);
