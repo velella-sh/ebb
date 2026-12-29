@@ -193,6 +193,7 @@
     "bench": "npm run build --silent && node --input-type=module -e \"import { runAllBenchmarks } from './bench/run.ts'; runAllBenchmarks();\" && node dist/tools/bench/mcp-start-ci-check.js",
     "bench:dependency-graph": "npm run build --silent && node dist/bench/dependency-graph.js",
     "bench:line-index": "npm run build --silent && node dist/bench/line-index.js",
+    "report:ecosystem": "npm run build --silent && node --max-old-space-size=12000 dist/tools/ecosystem-report/report.js",
     "bench:open": "npm run build --silent && node dist/bench/open-benchmark/run.js",
     "bench:scale": "npm run build --silent && node dist/bench/scale.bench.js",
     "check:sources": "npm run build --silent && node dist/tools/sources/check-sources.js",

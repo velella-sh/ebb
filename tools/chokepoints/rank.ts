@@ -6,7 +6,7 @@ import { createReadStream } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { type DependencyPathStep, oldLineIntroducers } from "../../src/chokepoints.js";
-import { type DependencyRelease, openDependencyGraph } from "../../src/dependency-graph.js";
+import { type DependencyGraph, type DependencyRelease, openDependencyGraph } from "../../src/dependency-graph.js";
 import { resolveTreeAtDate, type TreeAtDateNode } from "../../src/dependency-tree.js";
 import type { ReleaseLineState } from "../../src/line-states.js";
 import { pep440Scheme } from "../../src/vers/pep440.js";
@@ -54,7 +54,12 @@ interface Release extends DependencyPathStep {
   issues: boolean;
   /** The crawl holds no requirements for this release, so its edges are unknown. */
   unknown: boolean;
+  /** A declared runtime dependency is left out because the crawl cannot resolve it. */
+  missing: boolean;
 }
+
+/** Issues that leave nothing out of the runtime tree. */
+const EXPECTED_ISSUES = new Set(["depth-limit", "cycle", "npm-optional", "npm-peer"]);
 
 export interface Totals {
   packages: number;
@@ -111,13 +116,21 @@ export function addTree(
   return found.length > 0;
 }
 
-/** Resolve every release that the packages of one registry's crawl bring in on `asOf`, each one once. */
-export async function resolveReleases(read: () => ReturnType<typeof readCrawlPackages>, asOf: string) {
+async function packedGraph(read: () => ReturnType<typeof readCrawlPackages>) {
   const built = await buildDependencyGraph(read(), 96 * 1024, true);
-  const graph = await openDependencyGraph({
+  return openDependencyGraph({
     size: built.bytes.length,
     read: async (offset, length) => built.bytes.subarray(offset, offset + length),
   });
+}
+
+/** Resolve every release that the packages of one registry's crawl bring in on `asOf`, each one once. */
+export async function resolveReleases(
+  read: () => ReturnType<typeof readCrawlPackages>,
+  asOf: string,
+  source?: DependencyGraph,
+) {
+  const graph = source ?? (await packedGraph(read));
   // A release sorted newest first costs the resolver one pass instead of a full sort.
   const history = new Map<string, DependencyRelease[]>();
   const memo = {
@@ -161,6 +174,7 @@ export async function resolveReleases(read: () => ReturnType<typeof readCrawlPac
       // Longer paths belong to a child's own expansion.
       unknown: issues.some((issue) => issue.path.length <= 1 && issue.reason === "requirements-unavailable"),
       issues: issues.some((issue) => issue.path.length <= 1 && issue.reason !== "depth-limit"),
+      missing: issues.some((issue) => issue.path.length <= 1 && !EXPECTED_ISSUES.has(issue.reason)),
     };
     for (const child of root.dependencies) {
       const id = `${child.purl}@${child.version}`;
@@ -184,7 +198,10 @@ export async function resolveReleases(read: () => ReturnType<typeof readCrawlPac
     for (const [id, { purl, version }] of round) {
       if (releases.has(id)) continue;
       const exact = purl.startsWith("pkg:npm/") ? version : `${purl.startsWith("pkg:cargo/") ? "=" : "=="}${version}`;
-      releases.set(id, (await expand(purl, exact)) ?? { purl, version, dependencies: [], issues: true, unknown: true });
+      releases.set(
+        id,
+        (await expand(purl, exact)) ?? { purl, version, dependencies: [], issues: true, unknown: true, missing: false },
+      );
     }
   }
 
