@@ -531,9 +531,11 @@ A few fields are specific to one ecosystem. They sit under `x-<ecosystem>` and a
 |---|---|
 | `nodejs` | `x-nodejs.major` for one release line, or `x-nodejs.maximumMajor` for every line up to and including it |
 | `python` | `x-python.kind` (`runtime` with `maximumVersion` such as `"3.9"`, or `package` with `package`) |
-| `github-actions` | `x-github-actions.supportedFromMajor` |
+| `github-actions` | `x-github-actions.supportedFromMajor`, `x-github-actions.majorTags` |
 
 The hints must agree with `purl` and `vers`: `x-github-actions.supportedFromMajor: 5` goes with `vers:semver/<5.0.0`. Do not add hints that `purl` and `vers` can already express.
+
+`x-github-actions.majorTags` lists the moving major tags whose own `action.yml` declares the rule's runtime: `[2]` means `@v2` runs on it. A tag points at one release, so it can differ from other releases on the same major line, which `vers` cannot express. For a `@vN` reference, a rule that lists `N` applies. The rule must cite each listed tag's manifest.
 
 ## Drafting rules from sources
 

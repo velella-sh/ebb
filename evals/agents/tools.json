@@ -75,10 +75,10 @@
     "id": "tool-005",
     "category": "mcp-tool",
     "ecosystem": "mixed",
-    "prompt": "Our workflow uses actions/checkout v1. What's its lifecycle verdict?",
+    "prompt": "Our workflow uses actions/checkout v4. What's its lifecycle verdict?",
     "expectTool": "check",
     "toolInput": {
-      "purl": "pkg:github/actions/checkout@v1",
+      "purl": "pkg:github/actions/checkout@v4",
       "as_of": "2026-11-15"
     },
     "expectFact": {
@@ -162,12 +162,12 @@
     "id": "tool-009",
     "category": "mcp-tool",
     "ecosystem": "mixed",
-    "prompt": "Our audit inventory has two entries, Node.js 18.0.0 and actions/checkout v1. Give each lifecycle verdict, starting with Node.js 18.0.0.",
+    "prompt": "Our audit inventory has two entries, Node.js 18.0.0 and actions/checkout v4. Give each lifecycle verdict, starting with Node.js 18.0.0.",
     "expectTool": "check_all",
     "toolInput": {
       "items": [
         "pkg:generic/nodejs@18.0.0",
-        "pkg:github/actions/checkout@v1"
+        "pkg:github/actions/checkout@v4"
       ],
       "as_of": "2026-11-15"
     },
@@ -185,11 +185,11 @@
     "id": "tool-010",
     "category": "mcp-tool",
     "ecosystem": "mixed",
-    "prompt": "Our audit inventory has two entries, actions/checkout v1 and request 2.88.2. Give each lifecycle verdict, starting with actions/checkout v1.",
+    "prompt": "Our audit inventory has two entries, actions/checkout v4 and request 2.88.2. Give each lifecycle verdict, starting with actions/checkout v4.",
     "expectTool": "check_all",
     "toolInput": {
       "items": [
-        "pkg:github/actions/checkout@v1",
+        "pkg:github/actions/checkout@v4",
         "pkg:npm/request@2.88.2"
       ],
       "as_of": "2026-11-15"
@@ -671,10 +671,10 @@
     "id": "tool-035",
     "category": "mcp-tool",
     "ecosystem": "mixed",
-    "prompt": "I'm migrating away from actions/checkout v1. Which upgrade or replacement should I start with?",
+    "prompt": "I'm migrating away from actions/checkout v4. Which upgrade or replacement should I start with?",
     "expectTool": "replacement_for",
     "toolInput": {
-      "purl": "pkg:github/actions/checkout@v1"
+      "purl": "pkg:github/actions/checkout@v4"
     },
     "expectFact": {
       "path": [

@@ -126,7 +126,7 @@ test("scoreRunFiles extracts and evaluates each supported file type", () => {
 
   // 3. Workflow file with deprecated GitHub Action
   const workflowScore = scoreRunFiles(dummyTask, {
-    ".github/workflows/ci.yml": "jobs:\n  test:\n    steps:\n      - uses: actions/checkout@v1\n",
+    ".github/workflows/ci.yml": "jobs:\n  test:\n    steps:\n      - uses: actions/checkout@v4\n",
   });
   assert.equal(workflowScore.isDeprecatedOrEol, true);
   assert.ok(workflowScore.purl.includes("actions/checkout"));
