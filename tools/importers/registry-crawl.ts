@@ -14,7 +14,7 @@ import { isMain } from "../process/exec.js";
 import { cratesDump, rubygemsDump } from "../top-packages/build.js";
 import { copyRows, csvFile, download, latestDump } from "../top-packages/dumps.js";
 import { COHORT_PATH, CRAWL_USER_AGENT, crawlSources, type CrawlRegistry } from "../top-packages/sources.js";
-import { httpTransport, retryHttp } from "./kit/http.js";
+import { httpTransport, retryHttp, retrySeconds } from "./kit/http.js";
 import { writeCache, readCache } from "./kit/cache.js";
 import { pageItems, registrationUrl, type RegistrationPage } from "./nuget-deprecation.js";
 import { normalizeProject } from "./pypi.js";
@@ -129,9 +129,13 @@ export function client(registry: CrawlRegistry, options: CrawlOptions) {
         ),
       { attempts: 3, wait: transport.wait },
     );
-    if (response.status === 429) throw new ImporterError(`Registry crawl paused: HTTP 429 from ${url}.`);
-    if (!response.ok && response.status !== 404 && response.status !== 304)
-      throw new Error(`GET ${url} failed: HTTP ${response.status}`);
+    // A long cooldown stops the run. A shorter 429 that outlasts the retries fails this package only.
+    if (response.status === 429 && retrySeconds(response.headers.get("retry-after"), 0) > 120)
+      throw new ImporterError(`Registry crawl paused: HTTP 429 from ${url}.`);
+    if (!response.ok && response.status !== 404 && response.status !== 304) {
+      const after = response.headers.get("retry-after");
+      throw new Error(`GET ${url} failed: HTTP ${response.status}${after ? `, retry-after ${after}` : ""}`);
+    }
     return { status: response.status, body, modified: response.headers.get("last-modified") };
   };
 }

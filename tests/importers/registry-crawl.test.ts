@@ -76,6 +76,21 @@ test("an interrupted crawl resumes to the same output as a full run", async () =
   assert.equal(gamma.missing, true);
 });
 
+test("one refused package is left for the next run, and a long cooldown stops the crawl", async () => {
+  const refuse = (retryAfter?: string) => {
+    const registry = npmRegistry(10);
+    return ((input, init) =>
+      String(input).endsWith("/alpha")
+        ? Promise.resolve(
+            new Response("", { status: 429, ...(retryAfter && { headers: { "retry-after": retryAfter } }) }),
+          )
+        : registry.request(input, init)) as typeof fetch;
+  };
+  const summary = await crawl("npm", names, temporary(), options(refuse()));
+  assert.deepEqual([summary.complete, summary.failed], [true, 1]);
+  await assert.rejects(crawl("npm", names, temporary(), options(refuse("3600"))), /cooldown|HTTP 429/u);
+});
+
 test("a refresh reads only the packages the change feed names", async () => {
   const directory = temporary();
   await crawl("npm", names, directory, options(npmRegistry(10).request));
