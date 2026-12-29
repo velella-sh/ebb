@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52388063963,
+  "lastRun": 52411494949,
   "events": [
     {
       "at": "2026-12-23T15:52:55.464Z",
@@ -175,6 +175,24 @@
       "reasons": [
         "publisher spike: www.nuget.org"
       ]
+    },
+    {
+      "at": "2026-12-29T03:54:11.408Z",
+      "run": "52411494949",
+      "event": "confirmed",
+      "hash": "737d99243a64c9ffac4f5dec6f287b8b8094a3f0bdbe163a4638329b46f7f18e",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
+    },
+    {
+      "at": "2026-12-29T03:54:11.408Z",
+      "run": "52411494949",
+      "event": "held",
+      "hash": "737d99243a64c9ffac4f5dec6f287b8b8094a3f0bdbe163a4638329b46f7f18e",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
@@ -182,7 +200,7 @@
     "changed": "dotnet.package.aspire-hosting-orchestration-linux-x64.250732f61c00.deprecated-8-0-0"
   },
   "pending": {
-    "hash": "31f54be4c27d1bb6100670d9419259ce0a8e066564ebaf249a67f1fdc9256b5c",
+    "hash": "737d99243a64c9ffac4f5dec6f287b8b8094a3f0bdbe163a4638329b46f7f18e",
     "confirmed": false,
     "items": {
       "dotnet.package.a3-backend-persistence.1e807c0f985f.deprecated-2-0-9": "1836110cefae4bb7",
@@ -1610,6 +1628,13 @@
       "dotnet.package.terminaux-spectre.5cf5cfcd3206.deprecated-7-0-1": "be062925f1c6dfac",
       "dotnet.package.terminaux.deprecated-6-0-0": "9f0f5f542b59262c",
       "dotnet.package.tharga-reporter.f8038bd85eb8.deprecated-1-2-75": "f1693dc9f184200a",
+      "dotnet.package.thechest-inventories.f911db1bc1a9.deprecated-0-1-0": "ce04e3147f971df1",
+      "dotnet.package.thechest-inventories.f911db1bc1a9.deprecated-0-12-0": "72392af716936661",
+      "dotnet.package.thechest-inventories.f911db1bc1a9.deprecated-0-2-0": "72f3352a05623598",
+      "dotnet.package.thechest-inventories.f911db1bc1a9.deprecated-0-3-0": "cbf614808c5718ae",
+      "dotnet.package.thechest-inventories.f911db1bc1a9.deprecated-0-4-0": "a7cdc2e3c084a368",
+      "dotnet.package.thechest-inventories.f911db1bc1a9.deprecated-0-5-0": "5ce434a180bd02a3",
+      "dotnet.package.thechest-inventories.f911db1bc1a9.deprecated-0-9-0": "683d36a11262e5da",
       "dotnet.package.tiamcpserver.deprecated-1-0-0": "ff368a9ca00beded",
       "dotnet.package.tiamcpserver.deprecated-2-7-3": "0b552382f5ad59d0",
       "dotnet.package.tianwen-dal.318f6ec85f4e.deprecated": "95e1896a5681a7fb",
