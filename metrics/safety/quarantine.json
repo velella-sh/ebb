@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52388063963,
+  "lastRun": 52411494949,
   "events": [
     {
       "at": "2026-12-23T15:59:24.571Z",
@@ -168,6 +168,16 @@
         "publisher spike: github.com/charmbracelet",
         "publisher spike: go.opentelemetry.io/collector"
       ]
+    },
+    {
+      "at": "2026-12-29T01:31:27.078Z",
+      "run": "52411494949",
+      "event": "confirmed",
+      "hash": "01acc0d3912a04b991f0d6011cbd7d372cc425698f0c2d6819fd14eeaa613a4a",
+      "reasons": [
+        "publisher spike: github.com/charmbracelet",
+        "publisher spike: go.opentelemetry.io/collector"
+      ]
     }
   ],
   "resumeAfterFailures": {
@@ -175,7 +185,7 @@
   },
   "pending": {
     "hash": "01acc0d3912a04b991f0d6011cbd7d372cc425698f0c2d6819fd14eeaa613a4a",
-    "confirmed": false,
+    "confirmed": true,
     "items": {
       "go.module.git.sr.ht.nelsam.hel.retracted": "22428606686777dd",
       "go.module.github.com.anacrolix.squirrel.retracted": "019db5d9b539c292",
