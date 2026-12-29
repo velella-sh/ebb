@@ -367,6 +367,7 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
     "explorer.json",
     "explorer.js",
     "time-slider.js",
+    "xray.js",
   ]) {
     assert.deepEqual(await readFile(join(first, name)), await readFile(join(second, name)));
   }

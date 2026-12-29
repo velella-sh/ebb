@@ -403,6 +403,7 @@ export async function writeSitePages(options: {
       entryPoints: {
         explorer: fileURLToPath(new URL("./explorer.js", import.meta.url)),
         "time-slider": fileURLToPath(new URL("./time-slider/tool.js", import.meta.url)),
+        xray: fileURLToPath(new URL("./xray/tool.js", import.meta.url)),
       },
       outdir: out,
       bundle: true,

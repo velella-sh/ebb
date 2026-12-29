@@ -8,7 +8,7 @@ on:
     - cron: "17 3 * * *"
   push:
     branches: [main]
-    paths: ["evals/cutoff/models.json", "docs/**", "registry/**", "tools/cards/**", "tools/coverage/**", "metrics/top-packages/**", "tools/static-api/**", "tools/site-data/**", "tests/site-*.test.ts", "schemas/site-data.v1.schema.json", "schemas/prediction.v1.schema.json", "schemas/lifecycle/**", "src/**", "examples/stacks/**", "llms.txt", "llms-full.txt", ".github/workflows/deploy-site.yml"]
+    paths: ["evals/cutoff/models.json", "docs/**", "registry/**", "tools/cards/**", "tools/coverage/**", "metrics/top-packages/**", "tools/static-api/**", "tools/site-data/**", "tools/chokepoints/**", "tests/site-*.test.ts", "schemas/site-data.v1.schema.json", "schemas/prediction.v1.schema.json", "schemas/lifecycle/**", "src/**", "examples/stacks/**", "llms.txt", "llms-full.txt", ".github/workflows/deploy-site.yml"]
 
 permissions: {}
 
@@ -132,6 +132,14 @@ jobs:
           if ! git diff --quiet -- tools/site-data/public-rule-routes.ts src/mcp/resources/cutoff-data.ts; then
             npm run build --silent
           fi
+      - name: Build the dependency X-ray data from the latest registry crawl
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/registry-crawl.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id // empty')
+          if [ -z "$run_id" ]; then echo "No registry crawl yet, so the X-ray page has no data."; exit 0; fi
+          gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name registry-crawl-npm --dir "$RUNNER_TEMP/xray-crawl"
+          node --max-old-space-size=12000 dist/tools/site-data/xray/build.js "$RUNNER_TEMP/xray-crawl" docs/_data/site-records/xray.bin
       - name: Render the signed coverage report
         env:
           GH_TOKEN: ${{ github.token }}
@@ -250,6 +258,25 @@ jobs:
             await slider.waitForURL(/\?input=rails$/);
             await slider.getByRole("cell", { name: "pkg:gem/rails", exact: true }).waitFor();
             await slider.close();
+
+            // The X-ray works by keyboard at 380px and never sends the package name (#3261).
+            const xray = await browser.newPage({ viewport: { width: 380, height: 800 } });
+            const sent = [];
+            xray.on("request", (request) => {
+              if (/react-scripts/i.test(request.url() + (request.postData() ?? ""))) sent.push(request.url());
+            });
+            await xray.goto(server.url + "/ebb/xray/");
+            await xray.locator("[data-tool-paste-input]").fill("react-scripts");
+            await xray.getByRole("button", { name: "Run", exact: true }).focus();
+            await xray.keyboard.press("Enter");
+            await xray.getByText(/react-scripts \S+: \d+ dependencies, \d+% on old lines/).first().waitFor();
+            const branch = xray.locator(".tool-island-tree ul summary").first();
+            await branch.focus();
+            await xray.keyboard.press("Enter");
+            await xray.locator(".tool-island-tree ul ul li").first().waitFor();
+            if (await xray.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error("The X-ray page scrolls sideways at 380px.");
+            if (sent.length) throw new Error(`Package names left the browser: ${sent.join(" ")}`);
+            await xray.close();
 
             for (const [width, w] of Object.entries(widths)) {
               for (const theme of ["light", "dark"]) {

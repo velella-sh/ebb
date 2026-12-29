@@ -129,6 +129,8 @@ export async function main(argv: string[]): Promise<void> {
       verifyArtifactSignature(lines, await readFile(`${lineIndex}.sigstore.json`));
     }
     await writeFile(join(mizzenOut, "lines.idx"), lines);
+    // The X-ray page declares this file; deploy-site replaces it when a registry crawl is available.
+    await writeFile(join(mizzenOut, "xray.bin"), "");
   }
   if (ruleRoutesOut) {
     const { records } = JSON.parse(await readFile(join(outDir, "rules.json"), "utf8")) as {
