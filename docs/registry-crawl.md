@@ -53,7 +53,7 @@ crates.io keeps only its newest dump, so a later rebuild can rank crates differe
 node dist/tools/importers/registry-crawl.js npm <state-directory> --max-minutes 300
 ```
 
-The state directory holds one record per package as it arrives, so a stopped run continues where it ended. A finished run writes `<registry>.jsonl.gz` in cohort order.
+The state directory holds one record per package as it arrives, so a stopped run continues where it ended. A package that fails, including a `429` that outlasts three attempts, is read again by the next run. A `429` asking for more than two minutes, or over 100 failed packages, stops the run. A finished run writes `<registry>.jsonl.gz` in cohort order.
 
 The [weekly workflow](https://github.com/velella-sh/ebb/blob/main/.github/workflows/registry-crawl.yml) keeps the state in the Actions cache and uploads each output as an artifact. After the first run it fetches only what changed: the npm change feed, PyPI project serials, the NuGet catalog, `If-Modified-Since` for Packagist, and a dump only when a new one exists. The first full run and the first refresh are measured in `metrics/importers/registry-crawl.json`. A second job of the same run resolves the npm crawl for the [dependency X-ray](xray.md), with the last five years.
 
