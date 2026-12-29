@@ -441,7 +441,9 @@ jobs:
             --certificate-identity-regexp "${IDENTITY_PATTERN}" \
             "$INDEX"
 
-          for kind in dependencies dependency-history; do
+          # shortcut: the history graph is over the size limits readers enforce; add dependency-history when #3470 is done.
+          kinds=(dependencies)
+          for kind in "${kinds[@]}"; do
             graph="out/ebb-${kind}-${VERSION}.idx"
             options=()
             if [ "$kind" = dependency-history ]; then options+=(--history); fi

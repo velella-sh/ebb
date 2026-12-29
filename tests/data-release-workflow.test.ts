@@ -990,7 +990,8 @@ test("the dependency graph is built from raw crawl packages, replayed and verifi
     run.match(/node dist\/tools\/release\/build-dependency-graph\.js[^\n]*"\$\{packages\[@\]\}"/gu)?.length,
     2,
   );
-  assert.match(run, /for kind in dependencies dependency-history; do/u);
+  // The history graph does not fit the reader limits yet (#3470).
+  assert.match(run, /kinds=\(dependencies\)\n\s*for kind in "\$\{kinds\[@\]\}"; do/u);
   assert.match(run, /if \[ "\$kind" = dependency-history \]; then options\+=\(--history\); fi/u);
   assert.match(run, /cmp "\$graph" "\$replay"\n\s*cosign sign-blob/u);
   assert.match(run, /cosign verify-blob\s+\\\n\s*--bundle "\$graph\.sigstore\.json"[\s\S]*"\$graph"/u);

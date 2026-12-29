@@ -92,7 +92,12 @@ export async function buildDependencyGraph(
         throw new Error(`Invalid dependency record for ${purl} line ${line}`);
       const catalog = history?.get(line);
       if (catalog && !isDependencyHistory(catalog)) throw new Error(`Invalid release history for ${purl}`);
-      const entry = JSON.stringify([key, version, stableRequirements(dependencies), ...(catalog ? [catalog] : [])]);
+      const encode = (releases?: DependencyRelease[]) =>
+        JSON.stringify([key, version, stableRequirements(dependencies), ...(releases ? [releases] : [])]);
+      let entry = encode(catalog);
+      // shortcut: a catalog too large for one block keeps versions and dates only; split catalogs need a new format.
+      if (catalog && Buffer.byteLength(entry) + 2 > limits.raw)
+        entry = encode(catalog.map(({ version, published }) => ({ version, published, requirements: null })));
       const prior = byKey.get(key);
       if (!prior || record.checked > prior.checked || (record.checked === prior.checked && entry > prior.entry))
         byKey.set(key, { checked: record.checked, entry });

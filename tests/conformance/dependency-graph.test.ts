@@ -74,3 +74,29 @@ test("the release writer is deterministic and preserves empty versus missing req
   assert.deepEqual(await graph.lookup("pkg:npm/%40demo/a", "1"), { version: "1.1.0", requirements: {} });
   assert.equal(await graph.lookup("pkg:npm/%40demo/a", "2"), null);
 });
+
+test("a history catalog too large for one block keeps its versions without requirements", async () => {
+  const range = "x".repeat(1024 * 1024);
+  const versions = [1, 2, 3, 4, 5].map((patch) => `0.0.${patch}`);
+  async function* packages() {
+    yield {
+      registry: "npm" as const,
+      record: {
+        name: "big",
+        checked: "2026-12-29",
+        versions: versions.map((version): [string, string] => [version, "2026-12-01"]),
+        lines: { "0.0": { version: "0.0.5", dependencies: {} } },
+        resolution: Object.fromEntries(versions.map((version) => [version, { requirements: { a: range } }])),
+      },
+    };
+  }
+  const { bytes } = await buildDependencyGraph(packages(), 80, true);
+  const graph = await openDependencyGraph({
+    size: bytes.length,
+    read: async (at, count) => bytes.subarray(at, at + count),
+  });
+  assert.deepEqual(
+    await graph.releases!("pkg:npm/big"),
+    versions.map((version) => ({ version, published: "2026-12-01", requirements: null })),
+  );
+});
