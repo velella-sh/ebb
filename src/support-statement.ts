@@ -13,6 +13,13 @@ interface SupportStatement {
 
 const read = (url: string) => ({ url, accessedAt: "2026-12-29" });
 
+// Adobe's lifecycle policy says it does not apply to Magento Open Source, so no line is named.
+const magentoOpenSource: SupportStatement = {
+  source: read(
+    "https://www.adobe.com/content/dam/cc/en/legal/terms/enterprise/pdfs/Adobe-Commerce-Software-Lifecycle-Policy.pdf",
+  ),
+};
+
 /**
  * @internal Kept in the library, not in the registry documents: released readers reject a registry
  * with a field they do not know.
@@ -45,6 +52,16 @@ export const supportStatements: ReadonlyMap<string, SupportStatement> = new Map(
       source: read("https://julialang.org/downloads/support/"),
     },
   ],
+  [
+    "pkg:github/wordpress/wordpress-develop",
+    {
+      // The last major release. Move it, and the range of the 4.7 rule, with the next one.
+      listed: "vers:semver/>=7.2.0|<7.3.0-0",
+      source: read("https://wordpress.org/documentation/article/supported-versions/"),
+    },
+  ],
+  ["pkg:composer/magento/product-community-edition", magentoOpenSource],
+  ["pkg:github/magento/magento2", magentoOpenSource],
 ]);
 
 /**

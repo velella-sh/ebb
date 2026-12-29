@@ -453,10 +453,11 @@
           }
         ]
       },
-      "note": "The Security Team stopped courtesy security backports for 4.1 through 4.6 in July 2025. WordPress distinguishes this from its latest-version official support policy.",
+      "note": "The Security Team stopped courtesy security backports for 4.1 through 4.6 in July 2025. WordPress officially supports only the last major release, so 4.7 through 7.1 are unsupported with no date.",
       "policySources": [
         "https://make.wordpress.org/security/2025/06/18/security-updates-will-cease-for-wordpress-versions-4-1-through-4-6/",
-        "https://wordpress.org/about/security/"
+        "https://wordpress.org/about/security/",
+        "https://wordpress.org/documentation/article/supported-versions/"
       ],
       "history": {
         "source": "https://wordpress.org/download/releases/",
@@ -473,7 +474,9 @@
         },
         {
           "version": "4.7.0",
-          "status": "ok"
+          "status": "unsupported",
+          "date": null,
+          "ruleId": "php.wordpress.end-of-support-4.7-7.1"
         }
       ]
     },
@@ -731,7 +734,7 @@
         },
         {
           "version": "2.4.4",
-          "status": "ok"
+          "status": "no-data"
         },
         {
           "version": "28.0.0",

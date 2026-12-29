@@ -769,6 +769,28 @@ function ghcStatusClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capt
   return row ? { location: `${observed.url}: ${row}`, date: false, authoritative: true } : undefined;
 }
 
+/** The WordPress.org statement that only the last major release is supported. */
+function wordpressSupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  if (rule.purl !== "pkg:github/wordpress/wordpress-develop" || rule.event !== "end-of-support" || rule.deadline)
+    return;
+  const observed = citedCapture(
+    rule,
+    "https://wordpress.org/documentation/article/supported-versions/",
+    captures,
+    true,
+  );
+  const text = observed?.body
+    .replace(/<[^>]+>/gu, " ")
+    .replace(/&nbsp;/gu, " ")
+    .replace(/\s+/gu, " ");
+  const sentence = text?.match(
+    /only current officially supported version is the last major release of WordPress/u,
+  )?.[0];
+  // The range ends below the release that was last when the page was read.
+  if (!observed || !sentence || rule.vers !== "vers:semver/>=4.7.0|<7.2.0-0") return;
+  return { location: `${observed.url}: ${sentence}`, date: false, authoritative: true };
+}
+
 export function vendorClaim(
   rule: RegistryV2Rule,
   locators: Locators,
@@ -795,6 +817,7 @@ export function vendorClaim(
     postgresSupportClaim(rule, captures) ??
     phpSupportClaim(rule, captures) ??
     ghcStatusClaim(rule, captures) ??
+    wordpressSupportClaim(rule, captures) ??
     appleSubmissionClaim(rule, captures) ??
     wagtailSupportClaim(rule, captures) ??
     celerySupportClaim(rule, captures) ??
