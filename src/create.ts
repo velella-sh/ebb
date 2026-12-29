@@ -1,4 +1,5 @@
 import { checkLineState } from "./line-states.js";
+import { judgeStatement, supportStatements } from "./support-statement.js";
 import { unpatchedAfterEol } from "./data-update/unpatched.js";
 import { checkRuntimeSupport, loadedRuntimeSupport, type RuntimeSupport } from "./data-update/runtime-support.js";
 /**
@@ -220,12 +221,14 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
     matchedVia?: "alias";
     evidence?: readonly UnmaintainedEvidence[] | undefined;
     runtime?: RuntimeSupport | undefined;
+    statement?: ReturnType<typeof supportStatements.get>;
   } {
     if (purlOrName.toLowerCase().startsWith("pkg:")) {
       const identity = purlIdentity(parsePurl(normalizePurl(purlOrName)));
       const runtime = runtimeIndex.get(identity);
       const evidence = evidenceIndex.get(identity);
-      if (fullIndex.has(identity)) return { rules: versionIndex.get(identity) ?? [], evidence, runtime };
+      const statement = supportStatements.get(identity);
+      if (fullIndex.has(identity)) return { rules: versionIndex.get(identity) ?? [], evidence, runtime, statement };
       const alias = registeredRuleAlias(identity);
       return alias
         ? {
@@ -233,8 +236,9 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
             matchedVia: "alias",
             runtime: runtime ?? runtimeIndex.get(alias),
             evidence: evidence ?? evidenceIndex.get(alias),
+            statement: statement ?? supportStatements.get(alias),
           }
-        : { rules: [], evidence, runtime };
+        : { rules: [], evidence, runtime, statement };
     }
     const ranked = rankProductsForName(purlOrName, productCatalog);
     if (ranked.length === 0) return { rules: [] };
@@ -245,6 +249,7 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
         rules: versionIndex.get(identity) ?? [],
         runtime: runtimeIndex.get(identity),
         evidence: evidenceIndex.get(identity),
+        statement: supportStatements.get(identity),
       };
     }
     return { rules: [] };
@@ -272,6 +277,7 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
       matchedVia,
       evidence,
       runtime,
+      statement,
     } = cpe && !cpe.purl ? { rules: [] } : candidatesFor(cpe?.purl ?? purlOrName);
     const alias = cpe?.purl ? "alias" : matchedVia;
     const version = cpe ? (versionInput ?? cpe.version) : versionForCheck(purlOrName, versionInput);
@@ -321,6 +327,7 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
       ...(effectiveAsOf !== undefined ? { asOf: effectiveAsOf } : {}),
       ...(reason !== undefined ? { reason } : {}),
       ...(candidates.length === 0 ? { coverage: "none" as const } : {}),
+      ...(reason === undefined ? judgeStatement(statement, status, normalised) : {}),
       ...(supportContext ? { supportContext } : {}),
       ...(typeof checkOptions === "object" && checkOptions.lineStates
         ? checkLineState(checkOptions.lineStates, lineStatePurl(cpe?.purl ?? purlOrName), normalised, effectiveAsOf)

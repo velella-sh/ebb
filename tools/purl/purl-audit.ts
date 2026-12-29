@@ -436,7 +436,7 @@ export function remainingIdentities(rows: readonly AuditRow[], publishedAliases:
       )
     ) {
       reasonClass = "feature-or-setting";
-    } else if (row.references.length > 1 || /^(minio-community-binary|odoo-enterprise|xcode)$/u.test(key)) {
+    } else if (row.references.length > 1 || /^(minio-community-binary|odoo-enterprise|xcode|ghc)$/u.test(key)) {
       reasonClass = "rejected-repository-candidate";
     } else {
       throw new Error(`No remaining-identity reason was reviewed for ${row.purl}.`);

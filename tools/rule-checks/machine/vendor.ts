@@ -755,6 +755,20 @@ type VendorClaim =
   | { location: string; date: boolean; authoritative: boolean; reason?: never }
   | { reason: string; location?: never; date?: never; authoritative?: never };
 
+/** A GHC status row marked "Not recommended for use" with no next release. */
+function ghcStatusClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  if (rule.purl !== "pkg:generic/ghc" || rule.event !== "deprecated" || rule.deadline) return;
+  const branch = minorBranch(rule.vers);
+  const observed = citedCapture(rule, "https://gitlab.haskell.org/ghc/ghc/-/wikis/GHC-Status", captures, true);
+  if (!branch || !observed) return;
+  // The row survives both as markdown and as the escaped markdown inside the wiki page.
+  const row = new RegExp(
+    `\\|\\s*${branch.replace(".", "\\\\*\\.")} \\([^|]*\\|[^|]*\\|[^|]*\\|\\s*None\\s*\\|\\s*:red_square:\\s*Not recommended for use\\s*\\|`,
+    "u",
+  ).exec(observed.body)?.[0];
+  return row ? { location: `${observed.url}: ${row}`, date: false, authoritative: true } : undefined;
+}
+
 export function vendorClaim(
   rule: RegistryV2Rule,
   locators: Locators,
@@ -780,6 +794,7 @@ export function vendorClaim(
     googleFunctionsClaim(rule, captures) ??
     postgresSupportClaim(rule, captures) ??
     phpSupportClaim(rule, captures) ??
+    ghcStatusClaim(rule, captures) ??
     appleSubmissionClaim(rule, captures) ??
     wagtailSupportClaim(rule, captures) ??
     celerySupportClaim(rule, captures) ??

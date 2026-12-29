@@ -187,13 +187,14 @@
       "id": "ghc",
       "product": "Glasgow Haskell Compiler",
       "purl": "pkg:generic/ghc",
-      "disposition": "release-history-only",
+      "disposition": "lifecycle",
       "identity": {
         "catalogId": "ghc",
         "identifiers": []
       },
-      "note": "GHC describes a minimum term for designated LTS branches. Its examples are planning illustrations. The checked download archive establishes versions without past retirement dates or a fixed date for GHC 9.14.",
+      "note": "The GHC status page marks 9.4 and 9.2 not recommended for use and 9.6 to 9.14 suitable. It states no end date, so those rules are undated and other lines are unknown.",
       "policySources": [
+        "https://gitlab.haskell.org/ghc/ghc/-/wikis/GHC-Status",
         "https://www.haskell.org/ghc/blog/20250702-ghc-release-schedules.html",
         "https://downloads.haskell.org/~ghc/"
       ],
@@ -206,6 +207,12 @@
         {
           "version": "9.14.1",
           "status": "ok"
+        },
+        {
+          "version": "9.4.8",
+          "status": "deprecated",
+          "date": null,
+          "ruleId": "haskell.ghc.deprecated-9.4"
         }
       ]
     },

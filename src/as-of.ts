@@ -18,6 +18,7 @@ import {
   checkCandidates,
   statusFromMatches,
 } from "./check-core.js";
+import { judgeStatement } from "./support-statement.js";
 import { type CheckAllItem, type CheckAllResult, checkAllWith } from "./check-all-core.js";
 import { EbbError } from "./errors.js";
 import {
@@ -120,12 +121,14 @@ export function asOf(date: string, options?: AsOfOptions): AsOfClient {
       matchedVia,
       evidence,
       runtime,
+      statement,
     } = customRules !== undefined
       ? {
           rules: filterCandidatesFromRules(purlOrName, customRules).filter((rule) => !isSourceUsageRule(rule)),
           matchedVia: undefined,
           evidence: undefined,
           runtime: undefined,
+          statement: undefined,
         }
       : checkCandidates(purlOrName);
 
@@ -194,6 +197,10 @@ export function asOf(date: string, options?: AsOfOptions): AsOfClient {
       ...(extendedSupportUntil !== undefined ? { extendedSupportUntil } : {}),
       ...(reason !== undefined ? { reason } : {}),
       ...(candidates.length === 0 ? { coverage: "none" as const } : {}),
+      // A statement read after `date` was not known then.
+      ...(reason === undefined && statement && statement.source.accessedAt <= date
+        ? judgeStatement(statement, status, normalised)
+        : {}),
     };
   }
 

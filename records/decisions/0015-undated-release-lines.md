@@ -45,8 +45,8 @@ Wording read on 2026-12-29 for WordPress, Julia, GHC and R. Zig, Unreal Engine a
 
 ## Consequences
 
-- This decision changes no result yet. Until the statement is recorded and `check()` reads it, Julia and Unity lines without a rule still answer `ok`, and WordPress lines from 4.7 do too.
-- GHC rules must ship with its recorded statement. Without it, 9.0 and older would answer `ok`.
+- GHC, R, Zig and Julia have recorded statements in `src/support-statement.ts`, and `check()` reads them. They are not registry fields, because released readers reject a registry with an unknown field. Until the others are recorded, Unity lines without a rule and WordPress lines from 4.7 still answer `ok`.
+- A release newer than the named lines answers `no-data` until the statement is read again.
 - The WordPress range moves with each major release, so its rule and statement need an update then.
 - `reason` gains a value. The result schema and type change with the implementation.
 - Offing needs no new status. It must show `no-data` as unknown, never as supported. For velella-sh/offing#1733, #1738 and #1746, an unknown line is not reported as old.

@@ -24,6 +24,7 @@ import {
   type ResultMatch,
   type ResultStatus,
 } from "./result.js";
+import { judgeStatement } from "./support-statement.js";
 import { confidenceOf, type RuleConfidence } from "./confidence.js";
 
 const eventByLifecycle: Record<LifecycleEvent, ResultEvent> = {
@@ -184,7 +185,7 @@ export function fromLookupProduct(old: LookupResult, asOf?: string): Result {
     }
   }
 
-  const { rules: candidates, runtime, evidence } = checkCandidates(old.product.purl);
+  const { rules: candidates, runtime, evidence, statement } = checkCandidates(old.product.purl);
   let reason: Result["reason"];
   if (status === "ok" && beforeOldestFinishedLine(candidates, version, normalizeVersionInput(version))) {
     status = "no-data";
@@ -204,5 +205,6 @@ export function fromLookupProduct(old: LookupResult, asOf?: string): Result {
     ...(asOf !== undefined ? { asOf } : {}),
     ...(extendedSupportUntil !== undefined ? { extendedSupportUntil } : {}),
     ...(reason !== undefined ? { reason } : {}),
+    ...(reason === undefined ? judgeStatement(statement, status, normalizeVersionInput(version)) : {}),
   };
 }

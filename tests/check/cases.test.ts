@@ -91,7 +91,7 @@ test("behaviour cases match the component and source rule contracts", async () =
       if (extendedSupportUntil && AS_OF >= extendedSupportUntil) expectedStatus = "end-of-life";
       else if (extendedSupportUntil && expectedStatus === "end-of-life") expectedStatus = "unsupported";
       // A case with no rules is `no-data` when the component is unknown or older than its finished lines.
-      if (expectedIds.length === 0 && (checked.coverage === "none" || checked.reason === "before-oldest-line")) {
+      if (expectedIds.length === 0 && (checked.coverage === "none" || checked.reason !== undefined)) {
         expectedStatus = "no-data";
       }
 

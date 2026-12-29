@@ -24,8 +24,15 @@
       "const": "none"
     },
     "reason": {
-      "description": "Machine-readable reason for no-data when the component has rules. before-oldest-line means the version sorts before the oldest finished release line.",
-      "enum": ["before-oldest-line"]
+      "description": "Machine-readable reason for no-data. before-oldest-line means the version sorts before the oldest finished release line. support-not-stated means the vendor's recorded support statement says nothing about the line.",
+      "enum": ["before-oldest-line", "support-not-stated"]
+    },
+    "supportStatement": {
+      "description": "The vendor page a support statement was read from, when it decided the answer.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "accessedAt"],
+      "properties": { "url": { "type": "string" }, "accessedAt": { "$ref": "#/$defs/date" } }
     },
     "lineState": {
       "description": "Activity of the version's release line, when line states were supplied. It never changes status. See docs/spec/line-states.md.",

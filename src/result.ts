@@ -188,9 +188,14 @@ export interface Result {
   /**
    * Machine-readable reason for a `"no-data"` answer when the component has rules.
    * `"before-oldest-line"` means the version sorts before the oldest finished release line.
+   * `"support-not-stated"` means the vendor's recorded support statement says nothing about this line.
    * @experimental
    */
-  reason?: "before-oldest-line";
+  reason?: "before-oldest-line" | "support-not-stated";
+  /** The vendor page a support statement was read from, when it decided the answer.
+   * @experimental
+   */
+  supportStatement?: { url: string; accessedAt: string };
   /** Observations about maintenance, independent of the lifecycle verdict.
    * @experimental
    */

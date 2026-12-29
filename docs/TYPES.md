@@ -22,7 +22,8 @@ export interface CheckResult {
   version: string;
   asOf?: string | undefined;
   coverage?: "none";
-  reason?: "before-oldest-line";
+  reason?: "before-oldest-line" | "support-not-stated";
+  supportStatement?: { url: string; accessedAt: string };
 }
 ```
 
