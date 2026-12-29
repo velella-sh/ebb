@@ -19,7 +19,7 @@ export function measure(rows: readonly SampleRow[], asOf: string) {
   const emptyCounts = () => ({ finished: 0, abandoned: 0, unknown: 0 });
   const matrix = { finished: emptyCounts(), abandoned: emptyCounts(), unknown: emptyCounts() };
   for (const row of rows) {
-    matrix[row.label][classifyPackageMaintenance(row.evidence, asOf)]++;
+    matrix[row.label][classifyPackageMaintenance(row.evidence, { asOf })]++;
   }
 
   const rate = (count: number, total: number) => ({ count, total, rate: total ? count / total : null });

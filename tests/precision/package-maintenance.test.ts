@@ -30,11 +30,14 @@ test("package maintenance requires an explicit completion or abandonment observa
 });
 
 test("package maintenance uses the requested observation day inclusively", () => {
-  assert.equal(classifyPackageMaintenance([finished], "2026-12-27"), "unknown");
-  assert.equal(classifyPackageMaintenance([finished], observedAt), "finished");
-  assert.equal(classifyPackageMaintenance([{ ...ended, observedAt: "2027-01-01" }, finished], observedAt), "finished");
+  assert.equal(classifyPackageMaintenance([finished], { asOf: "2026-12-27" }), "unknown");
+  assert.equal(classifyPackageMaintenance([finished], { asOf: observedAt }), "finished");
+  assert.equal(
+    classifyPackageMaintenance([{ ...ended, observedAt: "2027-01-01" }, finished], { asOf: observedAt }),
+    "finished",
+  );
   assert.equal(classifyPackageMaintenance([{ ...registry, observedAt: "2026-02-30" }]), "unknown");
-  assert.throws(() => classifyPackageMaintenance([], "2026-02-30"), { code: "invalid-date" });
+  assert.throws(() => classifyPackageMaintenance([], { asOf: "2026-02-30" }), { code: "invalid-date" });
 });
 
 test("measurement counts opposite-direction errors, abstentions and unclear labels separately", () => {
@@ -76,7 +79,7 @@ test("the published package maintenance report is reproducible from the hand-lab
     assert.ok(item.reason.length > 0);
     assert.equal(new URL(item.labelSource.url).protocol, "https:");
     if (item.label === "unknown") {
-      assert.equal(classifyPackageMaintenance(item.evidence, observedAt), "unknown", item.purl);
+      assert.equal(classifyPackageMaintenance(item.evidence, { asOf: observedAt }), "unknown", item.purl);
     }
   }
 });

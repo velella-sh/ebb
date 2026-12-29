@@ -93,7 +93,9 @@ export type CheckResult = Result;
 export type CheckStatus = ResultStatus;
 
 // @public
-export function classifyPackageMaintenance(evidence: readonly PackageMaintenanceEvidence[], asOf?: string): PackageMaintenance;
+export function classifyPackageMaintenance(evidence: readonly PackageMaintenanceEvidence[], options?: {
+    asOf?: string;
+}): PackageMaintenance;
 
 // Warning: (ae-forgotten-export) The symbol "consequencePrecisionValues" needs to be exported by the entry point index.d.ts
 //

@@ -18,10 +18,11 @@ export type PackageMaintenanceEvidence =
  */
 export function classifyPackageMaintenance(
   evidence: readonly PackageMaintenanceEvidence[],
-  asOf?: string,
+  options: { asOf?: string } = {},
 ): PackageMaintenance {
+  const { asOf } = options;
   if (asOf !== undefined && !isIsoDate(asOf)) {
-    throw new EbbError("invalid-date", "asOf must be a UTC day written as YYYY-MM-DD.");
+    throw new EbbError("invalid-date", "options.asOf must be a UTC day written as YYYY-MM-DD.");
   }
 
   let finished = false;
