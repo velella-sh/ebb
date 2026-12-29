@@ -298,11 +298,11 @@
     },
     {
       "sampled": 18,
-      "checked": 0,
-      "confirmed": 0,
+      "checked": 16,
+      "confirmed": 16,
       "disagreed": 0,
-      "coverage": 0,
-      "correctness": null,
+      "coverage": 0.8888888888888888,
+      "correctness": 1,
       "importer": "database-2",
       "population": 18,
       "ids": [
@@ -326,31 +326,15 @@
         "database.mongodb.end-of-life-7.3"
       ],
       "size": 18,
-      "precision": 0,
+      "precision": 0.8888888888888888,
       "interval": [
-        0,
-        0.1758845505823749
+        0.6719975513339578,
+        0.9689811315464172
       ],
       "disagreements": [],
       "unverified": [
-        "database.mongodb.end-of-life-6.3",
-        "database.mongodb.end-of-life-6.1",
-        "database.mongodb.end-of-life-7.2",
-        "database.mongodb.end-of-life-5.1",
-        "database.mongodb.end-of-life-4.0",
         "database.redis.end-of-life-6.0",
-        "database.mongodb.end-of-life-6.2",
-        "database.mongodb.end-of-life-4.2",
-        "database.redis.end-of-life-5.0",
-        "database.mongodb.end-of-life-5.3",
-        "database.mongodb.end-of-life-8.1",
-        "database.mongodb.end-of-life-8.2",
-        "database.mongodb.end-of-life-5.0",
-        "database.mongodb.end-of-life-7.1",
-        "database.mongodb.end-of-life-5.2",
-        "database.mongodb.end-of-life-4.4",
-        "database.mongodb.end-of-life-6.0",
-        "database.mongodb.end-of-life-7.3"
+        "database.redis.end-of-life-5.0"
       ]
     },
     {
@@ -3688,10 +3672,10 @@
     },
     {
       "sampled": 18,
-      "checked": 16,
-      "confirmed": 16,
+      "checked": 17,
+      "confirmed": 17,
       "disagreed": 0,
-      "coverage": 0.8888888888888888,
+      "coverage": 0.9444444444444444,
       "correctness": 1,
       "importer": "runner-images",
       "population": 18,
@@ -3716,15 +3700,14 @@
         "github-actions.runner.macos-15-xlarge"
       ],
       "size": 18,
-      "precision": 0.8888888888888888,
+      "precision": 0.9444444444444444,
       "interval": [
-        0.6719975513339578,
-        0.9689811315464172
+        0.7424220019799247,
+        0.9901250641690756
       ],
       "disagreements": [],
       "unverified": [
-        "github-actions.runner.macos-14-xlarge",
-        "github-actions.runner.macos-11"
+        "github-actions.runner.macos-14-xlarge"
       ]
     },
     {
@@ -4299,10 +4282,10 @@
   ],
   "totals": {
     "sampled": 2274,
-    "checked": 2002,
-    "confirmed": 2001,
+    "checked": 2019,
+    "confirmed": 2018,
     "disagreed": 1,
-    "coverage": 0.8803869832893579,
-    "correctness": 0.9995004995004995
+    "coverage": 0.8878627968337731,
+    "correctness": 0.9995047052996533
   }
 }
