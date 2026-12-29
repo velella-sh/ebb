@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52422149766,
+  "lastRun": 52446477741,
   "events": [
     {
       "at": "2026-12-23T16:25:17.301Z",
@@ -133,14 +133,23 @@
       "reasons": [
         "publisher spike: pypi.org"
       ]
+    },
+    {
+      "at": "2026-12-29T10:39:08.993Z",
+      "run": "52446477741",
+      "event": "confirmed",
+      "hash": "e6a4a5d3741a0ce8e32717e022c8a1f76e2d686d1fb556dd556e25f91e92a72f",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
-    "added": "python.package.simplegeneric.deprecated",
-    "changed": "python.package.neptune-fetcher.deprecated"
+    "added": "python.package.async.deprecated",
+    "changed": "python.package.sqlglotrs.deprecated"
   },
   "pending": {
-    "hash": "86898bdfa1b9de1fe41cabaa404062a861590d9e15fe060a6d440445d5833f9b",
+    "hash": "e6a4a5d3741a0ce8e32717e022c8a1f76e2d686d1fb556dd556e25f91e92a72f",
     "confirmed": false,
     "items": {
       "python.package.acryl-datahub-classify.deprecated": "3528f285dbed6d87",
