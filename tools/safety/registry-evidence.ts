@@ -106,10 +106,7 @@ export async function prepareRegistryEvidence(
         "https://packaging.python.org/specifications/",
         "https://packaging.python.org/en/latest/specifications/",
       );
-      const body = await live.fetchText(target, {
-        ...options,
-        redirect: "error",
-      });
+      const body = await live.fetchText(target, { ...options, redirect: "error" });
       replies.set(url, { url, body, sha256: sha256(body), at: day });
       return body;
     },
@@ -118,12 +115,7 @@ export async function prepareRegistryEvidence(
   const files = new Map<string, string>();
   const prepared = new Map<
     string,
-    {
-      rule: RegistryV2Rule;
-      captures: Capture[];
-      versions: string[];
-      repointed: RegistryV2Rule[];
-    }
+    { rule: RegistryV2Rule; captures: Capture[]; versions: string[]; repointed: RegistryV2Rule[] }
   >();
   const archivePaths = new Map<string, string>();
   let registry: Promise<Map<string, RegistryV2Rule>> | undefined;
@@ -195,12 +187,7 @@ export async function prepareRegistryEvidence(
         ? parseVers(rule.vers).constraints.flatMap((entry) => ("version" in entry ? [entry.version] : []))
         : sampleVersions(rule, new Map(relevant.map((capture) => [capture.url, capture])));
       for (const source of sources) remember(replies.get(source.url)!);
-      prepared.set(rule.id, {
-        rule: { ...rule, sources },
-        captures: relevant,
-        versions,
-        repointed,
-      });
+      prepared.set(rule.id, { rule: { ...rule, sources }, captures: relevant, versions, repointed });
     } catch (error) {
       failed[rule.id] = { "source-reachable": (error as Error).message };
     }
