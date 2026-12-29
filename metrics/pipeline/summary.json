@@ -2,7 +2,7 @@
   "schemaVersion": "ebb.metrics.v1",
   "measuredAt": null,
   "commit": null,
-  "weekEnding": "2026-12-24",
+  "weekEnding": "2026-12-29",
   "pipelines": [
     {
       "workflow": "accuracy-bench.yml",
@@ -16,14 +16,7 @@
       "runs": 1,
       "successRate": 100,
       "reruns": 0,
-      "medianSeconds": 235
-    },
-    {
-      "workflow": "aliases.yml",
-      "runs": 1,
-      "successRate": 100,
-      "reruns": 0,
-      "medianSeconds": 44
+      "medianSeconds": 181
     },
     {
       "workflow": "alpine-branches.yml",
@@ -37,7 +30,7 @@
       "runs": 1,
       "successRate": 100,
       "reruns": 0,
-      "medianSeconds": 70
+      "medianSeconds": 75
     },
     {
       "workflow": "autopilot.yml",
@@ -47,18 +40,11 @@
       "medianSeconds": 20
     },
     {
-      "workflow": "codeql.yml",
-      "runs": 1,
+      "workflow": "ci.yml",
+      "runs": 3,
       "successRate": 100,
       "reruns": 0,
-      "medianSeconds": 232
-    },
-    {
-      "workflow": "conformance-asset.yml",
-      "runs": 1,
-      "successRate": 100,
-      "reruns": 0,
-      "medianSeconds": 44
+      "medianSeconds": 966
     },
     {
       "workflow": "contrib-merge.yml",
@@ -68,39 +54,32 @@
       "medianSeconds": 12
     },
     {
-      "workflow": "coverage-report.yml",
-      "runs": 1,
-      "successRate": 100,
-      "reruns": 0,
-      "medianSeconds": 68
-    },
-    {
       "workflow": "data-release.yml",
-      "runs": 2,
-      "successRate": 0,
+      "runs": 7,
+      "successRate": 28.6,
       "reruns": 0,
-      "medianSeconds": 474
+      "medianSeconds": 822
     },
     {
       "workflow": "declare-outreach.yml",
       "runs": 1,
       "successRate": 100,
       "reruns": 0,
-      "medianSeconds": 20
+      "medianSeconds": 26
     },
     {
       "workflow": "deploy-site.yml",
-      "runs": 4,
-      "successRate": 50,
+      "runs": 5,
+      "successRate": 60,
       "reruns": 0,
-      "medianSeconds": 1270
+      "medianSeconds": 906
     },
     {
       "workflow": "fuzz.yml",
       "runs": 1,
       "successRate": 100,
       "reruns": 0,
-      "medianSeconds": 33
+      "medianSeconds": 55
     },
     {
       "workflow": "hex-retirements.yml",
@@ -111,80 +90,87 @@
     },
     {
       "workflow": "importers.yml",
-      "runs": 4,
-      "successRate": 0,
-      "reruns": 0,
-      "medianSeconds": 16075
-    },
-    {
-      "workflow": "jsr-recovery.yml",
-      "runs": 2,
-      "successRate": 100,
-      "reruns": 0,
-      "medianSeconds": 73
+      "runs": 13,
+      "successRate": 15.4,
+      "reruns": 3,
+      "medianSeconds": 12289
     },
     {
       "workflow": "mutation.yml",
-      "runs": 3,
-      "successRate": 66.7,
-      "reruns": 0,
-      "medianSeconds": 327
-    },
-    {
-      "workflow": "pipeline-health.yml",
-      "runs": 5,
-      "successRate": 40,
-      "reruns": 0,
-      "medianSeconds": 1223
-    },
-    {
-      "workflow": "precision.yml",
-      "runs": 1,
-      "successRate": 100,
-      "reruns": 0,
-      "medianSeconds": 167
-    },
-    {
-      "workflow": "quickstart-time.yml",
       "runs": 1,
       "successRate": 0,
       "reruns": 0,
+      "medianSeconds": 407
+    },
+    {
+      "workflow": "npm-ranked.yml",
+      "runs": 2,
+      "successRate": 50,
+      "reruns": 0,
+      "medianSeconds": 5356
+    },
+    {
+      "workflow": "pipeline-health.yml",
+      "runs": 3,
+      "successRate": 0,
+      "reruns": 0,
+      "medianSeconds": 1235
+    },
+    {
+      "workflow": "precision.yml",
+      "runs": 11,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 262
+    },
+    {
+      "workflow": "quickstart-time.yml",
+      "runs": 3,
+      "successRate": 0,
+      "reruns": 1,
       "medianSeconds": 913
+    },
+    {
+      "workflow": "quickstarts.yml",
+      "runs": 2,
+      "successRate": 50,
+      "reruns": 0,
+      "medianSeconds": 91
+    },
+    {
+      "workflow": "registry-crawl.yml",
+      "runs": 1,
+      "successRate": 0,
+      "reruns": 0,
+      "medianSeconds": 3699
     },
     {
       "workflow": "release-prepare.yml",
       "runs": 1,
       "successRate": 0,
       "reruns": 0,
-      "medianSeconds": 52
+      "medianSeconds": 62
     },
     {
       "workflow": "release-signatures.yml",
-      "runs": 6,
-      "successRate": 66.7,
+      "runs": 4,
+      "successRate": 100,
       "reruns": 0,
-      "medianSeconds": 88
+      "medianSeconds": 93
     },
     {
       "workflow": "release-verify.yml",
       "runs": 4,
       "successRate": 75,
-      "reruns": 3,
-      "medianSeconds": 272
-    },
-    {
-      "workflow": "release.yml",
-      "runs": 4,
-      "successRate": 75,
-      "reruns": 2,
-      "medianSeconds": 545
+      "reruns": 1,
+      "medianSeconds": 332
     },
     {
       "workflow": "renovate-e2e.yml",
       "runs": 1,
       "successRate": 100,
       "reruns": 0,
-      "medianSeconds": 81
+      "medianSeconds": 104
     },
     {
       "workflow": "rhel-appstreams.yml",
@@ -195,31 +181,31 @@
     },
     {
       "workflow": "schedule.yml",
-      "runs": 7,
-      "successRate": 71.4,
+      "runs": 5,
+      "successRate": 40,
       "reruns": 0,
-      "medianSeconds": 838
+      "medianSeconds": 3
     },
     {
       "workflow": "scorecard-watch.yml",
-      "runs": 1,
+      "runs": 2,
       "successRate": 100,
       "reruns": 0,
-      "medianSeconds": 23
+      "medianSeconds": 48
     },
     {
       "workflow": "scorecard.yml",
       "runs": 1,
       "successRate": 100,
       "reruns": 0,
-      "medianSeconds": 46
+      "medianSeconds": 96
     },
     {
       "workflow": "tide-report.yml",
       "runs": 1,
       "successRate": 100,
       "reruns": 0,
-      "medianSeconds": 9
+      "medianSeconds": 13
     },
     {
       "workflow": "ubuntu-esm.yml",
@@ -233,6 +219,10 @@
   "importersOff": [
     {
       "importer": "actions-archived",
+      "reason": "unknown failure"
+    },
+    {
+      "importer": "go-2",
       "reason": "unknown failure"
     },
     {
