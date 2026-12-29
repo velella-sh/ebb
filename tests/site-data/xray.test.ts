@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { gzipSync } from "node:zlib";
 import type { PackageRecord } from "../../tools/importers/registry-crawl.js";
-import { xrayData } from "../../tools/site-data/xray/build.js";
+import { pack, xrayData } from "../../tools/site-data/xray/build.js";
 import type { XrayData } from "../../tools/site-data/xray/data.js";
 import tool, { xray } from "../../tools/site-data/xray/tool.js";
 
@@ -30,7 +30,12 @@ test("a crawl becomes a tree that lists each release once and marks old lines", 
     /^app 2\.0\.0: 2 dependencies, 0% on old lines and 1 on quiet lines, in npm data of 2026-12-01\.$/u,
   );
   assert.ok("records" in result);
-  const rows = result.records as { Package: string; Depth: number; State: string; tree: { children: number[] } }[];
+  const rows = result.records as unknown as {
+    Package: string;
+    Depth: number;
+    State: string;
+    tree: { children: number[] };
+  }[];
   assert.deepEqual(
     rows.map((row) => [row.Package, row.Depth, row.tree.children]),
     [
@@ -51,6 +56,29 @@ test("a name outside the data, an empty name and a build without data say so", a
   const packed = gzipSync(JSON.stringify(data));
   const read = await tool.run({ kind: "url", value: "app" }, { data: async () => packed });
   assert.equal(read.status, "ok");
+});
+
+test("earlier years give each release a state per year, with no later release deciding it", async () => {
+  const data = await xrayData(crawl, "2026-12-01", 2);
+  assert.deepEqual(
+    data.past!.map((snapshot) => snapshot.asOf),
+    ["2025-01-01", "2026-01-01"],
+  );
+  const result = xray("old-lib", data);
+  assert.ok("records" in result);
+  const rows = result.records as { Package: string; timeline: { from: string; label: string }[] }[];
+  // new-lib 3.0.0 came out in October 2026, so old-lib had nothing to bring in before then.
+  assert.deepEqual(
+    rows.map((row) => [row.Package, row.timeline.map((state) => state.label)]),
+    [
+      ["old-lib", ["Quiet line (not end of life)", "Quiet line (not end of life)", "Quiet line (not end of life)"]],
+      ["new-lib", ["Not in the tree", "Not in the tree", "Current line"]],
+    ],
+  );
+  // Over the limit, the oldest year goes first.
+  const newest = { ...data, past: data.past!.slice(1) };
+  assert.deepEqual(pack(data, pack(newest).length), pack(newest));
+  assert.throws(() => pack(data, 10), /over 10/u);
 });
 
 test("a tree of 1,200 releases is returned whole", () => {
