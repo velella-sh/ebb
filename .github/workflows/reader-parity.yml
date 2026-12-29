@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: velella-sh/ebb-python
-          ref: da7ba65f18faca368ba53db1652abc94e831af7c
+          ref: 076b828f8c381b76dfbb9aedd4968c359b64aabd
           path: .python-reader
           persist-credentials: false
       - uses: ./.github/actions/setup
