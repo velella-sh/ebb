@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52299265419,
+  "lastRun": 52388063963,
   "events": [
     {
       "at": "2026-12-23T15:52:55.464Z",
@@ -157,6 +157,24 @@
       "reasons": [
         "publisher spike: www.nuget.org"
       ]
+    },
+    {
+      "at": "2026-12-29T00:37:47.299Z",
+      "run": "52388063963",
+      "event": "confirmed",
+      "hash": "31f54be4c27d1bb6100670d9419259ce0a8e066564ebaf249a67f1fdc9256b5c",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
+    },
+    {
+      "at": "2026-12-29T00:37:47.299Z",
+      "run": "52388063963",
+      "event": "held",
+      "hash": "31f54be4c27d1bb6100670d9419259ce0a8e066564ebaf249a67f1fdc9256b5c",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
@@ -164,7 +182,7 @@
     "changed": "dotnet.package.aspire-hosting-orchestration-linux-x64.250732f61c00.deprecated-8-0-0"
   },
   "pending": {
-    "hash": "7b46a5b37b145a95bdda556573b85ee717ea24feede550f8e68eec7f8983be6e",
+    "hash": "31f54be4c27d1bb6100670d9419259ce0a8e066564ebaf249a67f1fdc9256b5c",
     "confirmed": false,
     "items": {
       "dotnet.package.a3-backend-persistence.1e807c0f985f.deprecated-2-0-9": "1836110cefae4bb7",
@@ -670,6 +688,18 @@
       "dotnet.package.insurello-rabbitmqclient.792bdd6f0910.deprecated-5-0-0": "30b9c88ff2112f2e",
       "dotnet.package.intelligentcycling-apiconnector.928a393f22ca.deprecated-6-0-0-7": "f230c1a41587e24d",
       "dotnet.package.intent-softwarefactory-sdk.f459ed79fc50.deprecated-1-1-0": "53ca73bc01dd5d5b",
+      "dotnet.package.iqoutsourcing-tools-sdk.07b7af71a5de.deprecated-1-0-0": "b567b990f005f6c6",
+      "dotnet.package.iqoutsourcing-tools-sdk.07b7af71a5de.deprecated-1-0-1": "f033c642778f7e4b",
+      "dotnet.package.iqoutsourcing-tools-sdk.07b7af71a5de.deprecated-1-0-4": "73317ed31fbf3e87",
+      "dotnet.package.iqoutsourcing-tools-sdk.07b7af71a5de.deprecated-1-0-8": "26b31e920aad6a10",
+      "dotnet.package.iqoutsourcing-tools-sdk.07b7af71a5de.deprecated-1-13-57": "639b5190062d0994",
+      "dotnet.package.iqoutsourcing-tools-sdk.07b7af71a5de.deprecated-1-13-60": "ab7a6b45f5a020ce",
+      "dotnet.package.iqoutsourcing-tools-sdk.07b7af71a5de.deprecated-1-13-61": "5122bea7a0f5a5b5",
+      "dotnet.package.iqoutsourcing-tools-sdk.07b7af71a5de.deprecated-1-8-20": "0f23b8364704afb8",
+      "dotnet.package.iqoutsourcing-tools-sdk.07b7af71a5de.deprecated-1-8-25": "cc91dc53cf464c89",
+      "dotnet.package.iqoutsourcing-tools-sdk.07b7af71a5de.deprecated-1-8-29": "acc481eb07d7cf14",
+      "dotnet.package.iqoutsourcing-tools-sdk.07b7af71a5de.deprecated-1-9-40": "1088179346e017fd",
+      "dotnet.package.iqoutsourcing-tools-sdk.07b7af71a5de.deprecated-1-9-47": "fb786227a48f5c1a",
       "dotnet.package.itfoxtec-identity-saml2-mvc.5b1f4f6f0e5f.deprecated-1-0-0": "1a177c0dec237483",
       "dotnet.package.itfoxtec-identity-saml2-mvc.5b1f4f6f0e5f.deprecated-2-0-0": "19012428331de01e",
       "dotnet.package.itfoxtec-identity-saml2-mvc.5b1f4f6f0e5f.deprecated-3-0-0": "04da0fe11b81b5c0",
@@ -710,6 +740,7 @@
       "dotnet.package.lysoft-libs-aspnetcore.c60e8c8fd033.deprecated-0-9-0": "040ecbdde53144e4",
       "dotnet.package.lzip-lib.4373f320d69e.deprecated": "c7031b30a01ef42e",
       "dotnet.package.magic-indexeddb.e1ccb6480bcd.deprecated-1-0-0": "480f90cd08c5bed3",
+      "dotnet.package.maikelsoft-webscraping-core.2d0c4a444650.deprecated-1-0-9": "09767aa1f5104336",
       "dotnet.package.manuhub-ytdlp.bef0efc090f6.deprecated-6-3-3": "28ae97bf2c55d64f",
       "dotnet.package.maple-result.00b4b653293d.deprecated-1-0-10-f55d2fc9c993a2e18f50361f3245ca9a3262955a": "bb23996ec3c7ab39",
       "dotnet.package.maple-result.00b4b653293d.deprecated-1-0-23": "c5ba70038790ffb1",
@@ -1271,7 +1302,7 @@
       "dotnet.package.moovc-infrastructure-serialization-messagepack.439352c39790.deprecated-1-0-0": "684b5b4e952b1ba3",
       "dotnet.package.moovc.deprecated-1-0-0": "6e214e94709fde38",
       "dotnet.package.moovc.deprecated-6-3-0": "0f85f80755838047",
-      "dotnet.package.moovc.deprecated-6-3-1": "fefd29b1f45b1b12",
+      "dotnet.package.moovc.deprecated-6-3-1": "a10e9c02822b6bdc",
       "dotnet.package.most-foundation.e89ff4a472b0.deprecated-1-0-0": "99a69bd90ee20f86",
       "dotnet.package.mqttnet-client.77966b5bc654.deprecated-1-0-1": "08db0f7d1c4d6d99",
       "dotnet.package.mutagen-bethesda-synthesis.9dca0905ecc0.deprecated-0-10-8": "3145c68faace0db9",
@@ -1282,6 +1313,7 @@
       "dotnet.package.nalix-network.bd0d9071cf61.deprecated-0-7-82": "2fe29535281d766f",
       "dotnet.package.nalix-sdk.e2ed93d23b57.deprecated-2-1-7": "372607c1923c7588",
       "dotnet.package.nalix-shared.b3c72e7c167d.deprecated": "c60be2e34588cbbd",
+      "dotnet.package.nativesockets2.deprecated-1-6-3": "6f37b2b05ad84975",
       "dotnet.package.ncalc.deprecated-1-3-6": "88c6aa10a63ec65a",
       "dotnet.package.ncalcasync.deprecated-6-0-0": "eeaf9401e8ef9dbe",
       "dotnet.package.netcoreapplicationtemplate.deprecated-2-0-0": "72cdf6fa49ea51dc",
@@ -1620,6 +1652,7 @@
       "dotnet.package.uniphar-sap-odata-client.1378b3b455c9.deprecated-8-4-2": "934b1d3aacf85b43",
       "dotnet.package.uniphar-sap-odata-client.1378b3b455c9.deprecated-9-1-0": "7c34480c36660e62",
       "dotnet.package.uniphar-sap-odata-client.1378b3b455c9.deprecated-9-1-1": "92b29161adf1b431",
+      "dotnet.package.unofficial-garmin-connect.c534c4e0cdb4.deprecated-0-5-0": "6a458a2ab9085c23",
       "dotnet.package.uskinnedsitebuilder.deprecated-2-0-0": "7e0d9f5d5f98db98",
       "dotnet.package.uskinnedsitebuilder.deprecated-3-0-0": "940963cab190c8bd",
       "dotnet.package.uskinnedsitebuilder.deprecated-4-0-0": "368e24d9241f8052",
