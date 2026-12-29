@@ -365,3 +365,23 @@ test("an anchored response is replaced only while the claims resting on it still
     }
   }
 });
+
+test("a file cited at a commit keeps its raw address and is recorded under both", async () => {
+  const { temp } = await workspace();
+  try {
+    const commit = "b".repeat(40);
+    const page = `https://github.com/o/r/blob/${commit}/gate.md`;
+    const raw = `https://raw.githubusercontent.com/o/r/${commit}/gate.md`;
+    await record(temp, importer, { [raw]: "---\ntitle: Gate\n---\n" });
+    await saveGateEvidence(temp, { captures: [], claims: {} });
+    const source = { title: "Gate", url: page, accessedAt: day, archiveUrl: raw, archivedAt: day };
+    const input = rule("rust.crate.pinned.deprecated", "pkg:cargo/pinned", page, { sources: [source] });
+    const prepared = await prepareRegistryEvidence(temp, temp, draft([input]), [input.id], day);
+    assert.deepEqual(prepared.failed, {});
+    assert.equal(prepared.drafts.rules[0]!.sources[0]!.archiveUrl, raw);
+    const urls = prepared.validation.evidence.captures.map(({ url }) => url);
+    assert.ok(urls.includes(page) && urls.includes(raw));
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});

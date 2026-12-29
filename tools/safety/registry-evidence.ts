@@ -68,6 +68,15 @@ function sampleVersions(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capt
   }
 }
 
+/** The raw file at the commit a source already cites. It cannot change, so it needs no new archive. */
+function pinnedArchive({ url, archiveUrl }: RegistryV2Rule["sources"][number]) {
+  const raw = url.replace(
+    /^https:\/\/github\.com\/([^/]+\/[^/]+)\/blob\/([a-f0-9]{40})\//u,
+    "https://raw.githubusercontent.com/$1/$2/",
+  );
+  return raw !== url && raw === archiveUrl ? raw : undefined;
+}
+
 export async function prepareRegistryEvidence(
   root: string,
   directory: string,
@@ -151,7 +160,10 @@ export async function prepareRegistryEvidence(
     try {
       const sources = await Promise.all(
         rule.sources.map(async (source) => {
-          await context.fetchText(source.url);
+          const pinned = pinnedArchive(source);
+          await context.fetchText(pinned ?? source.url);
+          // The cited page and its raw file are recorded with the same bytes.
+          if (pinned) replies.set(source.url, { ...replies.get(pinned)!, url: source.url });
           const capture = replies.get(source.url)!;
           return { ...source, accessedAt: capture.at };
         }),
@@ -186,7 +198,7 @@ export async function prepareRegistryEvidence(
       const versions = vendor
         ? parseVers(rule.vers).constraints.flatMap((entry) => ("version" in entry ? [entry.version] : []))
         : sampleVersions(rule, new Map(relevant.map((capture) => [capture.url, capture])));
-      for (const source of sources) remember(replies.get(source.url)!);
+      for (const source of sources) if (!pinnedArchive(source)) remember(replies.get(source.url)!);
       prepared.set(rule.id, { rule: { ...rule, sources }, captures: relevant, versions, repointed });
     } catch (error) {
       failed[rule.id] = { "source-reachable": (error as Error).message };
@@ -198,6 +210,7 @@ export async function prepareRegistryEvidence(
   const archive = files.size ? await archiveCommit(root, directory, files) : undefined;
   for (const item of prepared.values()) {
     item.rule.sources = item.rule.sources.map((source) => {
+      if (pinnedArchive(source)) return source;
       const live = replies.get(source.url)!;
       const path = archivePaths.get(live.url)!;
       const url = `https://raw.githubusercontent.com/${repo}/${archive}/${path}`;
