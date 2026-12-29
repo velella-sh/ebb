@@ -112,28 +112,13 @@
     },
     {
       "purl": "pkg:github/actions/checkout",
-      "version": "1.0.0",
-      "rules": ["github-actions.checkout.node20"]
-    },
-    {
-      "purl": "pkg:github/actions/checkout",
       "version": "5.0.0",
       "rules": []
     },
     {
       "purl": "pkg:github/actions/configure-pages",
-      "version": "1.0.0",
-      "rules": ["github-actions.configure-pages.node20"]
-    },
-    {
-      "purl": "pkg:github/actions/configure-pages",
       "version": "6.0.0",
       "rules": []
-    },
-    {
-      "purl": "pkg:github/actions/create-github-app-token",
-      "version": "1.0.0",
-      "rules": ["github-actions.create-github-app-token.node20"]
     },
     {
       "purl": "pkg:github/actions/create-github-app-token",
@@ -177,11 +162,6 @@
     },
     {
       "purl": "pkg:github/actions/deploy-pages",
-      "version": "1.0.0",
-      "rules": ["github-actions.deploy-pages.node20"]
-    },
-    {
-      "purl": "pkg:github/actions/deploy-pages",
       "version": "5.0.0",
       "rules": []
     },
@@ -217,18 +197,8 @@
     },
     {
       "purl": "pkg:github/actions/first-interaction",
-      "version": "1.0.0",
-      "rules": ["github-actions.first-interaction.node20"]
-    },
-    {
-      "purl": "pkg:github/actions/first-interaction",
       "version": "3.0.0",
       "rules": []
-    },
-    {
-      "purl": "pkg:github/actions/github-script",
-      "version": "1.0.0",
-      "rules": ["github-actions.github-script.node20"]
     },
     {
       "purl": "pkg:github/actions/github-script",
@@ -262,28 +232,13 @@
     },
     {
       "purl": "pkg:github/actions/labeler",
-      "version": "1.0.0",
-      "rules": ["github-actions.labeler.node20"]
-    },
-    {
-      "purl": "pkg:github/actions/labeler",
       "version": "6.0.0",
       "rules": []
     },
     {
       "purl": "pkg:github/actions/setup-dotnet",
-      "version": "1.0.0",
-      "rules": ["github-actions.setup-dotnet.node20"]
-    },
-    {
-      "purl": "pkg:github/actions/setup-dotnet",
       "version": "5.0.0",
       "rules": []
-    },
-    {
-      "purl": "pkg:github/actions/setup-go",
-      "version": "1.0.0",
-      "rules": ["github-actions.setup-go.node20"]
     },
     {
       "purl": "pkg:github/actions/setup-go",
@@ -307,38 +262,18 @@
     },
     {
       "purl": "pkg:github/actions/setup-java",
-      "version": "1.0.0",
-      "rules": ["github-actions.setup-java.node20"]
-    },
-    {
-      "purl": "pkg:github/actions/setup-java",
       "version": "5.0.0",
       "rules": []
     },
     {
       "purl": "pkg:github/actions/setup-node",
-      "version": "1.0.0",
-      "rules": ["github-actions.setup-node.node20"]
-    },
-    {
-      "purl": "pkg:github/actions/setup-node",
       "version": "5.0.0",
       "rules": []
-    },
-    {
-      "purl": "pkg:github/actions/setup-python",
-      "version": "1.0.0",
-      "rules": ["github-actions.setup-python.node20"]
     },
     {
       "purl": "pkg:github/actions/setup-python",
       "version": "6.0.0",
       "rules": []
-    },
-    {
-      "purl": "pkg:github/actions/stale",
-      "version": "1.0.0",
-      "rules": ["github-actions.stale.node20"]
     },
     {
       "purl": "pkg:github/actions/stale",
@@ -387,38 +322,18 @@
     },
     {
       "purl": "pkg:github/docker/bake-action",
-      "version": "1.0.0",
-      "rules": ["github-actions.bake-action.node20"]
-    },
-    {
-      "purl": "pkg:github/docker/bake-action",
       "version": "7.0.0",
       "rules": []
     },
     {
       "purl": "pkg:github/docker/build-push-action",
-      "version": "1.0.0",
-      "rules": ["github-actions.build-push-action.node20"]
-    },
-    {
-      "purl": "pkg:github/docker/build-push-action",
       "version": "7.0.0",
       "rules": []
-    },
-    {
-      "purl": "pkg:github/docker/login-action",
-      "version": "1.0.0",
-      "rules": ["github-actions.login-action.node20"]
     },
     {
       "purl": "pkg:github/docker/login-action",
       "version": "4.0.0",
       "rules": []
-    },
-    {
-      "purl": "pkg:github/docker/metadata-action",
-      "version": "1.0.0",
-      "rules": ["github-actions.metadata-action.node20"]
     },
     {
       "purl": "pkg:github/docker/metadata-action",
@@ -427,18 +342,8 @@
     },
     {
       "purl": "pkg:github/docker/setup-buildx-action",
-      "version": "1.0.0",
-      "rules": ["github-actions.setup-buildx-action.node20"]
-    },
-    {
-      "purl": "pkg:github/docker/setup-buildx-action",
       "version": "4.0.0",
       "rules": []
-    },
-    {
-      "purl": "pkg:github/docker/setup-qemu-action",
-      "version": "1.0.0",
-      "rules": ["github-actions.setup-qemu-action.node20"]
     },
     {
       "purl": "pkg:github/docker/setup-qemu-action",
@@ -467,18 +372,8 @@
     },
     {
       "purl": "pkg:github/hashicorp/setup-terraform",
-      "version": "1.0.0",
-      "rules": ["github-actions.setup-terraform.node20"]
-    },
-    {
-      "purl": "pkg:github/hashicorp/setup-terraform",
       "version": "4.0.0",
       "rules": []
-    },
-    {
-      "purl": "pkg:github/softprops/action-gh-release",
-      "version": "1.0.0",
-      "rules": ["github-actions.action-gh-release.node20"]
     },
     {
       "purl": "pkg:github/softprops/action-gh-release",
