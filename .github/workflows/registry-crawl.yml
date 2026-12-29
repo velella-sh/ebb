@@ -22,6 +22,9 @@ jobs:
         registry: [npm, pypi, rubygems, crates, packagist, nuget]
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    env:
+      # The npm records are held in memory and outgrow Node's default heap; the runner has 16 GB.
+      NODE_OPTIONS: --max-old-space-size=12288
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:

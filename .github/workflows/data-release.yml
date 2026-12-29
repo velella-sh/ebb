@@ -412,6 +412,8 @@ jobs:
         if: steps.check_needed.outputs.needed == 'changed'
         env:
           GH_TOKEN: ${{ github.token }}
+          # The dependency graphs read every crawled record, npm included.
+          NODE_OPTIONS: --max-old-space-size=12288
         run: |
           set -euo pipefail
           # Only crawls this repository ran on main: a pull request run could carry a fork's files.
