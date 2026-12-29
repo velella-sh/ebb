@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52411494949,
+  "lastRun": 52422149766,
   "events": [
     {
       "at": "2026-12-23T15:52:55.464Z",
@@ -193,6 +193,24 @@
       "reasons": [
         "publisher spike: www.nuget.org"
       ]
+    },
+    {
+      "at": "2026-12-29T07:15:34.375Z",
+      "run": "52422149766",
+      "event": "confirmed",
+      "hash": "fc86e487469611efa9506047ab120bfc9b584595b627dbe0188b6f18a8b51b40",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
+    },
+    {
+      "at": "2026-12-29T07:15:34.375Z",
+      "run": "52422149766",
+      "event": "held",
+      "hash": "fc86e487469611efa9506047ab120bfc9b584595b627dbe0188b6f18a8b51b40",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
@@ -200,7 +218,7 @@
     "changed": "dotnet.package.aspire-hosting-orchestration-linux-x64.250732f61c00.deprecated-8-0-0"
   },
   "pending": {
-    "hash": "737d99243a64c9ffac4f5dec6f287b8b8094a3f0bdbe163a4638329b46f7f18e",
+    "hash": "fc86e487469611efa9506047ab120bfc9b584595b627dbe0188b6f18a8b51b40",
     "confirmed": false,
     "items": {
       "dotnet.package.a3-backend-persistence.1e807c0f985f.deprecated-2-0-9": "1836110cefae4bb7",
@@ -1323,6 +1341,7 @@
       "dotnet.package.moovc.deprecated-6-3-1": "a10e9c02822b6bdc",
       "dotnet.package.most-foundation.e89ff4a472b0.deprecated-1-0-0": "99a69bd90ee20f86",
       "dotnet.package.mqttnet-client.77966b5bc654.deprecated-1-0-1": "08db0f7d1c4d6d99",
+      "dotnet.package.muonroi-basetemplate.3eb35ccfdca1.deprecated": "730873f8981d8a02",
       "dotnet.package.mutagen-bethesda-synthesis.9dca0905ecc0.deprecated-0-10-8": "3145c68faace0db9",
       "dotnet.package.nacara-core.769863615ae3.deprecated-0-0-0": "bb980e3ce6a9fb9a",
       "dotnet.package.nalix-common.9d82d7a347d3.deprecated": "8c82d8b0a0f1fb9b",
@@ -1369,6 +1388,8 @@
       "dotnet.package.occtoo-onboarding-sdk.3c4dc378733f.deprecated-3-0-0": "63f268ed72fab4f0",
       "dotnet.package.occtoo-onboarding-sdk.3c4dc378733f.deprecated-3-0-7": "552aed249ee7573a",
       "dotnet.package.octopus-openfeature.2f4f7a6d1ea6.deprecated-0-0-8": "c8e0bf6d00cc6f93",
+      "dotnet.package.odmodules.deprecated-1-0-0": "af2e9ce8690d2634",
+      "dotnet.package.odmodules.deprecated-2-0-19-39": "e063e3e403cc127b",
       "dotnet.package.olt-epplus.b20fe99b1a8f.deprecated-8-2-0": "f066eb3dfdb2cbf3",
       "dotnet.package.olt-extensions-caching-redis.2c23a845314e.deprecated": "3a9219aa4d180cfb",
       "dotnet.package.onedatabaseiam.deprecated-3-1-5": "6d235c4d2b798ce1",
