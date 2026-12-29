@@ -111,12 +111,8 @@ export function addTree(
   return found.length > 0;
 }
 
-/** Resolve every package of one registry's crawl on `asOf` and add its tree. */
-export async function scanRegistry(
-  read: () => ReturnType<typeof readCrawlPackages>,
-  asOf: string,
-  introducers: Map<string, Introducer>,
-): Promise<Totals> {
+/** Resolve every release that the packages of one registry's crawl bring in on `asOf`, each one once. */
+export async function resolveReleases(read: () => ReturnType<typeof readCrawlPackages>, asOf: string) {
   const built = await buildDependencyGraph(read(), 96 * 1024, true);
   const graph = await openDependencyGraph({
     size: built.bytes.length,
@@ -192,6 +188,16 @@ export async function scanRegistry(
     }
   }
 
+  return { roots, tops, releases, states };
+}
+
+/** Resolve every package of one registry's crawl on `asOf` and add its tree. */
+export async function scanRegistry(
+  read: () => ReturnType<typeof readCrawlPackages>,
+  asOf: string,
+  introducers: Map<string, Introducer>,
+): Promise<Totals> {
+  const { roots, tops, releases, states } = await resolveReleases(read, asOf);
   const totals: Totals = {
     packages: roots.size,
     resolved: tops.length,
