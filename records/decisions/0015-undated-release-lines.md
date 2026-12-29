@@ -36,6 +36,7 @@ Wording read on 2026-12-29 for WordPress, Julia, GHC and R. Zig, Unreal Engine a
 | Product | Source wording | Verdict |
 | --- | --- | --- |
 | WordPress | "The only current officially supported version is the last major release of WordPress." ([Supported Versions](https://wordpress.org/documentation/article/supported-versions/)) | `unsupported` for every line from 4.7 up to the last major release, `ok` for the last major release. 4.1–4.6 keeps its `end-of-life` rule. |
+| Magento Open Source | The Adobe Commerce lifecycle policy says it "does not apply to Magento Open Source" ([policy](https://www.adobe.com/content/dam/cc/en/legal/terms/enterprise/pdfs/Adobe-Commerce-Software-Lifecycle-Policy.pdf), read 2026-12-29) | No verdict: unknown for every line without a rule. 2.3 keeps its rule. |
 | GHC | 9.4 and 9.2 are "Not recommended for use" with no next release; 9.6 to 9.14 are "Suitable for use" ([GHC Status](https://gitlab.haskell.org/ghc/ghc/-/wikis/GHC-Status)) | `deprecated` for 9.4 and 9.2, `ok` for 9.6 to 9.14, unknown for 9.0 and older. |
 | Julia | 1.13 is stable and 1.10 is LTS, with nothing about other lines ([Supported Julia versions](https://julialang.org/downloads/support/)) | No new verdict. `ok` for 1.13 and 1.10, unknown for other lines. 1.6 keeps its rule. |
 | R | A final patch of the previous series is intended shortly before the next x.y.0 ([developer.r-project.org](https://developer.r-project.org/)) | No verdict: unknown for every line. |
@@ -45,7 +46,7 @@ Wording read on 2026-12-29 for WordPress, Julia, GHC and R. Zig, Unreal Engine a
 
 ## Consequences
 
-- GHC, R, Zig and Julia have recorded statements in `src/support-statement.ts`, and `check()` reads them. They are not registry fields, because released readers reject a registry with an unknown field. Until the others are recorded, Unity lines without a rule and WordPress lines from 4.7 still answer `ok`.
+- GHC, R, Zig, Julia, WordPress and Magento Open Source have recorded statements in `src/support-statement.ts`, and `check()` reads them. They are not registry fields, because released readers reject a registry with an unknown field. Until the others are recorded, Unity lines without a rule still answer `ok`.
 - A release newer than the named lines answers `no-data` until the statement is read again.
 - The WordPress range moves with each major release, so its rule and statement need an update then.
 - `reason` gains a value. The result schema and type change with the implementation.

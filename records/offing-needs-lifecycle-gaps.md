@@ -20,23 +20,35 @@ support policy and no end of support statement for any release. No Zig rules add
 LTS. It does not say that other lines are unmaintained. The only explicit notice Ebb has is for 1.6,
 which already has a rule. No further Julia rules added.
 
-## WordPress core (#3336)
+## WordPress core (#3336, #3436)
 
 [Supported Versions](https://wordpress.org/documentation/article/supported-versions/) says the only
 officially supported version is the last major release, and that previous major releases "may or may
 not get security updates". It gives no end date per line. 4.1–4.6 keeps its rule, which rests on a
-dated security notice. Lines 4.7 and later, other than the current one, have no official end date.
+dated security notice. Read again on 2026-12-29: [decision 0015](decisions/0015-undated-release-lines.md)
+makes 4.7–7.1 `unsupported` with no date. The [version check API](https://api.wordpress.org/core/version-check/1.7/)
+offered 7.2 as the current release.
 
 ## NixOS 22.05 and older (#3335)
 
 The release announcements for 22.05, 21.11, 21.05, 20.09 and 20.03 state no support end day. Rules
 start at 22.11.
 
-## Magento Open Source 2.4 (#3337)
+## Magento Open Source 2.4 (#3337, #3437)
 
 The [Adobe lifecycle policy](https://experienceleague.adobe.com/en/docs/commerce-operations/release/planning/lifecycle-policy)
 dates Adobe Commerce lines only. The rules therefore use
 `pkg:composer/magento/product-enterprise-edition` and are not applied to Magento Open Source.
+
+Checked on 2026-12-29, with no statement that an Open Source line is supported or ended:
+
+- [Lifecycle policy PDF](https://www.adobe.com/content/dam/cc/en/legal/terms/enterprise/pdfs/Adobe-Commerce-Software-Lifecycle-Policy.pdf): "this Policy does not apply to Magento Open Source".
+- [Release schedule](https://experienceleague.adobe.com/en/docs/commerce-operations/release/planning/schedule): extended support and isolated patches are for Adobe Commerce customers only.
+- [Released versions](https://experienceleague.adobe.com/en/docs/commerce-operations/release/versions): dates Adobe Commerce lines only.
+- [Magento Open Source release notes](https://experienceleague.adobe.com/en/docs/commerce-operations/release/notes/magento-open-source/overview): no support end.
+- [magento2 SECURITY.md](https://github.com/magento/magento2/blob/2.4-develop/SECURITY.md) and [README](https://github.com/magento/magento2/blob/2.4-develop/README.md): no supported versions.
+
+Lines without a rule answer `no-data` with `support-not-stated`.
 
 ## GHC (#3329)
 

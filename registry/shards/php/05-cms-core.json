@@ -7055,6 +7055,113 @@
         ]
       },
       "confidence": "confirmed"
+    },
+    {
+      "id": "php.wordpress.end-of-support-4.7-7.1",
+      "ecosystem": "php",
+      "purl": "pkg:github/wordpress/wordpress-develop",
+      "vers": "vers:semver/>=4.7.0|<7.2.0-0",
+      "event": "end-of-support",
+      "title": "WordPress core 4.7–7.1 are not officially supported",
+      "summary": "WordPress.org officially supports only the last major release. Earlier releases may or may not get security updates, with no timeframe.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-states-no-date",
+        "source": "https://wordpress.org/documentation/article/supported-versions/",
+        "checkedAt": "2026-12-29"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://wordpress.org/documentation/article/supported-versions/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only WordPress.org states which WordPress releases it supports."
+      },
+      "sources": [
+        {
+          "title": "Supported Versions",
+          "url": "https://wordpress.org/documentation/article/supported-versions/",
+          "accessedAt": "2026-12-29",
+          "archiveUrl": "https://web.archive.org/web/20261030224306id_/https://wordpress.org/documentation/article/supported-versions/",
+          "archivedAt": "2026-10-30"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-29",
+        "reviewedAt": "2026-12-29",
+        "reviewer": "ebb-gates@72",
+        "method": "upstream",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
     }
   ],
   "runtimeSupport": [

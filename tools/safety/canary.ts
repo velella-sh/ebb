@@ -115,6 +115,10 @@ export function compareCanary(
               rule.provenance.method === "manual" &&
               !rule.provenance.importer &&
               rule.confidence === "confirmed") ||
+            // Decision 0015: a vendor that names only what it supports ends the other lines with no date.
+            (rule.event === "end-of-support" &&
+              rule.noDeadline?.reason === "vendor-states-no-date" &&
+              rule.confidence === "confirmed") ||
             (rule.event === "deprecated" &&
               rule.provenance.importer === "managed-google-database" &&
               !!rule.deadline &&
