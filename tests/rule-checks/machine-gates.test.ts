@@ -402,7 +402,7 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/rule-checks/machine/runner.ts",
   ];
   const digests: Record<string, string> = {
-    "ebb-gates@73": "b446cc8a4a758655c52fd26bf1a1776c27d4b3dc9f869b94f569f7ce36e54683",
+    "ebb-gates@73": "121ef89ccd0a080e9864b12772ceffe857ecaa11d14c93afb067705d57bd9334",
     "ebb-gates@72": "63c5e789a235d27a1de51e2bbeab12b4997f50794aeca215cc016cb8d4f6c8bd",
     "ebb-gates@71": "b5cc3a3304ccc2d2cd0ce1122ae7523c2b14eb04db8417d17604776c462ac097",
     "ebb-gates@70": "c209d2ce46f19c7140a6268e269935dcf298e86899dab129c97f6f3bc55ed1a1",

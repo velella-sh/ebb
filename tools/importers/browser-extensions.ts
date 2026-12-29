@@ -201,6 +201,10 @@ export function extensionDrafts(responses: Responses) {
       if (!read("serviceWorker").includes(statement)) continue;
       key("chrome", ["serviceWorker"], name, {
         event: "removed",
+        singleSource: {
+          reason: "second-source-unavailable",
+          note: "developer.chrome.com refused automated reads (HTTP 403), and Google's repository source of the service worker migration page is the only Chrome statement recorded.",
+        },
         title: "Chrome Manifest V3 drops the " + name + " key",
         summary: details.replacement
           ? 'Chrome replaces background pages with a service worker in Manifest V3. Use "background.service_worker" instead of "' +
