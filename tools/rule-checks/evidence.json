@@ -11291,6 +11291,11 @@
       "sha256": "3b5ebb34d48540ead781676aed0005f96634614fdc760fcebcb4978b1c3df056"
     },
     {
+      "url": "https://api.osv.dev/v1/vulns/RUSTSEC-2021-0059",
+      "sha256": "5d8b8d710c9c004191509aeef4953a781d6d325199293dd3df32ecd58e79e701",
+      "at": "2026-12-29"
+    },
+    {
       "url": "https://api.osv.dev/v1/vulns/RUSTSEC-2021-0060",
       "sha256": "0f8072af0b32c34b104abeafd728aacce6114a71ab09047792a963c491a95efa",
       "at": "2026-12-29"
@@ -11439,6 +11444,11 @@
     {
       "url": "https://crates.io/api/v1/crates/aes-soft",
       "sha256": "43ce9729eac644968fb42f89a02b30b5172d8c5da6606b5d1596e33cc6412d4c",
+      "at": "2026-12-29"
+    },
+    {
+      "url": "https://crates.io/api/v1/crates/aesni",
+      "sha256": "52a4776f0a17928510f5b58a55ed1c64151b21d99327247e027f49ef5850728d",
       "at": "2026-12-29"
     },
     {
@@ -30398,6 +30408,18 @@
       "at": "2026-12-09",
       "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7a01ba34edb93980e0b615546b82daeb039a9083/importer-evidence/reverify/2026-12-09/fa43990f1cbf326ada96737a9b71c430b137bbe46a0ace79291f07e2c4a37a0d.snapshot",
       "sha256": "fa43990f1cbf326ada96737a9b71c430b137bbe46a0ace79291f07e2c4a37a0d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/7ef71c8ca3d866824db252a8201b930be817645e/importer-evidence/registries-rest/2026-12-29/52a4776f0a17928510f5b58a55ed1c64151b21d99327247e027f49ef5850728d",
+      "sha256": "52a4776f0a17928510f5b58a55ed1c64151b21d99327247e027f49ef5850728d",
+      "at": "2026-12-29",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7ef71c8ca3d866824db252a8201b930be817645e/importer-evidence/registries-rest/2026-12-29/52a4776f0a17928510f5b58a55ed1c64151b21d99327247e027f49ef5850728d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/7ef71c8ca3d866824db252a8201b930be817645e/importer-evidence/registries-rest/2026-12-29/5d8b8d710c9c004191509aeef4953a781d6d325199293dd3df32ecd58e79e701",
+      "sha256": "5d8b8d710c9c004191509aeef4953a781d6d325199293dd3df32ecd58e79e701",
+      "at": "2026-12-29",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7ef71c8ca3d866824db252a8201b930be817645e/importer-evidence/registries-rest/2026-12-29/5d8b8d710c9c004191509aeef4953a781d6d325199293dd3df32ecd58e79e701"
     },
     {
       "url": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/0b9fad6323362520a6fd0ecfdfd9ecedff3dc982cf0c1fc6be4a760fa0c1ad30-92adadc18783e9e7fd037c6a1d9ba6923c6249f229aa17da164487977115febd",
@@ -272557,6 +272579,13 @@
         "url": "https://index.crates.io/3/a/aes",
         "sha256": "950f83727bfd023016bc206c82bdc1579675a6418ac90a7c71c4789d6b69bd76",
         "pointer": "/lines/5/yanked"
+      }
+    ],
+    "rust.crate.aesni.unmaintained": [
+      {
+        "url": "https://api.osv.dev/v1/vulns/RUSTSEC-2021-0059",
+        "sha256": "5d8b8d710c9c004191509aeef4953a781d6d325199293dd3df32ecd58e79e701",
+        "pointer": "/id"
       }
     ],
     "rust.crate.bytes.yanked": [

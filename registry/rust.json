@@ -2141,6 +2141,117 @@
         "reason": "sole-publisher",
         "note": "crates.io publishes the yank flag for these versions."
       }
+    },
+    {
+      "id": "rust.crate.aesni.unmaintained",
+      "ecosystem": "rust",
+      "purl": "pkg:cargo/aesni",
+      "vers": "vers:cargo/*",
+      "event": "deprecated",
+      "title": "aesni is unmaintained",
+      "summary": "RustSec advisory RUSTSEC-2021-0059 marks the aesni crate as unmaintained.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "RustSec advisory RUSTSEC-2021-0059 (OSV response)",
+          "url": "https://api.osv.dev/v1/vulns/RUSTSEC-2021-0059",
+          "accessedAt": "2026-12-29",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7ef71c8ca3d866824db252a8201b930be817645e/importer-evidence/registries-rest/2026-12-29/5d8b8d710c9c004191509aeef4953a781d6d325199293dd3df32ecd58e79e701",
+          "archivedAt": "2026-12-29"
+        },
+        {
+          "title": "aesni on crates.io",
+          "url": "https://crates.io/api/v1/crates/aesni",
+          "accessedAt": "2026-12-29",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7ef71c8ca3d866824db252a8201b930be817645e/importer-evidence/registries-rest/2026-12-29/52a4776f0a17928510f5b58a55ed1c64151b21d99327247e027f49ef5850728d",
+          "archivedAt": "2026-12-29"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-29",
+        "reviewedAt": "2026-12-29",
+        "reviewer": "ebb-gates@72",
+        "method": "imported",
+        "importer": "rust-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.osv.dev/v1/vulns/RUSTSEC-2021-0059",
+        "checkedAt": "2026-12-29"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://api.osv.dev/v1/vulns/RUSTSEC-2021-0059"
+      }
     }
   ]
 }
