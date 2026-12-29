@@ -13,9 +13,9 @@ Measured with the registries pinned to 2026-12-28: [every tree](https://github.c
 
 | Registry | Trees compared | Identical | Installed found | Resolved installed |
 | --- | --- | --- | --- | --- |
-| npm | 97 of 100 | 63.9% | 39.1% of 4323 | 99.0% of 1706 |
-| pypi | 89 of 100 | 76.4% | 84.6% of 1279 | 97.1% of 1114 |
-| cargo | 97 of 100 | 28.9% | 31.7% of 3024 | 99.7% of 961 |
+| npm | 97 of 100 | 65.0% | 70.8% of 4323 | 99.2% of 3085 |
+| pypi | 89 of 100 | 74.2% | 86.7% of 1279 | 97.5% of 1138 |
+| cargo | 97 of 100 | 62.9% | 89.7% of 3024 | 99.7% of 2720 |
 
 Identical means both sides have the same set of package versions. Installed found is the share of really installed package versions that the resolved tree has. Resolved installed is the reverse share. A tree is not compared when the real installer failed or a registry could not be read; the evidence file gives the reason.
 
@@ -25,28 +25,24 @@ A missing package without an omission of its own counts under the cause of the n
 
 | Registry | Side | Cause | Package versions |
 | --- | --- | --- | --- |
-| npm | Missing | `node-limit` | 1342 |
-| npm | Missing | `npm-peer` | 1135 |
-| npm | Missing | `different-version` | 82 |
+| npm | Missing | `npm-peer` | 1114 |
 | npm | Missing | `root-version` | 65 |
-| npm | Missing | `npm-optional` | 10 |
-| npm | Extra | `different-version` | 13 |
+| npm | Missing | `different-version` | 52 |
+| npm | Missing | `npm-optional` | 32 |
+| npm | Extra | `different-version` | 21 |
 | npm | Extra | `root-version` | 4 |
-| pypi | Missing | `python-marker-unavailable` | 66 |
-| pypi | Missing | `under-another-difference` | 62 |
-| pypi | Missing | `python-extra` | 39 |
-| pypi | Missing | `root-version` | 27 |
-| pypi | Missing | `node-limit` | 2 |
+| pypi | Missing | `under-another-difference` | 71 |
+| pypi | Missing | `python-extra` | 41 |
+| pypi | Missing | `root-version` | 29 |
+| pypi | Missing | `python-marker-unavailable` | 28 |
 | pypi | Missing | `different-version` | 1 |
-| pypi | Extra | `root-version` | 22 |
+| pypi | Extra | `root-version` | 19 |
 | pypi | Extra | `different-version` | 6 |
 | pypi | Extra | `only-in-resolved` | 4 |
-| cargo | Missing | `cargo-custom-features` | 1597 |
-| cargo | Missing | `cargo-optional` | 226 |
-| cargo | Missing | `cargo-target` | 144 |
-| cargo | Missing | `node-limit` | 61 |
-| cargo | Missing | `different-version` | 38 |
-| cargo | Extra | `different-version` | 3 |
+| cargo | Missing | `cargo-target` | 248 |
+| cargo | Missing | `cargo-optional` | 52 |
+| cargo | Missing | `different-version` | 11 |
+| cargo | Extra | `different-version` | 7 |
 
 | Cause | Meaning |
 | --- | --- |

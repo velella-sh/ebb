@@ -25,6 +25,20 @@ export interface AsOfOptions {
 }
 
 // @public
+export interface CargoFeatureData {
+    dependencies: readonly (readonly [
+    name: string,
+    range: string,
+    alias: string,
+    optional: boolean,
+    target: boolean,
+    defaultFeatures: boolean,
+    features: readonly string[]
+    ])[];
+    features: Readonly<Record<string, readonly string[]>>;
+}
+
+// @public
 export function check(purlOrName: string, version: string, options?: CheckOptions): CheckResult;
 
 // @public @deprecated
@@ -325,6 +339,7 @@ export interface DependencyPathStep {
 
 // @public
 export interface DependencyRelease {
+    cargo?: CargoFeatureData;
     omissions?: readonly (readonly [requirement: string, reason: string])[];
     published: string | null;
     requirements: Readonly<Record<string, string>> | readonly string[] | null;
@@ -1041,6 +1056,7 @@ export interface TreeAtDateNode {
     dependencies: TreeAtDateNode[];
     published: string;
     purl: string;
+    repeated?: true;
     version: string;
 }
 

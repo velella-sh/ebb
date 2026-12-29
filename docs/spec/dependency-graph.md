@@ -38,12 +38,19 @@ An empty object or array records a release with a known empty set of direct requ
 ## Historical releases
 
 The signed `ebb-dependency-history-<version>.idx` asset uses minor version 1. It can append a catalog to each line entry. The catalog is an array of
-`{ version, published, requirements, omissions? }` objects. `published` is the release's UTC
+`{ version, published, requirements, omissions?, cargo? }` objects. `published` is the release's UTC
 calendar day, or null when the registry supplied no date. Requirements are a name-to-range
 object for npm and crates.io, an array of requirement strings for PyPI, or null when the crawl
 did not collect that release's metadata. A catalog too large to fit one block with its line keeps
+first drops the `cargo` members. If it is still too large, it keeps
 every version and date, with null requirements and no omissions. An omission is a pair of declaration text and a
-reason. Yanked releases in the crawl are excluded from the catalog. Catalogs remain attached
+reason.
+
+A crates.io release whose dependencies depend on the requested features also has
+`cargo: { features, dependencies }`. `features` maps the features that can change the dependencies
+to their members. Each dependency is
+`[name, range, alias, optional, target, defaultFeatures, features]`. A reader that applies features
+uses `cargo` in place of `requirements` and `omissions`. Older readers ignore it. Yanked releases in the crawl are excluded from the catalog. Catalogs remain attached
 to their package, including when a release's own line had no direct requirements to index.
 
 `graph.releases(purl)` collects the catalogs for the package. Graphs with minor version 0 have

@@ -12,6 +12,22 @@ export interface LineDependencies {
   requirements: Record<string, string> | string[] | Record<string, Record<string, string>>;
 }
 
+/** Cargo feature data of one release, used to apply the features that a dependency requests. */
+export interface CargoFeatureData {
+  /** The crate's features and their members, limited to those that can change its dependencies. */
+  features: Readonly<Record<string, readonly string[]>>;
+  /** Normal dependencies. `alias` is the renamed dependency name, or empty. */
+  dependencies: readonly (readonly [
+    name: string,
+    range: string,
+    alias: string,
+    optional: boolean,
+    target: boolean,
+    defaultFeatures: boolean,
+    features: readonly string[],
+  ])[];
+}
+
 /** One release in the graph's historical catalog. */
 export interface DependencyRelease {
   /** Registry version string. */
@@ -22,6 +38,11 @@ export interface DependencyRelease {
   requirements: Readonly<Record<string, string>> | readonly string[] | null;
   /** Registry declarations outside the supported runtime projection, with their reasons. */
   omissions?: readonly (readonly [requirement: string, reason: string])[];
+  /**
+   * Set for a Cargo release whose dependencies depend on the requested features. It replaces `requirements` and
+   * `omissions`, which hold the default feature projection for readers without feature support.
+   */
+  cargo?: CargoFeatureData;
 }
 
 /** Random-access bytes from a local file, Blob or another caller-provided source. */
@@ -86,6 +107,25 @@ export function isDependencyRecord(
   return isRequirements(requirements);
 }
 
+const isStrings = (value: unknown) => Array.isArray(value) && value.every((item) => typeof item === "string");
+
+function isCargoFeatureData(value: unknown) {
+  return (
+    isObject(value) &&
+    isObject(value.features) &&
+    Object.values(value.features).every(isStrings) &&
+    Array.isArray(value.dependencies) &&
+    value.dependencies.every(
+      (item: unknown) =>
+        Array.isArray(item) &&
+        item.length === 7 &&
+        isStrings(item.slice(0, 3)) &&
+        item.slice(3, 6).every((flag) => typeof flag === "boolean") &&
+        isStrings(item[6]),
+    )
+  );
+}
+
 /** @internal The trailing historical catalog of a line block entry. */
 export function isDependencyHistory(value: unknown): value is DependencyRelease[] {
   return (
@@ -94,6 +134,7 @@ export function isDependencyHistory(value: unknown): value is DependencyRelease[
       (release: unknown) =>
         isObject(release) &&
         typeof release.version === "string" &&
+        (release.cargo === undefined || isCargoFeatureData(release.cargo)) &&
         (release.published === null || (typeof release.published === "string" && isIsoDate(release.published))) &&
         (release.requirements === null ||
           isRequirements(release.requirements) ||

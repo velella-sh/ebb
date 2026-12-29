@@ -14,7 +14,11 @@ bytes and arguments, the result is identical. The asset is named
 Each edge independently selects the highest matching version published on or before that day.
 Ties use the registry version string in descending ASCII order. Yanked releases in the snapshot
 are excluded. The tree keeps independent branches and stops a cycle when the selected package
-and version already occur on that path. The result is a snapshot-based projection. Installer
+and version already occur on that path. Each selected release is expanded once. A later
+occurrence is a node with `repeated: true` and no dependencies, and its issues are not reported
+again. It is expanded again when it requests a Cargo feature that the earlier occurrences did not,
+with every feature requested so far, or when a depth limit has cut a branch and it is shallower.
+The result is a snapshot-based projection. Installer
 deduplication, backtracking, lockfiles, platform-specific artifacts, and the historical timing
 of yanks are outside its scope.
 [Measured accuracy](../tree-accuracy.md) says how far the result is from real installs.
@@ -23,7 +27,7 @@ of yanks are outside its scope.
 | --- | --- | --- |
 | npm | Runtime dependencies, SemVer ranges with wildcards, caret, tilde, hyphen, comparison and OR | Optional and peer dependencies, tags, aliases and non-registry references |
 | PyPI | PEP 440 specifiers; PEP 508 marker conditions over explicit environment values | Extras, direct references and missing marker inputs. The crawl has requirements for selected releases and can report missing requirements for older releases. |
-| crates.io | Cargo comparators and normal dependencies with the crate's default features | Inactive optional dependencies, target-specific dependencies, requested non-default feature sets, and feature expressions outside the supported subset |
+| crates.io | Cargo comparators, normal dependencies, requested features, default features turned off, `dep:`, `name/feature` and `name?/feature` | Inactive optional dependencies and target-specific dependencies. Records without feature data follow a dependency with its default features and report it. |
 
 The graph covers the release crawl's package cohort. Legacy graphs and crawl records can lack
 historical requirements or dated releases. Selected versions with missing requirements are
@@ -33,12 +37,15 @@ Dependencies whose supported markers evaluate to false are inapplicable. Markers
 parentheses, `and`, `or`, `in`, `not in`, string equality and inequality, and PEP 440
 comparisons for Python and implementation version fields. Python prereleases are considered
 when explicitly allowed or when no matching final release is available. Cargo's default
-features can activate optional dependencies directly or through local feature groups.
-Explicit feature requests and target selectors are reported. Development and build
+features can activate optional dependencies directly or through local feature groups. A
+dependency edge requests features of the crate it selects. Features are not unified across the
+whole tree as Cargo does: a release is expanded with the features requested up to that point.
+The first clean version walk and the cohort ranking use the same rules; the ranking resolves each
+release once with its default features. Target selectors are reported. Development and build
 dependencies are outside the runtime tree. No package is downloaded or executed by the reader.
 
 Traversal is depth first. Declared requirements and notices are sorted by name and text.
-The root is depth zero. Defaults are 32 levels, 1,000 selected nodes, and 5,000 attempted
+The root is depth zero. Defaults are 32 levels, 1,000 selected releases, and 5,000 attempted
 requirements. The caller can lower these limits. The resolver returns the explored portion and
 records the reason at the first stopped edge when the requirement budget is exhausted.
 

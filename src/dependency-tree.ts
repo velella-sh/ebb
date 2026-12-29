@@ -1,4 +1,5 @@
 import type { DependencyGraph, DependencyRelease } from "./dependency-graph.js";
+import { cargoEdges, cargoRequest } from "./dependency-tree/cargo.js";
 import { pythonMarker } from "./dependency-tree/python.js";
 import { semverRange } from "./dependency-tree/semver-range.js";
 import { EbbError } from "./errors.js";
@@ -17,7 +18,7 @@ export interface TreeAtDateOptions {
   pythonEnvironment?: Readonly<Record<string, string>>;
   /** Maximum expanded depth, with the root at depth zero. Defaults to 32. */
   maxDepth?: number;
-  /** Maximum number of selected nodes, including the root. Defaults to 1,000. */
+  /** Maximum number of selected releases, including the root. Repeats do not count. Defaults to 1,000. */
   maxNodes?: number;
   /** Maximum attempted requirements and reported omissions. Defaults to 5,000. */
   maxRequirements?: number;
@@ -33,6 +34,8 @@ export interface TreeAtDateNode {
   published: string;
   /** Selected direct dependencies in deterministic order. */
   dependencies: TreeAtDateNode[];
+  /** Set when this release is expanded at another occurrence, so `dependencies` is empty here. */
+  repeated?: true;
 }
 
 /** A declaration or branch the projection could not expand. */
@@ -58,7 +61,14 @@ export interface TreeAtDateResult {
 type Registry = "npm" | "pypi" | "cargo";
 type Candidate = DependencyRelease & { prerelease: boolean };
 type Constraint = { match(version: string): boolean; prereleases: boolean };
-type Declaration = { requirement: string; name: string; range: string; marker?: string; reason?: string };
+type Declaration = {
+  requirement: string;
+  name: string;
+  range: string;
+  marker?: string;
+  reason?: string;
+  features?: string[];
+};
 const PYTHON_PACKAGE = /^([a-z0-9](?:[a-z0-9._-]*[a-z0-9])?)\s*(.*)$/iu;
 const NPM_PACKAGE = /^(?:(@[a-z0-9._~-]+)\/)?([a-z0-9._~-]+)$/iu;
 const CARGO_PACKAGE = /^[a-z0-9_-]+$/iu;
@@ -119,6 +129,29 @@ function declarations(requirements: NonNullable<DependencyRelease["requirements"
   ).sort((a, b) => byText(a.name, b.name) || byText(a.requirement, b.requirement));
 }
 
+// One declaration per package: its ranges are joined and its requested features are merged.
+function cargoDeclarations(data: NonNullable<DependencyRelease["cargo"]>, requested: Iterable<string>) {
+  const omissions: [string, string][] = [];
+  const found = new Map<string, { ranges: Set<string>; features: Set<string> }>();
+  for (const { name, range, features, reason } of cargoEdges(data, requested)) {
+    if (reason) {
+      omissions.push([`${name} ${range}`, reason]);
+      continue;
+    }
+    const entry = found.get(name) ?? { ranges: new Set(), features: new Set() };
+    found.set(name, entry);
+    entry.ranges.add(range);
+    for (const feature of features) entry.features.add(feature);
+  }
+  const declared: Declaration[] = [...found]
+    .sort(([a], [b]) => byText(a, b))
+    .map(([name, { ranges, features }]) => {
+      const range = [...ranges].sort(byText).join(", ");
+      return { name, range, requirement: `${name} ${range}`, features: [...features].sort(byText) };
+    });
+  return { declared, omissions };
+}
+
 /**
  * Resolve an offline runtime dependency tree as of a UTC day using recorded releases.
  * @throws EbbError for an invalid day or package URL; RangeError for an invalid traversal limit.
@@ -153,7 +186,9 @@ export async function resolveTreeAtDate(
     };
   const history = new Map<string, Candidate[]>();
   const path: TreeAtDateIssue["path"] = [];
-  let nodes = 0;
+  // The shallowest depth and every requested Cargo feature that each release was expanded with.
+  const expanded = new Map<string, { depth: number; features: Set<string> }>();
+  let depthLimited = false;
   let attempted = 0;
   let exhausted = false;
 
@@ -193,9 +228,16 @@ export async function resolveTreeAtDate(
     return false;
   }
 
-  async function visit(dependency: string, text: string, requirement: string): Promise<TreeAtDateNode | null> {
-    if (path.length > maxDepth) return report("depth-limit", requirement, dependency);
-    if (nodes >= maxNodes) return report("node-limit", requirement, dependency);
+  async function visit(
+    dependency: string,
+    text: string,
+    requirement: string,
+    features: readonly string[],
+  ): Promise<TreeAtDateNode | null> {
+    if (path.length > maxDepth) {
+      depthLimited = true;
+      return report("depth-limit", requirement, dependency);
+    }
     const compiled = constraint(ecosystem, text);
     if (!compiled) return report("unsupported-requirement", requirement, dependency);
     const available = await candidates(dependency);
@@ -212,18 +254,31 @@ export async function resolveTreeAtDate(
     if (path.some((ancestor) => ancestor.purl === dependency && ancestor.version === version))
       return report("cycle", requirement, dependency);
 
-    nodes++;
     const node: TreeAtDateNode = { purl: dependency, version, published, dependencies: [] };
+    const key = `${dependency}@${version}`;
+    const seen = expanded.get(key);
+    const requested = selected.cargo ? cargoRequest(selected.cargo, features) : [];
+    // New features, or a shallower occurrence after a depth limit cut, can reach further branches.
+    if (
+      seen &&
+      requested.every((feature) => seen.features.has(feature)) &&
+      (!depthLimited || path.length >= seen.depth)
+    )
+      return { ...node, repeated: true };
+    if (!seen && expanded.size >= maxNodes) return report("node-limit", requirement, dependency);
+    const unified = new Set([...(seen?.features ?? []), ...requested]);
+    expanded.set(key, { depth: path.length, features: unified });
+    const cargo = selected.cargo && cargoDeclarations(selected.cargo, unified);
     path.push({ purl: dependency, version });
-    for (const [omitted, reason] of [...(selected.omissions ?? [])].sort(
+    for (const [omitted, reason] of [...(cargo?.omissions ?? selected.omissions ?? [])].sort(
       ([a, ar], [b, br]) => byText(a, b) || byText(ar, br),
     )) {
       if (!consume(omitted, dependency)) break;
       report(reason, omitted, dependency);
     }
-    if (requirements === null) report("requirements-unavailable", requirement, dependency);
+    if (!cargo && requirements === null) report("requirements-unavailable", requirement, dependency);
     else if (!exhausted) {
-      for (const declaration of declarations(requirements)) {
+      for (const declaration of cargo?.declared ?? declarations(requirements!)) {
         const { name, range, marker, reason } = declaration;
         if (!consume(declaration.requirement)) break;
         if (marker !== undefined) {
@@ -237,7 +292,7 @@ export async function resolveTreeAtDate(
         const child = dependencyPurl(ecosystem, name);
         if (!child || reason) report(reason ?? "unsupported-requirement", declaration.requirement, child);
         else {
-          const result = await visit(child, range, declaration.requirement);
+          const result = await visit(child, range, declaration.requirement, declaration.features ?? []);
           if (result) node.dependencies.push(result);
         }
         if (exhausted) break;
@@ -247,5 +302,5 @@ export async function resolveTreeAtDate(
     return node;
   }
 
-  return { root: await visit(canonical, rootRange, rootRange), issues };
+  return { root: await visit(canonical, rootRange, rootRange, ["default"]), issues };
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "ebb.tree-accuracy.v1",
-  "measuredAt": "2026-12-29T18:21:39Z",
-  "commit": "e649d8ff981066e07342b397655e678ea8f99840",
+  "measuredAt": "2026-12-29T20:18:35Z",
+  "commit": "c73813cb534f4c3cdc578b8c523b2523fceb5a7c",
   "asOf": "2026-12-28",
   "environment": {
     "platform": "linux-x64",
@@ -15,45 +15,43 @@
     "npm": {
       "roots": 100,
       "compared": 97,
-      "exactTrees": 62,
-      "exactRate": 0.6392,
+      "exactTrees": 63,
+      "exactRate": 0.6495,
       "realPackages": 4323,
-      "resolvedPackages": 1706,
-      "matched": 1689,
-      "recall": 0.3907,
-      "precision": 0.99,
+      "resolvedPackages": 3085,
+      "matched": 3060,
+      "recall": 0.7078,
+      "precision": 0.9919,
       "missingByCause": {
-        "node-limit": 1342,
-        "npm-peer": 1135,
-        "different-version": 82,
+        "npm-peer": 1114,
         "root-version": 65,
-        "npm-optional": 10
+        "different-version": 52,
+        "npm-optional": 32
       },
       "extraByCause": {
-        "different-version": 13,
+        "different-version": 21,
         "root-version": 4
       }
     },
     "pypi": {
       "roots": 100,
       "compared": 89,
-      "exactTrees": 68,
-      "exactRate": 0.764,
+      "exactTrees": 66,
+      "exactRate": 0.7416,
       "realPackages": 1279,
-      "resolvedPackages": 1114,
-      "matched": 1082,
-      "recall": 0.846,
-      "precision": 0.9713,
+      "resolvedPackages": 1138,
+      "matched": 1109,
+      "recall": 0.8671,
+      "precision": 0.9745,
       "missingByCause": {
-        "python-marker-unavailable": 66,
-        "under-another-difference": 62,
-        "python-extra": 39,
-        "root-version": 27,
-        "node-limit": 2,
+        "under-another-difference": 71,
+        "python-extra": 41,
+        "root-version": 29,
+        "python-marker-unavailable": 28,
         "different-version": 1
       },
       "extraByCause": {
-        "root-version": 22,
+        "root-version": 19,
         "different-version": 6,
         "only-in-resolved": 4
       }
@@ -61,22 +59,20 @@
     "cargo": {
       "roots": 100,
       "compared": 97,
-      "exactTrees": 28,
-      "exactRate": 0.2887,
+      "exactTrees": 61,
+      "exactRate": 0.6289,
       "realPackages": 3024,
-      "resolvedPackages": 961,
-      "matched": 958,
-      "recall": 0.3168,
-      "precision": 0.9969,
+      "resolvedPackages": 2720,
+      "matched": 2713,
+      "recall": 0.8972,
+      "precision": 0.9974,
       "missingByCause": {
-        "cargo-custom-features": 1597,
-        "cargo-optional": 226,
-        "cargo-target": 144,
-        "node-limit": 61,
-        "different-version": 38
+        "cargo-target": 248,
+        "cargo-optional": 52,
+        "different-version": 11
       },
       "extraByCause": {
-        "different-version": 3
+        "different-version": 7
       }
     }
   }

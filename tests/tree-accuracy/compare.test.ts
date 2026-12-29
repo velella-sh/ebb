@@ -90,7 +90,9 @@ test("a sparse index line maps like the database dump", () => {
       ],
     })}\n`,
   );
-  assert.deepEqual(found.resolution!["1.0.0"], {
+  const { cargo, ...projection } = found.resolution!["1.0.0"]!;
+  assert.deepEqual(cargo?.features, { default: ["on"], on: ["dep:renamed"] });
+  assert.deepEqual(projection, {
     requirements: { "real-name": "^1" },
     omissions: [["off ^1", "cargo-optional"]],
   });

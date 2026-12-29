@@ -4,6 +4,7 @@ export { type LineIndex, openLineIndex } from "./line-index.js";
 export {
   type DependencyGraph,
   type DependencyGraphSource,
+  type CargoFeatureData,
   type DependencyRelease,
   type LineDependencies,
   openDependencyGraph,
