@@ -210,7 +210,7 @@ print(json.dumps([(e.find(ns+"link").attrib["href"],e.findtext(ns+"summary")) fo
     }
     const route = "ai-models/" + group[0]!.id;
     const html = await readFile(join(htmlDir, route, "index.html"), "utf8");
-    assert.ok(html.includes(`property="og:image" content="https://velella.sh/ebb/assets/social/${route}.png"`));
-    assert.equal((await readFile(join(htmlDir, "assets/social", route + ".png"))).toString("ascii", 1, 4), "PNG");
+    assert.ok(html.includes(`property="og:image" content="https://velella.sh/ebb/brand/social.png"`));
+    assert.equal((await readFile(join(htmlDir, "brand/social.png"))).toString("ascii", 1, 4), "PNG");
   }
 });

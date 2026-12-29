@@ -136,7 +136,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/registry-crawl.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id // empty')
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/registry-crawl.yml/runs?branch=main&status=success&per_page=30" --jq \
+            '[.workflow_runs[] | select((.event == "schedule" or .event == "workflow_dispatch") and .head_repository.full_name == env.GITHUB_REPOSITORY)][0].id // empty')
           if [ -z "$run_id" ]; then echo "No registry crawl yet, so the X-ray page has no data."; exit 0; fi
           gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name registry-crawl-npm --dir "$RUNNER_TEMP/xray-crawl"
           node --max-old-space-size=12000 dist/tools/site-data/xray/build.js "$RUNNER_TEMP/xray-crawl" docs/_data/site-records/xray.bin
@@ -195,7 +196,7 @@ jobs:
           node_modules/.bin/esbuild "$tools/node_modules/@velella/lateen/dist/visual.js" --bundle --platform=node --format=esm \
             --external:playwright --outfile="$tools/lateen-visual.mjs" --log-level=error
           cat > "$tools/site-checks.mjs" <<'EOF'
-          import { readdirSync } from "node:fs";
+          import { readdirSync, statSync } from "node:fs";
           import { join } from "node:path";
           import { capture, checkSitePolicy, findUnstyled, launchChromium, newVisualContext, startServer } from "./lateen-visual.mjs";
           const [docs, site, shots] = process.argv.slice(2);
@@ -269,12 +270,17 @@ jobs:
             await xray.locator("[data-tool-paste-input]").fill("react-scripts");
             await xray.getByRole("button", { name: "Run", exact: true }).focus();
             await xray.keyboard.press("Enter");
+            // Until a registry crawl has run on main the data file is empty and the page says so.
+            if (statSync(join(docs, "_data/site-records/xray.bin")).size === 0) {
+              await xray.getByText("This build of the site has no npm dependency data.").first().waitFor();
+            } else {
             await xray.getByText(/react-scripts \S+: \d+ dependencies, \d+% on old lines/).first().waitFor();
             const branch = xray.locator(".tool-island-tree ul summary").first();
             await branch.focus();
             await xray.keyboard.press("Enter");
             await xray.locator(".tool-island-tree ul ul li").first().waitFor();
             if (await xray.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error("The X-ray page scrolls sideways at 380px.");
+            }
             if (sent.length) throw new Error(`Package names left the browser: ${sent.join(" ")}`);
             await xray.close();
 
