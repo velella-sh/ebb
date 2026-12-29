@@ -169,6 +169,16 @@
       "purl": "pkg:cargo/aead",
       "version": "0.1.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:cargo/aes-gcm",
+      "version": "0.0.0",
+      "rules": ["rust.crate.aes-gcm.yanked"]
+    },
+    {
+      "purl": "pkg:cargo/aes-gcm",
+      "version": "0.2.0",
+      "rules": []
     }
   ]
 }
