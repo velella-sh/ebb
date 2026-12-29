@@ -12,6 +12,7 @@ import { pypiSimpleVersions } from "../importers/pypi-http.js";
 import { cargoIndexDocument, cargoIndexUrl, isCanonicalCargoVersion } from "../importers/rust-2.js";
 import { readRecording } from "../importers/recording.js";
 import { liveContext } from "../importers/run.js";
+import { overlayDraft } from "../importers/diff.js";
 import type { DraftRegistry, FetchOptions } from "../importers/types.js";
 import { caseMatcher, registryRules, type RuleCase } from "../rules/rule-cases.js";
 import { matchingClaimReferences, recordsClaim, registryClaim, type Capture } from "../rule-checks/machine/claim.js";
@@ -128,17 +129,19 @@ export async function prepareRegistryEvidence(
   >();
   const archivePaths = new Map<string, string>();
   let registry: Promise<Map<string, RegistryV2Rule>> | undefined;
+  // An unreadable registry leaves every rule unknown.
+  const registered = () =>
+    (registry ??= registryRules(root).then(
+      (all) => new Map(all.map((rule) => [rule.id, rule])),
+      () => new Map(),
+    ));
   /** The rules whose claims rest on a URL, if every one of them still holds against its newer response. */
   async function stillHeld(capture: Capture): Promise<RegistryV2Rule[] | undefined> {
     // Vendor feeds record no claims, and a pinned raw file is meant never to change.
     if (vendor || capture.url.startsWith("https://raw.githubusercontent.com/")) return;
     const owners = Object.entries(current.claims).filter(([, refs]) => refs.some(({ url }) => url === capture.url));
     // An unreadable registry keeps the old response anchored.
-    registry ??= registryRules(root).then(
-      (all) => new Map(all.map((rule) => [rule.id, rule])),
-      () => new Map(),
-    );
-    const rules = await registry;
+    const rules = await registered();
     const captures = new Map(archived).set(capture.url, capture);
     const held = owners.flatMap(([id]) => {
       const rule = rules.get(id);
@@ -168,10 +171,12 @@ export async function prepareRegistryEvidence(
           return { ...source, accessedAt: capture.at };
         }),
       );
-      for (const target of successorEvidenceUrls(rule)) {
+      // A promotion keeps the successor the registry rule names, so its evidence is needed too.
+      const merged = overlayDraft((await registered()).get(rule.id), rule);
+      for (const target of successorEvidenceUrls(merged)) {
         if (
           target.startsWith("https://proxy.golang.org/") &&
-          [...replies.keys()].some((url) => url.endsWith("/@latest") && recordsSuccessor(rule, url))
+          [...replies.keys()].some((url) => url.endsWith("/@latest") && recordsSuccessor(merged, url))
         )
           continue;
         const match = /^https:\/\/api\.nuget\.org\/v3\/registration5-gz-semver2\/([^/]+)\/index\.json$/u.exec(target);
@@ -179,7 +184,7 @@ export async function prepareRegistryEvidence(
         else await context.fetchText(target);
       }
       const relevant = [...replies.values()].filter(
-        ({ url }) => recordsClaim(rule, url) || recordsSuccessor(rule, url),
+        ({ url }) => recordsClaim(rule, url) || recordsSuccessor(merged, url),
       );
       const repointed: RegistryV2Rule[] = [];
       let changed: Capture | undefined;
