@@ -9,16 +9,8 @@ import { check } from "../../src/check-core.js";
 import { setDataLoader } from "../../src/data/load.js";
 import { purlIdentity } from "../../src/purl.js";
 import { registeredRuleAlias } from "../../src/purl-alias.js";
-import {
-  REGISTRY_V2_SCHEMA_VERSION,
-  type RegistryV2Rule,
-} from "../../src/registry.js";
-import {
-  caseMatcher,
-  readCases,
-  registryRules,
-  type RuleCase,
-} from "../rules/rule-cases.js";
+import { REGISTRY_V2_SCHEMA_VERSION, type RegistryV2Rule } from "../../src/registry.js";
+import { caseMatcher, readCases, registryRules, type RuleCase } from "../rules/rule-cases.js";
 
 import { passingPromotionTrail } from "../importers/promote.js";
 import { readCalendars } from "../importers/managed-calendars.js";
@@ -32,10 +24,7 @@ export interface CanaryQuery {
   version: string;
 }
 
-function touchedPurls(
-  before: RegistryV2Rule[],
-  after: RegistryV2Rule[],
-): Set<string> {
+function touchedPurls(before: RegistryV2Rule[], after: RegistryV2Rule[]): Set<string> {
   const old = new Map(before.map((rule) => [rule.id, rule]));
   const touched = new Set<string>();
   for (const rule of after) {
@@ -50,11 +39,7 @@ function touchedPurls(
   return touched;
 }
 
-function verdicts(
-  rules: RegistryV2Rule[],
-  sample: CanaryQuery[],
-  date: string,
-) {
+function verdicts(rules: RegistryV2Rule[], sample: CanaryQuery[], date: string) {
   const registries = new Map<string, RegistryV2Rule[]>();
   const owners = new Map<string, Set<string>>();
   for (const rule of rules) {
@@ -68,11 +53,7 @@ function verdicts(
   }
   const readSync = (path: string) => {
     const ecosystem = path.replace(/^registry\//u, "").replace(/\.json$/u, "");
-    return {
-      schemaVersion: REGISTRY_V2_SCHEMA_VERSION,
-      ecosystem,
-      rules: registries.get(ecosystem) ?? [],
-    };
+    return { schemaVersion: REGISTRY_V2_SCHEMA_VERSION, ecosystem, rules: registries.get(ecosystem) ?? [] };
   };
   setDataLoader({
     read: async (path) => readSync(path),
@@ -83,15 +64,13 @@ function verdicts(
     const { status, matches } = check(purl, version, date);
     return {
       status,
-      matches: matches.map(
-        ({ ruleId, event, date, replacement, replacements }) => ({
-          ruleId,
-          event,
-          date,
-          replacement,
-          replacements,
-        }),
-      ),
+      matches: matches.map(({ ruleId, event, date, replacement, replacements }) => ({
+        ruleId,
+        event,
+        date,
+        replacement,
+        replacements,
+      })),
     };
   });
 }
@@ -115,8 +94,7 @@ export function compareCanary(
       .filter(
         (rule) =>
           !previousIds.has(rule.id) &&
-          (((rule.event === "scheduled-end-of-life" ||
-            rule.event === "end-of-support") &&
+          (((rule.event === "scheduled-end-of-life" || rule.event === "end-of-support") &&
             !!rule.provenance.importer &&
             vendorFeeds.has(rule.provenance.importer)) ||
             // A vendor date that has already passed, such as a newly covered release line.
@@ -126,9 +104,7 @@ export function compareCanary(
               rule.deadline <= date &&
               !!rule.provenance.importer &&
               (vendorFeeds.has(rule.provenance.importer) ||
-                ["dev-tools", "support-policies"].includes(
-                  rule.provenance.importer,
-                ))) ||
+                ["dev-tools", "support-policies"].includes(rule.provenance.importer))) ||
             // The same for a hand-written rule, only when the vendor's page confirmed the passed date.
             // A source rule names one more removed API, so it adds a match to every later case of its component.
             ((rule.event === "end-of-life" ||
@@ -149,11 +125,8 @@ export function compareCanary(
       )
       .map(({ id }) => id),
   );
-  const caseKey = ({ purl, version, scope }: RuleCase) =>
-    JSON.stringify([purl, version, scope]);
-  const recorded = new Map(
-    recordedCases.map((item) => [caseKey(item), [...item.rules].sort()]),
-  );
+  const caseKey = ({ purl, version, scope }: RuleCase) => JSON.stringify([purl, version, scope]);
+  const recorded = new Map(recordedCases.map((item) => [caseKey(item), [...item.rules].sort()]));
   const caseChanges = cases.flatMap((item) => {
     const old = matchBefore(item);
     const next = matchAfter(item);
@@ -181,18 +154,11 @@ export function compareCanary(
         query,
         before: old[index],
         after: next[index],
-        allowed:
-          touched.has(identity) ||
-          touched.has(registeredRuleAlias(identity) ?? ""),
+        allowed: touched.has(identity) || touched.has(registeredRuleAlias(identity) ?? ""),
       },
     ];
   });
-  return {
-    caseChanges,
-    scanChanges,
-    passed:
-      caseChanges.length === 0 && scanChanges.every(({ allowed }) => allowed),
-  };
+  return { caseChanges, scanChanges, passed: caseChanges.length === 0 && scanChanges.every(({ allowed }) => allowed) };
 }
 
 /** Promoted rules that would change the verdict of a reviewed case. They are held back one by one. */
@@ -209,9 +175,7 @@ export function caseBreakers(
     ...new Set(
       cases.flatMap((item) => {
         const old = matchBefore(item);
-        return matchAfter(item).filter(
-          (id) => ids.has(id) && !old.includes(id),
-        );
+        return matchAfter(item).filter((id) => ids.has(id) && !old.includes(id));
       }),
     ),
   ];
@@ -236,11 +200,7 @@ export function preservesVectors(before: unknown, after: unknown) {
       rest.expected = { ...rest.expected, coverage: "none" };
     }
     // Announced in 0.2.4: a component with no rules now answers no-data instead of ok.
-    if (
-      rest.expected?.status === "ok" &&
-      rest.expected.coverage === "none" &&
-      next.expected?.status === "no-data"
-    ) {
+    if (rest.expected?.status === "ok" && rest.expected.coverage === "none" && next.expected?.status === "no-data") {
       rest.expected = { ...rest.expected, status: "no-data" };
     }
     // Announced in 0.3.2: a version older than the oldest finished line is unknown, not unmatched.
@@ -249,69 +209,40 @@ export function preservesVectors(before: unknown, after: unknown) {
       next.expected?.status === "unknown" &&
       next.expected.reason === "before-oldest-line"
     ) {
-      rest.expected = {
-        ...rest.expected,
-        status: "unknown",
-        reason: "before-oldest-line",
-      };
+      rest.expected = { ...rest.expected, status: "unknown", reason: "before-oldest-line" };
     }
     return (
       nextId === id &&
       isDeepStrictEqual(rest, next) &&
       (isDeepStrictEqual(spec, nextSpec) ||
-        (Array.isArray(spec) &&
-          Array.isArray(nextSpec) &&
-          spec.every((s) => nextSpec.includes(s))))
+        (Array.isArray(spec) && Array.isArray(nextSpec) && spec.every((s) => nextSpec.includes(s))))
     );
   });
 }
-export async function checkCanary(
-  ref: string,
-  date: string,
-  summaryPath?: string,
-  bridge = false,
-  release = false,
-) {
+export async function checkCanary(ref: string, date: string, summaryPath?: string, bridge = false, release = false) {
   const temp = await mkdtemp(join(tmpdir(), "ebb-canary-"));
   try {
     const archive = join(temp, "base.tar");
-    execFileSync("git", [
-      "archive",
-      "--output",
-      archive,
-      ref,
-      "registry",
-      "cases",
-      "conformance/vectors",
-    ]);
+    execFileSync("git", ["archive", "--output", archive, ref, "registry", "cases", "conformance/vectors"]);
     execFileSync("tar", ["-xf", archive, "-C", temp]);
     buildRegistries(temp);
     const [before, after, cases, sample, recordedCases] = await Promise.all([
       registryRules(temp),
       registryRules(process.cwd()),
       readCases(temp),
-      readFile("tools/repo-scan/canary-sample.json", "utf8").then(
-        (raw) => JSON.parse(raw) as CanaryQuery[],
-      ),
+      readFile("tools/repo-scan/canary-sample.json", "utf8").then((raw) => JSON.parse(raw) as CanaryQuery[]),
       readCases(process.cwd()),
     ]);
     // Verify additions to existing Cloud SQL verdicts against the archived deprecation column.
     const existing = new Set(before.map((rule) => rule.id));
     const needsCalendar = after.some(
       (rule) =>
-        !existing.has(rule.id) &&
-        rule.provenance.importer === "managed-google-database" &&
-        rule.event === "deprecated",
+        !existing.has(rule.id) && rule.provenance.importer === "managed-google-database" && rule.event === "deprecated",
     );
     const managed = needsCalendar
       ? managedCalendarEvidence(
           await readCalendars(),
-          new Map(
-            (await readGateEvidence(".")).captures.map((capture) => [
-              capture.url,
-              capture,
-            ]),
-          ),
+          new Map((await readGateEvidence(".")).captures.map((capture) => [capture.url, capture])),
         )
       : undefined;
     const result = compareCanary(
@@ -324,11 +255,7 @@ export async function checkCanary(
       [...recordedCases.values()].flat(),
       managed,
     );
-    const details = JSON.stringify(
-      { cases: result.caseChanges, repoScan: result.scanChanges },
-      null,
-      2,
-    );
+    const details = JSON.stringify({ cases: result.caseChanges, repoScan: result.scanChanges }, null, 2);
     const report = `### Registry canary\n\n${cases.size} case files and ${sample.length} pinned scan findings.\n\n~~~json\n${details}\n~~~\n`;
     if (summaryPath) await appendFile(summaryPath, `\n${report}`);
     process.stdout.write(report);
@@ -340,28 +267,18 @@ export async function checkCanary(
     const candidateVectors = (await readdir(vectors)).sort();
     const knownVectors = candidateVectors.filter(
       (name) =>
-        ![
-          "evidence.json",
-          "extension-fields.json",
-          "unmaintained.json",
-          "lifecycle-consequences.json",
-        ].includes(name) || baseVectors.includes(name),
+        !["evidence.json", "extension-fields.json", "unmaintained.json", "lifecycle-consequences.json"].includes(
+          name,
+        ) || baseVectors.includes(name),
     );
     const readVector = async (path: string, name: string) => {
       const raw = await readFile(join(path, vectors, name), "utf8");
       const parsed = JSON.parse(raw, (key, value) =>
-        name === "requirements.json" &&
-        key === "derivedConfidence" &&
-        typeof value === "string"
-          ? "<level>"
-          : value,
+        name === "requirements.json" && key === "derivedConfidence" && typeof value === "string" ? "<level>" : value,
       ) as unknown;
       // The canonical-identity switch adds one alias vector per migrated identity; existing vectors stay pinned.
       return name === "aliases.json" && Array.isArray(parsed)
-        ? parsed.filter(
-            (vector: { id?: string }) =>
-              !vector.id?.startsWith("legacy-key-alias-"),
-          )
+        ? parsed.filter((vector: { id?: string }) => !vector.id?.startsWith("legacy-key-alias-"))
         : parsed;
     };
     // Across a release the specification may have gained vectors, so only the earlier ones must still hold.
@@ -381,8 +298,7 @@ export async function checkCanary(
         )
       ).every(Boolean);
     if (!vectorsUnchanged) {
-      const message =
-        "Existing conformance verdict vectors changed alongside registry data.\n";
+      const message = "Existing conformance verdict vectors changed alongside registry data.\n";
       if (summaryPath) await appendFile(summaryPath, message);
       process.stderr.write(message);
     }
@@ -398,21 +314,14 @@ export async function checkCanary(
     const tests = (await readdir("dist/tests/conformance"))
       .filter((name) => name.endsWith(".test.js"))
       .map((name) => join("dist/tests/conformance", name));
-    execFileSync(process.execPath, ["--test", ...tests, ...supplemental], {
-      stdio: "inherit",
-    });
+    execFileSync(process.execPath, ["--test", ...tests, ...supplemental], { stdio: "inherit" });
     return result.passed && vectorsUnchanged;
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
 }
 
-if (
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(process.argv[1]).href
-) {
-  const [ref = "HEAD", date = new Date().toISOString().slice(0, 10)] =
-    process.argv.slice(2);
-  if (!(await checkCanary(ref, date, process.env.GITHUB_STEP_SUMMARY)))
-    process.exitCode = 1;
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [ref = "HEAD", date = new Date().toISOString().slice(0, 10)] = process.argv.slice(2);
+  if (!(await checkCanary(ref, date, process.env.GITHUB_STEP_SUMMARY))) process.exitCode = 1;
 }
