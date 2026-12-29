@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52539414104,
+  "lastRun": 52578588922,
   "events": [
     {
       "at": "2026-12-23T16:04:37.480Z",
@@ -184,14 +184,24 @@
         "publisher spike: helm-chart/bitnami",
         "publisher spike: helm-chart/grafana"
       ]
+    },
+    {
+      "at": "2026-12-29T22:10:14.028Z",
+      "run": "52578588922",
+      "event": "confirmed",
+      "hash": "55a45b7d09f151dd0b74181b2bdf71c46e77e8e90f3bffa62509c103c9ddca66",
+      "reasons": [
+        "publisher spike: helm-chart/bitnami",
+        "publisher spike: helm-chart/grafana"
+      ]
     }
   ],
   "resumeAfterFailures": {
     "added": "kubernetes.helm-chart.dependencytrack.dependency-track.deprecated",
-    "changed": "kubernetes.helm-chart.bitnami.owncloud.deprecated"
+    "changed": "kubernetes.helm-chart.bitnami.prestashop.deprecated"
   },
   "pending": {
-    "hash": "6714ecc2405db6a32cfeef12ea61a8d3e8967536be25ab0f118714c4fda8af93",
+    "hash": "55a45b7d09f151dd0b74181b2bdf71c46e77e8e90f3bffa62509c103c9ddca66",
     "confirmed": false,
     "items": {
       "kubernetes.helm-chart.dependencytrack.dependency-track.deprecated": "d1a13ba8a05a42b3",
