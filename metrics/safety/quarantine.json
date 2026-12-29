@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52476683874,
+  "lastRun": 52503731065,
   "events": [
     {
       "at": "2026-12-23T15:56:21.725Z",
@@ -63,6 +63,14 @@
       "event": "dropped",
       "hash": "12af7dd1868732a4f0349f66465be19a4af6e420e713773076c44e1cb8de61d3",
       "reasons": []
+    },
+    {
+      "at": "2026-12-29T14:46:29.074Z",
+      "run": "52503731065",
+      "event": "held",
+      "reasons": [
+        "source failure"
+      ]
     }
   ],
   "resumeAfterFailures": {
