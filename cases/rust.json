@@ -194,6 +194,11 @@
       "purl": "pkg:cargo/aes",
       "version": "0.4.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:cargo/aesni",
+      "version": "0.99.99",
+      "rules": ["rust.crate.aesni.unmaintained"]
     }
   ]
 }
