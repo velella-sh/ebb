@@ -20,7 +20,7 @@ An endoflife.date value never becomes evidence for an Ebb rule. Each disagreemen
 
 Audit date 2026-12-28 · [Download the sample and results](https://github.com/velella-sh/ebb/blob/main/metrics/precision/2026-12-28.json)
 
-Audit 2026-12-28: [coverage](#coverage) 86.9% (1977/2274) of sampled rules could be checked · [correctness](#correctness) 99.9% (1976/1977) of checked rules were right.
+Audit 2026-12-28: [coverage](#coverage) 88.0% (2002/2274) of sampled rules could be checked · [correctness](#correctness) 100.0% (2001/2002) of checked rules were right.
 
 ### Coverage
 
@@ -82,7 +82,7 @@ The [0.2.7 baseline](https://github.com/velella-sh/ebb/blob/v0.2.7/metrics/preci
 | managed-google-database | 11 | 90.9% (10/11) | 100.0% (10/10) | 90.9% | 62.3% to 98.4% | 0 | 1 | — | — | 90.0% | Pass | — | — |
 | managed-google-kubernetes | 12 | 100.0% (12/12) | 100.0% (12/12) | 100.0% | 75.7% to 100.0% | 0 | 0 | 12 | 0.0% | 90.0% | Pass | — | — |
 | managed-heroku-database | 3 | 100.0% (3/3) | 100.0% (3/3) | 100.0% | 43.8% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
-| manual | 97 | 40.2% (39/97) | 100.0% (39/39) | 40.2% | 31.0% to 50.2% | 0 | 58 | 97 | 4.1% | — | — | — | — |
+| manual | 97 | 41.2% (40/97) | 100.0% (40/40) | 41.2% | 32.0% to 51.2% | 0 | 57 | 97 | 4.1% | — | — | — | — |
 | maven-relocations | 5 | 100.0% (5/5) | 100.0% (5/5) | 100.0% | 56.6% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
 | models-anthropic-api | 24 | 100.0% (24/24) | 100.0% (24/24) | 100.0% | 86.2% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
 | models-aws-bedrock | 97 | 100.0% (97/97) | 100.0% (97/97) | 100.0% | 96.2% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
@@ -116,7 +116,7 @@ The [0.2.7 baseline](https://github.com/velella-sh/ebb/blob/v0.2.7/metrics/preci
 | server-software-infrastructure | 59 | 86.4% (51/59) | 100.0% (51/51) | 86.4% | 75.5% to 93.0% | 0 | 8 | — | — | 90.0% | Hold | below precision floor | — |
 | server-software-java | 3 | 0.0% (0/3) | — | 0.0% | 0.0% to 56.2% | 0 | 3 | — | — | 90.0% | Hold | below precision floor | — |
 | serverless-1 | 26 | 100.0% (26/26) | 100.0% (26/26) | 100.0% | 87.1% to 100.0% | 0 | 0 | 26 | 100.0% | 90.0% | Pass | — | — |
-| serverless-2 | 25 | 0.0% (0/25) | — | 0.0% | 0.0% to 13.3% | 0 | 25 | 25 | 0.0% | 90.0% | Hold | below precision floor | — |
+| serverless-2 | 25 | 96.0% (24/25) | 100.0% (24/24) | 96.0% | 80.5% to 99.3% | 0 | 1 | 25 | 0.0% | 90.0% | Pass | — | — |
 | shell-1 | 2 | 100.0% (2/2) | 100.0% (2/2) | 100.0% | 34.2% to 100.0% | 0 | 0 | 2 | 0.0% | 90.0% | Pass | — | — |
 | terraform-1 | 10 | 0.0% (0/10) | — | 0.0% | 0.0% to 27.8% | 0 | 10 | 10 | 0.0% | 90.0% | Hold | below precision floor | — |
 | terraform-3 | 5 | 0.0% (0/5) | — | 0.0% | 0.0% to 43.4% | 0 | 5 | 5 | 0.0% | 90.0% | Hold | below precision floor | — |
