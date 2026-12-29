@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 import { gzipSync } from "node:zlib";
 import type { PackageRecord } from "../../tools/importers/registry-crawl.js";
+import { treeBadges, writeTreeBadges } from "../../tools/site-data/xray/badges.js";
 import { pack, xrayData } from "../../tools/site-data/xray/build.js";
 import type { XrayData } from "../../tools/site-data/xray/data.js";
 import tool, { xray } from "../../tools/site-data/xray/tool.js";
@@ -89,4 +93,60 @@ test("a tree of 1,200 releases is returned whole", () => {
   const result = xray("p0", { schemaVersion: "ebb.xray.v1", asOf: "2026-12-01", names, releases, roots: [0] });
   assert.ok("records" in result);
   assert.equal(result.records.length, 1201);
+});
+
+/** app brings in one release, on a superseded line when `old` is set. */
+const tree = (old: boolean, unknown: number, partial: number[]): XrayData => ({
+  schemaVersion: "ebb.xray.v1",
+  asOf: "2026-12-01",
+  names: ["app", "@scope/lib", ".."],
+  releases: [
+    [0, "1.0.0", 0, 0, 1],
+    [1, "1.0.0", old ? 2 : 1, unknown],
+    [2, "1.0.0", 0, 0],
+  ],
+  roots: [0, 1, 2],
+  partial,
+});
+
+test("the tree badge counts old lines and never reports an incomplete tree as complete", () => {
+  const message = (data: XrayData) => new Map(treeBadges(data)).get("app")!.message;
+  assert.equal(message(tree(true, 0, [])), "1 of 1 · 2026-12-01");
+  // A quiet line is not counted.
+  assert.equal(message(tree(false, 0, [])), "0 of 1 · 2026-12-01");
+  assert.equal(message(tree(true, 1, [])), "at least 1 · 2026-12-01");
+  assert.equal(message(tree(true, 0, [0])), "at least 1 · 2026-12-01");
+  assert.equal(message(tree(false, 0, [1])), "unknown · 2026-12-01");
+  // A name that is not a safe path gets no file.
+  assert.deepEqual(
+    [...treeBadges(tree(true, 0, []))].map(([name]) => name),
+    ["app", "@scope/lib"],
+  );
+  // Data from before `partial` cannot tell a complete tree from a partial one.
+  const { partial: _, ...older } = tree(true, 0, []);
+  assert.deepEqual([...treeBadges(older)], []);
+});
+
+test("badges are static files with alt text, and a build without data still has the unknown one", async () => {
+  const out = await mkdtemp(join(tmpdir(), "ebb-tree-badges-"));
+  try {
+    const bin = join(out, "xray.bin");
+    // A current crawl records each release's requirements; without them the tree counts as incomplete.
+    async function* recorded() {
+      for await (const { registry, record } of crawl()) {
+        const { version, dependencies } = Object.values(record.lines!)[0]!;
+        const resolution = { [version]: { requirements: dependencies as Record<string, string> } };
+        yield { registry, record: { ...record, resolution } };
+      }
+    }
+    await writeFile(bin, pack(await xrayData(recorded, "2026-12-01")));
+    assert.equal(await writeTreeBadges(bin, out), 3);
+    const svg = await readFile(join(out, "badges/tree/npm/app.svg"), "utf8");
+    assert.match(svg, /aria-label="app · dependencies on old lines: 0 of 2 · 2026-12-01"/u);
+    await writeFile(bin, "");
+    assert.equal(await writeTreeBadges(bin, out), 0);
+    assert.match(await readFile(join(out, "badges/tree/unknown.svg"), "utf8"), />unknown</u);
+  } finally {
+    await rm(out, { recursive: true, force: true });
+  }
 });

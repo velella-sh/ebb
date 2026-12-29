@@ -242,6 +242,7 @@ templates intentionally repeat headings.
 | upcoming.md | Kept in Check dependencies · [/upcoming/](/upcoming/) |
 | library-api-removals.md | Reached from this map · [/library-api-removals/](/library-api-removals/) |
 | upgrade-rules.md | Reached from this map · [/upgrade-rules/](/upgrade-rules/) |
+| tree-badge.md | Reached from this map · [/tree-badge/](/tree-badge/) |
 | validate.md | Reached from this map · [/validate/](/validate/) |
 | vendor-drift.md | Kept in Use and verify data · [/vendor-drift/](/vendor-drift/) |
 | verify.md | Kept in Use and verify data · [/verify/](/verify/) |

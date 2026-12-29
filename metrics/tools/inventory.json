@@ -6038,6 +6038,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/site-data/xray/badges.ts",
+      "callers": [
+        ".github/workflows/deploy-site.yml",
+        "tests/site-data/xray.test.ts"
+      ],
+      "folder": "tools/site-data/xray",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/site-data/xray/build.ts",
       "callers": [
         ".github/workflows/deploy-site.yml",

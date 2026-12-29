@@ -32,14 +32,19 @@ function xml(text: string): string {
 }
 
 export function renderDeclaredBadge(entry?: DeclaredBadgeEntry): string {
-  const { label, message, color } = declaredBadgeEndpoint(entry);
-  const titleParts = [`${label}: ${message}`];
+  const badge = declaredBadgeEndpoint(entry);
+  const titleParts = [`${badge.label}: ${badge.message}`];
   if (entry) {
     const { namespace, name } = parsePurl(entry.component);
     titleParts.unshift(namespace ? `${namespace}/${name}` : name);
   }
   // Keep the full project name in the accessible title. The visible badge uses only fixed text and an ISO day.
-  const title = xml(titleParts.join(" · "));
+  return renderBadge(badge, titleParts.join(" · "));
+}
+
+/** The static SVG of one badge. `name` is its alt text; label and message must be safe XML. */
+export function renderBadge({ label, message, color }: EndpointBadge, name: string): string {
+  const title = xml(name);
   const glyphWidth = 7;
   const padding = 8;
   const labelLength = label.length * glyphWidth;
