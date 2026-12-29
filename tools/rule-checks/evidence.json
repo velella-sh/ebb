@@ -11558,9 +11558,8 @@
     },
     {
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-      "at": "2026-12-09",
-      "finalUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-      "sha256": "3fc9b6d86e91f636a1a21eab7549cb0248e6dc6c0638f4588d849e0df4e1507c"
+      "sha256": "6245d466a7b7a4db63bcaacb10bcc52794fa2e0e46d3ad2d30f96cd2f887a41c",
+      "at": "2026-12-29"
     },
     {
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html",
@@ -23906,6 +23905,18 @@
       "sha256": "cec3fad34da5074b82e2e5c6cdb4a9a0d52ae4d7d63c6fba3bdeee043f38b225"
     },
     {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/54c7053f17293927b5030627442b24bf64e7224e/importer-evidence/registries-rest/2026-12-29/5c11d7e92dbabcd1749fa636790a1537ccbaf4ceaccbf88a4e4db48cc4276361",
+      "sha256": "5c11d7e92dbabcd1749fa636790a1537ccbaf4ceaccbf88a4e4db48cc4276361",
+      "at": "2026-12-29",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/54c7053f17293927b5030627442b24bf64e7224e/importer-evidence/registries-rest/2026-12-29/5c11d7e92dbabcd1749fa636790a1537ccbaf4ceaccbf88a4e4db48cc4276361"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/54c7053f17293927b5030627442b24bf64e7224e/importer-evidence/registries-rest/2026-12-29/6245d466a7b7a4db63bcaacb10bcc52794fa2e0e46d3ad2d30f96cd2f887a41c",
+      "sha256": "6245d466a7b7a4db63bcaacb10bcc52794fa2e0e46d3ad2d30f96cd2f887a41c",
+      "at": "2026-12-29",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/54c7053f17293927b5030627442b24bf64e7224e/importer-evidence/registries-rest/2026-12-29/6245d466a7b7a4db63bcaacb10bcc52794fa2e0e46d3ad2d30f96cd2f887a41c"
+    },
+    {
       "url": "https://raw.githubusercontent.com/velella-sh/ebb/57152a6e3a1df1c6e09a61a9bc813a0793942c62/importer-evidence/registries-rest/2026-12-28/039333ca69120a985ba1f7fcb424e8a604a54dc06a9f164992b2195e7d45d5eb",
       "sha256": "039333ca69120a985ba1f7fcb424e8a604a54dc06a9f164992b2195e7d45d5eb",
       "at": "2026-12-28",
@@ -35347,6 +35358,11 @@
     }
   ],
   "claims": {
+    "database.managed.aws-aurora.mysql.8.0.standard": [],
+    "database.managed.aws-aurora.postgresql.11.21.standard": [],
+    "database.managed.aws-aurora.postgresql.11.9.standard": [],
+    "database.managed.aws-aurora.postgresql.12.22.standard": [],
+    "database.managed.aws-aurora.postgresql.12.9.standard": [],
     "database.managed.azure-database-postgresql.15.0.0.standard": [],
     "database.managed.azure-database-postgresql.16.0.0.standard": [],
     "database.managed.azure-database-postgresql.17.0.0.standard": [],
