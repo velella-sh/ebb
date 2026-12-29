@@ -36,7 +36,8 @@ const exec = promisify(execFile);
 const command = async (file: string, args: string[], cwd: string) =>
   (await exec(file, args, { cwd, timeout: 600_000, maxBuffer: 64 * 1024 * 1024 })).stdout;
 
-type Real = { real: string[]; environment?: Record<string, string> };
+/** Installed `name@version` entries and the dependency edges between them. */
+type Real = { real: string[]; edges: [parent: string, child: string][]; environment?: Record<string, string> };
 
 async function npmInstall(name: string, asOf: string, cwd: string): Promise<Real> {
   await writeFile(join(cwd, "package.json"), "{}\n");
@@ -48,13 +49,38 @@ async function npmInstall(name: string, asOf: string, cwd: string): Promise<Real
     cwd,
   );
   const lock = JSON.parse(await readFile(join(cwd, "node_modules/.package-lock.json"), "utf8")) as {
-    packages: Record<string, { name?: string; version: string }>;
+    packages: Record<string, NpmEntry>;
   };
-  return {
-    real: Object.entries(lock.packages).map(
-      ([path, entry]) => `${entry.name ?? path.slice(path.lastIndexOf("node_modules/") + 13)}@${entry.version}`,
-    ),
-  };
+  return npmTree(lock.packages);
+}
+
+type NpmEntry = {
+  name?: string;
+  version: string;
+  dependencies?: Record<string, string>;
+  optionalDependencies?: Record<string, string>;
+  peerDependencies?: Record<string, string>;
+};
+
+/** Entries and edges of an installed `node_modules`, following Node's own lookup up the directories. */
+export function npmTree(installed: Record<string, NpmEntry>): Real {
+  const id = (path: string) =>
+    `${installed[path]!.name ?? path.slice(path.lastIndexOf("node_modules/") + 13)}@${installed[path]!.version}`;
+  const edges: Real["edges"] = [];
+  for (const [path, entry] of Object.entries(installed)) {
+    const names = { ...entry.dependencies, ...entry.optionalDependencies, ...entry.peerDependencies };
+    for (const name of Object.keys(names)) {
+      for (let base = path; ; base = base.slice(0, Math.max(0, base.lastIndexOf("/node_modules/")))) {
+        const found = `${base && `${base}/`}node_modules/${name}`;
+        if (installed[found]) {
+          edges.push([id(path), id(found)]);
+          break;
+        }
+        if (!base) break;
+      }
+    }
+  }
+  return { real: Object.keys(installed).map(id), edges };
 }
 
 async function pipInstall(name: string, asOf: string, cwd: string): Promise<Real> {
@@ -71,10 +97,19 @@ async function pipInstall(name: string, asOf: string, cwd: string): Promise<Real
   );
   const report = JSON.parse(await readFile(join(cwd, "report.json"), "utf8")) as {
     environment: Record<string, string>;
-    install: { metadata: { name: string; version: string } }[];
+    install: { metadata: { name: string; version: string; requires_dist?: string[] } }[];
   };
+  const byName = new Map(
+    report.install.map(({ metadata }) => [pypiName(metadata.name), `${pypiName(metadata.name)}@${metadata.version}`]),
+  );
   return {
-    real: report.install.map(({ metadata }) => `${pypiName(metadata.name)}@${metadata.version}`),
+    real: [...byName.values()],
+    edges: report.install.flatMap(({ metadata }) =>
+      (metadata.requires_dist ?? []).flatMap((requirement): Real["edges"] => {
+        const child = byName.get(pypiName(/^[\w.-]*/u.exec(requirement)![0]));
+        return child ? [[byName.get(pypiName(metadata.name))!, child]] : [];
+      }),
+    ),
     environment: report.environment,
   };
 }
@@ -96,15 +131,27 @@ async function cargoInstall(name: string, asOf: string, cwd: string): Promise<Re
   );
   const tree = await command(
     "cargo",
-    [toolchain, "tree", "--edges", "normal", "--target", CARGO_TARGET, "--prefix", "none", "--format", "{p}"],
+    [toolchain, "tree", "--edges", "normal", "--target", CARGO_TARGET, "--prefix", "depth", "--format", " {p}"],
     cwd,
   );
-  const real = tree
-    .split("\n")
-    .map((line) => line.split(" "))
-    .filter(([crate, version]) => crate && crate !== "tree-accuracy-root" && version?.startsWith("v"))
-    .map(([crate, version]) => `${crate}@${version!.slice(1)}`);
-  return { real: [...new Set(real)] };
+  return cargoTree(tree);
+}
+
+/** Entries and edges of `cargo tree --prefix depth`, without the wrapper crate at depth zero. */
+export function cargoTree(output: string): Real {
+  const stack: string[] = [];
+  const real = new Set<string>();
+  const edges: Real["edges"] = [];
+  for (const line of output.split("\n")) {
+    const found = /^(\d+) (\S+) v(\S+)/u.exec(line);
+    if (!found || found[1] === "0") continue;
+    const depth = Number(found[1]);
+    const entry = `${found[2]}@${found[3]}`;
+    real.add(entry);
+    if (depth > 1) edges.push([stack[depth - 1]!, entry]);
+    stack[depth] = entry;
+  }
+  return { real: [...real], edges };
 }
 
 const installers = { npm: npmInstall, pypi: pipInstall, cargo: cargoInstall };
@@ -226,7 +273,7 @@ async function compareRoot(
   const cwd = await mkdtemp(join(tmpdir(), "ebb-tree-"));
   const result: RootEvidence = { registry, name, real: null, ours: [], issues: [] };
   try {
-    const { real, environment } = await installers[registry](name, asOf, cwd);
+    const { real, edges, environment } = await installers[registry](name, asOf, cwd);
     result.real = real.sort();
     const tree = await resolveTreeAtDate(graph, dependencyPurl(registry, name)!, {
       asOf,
@@ -248,12 +295,21 @@ async function compareRoot(
       .map((issue) => JSON.parse(issue) as [string, string])
       .map(([reason, dep]): [string, string] => [reason, registry === "pypi" ? pypiName(dep) : dep])
       .filter(([, dep]) => missing.has(dep));
+    const absent = new Set(real.filter((entry) => !result.ours.includes(entry)));
+    const parents: Record<string, Set<string>> = {};
+    for (const [parent, child] of edges) if (absent.has(child)) (parents[child] ??= new Set()).add(parent);
+    result.parents = Object.fromEntries(
+      Object.entries(parents)
+        .sort(([a], [b]) => (a < b ? -1 : 1))
+        .map(([child, found]) => [child, [...found].sort()]),
+    );
     return { ...result, ...(environment && { environment }) };
   } catch (error) {
-    // The last line of the installer's output names the failure without the temporary paths.
+    // The installer's own error line names the failure without the temporary paths.
     const { stderr, message } = error as Error & { stderr?: string };
-    const last = (stderr || message).trim().split("\n").at(-1)!;
-    return { ...result, error: last.replaceAll(cwd, ".").slice(0, 200) };
+    const lines = (stderr || message).trim().split("\n");
+    const named = lines.find((line) => /^(npm error code|ERROR:|error)/u.test(line)) ?? lines.at(-1)!;
+    return { ...result, error: named.replaceAll(cwd, ".").slice(0, 200) };
   } finally {
     await rm(cwd, { recursive: true, force: true });
   }
@@ -290,7 +346,8 @@ async function run(size: number) {
   const evidence = {
     schemaVersion: "ebb.tree-accuracy-evidence.v1",
     measuredAt,
-    commit: capture("git", ["rev-parse", "HEAD"]),
+    // A pull request run checks out a merge commit that no branch keeps.
+    commit: process.env.EBB_COMMIT || capture("git", ["rev-parse", "HEAD"]),
     asOf,
     environment: {
       platform: `${process.platform}-${process.arch}`,

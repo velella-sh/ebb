@@ -12,6 +12,8 @@ export interface RootEvidence {
   ours: string[];
   /** Omissions the resolver reported: reason and the dependency it names. */
   issues: [reason: string, name: string][];
+  /** For a really installed entry the tree lacks, the installed entries that depend on it. */
+  parents?: Record<string, string[]>;
   error?: string;
 }
 
@@ -34,14 +36,21 @@ function causes(root: RootEvidence, real: readonly string[]) {
   const rootDiffers = !root.ours[0] || !inReal.has(root.ours[0]);
   const reasons = new Map<string, string>();
   for (const [reason, name] of root.issues) if (!reasons.has(name)) reasons.set(name, reason);
+  const direct = (entry: string) => (ourNames.has(nameOf(entry)) ? "different-version" : reasons.get(nameOf(entry)));
+  // A package without a cause of its own takes the cause of the nearest installed dependent that has one.
+  function inherited(entry: string) {
+    const seen = new Set([entry]);
+    // A Set visits what is added while it is walked, which makes this breadth first.
+    for (const next of seen) {
+      const cause = direct(next);
+      if (cause) return cause;
+      for (const parent of root.parents?.[next] ?? []) if (!inOurs.has(parent)) seen.add(parent);
+    }
+    return "under-another-difference";
+  }
   const missing = real
     .filter((entry) => !inOurs.has(entry))
-    .map((entry) => {
-      const name = nameOf(entry);
-      if (rootDiffers) return "root-version";
-      if (ourNames.has(name)) return "different-version";
-      return reasons.get(name) ?? "under-another-difference";
-    });
+    .map((entry) => (rootDiffers ? "root-version" : inherited(entry)));
   const extra = root.ours
     .filter((entry) => !inReal.has(entry))
     .map((entry) => {
@@ -141,6 +150,8 @@ Identical means both sides have the same set of package versions. Installed foun
 
 ## Causes
 
+A missing package without an omission of its own counts under the cause of the nearest installed package that depends on it.
+
 ${table(
   "| Registry | Side | Cause | Package versions |\n| --- | --- | --- | --- |",
   rows.flatMap(([name, row]) => [
@@ -153,7 +164,7 @@ ${table(
 | --- | --- |
 | \`root-version\` | The installer chose another version of the requested package, so the whole tree is counted here |
 | \`different-version\` | Both sides have the package at different versions: installers deduplicate and backtrack, and each resolved edge takes the highest match |
-| \`under-another-difference\` | The package sits below a branch that already differs |
+| \`under-another-difference\` | The package sits below a branch that already differs and no omission explains that branch |
 | \`only-in-resolved\` | The installer did not select the package at all |
 | Other names | The omission the resolver reported for that package, as in the [resolution limits](spec/tree-at-date.md) |
 

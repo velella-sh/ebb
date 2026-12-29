@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { renderPage, summarize } from "../../tools/tree-accuracy/compare.js";
-import { cargoRecord, sample } from "../../tools/tree-accuracy/harness.js";
+import { cargoRecord, cargoTree, npmTree, sample } from "../../tools/tree-accuracy/harness.js";
 
 const measured = { measuredAt: "2026-12-29T00:00:00Z", commit: null, asOf: "2026-12-28", environment: {} };
 
@@ -33,6 +33,38 @@ test("each difference has one cause and a failed install is not compared", () =>
   assert.equal(ecosystems.npm!.recall, 0.1429);
   assert.equal(ecosystems.pypi!.exactRate, 1);
   assert.equal(ecosystems.cargo!.exactRate, null);
+});
+
+test("a package below an omission takes its cause, and edges come from the installed tree", () => {
+  const { ecosystems } = summarize({
+    ...measured,
+    roots: [
+      {
+        registry: "npm",
+        name: "a",
+        real: ["a@1", "peer@1", "child@1", "grandchild@1"],
+        ours: ["a@1"],
+        issues: [["npm-peer", "peer"]],
+        parents: { "child@1": ["peer@1"], "grandchild@1": ["child@1"], "peer@1": ["a@1"] },
+      },
+    ],
+  });
+  assert.deepEqual(ecosystems.npm!.missingByCause, { "npm-peer": 3 });
+  assert.deepEqual(
+    npmTree({
+      "node_modules/a": { version: "1", dependencies: { b: "^1" } },
+      "node_modules/a/node_modules/b": { version: "1", peerDependencies: { c: "*" } },
+      "node_modules/c": { version: "2" },
+    }).edges,
+    [
+      ["a@1", "b@1"],
+      ["b@1", "c@2"],
+    ],
+  );
+  assert.deepEqual(cargoTree("0 root v0.0.0 (/tmp)\n1 a v1.0.0\n2 b v2.0.0 (proc-macro)\n1 c v3.0.0 (*)\n"), {
+    real: ["a@1.0.0", "b@2.0.0", "c@3.0.0"],
+    edges: [["a@1.0.0", "b@2.0.0"]],
+  });
 });
 
 test("the sample is spread over the ranking", () => {
