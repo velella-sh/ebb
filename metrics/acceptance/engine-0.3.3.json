@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-29T19:19:38.149Z",
+  "commit": "b84b8916cf494a1c27b72591624db82d9d77c62e",
+  "run": "https://github.com/velella-sh/ebb/actions/runs/52594555576",
+  "version": "0.3.3",
+  "packageDigest": {
+    "integrity": "sha512-ht98XEVxZkwhy7HR7ICK0DBT1LdoDJHDNepXIYTF8/XL8c8/dG3cC+J+M3ZYedH78QCxRq2Qq9bky2gmxuosbw=="
+  },
+  "dataVersion": "0.3.3",
+  "indexBytes": 3511099,
+  "index": "https://github.com/velella-sh/ebb/releases/download/data-latest/ebb-lines-latest.idx",
+  "lines": [
+    {
+      "purl": "pkg:npm/webpack",
+      "version": "4.47.0",
+      "lineState": {
+        "purl": "pkg:npm/webpack",
+        "line": "4",
+        "state": "superseded",
+        "date": "2023-09-06",
+        "url": "https://www.npmjs.com/package/webpack/v/4.47.0",
+        "observed": "2026-12-29"
+      }
+    },
+    {
+      "purl": "pkg:npm/request",
+      "version": "2.88.2",
+      "lineState": {
+        "purl": "pkg:npm/request",
+        "line": "2",
+        "state": "quiet",
+        "date": "2020-02-11",
+        "url": "https://www.npmjs.com/package/request/v/2.88.2",
+        "observed": "2026-12-29"
+      }
+    },
+    {
+      "purl": "pkg:pypi/pydantic",
+      "version": "1.10.0",
+      "lineState": {
+        "purl": "pkg:pypi/pydantic",
+        "line": "1",
+        "state": "active",
+        "date": "2026-10-29",
+        "url": "https://pypi.org/project/pydantic/1.10.27/",
+        "observed": "2026-12-29"
+      }
+    }
+  ],
+  "failures": [],
+  "result": "pass"
+}
