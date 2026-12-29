@@ -6,9 +6,10 @@ permalink: /spec/tree-at-date/
 ---
 
 `resolveTreeAtDate(graph, purl, { asOf, range, pythonEnvironment })` walks a verified
-[dependency graph](dependency-graph.md) in Node.js, browsers and workers. Pass a versionless
+[historical dependency graph](dependency-graph.md#historical-releases) in Node.js, browsers and workers. Pass a versionless
 package URL. The optional root range uses the registry's version syntax. With identical graph
-bytes and arguments, the result is identical. The inclusive cutoff is a UTC calendar day.
+bytes and arguments, the result is identical. Data releases publish it as
+`ebb-dependency-history-<version>.idx`. The inclusive cutoff is a UTC calendar day.
 
 Each edge independently selects the highest matching version published on or before that day.
 Ties use the registry version string in descending ASCII order. Yanked releases in the snapshot

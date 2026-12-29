@@ -37,7 +37,7 @@ An empty object or array records a release with a known empty set of direct requ
 
 ## Historical releases
 
-Minor version 1 can append a catalog to each line entry. The catalog is an array of
+The signed `ebb-dependency-history-<version>.idx` asset uses minor version 1. It can append a catalog to each line entry. The catalog is an array of
 `{ version, published, requirements, omissions? }` objects. `published` is the release's UTC
 calendar day, or null when the registry supplied no date. Requirements are a name-to-range
 object for npm and crates.io, an array of requirement strings for PyPI, or null when the crawl
@@ -51,11 +51,12 @@ no catalogs and do not expose this method. Existing line lookups continue to rea
 
 ## Lookup and validation
 
-Read the header and directory, then binary search for the last directory key at or below the lookup key. Read and inflate just that block. Return its matching entry, or `null` for an absent key. An empty graph has an empty directory and no blocks. The writer targets 32 KiB of uncompressed data per block, and a single large record may occupy a block by itself.
+Read the header and directory, then binary search for the last directory key at or below the lookup key. Read and inflate just that block. Return its matching entry, or `null` for an absent key. An empty graph has an empty directory and no blocks. The writer targets 32 KiB of uncompressed data per block for the release line graph and 96 KiB for the historical graph, and a single large record may occupy a block by itself.
 
 | Part | Compressed limit | Uncompressed limit |
 | --- | --- | --- |
-| File | 64 MiB total | |
+| Release line graph file | 64 MiB total | |
+| Historical graph file | 256 MiB total | |
 | Directory | 1 MiB | 4 MiB |
 | Block | 1 MiB | 4 MiB |
 

@@ -54,7 +54,7 @@ What that check **does not** promise:
 
 | Entry point | Classification | Locked by `api/ebb.api.md` | Exports & notes |
 | --- | --- | --- | --- |
-| `@velella/ebb` | Root public API (ESM only; `require` throws ESM-only error) | Yes | Runtime: `asOf`, `check`, `checkAll`, `checkRange`, `createEbb`, `decisionDiff`, `openDependencyGraph`, `openLineIndex`, `preload`, `recent`, `replacementFor`, `replacementsFor`, `rulesFor`, `sourcesOf`, `stale`, `supportedVersions`, `timeline`, `toICal`, `upcoming`. Public types are listed in the [API report](https://github.com/velella-sh/ebb/blob/main/api/ebb.api.md). |
+| `@velella/ebb` | Root public API (ESM only; `require` throws ESM-only error) | Yes | Runtime: `asOf`, `check`, `checkAll`, `checkRange`, `createEbb`, `decisionDiff`, `openDependencyGraph`, `openLineIndex`, `preload`, `recent`, `replacementFor`, `replacementsFor`, `resolveTreeAtDate`, `rulesFor`, `sourcesOf`, `stale`, `supportedVersions`, `timeline`, `toICal`, `upcoming`. Public types are listed in the [API report](https://github.com/velella-sh/ebb/blob/main/api/ebb.api.md). |
 | `@velella/ebb/package.json` | Package metadata | No | Static JSON [`package.json`](https://github.com/velella-sh/ebb/blob/main/package.json) via `"./package.json"`. |
 
 ## Official entry points
@@ -111,7 +111,7 @@ Starting in 0.2.5, the ecosystem documents under `registry/*.json` inside the np
 - A single lookup returns `null` when it finds nothing. A list lookup returns an empty array.
 - Put arguments beyond identity and version in an options object.
 - Use `For` for an operation on a component, such as `replacementFor`, `replacementsFor`, and `predictionForVersion`. Use `Of` when an operation takes an identifier or a component and returns one of its properties, such as `sourcesOf`, `baseImageOf`, `requirementsOf`, and `codenamesOf`.
-- Only operations that may do network I/O use an asynchronous interface. Local queries are synchronous. `openLineIndex`, `openDependencyGraph`, and their lookup methods use asynchronous browser decompression.
+- Only operations that may do network I/O use an asynchronous interface. Local queries are synchronous. `openLineIndex`, `openDependencyGraph`, their lookup methods, and `resolveTreeAtDate` use asynchronous browser decompression.
 - Document each public type and its members, and use one current name for each type. List any older names in the deprecation table.
 
 Build the declarations and run `node dist/tools/contracts/api-audit.js` for the Markdown inventory or add `--json` for structured output. The inventory includes experimental declarations, including the internal implementation of `supportedVersions` in `pick-version`.
@@ -132,6 +132,7 @@ Build the declarations and run `node dist/tools/contracts/api-audit.js` for the 
 ## Changes planned for 1.0
 
 - `. openDependencyGraph: asynchronous local lookup` — use asynchronous range reads and browser decompression.
+- `. resolveTreeAtDate: asynchronous local lookup` — traverse package catalogs through asynchronous graph reads.
 - `. openLineIndex: asynchronous local lookup` — keep it asynchronous while browsers inflate only asynchronously.
 - `./image-variants codename: missing result` — use `null` for an unknown codename.
 - `./image-variants codename: identity name` — document the distinct family-and-name input explicitly with the 1.0 interface.

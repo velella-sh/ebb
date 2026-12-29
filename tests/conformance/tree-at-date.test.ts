@@ -67,7 +67,7 @@ async function npmGraph(reverse = false) {
   async function* records() {
     for (const record of reverse ? [zed, scoped, npm] : [npm, scoped, zed]) yield { registry: "npm" as const, record };
   }
-  const { bytes } = await buildDependencyGraph(records(), 150);
+  const { bytes } = await buildDependencyGraph(records(), 150, true);
   return openDependencyGraph({ size: bytes.length, read: async (start, size) => bytes.subarray(start, start + size) });
 }
 

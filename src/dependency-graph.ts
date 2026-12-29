@@ -43,6 +43,7 @@ export interface DependencyGraph {
 /** @internal Shared with the release writer. */
 export const dependencyGraphLimits = {
   file: 64 * 1024 * 1024,
+  historyFile: 256 * 1024 * 1024,
   compressed: 1024 * 1024,
   raw: 4 * 1024 * 1024,
   header: 16,
@@ -138,7 +139,7 @@ async function inflate(bytes: Uint8Array, limit: number, exact = false): Promise
 export async function openDependencyGraph(source: DependencyGraphSource): Promise<DependencyGraph> {
   const limits = dependencyGraphLimits;
   const size = source.size;
-  if (!Number.isInteger(size) || size < limits.header || size > limits.file) reject("file size");
+  if (!Number.isInteger(size) || size < limits.header || size > limits.historyFile) reject("file size");
   async function read(offset: number, length: number) {
     const bytes = await source.read(offset, length);
     if (bytes.length !== length) reject("short read");
@@ -148,6 +149,7 @@ export async function openDependencyGraph(source: DependencyGraphSource): Promis
   const view = new DataView(header.buffer, header.byteOffset, header.byteLength);
   if (view.getUint32(0) !== 0x45424447) reject("file signature");
   if (header[4] !== 1) reject("unsupported major version");
+  if (header[5] === 0 && size > limits.file) reject("file size");
   if (view.getUint16(6) !== 0) reject("reserved bytes");
   if (view.getUint32(12) !== size) reject("truncated or extended file");
   const directoryLength = view.getUint32(8);

@@ -45,7 +45,7 @@ test("Chromium reads and rejects the same vectors from Blob byte ranges", {
         },
       };
     }
-    const { bytes } = await buildDependencyGraph(crawl());
+    const { bytes } = await buildDependencyGraph(crawl(), undefined, true);
     const tree = await page.evaluate(
       async (file) => {
         const { ebb } = globalThis as unknown as {

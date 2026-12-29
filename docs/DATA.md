@@ -43,7 +43,7 @@ const states = await index.lookup("pkg:npm/webpack");
 ## The dependency graph
 
 Data releases with a completed registry crawl also include the signed
-[dependency graph](spec/dependency-graph.md). Use its historical catalog to
+[dependency graph](spec/dependency-graph.md) and `ebb-dependency-history-<version>.idx`. Use the historical graph to
 [resolve a dependency tree at a date](spec/tree-at-date.md) for npm, PyPI or crates.io.
 
 ## Trust model and verification

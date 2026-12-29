@@ -439,16 +439,21 @@ jobs:
             --certificate-identity-regexp "${IDENTITY_PATTERN}" \
             "$INDEX"
 
-          GRAPH="out/ebb-dependencies-${VERSION}.idx"
-          node dist/tools/release/build-dependency-graph.js --out "$GRAPH" "${packages[@]}"
-          node dist/tools/release/build-dependency-graph.js --out "$RUNNER_TEMP/again-dependencies.idx" "${packages[@]}"
-          cmp "$GRAPH" "$RUNNER_TEMP/again-dependencies.idx"
-          cosign sign-blob --yes --bundle "$GRAPH.sigstore.json" "$GRAPH"
-          cosign verify-blob \
-            --bundle "$GRAPH.sigstore.json" \
-            --certificate-oidc-issuer "${OIDC_ISSUER}" \
-            --certificate-identity-regexp "${IDENTITY_PATTERN}" \
-            "$GRAPH"
+          for kind in dependencies dependency-history; do
+            graph="out/ebb-${kind}-${VERSION}.idx"
+            options=()
+            if [ "$kind" = dependency-history ]; then options+=(--history); fi
+            replay="$RUNNER_TEMP/again-${kind}.idx"
+            node dist/tools/release/build-dependency-graph.js "${options[@]}" --out "$graph" "${packages[@]}"
+            node dist/tools/release/build-dependency-graph.js "${options[@]}" --out "$replay" "${packages[@]}"
+            cmp "$graph" "$replay"
+            cosign sign-blob --yes --bundle "$graph.sigstore.json" "$graph"
+            cosign verify-blob \
+              --bundle "$graph.sigstore.json" \
+              --certificate-oidc-issuer "${OIDC_ISSUER}" \
+              --certificate-identity-regexp "${IDENTITY_PATTERN}" \
+              "$graph"
+          done
 
       - name: Checksums
         if: steps.check_needed.outputs.needed == 'changed'
@@ -553,10 +558,12 @@ jobs:
             cp "out/ebb-lines-${VERSION}.idx" latest/ebb-lines-latest.idx
             cp "out/ebb-lines-${VERSION}.idx.sigstore.json" latest/ebb-lines-latest.idx.sigstore.json
           fi
-          if [ -f "out/ebb-dependencies-${VERSION}.idx" ]; then
-            cp "out/ebb-dependencies-${VERSION}.idx" latest/ebb-dependencies-latest.idx
-            cp "out/ebb-dependencies-${VERSION}.idx.sigstore.json" latest/ebb-dependencies-latest.idx.sigstore.json
-          fi
+          for kind in dependencies dependency-history; do
+            if [ -f "out/ebb-${kind}-${VERSION}.idx" ]; then
+              cp "out/ebb-${kind}-${VERSION}.idx" "latest/ebb-${kind}-latest.idx"
+              cp "out/ebb-${kind}-${VERSION}.idx.sigstore.json" "latest/ebb-${kind}-latest.idx.sigstore.json"
+            fi
+          done
           if ! gh release view data-latest >/dev/null 2>&1; then
             gh release create data-latest --target "$GITHUB_SHA" --latest=false \
               --title "Latest lifecycle data" \
