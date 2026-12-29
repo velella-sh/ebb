@@ -1,7 +1,7 @@
 {
   "schemaVersion": "ebb.tree-accuracy.v1",
-  "measuredAt": "2026-12-29T19:44:26Z",
-  "commit": "7efb08debf958031ebd781f4ec29d578518b2b38",
+  "measuredAt": "2026-12-29T20:18:35Z",
+  "commit": "c73813cb534f4c3cdc578b8c523b2523fceb5a7c",
   "asOf": "2026-12-28",
   "environment": {
     "platform": "linux-x64",
@@ -36,22 +36,22 @@
     "pypi": {
       "roots": 100,
       "compared": 89,
-      "exactTrees": 68,
-      "exactRate": 0.764,
+      "exactTrees": 66,
+      "exactRate": 0.7416,
       "realPackages": 1279,
-      "resolvedPackages": 1158,
-      "matched": 1126,
-      "recall": 0.8804,
-      "precision": 0.9724,
+      "resolvedPackages": 1138,
+      "matched": 1109,
+      "recall": 0.8671,
+      "precision": 0.9745,
       "missingByCause": {
-        "under-another-difference": 58,
+        "under-another-difference": 71,
         "python-extra": 41,
-        "root-version": 27,
-        "python-marker-unavailable": 26,
+        "root-version": 29,
+        "python-marker-unavailable": 28,
         "different-version": 1
       },
       "extraByCause": {
-        "root-version": 22,
+        "root-version": 19,
         "different-version": 6,
         "only-in-resolved": 4
       }
@@ -59,21 +59,20 @@
     "cargo": {
       "roots": 100,
       "compared": 97,
-      "exactTrees": 47,
-      "exactRate": 0.4845,
+      "exactTrees": 61,
+      "exactRate": 0.6289,
       "realPackages": 3024,
-      "resolvedPackages": 2754,
-      "matched": 2422,
-      "recall": 0.8009,
-      "precision": 0.8794,
+      "resolvedPackages": 2720,
+      "matched": 2713,
+      "recall": 0.8972,
+      "precision": 0.9974,
       "missingByCause": {
-        "cargo-optional": 332,
-        "cargo-target": 245,
-        "different-version": 25
+        "cargo-target": 248,
+        "cargo-optional": 52,
+        "different-version": 11
       },
       "extraByCause": {
-        "only-in-resolved": 313,
-        "different-version": 19
+        "different-version": 7
       }
     }
   }
