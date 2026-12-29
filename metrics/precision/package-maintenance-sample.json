@@ -1,0 +1,222 @@
+{
+  "schemaVersion": "ebb.package-maintenance-sample.v1",
+  "measuredAt": "2026-12-28",
+  "commit": null,
+  "asOf": "2026-12-28",
+  "items": [
+    {
+      "purl": "pkg:cargo/cargo-shear",
+      "label": "finished",
+      "labelSource": {
+        "url": "https://crates.io/crates/cargo-shear",
+        "title": "cargo-shear 1.14.1 package README",
+        "accessedAt": "2026-12-28"
+      },
+      "reason": "The maintainers call the dependency checker feature complete and still accept bug fixes and dependency updates.",
+      "evidence": [
+        {
+          "kind": "feature-complete-with-maintenance",
+          "observedAt": "2026-12-28",
+          "source": {
+            "url": "https://crates.io/crates/cargo-shear",
+            "title": "cargo-shear 1.14.1 package README",
+            "accessedAt": "2026-12-28"
+          }
+        }
+      ]
+    },
+    {
+      "purl": "pkg:cargo/flume",
+      "label": "finished",
+      "labelSource": {
+        "url": "https://crates.io/crates/flume",
+        "title": "flume 0.12.0 package README",
+        "accessedAt": "2026-12-28"
+      },
+      "reason": "The maintainer treats the channel library's feature set as essentially complete and commits to critical bug and security fixes.",
+      "evidence": [
+        {
+          "kind": "feature-complete-with-maintenance",
+          "observedAt": "2026-12-28",
+          "source": {
+            "url": "https://crates.io/crates/flume",
+            "title": "flume 0.12.0 package README",
+            "accessedAt": "2026-12-28"
+          }
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/%40freshgum/typedi",
+      "label": "unknown",
+      "labelSource": {
+        "url": "https://github.com/freshgum-bubbles/typedi#readme",
+        "title": "TypeDI++ package README",
+        "accessedAt": "2026-12-28"
+      },
+      "reason": "The publisher discusses feature completion and archiving as future possibilities. Neither describes a current maintenance decision.",
+      "evidence": []
+    },
+    {
+      "purl": "pkg:pypi/dlpt",
+      "label": "abandoned",
+      "labelSource": {
+        "url": "https://pypi.org/project/dlpt/",
+        "title": "dlpt project status on PyPI",
+        "accessedAt": "2026-12-28"
+      },
+      "reason": "PyPI marks the utility package archived by its maintainers and closed to further updates.",
+      "evidence": [
+        {
+          "kind": "registry-abandoned",
+          "observedAt": "2026-12-28",
+          "source": {
+            "url": "https://pypi.org/project/dlpt/",
+            "title": "dlpt project status on PyPI",
+            "accessedAt": "2026-12-28"
+          },
+          "confidence": "confirmed"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/fast-mail-parser-ng",
+      "label": "abandoned",
+      "labelSource": {
+        "url": "https://pypi.org/project/fast-mail-parser-ng/0.7.1/",
+        "title": "fast-mail-parser-ng 0.7.1 package notice",
+        "accessedAt": "2026-12-28"
+      },
+      "reason": "The publisher explicitly ended maintenance of this distribution name and made it read-only.",
+      "evidence": [
+        {
+          "kind": "maintainer-ended-maintenance",
+          "observedAt": "2026-12-28",
+          "source": {
+            "url": "https://pypi.org/project/fast-mail-parser-ng/0.7.1/",
+            "title": "fast-mail-parser-ng 0.7.1 package notice",
+            "accessedAt": "2026-12-28"
+          }
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/gecko-iot-client",
+      "label": "unknown",
+      "labelSource": {
+        "url": "https://pypi.org/project/gecko-iot-client/1.0.5/",
+        "title": "gecko-iot-client 1.0.5 package description",
+        "accessedAt": "2026-12-28"
+      },
+      "reason": "Feature completeness describes the beta stage in the release policy. It does not establish a package-wide maintenance decision.",
+      "evidence": []
+    },
+    {
+      "purl": "pkg:pypi/haigha",
+      "label": "unknown",
+      "labelSource": {
+        "url": "https://pypi.org/project/haigha/0.4.5/",
+        "title": "haigha 0.4.5 package description",
+        "accessedAt": "2026-12-28"
+      },
+      "reason": "A historical release plan targets future completion. The plan and the old publication date leave current maintenance unclear.",
+      "evidence": []
+    },
+    {
+      "purl": "pkg:pypi/importlib",
+      "label": "abandoned",
+      "labelSource": {
+        "url": "https://pypi.org/project/importlib/",
+        "title": "importlib package maintenance notice",
+        "accessedAt": "2026-12-28"
+      },
+      "reason": "The maintainer explicitly ended maintenance of the package for older Python interpreters. This label does not cover the standard library module.",
+      "evidence": [
+        {
+          "kind": "maintainer-ended-maintenance",
+          "observedAt": "2026-12-28",
+          "source": {
+            "url": "https://pypi.org/project/importlib/",
+            "title": "importlib package maintenance notice",
+            "accessedAt": "2026-12-28"
+          }
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/lib-list",
+      "label": "abandoned",
+      "labelSource": {
+        "url": "https://pypi.org/project/lib-list/",
+        "title": "lib-list project status on PyPI",
+        "accessedAt": "2026-12-28"
+      },
+      "reason": "The registry's archived marker says the list utilities package no longer receives updates. The README still carries an older generic invitation to contribute.",
+      "evidence": [
+        {
+          "kind": "registry-abandoned",
+          "observedAt": "2026-12-28",
+          "source": {
+            "url": "https://pypi.org/project/lib-list/",
+            "title": "lib-list project status on PyPI",
+            "accessedAt": "2026-12-28"
+          },
+          "confidence": "confirmed"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/php-version-compare",
+      "label": "finished",
+      "labelSource": {
+        "url": "https://pypi.org/project/php-version-compare/1.1.1/",
+        "title": "php-version-compare 1.1.1 package description",
+        "accessedAt": "2026-12-28"
+      },
+      "reason": "The publisher declares the version comparator feature complete and still accepts bug and Python compatibility fixes.",
+      "evidence": [
+        {
+          "kind": "feature-complete-with-maintenance",
+          "observedAt": "2026-12-28",
+          "source": {
+            "url": "https://pypi.org/project/php-version-compare/1.1.1/",
+            "title": "php-version-compare 1.1.1 package description",
+            "accessedAt": "2026-12-28"
+          }
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pyinc",
+      "label": "finished",
+      "labelSource": {
+        "url": "https://pypi.org/project/pyinc/",
+        "title": "pyinc package description",
+        "accessedAt": "2026-12-28"
+      },
+      "reason": "The publisher calls the cache library feature complete and welcomes bug and soundness fixes.",
+      "evidence": [
+        {
+          "kind": "feature-complete-with-maintenance",
+          "observedAt": "2026-12-28",
+          "source": {
+            "url": "https://pypi.org/project/pyinc/",
+            "title": "pyinc package description",
+            "accessedAt": "2026-12-28"
+          }
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/uflash",
+      "label": "unknown",
+      "labelSource": {
+        "url": "https://pypi.org/project/uflash/1.2.0/",
+        "title": "uflash 1.2.0 changelog",
+        "accessedAt": "2026-12-28"
+      },
+      "reason": "An old changelog entry calls a release feature complete. It does not establish continued restricted maintenance or an explicit end of maintenance.",
+      "evidence": []
+    }
+  ]
+}

@@ -100,6 +100,7 @@ assert.deepEqual(Object.keys(root).sort(), [
   "check",
   "checkAll",
   "checkRange",
+  "classifyPackageMaintenance",
   "createEbb",
   "decisionDiff",
   "openDependencyGraph",

@@ -4250,6 +4250,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/precision/package-maintenance.ts",
+      "callers": [
+        "docs/signal-accuracy.md",
+        "tests/precision/package-maintenance.test.ts"
+      ],
+      "folder": "tools/precision",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/precision/page.ts",
       "callers": [
         ".github/workflows/deploy-site.yml",

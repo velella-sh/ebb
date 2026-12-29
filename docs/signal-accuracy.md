@@ -73,3 +73,25 @@ To build a new set, download the artifacts of a [registry crawl](registry-crawl.
 gh run download <run-id> --repo velella-sh/ebb --dir crawl
 node dist/tools/precision/quiet-signal.js build crawl <run-url>
 ```
+
+## Finished or abandoned
+
+The [package maintenance classifier](spec/package-maintenance.md) uses explicit, recorded maintenance evidence. On the [hand-labelled sample](https://github.com/velella-sh/ebb/blob/main/metrics/precision/package-maintenance-sample.json) observed on 2026-12-28, the classification matched all eight clear labels and left all four unclear cases unknown.
+
+| Hand label | Predicted finished | Predicted abandoned | Predicted unknown |
+| ---------- | ------------------ | ------------------- | ----------------- |
+| Finished   | 4                  | 0                   | 0                 |
+| Abandoned  | 0                  | 4                   | 0                 |
+| Unknown    | 0                  | 0                   | 4                 |
+
+Finished packages called abandoned were 0 of 4 (0%). Abandoned packages called finished were 0 of 4 (0%). Each rate uses all packages with that hand label, and the [JSON report](https://github.com/velella-sh/ebb/blob/main/metrics/precision/package-maintenance.json) also records abstentions.
+
+The sample deliberately selects small, focused packages with clear completion statements, explicit abandonment evidence or ambiguous package descriptions across crates.io, npm and PyPI. Each row gives the source and reasoning for its human label. A label of finished requires a completed feature set plus stated ongoing maintenance. A label of abandoned requires explicit package-level evidence that maintenance ended. Other rows stay unknown when the reviewed material only describes release age, a roadmap or version-specific completion. Here, small describes the scope of each package's job. The sample uses no size or popularity threshold.
+
+This is a convenience sample and several labels and classifier inputs derive from the same public statements. The rates measure agreement on the recorded examples. They cannot estimate ecosystem-wide error or show how much qualifying evidence exists in the registries.
+
+After `npm run build`, regenerate the published JSON offline with one command.
+
+```bash
+node dist/tools/precision/package-maintenance.js
+```
