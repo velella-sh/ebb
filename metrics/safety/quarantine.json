@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52539414104,
+  "lastRun": 52578588922,
   "events": [
     {
       "at": "2026-12-23T15:59:24.571Z",
@@ -268,13 +268,33 @@
         "publisher spike: github.com/charmbracelet",
         "publisher spike: go.opentelemetry.io/collector"
       ]
+    },
+    {
+      "at": "2026-12-29T21:55:45.105Z",
+      "run": "52578588922",
+      "event": "confirmed",
+      "hash": "3c49dd7bb34fad030b57a5257f694b464d39d10029094c2e253ad065df15f8ff",
+      "reasons": [
+        "publisher spike: github.com/charmbracelet",
+        "publisher spike: go.opentelemetry.io/collector"
+      ]
+    },
+    {
+      "at": "2026-12-29T21:55:45.105Z",
+      "run": "52578588922",
+      "event": "held",
+      "hash": "3c49dd7bb34fad030b57a5257f694b464d39d10029094c2e253ad065df15f8ff",
+      "reasons": [
+        "publisher spike: github.com/charmbracelet",
+        "publisher spike: go.opentelemetry.io/collector"
+      ]
     }
   ],
   "resumeAfterFailures": {
     "changed": "go.module.cloud.google.com.go.storage.retracted"
   },
   "pending": {
-    "hash": "86851528a9c2b8fe7adb1eb03c10d8e113e6630edf9a2626e3e0d397410314c1",
+    "hash": "3c49dd7bb34fad030b57a5257f694b464d39d10029094c2e253ad065df15f8ff",
     "confirmed": false,
     "items": {
       "go.module.github.com.datadog.dd.trace.go.contrib.confluentinc.confluent.kafka.go.kafka.v2.retracted": "db73e2b21a3d2bc2",
@@ -400,7 +420,7 @@
       "go.module.github.com.attestantio.go.eth2.client.retracted": "ecad9de02ef1707b",
       "go.module.github.com.aws.aws.lambda.go.retracted": "caa28f1873a293f0",
       "go.module.github.com.aws.aws.sdk.go.deprecated": "9b84016a237eb693",
-      "go.module.github.com.aws.aws.sdk.go.v2.feature.s3.manager.deprecated": "2aaaf677cce60579",
+      "go.module.github.com.aws.aws.sdk.go.v2.feature.s3.manager.deprecated": "132c1cc99bed26e2",
       "go.module.github.com.azure.azure.event.hubs.go.v3.deprecated": "8a21a7b22a556d6f",
       "go.module.github.com.azure.azure.sdk.for.go.sdk.keyvault.azkeys.deprecated": "1ed05777bf38629f",
       "go.module.github.com.azure.azure.sdk.for.go.sdk.keyvault.azsecrets.deprecated": "b26a48f3cf5ab27e",
