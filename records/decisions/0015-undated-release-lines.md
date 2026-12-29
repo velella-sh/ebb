@@ -41,11 +41,11 @@ Wording read on 2026-12-29 for WordPress, Julia, GHC and R. Zig, Unreal Engine a
 | R | A final patch of the previous series is intended shortly before the next x.y.0 ([developer.r-project.org](https://developer.r-project.org/)) | No verdict: unknown for every line. |
 | Zig | No support policy | No verdict: unknown for every line. |
 | Unreal Engine | No support policy | No verdict: unknown for every line. |
-| Unity | Dates for 6.0 and 6.3 LTS and for 2021.3 only | Those lines keep their rules. No verdict for any other line: unknown. |
+| Unity | Dates for 6.0 and 6.3 LTS and for 2021.3, and "2020.3 will reach the end of support in May 2023" ([2020.3.47f1 release notes](https://unity.com/releases/editor/whats-new/2020.3.47f1)) | `unsupported` for 2020.3 since May 2023. 6.0, 6.3 and 2021.3 keep their rules. Unknown for other lines. |
 
 ## Consequences
 
-- GHC, R, Zig and Julia have recorded statements in `src/support-statement.ts`, and `check()` reads them. They are not registry fields, because released readers reject a registry with an unknown field. Until the others are recorded, Unity lines without a rule and WordPress lines from 4.7 still answer `ok`.
+- GHC, R, Zig, Julia, Unity and Unreal Engine have recorded statements in `src/support-statement.ts`, and `check()` reads them. They are not registry fields, because released readers reject a registry with an unknown field. Until the WordPress statement is recorded, its lines from 4.7 still answer `ok`.
 - A release newer than the named lines answers `no-data` until the statement is read again.
 - The WordPress range moves with each major release, so its rule and statement need an update then.
 - `reason` gains a value. The result schema and type change with the implementation.

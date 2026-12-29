@@ -522,6 +522,21 @@
     },
     {
       "purl": "pkg:chocolatey/unity",
+      "version": "2020.3.48f1",
+      "rules": ["infrastructure.unity.end-of-support-2020.3"]
+    },
+    {
+      "purl": "pkg:chocolatey/unity",
+      "version": "2020.3",
+      "rules": ["infrastructure.unity.end-of-support-2020.3"]
+    },
+    {
+      "purl": "pkg:chocolatey/unity",
+      "version": "2020.2.7f1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:chocolatey/unity",
       "version": "2021.3.45f1",
       "rules": ["infrastructure.unity.end-of-life-2021.3"]
     },
