@@ -1,5 +1,4 @@
 import type { RuntimeSupport } from "../data-update/runtime-support.js";
-import type { SupportStatement } from "../support-statement.js";
 import type { RegistryV2Rule } from "../registry.js";
 import type { DataLoader } from "../data/loader.js";
 
@@ -10,7 +9,6 @@ type VerdictReader = (ecosystem: string) =>
       rules: readonly RegistryV2Rule[];
       unmaintained?: readonly UnmaintainedPackage[];
       runtimeSupport?: readonly RuntimeSupport[];
-      supportStatements?: readonly SupportStatement[];
     }
   | undefined;
 

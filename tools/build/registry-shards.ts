@@ -17,7 +17,6 @@ export function assemble(name: string, parts: Map<string, string>) {
   const runtimeSupport: NonNullable<RegistryV2["runtimeSupport"]> = [];
   const unmaintained: NonNullable<RegistryV2["unmaintained"]> = [];
   const claims: NonNullable<RegistryV2["supportContext"]>["claims"] = [];
-  const statements: NonNullable<RegistryV2["supportStatements"]> = [];
   const fixes: NonNullable<NonNullable<RegistryV2["supportContext"]>["fixes"]> = [];
   for (const [path, text] of [...parts].sort(([a], [b]) => a.localeCompare(b))) {
     checkSize(path, text);
@@ -26,11 +25,9 @@ export function assemble(name: string, parts: Map<string, string>) {
       unmaintained: evidence,
       runtimeSupport: support,
       supportContext,
-      supportStatements,
       ...header
     } = JSON.parse(text) as RegistryV2;
     claims.push(...(supportContext?.claims ?? []));
-    statements.push(...(supportStatements ?? []));
     fixes.push(...(supportContext?.fixes ?? []));
     document ??= { ...header, rules: [] };
     const { rules: _, ...expected } = document;
@@ -49,7 +46,6 @@ export function assemble(name: string, parts: Map<string, string>) {
   if (unmaintained.length) document.unmaintained = unmaintained;
   if (runtimeSupport.length) document.runtimeSupport = runtimeSupport;
   if (claims.length) document.supportContext = { claims, ...(fixes.length && { fixes }) };
-  if (statements.length) document.supportStatements = statements;
   return JSON.stringify(document, null, 2) + "\n";
 }
 
@@ -84,12 +80,9 @@ export function writeRegistry(path: string, text: string) {
   const dir = join(dirname(path), "shards", name);
   if (existsSync(dir)) {
     const parts = readParts(dir);
-    const { rules, unmaintained, runtimeSupport, supportContext, supportStatements, ...header } = JSON.parse(
-      text,
-    ) as RegistryV2;
+    const { rules, unmaintained, runtimeSupport, supportContext, ...header } = JSON.parse(text) as RegistryV2;
     const claimOwners = new Map<string, string>();
     const owners = new Map<string, string>();
-    const statementOwners = new Map<string, string>();
     const buckets = new Map<string, RegistryV2["rules"]>();
     const evidenceOwners = new Map<string, string>();
     const evidenceBuckets = new Map<string, NonNullable<RegistryV2["unmaintained"]>>();
@@ -99,7 +92,6 @@ export function writeRegistry(path: string, text: string) {
       for (const rule of part.rules) owners.set(rule.id, file);
       for (const row of part.unmaintained ?? []) evidenceOwners.set(row.purl, file);
       for (const claim of part.supportContext?.claims ?? []) claimOwners.set(claim.id, file);
-      for (const row of part.supportStatements ?? []) statementOwners.set(row.purl, file);
     }
     const last = [...parts.keys()].at(-1)!;
     for (const rule of rules) buckets.get(owners.get(rule.id) ?? last)!.push(rule);
@@ -121,7 +113,6 @@ export function writeRegistry(path: string, text: string) {
     for (const [file, group] of buckets) {
       const evidence = evidenceBuckets.get(file);
       const claims = claimBuckets.get(file);
-      const statements = supportStatements?.filter((row) => (statementOwners.get(row.purl) ?? last) === file);
       next.set(
         file,
         JSON.stringify(
@@ -130,7 +121,6 @@ export function writeRegistry(path: string, text: string) {
             rules: group,
             ...(evidence && { unmaintained: evidence }),
             ...(file === last && runtimeSupport && { runtimeSupport }),
-            ...(statements?.length && { supportStatements: statements }),
             ...(claims && { supportContext: { claims, ...(file === last && { fixes: supportContext?.fixes }) } }),
           },
           null,

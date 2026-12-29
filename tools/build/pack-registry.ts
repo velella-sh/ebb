@@ -39,7 +39,6 @@ export function packRegistry(registry: RegistryV2, compact = compactNpmRegistry)
       ...(dictionary && { dictionary }),
       ...(registry.runtimeSupport && { runtimeSupport: registry.runtimeSupport }),
       ...(registry.unmaintained && { unmaintained: registry.unmaintained }),
-      ...(registry.supportStatements && { supportStatements: registry.supportStatements }),
       rows: index,
     }),
   };

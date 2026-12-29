@@ -1,7 +1,7 @@
 import { checkLineState, type ReleaseLineState } from "./line-states.js";
 import { unpatchedAfterEol } from "./data-update/unpatched.js";
 import { checkRuntimeSupport, loadedRuntimeSupport, type RuntimeSupport } from "./data-update/runtime-support.js";
-import { judgeStatement, loadedSupportStatements, type SupportStatement } from "./support-statement.js";
+import { judgeStatement, supportStatements } from "./support-statement.js";
 import { fullRule, verdictReaders } from "./packed/verdict-rules.js";
 /**
  * `check(purlOrName, version, asOf?)`: one answer for a component's lifecycle status.
@@ -181,7 +181,6 @@ let rulesByIdentity: Map<string, RegistryV2Rule[]> | undefined;
 let allRulesByIdentity: Map<string, RegistryV2Rule[]> | undefined;
 const unmaintainedByIdentity = new Map<string, UnmaintainedEvidence[]>();
 const runtimeIndex = new Map<string, RuntimeSupport>();
-const statementIndex = new Map<string, SupportStatement>();
 const loadedEcosystems = new Set<string>();
 const allIndexedRules: RegistryV2Rule[] = [];
 /** Product catalog for bare-name resolution (same shape lookup builds). */
@@ -218,7 +217,6 @@ function ensureEcosystemsLoaded(ecosystems: Iterable<string>): void {
     allIndexedRules.length = 0;
     unmaintainedByIdentity.clear();
     runtimeIndex.clear();
-    statementIndex.clear();
     loadedEcosystems.clear();
     productCatalog = undefined;
     indexedVersion = version;
@@ -233,8 +231,6 @@ function ensureEcosystemsLoaded(ecosystems: Iterable<string>): void {
     const rules = packed?.rules ?? loadEcosystemSync(ecosystem);
     for (const row of (packed ? packed.runtimeSupport : loadedRuntimeSupport.get(ecosystem)) ?? [])
       runtimeIndex.set(row.purl, row);
-    for (const row of (packed ? packed.supportStatements : loadedSupportStatements.get(ecosystem)) ?? [])
-      statementIndex.set(row.purl, row);
     for (const row of (packed ? packed.unmaintained : loadedUnmaintained.get(ecosystem)) ?? []) {
       const current = unmaintainedByIdentity.get(row.purl) ?? [];
       current.push(...row.evidence);
@@ -317,7 +313,7 @@ interface CheckCandidates {
   matchedVia?: "alias";
   evidence?: readonly UnmaintainedEvidence[] | undefined;
   runtime?: RuntimeSupport | undefined;
-  statement?: SupportStatement | undefined;
+  statement?: ReturnType<typeof supportStatements.get>;
 }
 
 function verdictCandidates(
@@ -335,7 +331,7 @@ function verdictCandidates(
     const direct = rulesByIdentity?.get(identity);
     const runtime = runtimeIndex.get(identity);
     const evidence = unmaintainedByIdentity.get(identity);
-    const statement = statementIndex.get(identity);
+    const statement = supportStatements.get(identity);
     if (direct) return { rules: direct, evidence, runtime, statement };
     return alias && !allRulesByIdentity?.has(identity)
       ? {
@@ -343,7 +339,7 @@ function verdictCandidates(
           matchedVia: "alias",
           runtime: runtime ?? runtimeIndex.get(alias),
           evidence: evidence ?? unmaintainedByIdentity.get(alias),
-          statement: statement ?? statementIndex.get(alias),
+          statement: statement ?? supportStatements.get(alias),
         }
       : { rules: [], evidence, runtime, statement };
   }
@@ -352,7 +348,7 @@ function verdictCandidates(
     rules: rulesByIdentity?.get(identity) ?? [],
     runtime: runtimeIndex.get(identity),
     evidence: unmaintainedByIdentity.get(identity),
-    statement: statementIndex.get(identity),
+    statement: supportStatements.get(identity),
   };
 }
 

@@ -1135,8 +1135,8 @@ export interface VersionRecommendation {
 
 // Warnings were encountered during analysis:
 //
-// dist/src/registry.d.ts:43:9 - (ae-forgotten-export) The symbol "provenanceCheckNames" needs to be exported by the entry point index.d.ts
-// dist/src/registry.d.ts:45:9 - (ae-forgotten-export) The symbol "provenanceCheckResults" needs to be exported by the entry point index.d.ts
+// dist/src/registry.d.ts:42:9 - (ae-forgotten-export) The symbol "provenanceCheckNames" needs to be exported by the entry point index.d.ts
+// dist/src/registry.d.ts:44:9 - (ae-forgotten-export) The symbol "provenanceCheckResults" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

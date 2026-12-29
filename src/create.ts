@@ -1,5 +1,5 @@
 import { checkLineState } from "./line-states.js";
-import { judgeStatement, loadedSupportStatements, type SupportStatement } from "./support-statement.js";
+import { judgeStatement, supportStatements } from "./support-statement.js";
 import { unpatchedAfterEol } from "./data-update/unpatched.js";
 import { checkRuntimeSupport, loadedRuntimeSupport, type RuntimeSupport } from "./data-update/runtime-support.js";
 /**
@@ -156,7 +156,6 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
   const fullIndex = new Map<string, RegistryV2Rule[]>();
   const evidenceIndex = new Map<string, UnmaintainedEvidence[]>();
   const runtimeIndex = new Map<string, RuntimeSupport>();
-  const statementIndex = new Map<string, SupportStatement>();
   const supportClaims: SupportContextClaim[] = [];
   const supportFixes: SupportContextFix[] = [];
 
@@ -200,7 +199,6 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
       indexRules(rules);
       indexEvidence(loadedUnmaintained.get(input));
       for (const row of loadedRuntimeSupport.get(input) ?? []) runtimeIndex.set(row.purl, row);
-      for (const row of loadedSupportStatements.get(input) ?? []) statementIndex.set(row.purl, row);
       indexSupportContext(loadSupportContextData(input));
     } else if (Array.isArray(input)) {
       indexRules(input as RegistryV2Rule[]);
@@ -212,7 +210,6 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
       indexRules(dataInput.rules);
       indexEvidence(dataInput.data?.unmaintained);
       for (const row of dataInput.data?.runtimeSupport ?? []) runtimeIndex.set(row.purl, row);
-      for (const row of dataInput.data?.supportStatements ?? []) statementIndex.set(row.purl, row);
       indexSupportContext(dataInput.data?.supportContext);
     }
   }
@@ -224,13 +221,13 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
     matchedVia?: "alias";
     evidence?: readonly UnmaintainedEvidence[] | undefined;
     runtime?: RuntimeSupport | undefined;
-    statement?: SupportStatement | undefined;
+    statement?: ReturnType<typeof supportStatements.get>;
   } {
     if (purlOrName.toLowerCase().startsWith("pkg:")) {
       const identity = purlIdentity(parsePurl(normalizePurl(purlOrName)));
       const runtime = runtimeIndex.get(identity);
       const evidence = evidenceIndex.get(identity);
-      const statement = statementIndex.get(identity);
+      const statement = supportStatements.get(identity);
       if (fullIndex.has(identity)) return { rules: versionIndex.get(identity) ?? [], evidence, runtime, statement };
       const alias = registeredRuleAlias(identity);
       return alias
@@ -239,7 +236,7 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
             matchedVia: "alias",
             runtime: runtime ?? runtimeIndex.get(alias),
             evidence: evidence ?? evidenceIndex.get(alias),
-            statement: statement ?? statementIndex.get(alias),
+            statement: statement ?? supportStatements.get(alias),
           }
         : { rules: [], evidence, runtime, statement };
     }
@@ -252,7 +249,7 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
         rules: versionIndex.get(identity) ?? [],
         runtime: runtimeIndex.get(identity),
         evidence: evidenceIndex.get(identity),
-        statement: statementIndex.get(identity),
+        statement: supportStatements.get(identity),
       };
     }
     return { rules: [] };

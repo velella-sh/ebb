@@ -13,7 +13,6 @@ import { severityValues } from "./domain.js";
 import type { RuleConfidence } from "./confidence.js";
 import { parsePurl, purlIdentity } from "./purl.js";
 import type { SupportContextData } from "./support-context.js";
-import type { SupportStatement } from "./support-statement.js";
 import { isMigrationGuidance, isUsageMatcher, RegistryValidationError, validateRegistry } from "./rule-guards.js";
 import type { Registry, RegistryDefinition } from "./rule-guards.js";
 import { parseVers, versContains, validateVersVersions, versionScheme } from "./vers/index.js";
@@ -218,8 +217,6 @@ export interface RegistryV2 {
   runtimeSupport?: RuntimeSupport[];
   /** Source-linked upstream, distribution, managed-service and commercial coverage claims. */
   supportContext?: SupportContextData;
-  /** What vendors say about supported lines that have no end date. */
-  supportStatements?: SupportStatement[];
 }
 
 export interface StaleRule {
@@ -911,39 +908,6 @@ function supportContextIssues(value: unknown, problem: Problem): void {
   }
 }
 
-function supportStatementIssues(value: unknown, issues: string[]): void {
-  if (!Array.isArray(value) || value.length === 0) {
-    issues.push("supportStatements must be a nonempty array");
-    return;
-  }
-  const seen = new Set<unknown>();
-  for (const row of value) {
-    const source = isRecord(row) ? row.source : undefined;
-    if (
-      !isRecord(row) ||
-      Object.keys(row).some((key) => !["purl", "listed", "source"].includes(key)) ||
-      !isRecord(source) ||
-      typeof source.url !== "string" ||
-      !source.url.startsWith("https://") ||
-      typeof source.accessedAt !== "string" ||
-      !isIsoDate(source.accessedAt)
-    ) {
-      issues.push("supportStatements must contain purl, optional listed, and an https source with accessedAt");
-      continue;
-    }
-    const problem = (message: string) => issues.push(`supportStatements "${String(row.purl)}": ${message}`);
-    purlIssues(row, problem);
-    if (seen.has(row.purl)) problem("purl is duplicated");
-    seen.add(row.purl);
-    if (row.listed === undefined) continue;
-    try {
-      parseVers(String(row.listed));
-    } catch {
-      problem("listed is not a valid VERS range");
-    }
-  }
-}
-
 /** Lists every problem in a v2 registry, or an empty array when it is valid. Never throws. */
 export function registryV2Issues(value: unknown): string[] {
   if (!isRecord(value)) return ["registry must be a JSON object"];
@@ -972,7 +936,6 @@ export function registryV2Issues(value: unknown): string[] {
         "unmaintained",
         "runtimeSupport",
         "supportContext",
-        "supportStatements",
       ].includes(key)
     )
       issues.push(`unknown field "${key}"`);
@@ -1015,7 +978,6 @@ export function registryV2Issues(value: unknown): string[] {
     }
   }
 
-  if (value.supportStatements !== undefined) supportStatementIssues(value.supportStatements, issues);
   if (value.supportContext !== undefined) {
     supportContextIssues(value.supportContext, (message) => issues.push(`supportContext: ${message}`));
   }
