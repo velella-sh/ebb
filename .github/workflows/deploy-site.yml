@@ -139,6 +139,12 @@ jobs:
           run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/registry-crawl.yml/runs?branch=main&status=success&per_page=30" --jq \
             '[.workflow_runs[] | select((.event == "schedule" or .event == "workflow_dispatch") and .head_repository.full_name == env.GITHUB_REPOSITORY)][0].id // empty')
           if [ -z "$run_id" ]; then echo "No registry crawl yet, so the X-ray page has no data."; exit 0; fi
+          # The crawl run resolves the earlier years, which is too slow to repeat on every deploy.
+          if gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name xray-data --dir "$RUNNER_TEMP/xray-data"; then
+            cp "$RUNNER_TEMP/xray-data/xray.bin" docs/_data/site-records/xray.bin
+            exit 0
+          fi
+          echo "::warning::The newest crawl run has no X-ray data, so the page gets no year slider."
           gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name registry-crawl-npm --dir "$RUNNER_TEMP/xray-crawl"
           node --max-old-space-size=12000 dist/tools/site-data/xray/build.js "$RUNNER_TEMP/xray-crawl" docs/_data/site-records/xray.bin
       - name: Render the signed coverage report
@@ -279,6 +285,14 @@ jobs:
             await branch.focus();
             await xray.keyboard.press("Enter");
             await xray.locator(".tool-island-tree ul ul li").first().waitFor();
+            // Data with earlier years draws the slider; it has to work from the keyboard.
+            const year = xray.locator(".tool-island-slider");
+            if (await year.count()) {
+              await year.focus();
+              const now = await year.getAttribute("aria-valuetext");
+              await xray.keyboard.press("Home");
+              if ((await year.getAttribute("aria-valuetext")) === now) throw new Error("The X-ray slider ignores the keyboard.");
+            }
             if (await xray.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error("The X-ray page scrolls sideways at 380px.");
             }
             if (sent.length) throw new Error(`Package names left the browser: ${sent.join(" ")}`);

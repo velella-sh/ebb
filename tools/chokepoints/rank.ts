@@ -116,7 +116,7 @@ export function addTree(
   return found.length > 0;
 }
 
-async function packedGraph(read: () => ReturnType<typeof readCrawlPackages>) {
+export async function packedGraph(read: () => ReturnType<typeof readCrawlPackages>) {
   const built = await buildDependencyGraph(read(), 96 * 1024, true);
   return openDependencyGraph({
     size: built.bytes.length,
