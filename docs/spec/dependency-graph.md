@@ -41,7 +41,8 @@ The signed `ebb-dependency-history-<version>.idx` asset uses minor version 1. It
 `{ version, published, requirements, omissions? }` objects. `published` is the release's UTC
 calendar day, or null when the registry supplied no date. Requirements are a name-to-range
 object for npm and crates.io, an array of requirement strings for PyPI, or null when the crawl
-did not collect that release's metadata. An omission is a pair of declaration text and a
+did not collect that release's metadata. A catalog too large to fit one block with its line keeps
+every version and date, with null requirements and no omissions. An omission is a pair of declaration text and a
 reason. Yanked releases in the crawl are excluded from the catalog. Catalogs remain attached
 to their package, including when a release's own line had no direct requirements to index.
 
