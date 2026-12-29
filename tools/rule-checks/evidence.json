@@ -13214,6 +13214,11 @@
       "at": "2026-12-28"
     },
     {
+      "url": "https://index.crates.io/ae/s-/aes-gcm",
+      "sha256": "e9adb866979f7d602180b8016650c56d166ca82d26c7d005a725a54b89b799ed",
+      "at": "2026-12-28"
+    },
+    {
       "url": "https://index.crates.io/by/te/bytes",
       "sha256": "a677bda24f329319071fa6de2e6dd6f4f21e6e73f0e8d0309abfbbee9951b87d",
       "at": "2026-12-22"
@@ -21684,6 +21689,18 @@
       "at": "2026-12-09",
       "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/066da94a7793bf6b966164ce6c85771818440218/importer-evidence/reverify/2026-12-09/eeea15a115284c9a77a0af2b9e1eb83325fefef9b56c1aafc55a9532b4807e17.snapshot",
       "sha256": "eeea15a115284c9a77a0af2b9e1eb83325fefef9b56c1aafc55a9532b4807e17"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/1076615fd3f1e21d0ce1b95cef31fa8e860eccdc/importer-evidence/registries-rest/2026-12-29/e22e8700d43ab59656a72e1d1f44d226044f66254d2e98549ec425efdb5faca3",
+      "sha256": "e22e8700d43ab59656a72e1d1f44d226044f66254d2e98549ec425efdb5faca3",
+      "at": "2026-12-29",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/1076615fd3f1e21d0ce1b95cef31fa8e860eccdc/importer-evidence/registries-rest/2026-12-29/e22e8700d43ab59656a72e1d1f44d226044f66254d2e98549ec425efdb5faca3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/1076615fd3f1e21d0ce1b95cef31fa8e860eccdc/importer-evidence/registries-rest/2026-12-29/e9adb866979f7d602180b8016650c56d166ca82d26c7d005a725a54b89b799ed",
+      "sha256": "e9adb866979f7d602180b8016650c56d166ca82d26c7d005a725a54b89b799ed",
+      "at": "2026-12-29",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/1076615fd3f1e21d0ce1b95cef31fa8e860eccdc/importer-evidence/registries-rest/2026-12-29/e9adb866979f7d602180b8016650c56d166ca82d26c7d005a725a54b89b799ed"
     },
     {
       "url": "https://raw.githubusercontent.com/velella-sh/ebb/1102790c3a8a05b7ceec6794df75742131e4f39d/importer-evidence/vendor-feeds/2026-12-25/2aaf307262274e0d4564d4ce4d0a5fc85e12ec5306b6a64713e48df72ed75114-429a50a9f5ad87d505c98259eb80d843214481423024a5a526aaa8cc40d6e06e",
@@ -269365,6 +269382,33 @@
         "url": "https://api.osv.dev/v1/vulns/RUSTSEC-2021-0061",
         "sha256": "eac8d160d305c7241a70aaa30a312697c7401cced5f8b66dfed2dbfb41961b96",
         "pointer": "/id"
+      }
+    ],
+    "rust.crate.aes-gcm.yanked": [
+      {
+        "url": "https://index.crates.io/ae/s-/aes-gcm",
+        "sha256": "e9adb866979f7d602180b8016650c56d166ca82d26c7d005a725a54b89b799ed",
+        "pointer": "/lines/0/yanked"
+      },
+      {
+        "url": "https://index.crates.io/ae/s-/aes-gcm",
+        "sha256": "e9adb866979f7d602180b8016650c56d166ca82d26c7d005a725a54b89b799ed",
+        "pointer": "/lines/1/yanked"
+      },
+      {
+        "url": "https://index.crates.io/ae/s-/aes-gcm",
+        "sha256": "e9adb866979f7d602180b8016650c56d166ca82d26c7d005a725a54b89b799ed",
+        "pointer": "/lines/2/yanked"
+      },
+      {
+        "url": "https://index.crates.io/ae/s-/aes-gcm",
+        "sha256": "e9adb866979f7d602180b8016650c56d166ca82d26c7d005a725a54b89b799ed",
+        "pointer": "/lines/8/yanked"
+      },
+      {
+        "url": "https://index.crates.io/ae/s-/aes-gcm",
+        "sha256": "e9adb866979f7d602180b8016650c56d166ca82d26c7d005a725a54b89b799ed",
+        "pointer": "/lines/9/yanked"
       }
     ],
     "rust.crate.bytes.yanked": [
