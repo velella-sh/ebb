@@ -75,10 +75,10 @@
     "id": "tool-005",
     "category": "mcp-tool",
     "ecosystem": "mixed",
-    "prompt": "Our workflow uses actions/checkout v1. What's its lifecycle verdict?",
+    "prompt": "Our workflow uses actions/checkout v2. What's its lifecycle verdict?",
     "expectTool": "check",
     "toolInput": {
-      "purl": "pkg:github/actions/checkout@v1",
+      "purl": "pkg:github/actions/checkout@v2",
       "as_of": "2026-11-15"
     },
     "expectFact": {

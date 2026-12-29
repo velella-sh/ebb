@@ -31,7 +31,11 @@ for (const [label, evaluate] of [
       status: "version-dependent",
       version: null,
       matches: [],
-      candidateRuleIds: ["github-actions.checkout.node20"],
+      candidateRuleIds: [
+        "github-actions.checkout.node20",
+        "github-actions.checkout.node12",
+        "github-actions.checkout.node16",
+      ],
     });
     assert.deepEqual(evaluate(unknown), { status: "no-data", version: null, matches: [] });
   });
