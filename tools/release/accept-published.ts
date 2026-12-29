@@ -149,7 +149,8 @@ async function engine(): Promise<Scenario | null> {
   const failures: string[] = [];
   const lines = (
     [
-      ["pkg:npm/webpack", "4.47.0", "quiet"],
+      ["pkg:npm/webpack", "4.47.0", "superseded"],
+      ["pkg:npm/request", "2.88.2", "quiet"],
       ["pkg:pypi/pydantic", "1.10.0", "active"],
     ] as const
   ).map(([purl, release, state]) => {
