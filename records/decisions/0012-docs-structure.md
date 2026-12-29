@@ -67,6 +67,7 @@ templates intentionally repeat headings.
 - [/spec/line-index/](/spec/line-index/)
 - [/spec/dependency-graph/](/spec/dependency-graph/)
 - [/spec/tree-at-date/](/spec/tree-at-date/)
+- [/tree-accuracy/](/tree-accuracy/)
 - [/spec/line-states/](/spec/line-states/)
 - [/spec/package-maintenance/](/spec/package-maintenance/)
 - [/open-benchmark/](/open-benchmark/)
@@ -195,6 +196,7 @@ templates intentionally repeat headings.
 | scanners.md | Reached from this map · [/scanners/](/scanners/) |
 | open-benchmark.md | Reached from the comparison page · [/open-benchmark/](/open-benchmark/) |
 | signal-accuracy.md | Reached from the line states specification · [/signal-accuracy/](/signal-accuracy/) |
+| tree-accuracy.md | Reached from the tree at a date specification · [/tree-accuracy/](/tree-accuracy/) |
 | schema-evolution.md | Reached from this map · [/schema-evolution/](/schema-evolution/) |
 | scorecard.md | Reached from this map · [/scorecard/](/scorecard/) |
 | site-data.md | Reached from this map · [/site-data/](/site-data/) |

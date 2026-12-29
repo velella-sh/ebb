@@ -17,6 +17,7 @@ are excluded. The tree keeps independent branches and stops a cycle when the sel
 and version already occur on that path. The result is a snapshot-based projection. Installer
 deduplication, backtracking, lockfiles, platform-specific artifacts, and the historical timing
 of yanks are outside its scope.
+[Measured accuracy](../tree-accuracy.md) says how far the result is from real installs.
 
 | Registry | Resolved | Reported limits |
 | --- | --- | --- |

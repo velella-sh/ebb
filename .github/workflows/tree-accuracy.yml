@@ -1,0 +1,44 @@
+name: Tree accuracy
+
+# Compares resolved dependency trees with real npm, pip and Cargo installs on a disposable runner.
+# No package code runs: scripts are disabled, pip takes wheels only and Cargo does not build.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["tools/tree-accuracy/**", ".github/requirements/tree-accuracy.txt", ".github/workflows/tree-accuracy.yml"]
+
+permissions: {}
+
+concurrency:
+  group: tree-accuracy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  measure:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      EBB_CARGO_NIGHTLY: nightly-2026-11-28
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: |
+          python3 -m pip install --only-binary=:all: --require-hashes -r .github/requirements/tree-accuracy.txt
+      - run: rustup toolchain install "$EBB_CARGO_NIGHTLY" --profile minimal
+      - run: npm run build --silent
+      - run: node dist/tools/tree-accuracy/harness.js run
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: tree-accuracy
+          path: |
+            metrics/tree-accuracy
+            docs/tree-accuracy.md
+          if-no-files-found: error

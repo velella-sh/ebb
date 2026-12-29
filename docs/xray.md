@@ -15,5 +15,5 @@ The result shows the dependency tree of the newest release and the share of it o
 
 An **old** line had no release for a year and has a higher stable line. A **quiet** line had no release for a year and no higher line, and is counted apart. Neither is end of life, and the page recommends no upgrade.
 
-The tree is a projection from registry metadata: the highest version that matches each requirement on the data date, runtime dependencies only. It is not a lockfile. It covers the most downloaded npm packages.
+The tree is a projection from registry metadata: the highest version that matches each requirement on the data date, runtime dependencies only. It is not a lockfile, and [the measured difference](tree-accuracy.md) from real installs says how far apart the two can be. It covers the most downloaded npm packages.
 :::

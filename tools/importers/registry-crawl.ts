@@ -92,7 +92,7 @@ export function releaseLines(registry: CrawlRegistry, releases: readonly Release
   return lines;
 }
 
-function record(
+export function record(
   registry: CrawlRegistry,
   name: string,
   checked: string,
@@ -112,7 +112,7 @@ function record(
   };
 }
 
-function client(registry: CrawlRegistry, options: CrawlOptions) {
+export function client(registry: CrawlRegistry, options: CrawlOptions) {
   const transport = httpTransport({
     request: options.request,
     ...(options.wait && { wait: options.wait }),
@@ -360,12 +360,12 @@ async function nugetPackage(get: Get, name: string, checked: string): Promise<Pa
   return result;
 }
 
-const packages = { npm: npmPackage, pypi: pypiPackage, packagist: packagistPackage, nuget: nugetPackage };
+export const packages = { npm: npmPackage, pypi: pypiPackage, packagist: packagistPackage, nuget: nugetPackage };
 
 /** A database timestamp; one without a zone is UTC. */
 const utc = (value: string) => new Date(/[+Z]/u.test(value) ? value : `${value}Z`).toISOString();
 
-type CargoDependency = {
+export type CargoDependency = {
   name: string;
   range: string;
   optional: boolean;
@@ -374,7 +374,7 @@ type CargoDependency = {
   customFeatures: boolean;
 };
 
-function cargoResolution(
+export function cargoResolution(
   features: Record<string, string[]>,
   dependencies: readonly CargoDependency[],
 ): ResolutionMetadata {

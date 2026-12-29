@@ -6529,6 +6529,27 @@
       "oneOff": false
     },
     {
+      "path": "tools/tree-accuracy/compare.ts",
+      "callers": [
+        "tests/tree-accuracy/compare.test.ts",
+        "tools/tree-accuracy/harness.ts"
+      ],
+      "folder": "tools/tree-accuracy",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/tree-accuracy/harness.ts",
+      "callers": [
+        ".github/workflows/tree-accuracy.yml",
+        "docs/tree-accuracy.md",
+        "tests/tree-accuracy/compare.test.ts"
+      ],
+      "folder": "tools/tree-accuracy",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/vendor-drift/compare.ts",
       "callers": [
         "tests/vendor-drift/vendor-drift.test.ts",
