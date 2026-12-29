@@ -20,7 +20,7 @@ An endoflife.date value never becomes evidence for an Ebb rule. Each disagreemen
 
 Audit date 2026-12-28 · [Download the sample and results](https://github.com/velella-sh/ebb/blob/main/metrics/precision/2026-12-28.json)
 
-Audit 2026-12-28: [coverage](#coverage) 88.0% (2002/2274) of sampled rules could be checked · [correctness](#correctness) 100.0% (2001/2002) of checked rules were right.
+Audit 2026-12-28: [coverage](#coverage) 88.8% (2019/2274) of sampled rules could be checked · [correctness](#correctness) 100.0% (2018/2019) of checked rules were right.
 
 ### Coverage
 
@@ -47,7 +47,7 @@ The [0.2.7 baseline](https://github.com/velella-sh/ebb/blob/v0.2.7/metrics/preci
 | contrib | 1 | 0.0% (0/1) | — | 0.0% | 0.0% to 79.3% | 0 | 1 | — | — | — | — | — | — |
 | dart-1 | 1 | 0.0% (0/1) | — | 0.0% | 0.0% to 79.3% | 0 | 1 | 1 | 0.0% | 90.0% | Hold | below precision floor | — |
 | database-1 | 5 | 100.0% (5/5) | 100.0% (5/5) | 100.0% | 56.6% to 100.0% | 0 | 0 | 5 | 100.0% | 90.0% | Pass | — | — |
-| database-2 | 18 | 0.0% (0/18) | — | 0.0% | 0.0% to 17.6% | 0 | 18 | 18 | 0.0% | 90.0% | Hold | below precision floor | — |
+| database-2 | 18 | 88.9% (16/18) | 100.0% (16/16) | 88.9% | 67.2% to 96.9% | 0 | 2 | 18 | 0.0% | 90.0% | Hold | below precision floor | — |
 | dev-tools | 62 | 75.8% (47/62) | 100.0% (47/47) | 75.8% | 63.8% to 84.8% | 0 | 15 | — | — | 90.0% | Hold | below precision floor | — |
 | distro-alpine | 4 | 100.0% (4/4) | 100.0% (4/4) | 100.0% | 51.0% to 100.0% | 0 | 0 | 3 | 100.0% | 90.0% | Pass | — | — |
 | distro-debian | 2 | 100.0% (2/2) | 100.0% (2/2) | 100.0% | 34.2% to 100.0% | 0 | 0 | 2 | 0.0% | 90.0% | Pass | — | — |
@@ -107,7 +107,7 @@ The [0.2.7 baseline](https://github.com/velella-sh/ebb/blob/v0.2.7/metrics/preci
 | python-release-cycle | 1 | 100.0% (1/1) | 100.0% (1/1) | 100.0% | 20.7% to 100.0% | 0 | 0 | 1 | 0.0% | 90.0% | Pass | — | — |
 | python-release-lines | 69 | 92.8% (64/69) | 100.0% (64/64) | 92.8% | 84.1% to 96.9% | 0 | 5 | — | — | 90.0% | Pass | — | — |
 | rubygems-archived | 2 | 100.0% (2/2) | 100.0% (2/2) | 100.0% | 34.2% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
-| runner-images | 18 | 88.9% (16/18) | 100.0% (16/16) | 88.9% | 67.2% to 96.9% | 0 | 2 | 18 | 0.0% | 90.0% | Hold | below precision floor | — |
+| runner-images | 18 | 94.4% (17/18) | 100.0% (17/17) | 94.4% | 74.2% to 99.0% | 0 | 1 | 18 | 0.0% | 90.0% | Pass | — | — |
 | rust-1 | 1 | 0.0% (0/1) | — | 0.0% | 0.0% to 79.3% | 0 | 1 | 1 | 0.0% | 90.0% | Hold | below precision floor | — |
 | rust-2 | 9 | 100.0% (9/9) | 100.0% (9/9) | 100.0% | 70.1% to 100.0% | 0 | 0 | 4 | 100.0% | 90.0% | Pass | — | — |
 | security-md-lines | 2 | 100.0% (2/2) | 100.0% (2/2) | 100.0% | 34.2% to 100.0% | 0 | 0 | — | — | 90.0% | Pass | — | — |
