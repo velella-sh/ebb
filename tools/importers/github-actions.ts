@@ -186,7 +186,19 @@ const githubActionsImporter = {
     const notes: string[] = [];
     const upToDate: string[] = [];
 
-    for (const action of [...new Set([...ACTION_CANDIDATES, ...additional])].sort()) {
+    const actions = new Map<string, string>();
+    for (const action of [...ACTION_CANDIDATES, ...additional])
+      if (!actions.has(action.toLowerCase())) actions.set(action.toLowerCase(), action);
+    const repoNames = [...actions.keys()].map((action) => action.split("/")[1]);
+    // Actions that share a repository name need the owner in their rule id; GitHub's own keeps the short one.
+    // shortcut: a later namesake renames a short id already in the registry, pin ids when one is reported.
+    const idName = (action: string) => {
+      const [owner, repo] = action.toLowerCase().split("/");
+      const shared = repoNames.filter((name) => name === repo).length > 1;
+      return shared && owner !== "actions" ? `${owner}.${repo}` : repo!;
+    };
+
+    for (const action of [...actions.values()].sort()) {
       if (!ACTION_NAME.test(action)) {
         notes.push(`Skipped ${action}: not an owner/repo action name.`);
         continue;
@@ -230,7 +242,6 @@ const githubActionsImporter = {
         continue;
       }
 
-      const repo = action.split("/")[1]!;
       const manifestSource = ({ tag, file }: Tagged) => ({
         title: `${action} ${tag} action manifest`,
         url: `https://raw.githubusercontent.com/${action}/${tag}/${file}`,
@@ -244,7 +255,7 @@ const githubActionsImporter = {
           [start, ...boundaries, target, ...moving].map((entry) => [entry.tag, manifestSource(entry)]),
         );
         rules.push({
-          id: `github-actions.${repo.toLowerCase()}.${using}`,
+          id: `github-actions.${idName(action)}.${using}`,
           ecosystem: "github-actions",
           purl: `pkg:github/${action.toLowerCase()}`,
           vers: `vers:semver/${constraints.join("|")}`,
