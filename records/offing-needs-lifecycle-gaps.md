@@ -69,6 +69,26 @@ have rules, as does 2021.3. The [2022 LTS page](https://unity.com/releases/2022-
 ran "until mid-2024", which names no month and no end of support. No end statement was found for 2020.3 and
 older. Update releases (6.1, 6.2 and so on) are not LTS lines. No further Unity rules added.
 
+## Unity and Unreal Engine, second search (#3433, #3434)
+
+Checked on 2026-12-29.
+
+- [2020.3.47f1 release notes](https://unity.com/releases/editor/whats-new/2020.3.47f1): "2020.3 will reach the end of
+  support in May 2023".
+- [2020.3.48f1 release notes](https://unity.com/releases/editor/whats-new/2020.3.48f1): "the 2020.3 LTS stream has
+  reached End-of-Support and 2020.3.48 is the final patch version". 2020.3 now has a rule.
+- Release notes of 2017.4.40f1, 2018.4.36f1, 2019.4.40f1, 2019.4.41f1, 2020.1.17f1, 2020.2.7f1, 2021.2.19f1,
+  2021.3.45f1, 2022.2.21f1, 2022.3.62f1, 2022.3.62f3, 2023.2.20f1, 6000.1.17f1 and 6000.2.15f1 (same URL pattern):
+  no end of support notice.
+- [2019 LTS page](https://unity.com/releases/2019-lts): monthly updates "until mid-2022", which names no day.
+- [2022 LTS page](https://unity.com/releases/2022-lts): "until mid-2024". A forum reply that no further public
+  2022.3 releases are planned is not a source.
+- [Unreal Engine releases](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-releases) and the
+  [5.0 release thread](https://forums.unrealengine.com/t/unreal-engine-5-0-released/512996): no support policy and no
+  end of support statement.
+
+Lines without a rule answer `no-data` with `reason: "support-not-stated"`.
+
 ## Browser extension manifest keys and permissions (#3338)
 
 Rules cover `browser_action` (Chrome, Firefox), `page_action` (Chrome) and `browser_style` (Firefox).

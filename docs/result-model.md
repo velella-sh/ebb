@@ -406,7 +406,7 @@ Example:
 
 - **Stability:** `@experimental`
 - **Type:** `{ url: string; accessedAt: string }` (optional)
-- **Meaning:** The vendor page Ebb read and the UTC day it read it. Present on `ok` and `no-data` answers that a support statement decided, such as GHC, R, Zig, Julia, WordPress and Magento Open Source lines with no end date.
+- **Meaning:** The vendor page Ebb read and the UTC day it read it. Present on `ok` and `no-data` answers that a support statement decided, such as GHC, R, Zig, Julia, Unity, Unreal Engine, WordPress and Magento Open Source lines with no end date.
 
 Example:
 

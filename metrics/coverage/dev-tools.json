@@ -57,10 +57,11 @@
           }
         ]
       },
-      "note": "Standard Unity LTS dates apply to Unity Editor. The 2021.3 rule uses the public Unity 6 launch date. Unity 6.0 and 6.3 preserve month precision. Unity 2022.3 and other editor streams have publication history here.",
+      "note": "Standard Unity LTS dates apply to Unity Editor. The 2020.3 rule preserves month precision from its release notes, and the 2021.3 rule the public Unity 6 launch date. Unity 6.0 and 6.3 preserve month precision. Unity 2022.3 and other editor streams have publication history here and no stated end, so they are unknown.",
       "policySources": [
         "https://unity.com/blog/unity-2021-long-term-support-extended",
         "https://unity.com/releases/unity-6/support",
+        "https://unity.com/releases/editor/whats-new/2020.3.47f1",
         "https://docs.unity3d.com/2022.3/Documentation/Manual/WhatsNew2022LTS.html"
       ],
       "history": {
@@ -91,7 +92,14 @@
         },
         {
           "version": "2022.3.62f1",
-          "status": "ok"
+          "status": "no-data"
+        },
+        {
+          "version": "2020.3.48f1",
+          "status": "unsupported",
+          "ruleId": "infrastructure.unity.end-of-support-2020.3",
+          "date": "2023-05-31",
+          "precision": "month"
         }
       ]
     },

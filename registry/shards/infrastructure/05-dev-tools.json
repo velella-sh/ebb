@@ -5655,6 +5655,119 @@
       "confidence": "confirmed"
     },
     {
+      "id": "infrastructure.unity.end-of-support-2020.3",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:chocolatey/unity",
+      "vers": "vers:intdot/>=2020.3|<2020.4",
+      "event": "end-of-support",
+      "title": "Unity Editor 2020.3 end of support",
+      "summary": "Unity announced that 2020.3 reaches the end of support in May 2023, and the 2020.3.48f1 release notes confirm it.",
+      "severity": "high",
+      "deadline": "2023-05-31",
+      "endOfLifeMonth": "2023-05",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://unity.com/releases/editor/whats-new/2020.3.47f1"
+      },
+      "sources": [
+        {
+          "title": "Unity 2020.3.47f1 release notes",
+          "url": "https://unity.com/releases/editor/whats-new/2020.3.47f1",
+          "accessedAt": "2026-12-29",
+          "archiveUrl": "https://web.archive.org/web/20260910112821id_/https://unity.com/releases/editor/whats-new/2020.3.47f1",
+          "archivedAt": "2026-09-10"
+        },
+        {
+          "title": "Unity 2020.3.48f1 release notes",
+          "url": "https://unity.com/releases/editor/whats-new/2020.3.48f1",
+          "accessedAt": "2026-12-29",
+          "archiveUrl": "https://web.archive.org/web/20260910112821id_/https://unity.com/releases/editor/whats-new/2020.3.48f1",
+          "archivedAt": "2026-09-10"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "observedAt": "2026-12-29",
+        "reviewedAt": "2026-12-29",
+        "reviewer": "ebb-gates@72",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@72"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
       "id": "infrastructure.unity.end-of-life-2021.3",
       "ecosystem": "infrastructure",
       "purl": "pkg:chocolatey/unity",

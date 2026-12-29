@@ -22,6 +22,10 @@ test("a line with no end date is judged by what the vendor says", () => {
   }
   assert.deepEqual(answer("pkg:generic/r", "4.0.0"), unknown);
   assert.deepEqual(answer("pkg:generic/zig", "0.11.0"), unknown);
+  assert.deepEqual(answer("pkg:generic/unreal-engine", "4.27"), unknown);
+  assert.deepEqual(answer("pkg:chocolatey/unity", "2020.3.48f1"), ["unsupported", undefined]);
+  for (const version of ["2022.3.62f1", "6000.4.0f1"])
+    assert.deepEqual(answer("pkg:chocolatey/unity", version), unknown);
 });
 
 test("WordPress and Magento Open Source lines", () => {

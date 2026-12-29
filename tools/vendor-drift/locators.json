@@ -5418,5 +5418,17 @@
         }
       ]
     }
+  ],
+  "https://unity.com/releases/editor/whats-new/2020.3.47f1": [
+    {
+      "kind": "text-near",
+      "pattern": "{line} will reach the end of support in ([A-Z][a-z]+ \\d{4}) when the last patch release of the stream will be published",
+      "targets": [
+        {
+          "ruleId": "infrastructure.unity.end-of-support-2020.3",
+          "line": "2020.3"
+        }
+      ]
+    }
   ]
 }

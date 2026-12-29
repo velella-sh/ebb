@@ -32,6 +32,17 @@ export const supportStatements: ReadonlyMap<string, SupportStatement> = new Map(
       source: read("https://gitlab.haskell.org/ghc/ghc/-/wikis/GHC-Status"),
     },
   ],
+  [
+    "pkg:chocolatey/unity",
+    {
+      listed: "vers:intdot/>=6000.3|<6000.4",
+      source: read("https://unity.com/releases/unity-6/support"),
+    },
+  ],
+  [
+    "pkg:generic/unreal-engine",
+    { source: read("https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-releases") },
+  ],
   ["pkg:generic/r", { source: read("https://developer.r-project.org/") }],
   ["pkg:generic/zig", { source: read("https://ziglang.org/download/") }],
   [
