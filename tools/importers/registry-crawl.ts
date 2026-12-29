@@ -112,11 +112,15 @@ export function record(
   };
 }
 
+/** npm asks for five minutes between two reads of a very large package, which a crawl has time to wait out. */
+const MAX_WAIT_SECONDS = 600;
+
 export function client(registry: CrawlRegistry, options: CrawlOptions) {
   const transport = httpTransport({
     request: options.request,
     ...(options.wait && { wait: options.wait }),
     spacing: () => 1000 / crawlSources[registry].requestsPerSecond,
+    maxWaitSeconds: MAX_WAIT_SECONDS,
   });
   return async function get(url: string, headers: Record<string, string> = {}) {
     const { response, body } = await retryHttp(
@@ -127,10 +131,10 @@ export function client(registry: CrawlRegistry, options: CrawlOptions) {
           60_000,
           true,
         ),
-      { attempts: 3, wait: transport.wait },
+      { attempts: 3, wait: transport.wait, maxWaitSeconds: MAX_WAIT_SECONDS },
     );
     // A long cooldown stops the run. A shorter 429 that outlasts the retries fails this package only.
-    if (response.status === 429 && retrySeconds(response.headers.get("retry-after"), 0) > 120)
+    if (response.status === 429 && retrySeconds(response.headers.get("retry-after"), 0) > MAX_WAIT_SECONDS)
       throw new ImporterError(`Registry crawl paused: HTTP 429 from ${url}.`);
     if (!response.ok && response.status !== 404 && response.status !== 304) {
       const after = response.headers.get("retry-after");

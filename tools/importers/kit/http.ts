@@ -46,11 +46,13 @@ export async function retryHttp(
     wait = delay,
     onResponse,
     retryBody = true,
+    maxWaitSeconds = 120,
   }: {
     attempts: number;
     wait?: (ms: number) => Promise<unknown>;
     onResponse?: (response: Response, seconds: number, last: boolean) => void;
     retryBody?: boolean;
+    maxWaitSeconds?: number;
   },
 ): Promise<HttpRead> {
   for (let attempt = 0; ; attempt++) {
@@ -66,7 +68,7 @@ export async function retryHttp(
     const { response } = result;
     const seconds = retrySeconds(response.headers.get("retry-after"), attempt);
     onResponse?.(response, seconds, last);
-    if (last || seconds > 120 || (response.status !== 429 && response.status < 500)) return result;
+    if (last || seconds > maxWaitSeconds || (response.status !== 429 && response.status < 500)) return result;
     await wait(seconds * 1000);
   }
 }
@@ -79,6 +81,7 @@ export function httpTransport({
   cap = Infinity,
   record,
   onRequest,
+  maxWaitSeconds = 120,
 }: {
   request?: typeof fetch | undefined;
   wait?: (ms: number) => Promise<unknown>;
@@ -86,6 +89,8 @@ export function httpTransport({
   cap?: number;
   record?: ((receipt: ResponseReceipt) => void) | undefined;
   onRequest?: (() => void) | undefined;
+  /** A longer cooldown stops the run instead of being waited out. */
+  maxWaitSeconds?: number;
 } = {}) {
   const next = new Map<string, number>();
   const cooldown = new Map<string, number>();
@@ -95,7 +100,7 @@ export function httpTransport({
     async read(url: string | URL, init: RequestInit, timeoutMs?: number, readMissing = false) {
       const host = new URL(url).host;
       const blockedUntil = cooldown.get(host) ?? 0;
-      if (blockedUntil - Date.now() > 120_000) {
+      if (blockedUntil - Date.now() > maxWaitSeconds * 1000) {
         throw new ImporterError(`Registry scan paused: HTTP 429 cooldown for ${host}.`);
       }
       if (requests >= cap) throw new ImporterError(`Registry scan paused: request cap (${cap}) reached.`);
