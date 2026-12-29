@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52446477741,
+  "lastRun": 52476683874,
   "events": [
     {
       "at": "2026-12-23T16:26:20.799Z",
@@ -148,14 +148,23 @@
       "reasons": [
         "publisher spike: pypi.org"
       ]
+    },
+    {
+      "at": "2026-12-29T14:05:45.735Z",
+      "run": "52476683874",
+      "event": "confirmed",
+      "hash": "2a78f32dab3a322f95aad8c34153b8e1fab4b174a86529036fdcf2d684005a23",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
     "added": "python.package.azure-cognitiveservices-vision-computervision.archived",
-    "changed": "python.package.adal.archived"
+    "changed": "python.package.azure-loganalytics.archived"
   },
   "pending": {
-    "hash": "4781729d2298be4c5d216e6d05b3ae4b5e147a2044b58e9d6d103ae68f0f9c76",
+    "hash": "2a78f32dab3a322f95aad8c34153b8e1fab4b174a86529036fdcf2d684005a23",
     "confirmed": false,
     "items": {
       "python.package.ai-api-client-sdk.archived": "7b32b46ec7be2bee",
