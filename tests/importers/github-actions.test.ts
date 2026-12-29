@@ -6,7 +6,12 @@ import { test } from "node:test";
 import type { RegistryV2 } from "../../src/registry.js";
 import { diffDrafts } from "../../tools/importers/diff.js";
 import { ACTION_CANDIDATES } from "../../tools/importers/github-actions-candidates.js";
-import { ACTION_NAME, githubActionsRuntimeImporter, RETIRED_RUNTIMES } from "../../tools/importers/github-actions.js";
+import {
+  ACTION_NAME,
+  githubActions,
+  githubActionsRuntimeImporter,
+  RETIRED_RUNTIMES,
+} from "../../tools/importers/github-actions.js";
 import { execute, runImporter } from "../../tools/importers/run.js";
 import { withoutAccessDates } from "./evidence.js";
 import { ImporterError } from "../../tools/importers/types.js";
@@ -250,4 +255,23 @@ test("the candidate list holds valid, sorted, distinct owner/repo names", () => 
   for (const name of ACTION_CANDIDATES) assert.match(name, ACTION_NAME, name);
   for (const name of ["", "actions", "actions/", "/checkout", "github/codeql-action/init", "a b/c"])
     assert.doesNotMatch(name, ACTION_NAME, name);
+});
+
+test("actions that share a repository name get distinct rule ids", async () => {
+  const table = Object.fromEntries(
+    ["a-owner/action", "b-owner/action", "actions/labeler", "c-owner/labeler"].map((name) => [
+      name,
+      { "1": "node20", "2": "node24" },
+    ]),
+  );
+  const drafts = await githubActions(Object.keys(table)).import(actions({ ...table }));
+  assert.deepEqual(
+    drafts.rules.map((rule) => rule.id).filter((id) => /action\.|labeler/.test(id)),
+    [
+      "github-actions.a-owner.action.node20",
+      "github-actions.labeler.node20",
+      "github-actions.b-owner.action.node20",
+      "github-actions.c-owner.labeler.node20",
+    ],
+  );
 });
