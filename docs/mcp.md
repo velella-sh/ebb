@@ -150,6 +150,7 @@ The server provides these tools over JSON-RPC 2.0:
 | `replacement_for` | Call for migration options for a specific version. Distinguishes successors, alternatives, upgrades and documented absence. Inspect structured matches for sources and migration steps. |
 | `sources_of` | Call with a rule ID to inspect citations, recorded source health, available archives, review history and migration guidance. |
 | `timeline` | Call to inspect the operational consequences of lifecycle milestones for one component version. Returns evidence-linked milestones and per-operation statuses as of a UTC day. |
+| `first_clean_version` | Call to find the first release of a package that no longer brings in a dependency. Reads a verified local dependency history file, offline. npm, PyPI and Cargo. |
 | `upcoming` | Call to plan upgrades within a window (default 90 days). Returns dated events and sources. When datePrecision is month, display the year and month only. |
 
 ### Common structured fields
@@ -512,6 +513,20 @@ Call to plan upgrades within a window (default 90 days). Returns dated events an
     ]
   }
   ```
+
+---
+
+### `first_clean_version`
+Call to find the first release of a package that no longer brings in a dependency. Reads a verified local dependency history file, offline. npm, PyPI and Cargo.
+
+- **Parameters**:
+  - `purl` *(string, required)*: Versionless package URL to walk.
+  - `dependency` *(string, required)*: Versionless package URL of the dependency, in the same registry.
+  - `graph` *(string, required)*: Path to `ebb-dependency-history-<version>.idx` from a data release. [Verify its signature](data-releases.md) first.
+  - `as_of` *(string, optional)*: Reference date `YYYY-MM-DD`, default today. `asOf` is an alias.
+  - `pythonEnvironment` *(object, optional)*: PEP 508 marker values.
+
+The answer is `firstClean` with a `status`, described in [first clean version](spec/tree-at-date.md#first-clean-version).
 
 ---
 

@@ -825,6 +825,100 @@
         "type": "object"
       }
     },
+    "first_clean_version": {
+      "inputSchema": {
+        "properties": {
+          "asOf": {
+            "type": "string"
+          },
+          "as_of": {
+            "type": "string"
+          },
+          "dependency": {
+            "type": "string"
+          },
+          "graph": {
+            "type": "string"
+          },
+          "purl": {
+            "type": "string"
+          },
+          "pythonEnvironment": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "purl",
+          "dependency",
+          "graph"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "asOf": {
+            "type": "string"
+          },
+          "dataVersion": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dependency": {
+            "type": "string"
+          },
+          "firstClean": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "purl": {
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "unsupported-registry",
+              "history-unavailable",
+              "no-recorded-release-at-date"
+            ]
+          },
+          "reintroduced": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "releases": {
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "dropped",
+              "unverified",
+              "never-dropped",
+              "never-present",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "purl",
+          "dependency",
+          "asOf",
+          "status",
+          "firstClean",
+          "reintroduced",
+          "releases",
+          "dataVersion"
+        ],
+        "type": "object"
+      }
+    },
     "pick_version": {
       "inputSchema": {
         "properties": {

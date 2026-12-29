@@ -103,6 +103,7 @@ assert.deepEqual(Object.keys(root).sort(), [
   "classifyPackageMaintenance",
   "createEbb",
   "decisionDiff",
+  "findFirstCleanVersion",
   "openDependencyGraph",
   "openLineIndex",
   "preload",

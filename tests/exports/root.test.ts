@@ -43,6 +43,7 @@ test("root entry exports only the public functions at runtime", () => {
     "classifyPackageMaintenance",
     "createEbb",
     "decisionDiff",
+    "findFirstCleanVersion",
     "openDependencyGraph",
     "openLineIndex",
     "preload",

@@ -187,6 +187,7 @@ The [MCP server](docs/mcp.md) has setup snippets for Claude Code, Cursor, Codex,
 | `replacement_for`, `pick_version` | What should I use instead, and which version? |
 | `runtime_support` | Is this runtime still supported? |
 | `sources_of`, `decision_diff` | Why, and what changed? |
+| `first_clean_version` | Which release dropped that old dependency? |
 | `predict_eol` | When is it likely to end? |
 
 See the [agent demo](docs/demo/agent.md) and [evaluation report](docs/agent-evals.md).

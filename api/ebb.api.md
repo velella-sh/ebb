@@ -364,6 +364,34 @@ export interface EvidenceSource {
 }
 
 // @public
+export function findFirstCleanVersion(graph: DependencyGraph, purl: string, options: FirstCleanVersionOptions): Promise<FirstCleanVersionResult>;
+
+// @public
+export interface FirstCleanRelease {
+    dependency: "present" | "absent" | "unknown";
+    published: string | null;
+    reasons?: string[];
+    version: string;
+}
+
+// @public
+export interface FirstCleanVersionOptions extends Omit<TreeAtDateOptions, "range"> {
+    dependency: string;
+}
+
+// @public
+export interface FirstCleanVersionResult {
+    asOf: string;
+    dependency: string;
+    firstClean: string | null;
+    purl: string;
+    reason?: "unsupported-registry" | "history-unavailable" | "no-recorded-release-at-date";
+    reintroduced: string[];
+    releases: FirstCleanRelease[];
+    status: "dropped" | "unverified" | "never-dropped" | "never-present" | "unknown";
+}
+
+// @public
 export interface LifecycleConsequencesDocument {
     milestones: ConsequenceMilestone[];
     operations: ConsequenceOperationState[];

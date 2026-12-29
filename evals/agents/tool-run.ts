@@ -41,7 +41,9 @@ export async function runMcpToolEvaluations(output: string): Promise<void> {
 
   const server = new McpServer();
   const response = await server.handleMessage({ jsonrpc: "2.0", id: 1, method: "tools/list" });
-  const { tools } = response?.result as { tools: McpToolDefinition[] };
+  const listed = (response?.result as { tools: McpToolDefinition[] }).tools;
+  // first_clean_version needs a downloaded history file, so the benchmark leaves it out.
+  const tools = listed.filter(({ name }) => name !== "first_clean_version");
   const ajv = new Ajv2020({ strict: false });
   const validators = new Map(tools.map((tool) => [tool.name, ajv.compile(tool.inputSchema)]));
   if (validators.size !== 12) throw new Error("Expected twelve tools in the MCP benchmark server.");

@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
-import { describe, it, test } from "node:test";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { after, before, describe, it, test } from "node:test";
 import { Ajv2020, type AnySchema } from "ajv/dist/2020.js";
 import { McpServer } from "../../src/mcp/index.js";
 import type {
@@ -13,6 +15,7 @@ import type {
 import { commands, standaloneCommands } from "../../src/cli/contract.js";
 import { cliGoldens } from "../../tools/testing/refresh-cli-golden.js";
 import { rpc } from "../../tools/contracts/mcp.js";
+import { historyGraph } from "../first-clean-version/graph.js";
 
 const ajv = new Ajv2020({ strict: false, validateFormats: false, allErrors: true });
 for (const name of [
@@ -90,6 +93,10 @@ test("both versions schemas accept installed-version metadata and legacy output"
 
 describe("MCP tool structured output and outputSchema validation", () => {
   const server = new McpServer();
+  const directory = mkdtempSync(join(tmpdir(), "ebb-graph-"));
+  const graphPath = join(directory, "history.idx");
+  before(async () => writeFileSync(graphPath, await historyGraph()));
+  after(() => rmSync(directory, { recursive: true, force: true }));
 
   it("every registered tool declares an outputSchema", async () => {
     const resp = await server.handleMessage({
@@ -100,7 +107,7 @@ describe("MCP tool structured output and outputSchema validation", () => {
 
     assert.ok(resp && resp.result);
     const tools = (resp.result as { tools: McpToolDefinition[] }).tools;
-    assert.equal(tools.length, 12);
+    assert.equal(tools.length, 13);
     assert.deepEqual(tools.map((tool) => tool.name).sort(), toolCalls.map((fixture) => fixture.name).sort());
 
     for (const tool of tools) {
@@ -124,6 +131,10 @@ describe("MCP tool structured output and outputSchema validation", () => {
         fromData: "bundled",
         toData: "bundled",
       },
+    },
+    {
+      name: "first_clean_version",
+      args: { purl: "pkg:npm/root", dependency: "pkg:npm/old", graph: graphPath, as_of: "2026-01-01" },
     },
     { name: "pick_version", args: { purl: "node", as_of: "2026-11-15" } },
     { name: "predict_eol", args: { purl: "pkg:generic/golang", version: "1.26.0" } },

@@ -15,6 +15,12 @@ export {
   type TreeAtDateResult,
   resolveTreeAtDate,
 } from "./dependency-tree.js";
+export {
+  type FirstCleanRelease,
+  type FirstCleanVersionOptions,
+  type FirstCleanVersionResult,
+  findFirstCleanVersion,
+} from "./first-clean-version.js";
 /**
  * Browser and Edge entry point for `@velella/ebb`.
  * Zero Node.js dependencies; works in Chromium, Firefox, WebKit,
