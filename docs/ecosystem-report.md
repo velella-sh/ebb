@@ -36,7 +36,8 @@ that cannot be dated counts as not old.
 through several paths counts once. The report gives the number of packages whose tree has at least
 one release on an old line, split into superseded and quiet, over all sampled packages that could be
 resolved and over those with at least one dependency. It also gives how many trees hold a release
-whose requirements the crawl lacks, because those trees can hide old lines.
+whose requirements the crawl lacks or cannot resolve, such as a package outside the sample, because
+those trees can hide old lines. The unresolved half of that count was added after the first run.
 
 The numbers are **estimates**. How closely these trees match real installs has
 [not been measured](https://github.com/velella-sh/ebb/issues/3264).

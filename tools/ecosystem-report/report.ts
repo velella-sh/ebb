@@ -5,12 +5,14 @@ import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { gzipSync } from "node:zlib";
+import { deflateSync, gzipSync, inflateSync } from "node:zlib";
+import type { DependencyGraph, DependencyRelease } from "../../src/dependency-graph.js";
 import { releaseLineOf, type ReleaseLineState } from "../../src/line-states.js";
 import { resolveReleases } from "../chokepoints/rank.js";
+import { crawlPackagePurl } from "../importers/line-states.js";
 import { metric } from "../metrics/header.js";
 import { capture, isMain } from "../process/exec.js";
-import { readCrawlPackages } from "../release/build-dependency-graph.js";
+import { historicalReleases, readCrawlPackages } from "../release/build-dependency-graph.js";
 
 const PIN_FILE = "metrics/ecosystem-report/pin.json";
 const SUMMARY_FILE = "metrics/ecosystem-report/npm.json";
@@ -23,15 +25,34 @@ export interface Row {
   dependencies: number;
   superseded: number;
   quiet: number;
-  /** Some release in the tree has no recorded requirements. */
-  unknownEdges: boolean;
+  /** Some release in the tree has requirements the crawl lacks or cannot resolve. */
+  incomplete: boolean;
+}
+
+/** The release histories, packed per package: the published graph file cannot hold all of npm. */
+async function historyGraph(read: () => ReturnType<typeof readCrawlPackages>): Promise<DependencyGraph> {
+  const packed = new Map<string, Buffer>();
+  for await (const { registry, record } of read()) {
+    const lines = Object.entries(record.lines ?? {}).filter(([, { dependencies }]) => dependencies !== undefined);
+    if (!lines.length) continue;
+    const purl = crawlPackagePurl(registry, record.name);
+    const history = historicalReleases(record, purl, lines.map(([line]) => line).sort());
+    packed.set(purl, deflateSync(JSON.stringify([...history.values()].flat())));
+  }
+  return {
+    lookup: async () => null,
+    releases: async (purl) => {
+      const bytes = packed.get(purl);
+      return bytes ? (JSON.parse(inflateSync(bytes).toString()) as DependencyRelease[]) : [];
+    },
+  };
 }
 
 export async function packageRows(
   read: () => ReturnType<typeof readCrawlPackages>,
   asOf: string,
 ): Promise<{ sampled: number; rows: Row[] }> {
-  const { roots, tops, releases, states } = await resolveReleases(read, asOf);
+  const { roots, tops, releases, states } = await resolveReleases(read, asOf, await historyGraph(read));
   const old = new Map<string, ReleaseLineState["state"]>();
   for (const rows of states.values())
     for (const { purl, line, state } of rows) if (state !== "active") old.set(`${purl}\t${line}`, state);
@@ -39,10 +60,10 @@ export async function packageRows(
   const rows = tops.map((top) => {
     const seen = new Set([top]);
     const counts = { superseded: 0, quiet: 0 };
-    let unknownEdges = false;
+    let incomplete = false;
     for (const id of seen) {
       const release = releases.get(id)!;
-      unknownEdges ||= release.unknown;
+      incomplete ||= release.unknown || release.missing;
       for (const child of release.dependencies) seen.add(child);
       if (id === top) continue;
       const state = old.get(`${release.purl}\t${releaseLineOf(release.version)}`);
@@ -50,7 +71,7 @@ export async function packageRows(
     }
     const { purl, version } = releases.get(top)!;
     const name = decodeURIComponent(purl.slice("pkg:npm/".length));
-    return { name, version, dependencies: seen.size - 1, ...counts, unknownEdges };
+    return { name, version, dependencies: seen.size - 1, ...counts, incomplete };
   });
   return { sampled: roots.size, rows };
 }
@@ -63,7 +84,7 @@ export function summarize(rows: readonly Row[]) {
     withOldLine: count((row) => row.superseded + row.quiet > 0),
     withSuperseded: count((row) => row.superseded > 0),
     withQuietOnly: count((row) => row.superseded === 0 && row.quiet > 0),
-    withUnknownEdges: count((row) => row.unknownEdges),
+    incomplete: count((row) => row.incomplete),
   };
 }
 

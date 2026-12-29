@@ -14,20 +14,24 @@ const record = (name: string, version: string, date: string, requirements: Recor
     resolution: { [version]: { requirements } },
   }) satisfies PackageRecord;
 
-test("a tree counts its old dependencies once and never its root", async () => {
+const rowsFor = async (extra: Record<string, string> = {}) => {
   const records = [
     record("app", "1.0.0", "2020-01-01", { a: "^1", b: "^1" }),
-    record("a", "1.0.0", "2026-12-01", { old: "^1" }),
+    record("a", "1.0.0", "2026-12-01", { old: "^1", ...extra }),
     record("b", "1.0.0", "2026-12-01", { old: "^1" }),
     record("old", "1.0.0", "2020-01-01"),
   ];
-  const { sampled, rows } = await packageRows(async function* () {
+  return packageRows(async function* () {
     for (const entry of records) yield { registry: "npm" as const, record: entry };
   }, "2026-12-26");
+};
+
+test("a tree counts its old dependencies once and never its root", async () => {
+  const { sampled, rows } = await rowsFor();
   assert.equal(sampled, 4);
   assert.deepEqual(
     rows.find((row) => row.name === "app"),
-    { name: "app", version: "1.0.0", dependencies: 3, superseded: 0, quiet: 1, unknownEdges: false },
+    { name: "app", version: "1.0.0", dependencies: 3, superseded: 0, quiet: 1, incomplete: false },
   );
   assert.deepEqual(summarize(rows), {
     resolved: 4,
@@ -35,8 +39,16 @@ test("a tree counts its old dependencies once and never its root", async () => {
     withOldLine: 3,
     withSuperseded: 0,
     withQuietOnly: 3,
-    withUnknownEdges: 0,
+    incomplete: 0,
   });
+});
+
+test("a dependency outside the crawl marks every tree above it incomplete", async () => {
+  const { rows } = await rowsFor({ "not-crawled": "^1" });
+  assert.deepEqual(
+    rows.filter((row) => row.incomplete).map((row) => row.name),
+    ["a", "app"],
+  );
 });
 
 test("the published numbers follow from the raw data and the page states them", () => {
