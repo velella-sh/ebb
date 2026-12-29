@@ -1,20 +1,20 @@
 {
   "schemaVersion": "ebb.metrics.v1",
-  "measuredAt": "2026-12-27",
+  "measuredAt": "2026-12-29",
   "commit": null,
-  "at": "2026-12-27",
-  "target": 929,
-  "baseline": 996,
+  "at": "2026-12-29",
+  "target": 981,
+  "baseline": 1048,
   "baselineCounts": {
     "existing-importer": 116,
     "machine-feed": 16,
-    "vendor-locator": 420,
+    "vendor-locator": 472,
     "no-automatable-source": 444
   },
   "counts": {
     "existing-importer": 57,
     "machine-feed": 10,
-    "vendor-locator": 418,
+    "vendor-locator": 470,
     "no-automatable-source": 443
   },
   "adopted": [
@@ -1905,6 +1905,370 @@
       "source": "https://github.com/elixir-lang/elixir/security/policy",
       "class": "no-automatable-source",
       "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "github-actions.checkout.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.checkout.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.setup-node.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.setup-node.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.cache.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.setup-python.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.setup-python.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.setup-go.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.setup-go.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.setup-java.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.setup-java.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.setup-dotnet.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.setup-dotnet.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.github-script.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.github-script.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.labeler.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.labeler.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.stale.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.stale.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.configure-pages.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.deploy-pages.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.create-github-app-token.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.setup-buildx-action.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.setup-buildx-action.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.build-push-action.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.build-push-action.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.login-action.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.login-action.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.setup-qemu-action.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.setup-qemu-action.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.metadata-action.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.metadata-action.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.action-gh-release.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.action-gh-release.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.setup-terraform.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.setup-terraform.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.bake-action.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.bake-action.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.paths-filter.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.paths-filter.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.setup-gcloud.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.setup-gcloud.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.create-pull-request.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.create-pull-request.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.github-pages-deploy-action.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.github-pages-deploy-action.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.ftp-deploy-action.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.ftp-deploy-action.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.github-profile-summary-cards.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.github-profile-summary-cards.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.github-profile-3d-contrib.node12",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+    },
+    {
+      "id": "github-actions.github-profile-3d-contrib.node16",
+      "registry": "registry/github-actions.json",
+      "source": "https://github.blog/changelog/2024-09-25-end-of-life-for-actions-node16/",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
     },
     {
       "id": "github-actions.action-gh-release.node20",
