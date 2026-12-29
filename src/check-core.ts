@@ -35,9 +35,10 @@ import {
 } from "./result.js";
 import { getCompiledVers } from "./vers/compile.js";
 import { checkUnmaintained, loadedUnmaintained, type UnmaintainedEvidence } from "./data-update/unmaintained.js";
-import { parseVersLenient, validateVersVersions, VersError, versContains, versionScheme } from "./vers.js";
-import type { VersRange } from "./vers.js";
-import { coversAfter } from "./vers/covers.js";
+import { parseVersLenient, validateVersVersions, VersError, versionScheme } from "./vers.js";
+import { normalizeVersionInput, rangeCells, ruleMatchesVersion, ruleVersionText } from "./rule-match.js";
+
+export { normalizeVersionInput, ruleMatchesVersion };
 import {
   normalizeSupportContext,
   resolveSupportContext,
@@ -161,20 +162,6 @@ export function checkReferenceDay(options?: CheckOptions | string): string | und
 export function versionForCheck(purlOrName: string, version?: string): string | undefined {
   if (version !== undefined || !purlOrName.toLowerCase().startsWith("pkg:")) return version;
   return parsePurl(normalizePurl(purlOrName)).version;
-}
-
-function trimVersionPrefix(version: string): string {
-  return version.trim().replace(/^[vV]/, "");
-}
-
-/**
- * Trims whitespace, drops a leading `v`, and strips build metadata (`+…`)
- * so common spellings compare the same. Does not change `versContains`.
- */
-export function normalizeVersionInput(version: string): string {
-  const value = trimVersionPrefix(version);
-  const plus = value.indexOf("+");
-  return plus === -1 ? value : value.slice(0, plus);
 }
 
 let rulesByIdentity: Map<string, RegistryV2Rule[]> | undefined;
@@ -366,26 +353,12 @@ const checkEventByLifecycle: Record<LifecycleEvent, CheckEvent> = {
 /** Most serious event first — shared by `status` and match ordering. */
 const statusPrecedence: readonly CheckEvent[] = lifecycleEventPrecedence.map((event) => checkEventByLifecycle[event]);
 
-/** Schemes whose versions keep `+`, `~`, and epochs that {@link normalizeVersionInput} would remove. */
-const RAW_VERSION_SCHEMES: ReadonlySet<string> = new Set(["pypi", "deb", "rpm", "apk", "lexicographic"]);
-
 const FINISHED_LINE_EVENTS: ReadonlySet<LifecycleEvent> = new Set([
   "end-of-life",
   "end-of-support",
   "removed",
   "end-of-extended-support",
 ]);
-
-function ruleVersionText(scheme: string, version: string, normalizedVersion: string): string {
-  if (scheme === "maven") return trimVersionPrefix(version);
-  return RAW_VERSION_SCHEMES.has(scheme) ? version : normalizedVersion;
-}
-
-/** @internal Match with the rule's scheme, retaining significant PEP 440 local labels and distro revisions. */
-export function ruleMatchesVersion(rule: RegistryV2Rule, version: string, normalizedVersion: string): boolean {
-  const range = getCompiledVers(rule);
-  return versContains(range, ruleVersionText(range.scheme, version, normalizedVersion));
-}
 
 /**
  * @internal True when an unmatched version sorts before the lower bound of every finished release line.
@@ -698,22 +671,6 @@ export interface RangeCheckResult {
 }
 
 /**
- * Splits the version line at every constraint of `ranges` into points and the open gaps between them.
- * Membership in any of the ranges is constant inside each cell. Returns one `contains` test per cell.
- */
-function rangeCells(ranges: readonly VersRange[], scheme: ReturnType<typeof versionScheme>) {
-  const { compare } = scheme;
-  const boundaries = ranges.flatMap((range) => range.constraints.map(({ version }) => version));
-  return [
-    (range: VersRange) => coversAfter(range, compare),
-    ...boundaries.flatMap((boundary) => [
-      (range: VersRange) => versContains(range, boundary),
-      (range: VersRange) => coversAfter(range, compare, boundary),
-    ]),
-  ];
-}
-
-/**
  * Judges a declared VERS range, such as `vers:npm/>=2.0.0|<3.0.0`, against the active lifecycle rules.
  * Offline and synchronous, like {@link check}.
  * A range is `affected` when the matching rules cover all of it, `partly-affected` when they cover
@@ -733,7 +690,7 @@ export function checkRange(purlOrName: string, range: string, options?: CheckOpt
     .filter(({ compiled }) => compiled.all || versionScheme(compiled.scheme) === scheme);
   const listed = statement?.listed === undefined ? undefined : parseVersLenient(statement.listed);
   const bounds = [declared, ...comparable.map(({ compiled }) => compiled), ...(listed ? [listed] : [])];
-  const cells = rangeCells(bounds, scheme).filter((contains) => contains(declared));
+  const cells = rangeCells(declared, bounds);
   const hits = comparable
     .map(({ rule, compiled }) => ({ rule, covered: cells.map((contains) => contains(compiled)) }))
     .filter(({ covered }) => covered.includes(true));

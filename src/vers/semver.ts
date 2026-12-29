@@ -120,6 +120,14 @@ function parseForScheme(value: string): ParsedSemver {
   throw new VersError(`Invalid semver version "${value}".`);
 }
 
+/** @internal The release a version belongs to, and the first stable version above it. */
+export function semverRelease(version: string) {
+  const { major, minor, patch, prerelease } = parseForScheme(version);
+  const pre = prerelease.length > 0;
+  const release = `${major}.${minor}.${patch}`;
+  return { pre, release, next: pre ? release : `${major}.${minor}.${patch + 1}` };
+}
+
 function parseStrict(value: string): ParsedSemver {
   const parsed = parseSemverParts(value, true);
   if (!parsed) throw new VersError(`Invalid semver version "${value}".`);

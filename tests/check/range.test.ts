@@ -69,3 +69,19 @@ test("an invalid range is rejected", () => {
     assert.throws(() => checkRange("pkg:npm/example", range), VersError, range);
   }
 });
+
+test("checkRange does not count prereleases an npm range cannot pick", () => {
+  setDataLoader(
+    createJsonLoader({
+      ...Object.fromEntries(
+        BUNDLED_ECOSYSTEMS.map((name) => [name, { schemaVersion: "ebb.registry.v2", ecosystem: name, rules: [] }]),
+      ),
+      npm: {
+        schemaVersion: "ebb.registry.v2",
+        ecosystem: "npm",
+        rules: [rule("pkg:npm/example", "npm")("vers:npm/7.18.6|7.21.4-esm", 0)],
+      },
+    }),
+  );
+  assert.equal(checkRange("pkg:npm/example", "vers:npm/>=7.18.7").status, "unaffected");
+});

@@ -672,7 +672,7 @@ test("extension rule pages preserve scope, citations, date precision and migrati
   await generateSiteData({ outDir: from, dataVersion: version, rules });
   await writeSitePages({ from, out, version, rules });
   const pages = JSON.parse(await readFile(join(out, "rules.json"), "utf8"));
-  assert.equal(pages.length, 9);
+  assert.equal(pages.length, 12);
   for (const page of pages) {
     const rule = rules.find((r) => r.id === page.id)!;
     assert.deepEqual(

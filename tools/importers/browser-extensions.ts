@@ -9,6 +9,9 @@ export const extensionSources = {
   release: "https://developer.chrome.com/release-notes/139.md",
   availability: google + "mv2/reference/browserAction.md",
   migration: google + "develop/migrate/api-calls.md",
+  // developer.chrome.com refuses automated reads of this page, so Ebb reads Google's own source for it.
+  serviceWorker:
+    "https://raw.githubusercontent.com/GoogleChrome/developer.chrome.com/c3430fa52f4a9140873be6313e06ae27786059fd/site/en/docs/extensions/migrating/to-service-workers/index.md",
   edge: microsoft + "manifest-v3.md",
   apis: microsoft + "api-support.md",
   firefox:
@@ -125,7 +128,7 @@ export function extensionDrafts(responses: Responses) {
     drafts.push({
       keys,
       claim: {
-        id: "browser-extension." + browser + ".manifest-key." + name.replaceAll("_", "-"),
+        id: "browser-extension." + browser + ".manifest-key." + name.replaceAll(/[._]/g, "-"),
         purl: base + name,
         vers: "vers:intdot/3",
         ...details,
@@ -173,6 +176,45 @@ export function extensionDrafts(responses: Responses) {
       replacement: "Extension-provided CSS",
     });
   }
+  if (read("serviceWorker").includes("In Manifest V3, background pages are replaced by a *service worker*.")) {
+    const serviceWorker = {
+      replacement: "background.service_worker",
+      replacements: [
+        {
+          purl: prefix + "chrome/manifest-key/background.service_worker",
+          name: "background.service_worker",
+          kind: "successor" as const,
+        },
+      ],
+    };
+    for (const [name, statement, details] of [
+      ["background.scripts", 'Replace `"background.scripts"` with `"background.service_worker"`', serviceWorker],
+      ["background.page", 'replacing the `"background.page"`', serviceWorker],
+      [
+        "background.persistent",
+        'Remove `"background.persistent"` from the `manifest.json`.',
+        {
+          noSuccessor: { reason: "vendor-names-none" as const, source: extensionSources.serviceWorker },
+        },
+      ],
+    ] as const) {
+      if (!read("serviceWorker").includes(statement)) continue;
+      key("chrome", ["serviceWorker"], name, {
+        event: "removed",
+        singleSource: {
+          reason: "second-source-unavailable",
+          note: "developer.chrome.com refused automated reads (HTTP 403), and Google's repository source of the service worker migration page is the only Chrome statement recorded.",
+        },
+        title: "Chrome Manifest V3 drops the " + name + " key",
+        summary: details.replacement
+          ? 'Chrome replaces background pages with a service worker in Manifest V3. Use "background.service_worker" instead of "' +
+            name +
+            '".'
+          : 'Chrome directs Manifest V3 extensions to remove "' + name + '" from the manifest.',
+        ...details,
+      });
+    }
+  }
   return drafts;
 }
 
@@ -191,6 +233,7 @@ export function extensionClaim(rule: RegistryV2Rule, captures: Responses) {
   if (
     rule.deadline !== claim.deadline ||
     rule.endOfLifeMonth !== claim.endOfLifeMonth ||
+    rule.replacement !== claim.replacement ||
     !isDeepStrictEqual(rule.usage, claim.usage)
   )
     return;
