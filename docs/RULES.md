@@ -444,7 +444,7 @@ If the source's wording fits two events, use the earlier one and quote the sourc
 
 ### Lines with no end date
 
-A missing date is neither an end nor a sign of support. Write an undated `end-of-support` rule only when the vendor says that only the named lines are supported, and an undated `deprecated` rule when the vendor says a line is not recommended and gets no further release. A list of maintained lines that does not exclude the rest, a release cycle description or a minimum support window supports no rule. [Decision 0015](https://github.com/velella-sh/ebb/blob/main/records/decisions/0015-undated-release-lines.md) records the verdict for each affected product. It also plans a `no-data` answer for lines the vendor says nothing about; `check()` does not give that answer yet.
+A missing date is neither an end nor a sign of support. Write an undated `end-of-support` rule only when the vendor says that only the named lines are supported, and an undated `deprecated` rule when the vendor says a line is not recommended and gets no further release. A list of maintained lines that does not exclude the rest, a release cycle description or a minimum support window supports no rule. [Decision 0015](https://github.com/velella-sh/ebb/blob/main/records/decisions/0015-undated-release-lines.md) records the verdict for each affected product. A registry records what a vendor says in `supportStatements`: the component `purl`, the `listed` VERS range of supported lines when the vendor names any, and the `source` URL with the day it was read. `check()` answers `no-data` with `reason: "support-not-stated"` for a line that no rule matches and the statement does not list.
 
 ### Deadline evidence
 

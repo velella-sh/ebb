@@ -147,7 +147,9 @@ export const checkTool: McpTool = {
         const unknownMessage =
           rawResult.reason === "before-oldest-line"
             ? `Version ${version} is older than the oldest finished release line Ebb knows for this component (${purl}). This is not proof of support. Ebb knows ${ecoInfo.count} rules for the ${ecoInfo.ecosystem} ecosystem.`
-            : `Ebb has no rule for this component (${purl}). This is not proof of support. Ebb knows ${ecoInfo.count} rules for the ${ecoInfo.ecosystem} ecosystem.`;
+            : rawResult.reason === "support-not-stated"
+              ? `The vendor does not say whether version ${version} of ${purl} is supported (${rawResult.supportStatement?.url}). This is not proof of support.`
+              : `Ebb has no rule for this component (${purl}). This is not proof of support. Ebb knows ${ecoInfo.count} rules for the ${ecoInfo.ecosystem} ecosystem.`;
         const payload = {
           ...result,
           message: unknownMessage,

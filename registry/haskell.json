@@ -4,6 +4,16 @@
   "freshness": {
     "maxReviewAgeDays": 90
   },
+  "supportStatements": [
+    {
+      "purl": "pkg:generic/ghc",
+      "listed": "vers:semver/>=9.6.0|<9.15.0-0",
+      "source": {
+        "url": "https://gitlab.haskell.org/ghc/ghc/-/wikis/GHC-Status",
+        "accessedAt": "2026-12-29"
+      }
+    }
+  ],
   "rules": [
     {
       "id": "haskell.hackage.aern-basics.deprecated",
@@ -700,6 +710,110 @@
           { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
           { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "haskell.ghc.deprecated-9.2",
+      "ecosystem": "haskell",
+      "purl": "pkg:generic/ghc",
+      "vers": "vers:semver/>=9.2.0|<9.3.0",
+      "event": "deprecated",
+      "title": "GHC 9.2 is not recommended for use",
+      "summary": "The GHC project marks 9.2 as not recommended for use and lists no next release.",
+      "severity": "medium",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://gitlab.haskell.org/ghc/ghc/-/wikis/GHC-Status",
+        "checkedAt": "2026-12-29"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://gitlab.haskell.org/ghc/ghc/-/wikis/GHC-Status"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only the GHC project states the status of its release series."
+      },
+      "sources": [
+        {
+          "title": "GHC versions: downloading and status",
+          "url": "https://gitlab.haskell.org/ghc/ghc/-/wikis/GHC-Status",
+          "accessedAt": "2026-12-29",
+          "archiveUrl": "https://web.archive.org/web/20260714185642id_/https://gitlab.haskell.org/ghc/ghc/-/wikis/GHC-Status",
+          "archivedAt": "2026-07-14"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-29",
+        "reviewedAt": "2026-12-29",
+        "reviewer": "ebb-gates@71",
+        "method": "upstream",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-29", "tool": "ebb-gates@71" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-29", "tool": "ebb-gates@71" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-29", "tool": "ebb-gates@71" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-29", "tool": "ebb-gates@71" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-29", "tool": "ebb-gates@71" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-29", "tool": "ebb-gates@71" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-29", "tool": "ebb-gates@71" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-29", "tool": "ebb-gates@71" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-29", "tool": "ebb-gates@71" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-29", "tool": "ebb-gates@71" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-29", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "haskell.ghc.deprecated-9.4",
+      "ecosystem": "haskell",
+      "purl": "pkg:generic/ghc",
+      "vers": "vers:semver/>=9.4.0|<9.5.0",
+      "event": "deprecated",
+      "title": "GHC 9.4 is not recommended for use",
+      "summary": "The GHC project marks 9.4 as not recommended for use and lists no next release.",
+      "severity": "medium",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://gitlab.haskell.org/ghc/ghc/-/wikis/GHC-Status",
+        "checkedAt": "2026-12-29"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://gitlab.haskell.org/ghc/ghc/-/wikis/GHC-Status"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only the GHC project states the status of its release series."
+      },
+      "sources": [
+        {
+          "title": "GHC versions: downloading and status",
+          "url": "https://gitlab.haskell.org/ghc/ghc/-/wikis/GHC-Status",
+          "accessedAt": "2026-12-29",
+          "archiveUrl": "https://web.archive.org/web/20260714185642id_/https://gitlab.haskell.org/ghc/ghc/-/wikis/GHC-Status",
+          "archivedAt": "2026-07-14"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-29",
+        "reviewedAt": "2026-12-29",
+        "reviewer": "ebb-gates@71",
+        "method": "upstream",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-29", "tool": "ebb-gates@71" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-29", "tool": "ebb-gates@71" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-29", "tool": "ebb-gates@71" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-29", "tool": "ebb-gates@71" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-29", "tool": "ebb-gates@71" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-29", "tool": "ebb-gates@71" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-29", "tool": "ebb-gates@71" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-29", "tool": "ebb-gates@71" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-29", "tool": "ebb-gates@71" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-29", "tool": "ebb-gates@71" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-29", "tool": "ebb-gates-authority@15" }
         ]
       },
       "confidence": "confirmed"

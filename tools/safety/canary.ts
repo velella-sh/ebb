@@ -211,6 +211,14 @@ export function preservesVectors(before: unknown, after: unknown) {
     ) {
       rest.expected = { ...rest.expected, status: "unknown", reason: "before-oldest-line" };
     }
+    // Decision 0015: a line the vendor says nothing about is unknown, not unmatched.
+    if (
+      rest.expected?.status === "no-match" &&
+      next.expected?.status === "unknown" &&
+      next.expected.reason === "support-not-stated"
+    ) {
+      rest.expected = { ...rest.expected, status: "unknown", reason: "support-not-stated" };
+    }
     return (
       nextId === id &&
       isDeepStrictEqual(rest, next) &&

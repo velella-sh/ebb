@@ -18,13 +18,14 @@ Stability tags on `CheckResult` and `CheckMatch` match the JSDoc annotations in 
 | Field | Type | Stability | Meaning |
 | --- | --- | --- | --- |
 | `schemaVersion` | `1` | `@stable` | Fixed version number of this result model (`RESULT_SCHEMA_VERSION`). |
-| `status` | `"ok" \| "deprecated" \| "unsupported" \| "end-of-life" \| "removed" \| "scheduled" \| "no-data"` | `@stable` | Primary verdict. With no matching rule, `"ok"` for a known component outside the older-line rule and `"no-data"` for one with no rules or a version before the oldest finished line (`reason: "before-oldest-line"`); otherwise the most serious matching event (short names; see mapping below). |
+| `status` | `"ok" \| "deprecated" \| "unsupported" \| "end-of-life" \| "removed" \| "scheduled" \| "no-data"` | `@stable` | Primary verdict. With no matching rule, `"ok"` for a known component outside the older-line rule and `"no-data"` for one with no rules, a version before the oldest finished line (`reason: "before-oldest-line"`) or a line the vendor says nothing about (`reason: "support-not-stated"`); otherwise the most serious matching event (short names; see mapping below). |
 | `matches` | `CheckMatch[]` | `@stable` | Every matching rule, ordered by event seriousness then earliest date. Empty when `status` is `"ok"` or `"no-data"`. |
 | `version` | `string` | `@stable` | The version argument exactly as passed to `check` (not normalised). |
 | `asOf` | `string` (optional) | `@experimental` | The day `daysLeft` is measured from (`YYYY-MM-DD`), when supplied. Omitted for the two-argument call. |
 | `extendedSupportUntil` | `string` (optional) | `@experimental` | Date (`YYYY-MM-DD`) when extended or commercial support ends, when the component has extended support. |
 | `coverage` | `"none"` (optional) | `@experimental` | `"none"` when no rule is known for the component identity at any version, so `status` is `"no-data"`, which is not evidence of support. Omitted when the component has rules. |
-| `reason` | `"before-oldest-line"` (optional) | `@experimental` | Machine-readable reason for a `"no-data"` answer on a known component: the version sorts before the oldest finished release line. No deadline is synthesized. |
+| `reason` | `"before-oldest-line" \| "support-not-stated"` (optional) | `@experimental` | Machine-readable reason for a `"no-data"` answer: the version sorts before the oldest finished release line, or the vendor's recorded support statement says nothing about it. No deadline is synthesized. |
+| `supportStatement` | `{ url, accessedAt }` (optional) | `@experimental` | The vendor page a support statement was read from, when it decided the answer. |
 | `unmaintainedEvidence` | `UnmaintainedEvidence[]` (optional) | `@experimental` | Source-backed maintenance observations for this package. |
 | `runtimeSupport` | `RuntimeSupport` (optional) | `@experimental` | Latest release and runtime sources on the observation day. |
 | `lineState` | `ReleaseLineState` (optional) | `@experimental` | Activity of the version's [release line](spec/line-states.md) from `options.lineStates`. It never changes `status`. |
@@ -392,13 +393,25 @@ Example:
 ### `reason`
 
 - **Stability:** `@experimental`
-- **Type:** `"before-oldest-line"` (optional)
-- **Meaning:** Present when `status` is `"no-data"` and the component has rules, but the version sorts before the oldest finished release line. The matches stay empty and no deadline is synthesized. [ELF-MATCH-08](https://velella.sh/ebb/spec/matching/#elf-match-08)
+- **Type:** `"before-oldest-line" | "support-not-stated"` (optional)
+- **Meaning:** Present when `status` is `"no-data"` for a known component. `"before-oldest-line"`: the version sorts before the oldest finished release line ([ELF-MATCH-08](https://velella.sh/ebb/spec/matching/#elf-match-08)). `"support-not-stated"`: the vendor's recorded support statement says nothing about this line. The matches stay empty and no deadline is synthesized.
 
 Example:
 
 ```json
 "before-oldest-line"
+```
+
+### `supportStatement`
+
+- **Stability:** `@experimental`
+- **Type:** `{ url: string; accessedAt: string }` (optional)
+- **Meaning:** The vendor page Ebb read and the UTC day it read it. Present on `ok` and `no-data` answers that a support statement decided, such as GHC, R, Zig and Julia lines with no end date.
+
+Example:
+
+```json
+{ "url": "https://ziglang.org/download/", "accessedAt": "2026-12-29" }
 ```
 
 ### `runtimeSupport`

@@ -32,7 +32,9 @@ export function formatCheckText(
       result.status === "no-data"
         ? result.reason === "before-oldest-line"
           ? `${c.yellow("?")} ${purl}@${version}: no-data\n  This version is older than the oldest finished release line Ebb knows for this component. This is not evidence of support.`
-          : `${c.yellow("?")} ${purl}@${version}: no-data\n  Ebb has no lifecycle data for this component. This is not evidence of support.`
+          : result.reason === "support-not-stated"
+            ? `${c.yellow("?")} ${purl}@${version}: no-data\n  The vendor does not say whether this release line is supported (${result.supportStatement?.url}). This is not evidence of support.`
+            : `${c.yellow("?")} ${purl}@${version}: no-data\n  Ebb has no lifecycle data for this component. This is not evidence of support.`
         : `${c.green("✓")} ${purl}@${version} is ok`,
     );
     lines.push(...maintenanceLines(result.unmaintainedEvidence).map((line) => `  ${line}`));

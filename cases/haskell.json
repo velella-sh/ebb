@@ -84,6 +84,21 @@
       "purl": "pkg:hackage/crypton",
       "version": "1.0.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:generic/ghc",
+      "version": "9.2.8",
+      "rules": ["haskell.ghc.deprecated-9.2"]
+    },
+    {
+      "purl": "pkg:generic/ghc",
+      "version": "9.4.8",
+      "rules": ["haskell.ghc.deprecated-9.4"]
+    },
+    {
+      "purl": "pkg:generic/ghc",
+      "version": "9.6.7",
+      "rules": []
     }
   ]
 }

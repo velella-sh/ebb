@@ -1,6 +1,7 @@
 import { checkLineState, type ReleaseLineState } from "./line-states.js";
 import { unpatchedAfterEol } from "./data-update/unpatched.js";
 import { checkRuntimeSupport, loadedRuntimeSupport, type RuntimeSupport } from "./data-update/runtime-support.js";
+import { judgeStatement, loadedSupportStatements, type SupportStatement } from "./support-statement.js";
 import { fullRule, verdictReaders } from "./packed/verdict-rules.js";
 /**
  * `check(purlOrName, version, asOf?)`: one answer for a component's lifecycle status.
@@ -180,6 +181,7 @@ let rulesByIdentity: Map<string, RegistryV2Rule[]> | undefined;
 let allRulesByIdentity: Map<string, RegistryV2Rule[]> | undefined;
 const unmaintainedByIdentity = new Map<string, UnmaintainedEvidence[]>();
 const runtimeIndex = new Map<string, RuntimeSupport>();
+const statementIndex = new Map<string, SupportStatement>();
 const loadedEcosystems = new Set<string>();
 const allIndexedRules: RegistryV2Rule[] = [];
 /** Product catalog for bare-name resolution (same shape lookup builds). */
@@ -216,6 +218,7 @@ function ensureEcosystemsLoaded(ecosystems: Iterable<string>): void {
     allIndexedRules.length = 0;
     unmaintainedByIdentity.clear();
     runtimeIndex.clear();
+    statementIndex.clear();
     loadedEcosystems.clear();
     productCatalog = undefined;
     indexedVersion = version;
@@ -230,6 +233,8 @@ function ensureEcosystemsLoaded(ecosystems: Iterable<string>): void {
     const rules = packed?.rules ?? loadEcosystemSync(ecosystem);
     for (const row of (packed ? packed.runtimeSupport : loadedRuntimeSupport.get(ecosystem)) ?? [])
       runtimeIndex.set(row.purl, row);
+    for (const row of (packed ? packed.supportStatements : loadedSupportStatements.get(ecosystem)) ?? [])
+      statementIndex.set(row.purl, row);
     for (const row of (packed ? packed.unmaintained : loadedUnmaintained.get(ecosystem)) ?? []) {
       const current = unmaintainedByIdentity.get(row.purl) ?? [];
       current.push(...row.evidence);
@@ -312,6 +317,7 @@ interface CheckCandidates {
   matchedVia?: "alias";
   evidence?: readonly UnmaintainedEvidence[] | undefined;
   runtime?: RuntimeSupport | undefined;
+  statement?: SupportStatement | undefined;
 }
 
 function verdictCandidates(
@@ -329,21 +335,24 @@ function verdictCandidates(
     const direct = rulesByIdentity?.get(identity);
     const runtime = runtimeIndex.get(identity);
     const evidence = unmaintainedByIdentity.get(identity);
-    if (direct) return { rules: direct, evidence, runtime };
+    const statement = statementIndex.get(identity);
+    if (direct) return { rules: direct, evidence, runtime, statement };
     return alias && !allRulesByIdentity?.has(identity)
       ? {
           rules: rulesByIdentity?.get(alias) ?? [],
           matchedVia: "alias",
           runtime: runtime ?? runtimeIndex.get(alias),
           evidence: evidence ?? unmaintainedByIdentity.get(alias),
+          statement: statement ?? statementIndex.get(alias),
         }
-      : { rules: [], evidence, runtime };
+      : { rules: [], evidence, runtime, statement };
   }
   const identity = purlIdentity(resolveProductName(purlOrName));
   return {
     rules: rulesByIdentity?.get(identity) ?? [],
     runtime: runtimeIndex.get(identity),
     evidence: unmaintainedByIdentity.get(identity),
+    statement: statementIndex.get(identity),
   };
 }
 
@@ -599,7 +608,7 @@ export function check(
   const explicitContext = typeof options === "object" && options !== null ? options.context : undefined;
   const normalizedSupport = normalizeSupportContext(purlOrName, explicitContext);
   const cpe = isCpeInput(purlOrName) ? resolveCpe(purlOrName) : undefined;
-  const { rules: candidates, matchedVia, evidence, runtime } = verdictCandidates(purlOrName, cpe);
+  const { rules: candidates, matchedVia, evidence, runtime, statement } = verdictCandidates(purlOrName, cpe);
   const version = cpe ? (versionInput ?? cpe.version) : versionForCheck(purlOrName, versionInput);
   if (version === undefined) return checkWithoutVersion(candidates, asOf, matchedVia, evidence, runtime);
   const normalised = resolveVersionForCheck(purlOrName, version);
@@ -646,7 +655,7 @@ export function check(
       });
     }
   }
-  return {
+  const result: CheckResult = {
     schemaVersion: RESULT_SCHEMA_VERSION,
     ...checkUnmaintained(evidence, matchingRules, asOf),
     ...checkRuntimeSupport(runtime, asOf),
@@ -662,6 +671,9 @@ export function check(
       ? checkLineState(options.lineStates, supportContextIdentity(purlOrName, cpe), normalised, asOf)
       : {}),
   };
+  // Assigned afterwards: one more spread in the literal costs memory across large `checkAll` runs.
+  if (statement && reason === undefined) Object.assign(result, judgeStatement(statement, status, normalised));
+  return result;
 }
 
 /** How a declared version range relates to the lifecycle rules of a component. */
@@ -719,13 +731,13 @@ export function checkRange(purlOrName: string, range: string, options?: CheckOpt
   const declared = parseVersLenient(range);
   validateVersVersions(declared);
   const scheme = versionScheme(declared.scheme);
-  const { rules: candidates, matchedVia } = verdictCandidates(purlOrName);
+  const { rules: candidates, matchedVia, statement } = verdictCandidates(purlOrName);
   const comparable = candidates
     .map((rule) => ({ rule, compiled: getCompiledVers(rule) }))
     .filter(({ compiled }) => compiled.all || versionScheme(compiled.scheme) === scheme);
-  const cells = rangeCells([declared, ...comparable.map(({ compiled }) => compiled)], scheme).filter((contains) =>
-    contains(declared),
-  );
+  const listed = statement?.listed === undefined ? undefined : parseVersLenient(statement.listed);
+  const bounds = [declared, ...comparable.map(({ compiled }) => compiled), ...(listed ? [listed] : [])];
+  const cells = rangeCells(bounds, scheme).filter((contains) => contains(declared));
   const hits = comparable
     .map(({ rule, compiled }) => ({ rule, covered: cells.map((contains) => contains(compiled)) }))
     .filter(({ covered }) => covered.includes(true));
@@ -745,6 +757,8 @@ export function checkRange(purlOrName: string, range: string, options?: CheckOpt
   // An incomparable rule could cover what the others leave open, so it cannot be ruled out.
   else if (candidates.length === 0 || comparable.length < candidates.length) status = "no-data";
   else if (hits.length > 0) status = "partly-affected";
+  // "unaffected" would read as supported, so the statement must name every version no rule covers.
+  else if (statement && !(listed && cells.every((contains) => contains(listed)))) status = "no-data";
   return {
     schemaVersion: RESULT_SCHEMA_VERSION,
     status,

@@ -2,6 +2,7 @@ import type { RuntimeSupport } from "../data-update/runtime-support.js";
 import { EbbError } from "../errors.js";
 import { decodeRegistryRule } from "./compact-registry.js";
 import { closeSync, openSync, readFileSync, readSync } from "node:fs";
+import type { SupportStatement } from "../support-statement.js";
 import type { RegistryV2Rule } from "../registry.js";
 import type { UnmaintainedPackage } from "../data-update/unmaintained.js";
 import { ruleEvidence } from "./verdict-rules.js";
@@ -30,6 +31,7 @@ export function readPackedIndex(indexPath: string, registryPath: () => string) {
     dictionary?: string[];
     unmaintained?: UnmaintainedPackage[];
     runtimeSupport?: RuntimeSupport[];
+    supportStatements?: SupportStatement[];
   };
   try {
     index = JSON.parse(readFileSync(indexPath, "utf8")) as typeof index;
@@ -70,5 +72,6 @@ export function readPackedIndex(indexPath: string, registryPath: () => string) {
     rules,
     ...(index.runtimeSupport && { runtimeSupport: index.runtimeSupport }),
     ...(index.unmaintained && { unmaintained: index.unmaintained }),
+    ...(index.supportStatements && { supportStatements: index.supportStatements }),
   };
 }
