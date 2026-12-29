@@ -14,17 +14,27 @@ import type { ImporterContext } from "../../tools/importers/types.js";
 
 const recording = resolve("tests/importers/recordings/github-actions-runtime.json");
 
-/** Serves `runs.using` per action and major; anything not listed is a 404. `file` picks action.yaml instead of action.yml. */
-function actions(
-  table: Record<string, Record<number, string | { using?: string; file?: "action.yaml"; raw?: string } | Error>>,
-  now = "2026-10-15",
-): ImporterContext {
+type Spec = string | { using?: string; file?: "action.yaml"; raw?: string } | Error;
+
+/**
+ * Serves `runs.using` per action and tag; anything not listed is a 404. A bare number is shorthand for the release
+ * `vN.0.0` plus the moving tag `vN`. `file` picks action.yaml instead of action.yml.
+ */
+function actions(table: Record<string, Record<string, Spec>>, now = "2026-10-15"): ImporterContext {
+  const tagsOf = (action: string) =>
+    new Map(
+      Object.entries(table[action] ?? {}).flatMap(([key, spec]) =>
+        /^\d+$/.test(key) ? [[`v${key}.0.0`, spec] as const, [`v${key}`, spec] as const] : [[key, spec] as const],
+      ),
+    );
   return {
     now: new Date(`${now}T12:00:00Z`),
     async fetchText(url) {
-      const match = /^https:\/\/raw\.githubusercontent\.com\/([^/]+\/[^/]+)\/v(\d+)\/(action\.ya?ml)$/.exec(url);
+      const refs = /^https:\/\/github\.com\/([^/]+\/[^/]+)\.git\/info\/refs\?service=git-upload-pack$/.exec(url);
+      if (refs) return [...tagsOf(refs[1]!).keys()].map((tag) => `003f${"a".repeat(40)} refs/tags/${tag}\n`).join("");
+      const match = /^https:\/\/raw\.githubusercontent\.com\/([^/]+\/[^/]+)\/(v[\d.]+)\/(action\.ya?ml)$/.exec(url);
       assert.ok(match, `unexpected URL ${url}`);
-      const entry = table[match[1]!]?.[Number(match[2])];
+      const entry = tagsOf(match[1]!).get(match[2]!);
       if (entry instanceof Error) throw entry;
       const spec = typeof entry === "string" ? { using: entry } : entry;
       if (!spec || (spec.file ?? "action.yml") !== match[3]) throw new ImporterError(`GET ${url} failed: HTTP 404`);
@@ -35,101 +45,41 @@ function actions(
 
 test("drafts a rule for every candidate that still has releases on a retired runtime, from the recording", async () => {
   const drafts = await execute(githubActionsRuntimeImporter, { replay: recording });
-  assert.deepEqual(
-    drafts.rules.map((rule) => [rule.id, rule.vers]),
-    [
-      ["github-actions.cache.node20", "vers:semver/<5.0.0"],
-      ["github-actions.checkout.node20", "vers:semver/<5.0.0"],
-      ["github-actions.download-artifact.node20", "vers:semver/<7.0.0"],
-      ["github-actions.github-script.node20", "vers:semver/<8.0.0"],
-      ["github-actions.labeler.node20", "vers:semver/<6.0.0"],
-      ["github-actions.setup-go.node20", "vers:semver/<6.0.0"],
-      ["github-actions.setup-java.node20", "vers:semver/<5.0.0"],
-      ["github-actions.setup-node.node20", "vers:semver/<5.0.0"],
-      ["github-actions.setup-python.node20", "vers:semver/<6.0.0"],
-      ["github-actions.stale.node20", "vers:semver/<10.0.0"],
-      ["github-actions.upload-artifact.node20", "vers:semver/<6.0.0"],
-    ],
-  );
+  const existing = JSON.parse(await readFile(resolve("registry/github-actions.json"), "utf8")) as RegistryV2;
+  for (const draft of drafts.rules) {
+    const current = existing.rules.find((rule) => rule.id === draft.id);
+    // The registry leaves v1 and v2 of cache and the artifact actions to their service rules.
+    if (current) assert.equal(draft.vers, current.vers, draft.id);
+  }
   const checkout = drafts.rules.find((rule) => rule.id === "github-actions.checkout.node20")!;
   assert.equal(checkout.purl, "pkg:github/actions/checkout");
   assert.equal(checkout.event, "end-of-support");
-  assert.equal(checkout.title, "Unsupported actions/checkout runtime");
+  assert.equal(checkout.title, "Unsupported actions/checkout Node.js 20 runtime");
   assert.equal(
     checkout.summary,
-    "This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners.",
+    "Releases 4.0.0 to 4.4.0 of actions/checkout run on Node.js 20. GitHub removed Node.js 20 from Actions runners on 2026-09-23.",
   );
   assert.equal(checkout.replacement, "actions/checkout@v5 or later");
   assert.equal(checkout.deadline, "2026-09-23");
-  assert.deepEqual(checkout["x-github-actions"], { supportedFromMajor: 5 });
-  assert.deepEqual(withoutAccessDates(checkout.sources), [
-    {
-      title: "Node 20 is no longer available in GitHub Actions",
-      url: "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
-    },
-    { title: "actions/checkout v5 action.yml", url: "https://github.com/actions/checkout/blob/v5/action.yml" },
-  ]);
+  assert.deepEqual(checkout["x-github-actions"], { supportedFromMajor: 5, majorTags: [4] });
+  assert.deepEqual(
+    withoutAccessDates(checkout.sources)
+      .slice(1)
+      .map((source) => source.url.replace("https://raw.githubusercontent.com/actions/checkout/", "")),
+    ["v4.0.0/action.yml", "v5.0.0/action.yml", "v4/action.yml"],
+  );
   assert.equal(checkout.migration, undefined, "action-specific guidance is written by a person");
   assert.deepEqual(drafts.notes, []);
 });
 
-test("reproduces the hand-written rules for checkout, setup-node, and cache", async () => {
+test("reproduces the registry's ranges for checkout, setup-node, and cache", async () => {
   const existing = JSON.parse(await readFile(resolve("registry/github-actions.json"), "utf8")) as RegistryV2;
   const diff = diffDrafts(await execute(githubActionsRuntimeImporter, { replay: recording }), existing);
-  for (const id of ["github-actions.checkout.node20", "github-actions.setup-node.node20"]) {
-    const change = diff.changed.find((entry) => entry.id === id)!;
-    assert.deepEqual([change.dates, change.fields], [[], []], `${id}: only its sources differ`);
-  }
-  const cache = diff.changed.find((entry) => entry.id === "github-actions.cache.node20")!;
-  assert.ok(
-    cache.fields.some((field) => field.field === "vers"),
-    "the registry keeps the node20 band separate from the v1–v2 cache service",
-  );
-  assert.equal(
-    existing.rules.find((rule) => rule.id === "github-actions.cache.node20")!.vers,
-    "vers:semver/>=3.0.0|<5.0.0",
-  );
-  assert.equal(
-    existing.rules.find((rule) => rule.id === "github-actions.cache.service-v1-v2")!.vers,
-    "vers:semver/<3.0.0",
-  );
-  assert.doesNotMatch(
-    existing.rules.find((rule) => rule.id === "github-actions.cache.node20")!.summary,
-    /cache service/,
-  );
-});
-
-test("shows where the registry and the actions' own metadata disagree", async () => {
-  const existing = JSON.parse(await readFile(resolve("registry/github-actions.json"), "utf8")) as RegistryV2;
-  const diff = diffDrafts(await execute(githubActionsRuntimeImporter, { replay: recording }), existing);
-  // The importer still drafts one catch-all from the major tag. The registry splits v1/v2, v3, and the node20 band.
   assert.deepEqual(diff.duplicates, []);
-  assert.equal(
-    existing.rules.find((rule) => rule.id === "github-actions.upload-artifact.v1-v2")!.vers,
-    "vers:semver/<3.0.0",
-  );
-  assert.equal(
-    existing.rules.find((rule) => rule.id === "github-actions.upload-artifact.retired")!.vers,
-    "vers:semver/>=3.0.0|<4.0.0",
-  );
-  assert.equal(
-    existing.rules.find((rule) => rule.id === "github-actions.download-artifact.v1-v2")!.vers,
-    "vers:semver/<3.0.0",
-  );
-  assert.equal(
-    existing.rules.find((rule) => rule.id === "github-actions.download-artifact.retired")!.vers,
-    "vers:semver/>=3.0.0|<4.0.0",
-  );
-  assert.equal(
-    existing.rules.find((rule) => rule.id === "github-actions.upload-artifact.node20")!.vers,
-    "vers:semver/>=4.0.0|<6.0.0",
-  );
-  assert.equal(
-    existing.rules.find((rule) => rule.id === "github-actions.download-artifact.node20")!.vers,
-    "vers:semver/>=4.0.0|<7.0.0",
-  );
-  const upload = diff.changed.find((entry) => entry.id === "github-actions.upload-artifact.node20")!;
-  assert.ok(upload.fields.some((field) => field.field === "vers"));
+  for (const id of ["checkout.node20", "setup-node.node20", "cache.node20"].map((name) => `github-actions.${name}`)) {
+    const change = diff.changed.find((entry) => entry.id === id);
+    assert.deepEqual([change?.dates ?? [], change?.fields.filter((field) => field.field === "vers") ?? []], [[], []]);
+  }
 });
 
 test("a runtime counts as retired on the day GitHub removed it, and the rule follows the calendar", async () => {
@@ -142,16 +92,23 @@ test("a runtime counts as retired on the day GitHub removed it, and the rule fol
 
   const before = await only("2026-09-22");
   const checkoutBefore = before.rules.find((rule) => rule.id === "github-actions.checkout.node16")!;
-  assert.equal(checkoutBefore.vers, "vers:semver/<4.0.0", "Node 20 still works the day before, so v4 is supported");
+  assert.equal(
+    checkoutBefore.vers,
+    "vers:semver/>=3.0.0|<4.0.0",
+    "Node 20 still works the day before, so v4 is supported",
+  );
   assert.equal(checkoutBefore.deadline, "2024-11-12");
   assert.equal(
     checkoutBefore.summary,
-    "This release predates the action's Node.js 20 runtime. GitHub no longer provides Node.js 16 on Actions runners.",
+    "Release 3.0.0 of actions/checkout runs on Node.js 16. GitHub removed Node.js 16 from Actions runners on 2024-11-12.",
   );
   assert.equal(checkoutBefore["x-github-actions"]!.supportedFromMajor, 4);
 
   const onTheDay = await only("2026-09-23");
-  assert.equal(onTheDay.rules.find((rule) => rule.id === "github-actions.checkout.node20")!.vers, "vers:semver/<5.0.0");
+  assert.equal(
+    onTheDay.rules.find((rule) => rule.id === "github-actions.checkout.node20")!.vers,
+    "vers:semver/>=4.0.0|<5.0.0",
+  );
 
   const early = await only("2023-08-13");
   assert.deepEqual(
@@ -181,7 +138,7 @@ test("keeps the retired runtimes table to confirmed, dated, sourced facts", () =
 
 test("handles actions that are not plain JavaScript actions or have nothing to report", async () => {
   const names = ACTION_CANDIDATES;
-  const table: Record<string, Record<number, string>> = {};
+  const table: Record<string, Record<string, string>> = {};
   table[names[0]!] = { 1: "composite", 2: "composite" };
   table[names[1]!] = { 1: "node20", 2: "node24", 3: "node24" }; // an old major on a retired runtime: gets a rule
   table[names[2]!] = { 1: "node24", 2: "node24" }; // nothing retired
@@ -190,7 +147,7 @@ test("handles actions that are not plain JavaScript actions or have nothing to r
   assert.ok(result.notes.includes(`Skipped ${names[0]}: not a JavaScript action (runs.using is composite).`));
   assert.ok(
     result.notes.includes(
-      `Skipped ${names[3]}: no release runs on a supported runtime yet (the latest, v2, uses node20).`,
+      `Skipped ${names[3]}: no release runs on a supported runtime yet (the latest, 2.0.0, uses node20).`,
     ),
   );
   assert.ok(
@@ -200,17 +157,50 @@ test("handles actions that are not plain JavaScript actions or have nothing to r
   );
   assert.ok(result.rules.some((rule) => rule.id.endsWith(".node20") && rule.purl === `pkg:github/${names[1]}`));
   assert.ok(
-    names.slice(4).every((name) => result.notes.includes(`Skipped ${name}: no action.yml was found at any major tag.`)),
+    names
+      .slice(4)
+      .every((name) => result.notes.includes(`Skipped ${name}: no action.yml was found at any release tag.`)),
   );
 });
 
-test("starts the range after Docker and composite majors, which run no Node.js of their own", async () => {
+test("leaves Docker and composite releases out of every Node.js range", async () => {
   const table = Object.fromEntries(
     ACTION_CANDIDATES.map((name) => [name, { 2: "docker", 3: "composite", 4: "node16", 5: "node20", 6: "node24" }]),
   );
   const result = await runImporter(githubActionsRuntimeImporter, actions(table));
-  const rule = result.rules.find((candidate) => candidate.id === "github-actions.checkout.node20")!;
-  assert.equal(rule.vers, "vers:semver/>=4.0.0|<6.0.0");
+  const vers = (id: string) => result.rules.find((rule) => rule.id === `github-actions.checkout.${id}`)!.vers;
+  assert.equal(vers("node16"), "vers:semver/>=4.0.0|<5.0.0");
+  assert.equal(vers("node20"), "vers:semver/>=5.0.0|<6.0.0");
+});
+
+test("splits runtimes that change inside a major, and records what each moving major tag runs", async () => {
+  const table = Object.fromEntries(
+    ACTION_CANDIDATES.map((name) => [
+      name,
+      {
+        "v1.13.0": "node12",
+        "v1.14.0": "node16",
+        "v1.14.1": "node12",
+        "v2.11.1": "node16",
+        "v2.12.0": "node20",
+        "v3.0.0": "node24",
+        v1: "node12",
+        v2: "node16",
+        v3: "node24",
+      },
+    ]),
+  );
+  const result = await runImporter(githubActionsRuntimeImporter, actions(table));
+  const rules = result.rules.filter((rule) => rule.purl === "pkg:github/actions/checkout");
+  assert.deepEqual(
+    rules.map((rule) => [rule.id.split(".").at(-1), rule.vers, rule["x-github-actions"]]),
+    [
+      ["node12", "vers:semver/<1.14.0|>=1.14.1|<2.11.1", { majorTags: [1] }],
+      ["node16", "vers:semver/>=1.14.0|<1.14.1|>=2.11.1|<2.12.0", { majorTags: [2] }],
+      ["node20", "vers:semver/>=2.12.0|<3.0.0", { supportedFromMajor: 3, majorTags: [] }],
+    ],
+  );
+  assert.match(rules[0]!.summary, /^Releases 1\.13\.0 and 1\.14\.1 of actions\/checkout run on Node\.js 12\./);
 });
 
 test("reads action.yaml when an action has no action.yml, and tolerates a missing first major", async () => {
@@ -223,7 +213,7 @@ test("reads action.yaml when an action has no action.yml, and tolerates a missin
   const result = await runImporter(githubActionsRuntimeImporter, actions(table));
   const rule = result.rules.find((candidate) => candidate.id === "github-actions.checkout.node20")!;
   assert.equal(rule.vers, "vers:semver/<3.0.0");
-  assert.equal(rule.sources[1]!.url, "https://github.com/actions/checkout/blob/v3/action.yaml");
+  assert.equal(rule.sources[1]!.url, "https://raw.githubusercontent.com/actions/checkout/v2.0.0/action.yaml");
 });
 
 test("an action's metadata that cannot be read does not decide anything", async () => {
@@ -239,7 +229,10 @@ test("an action's metadata that cannot be read does not decide anything", async 
     ]),
   );
   const result = await runImporter(githubActionsRuntimeImporter, actions(table));
-  assert.equal(result.rules.find((rule) => rule.id === "github-actions.checkout.node20")!.vers, "vers:semver/<4.0.0");
+  assert.equal(
+    result.rules.find((rule) => rule.id === "github-actions.checkout.node20")!.vers,
+    "vers:semver/>=3.0.0|<4.0.0",
+  );
 });
 
 test("any failure other than a missing file stops the run", async () => {

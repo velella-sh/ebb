@@ -77,9 +77,17 @@ function runtimeClaim(rule: RegistryV2Rule, action: string, captures: Captures):
     const included = comparator === "=" || comparator === ">=" || comparator === "<=";
     return at.length > 0 && at.every((manifest) => (manifest.using === runtime) === included);
   });
-  if (!inside.length || !inside.every(({ using }) => using === runtime) || !bounded) return;
+  // A listed major tag needs its own manifest on the runtime: `@v2` may run something else than 2.x releases.
+  const { majorTags = [] } = (rule["x-github-actions"] ?? {}) as { majorTags?: number[] };
+  const tags = majorTags.map((major) =>
+    found.find((manifest) => manifest.using === runtime && manifest.url.split("/")[5] === `v${major}`),
+  );
+  if (!inside.length || !inside.every(({ using }) => using === runtime) || !bounded || tags.includes(undefined)) return;
   return {
-    location: [`${page.url}: ${runtime}`, ...inside.map(({ url, using }) => `${url}: ${using}`)].join("\n"),
+    location: [
+      `${page.url}: ${runtime}`,
+      ...[...new Set([...inside, ...tags])].map((manifest) => `${manifest!.url}: ${manifest!.using}`),
+    ].join("\n"),
     date: states(page.body, rule.deadline),
     authoritative: true,
   };
