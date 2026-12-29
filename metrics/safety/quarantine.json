@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52411494949,
+  "lastRun": 52422149766,
   "events": [
     {
       "at": "2026-12-23T15:59:24.571Z",
@@ -178,14 +178,34 @@
         "publisher spike: github.com/charmbracelet",
         "publisher spike: go.opentelemetry.io/collector"
       ]
+    },
+    {
+      "at": "2026-12-29T04:49:48.679Z",
+      "run": "52422149766",
+      "event": "confirmed",
+      "hash": "9e433bd07b4c8cf4d3b2384b23be170285eeee6798d1b2ae3c4d058c8ed4756d",
+      "reasons": [
+        "publisher spike: github.com/charmbracelet",
+        "publisher spike: go.opentelemetry.io/collector"
+      ]
+    },
+    {
+      "at": "2026-12-29T04:49:48.679Z",
+      "run": "52422149766",
+      "event": "held",
+      "hash": "9e433bd07b4c8cf4d3b2384b23be170285eeee6798d1b2ae3c4d058c8ed4756d",
+      "reasons": [
+        "publisher spike: github.com/charmbracelet",
+        "publisher spike: go.opentelemetry.io/collector"
+      ]
     }
   ],
   "resumeAfterFailures": {
     "changed": "go.module.cloud.google.com.go.storage.retracted"
   },
   "pending": {
-    "hash": "01acc0d3912a04b991f0d6011cbd7d372cc425698f0c2d6819fd14eeaa613a4a",
-    "confirmed": true,
+    "hash": "9e433bd07b4c8cf4d3b2384b23be170285eeee6798d1b2ae3c4d058c8ed4756d",
+    "confirmed": false,
     "items": {
       "go.module.git.sr.ht.nelsam.hel.retracted": "22428606686777dd",
       "go.module.github.com.anacrolix.squirrel.retracted": "019db5d9b539c292",
@@ -307,8 +327,9 @@
       "go.module.go.opentelemetry.io.collector.processor.memorylimiterprocessor.retracted": "2747fbcd4acfff97",
       "go.module.go.opentelemetry.io.otel.log.global.deprecated": "d520ffb37fa952f3",
       "go.module.gopkg.in.datadog.dd.trace.go.v1.retracted": "abc170aea9fa9047",
+      "go.module.gorm.io.driver.mysql.retracted": "90a851f2d655b432",
       "go.module.modernc.org.cc.v4.retracted": "f05766b375d948db",
-      "go.module.charm.land.bubbletea.v2.retracted": "4fce26d164fe46ba",
+      "go.module.charm.land.bubbletea.v2.retracted": "efe7d2a8a74b723d",
       "go.module.charm.land.lipgloss.v2.retracted": "5d2cfbea44a7473e",
       "go.module.cloud.google.com.go.spanner.retracted": "a3e84fb668daab2d",
       "go.module.cloud.google.com.go.storage.retracted": "0091d4eae607f90d",
@@ -405,7 +426,7 @@
       "go.module.github.com.lestrrat.go.jwx.deprecated": "849b9c3bc43541c5",
       "go.module.github.com.lestrrat.go.jwx.retracted": "9b4689e4af59d20c",
       "go.module.github.com.lestrrat.go.jwx.v2.deprecated": "77fc70490c18b50a",
-      "go.module.github.com.lestrrat.go.jwx.v3.retracted": "4ea3e1eb0b0f45c9",
+      "go.module.github.com.lestrrat.go.jwx.v3.retracted": "5d42602ce6d50d80",
       "go.module.github.com.libp2p.go.libp2p.kad.dht.retracted": "297e9dbf1663a2a6",
       "go.module.github.com.libp2p.go.libp2p.retracted": "cbcfeb6fb94dbfd6",
       "go.module.github.com.linode.linodego.retracted": "b1bc2688b6f5275f",
@@ -461,7 +482,7 @@
       "go.module.github.com.u.root.u.root.retracted": "fec801daf0d479e1",
       "go.module.github.com.uudashr.gocognit.retracted": "84ab94063b8a7fb2",
       "go.module.github.com.vektah.gqlparser.v2.retracted": "f3e98329a0cb71d0",
-      "go.module.github.com.volcengine.volcengine.go.sdk.retracted": "3cf59b9259e876b5",
+      "go.module.github.com.volcengine.volcengine.go.sdk.retracted": "d60244cd8ef6c8fa",
       "go.module.github.com.wi2l.jsondiff.retracted": "1e96bb4f29b52b41",
       "go.module.github.com.xanzy.go.gitlab.deprecated": "1534445fd67e317c",
       "go.module.github.com.yandex.cloud.go.sdk.v2.retracted": "6c5447fafe65b0dc",
