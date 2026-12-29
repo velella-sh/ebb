@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52299265419,
+  "lastRun": 52388063963,
   "events": [
     {
       "at": "2026-12-23T16:26:20.799Z",
@@ -103,14 +103,32 @@
       "reasons": [
         "publisher spike: pypi.org"
       ]
+    },
+    {
+      "at": "2026-12-29T00:45:29.063Z",
+      "run": "52388063963",
+      "event": "confirmed",
+      "hash": "8371895bcce1e619a4e6000dc845fea8f9d4627887b521e65fe7d0f33c2070ee",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
+    },
+    {
+      "at": "2026-12-29T00:45:29.063Z",
+      "run": "52388063963",
+      "event": "held",
+      "hash": "8371895bcce1e619a4e6000dc845fea8f9d4627887b521e65fe7d0f33c2070ee",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
-    "added": "python.package.pyevmasm.archived",
-    "changed": "python.package.asyncio-mqtt.archived"
+    "added": "python.package.runware.archived",
+    "changed": "python.package.botbuilder-schema.archived"
   },
   "pending": {
-    "hash": "31f25bedd78d74e94e9ae3c9fcedcfb9f06134162da7a3cb9e26947eb94eeb1f",
+    "hash": "8371895bcce1e619a4e6000dc845fea8f9d4627887b521e65fe7d0f33c2070ee",
     "confirmed": false,
     "items": {
       "python.package.ai-api-client-sdk.archived": "7b32b46ec7be2bee",
@@ -142,6 +160,7 @@
       "python.package.haystack-experimental.archived": "664b35b1ba2ba9e3",
       "python.package.hyper.archived": "66108d6453d1685e",
       "python.package.infisical-python.archived": "204ee4e95eee53a7",
+      "python.package.is-safe-url.archived": "d68cc9e81799afae",
       "python.package.jaeger-client.archived": "36f8480622150507",
       "python.package.jupyter-dash.archived": "3c1e142ac23c83bc",
       "python.package.kuzu.archived": "536a591fd2d09f59",
@@ -182,6 +201,7 @@
       "python.package.theano-pymc.archived": "974bb5eccb8f6a74",
       "python.package.toml-fmt-common.archived": "d8963ddf430b0d73",
       "python.package.urllib3-secure-extra.archived": "2646e428655b0159",
+      "python.package.urlobject.archived": "4364a71a4a332aac",
       "python.package.uv-secure.archived": "8e36dcd033f1058a",
       "python.package.xmlrunner.archived": "eecb53a54a223778",
       "python.package.yaml-rs.archived": "a22937f06f3b54e5",
