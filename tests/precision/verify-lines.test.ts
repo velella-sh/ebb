@@ -196,3 +196,47 @@ test("Debian, Alpine, PowerShell, AKS, Python, RubyGems and runner readers confi
     undefined,
   );
 });
+
+test("Node image lines take the newest end in the release schedule", async () => {
+  const url = "https://nodejs.org/en/about/eol";
+  const schedule = JSON.stringify({
+    v20: { end: "2026-04-30" },
+    v21: { end: "2024-06-01" },
+    v22: { end: "2027-04-30" },
+  });
+  const ask = (deadline: string) =>
+    verifyLines(
+      rule(url, "pkg:docker/library/node", "semver/<22.0.0", "end-of-life", deadline, "A line, such as node:22"),
+      async () => schedule,
+    );
+  assert.equal(await ask("2026-04-30"), "agree");
+  assert.equal(await ask("2024-06-01"), "disagree");
+});
+
+test("MongoDB server releases are read from the server table, and minor ones from the auto upgrade table", async () => {
+  const head = ["Release", "Release Date", "End of Life Date"];
+  const lifecycles =
+    "<h2>MongoDB Atlas Auto Upgrade</h2><style>.a{}</style>" +
+    table(head, ["MongoDB 8.0", "October 2024", "June 20, 2025"], ["MongoDB 7.3", "March 2024", "October 2, 2024"]) +
+    "<h2>MongoDB Server</h2>" +
+    table(head, ["MongoDB 8.0", "October 2024", "October 31, 2029"]);
+  const url = "https://www.mongodb.com/legal/support-policy";
+  const ask = (vers: string, event: string, deadline: string) =>
+    verifyLines(rule(url, "pkg:generic/mongodb", vers, event, deadline), async () => lifecycles);
+  assert.equal(await ask("semver/>=8.0.0|<8.1.0", "scheduled-end-of-life", "2029-10-31"), "agree");
+  assert.equal(await ask("semver/>=7.3.0|<7.4.0", "end-of-life", "2024-10-02"), "agree");
+  assert.equal(await ask("semver/>=8.0.0|<8.1.0", "end-of-life", "2025-06-20"), "disagree");
+});
+
+test("a macOS runner removal missing from its issue is read from the cited changelog", async () => {
+  const issue = "https://github.com/actions/runner-images/issues/2";
+  const blog = "https://github.blog/changelog/2024-05-20-upcoming-changes-to-macos-runners/";
+  const item = rule(issue, "pkg:generic/github-runner/macos-11", "semver/*", "removed", "2024-06-28", "macos-latest");
+  item.sources.push({ url: blog } as (typeof item.sources)[number]);
+  const pages: Record<string, string> = {
+    [issue]: "<html></html>",
+    [blog]:
+      "<p>The macOS 11 runner image will be removed on 6/28/2024. We recommend updating workflows to use macos-14, or macos-latest.</p>",
+  };
+  assert.equal(await verifyLines(item, async (url) => pages[url]!), "agree");
+});

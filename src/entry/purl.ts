@@ -7,4 +7,4 @@
 export * from "../purl.js";
 export * from "../purl-alias-data.js";
 export * from "../vers.js";
-export * from "../vers/pep440.js";
+export { pep440Matches, pep440Scheme } from "../vers/pep440.js";

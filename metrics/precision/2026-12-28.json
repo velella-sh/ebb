@@ -171,11 +171,11 @@
     },
     {
       "sampled": 4,
-      "checked": 0,
-      "confirmed": 0,
+      "checked": 4,
+      "confirmed": 4,
       "disagreed": 0,
-      "coverage": 0,
-      "correctness": null,
+      "coverage": 1,
+      "correctness": 1,
       "importer": "container-official-images",
       "population": 4,
       "ids": [
@@ -185,18 +185,13 @@
         "container.python.eol-3.11-and-older"
       ],
       "size": 4,
-      "precision": 0,
+      "precision": 1,
       "interval": [
-        0,
-        0.48990002040399916
+        0.5100999795960008,
+        1
       ],
       "disagreements": [],
-      "unverified": [
-        "container.python.eol-3.10-and-older",
-        "container.node.eol-22-and-older",
-        "container.node.eol-21-and-older",
-        "container.python.eol-3.11-and-older"
-      ]
+      "unverified": []
     },
     {
       "sampled": 12,
@@ -232,11 +227,11 @@
     },
     {
       "sampled": 1,
-      "checked": 1,
+      "checked": 0,
       "confirmed": 0,
-      "disagreed": 1,
-      "coverage": 1,
-      "correctness": 0,
+      "disagreed": 0,
+      "coverage": 0,
+      "correctness": null,
       "importer": "contrib",
       "population": 1,
       "ids": [
@@ -248,10 +243,10 @@
         0,
         0.7934567085261071
       ],
-      "disagreements": [
+      "disagreements": [],
+      "unverified": [
         "dotnet.ef6-6.0"
-      ],
-      "unverified": []
+      ]
     },
     {
       "sampled": 1,
@@ -303,11 +298,11 @@
     },
     {
       "sampled": 18,
-      "checked": 0,
-      "confirmed": 0,
+      "checked": 16,
+      "confirmed": 16,
       "disagreed": 0,
-      "coverage": 0,
-      "correctness": null,
+      "coverage": 0.8888888888888888,
+      "correctness": 1,
       "importer": "database-2",
       "population": 18,
       "ids": [
@@ -331,39 +326,23 @@
         "database.mongodb.end-of-life-7.3"
       ],
       "size": 18,
-      "precision": 0,
+      "precision": 0.8888888888888888,
       "interval": [
-        0,
-        0.1758845505823749
+        0.6719975513339578,
+        0.9689811315464172
       ],
       "disagreements": [],
       "unverified": [
-        "database.mongodb.end-of-life-6.3",
-        "database.mongodb.end-of-life-6.1",
-        "database.mongodb.end-of-life-7.2",
-        "database.mongodb.end-of-life-5.1",
-        "database.mongodb.end-of-life-4.0",
         "database.redis.end-of-life-6.0",
-        "database.mongodb.end-of-life-6.2",
-        "database.mongodb.end-of-life-4.2",
-        "database.redis.end-of-life-5.0",
-        "database.mongodb.end-of-life-5.3",
-        "database.mongodb.end-of-life-8.1",
-        "database.mongodb.end-of-life-8.2",
-        "database.mongodb.end-of-life-5.0",
-        "database.mongodb.end-of-life-7.1",
-        "database.mongodb.end-of-life-5.2",
-        "database.mongodb.end-of-life-4.4",
-        "database.mongodb.end-of-life-6.0",
-        "database.mongodb.end-of-life-7.3"
+        "database.redis.end-of-life-5.0"
       ]
     },
     {
       "sampled": 62,
-      "checked": 31,
-      "confirmed": 31,
+      "checked": 47,
+      "confirmed": 47,
       "disagreed": 0,
-      "coverage": 0.5,
+      "coverage": 0.7580645161290323,
       "correctness": 1,
       "importer": "dev-tools",
       "population": 62,
@@ -432,52 +411,36 @@
         "infrastructure.perl.end-of-life-5.22"
       ],
       "size": 62,
-      "precision": 0.5,
+      "precision": 0.7580645161290323,
       "interval": [
-        0.37922532216457727,
-        0.6207746778354227
+        0.6384725574675496,
+        0.8475423631905146
       ],
       "disagreements": [],
       "unverified": [
         "infrastructure.nixos.end-of-life-26.05",
-        "infrastructure.godot.end-of-life-4.1",
-        "infrastructure.godot.end-of-life-1.1",
-        "infrastructure.godot.end-of-life-4.2",
-        "infrastructure.godot.end-of-life-2.1",
         "infrastructure.nixos.end-of-life-26.11",
         "infrastructure.julia.end-of-life-1.6",
         "infrastructure.nixos.end-of-life-25.05",
-        "infrastructure.godot.end-of-life-3.3",
-        "infrastructure.godot.end-of-life-3.5",
-        "infrastructure.godot.end-of-life-2.0",
         "php.drupal.end-of-life-9",
         "php.magento.end-of-life-2.3",
-        "infrastructure.godot.end-of-life-4.4",
-        "infrastructure.godot.end-of-life-3.4",
         "infrastructure.unity.end-of-life-2021.3",
-        "infrastructure.godot.end-of-life-4.5",
         "php.wordpress.end-of-life-4.1-4.6",
         "infrastructure.nixos.end-of-life-25.11",
         "php.drupal.end-of-life-7",
         "php.drupal.end-of-life-6",
         "php.drupal.end-of-life-8",
-        "infrastructure.godot.end-of-life-1.0",
-        "infrastructure.godot.end-of-life-3.0",
         "infrastructure.unity.end-of-life-6000.0",
-        "infrastructure.godot.end-of-life-4.0",
         "infrastructure.nixos.end-of-life-24.11",
-        "infrastructure.godot.end-of-life-3.1",
-        "infrastructure.godot.end-of-life-3.2",
-        "infrastructure.godot.end-of-life-4.3",
         "infrastructure.unity.end-of-life-6000.3"
       ]
     },
     {
       "sampled": 4,
-      "checked": 3,
-      "confirmed": 3,
+      "checked": 4,
+      "confirmed": 4,
       "disagreed": 0,
-      "coverage": 0.75,
+      "coverage": 1,
       "correctness": 1,
       "importer": "distro-alpine",
       "population": 4,
@@ -488,23 +451,21 @@
         "container.host-alpine.eol-3.25"
       ],
       "size": 4,
-      "precision": 0.75,
+      "precision": 1,
       "interval": [
-        0.30063605244263664,
-        0.9544139373553638
+        0.5100999795960008,
+        1
       ],
       "disagreements": [],
-      "unverified": [
-        "container.host-alpine.eol-3.25"
-      ]
+      "unverified": []
     },
     {
       "sampled": 2,
-      "checked": 0,
-      "confirmed": 0,
+      "checked": 2,
+      "confirmed": 2,
       "disagreed": 0,
-      "coverage": 0,
-      "correctness": null,
+      "coverage": 1,
+      "correctness": 1,
       "importer": "distro-debian",
       "population": 2,
       "ids": [
@@ -512,16 +473,13 @@
         "container.host-debian.eol-13"
       ],
       "size": 2,
-      "precision": 0,
+      "precision": 1,
       "interval": [
-        0,
-        0.6576280471103807
+        0.3423719528896193,
+        1
       ],
       "disagreements": [],
-      "unverified": [
-        "container.host-debian.end-of-active-support-13",
-        "container.host-debian.eol-13"
-      ]
+      "unverified": []
     },
     {
       "sampled": 97,
@@ -1400,10 +1358,10 @@
     },
     {
       "sampled": 15,
-      "checked": 5,
-      "confirmed": 5,
+      "checked": 15,
+      "confirmed": 15,
       "disagreed": 0,
-      "coverage": 0.3333333333333333,
+      "coverage": 1,
       "correctness": 1,
       "importer": "github-actions-runtime",
       "population": 15,
@@ -1425,24 +1383,13 @@
         "github-actions.github-profile-summary-cards.node20"
       ],
       "size": 15,
-      "precision": 0.3333333333333333,
+      "precision": 1,
       "interval": [
-        0.15176100694691236,
-        0.5828687484878702
+        0.7961107336956521,
+        1
       ],
       "disagreements": [],
-      "unverified": [
-        "github-actions.wrangler-action.node20",
-        "github-actions.git-auto-commit-action.node20",
-        "github-actions.paths-filter.node20",
-        "github-actions.setup-php.node20",
-        "github-actions.create-pull-request.node20",
-        "github-actions.setup-php.node12",
-        "github-actions.wrangler-action.node16",
-        "github-actions.actions-gh-pages.node16",
-        "github-actions.setup-php.node16",
-        "github-actions.setup-gcloud.node20"
-      ]
+      "unverified": []
     },
     {
       "sampled": 97,
@@ -2123,26 +2070,24 @@
     },
     {
       "sampled": 1,
-      "checked": 0,
-      "confirmed": 0,
+      "checked": 1,
+      "confirmed": 1,
       "disagreed": 0,
-      "coverage": 0,
-      "correctness": null,
+      "coverage": 1,
+      "correctness": 1,
       "importer": "managed-azure-kubernetes",
       "population": 1,
       "ids": [
         "kubernetes.managed.azure-aks.1.30.0.standard"
       ],
       "size": 1,
-      "precision": 0,
+      "precision": 1,
       "interval": [
-        0,
-        0.7934567085261071
+        0.20654329147389294,
+        1
       ],
       "disagreements": [],
-      "unverified": [
-        "kubernetes.managed.azure-aks.1.30.0.standard"
-      ]
+      "unverified": []
     },
     {
       "sampled": 11,
@@ -2234,10 +2179,10 @@
     },
     {
       "sampled": 97,
-      "checked": 39,
-      "confirmed": 39,
+      "checked": 40,
+      "confirmed": 40,
       "disagreed": 0,
-      "coverage": 0.4020618556701031,
+      "coverage": 0.41237113402061853,
       "correctness": 1,
       "importer": "manual",
       "population": 959,
@@ -2341,10 +2286,10 @@
         "kubernetes.rbac-authorization-k8s-io.role.v1beta1.removed"
       ],
       "size": 97,
-      "precision": 0.4020618556701031,
+      "precision": 0.41237113402061853,
       "interval": [
-        0.3100204025376806,
-        0.5015652922549447
+        0.31957165687936323,
+        0.5118471226719331
       ],
       "disagreements": [],
       "unverified": [
@@ -2400,7 +2345,6 @@
         "java.cle.maven.28278.18dc95cae120f2e3",
         "python.symbol.gettext.codeset.removed",
         "java.cle.maven.28283.fbe2bd3ac3ee066f",
-        "serverless.google-appengine-runtime.nodejs18",
         "ruby.runtime.eol-2.2",
         "ruby.gem.rails-8.1.scheduled-end-of-life",
         "github-actions.go-dependency-submission.node20",
@@ -2822,10 +2766,10 @@
     },
     {
       "sampled": 97,
-      "checked": 76,
-      "confirmed": 76,
+      "checked": 88,
+      "confirmed": 88,
       "disagreed": 0,
-      "coverage": 0.7835051546391752,
+      "coverage": 0.9072164948453608,
       "correctness": 1,
       "importer": "npm-deprecated",
       "population": 142,
@@ -2929,42 +2873,30 @@
         "npm.package.is-finite.deprecated"
       ],
       "size": 97,
-      "precision": 0.7835051546391752,
+      "precision": 0.9072164948453608,
       "interval": [
-        0.6915965374341109,
-        0.8538132934293423
+        0.8329895046109212,
+        0.9504173433565841
       ],
       "disagreements": [],
       "unverified": [
-        "npm.package.abab.deprecated",
         "npm.package.tslint.deprecated",
-        "npm.package.node-pre-gyp.deprecated",
-        "npm.package.modelcontextprotocol.inspector-server.deprecated",
         "npm.package.nomnom.deprecated",
         "npm.package.nuxt.types.deprecated",
-        "npm.package.lodash-get.deprecated",
         "npm.package.boom.deprecated",
-        "npm.package.source-map-url.deprecated",
         "npm.package.q.deprecated",
         "npm.package.nuxt.typescript-build.deprecated",
-        "npm.package.w3c-hr-time.deprecated",
         "npm.package.crypto-js.deprecated",
-        "npm.package.stable.deprecated",
         "npm.package.cryptiles.deprecated",
-        "npm.package.resolve-url.deprecated",
-        "npm.package.istanbul.deprecated",
-        "npm.package.header-case.deprecated",
-        "npm.package.node-domexception.deprecated",
-        "npm.package.lodash-isequal.deprecated",
         "npm.package.babel-preset-es2015.deprecated"
       ]
     },
     {
       "sampled": 97,
-      "checked": 90,
-      "confirmed": 90,
+      "checked": 95,
+      "confirmed": 95,
       "disagreed": 0,
-      "coverage": 0.9278350515463918,
+      "coverage": 0.979381443298969,
       "correctness": 1,
       "importer": "npm-deprecated-versions",
       "population": 160,
@@ -3068,44 +3000,37 @@
         "npm.package.command-exists.major-0.deprecated"
       ],
       "size": 97,
-      "precision": 0.9278350515463918,
+      "precision": 0.979381443298969,
       "interval": [
-        0.8584667254568301,
-        0.9646062920280176
+        0.9279110074824456,
+        0.9943274337957568
       ],
       "disagreements": [],
       "unverified": [
         "npm.package.passkit-generator.major-1.deprecated",
-        "npm.package.parse-json.major-1.deprecated",
-        "npm.package.octokit.app.major-1.deprecated",
-        "npm.package.auth0.major-6.deprecated",
-        "npm.package.is64bit.major-1.deprecated",
-        "npm.package.motion.major-0.deprecated",
-        "npm.package.sentry.cli.major-1.deprecated"
+        "npm.package.motion.major-0.deprecated"
       ]
     },
     {
       "sampled": 1,
-      "checked": 0,
-      "confirmed": 0,
+      "checked": 1,
+      "confirmed": 1,
       "disagreed": 0,
-      "coverage": 0,
-      "correctness": null,
+      "coverage": 1,
+      "correctness": 1,
       "importer": "npm-version-depth",
       "population": 1,
       "ids": [
         "npm.package.rimraf.major-4.deprecated"
       ],
       "size": 1,
-      "precision": 0,
+      "precision": 1,
       "interval": [
-        0,
-        0.7934567085261071
+        0.20654329147389294,
+        1
       ],
       "disagreements": [],
-      "unverified": [
-        "npm.package.rimraf.major-4.deprecated"
-      ]
+      "unverified": []
     },
     {
       "sampled": 58,
@@ -3609,26 +3534,24 @@
     },
     {
       "sampled": 1,
-      "checked": 0,
-      "confirmed": 0,
+      "checked": 1,
+      "confirmed": 1,
       "disagreed": 0,
-      "coverage": 0,
-      "correctness": null,
+      "coverage": 1,
+      "correctness": 1,
       "importer": "python-release-cycle",
       "population": 1,
       "ids": [
         "python.runtime.eol-3.10-and-older"
       ],
       "size": 1,
-      "precision": 0,
+      "precision": 1,
       "interval": [
-        0,
-        0.7934567085261071
+        0.20654329147389294,
+        1
       ],
       "disagreements": [],
-      "unverified": [
-        "python.runtime.eol-3.10-and-older"
-      ]
+      "unverified": []
     },
     {
       "sampled": 69,
@@ -3727,11 +3650,11 @@
     },
     {
       "sampled": 2,
-      "checked": 0,
-      "confirmed": 0,
+      "checked": 2,
+      "confirmed": 2,
       "disagreed": 0,
-      "coverage": 0,
-      "correctness": null,
+      "coverage": 1,
+      "correctness": 1,
       "importer": "rubygems-archived",
       "population": 2,
       "ids": [
@@ -3739,23 +3662,20 @@
         "ruby.gem.htmlentities.repository-archived"
       ],
       "size": 2,
-      "precision": 0,
+      "precision": 1,
       "interval": [
-        0,
-        0.6576280471103807
+        0.3423719528896193,
+        1
       ],
       "disagreements": [],
-      "unverified": [
-        "ruby.gem.xcpretty-travis-formatter.repository-archived",
-        "ruby.gem.htmlentities.repository-archived"
-      ]
+      "unverified": []
     },
     {
       "sampled": 18,
-      "checked": 3,
-      "confirmed": 3,
+      "checked": 17,
+      "confirmed": 17,
       "disagreed": 0,
-      "coverage": 0.16666666666666666,
+      "coverage": 0.9444444444444444,
       "correctness": 1,
       "importer": "runner-images",
       "population": 18,
@@ -3780,28 +3700,14 @@
         "github-actions.runner.macos-15-xlarge"
       ],
       "size": 18,
-      "precision": 0.16666666666666666,
+      "precision": 0.9444444444444444,
       "interval": [
-        0.058364704004657555,
-        0.3922249963835924
+        0.7424220019799247,
+        0.9901250641690756
       ],
       "disagreements": [],
       "unverified": [
-        "github-actions.runner.ubuntu-16-04",
-        "github-actions.runner.windows-2019",
-        "github-actions.runner.macos-14-xlarge",
-        "github-actions.runner.macos-13",
-        "github-actions.runner.macos-10-15",
-        "github-actions.runner.ubuntu-20-04",
-        "github-actions.runner.macos-11",
-        "github-actions.runner.macos-14",
-        "github-actions.runner.macos-12",
-        "github-actions.runner.ubuntu-22-04-arm",
-        "github-actions.runner.ubuntu-18-04",
-        "github-actions.runner.macos-15",
-        "github-actions.runner.windows-2016",
-        "github-actions.runner.ubuntu-22-04",
-        "github-actions.runner.macos-15-xlarge"
+        "github-actions.runner.macos-14-xlarge"
       ]
     },
     {
@@ -4180,11 +4086,11 @@
     },
     {
       "sampled": 2,
-      "checked": 0,
-      "confirmed": 0,
+      "checked": 2,
+      "confirmed": 2,
       "disagreed": 0,
-      "coverage": 0,
-      "correctness": null,
+      "coverage": 1,
+      "correctness": 1,
       "importer": "shell-1",
       "population": 2,
       "ids": [
@@ -4192,16 +4098,13 @@
         "shell.powershell.end-of-life-7.5"
       ],
       "size": 2,
-      "precision": 0,
+      "precision": 1,
       "interval": [
-        0,
-        0.6576280471103807
+        0.3423719528896193,
+        1
       ],
       "disagreements": [],
-      "unverified": [
-        "shell.powershell.end-of-life-7.4",
-        "shell.powershell.end-of-life-7.5"
-      ]
+      "unverified": []
     },
     {
       "sampled": 10,
@@ -4379,10 +4282,10 @@
   ],
   "totals": {
     "sampled": 2274,
-    "checked": 1932,
-    "confirmed": 1930,
-    "disagreed": 2,
-    "coverage": 0.8496042216358839,
-    "correctness": 0.9989648033126294
+    "checked": 2019,
+    "confirmed": 2018,
+    "disagreed": 1,
+    "coverage": 0.8878627968337731,
+    "correctness": 0.9995047052996533
   }
 }

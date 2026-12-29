@@ -1800,6 +1800,232 @@
         "reason": "sole-publisher",
         "note": "crates.io publishes the yank flag for these versions."
       }
+    },
+    {
+      "id": "rust.crate.aes-gcm.yanked",
+      "ecosystem": "rust",
+      "purl": "pkg:cargo/aes-gcm",
+      "vers": "vers:cargo/0.0.0|0.1.0|0.1.1|0.4.0|0.4.1",
+      "event": "removed",
+      "title": "5 versions of aes-gcm are yanked",
+      "summary": "crates.io lists these versions of aes-gcm as yanked: 0.0.0, 0.1.0, 0.1.1, 0.4.0, 0.4.1. A yanked version has been withdrawn by its maintainers: new projects cannot depend on it, and a lockfile that pins one should move to a version that is not yanked.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "aes-gcm versions in the crates.io sparse index",
+          "url": "https://index.crates.io/ae/s-/aes-gcm",
+          "accessedAt": "2026-12-29",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/1076615fd3f1e21d0ce1b95cef31fa8e860eccdc/importer-evidence/registries-rest/2026-12-29/e9adb866979f7d602180b8016650c56d166ca82d26c7d005a725a54b89b799ed",
+          "archivedAt": "2026-12-29"
+        },
+        {
+          "title": "Cargo: yanking a version",
+          "url": "https://doc.rust-lang.org/cargo/commands/cargo-yank.html",
+          "accessedAt": "2026-12-29",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/1076615fd3f1e21d0ce1b95cef31fa8e860eccdc/importer-evidence/registries-rest/2026-12-29/e22e8700d43ab59656a72e1d1f44d226044f66254d2e98549ec425efdb5faca3",
+          "archivedAt": "2026-12-29"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-28",
+        "reviewedAt": "2026-12-29",
+        "reviewer": "ebb-gates@69",
+        "method": "imported",
+        "importer": "rust-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://index.crates.io/ae/s-/aes-gcm",
+        "checkedAt": "2026-12-28"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://index.crates.io/ae/s-/aes-gcm"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "crates.io publishes the yank flag for these versions."
+      }
+    },
+    {
+      "id": "rust.crate.aes-soft.unmaintained",
+      "ecosystem": "rust",
+      "purl": "pkg:cargo/aes-soft",
+      "vers": "vers:cargo/*",
+      "event": "deprecated",
+      "title": "aes-soft is unmaintained",
+      "summary": "RustSec advisory RUSTSEC-2021-0060 marks the aes-soft crate as unmaintained.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "RustSec advisory RUSTSEC-2021-0060 (OSV response)",
+          "url": "https://api.osv.dev/v1/vulns/RUSTSEC-2021-0060",
+          "accessedAt": "2026-12-29",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/d889e0ec7293be1f7fadbb674cc81e3d0fee3757/importer-evidence/registries-rest/2026-12-29/0f8072af0b32c34b104abeafd728aacce6114a71ab09047792a963c491a95efa",
+          "archivedAt": "2026-12-29"
+        },
+        {
+          "title": "aes-soft on crates.io",
+          "url": "https://crates.io/api/v1/crates/aes-soft",
+          "accessedAt": "2026-12-29",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/d889e0ec7293be1f7fadbb674cc81e3d0fee3757/importer-evidence/registries-rest/2026-12-29/43ce9729eac644968fb42f89a02b30b5172d8c5da6606b5d1596e33cc6412d4c",
+          "archivedAt": "2026-12-29"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-29",
+        "reviewedAt": "2026-12-29",
+        "reviewer": "ebb-gates@69",
+        "method": "imported",
+        "importer": "rust-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates@69"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-29",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.osv.dev/v1/vulns/RUSTSEC-2021-0060",
+        "checkedAt": "2026-12-29"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://api.osv.dev/v1/vulns/RUSTSEC-2021-0060"
+      }
     }
   ]
 }

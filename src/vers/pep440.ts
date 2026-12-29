@@ -223,6 +223,44 @@ function satisfies(candidate: Key, spec: Specifier): boolean {
   }
 }
 
+/** @internal The resolver prefers final releases unless a specifier opts into prereleases. */
+export function pep440Prerelease(version: string): boolean {
+  return key(version).isPre;
+}
+
+function parseSpecifiers(specifier: string) {
+  return specifier
+    .split(",")
+    .filter((part) => part.trim() !== "")
+    .map(parseSpecifier);
+}
+
+function matchesSpecifiers(version: string, specs: readonly Specifier[]): boolean {
+  let candidate: Key | null = null;
+  try {
+    candidate = key(version);
+  } catch {
+    // Only arbitrary equality can match a string that is not a version.
+  }
+  return specs.every((spec) =>
+    spec.operator === "==="
+      ? version.toLowerCase() === spec.operand.toLowerCase()
+      : candidate !== null && satisfies(candidate, spec),
+  );
+}
+
+/** @internal Compile the bounds once for a dependency catalog. */
+export function compilePep440(specifier: string) {
+  const specs = parseSpecifiers(specifier);
+  return {
+    prereleases: specs.some(
+      (spec) =>
+        spec.operator !== "!=" && !spec.wildcard && PATTERN.test(spec.operand) && pep440Prerelease(spec.operand),
+    ),
+    match: (version: string) => matchesSpecifiers(version, specs),
+  };
+}
+
 /**
  * Whether a version satisfies a PEP 440 version specifier set, with the semantics of the Python `packaging`
  * library: `~=`, `==` and `!=` (with `.*` prefixes), `<=`, `>=`, `<`, `>` and `===`, joined by commas.
@@ -236,19 +274,5 @@ function satisfies(candidate: Key, spec: Specifier): boolean {
  * @throws {VersError} A specifier is not valid PEP 440. The specifier set is checked before the version.
  */
 export function pep440Matches(version: string, specifier: string): boolean {
-  const specs = specifier
-    .split(",")
-    .filter((part) => part.trim() !== "")
-    .map(parseSpecifier);
-  let candidate: Key | null = null;
-  try {
-    candidate = key(version);
-  } catch {
-    // Only arbitrary equality can match a string that is not a version.
-  }
-  return specs.every((spec) =>
-    spec.operator === "==="
-      ? version.toLowerCase() === spec.operand.toLowerCase()
-      : candidate !== null && satisfies(candidate, spec),
-  );
+  return matchesSpecifiers(version, parseSpecifiers(specifier));
 }

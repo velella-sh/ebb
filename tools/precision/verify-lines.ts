@@ -189,6 +189,42 @@ async function inspectRuntime(rule: Rule, body: string, read: Read): Promise<Ans
   return verdict(rule.deadline === ended.deadline && old.every(({ node }) => node === ended.node));
 }
 
+/** The issue a rule cites can be a question; GitHub's own changelog, also cited, then states the removal. */
+async function inspectMacosRemoval(rule: Rule, read: Read): Promise<Answer> {
+  const release = rule.purl.match(/^pkg:generic\/github-runner\/macos-(\d+)$/)?.[1];
+  const url = rule.sources.find((s) => /^https:\/\/github\.blog\/changelog\/[\w-]*macos/.test(s.url))?.url;
+  if (!release || !url || rule.event !== "removed" || !rule.replacement) return;
+  const text = (await once(read, url)).replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+  const stated = text.match(new RegExp(`macOS ${release} runner image will be removed on (\\d+)/(\\d+)/(\\d{4})`));
+  const advice = text.match(/We recommend updating workflows to use ([^.]+)\./)?.[1];
+  if (!stated || !advice?.split(/,\s*(?:or )?/).includes(rule.replacement)) return;
+  const [, month, day_, year] = stated;
+  return verdict(rule.deadline === `${year}-${month!.padStart(2, "0")}-${day_!.padStart(2, "0")}`);
+}
+
+/** MongoDB Server releases have their own table; the minor ones only appear under Atlas Auto Upgrade. */
+async function inspectMongo(rule: Rule, _page: string, read: Read): Promise<Answer> {
+  const wanted = line(rule);
+  if (!wanted || rule.replacement || !/end-of-life$/.test(rule.event)) return;
+  const parts = (await once(read, "https://www.mongodb.com/legal/support-policy/lifecycles")).split("<table");
+  const under = (heading: string) =>
+    parts.find((_, i) => {
+      const before = parts[i - 1]?.split("</table>").at(-1);
+      return before
+        ?.replace(/<(style|script)[\s\S]*?<\/\1>/g, " ")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .endsWith(heading);
+    });
+  for (const heading of ["MongoDB Server", "Atlas Auto Upgrade"]) {
+    const table = under(heading);
+    const cell = table && column("<table" + table, /^End of Life Date$/, (cells) => cells[0] === "MongoDB " + wanted);
+    const end = stated(cell);
+    if (end) return verdict(tense(rule, /^end-of-life$/) && end === rule.deadline);
+  }
+}
+
 /** A runner notice states the date, and the line that tells users which label to move to. */
 function inspectRunnerSuccessor(rule: Rule, body: string): Answer {
   const label = rule.replacement?.replace(/ or later$/, "");
@@ -265,6 +301,24 @@ function inspectPython(rule: Rule, body: string): Answer {
   return date ? verdict(tense(rule, /^end-of-life$/) && date === rule.deadline) : undefined;
 }
 
+/** "Every line up to 21" ends on the day the last of them does; the project's schedule lists each line's end. */
+async function inspectNodeImage(rule: Rule, _page: string, read: Read): Promise<Answer> {
+  const range = rule.vers.match(/^vers:semver\/(?:>=(\d+)\.0\.0\|)?<(\d+)\.0\.0$/);
+  const next = rule.replacement?.match(/such as node:(\d+)$/)?.[1];
+  if (!range || !next || !rule.deadline || !/end-of-life$/.test(rule.event)) return;
+  const schedule = JSON.parse(
+    await read("https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"),
+  ) as Record<string, { end: string }>;
+  const ends = Object.entries(schedule)
+    .filter(([line]) => /^v\d+$/.test(line))
+    .filter(([line]) => +line.slice(1) >= +(range[1] ?? 0) && +line.slice(1) < +range[2]!)
+    .map(([, { end }]) => end)
+    .sort();
+  const end = ends.at(-1);
+  if (!end || !(schedule["v" + next]?.end! > end)) return;
+  return verdict(tense(rule, /^end-of-life$/) && end === rule.deadline);
+}
+
 function inspectArchivedGem(rule: Rule, body: string): Answer {
   const gem = rule.purl.match(/^pkg:gem\/([^@]+)$/)?.[1];
   if (!gem || rule.deadline || rule.replacement || rule.event !== "end-of-life") return;
@@ -272,6 +326,9 @@ function inspectArchivedGem(rule: Rule, body: string): Answer {
   if (repository.name?.toLowerCase() !== gem.toLowerCase() || typeof repository.archived !== "boolean") return;
   return verdict(repository.archived);
 }
+
+const inspectRunnerOrChangelog = async (rule: Rule, body: string, read: Read): Promise<Answer> =>
+  inspectRunnerSuccessor(rule, body) ?? (await inspectMacosRemoval(rule, read));
 
 type Inspect = (rule: Rule, body: string, read: Read) => Answer | Promise<Answer>;
 const readers: Record<string, [purl: RegExp, inspect: Inspect]> = {
@@ -289,6 +346,8 @@ const readers: Record<string, [purl: RegExp, inspect: Inspect]> = {
     inspectPowershell,
   ],
   "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions": [/^pkg:generic\/azure-aks$/, inspectAks],
+  "https://www.mongodb.com/legal/support-policy": [/^pkg:generic\/mongodb$/, inspectMongo],
+  "https://nodejs.org/en/about/eol": [/^pkg:docker\/library\/node$/, inspectNodeImage],
   "https://devguide.python.org/versions/": [/^pkg:(?:github\/python\/cpython|docker\/library\/python)$/, inspectPython],
   "https://releases.electronjs.org/schedule": [/^pkg:npm\/electron$/, inspectElectron],
   "https://github.com/wagtail/wagtail/wiki/Release-schedule": [/^pkg:pypi\/wagtail$/, inspectWagtail],
@@ -306,7 +365,7 @@ export async function verifyLines(rule: Rule, read: Read): Promise<Answer> {
   const [purl, inspect] = perlPolicy.test(url)
     ? [/^pkg:generic\/perl$/, inspectPerl]
     : url.startsWith("https://github.com/actions/runner-images/issues/")
-      ? [/^pkg:generic\/github-runner\//, inspectRunnerSuccessor]
+      ? [/^pkg:generic\/github-runner\//, inspectRunnerOrChangelog]
       : url.startsWith("https://api.github.com/repos/")
         ? [/^pkg:gem\//, inspectArchivedGem]
         : (readers[url] ?? []);

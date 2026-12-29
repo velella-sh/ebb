@@ -16,7 +16,11 @@ const packument = (name: string) => ({
   time: { "1.0.0": "2020-01-01T00:00:00.000Z", "1.1.0": "2021-01-01T00:00:00.000Z" },
   versions: {
     "1.0.0": {},
-    "1.1.0": { dependencies: { [`${name}-dep`]: "^1" } },
+    "1.1.0": {
+      dependencies: { [`${name}-dep`]: "^1", optional: "^1" },
+      optionalDependencies: { optional: "^2" },
+      peerDependencies: { peer: "^3" },
+    },
     "2.0.0": { deprecated: "Use another package." },
   },
 });
@@ -59,7 +63,15 @@ test("an interrupted crawl resumes to the same output as a full run", async () =
     .split("\n")
     .map((line) => JSON.parse(line));
   assert.deepEqual(alpha.marker, { kind: "deprecated" });
-  assert.deepEqual(alpha.lines["1"], { version: "1.1.0", dependencies: { "alpha-dep": "^1" } });
+  assert.deepEqual(alpha.lines["1"], { version: "1.1.0", dependencies: { "alpha-dep": "^1", optional: "^1" } });
+  assert.deepEqual(alpha.resolution["1.0.0"], { requirements: {} });
+  assert.deepEqual(alpha.resolution["1.1.0"], {
+    requirements: { "alpha-dep": "^1" },
+    omissions: [
+      ["optional ^2", "npm-optional"],
+      ["peer ^3", "npm-peer"],
+    ],
+  });
   assert.deepEqual(alpha.versions[2], ["2.0.0", null]);
   assert.equal(gamma.missing, true);
 });
@@ -70,6 +82,21 @@ test("a refresh reads only the packages the change feed names", async () => {
   const registry = npmRegistry(20, ["beta", "unrelated"]);
   await crawl("npm", names, directory, { ...options(registry.request), now: new Date("2027-01-03") });
   assert.deepEqual(registry.requested, ["beta"]);
+});
+
+test("the npm refresh backfills cached releases without historical requirements", async () => {
+  const directory = temporary();
+  await crawl("npm", names, directory, options(npmRegistry(10).request));
+  const records = join(directory, "records.jsonl");
+  const prior = readFileSync(records, "utf8")
+    .trim()
+    .split("\n")
+    .map((line) => JSON.parse(line));
+  delete prior.find(({ name }) => name === "alpha").resolution;
+  writeFileSync(records, prior.map((row) => JSON.stringify(row)).join("\n") + "\n");
+  const registry = npmRegistry(20);
+  await crawl("npm", names, directory, { ...options(registry.request), now: new Date("2027-01-03") });
+  assert.deepEqual(registry.requested, ["alpha"]);
 });
 
 test("a release line keeps its newest stable version", () => {
@@ -113,6 +140,29 @@ test("both database dumps give dates, yanks and runtime dependencies", async () 
   const [crate] = await dumpRecords("crates", directory, ["serde"], "now");
   assert.deepEqual(crate?.versions, [["1.0.0", "2020-01-01T00:00:00.000Z", true]]);
   assert.deepEqual(crate?.marker, { kind: "yanked" });
+});
+
+test("the crates dump projects each release's default feature dependencies", async () => {
+  const directory = temporary();
+  writeFileSync(join(directory, "crates.csv"), "id,name\n1,root\n2,enabled\n3,inactive\n4,targeted\n5,custom\n");
+  writeFileSync(
+    join(directory, "versions.csv"),
+    'id,crate_id,num,created_at,yanked,features\n1,1,1.0.0,2020-01-01 00:00:00+00,f,"{""default"":[""nested""],""nested"":[""dep:alias""]}"\n',
+  );
+  writeFileSync(
+    join(directory, "dependencies.csv"),
+    "version_id,crate_id,req,kind,optional,explicit_name,target,default_features,features\n" +
+      "1,2,^1,0,t,alias,,t,{}\n1,3,^1,0,t,,,t,{}\n1,4,^1,0,f,,cfg(windows),t,{}\n1,5,^1,0,f,,,f,{}\n",
+  );
+  const [record] = await dumpRecords("crates", directory, ["root"], "now");
+  assert.deepEqual(record?.resolution?.["1.0.0"], {
+    requirements: { enabled: "^1" },
+    omissions: [
+      ["inactive ^1", "cargo-optional"],
+      ["targeted ^1", "cargo-target"],
+      ["custom ^1", "cargo-custom-features"],
+    ],
+  });
 });
 
 test("CSV rows survive any chunk boundary", async () => {

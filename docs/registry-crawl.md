@@ -55,3 +55,7 @@ node dist/tools/importers/registry-crawl.js npm <state-directory> --max-minutes 
 The state directory holds one record per package as it arrives, so a stopped run continues where it ended. A finished run writes `<registry>.jsonl.gz` in cohort order.
 
 The [weekly workflow](https://github.com/velella-sh/ebb/blob/main/.github/workflows/registry-crawl.yml) keeps the state in the Actions cache and uploads each output as an artifact. After the first run it fetches only what changed: the npm change feed, PyPI project serials, the NuGet catalog, `If-Modified-Since` for Packagist, and a dump only when a new one exists. The first full run and the first refresh are measured in `metrics/importers/registry-crawl.json`.
+
+The first crawl with historical dependency metadata refreshes cached npm packages and rebuilds
+the crates.io records from the dump. PyPI records preserve requirements from earlier crawls
+and continue collecting metadata for selected releases. See the [dated dependency graph](spec/dependency-graph.md#historical-releases).

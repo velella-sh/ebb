@@ -990,7 +990,11 @@ test("the dependency graph is built from raw crawl packages, replayed and verifi
     run.match(/node dist\/tools\/release\/build-dependency-graph\.js[^\n]*"\$\{packages\[@\]\}"/gu)?.length,
     2,
   );
-  assert.match(run, /cmp "\$GRAPH" "\$RUNNER_TEMP\/again-dependencies\.idx"\n\s*cosign sign-blob/u);
-  assert.match(run, /cosign verify-blob\s+\\\n\s*--bundle "\$GRAPH\.sigstore\.json"[\s\S]*"\$GRAPH"/u);
-  assert.match(commands, /latest\/ebb-dependencies-latest\.idx\.sigstore\.json/u);
+  assert.match(run, /for kind in dependencies dependency-history; do/u);
+  assert.match(run, /if \[ "\$kind" = dependency-history \]; then options\+=\(--history\); fi/u);
+  assert.match(run, /cmp "\$graph" "\$replay"\n\s*cosign sign-blob/u);
+  assert.match(run, /cosign verify-blob\s+\\\n\s*--bundle "\$graph\.sigstore\.json"[\s\S]*"\$graph"/u);
+  const latest = job.steps.find(({ name }) => name === "Point the fixed address at the newest data release")?.run ?? "";
+  assert.match(latest, /for kind in dependencies dependency-history; do/u);
+  assert.match(latest, /latest\/ebb-\$\{kind\}-latest\.idx\.sigstore\.json/u);
 });

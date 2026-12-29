@@ -24,6 +24,30 @@ function upgrade(rule: Rule, name: string, entries: NugetEntry[]): Verdict {
   return available ? "agree" : "disagree";
 }
 
+/** Whether a publisher's message directs the reader to the claimed replacement, by name or by the code it spells. */
+function names(message: string, claim: string): boolean {
+  // "require('node:util').x" and "Array#sort" are other spellings of "node:util.x" and "Array.prototype.sort".
+  const text = message.replace(/require\(['"]([\w:/-]+)['"]\)/g, "$1").replace(/(\w)#(\w)/g, "$1.prototype.$2");
+  if (/^(?:@[\w.-]+\/)?[\w.-]+$/.test(claim) && !claim.includes("(")) {
+    const name = claim.replaceAll(".", "\\.");
+    const cue = "(?:\\buse|\\btry|\\bupgrade to|\\bavailable at|\\bmoved to|\\bfrom|\\bnpm i(?:nstall)?)";
+    if (new RegExp(cue + "\\s+[`'\"\\[]?" + name + "(?![\\w/-]|\\.\\w)", "i").test(text)) return true;
+  }
+  if (!/\b(?:use|instead|guarantees)\b/i.test(text)) return false;
+  const code = claim.match(/\?\.|[A-Za-z]\w*(?:\.\w+)+(?:\(\))?|\w+\(\)/g);
+  return code ? code.every((part) => text.includes(part)) : text.includes(claim);
+}
+
+/** A message that only links to a README's "Deprecated" section says what that section says. */
+async function pointedAt(message: string, read: Read): Promise<string> {
+  const repo = message.match(/^(?:See )?https:\/\/github\.com\/([\w.-]+\/[\w.-]+)#deprecated$/)?.[1];
+  if (!repo) return message;
+  const readme = await read("https://raw.githubusercontent.com/" + repo + "/HEAD/readme.md");
+  return (
+    readme.match(/(?:^|\n)(?:#+ )?Deprecated\n(?:=+\n)?([\s\S]*?)(?=\n[^\n]+\n(?:===|---)|\n#+ |$)/)?.[1] ?? message
+  );
+}
+
 function versions(rule: Rule, rows: Flag[]): Verdict {
   if (!rows.length) return "unverified";
   const selected = rows.filter((row) => versContains(rule.vers, row.version));
@@ -128,7 +152,8 @@ export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | 
         : "disagree";
     }
     case "npm-deprecated":
-    case "npm-deprecated-versions": {
+    case "npm-deprecated-versions":
+    case "npm-version-depth": {
       const data = JSON.parse(await read("https://registry.yarnpkg.com/" + name.replaceAll("/", "%2f")));
       if (data.name !== name) return "unverified";
       const rows = Object.entries<{ deprecated?: string }>(data.versions).map(([version, { deprecated }]) => {
@@ -140,6 +165,7 @@ export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | 
           ))?.[1];
         return {
           version,
+          message,
           flag: !!message,
           ended: /no longer (?:supported|maintained)/i.test(message),
           successor:
@@ -153,7 +179,12 @@ export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | 
                 : successor,
         };
       });
-      if (rule.replacement && rows.every((r) => !r.successor)) return "unverified";
+      if (rule.replacement && rows.every((r) => !r.successor)) {
+        const selected = rows.filter((r) => versContains(rule.vers, r.version));
+        const messages = await Promise.all(selected.map((r) => pointedAt(r.message, read)));
+        const stated = messages.length && messages.every((m) => names(m, rule.replacement!));
+        return stated && rule.event === "deprecated" ? "agree" : "unverified";
+      }
       return versions(rule, rows);
     }
     case "php-2": {

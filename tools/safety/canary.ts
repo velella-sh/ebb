@@ -98,12 +98,13 @@ export function compareCanary(
             !!rule.provenance.importer &&
             vendorFeeds.has(rule.provenance.importer)) ||
             // A vendor date that has already passed, such as a newly covered release line.
-            // Drupal's schedule is read by the dev-tools importer, which is not a vendor feed.
+            // Drupal's schedule is read by the dev-tools importer, and rolling policy dates by support-policies.
             (rule.event === "end-of-life" &&
               !!rule.deadline &&
               rule.deadline <= date &&
               !!rule.provenance.importer &&
-              (vendorFeeds.has(rule.provenance.importer) || rule.provenance.importer === "dev-tools")) ||
+              (vendorFeeds.has(rule.provenance.importer) ||
+                ["dev-tools", "support-policies"].includes(rule.provenance.importer))) ||
             // The same for a hand-written rule, only when the vendor's page confirmed the passed date.
             // A source rule names one more removed API, so it adds a match to every later case of its component.
             ((rule.event === "end-of-life" ||

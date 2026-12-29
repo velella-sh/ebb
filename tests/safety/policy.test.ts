@@ -193,6 +193,19 @@ test("a verified end of life with a passed vendor date needs an explicit verdict
   assert.equal(compare({ ...rule, provenance: { ...rule.provenance, reviewer: "unreviewed" } }), false);
 });
 
+test("a passed rolling policy date needs an explicit verdict case", () => {
+  const npm = JSON.parse(readFileSync("registry/npm.json", "utf8")) as { rules: RegistryV2Rule[] };
+  const rule = npm.rules.find(({ id }) => id === "npm.package.eslint.9.support-policy");
+  assert.ok(rule);
+  const query = { purl: rule.purl, version: "9.0.0", rules: [] };
+  const updated = { ...query, rules: [rule.id] };
+  const compare = (recorded: (typeof updated)[], date: string) =>
+    compareCanary([], [rule], [query], [], date, new Set(), recorded).passed;
+  assert.equal(compare([updated], rule.deadline!), true);
+  assert.equal(compare([], rule.deadline!), false);
+  assert.equal(compare([updated], "2026-08-05"), false);
+});
+
 test("a new Cloud SQL deprecation requires a matching future vendor date and preserves earlier findings", async () => {
   const db = JSON.parse(readFileSync("registry/database.json", "utf8")) as { rules: RegistryV2Rule[] };
   const rule = db.rules.find((r) => r.id === "database.managed.google-cloud-sql-postgresql.13.0.0.deprecated")!;

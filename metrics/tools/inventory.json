@@ -4577,7 +4577,9 @@
       "callers": [
         ".github/workflows/data-release.yml",
         "bench/dependency-graph.ts",
-        "tests/conformance/dependency-graph.test.ts"
+        "tests/browser/dependency-graph.test.ts",
+        "tests/conformance/dependency-graph.test.ts",
+        "tests/conformance/tree-at-date.test.ts"
       ],
       "unused": false,
       "oneOff": false
