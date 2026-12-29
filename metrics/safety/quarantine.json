@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52503731065,
+  "lastRun": 52539414104,
   "events": [
     {
       "at": "2026-12-23T15:52:55.464Z",
@@ -265,6 +265,15 @@
       "reasons": [
         "publisher spike: www.nuget.org"
       ]
+    },
+    {
+      "at": "2026-12-29T20:42:51.953Z",
+      "run": "52539414104",
+      "event": "confirmed",
+      "hash": "2467318988ed781f19881a92cd260669692f8dee7a8f04d7dd470be5f9d5f9cf",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
@@ -272,7 +281,7 @@
     "changed": "dotnet.package.aspire-hosting-orchestration-linux-x64.250732f61c00.deprecated-8-0-0"
   },
   "pending": {
-    "hash": "14e4b27efd86f0815dc15b67dabc7e2ff988bdd4c6e9d23d0daceefb7f4324e0",
+    "hash": "2467318988ed781f19881a92cd260669692f8dee7a8f04d7dd470be5f9d5f9cf",
     "confirmed": false,
     "items": {
       "dotnet.package.a3-backend-persistence.1e807c0f985f.deprecated-2-0-9": "1836110cefae4bb7",
