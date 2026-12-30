@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52681688985,
+  "lastRun": 52751461053,
   "events": [
     {
       "at": "2026-12-23T16:25:17.301Z",
@@ -205,14 +205,23 @@
       "reasons": [
         "publisher spike: pypi.org"
       ]
+    },
+    {
+      "at": "2026-12-30T15:50:55.079Z",
+      "run": "52751461053",
+      "event": "confirmed",
+      "hash": "ca60ce34995839b04ddfb70738445f27ecdad7c9e209b2fce9a02b6f6c2ea5e9",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
-    "added": "python.package.grpc-google-logging-v2.deprecated",
+    "added": "python.package.sqlite-migrate.deprecated",
     "changed": "python.package.mkdocs-material.deprecated"
   },
   "pending": {
-    "hash": "745097021c50569938a6636f081ec07d32de71c6b233884a60458af22d610502",
+    "hash": "ca60ce34995839b04ddfb70738445f27ecdad7c9e209b2fce9a02b6f6c2ea5e9",
     "confirmed": false,
     "items": {
       "python.package.acryl-datahub-classify.deprecated": "3528f285dbed6d87",
@@ -304,7 +313,6 @@
       "python.package.watchgod.deprecated": "063b27c760093ce6",
       "python.package.xdg.deprecated": "66ad4c73006eff93",
       "python.package.apify-shared.deprecated": "f43777af467584aa",
-      "python.package.avro-python3.deprecated": "e316bcc2ab1f8dcd",
       "python.package.aws-cdk-aws-cloudfront.deprecated": "73ce016562c1f6eb",
       "python.package.aws-cdk-aws-glue-alpha.deprecated": "a5f7e8e7af971e49",
       "python.package.azure-mgmt-batchai.deprecated": "045ec492aac2f85e",
@@ -313,11 +321,9 @@
       "python.package.azure-mgmt.deprecated": "8797e6440757e622",
       "python.package.azure-servicemanagement-legacy.deprecated": "0e324a486ac40ff0",
       "python.package.azure.deprecated": "364a43dca8bbff63",
-      "python.package.bleach.deprecated": "0794381bb1819360",
       "python.package.bumpversion.deprecated": "50d17a0fb57fb22a",
       "python.package.click-plugins.deprecated": "a1da0a741674d73f",
       "python.package.daytona-sdk.deprecated": "71df7dbb8cc627b6",
-      "python.package.google-generativeai.deprecated": "5cc740b48ae09166",
       "python.package.hijri-converter.deprecated": "c83d374472179929",
       "python.package.jsonfield.deprecated": "46ff5810a6ac31ce",
       "python.package.mkdocs-material.deprecated": "7e7528de74d8bb36",
