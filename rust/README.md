@@ -34,6 +34,19 @@ embed the registry of that commit (`rust/.original/registry/`). `--data-status` 
 Not recorded: the stale-data warning (it follows the real clock; port its unit test), and a data update that changes
 the active data (every published bundle is older than the bundled data).
 
+## MCP session
+
+`rust/record-e7.mjs` records a stdio session with the TypeScript MCP server for `tests/e7_session.rs`, and writes
+`crates/ebb/src/mcp/definitions.json` (the answers to `tools/list` and `resources/list`). Run it again when a tool, its
+schema or its description changes. The transport is hand-written, like the TypeScript one: an MCP crate would add an
+async runtime and answer the protocol's edge cases its own way.
+
+```bash
+npm run build && node rust/record-e7.mjs
+node rust/record-e7.mjs --full --fuzz 1500 --seed 3 --out /tmp/e7.jsonl
+EBB_E7_CASES=/tmp/e7.jsonl cargo test --release --test e7_session replays
+```
+
 ## Release
 
 `.github/workflows/rust-release.yml` publishes a `rust-v<version>` tag on `main`: the GitHub Release with checksums, npm
