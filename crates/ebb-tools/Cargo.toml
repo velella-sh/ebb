@@ -8,9 +8,10 @@ repository.workspace = true
 publish = false
 
 [dependencies]
-# Without default features, so that a workspace build does not switch `update` back on for the library.
-velella-ebb = { path = "../ebb", default-features = false }
+# `update` for signature checks: the site release readers verify downloaded files.
+velella-ebb = { path = "../ebb", default-features = false, features = ["update"] }
 chrono.workspace = true
+fancy-regex.workspace = true
 flate2.workspace = true
 indexmap.workspace = true
 regex.workspace = true
