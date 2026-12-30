@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52681688985,
+  "lastRun": 52751461053,
   "events": [
     {
       "at": "2026-12-23T15:53:53.640Z",
@@ -314,13 +314,31 @@
       "reasons": [
         "publisher spike: www.nuget.org"
       ]
+    },
+    {
+      "at": "2026-12-30T13:14:21.172Z",
+      "run": "52751461053",
+      "event": "confirmed",
+      "hash": "b7d21428d74cb764891c0b2fd6f6be612d2578e1b0e0f44cbc3f0f83f96b3425",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
+    },
+    {
+      "at": "2026-12-30T13:14:21.172Z",
+      "run": "52751461053",
+      "event": "held",
+      "hash": "b7d21428d74cb764891c0b2fd6f6be612d2578e1b0e0f44cbc3f0f83f96b3425",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
     "added": "dotnet.package.acl-core.cc1f45615f2b.deprecated-3-3-23"
   },
   "pending": {
-    "hash": "af093985bb3ab848cd08a8a412546c0135e42baf2c1cf61fc6e934def8e2f596",
+    "hash": "b7d21428d74cb764891c0b2fd6f6be612d2578e1b0e0f44cbc3f0f83f96b3425",
     "confirmed": false,
     "items": {
       "dotnet.package.a3-backend-persistence.1e807c0f985f.deprecated-2-0-9": "47ad7ed210b24ac4",
@@ -1190,6 +1208,9 @@
       "dotnet.package.enterprisedb-edbclient.7aa266c78212.deprecated-7-0-6-2": "13b861c605b485ed",
       "dotnet.package.entityframeworkcore-crypto-dataencryption.feabc0171783.deprecated-10-0-0": "726e0ca457ab1925",
       "dotnet.package.entityframeworkcore-crypto-dataencryption.feabc0171783.deprecated-8-0-0": "6253da1da10c8989",
+      "dotnet.package.entityframeworkcore-locking-mysql.c76538dd885e.deprecated-0-1-0": "898ae60f836e0832",
+      "dotnet.package.entityframeworkcore-locking-postgresql.89f96cdd39d2.deprecated-0-1-0": "9512693a0fc796f5",
+      "dotnet.package.entityframeworkcore-locking-sqlserver.80b9b18e9b94.deprecated-0-1-0": "caa86b417569776b",
       "dotnet.package.epplus-extensions.9200c8af0b4b.deprecated-2-0-1": "498f09151b1c0cb1",
       "dotnet.package.epplus.deprecated-4-5-1": "7392055d85615571",
       "dotnet.package.epplus.deprecated-5-0-3": "06c9ea17bc4f7e7c",
@@ -1254,6 +1275,7 @@
       "dotnet.package.expandablelayout-android.35b87d4e5ee4.deprecated-1-0-0": "d18039dcd15b78a8",
       "dotnet.package.ez2lazer-veldrid.0c7a31a6e2b0.deprecated-2026-1109-0": "6d998e7c7771ccb1",
       "dotnet.package.fakka-proc-supervisor.5b003335f6f3.deprecated-1-569-101-304": "69ec165510da9518",
+      "dotnet.package.fastreport-compat.09ac777ace02.deprecated-2020-3-0": "11d26d43709db0ae",
       "dotnet.package.faultsweep-http.00c2d2657a50.deprecated-2-0-0": "ed6c242b74c995cc",
       "dotnet.package.faultsweep.deprecated-2-0-0": "c7fe04cf09fcb9a0",
       "dotnet.package.fbognini-webframework.d6384d46b9fb.deprecated-8-3-6": "40454f413cfc2174",
