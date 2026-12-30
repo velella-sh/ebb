@@ -459,9 +459,13 @@ fn evaluate(run: &mut Run, root: &Value, schema: &Value, data: &Value, path: &st
 fn unique(run: &mut Run, path: &str, list: &[Value], items: Option<&Value>) {
     let scalar = items
         .and_then(|items| items["type"].as_str())
-        .is_some_and(|name| name != "object" && name != "array");
+        .filter(|name| *name != "object" && *name != "array");
     let found = (0..list.len()).rev().find_map(|i| {
-        if scalar {
+        if let Some(name) = scalar {
+            // ajv's loop for scalar items passes over elements of another type.
+            if !type_is(&list[i], name) {
+                return None;
+            }
             let later = (i + 1..list.len()).find(|j| equal(&list[i], &list[*j]))?;
             Some((later, i))
         } else {

@@ -341,7 +341,9 @@ const capture = async (files, args, run) => {
   let stderr = "";
   try {
     const exit = await run(args, { stdout: { write: (t) => (stdout += t) }, stderr: { write: (t) => (stderr += t) } });
-    return { ok: JSON.stringify([exit, stdout, stderr]).replaceAll(process.cwd(), "$CWD") };
+    // A lone surrogate inside the printed JSON is escaped, so `toWellFormed` would miss it.
+    const printed = JSON.stringify([exit, stdout, stderr]).replace(/\\+ud[89a-f][0-9a-f]{2}/g, "\ufffd");
+    return { ok: printed.replaceAll(process.cwd(), "$CWD") };
   } finally {
     process.chdir(repository);
   }

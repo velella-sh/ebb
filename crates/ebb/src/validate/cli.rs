@@ -2,7 +2,9 @@
 
 use std::path::Path;
 
-use super::discover::{Diagnostic, ReadError, discover, locate, read_source, relative, resolve};
+use super::discover::{
+    Diagnostic, KeyOrder, ReadError, discover, locate, read_source, relative, resolve,
+};
 use super::issues::Issue;
 use super::report::{Format, validation_report};
 use crate::cli::context::CliIo;
@@ -171,12 +173,20 @@ fn run(args: &[String], io: &mut CliIo<'_>) -> Result<u8, EbbError> {
             .map_err(ReadError::Other)?
             .into_iter()
             .map(|found| {
+                let order = if found.message_first {
+                    KeyOrder::MessageFirst
+                } else {
+                    KeyOrder::Issue
+                };
                 let issue = Issue {
                     id: found.id,
                     pointer: found.pointer,
                     message: found.message,
                 };
-                locate(source, issue, "")
+                Diagnostic {
+                    order,
+                    ..locate(source, issue, "")
+                }
             })
             .collect();
         Ok((file.clone(), diagnostics))
@@ -195,6 +205,7 @@ fn run(args: &[String], io: &mut CliIo<'_>) -> Result<u8, EbbError> {
                 file: error.file,
                 line: error.line,
                 message: error.message,
+                order: KeyOrder::MessageLast,
             };
             (file, vec![found])
         }

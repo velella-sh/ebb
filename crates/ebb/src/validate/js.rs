@@ -252,6 +252,8 @@ impl Parser<'_> {
                             }
                             code
                         }
+                        // V8 reports a character beyond Latin-1 as an illegal token.
+                        _ if escape > 0xff => return Err(self.fail(None)),
                         _ => return Err(self.positioned("Bad escaped character")),
                     });
                 }
@@ -470,8 +472,77 @@ fn normalize_path(path: &str) -> String {
     format!("/{}", segments.join("/"))
 }
 
+/// RFC 3492, for one label.
+fn punycode(label: &str) -> Option<String> {
+    let input: Vec<u32> = label.chars().map(u32::from).collect();
+    let mut out: String = label.chars().filter(char::is_ascii).collect();
+    let basic = out.len() as u32;
+    if basic > 0 {
+        out.push('-');
+    }
+    let (mut n, mut delta, mut bias, mut done) = (128_u32, 0_u32, 72_u32, basic);
+    let digit = |d: u32| char::from(b"abcdefghijklmnopqrstuvwxyz0123456789"[d as usize]);
+    while (done as usize) < input.len() {
+        let next = input.iter().copied().filter(|c| *c >= n).min()?;
+        delta = delta.checked_add((next - n).checked_mul(done + 1)?)?;
+        n = next;
+        for &c in &input {
+            if c < n {
+                delta = delta.checked_add(1)?;
+            }
+            if c != n {
+                continue;
+            }
+            let mut q = delta;
+            let mut k = 36_u32;
+            loop {
+                let t = k.saturating_sub(bias).clamp(1, 26);
+                if q < t {
+                    break;
+                }
+                out.push(digit(t + (q - t) % (36 - t)));
+                q = (q - t) / (36 - t);
+                k += 36;
+            }
+            out.push(digit(q));
+            let mut adapted = delta / if done == basic { 700 } else { 2 };
+            adapted += adapted / (done + 1);
+            let mut k = 0;
+            while adapted > 455 {
+                adapted /= 35;
+                k += 36;
+            }
+            bias = k + 36 * adapted / (adapted + 38);
+            delta = 0;
+            done += 1;
+        }
+        delta = delta.checked_add(1)?;
+        n += 1;
+    }
+    Some(format!("xn--{out}"))
+}
+
+/// A lowercased host with its non-ASCII labels in punycode.
+fn punycode_host(host: &str) -> Option<String> {
+    // Longer than DNS allows is refused before the quadratic encoder sees it.
+    if !host.is_ascii() && host.len() > 1024 {
+        return None;
+    }
+    let labels: Option<Vec<String>> = host
+        .split('.')
+        .map(|label| {
+            if label.is_ascii() {
+                Some(label.to_owned())
+            } else {
+                punycode(label)
+            }
+        })
+        .collect();
+    Some(labels?.join("."))
+}
+
 /// `new URL(text)`, `None` where it throws. No base URL.
-// shortcut: hosts are lowercased but not converted to punycode, and IPv4 numbers are not rewritten.
+// shortcut: no IDNA mapping or validity rules beyond lowercasing, and IPv4 numbers are not rewritten.
 pub fn url(text: &str) -> Option<Url> {
     let text: String = text
         .trim_matches(|c: char| c <= ' ')
@@ -534,6 +605,10 @@ pub fn url(text: &str) -> Option<Url> {
     };
     parsed.authority = true;
     let (authority, path) = authority.split_at(authority.find('/').unwrap_or(authority.len()));
+    // A `file` URL takes no credentials.
+    if scheme == "file" && authority.contains('@') {
+        return None;
+    }
     let host = match authority.rsplit_once('@') {
         Some((credentials, host)) => {
             let (user, password) = credentials.split_once(':').unwrap_or((credentials, ""));
@@ -558,25 +633,27 @@ pub fn url(text: &str) -> Option<Url> {
         "" => None,
         port => Some(port.parse::<u16>().ok()?),
     };
+    // Brackets hold an IPv6 address and nothing else, in every scheme.
+    if name.starts_with('[') {
+        let inner = name.strip_prefix('[')?.strip_suffix(']')?;
+        inner.parse::<std::net::Ipv6Addr>().ok()?;
+    }
     let name = if special {
         let name = String::from_utf8(decode_percent(name)).ok()?.to_lowercase();
-        if name.starts_with('[') {
-            let inner = name.strip_prefix('[')?.strip_suffix(']')?;
-            inner.parse::<std::net::Ipv6Addr>().ok()?;
-        } else if name
-            .chars()
-            .any(|c| c <= ' ' || "#%/:<>?@[\\]^|\u{7f}".contains(c))
-        {
+        let forbidden = |c: char| c <= ' ' || "#%/:<>?@[\\]^|\u{7f}".contains(c);
+        if !name.starts_with('[') && name.chars().any(forbidden) {
             return None;
         }
-        name
+        punycode_host(&name)?
     } else {
-        if name.chars().any(|c| " #/<>?@[\\]^|".contains(c)) && !name.starts_with('[') {
+        if name.chars().any(|c| " #/:<>?@[\\]^|".contains(c)) && !name.starts_with('[') {
             return None;
         }
         percent_encode(name, "")
     };
-    if name.is_empty() && special && scheme != "file" {
+    // Only an authority with nothing in it may lack a host.
+    let needs_host = special && scheme != "file" || port.is_some() || authority.contains('@');
+    if name.is_empty() && needs_host {
         return None;
     }
     parsed.host = match port.filter(|port| Some(*port) != default_port) {

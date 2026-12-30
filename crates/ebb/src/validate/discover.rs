@@ -2,7 +2,8 @@
 
 use std::path::{Component, Path, PathBuf};
 
-use serde::Serialize;
+use serde::ser::SerializeMap;
+use serde::{Serialize, Serializer};
 use serde_json::Value;
 
 use super::declaration::{
@@ -15,14 +16,46 @@ use super::semantic::declaration_semantics;
 use super::toml::toml_source;
 use crate::errors::{EbbError, EbbErrorCode};
 
-/// Field order is the order TypeScript serializes.
-#[derive(Clone, Debug, PartialEq, Serialize)]
+/// TypeScript builds a diagnostic by spreading different objects, so its key order varies.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum KeyOrder {
+    /// `id, pointer, message, file, line`: a declaration issue.
+    Issue,
+    /// `id, message, pointer, file, line`: a producer issue of the schema or the registry checks.
+    MessageFirst,
+    /// `id, pointer, file, line, message`: a syntax error.
+    MessageLast,
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub struct Diagnostic {
     pub id: String,
     pub pointer: String,
     pub message: String,
     pub file: String,
     pub line: usize,
+    pub order: KeyOrder,
+}
+
+impl Serialize for Diagnostic {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        let keys = match self.order {
+            KeyOrder::Issue => ["id", "pointer", "message", "file", "line"],
+            KeyOrder::MessageFirst => ["id", "message", "pointer", "file", "line"],
+            KeyOrder::MessageLast => ["id", "pointer", "file", "line", "message"],
+        };
+        let mut map = serializer.serialize_map(Some(keys.len()))?;
+        for key in keys {
+            match key {
+                "id" => map.serialize_entry(key, &self.id)?,
+                "pointer" => map.serialize_entry(key, &self.pointer)?,
+                "message" => map.serialize_entry(key, &self.message)?,
+                "file" => map.serialize_entry(key, &self.file)?,
+                _ => map.serialize_entry(key, &self.line)?,
+            }
+        }
+        map.end()
+    }
 }
 
 pub fn locate(source: &Source, issue: Issue, prefix: &str) -> Diagnostic {
@@ -33,6 +66,7 @@ pub fn locate(source: &Source, issue: Issue, prefix: &str) -> Diagnostic {
         message: issue.message,
         file: source.file.clone(),
         pointer,
+        order: KeyOrder::Issue,
     }
 }
 
@@ -276,6 +310,7 @@ pub fn discover(
                     message: issue.message,
                     file: error.file,
                     line: error.line,
+                    order: KeyOrder::Issue,
                 });
             }
             Err(Failure::Other(error)) => return Err(error),
@@ -290,6 +325,7 @@ pub fn discover(
             message: issue.message,
             file: root.clone(),
             line: 1,
+            order: KeyOrder::Issue,
         });
     }
     Ok((selected.map_or(root, |(_, file)| file), diagnostics))

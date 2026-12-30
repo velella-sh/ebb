@@ -12,7 +12,9 @@ use super::locations::{Source, SourceError};
 use crate::errors::{EbbErrorCode, docs_link};
 use crate::purl::{js_space, js_trim};
 
-const QUOTED: &str = r#""(?:[^"\\]|\\.)*"|'[^']*'"#;
+const QUOTED: &str = r#""(?:[^"\\]|\\[^\n\r\u{2028}\u{2029}])*"|'[^']*'"#;
+/// JavaScript's `.`
+const ANY: &str = r"[^\n\r\u{2028}\u{2029}]";
 const LIFECYCLE: &str = "tool.lifecycle";
 const RANGE_TABLE: &str = "tool.lifecycle.lines";
 
@@ -20,15 +22,17 @@ fn pattern(source: &str) -> Regex {
     Regex::new(source).expect("a pattern")
 }
 
-static ASSIGNMENT: LazyLock<Regex> = LazyLock::new(|| pattern(r"^([A-Za-z0-9_-]+)\s*=\s*(.*)$"));
+static ASSIGNMENT: LazyLock<Regex> =
+    LazyLock::new(|| pattern(&format!(r"^([A-Za-z0-9_-]+)\s*=\s*({ANY}*)$")));
 static TOKEN: LazyLock<Regex> = LazyLock::new(|| pattern(&format!("^(?:{QUOTED}|true|false)$")));
 static FIELDS: LazyLock<Regex> = LazyLock::new(|| pattern(&format!(r#"(?:{QUOTED}|[^,"'])+"#)));
-static COMMENT: LazyLock<Regex> = LazyLock::new(|| pattern(&format!("{QUOTED}|(#.*)$")));
+static COMMENT: LazyLock<Regex> = LazyLock::new(|| pattern(&format!("{QUOTED}|(#{ANY}*)$")));
 static HEADER: LazyLock<Regex> = LazyLock::new(|| pattern(r"^(\[\[?)([A-Za-z0-9_.\s-]+)\]\]?$"));
 static EXPECTED: LazyLock<Regex> = LazyLock::new(|| pattern(r"^\[\[?tool\.lifecycle(?:[.\]]|$)"));
 static PROJECT_NAME: LazyLock<Regex> =
     LazyLock::new(|| pattern(r#"^(?:name\s*=|["']name["']\s*=)"#));
-static MULTILINE: LazyLock<Regex> = LazyLock::new(|| pattern(r#"=\s*("""|''')(.*)$"#));
+static MULTILINE: LazyLock<Regex> =
+    LazyLock::new(|| pattern(&format!(r#"=\s*("""|''')({ANY}*)$"#)));
 
 fn read_value(raw: &str) -> Result<Value, String> {
     // The message of an `EbbError("data-unavailable")`.

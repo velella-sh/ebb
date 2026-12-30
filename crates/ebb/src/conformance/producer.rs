@@ -20,6 +20,8 @@ pub struct ProducerIssue {
     pub pointer: String,
     pub message: String,
     pub text: String,
+    /// Whether TypeScript writes `message` before `pointer`.
+    pub message_first: bool,
 }
 
 fn rule_field_requirement(field: &str) -> &'static str {
@@ -81,6 +83,7 @@ pub fn producer_issues(document: &Value, as_of: &str) -> Result<Vec<ProducerIssu
                     text: format!("{id} {name} {place}: {}{missing}", error.message),
                     message: error.message,
                     pointer,
+                    message_first: true,
                 }
             })
             .collect());
@@ -130,6 +133,7 @@ pub fn producer_issues(document: &Value, as_of: &str) -> Result<Vec<ProducerIssu
                 message: message.to_owned(),
                 pointer: index.map_or_else(|| path.clone(), |at| format!("/rules/{at}{path}")),
                 text: format!("{id} {text}"),
+                message_first: true,
             }
         })
         .collect();
@@ -141,6 +145,7 @@ pub fn producer_issues(document: &Value, as_of: &str) -> Result<Vec<ProducerIssu
                 pointer,
                 text: format!("{requirement} {id}: {message}"),
                 message,
+                message_first: false,
             });
         };
         for (at, source) in rule["sources"].as_array().into_iter().flatten().enumerate() {
