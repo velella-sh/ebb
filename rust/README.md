@@ -42,6 +42,9 @@ needs one of those tables, such as `\p{L}`, fails only when it is compiled.
 (package E2 checks it against `conformance/fixtures/distribution/` before relying on it). Adding one to `Cargo.toml`,
 or any crate not listed, is its own pull request.
 
+`node rust/record-e11a.mjs` (after `npm run build`) records what the TypeScript modules of E11a answer in their own
+tests, for `crates/ebb-tools/tests/e11a.rs`.
+
 ## CLI recording
 
 `app-cases/` holds the TypeScript CLI as recorded by rust-anything 6.5.0 (`cargo install rust-anything@6.5.0`).

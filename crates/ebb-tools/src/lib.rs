@@ -1,9 +1,20 @@
 //! Maintainer tooling and scheduled CI. Nothing here ships to users; `velella-ebb` never depends on it.
 
+pub mod build;
+pub mod coverage;
+pub mod docs;
 pub mod http;
 pub mod importers;
+mod js;
+pub mod metrics;
 pub mod output;
 pub mod recording;
+pub mod release;
+pub mod rule_checks;
+pub mod rules;
+pub mod safety;
+pub mod sources;
+pub mod vendor_drift;
 
 use std::fmt;
 
