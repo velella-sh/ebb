@@ -233,6 +233,8 @@ and `.py` files, not data, at `b86c314bc`.
 
 - **Owns** (6,282 lines): `tools/contrib/` `tools/issue-to-rule/` `tools/rules/` `tools/safety/` `tools/source-heal/` `tools/sources/` `tools/vendor-drift/` `tools/purl/`
 - **Needs merged first:** E10.0, E10a, E10b, E10c, E10d, E10e, E11a, E11b, E11c, E11d
+- **Also:** fuzzing for the Rust parsers, and a size limit for the Rust binary. `fuzz/` and the TypeScript size tools
+  wait for them, under [Delete instead of porting](#delete-instead-of-porting).
 - **Gate:** the same verdict on every rule, on the known-bad fixtures and on the recorded pull requests.
 
 ### E12a Docs and reports
@@ -246,13 +248,19 @@ and `.py` files, not data, at `b86c314bc`.
 
 - **Owns** (8,574 lines): `tools/tree-accuracy/` `tools/release/` `tools/scorecard/` `tools/workflows/` `tools/bench/` `tools/docs-examples/` `tools/build/` `bench/` `evals/`
 - **Needs merged first:** E10a, E10e, E11a, E11d, E11e, E12a
+- **Also:** a simple runner for the tests of the website tools that stay in TypeScript. `tools/testing/` waits for it,
+  under [Delete instead of porting](#delete-instead-of-porting).
 - **Gate:** release bundles, delta and changelog are identical to the TypeScript output for the same commit.
 - **Split from the website:** the two files `data-release.yml` commits for the library, `--rule-routes-out` (from `tools/site-data/{slug,routes,public-rule-routes}.ts` and `slugs.lock.json`) and `--cutoff-module` (from `tools/site-data/cutoff.ts`). The Rust build embeds the first. The slugs must stay equal to the site's page addresses, so the gate compares both.
 
 ### Delete instead of porting
 
-Waiting for the maintainer's approval. Nothing is deleted before E13, because `main` still runs the TypeScript. If a
-row is refused, its files go to the package that owns their folder. 4,610 lines in all.
+Approved by the maintainer on 2026-12-31. Nothing is deleted before E13, because `main` still runs the TypeScript.
+4,572 lines in all. Three rows also wait for their replacement:
+
+- `fuzz/` goes only after the Rust parsers have their own fuzzing (E11e).
+- `tools/bench/{size,size-budget,bundle-size}.ts` go only after a size limit for the Rust binary exists (E11e).
+- `tools/testing/` goes only after the remaining website tests have a simple runner (E12b).
 
 | Files | Why | What else changes when they go |
 | --- | --- | --- |
@@ -263,7 +271,6 @@ row is refused, its files go to the package that owns their folder. 4,610 lines 
 | `tools/testing/` | Node test runner, mutation and TypeScript CLI golden files | `cargo test` has no flaky-test history |
 | `fuzz/` | fuzzes the TypeScript parsers | the Rust parsers need their own fuzzing |
 | `tools/contracts/{api-audit,subpaths}.ts`, `tools/docs-examples/run-library.ts` | TypeScript API surface, npm exports and library examples | `contracts/snapshots.ts` and `docs-examples/check.ts` drop those parts |
-| `tools/process/exec.ts` | Node child processes; Rust has `std::process` | none |
 | `tools/importers/kit/after-kit.ts` | accepted one migration, the importer kit | a paragraph in `docs/IMPORTERS.md` |
 | `tools/importers/managed.ts` | previews one managed calendar; the runner does this | a command in `docs/IMPORTERS.md` |
 | `tools/importers/scan-checkpoint.ts` | a one-line re-export for tests | none |
@@ -278,7 +285,7 @@ The website is not part of the rewrite, because the site builder will probably c
 nor deleted. They stay in TypeScript, `deploy-site.yml` keeps deploying the site, and the static API addresses keep
 answering.
 
-- **Owns** (6,719 lines): `tools/site-data/` `tools/static-api/` `tools/cards/` `tools/docs/{declared-badge,docs-inventory}.ts`
+- **Owns** (6,757 lines): `tools/site-data/` `tools/static-api/` `tools/cards/` `tools/docs/{declared-badge,docs-inventory}.ts` `tools/process/exec.ts`
 
 A tool counts as part of the website when only the site uses what it makes. Tools that write Markdown pages committed
 to the repository (accuracy, coverage, gaps, pipeline, tide report, `llms.txt`) are not: any site builder reads those.
@@ -363,10 +370,12 @@ Other ties to `src/` that are not imports:
 
 ### E13 Cutover
 
-- First, the website tools switch to the published `@velella/ebb` 0.3.x package, under [Website: set aside](#website-set-aside).
+- Before anything is deleted, create a `0.3.x` branch that can still build, test and publish `@velella/ebb` 0.3.x
+  patches.
+- Then the website tools switch to the published `@velella/ebb` 0.3.x package, under [Website: set aside](#website-set-aside).
   The names listed there as not exported need a 0.3.x release that exports them, or a copy under `tools/`. Do this while
   `src/` still exists, and deploy the site once from the switched tools.
-- Remove the TypeScript except what the website needs, move `latest` to the Rust build in a major version, update the docs and `AGENTS.md`.
+- Remove the TypeScript except what the website needs and what still waits under [Delete instead of porting](#delete-instead-of-porting), move `latest` to the Rust build in a major version, update the docs and `AGENTS.md`.
 - **Gate:** every gate above is green on the release commit. Offing stays on `@velella/ebb` 0.3.x, so the cutover does not wait for it.
 - **Needs:** the maintainer's explicit go-ahead.
 
