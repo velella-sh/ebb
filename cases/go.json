@@ -2037,6 +2037,58 @@
       "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/cloud.google.com/go/pubsub.v1/v2",
       "version": "v2.12.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/confluentinc/confluent-kafka-go/kafka/v2",
+      "version": "v2.12.0-dev",
+      "rules": ["go.module.github.com.datadog.dd.trace.go.contrib.confluentinc.confluent.kafka.go.kafka.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/confluentinc/confluent-kafka-go/kafka/v2",
+      "version": "v2.12.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/confluentinc/confluent-kafka-go/kafka.v2/v2",
+      "version": "v2.12.0-dev",
+      "rules": [
+        "go.module.github.com.datadog.dd.trace.go.contrib.confluentinc.confluent.kafka.go.kafka.v2.v2.retracted"
+      ]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/confluentinc/confluent-kafka-go/kafka.v2/v2",
+      "version": "v2.12.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/database/sql/v2",
+      "version": "v2.12.0-dev",
+      "rules": ["go.module.github.com.datadog.dd.trace.go.contrib.database.sql.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/database/sql/v2",
+      "version": "v2.12.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/dimfeld/httptreemux.v5/v2",
+      "version": "v2.12.0-dev",
+      "rules": ["go.module.github.com.datadog.dd.trace.go.contrib.dimfeld.httptreemux.v5.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/dimfeld/httptreemux.v5/v2",
+      "version": "v2.12.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/elastic/go-elasticsearch.v6/v2",
+      "version": "v2.12.0-dev",
+      "rules": ["go.module.github.com.datadog.dd.trace.go.contrib.elastic.go.elasticsearch.v6.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/elastic/go-elasticsearch.v6/v2",
+      "version": "v2.12.0",
+      "rules": []
     }
   ]
 }
