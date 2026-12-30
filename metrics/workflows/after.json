@@ -22,5 +22,62 @@
     "pypi-selection.yml": "Monthly selection and manual recovery",
     "stale-rules.yml": "Current manual reverification dispatcher supersedes the failed scheduled report"
   },
-  "weeklyCycle": null
+  "weeklyCycle": null,
+  "migrationComparisons": {
+    "comparedAt": "2026-12-30",
+    "items": [
+      {
+        "workflow": "terraform-schema.yml",
+        "before": "https://github.com/velella-sh/ebb/actions/runs/49890606133",
+        "after": "https://github.com/velella-sh/ebb/actions/runs/50505550367",
+        "result": "equivalent",
+        "detail": "Both pull_request runs succeeded. The nine provider schema artifacts are byte-identical. The coverage files differ only in observation dates and the metrics header."
+      },
+      {
+        "workflow": "declared-importer.yml",
+        "before": "https://github.com/velella-sh/ebb/actions/runs/49098154243",
+        "after": "https://github.com/velella-sh/ebb/actions/runs/52681688985",
+        "result": "equivalent",
+        "detail": "Both runs succeeded and promoted 0 rules. The later run is nested in importers.yml and also answers declaration requests."
+      }
+    ],
+    "pending": [
+      {
+        "workflow": "npm-ranked.yml",
+        "reason": "The last run before the migration failed in the ranking scan, so there is no comparable baseline."
+      },
+      {
+        "workflow": "nuget-drafts.yml",
+        "reason": "No comparable successful run after the migration."
+      },
+      {
+        "workflow": "nuget-selection.yml",
+        "reason": "No comparable successful run after the migration."
+      },
+      {
+        "workflow": "pypi-selection.yml",
+        "reason": "No comparable successful run after the migration."
+      },
+      {
+        "workflow": "packagist-selection.yml",
+        "reason": "No comparable successful run after the migration."
+      },
+      {
+        "workflow": "go-selection.yml",
+        "reason": "No comparable successful run after the migration."
+      },
+      {
+        "workflow": "helm-selection.yml",
+        "reason": "No comparable successful run after the migration."
+      },
+      {
+        "workflow": "actions-top.yml",
+        "reason": "No comparable successful run after the migration."
+      },
+      {
+        "workflow": "top-packages.yml",
+        "reason": "No comparable successful run after the migration."
+      }
+    ]
+  }
 }

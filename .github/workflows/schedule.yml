@@ -241,6 +241,7 @@ jobs:
   npm:
     if: github.event.schedule == '31 7 6 * *' && vars.EBB_NPM_RANKED != 'false'
     permissions:
+      actions: read
       contents: write
       pull-requests: write
     uses: ./.github/workflows/npm-ranked.yml
