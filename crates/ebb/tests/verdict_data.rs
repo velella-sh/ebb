@@ -2,7 +2,7 @@
 
 use velella_ebb::data::bundled_data::bundled_text;
 use velella_ebb::data::load::{BUNDLED_ECOSYSTEMS, load_ecosystem};
-use velella_ebb::data::verdict_data::verdict_registry;
+use velella_ebb::data::verdict_data::{index_of, verdict_registry};
 
 #[test]
 fn every_bundled_rule_is_where_the_index_says() {
@@ -10,6 +10,9 @@ fn every_bundled_rule_is_where_the_index_says() {
         let full = load_ecosystem(ecosystem).unwrap();
         let index = verdict_registry(ecosystem).unwrap().unwrap();
         let text = bundled_text(&format!("registry/{ecosystem}.json")).unwrap();
+        // WebAssembly builds the index at run time; it has to be the one `build.rs` writes.
+        let read = index_of(&text).unwrap();
+        assert_eq!(format!("{read:?}"), format!("{index:?}"), "{ecosystem}");
         assert_eq!(index.unmaintained, full.unmaintained, "{ecosystem}");
         assert_eq!(index.runtime_support, full.runtime_support, "{ecosystem}");
         assert_eq!(index.rules.len(), full.rules.len(), "{ecosystem}");
