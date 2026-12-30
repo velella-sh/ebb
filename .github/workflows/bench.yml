@@ -6,6 +6,11 @@ on:
   pull_request:
     paths-ignore:
       - "docs/**/*.md"
+      - "crates/**"
+      - "rust/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
 
 permissions:
   contents: read

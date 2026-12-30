@@ -2,6 +2,12 @@ name: Parser fuzzing
 
 on:
   pull_request:
+    paths-ignore:
+      - "crates/**"
+      - "rust/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
   schedule:
     - cron: '41 5 * * 1'
   workflow_dispatch:
