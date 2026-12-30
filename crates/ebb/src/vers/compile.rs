@@ -1,23 +1,23 @@
-//! Stub for `src/vers/compile.ts`.
+//! Ported from `src/vers/compile.ts`.
 //!
-//! Types to port: RuleWithCompiledVers.
-//!
-//! Data to port: COMPILED_VERS_RANGE.
+//! shortcut: TypeScript caches the parsed range on the rule object; this parses on each call. Cache it in the
+//! check engine (package E3) if profiles show it.
 
+use super::{VersRange, parse_vers_lenient};
 use crate::errors::EbbError;
-use serde_json::Value;
+use crate::types::registry::RegistryRule;
 
-/// TS: `getCompiledVers(rule: RegistryV2Rule): VersRange`
-pub fn get_compiled_vers(_rule: &crate::types::registry::RegistryRule) -> Result<Value, EbbError> {
-    todo!()
+pub fn get_compiled_vers(rule: &RegistryRule) -> Result<VersRange, EbbError> {
+    parse_vers_lenient(&rule.vers)
 }
 
-/// TS: `compileRuleVers(rule: RegistryV2Rule): VersRange`
-pub fn compile_rule_vers(_rule: &crate::types::registry::RegistryRule) -> Result<Value, EbbError> {
-    todo!()
+pub fn compile_rule_vers(rule: &RegistryRule) -> Result<VersRange, EbbError> {
+    get_compiled_vers(rule)
 }
 
-/// TS: `compileRulesVers(rules: readonly RegistryV2Rule[]): void`
-pub fn compile_rules_vers(_rules: &[crate::types::registry::RegistryRule]) -> Result<(), EbbError> {
-    todo!()
+pub fn compile_rules_vers(rules: &[RegistryRule]) -> Result<(), EbbError> {
+    for rule in rules {
+        compile_rule_vers(rule)?;
+    }
+    Ok(())
 }

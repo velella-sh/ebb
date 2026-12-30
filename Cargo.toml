@@ -10,6 +10,8 @@ repository = "https://github.com/velella-sh/ebb"
 
 # Dependencies come from the approved list in rust/README.md.
 [workspace.dependencies]
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
 indexmap = { version = "2", features = ["serde"] }
+regex = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
