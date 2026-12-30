@@ -290,10 +290,27 @@ jobs:
             --out "$RUNNER_TEMP/site-records" --mizzen-out docs/_data/site-records --package-maintenance
           "$tools/node_modules/.bin/mizzen" doctor docs --theme "$tools/node_modules/@velella/lateen" --out "$RUNNER_TEMP/site"
 
+  rust:
+    name: rust (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      # rust-toolchain.toml pins the version and its components; rustup installs them on first use.
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+
   # The required status check. It passes only when every job it waits for passed.
   check:
     name: check (node 24)
-    needs: [contracts, test, lint, site]
+    needs: [contracts, test, lint, site, rust]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5

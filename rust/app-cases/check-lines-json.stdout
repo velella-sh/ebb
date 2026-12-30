@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "runtimeSupport": {
+    "purl": "pkg:npm/request",
+    "latest": "2.88.2",
+    "runtime": "pkg:github/nodejs/node",
+    "source": {
+      "url": "https://registry.npmjs.org/request/latest",
+      "accessedAt": "2026-12-20"
+    },
+    "constraint": ">= 6",
+    "history": {
+      "url": "https://nodejs.org/dist/index.json",
+      "accessedAt": "2026-12-20"
+    },
+    "lines": [
+      {
+        "version": "22.24.0",
+        "ruleId": "nodejs.runtime.eol-22",
+        "vers": "vers:semver/>=22.0.0|<23.0.0",
+        "deadline": "2027-04-30",
+        "source": {
+          "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+          "accessedAt": "2026-12-13"
+        }
+      }
+    ]
+  },
+  "runtimeStatus": "compatible",
+  "status": "deprecated",
+  "matches": [
+    {
+      "ruleId": "npm.package.request.deprecated",
+      "event": "deprecated",
+      "date": "2020-02-11",
+      "daysLeft": null,
+      "replacement": "Native fetch or a maintained HTTP client",
+      "sources": [
+        {
+          "title": "request package deprecation notice",
+          "url": "https://www.npmjs.com/package/request",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260325022525/https://www.npmjs.com/package/request",
+          "archivedAt": "2026-03-25"
+        }
+      ],
+      "reviewedAt": "2026-12-06",
+      "confidence": "tentative",
+      "replacements": [
+        {
+          "purl": "pkg:npm/undici",
+          "name": "undici",
+          "kind": "alternative",
+          "note": "Modern HTTP/1.1 client for Node.js"
+        },
+        {
+          "purl": "pkg:npm/axios",
+          "name": "axios",
+          "kind": "alternative",
+          "note": "Promise-based HTTP client"
+        },
+        {
+          "purl": "pkg:npm/got",
+          "name": "got",
+          "kind": "alternative",
+          "note": "Human-friendly HTTP request library for Node.js"
+        }
+      ],
+      "migration": {
+        "constraints": [
+          "Preserve request method, headers, authentication, redirects, timeouts, retries, proxy behavior, streaming, and response/error semantics used by each call site."
+        ],
+        "steps": [
+          {
+            "id": "choose-http-client",
+            "title": "Choose the target HTTP client",
+            "instructions": "Select native fetch or one maintained client whose behavior covers the affected request usages.",
+            "targets": "all"
+          },
+          {
+            "id": "replace-request-calls",
+            "title": "Rewrite request usages",
+            "instructions": "Translate callbacks, options, response handling, errors, and streams at every reported import and call.",
+            "targets": "usages"
+          },
+          {
+            "id": "replace-request-dependency",
+            "title": "Replace the dependency",
+            "instructions": "Remove request from package metadata and add the selected maintained client only if native fetch is insufficient.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm run test --if-present",
+            "purpose": "Run HTTP behavior and repository tests when defined."
+          },
+          {
+            "command": "npm run build --if-present",
+            "purpose": "Verify imports, types, and the build remain valid."
+          }
+        ]
+      }
+    },
+    {
+      "ruleId": "osv.npm.request",
+      "event": "deprecated",
+      "date": null,
+      "daysLeft": null,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "GHSA-p8p7-x288-28g6",
+          "url": "https://osv.dev/vulnerability/GHSA-p8p7-x288-28g6",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260512134731/https://osv.dev/vulnerability/GHSA-p8p7-x288-28g6",
+          "archivedAt": "2026-05-12"
+        }
+      ],
+      "reviewedAt": "2026-12-06",
+      "confidence": "tentative",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://osv.dev/vulnerability/GHSA-p8p7-x288-28g6"
+      }
+    }
+  ],
+  "version": "2.88.2",
+  "asOf": "2026-12-30",
+  "lineState": {
+    "purl": "pkg:npm/request",
+    "line": "2",
+    "state": "quiet",
+    "date": "2020-02-11",
+    "url": "https://www.npmjs.com/package/request/v/2.88.2",
+    "observed": "2026-12-20"
+  }
+}

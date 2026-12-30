@@ -1,0 +1,11 @@
+## Lifecycle consequences for `pkg:npm/request@2.88.2`
+
+As of 2026-12-30.
+
+| Date | Event | Operation | Scope | Projection | Source |
+| --- | --- | --- | --- | --- | --- |
+| 2020-02-11 | `deprecation` | `use` | `package` | `documented` | [request package deprecation notice](https://www.npmjs.com/package/request) `rule` |
+
+| Operation | Scope | Status | Reason |
+| --- | --- | --- | --- |
+| `use` | `package` | `deprecated` | deprecation applies on 2020-02-11 (npm.package.request.deprecated:legacy). |

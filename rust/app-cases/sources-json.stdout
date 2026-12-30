@@ -1,0 +1,205 @@
+{
+  "ruleId": "npm.package.request.deprecated",
+  "ecosystem": "npm",
+  "purl": "pkg:npm/request",
+  "event": "deprecated",
+  "title": "request is deprecated",
+  "summary": "The package is fully deprecated and no new changes are expected.",
+  "severity": "high",
+  "reviewer": "claude-agent",
+  "reviewedAt": "2026-12-06",
+  "observedAt": "2026-10-13",
+  "sources": [
+    {
+      "title": "request package deprecation notice",
+      "url": "https://www.npmjs.com/package/request",
+      "accessedAt": "2026-12-06",
+      "archiveUrl": "https://web.archive.org/web/20260325022525/https://www.npmjs.com/package/request",
+      "archivedAt": "2026-03-25",
+      "health": "unrecorded",
+      "status": "unrecorded"
+    }
+  ],
+  "singleSource": {
+    "reason": "sole-publisher",
+    "note": "The npm registry is the sole publisher of this deprecation flag. Its message points to the project's discussion in request/request issue 3142, which proposes maintenance mode and does not itself declare the deprecation or its date."
+  },
+  "deadline": "2020-02-11",
+  "replacement": "Native fetch or a maintained HTTP client",
+  "provenance": {
+    "observedAt": "2026-10-13",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent",
+    "reviewers": [
+      "arminazimi",
+      "claude-agent"
+    ],
+    "method": "manual",
+    "checks": [
+      {
+        "check": "schema",
+        "result": "pass",
+        "at": "2026-12-05",
+        "tool": "review-trail@0.2.1"
+      },
+      {
+        "check": "rule-cases",
+        "result": "pass",
+        "at": "2026-12-05",
+        "tool": "review-trail@0.2.1"
+      },
+      {
+        "check": "schema",
+        "result": "pass",
+        "at": "2026-12-08",
+        "tool": "ebb-gates@3"
+      },
+      {
+        "check": "rule-cases",
+        "result": "pass",
+        "at": "2026-12-08",
+        "tool": "ebb-gates@3"
+      },
+      {
+        "check": "source-reachable",
+        "result": "skipped",
+        "at": "2026-12-08",
+        "tool": "ebb-gates@3"
+      },
+      {
+        "check": "archive-verified",
+        "result": "skipped",
+        "at": "2026-12-08",
+        "tool": "ebb-gates@3"
+      },
+      {
+        "check": "claim-on-source",
+        "result": "fail",
+        "at": "2026-12-08",
+        "tool": "ebb-gates@3"
+      },
+      {
+        "check": "purl-canonical",
+        "result": "pass",
+        "at": "2026-12-08",
+        "tool": "ebb-gates@3"
+      },
+      {
+        "check": "range-sane",
+        "result": "pass",
+        "at": "2026-12-08",
+        "tool": "ebb-gates@3"
+      },
+      {
+        "check": "no-conflict",
+        "result": "fail",
+        "at": "2026-12-08",
+        "tool": "ebb-gates@3"
+      },
+      {
+        "check": "no-duplicate",
+        "result": "fail",
+        "at": "2026-12-08",
+        "tool": "ebb-gates@3"
+      },
+      {
+        "check": "successor-valid",
+        "result": "fail",
+        "at": "2026-12-08",
+        "tool": "ebb-gates@3"
+      },
+      {
+        "check": "date-on-source",
+        "result": "skipped",
+        "at": "2026-12-08",
+        "tool": "ebb-gates@3"
+      }
+    ]
+  },
+  "reviewDue": "2027-12-06",
+  "checks": [
+    {
+      "check": "schema",
+      "result": "pass",
+      "at": "2026-12-05",
+      "tool": "review-trail@0.2.1"
+    },
+    {
+      "check": "rule-cases",
+      "result": "pass",
+      "at": "2026-12-05",
+      "tool": "review-trail@0.2.1"
+    },
+    {
+      "check": "schema",
+      "result": "pass",
+      "at": "2026-12-08",
+      "tool": "ebb-gates@3"
+    },
+    {
+      "check": "rule-cases",
+      "result": "pass",
+      "at": "2026-12-08",
+      "tool": "ebb-gates@3"
+    },
+    {
+      "check": "source-reachable",
+      "result": "skipped",
+      "at": "2026-12-08",
+      "tool": "ebb-gates@3"
+    },
+    {
+      "check": "archive-verified",
+      "result": "skipped",
+      "at": "2026-12-08",
+      "tool": "ebb-gates@3"
+    },
+    {
+      "check": "claim-on-source",
+      "result": "fail",
+      "at": "2026-12-08",
+      "tool": "ebb-gates@3"
+    },
+    {
+      "check": "purl-canonical",
+      "result": "pass",
+      "at": "2026-12-08",
+      "tool": "ebb-gates@3"
+    },
+    {
+      "check": "range-sane",
+      "result": "pass",
+      "at": "2026-12-08",
+      "tool": "ebb-gates@3"
+    },
+    {
+      "check": "no-conflict",
+      "result": "fail",
+      "at": "2026-12-08",
+      "tool": "ebb-gates@3"
+    },
+    {
+      "check": "no-duplicate",
+      "result": "fail",
+      "at": "2026-12-08",
+      "tool": "ebb-gates@3"
+    },
+    {
+      "check": "successor-valid",
+      "result": "fail",
+      "at": "2026-12-08",
+      "tool": "ebb-gates@3"
+    },
+    {
+      "check": "date-on-source",
+      "result": "skipped",
+      "at": "2026-12-08",
+      "tool": "ebb-gates@3"
+    }
+  ],
+  "method": "manual",
+  "reviewers": [
+    "arminazimi",
+    "claude-agent"
+  ]
+}

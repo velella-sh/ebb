@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "ebb.decision-diff.v1",
+  "engine": {
+    "version": "0.3.4"
+  },
+  "query": {
+    "purl": "pkg:npm/request",
+    "version": "2.88.2",
+    "from": "2026-06-01",
+    "to": "2026-12-30"
+  },
+  "snapshots": {
+    "from": {
+      "verification": "bundled",
+      "version": "0.3.4",
+      "contentDigest": null
+    },
+    "to": {
+      "verification": "bundled",
+      "version": "0.3.4",
+      "contentDigest": null
+    }
+  },
+  "evaluations": {
+    "fromDateFromData": {
+      "date": "2026-06-01",
+      "snapshot": "from",
+      "coverage": "covered",
+      "outcome": "deprecated",
+      "deadline": "2020-02-11",
+      "precision": "day",
+      "ruleIds": [
+        "npm.package.request.deprecated",
+        "osv.npm.request"
+      ],
+      "sources": [
+        {
+          "url": "https://www.npmjs.com/package/request",
+          "title": "request package deprecation notice"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/GHSA-p8p7-x288-28g6",
+          "title": "GHSA-p8p7-x288-28g6"
+        }
+      ]
+    },
+    "toDateFromData": {
+      "date": "2026-12-30",
+      "snapshot": "from",
+      "coverage": "covered",
+      "outcome": "deprecated",
+      "deadline": "2020-02-11",
+      "precision": "day",
+      "ruleIds": [
+        "npm.package.request.deprecated",
+        "osv.npm.request"
+      ],
+      "sources": [
+        {
+          "url": "https://www.npmjs.com/package/request",
+          "title": "request package deprecation notice"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/GHSA-p8p7-x288-28g6",
+          "title": "GHSA-p8p7-x288-28g6"
+        }
+      ]
+    },
+    "fromDateToData": {
+      "date": "2026-06-01",
+      "snapshot": "to",
+      "coverage": "covered",
+      "outcome": "deprecated",
+      "deadline": "2020-02-11",
+      "precision": "day",
+      "ruleIds": [
+        "npm.package.request.deprecated",
+        "osv.npm.request"
+      ],
+      "sources": [
+        {
+          "url": "https://www.npmjs.com/package/request",
+          "title": "request package deprecation notice"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/GHSA-p8p7-x288-28g6",
+          "title": "GHSA-p8p7-x288-28g6"
+        }
+      ]
+    },
+    "toDateToData": {
+      "date": "2026-12-30",
+      "snapshot": "to",
+      "coverage": "covered",
+      "outcome": "deprecated",
+      "deadline": "2020-02-11",
+      "precision": "day",
+      "ruleIds": [
+        "npm.package.request.deprecated",
+        "osv.npm.request"
+      ],
+      "sources": [
+        {
+          "url": "https://www.npmjs.com/package/request",
+          "title": "request package deprecation notice"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/GHSA-p8p7-x288-28g6",
+          "title": "GHSA-p8p7-x288-28g6"
+        }
+      ]
+    }
+  },
+  "effect": "unchanged",
+  "interaction": false,
+  "reasons": [],
+  "explanation": "From 2026-06-01 to 2026-12-30 the first snapshot goes deprecated (deadline 2020-02-11) → deprecated (deadline 2020-02-11) and the second deprecated (deadline 2020-02-11) → deprecated (deadline 2020-02-11).",
+  "ruleChanges": {
+    "added": [],
+    "removed": [],
+    "changed": [],
+    "renamed": []
+  }
+}

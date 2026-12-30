@@ -1,0 +1,78 @@
+pkg:github/nodejs/node as of 2026-12-30
+Complete coverage: no
+
+Line  Status    End date    Rule
+0.8   ended     2014-07-31  nodejs.runtime.legacy
+0.10  ended     2016-10-31  nodejs.runtime.legacy
+0.12  ended     2016-12-31  nodejs.runtime.legacy
+4.x   ended     2018-04-30  nodejs.runtime.legacy
+5.x   ended     2016-06-30  nodejs.runtime.legacy
+6.x   ended     2019-04-30  nodejs.runtime.legacy
+7.x   ended     2017-06-30  nodejs.runtime.legacy
+8.x   ended     2019-12-31  nodejs.runtime.legacy
+9.x   ended     2018-06-30  nodejs.runtime.legacy
+10.x  ended     2021-04-30  nodejs.runtime.legacy
+11.x  ended     2019-06-01  nodejs.runtime.legacy
+12.x  ended     2022-04-30  nodejs.runtime.legacy
+13.x  ended     2020-06-01  nodejs.runtime.legacy
+14.x  ended     2023-04-30  nodejs.runtime.legacy
+15.x  ended     2021-06-01  nodejs.runtime.legacy
+16.x  ended     2023-09-11  nodejs.runtime.legacy
+17.x  ended     2022-06-01  nodejs.runtime.legacy
+18.x  ended     2025-04-30  nodejs.runtime.eol-18
+19.x  ended     2023-06-01  nodejs.runtime.eol-19
+20.x  ended     2026-04-30  nodejs.runtime.eol-20
+21.x  ended     2024-06-01  nodejs.runtime.eol-21
+22.x  ending    2027-04-30  nodejs.runtime.eol-22
+23.x  ended     2025-06-01  nodejs.runtime.eol-23
+24.x  ending    2028-04-30  nodejs.runtime.eol-24
+25.x  ended     2026-06-01  nodejs.runtime.eol-25
+26.x  ending    2029-04-30  nodejs.runtime.eol-26 recommended
+27.x  ending    2030-04-30  nodejs.runtime.eol-27
+
+26.x has the latest known end date (2029-04-30). The answer is incomplete.
+A rule covers 0.9, but not as its own release line.
+A rule covers 0.11, but not as its own release line.
+Versions older than 0.8 are covered by nodejs.runtime.legacy as one open range, not as separate lines.
+Ebb has no rule for versions newer than 27.x.
+
+Published release history
+Line  First  Latest
+0.0  0.0.1  0.0.6
+0.1  0.1.0  0.1.104
+0.2  0.2.0  0.2.6
+0.3  0.3.0  0.3.8
+0.4  0.4.0  0.4.12
+0.5  0.5.0  0.5.10
+0.6  0.6.0  0.6.21
+0.7  0.7.0  0.7.12
+0.8  0.8.0  0.8.28
+0.9  0.9.0  0.9.12
+0.10  0.10.0  0.10.48
+0.11  0.11.0  0.11.16
+0.12  0.12.0  0.12.18
+4.x  4.0.0  4.9.1
+5.x  5.0.0  5.12.0
+6.x  6.0.0  6.17.1
+7.x  7.0.0  7.10.1
+8.x  8.0.0  8.17.0
+9.x  9.0.0  9.11.2
+10.x  10.0.0  10.24.1
+11.x  11.0.0  11.15.0
+12.x  12.0.0  12.22.12
+13.x  13.0.0  13.14.0
+14.x  14.0.0  14.21.3
+15.x  15.0.0  15.14.0
+16.x  16.0.0  16.20.2
+17.x  17.0.0  17.9.1
+18.x  18.0.0  18.20.8
+19.x  19.0.0  19.9.0
+20.x  20.0.0  20.20.2
+21.x  21.0.0  21.7.3
+22.x  22.0.0  22.24.0
+23.x  23.0.0  23.11.1
+24.x  24.0.0  24.24.0
+25.x  25.0.0  25.9.0
+26.x  26.0.0  26.15.1
+The early Node.js tags supplement the distribution archive; the separate io.js releases are excluded.
+Installed version: node --version

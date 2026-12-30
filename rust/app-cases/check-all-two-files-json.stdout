@@ -1,0 +1,637 @@
+{
+  "results": [
+    {
+      "schemaVersion": 1,
+      "status": "no-data",
+      "matches": [],
+      "version": "7.29.15",
+      "asOf": "2026-12-30",
+      "coverage": "none"
+    },
+    {
+      "schemaVersion": 1,
+      "status": "no-data",
+      "matches": [],
+      "version": "7.29.7",
+      "asOf": "2026-12-30",
+      "coverage": "none"
+    },
+    {
+      "schemaVersion": 1,
+      "status": "no-data",
+      "matches": [],
+      "version": "7.29.15",
+      "asOf": "2026-12-30",
+      "coverage": "none"
+    },
+    {
+      "schemaVersion": 1,
+      "status": "no-data",
+      "matches": [],
+      "version": "7.29.15",
+      "asOf": "2026-12-30",
+      "coverage": "none"
+    },
+    {
+      "schemaVersion": 1,
+      "status": "no-data",
+      "matches": [],
+      "version": "2.7.16",
+      "asOf": "2026-12-30",
+      "coverage": "none"
+    },
+    {
+      "schemaVersion": 1,
+      "status": "no-data",
+      "matches": [],
+      "version": "3.2.4",
+      "asOf": "2026-12-30",
+      "coverage": "none"
+    },
+    {
+      "schemaVersion": 1,
+      "unmaintainedEvidence": [
+        {
+          "kind": "publication-inactive",
+          "confidence": "low",
+          "observedAt": "2026-12-20",
+          "source": {
+            "title": "npm version publication timestamps",
+            "url": "https://registry.npmjs.org/left-pad",
+            "accessedAt": "2026-12-20"
+          },
+          "lastPublishedAt": "2018-04-09",
+          "thresholdDays": 730
+        }
+      ],
+      "runtimeSupport": {
+        "purl": "pkg:npm/left-pad",
+        "latest": "1.3.0",
+        "runtime": "pkg:github/nodejs/node",
+        "source": {
+          "url": "https://registry.npmjs.org/left-pad/latest",
+          "accessedAt": "2026-12-20"
+        }
+      },
+      "runtimeStatus": "no-data",
+      "status": "deprecated",
+      "matches": [
+        {
+          "ruleId": "npm.package.left-pad.deprecated",
+          "event": "deprecated",
+          "date": null,
+          "daysLeft": null,
+          "replacement": "String.prototype.padStart()",
+          "sources": [
+            {
+              "title": "left-pad registry deprecation notice",
+              "url": "https://registry.npmjs.org/left-pad",
+              "accessedAt": "2026-12-06",
+              "archiveUrl": "https://web.archive.org/web/20261019193007/https://registry.npmjs.org/left-pad",
+              "archivedAt": "2026-10-19"
+            }
+          ],
+          "reviewedAt": "2026-12-06",
+          "confidence": "tentative",
+          "replacements": [
+            {
+              "purl": "pkg:generic/ecmascript/String.prototype.padStart",
+              "name": "String.prototype.padStart()",
+              "kind": "alternative",
+              "note": "Named in the registry deprecation message"
+            }
+          ],
+          "migration": {
+            "constraints": [
+              "Preserve target width, fill-string behavior, string coercion, and handling of values already wider than the requested length."
+            ],
+            "steps": [
+              {
+                "id": "replace-padding-calls",
+                "title": "Replace left-pad calls",
+                "instructions": "Convert each reported call to String(value).padStart(length, fill) while preserving existing coercion and defaults.",
+                "targets": "usages"
+              },
+              {
+                "id": "remove-left-pad",
+                "title": "Remove the dependency",
+                "instructions": "Delete left-pad from package metadata and refresh the lockfile.",
+                "targets": "declaration"
+              }
+            ],
+            "verification": [
+              {
+                "command": "npm run test --if-present",
+                "purpose": "Run padding edge cases and repository tests when defined."
+              },
+              {
+                "command": "npm run build --if-present",
+                "purpose": "Verify the project builds without left-pad."
+              }
+            ]
+          }
+        }
+      ],
+      "version": "1.3.0",
+      "asOf": "2026-12-30"
+    },
+    {
+      "schemaVersion": 1,
+      "status": "no-data",
+      "matches": [],
+      "version": "3.3.20",
+      "asOf": "2026-12-30",
+      "coverage": "none"
+    },
+    {
+      "schemaVersion": 1,
+      "status": "no-data",
+      "matches": [],
+      "version": "1.1.1",
+      "asOf": "2026-12-30",
+      "coverage": "none"
+    },
+    {
+      "schemaVersion": 1,
+      "status": "no-data",
+      "matches": [],
+      "version": "8.5.34",
+      "asOf": "2026-12-30",
+      "coverage": "none"
+    },
+    {
+      "schemaVersion": 1,
+      "status": "no-data",
+      "matches": [],
+      "version": "2.8.8",
+      "asOf": "2026-12-30",
+      "coverage": "none"
+    },
+    {
+      "schemaVersion": 1,
+      "status": "no-data",
+      "matches": [],
+      "version": "1.2.4",
+      "asOf": "2026-12-30",
+      "coverage": "none"
+    },
+    {
+      "schemaVersion": 1,
+      "status": "no-data",
+      "matches": [],
+      "version": "0.6.1",
+      "asOf": "2026-12-30",
+      "coverage": "none"
+    },
+    {
+      "schemaVersion": 1,
+      "status": "end-of-life",
+      "matches": [
+        {
+          "ruleId": "npm.package.vue.eol-2",
+          "event": "end-of-life",
+          "date": "2023-12-31",
+          "daysLeft": null,
+          "replacement": "Vue 3 (vue@^3), following the Vue 3 migration guide",
+          "sources": [
+            {
+              "title": "Vue 2 LTS, EOL & Extended Support",
+              "url": "https://v2.vuejs.org/lts/",
+              "accessedAt": "2026-10-21",
+              "archiveUrl": "https://web.archive.org/web/20261021190128/https://v2.vuejs.org/lts/",
+              "archivedAt": "2026-10-21"
+            },
+            {
+              "title": "Vue 3 Migration Guide",
+              "url": "https://v3-migration.vuejs.org/",
+              "accessedAt": "2026-10-21",
+              "archiveUrl": "https://web.archive.org/web/20261028192032/https://v3-migration.vuejs.org/",
+              "archivedAt": "2026-10-28"
+            },
+            {
+              "title": "Vue 3 Migration Guide: Migration Build",
+              "url": "https://v3-migration.vuejs.org/migration-build.html",
+              "accessedAt": "2026-10-21",
+              "archiveUrl": "https://web.archive.org/web/20261125194109/https://v3-migration.vuejs.org/migration-build.html",
+              "archivedAt": "2026-11-25"
+            },
+            {
+              "title": "Vue 3 Migration Guide: Breaking Changes",
+              "url": "https://v3-migration.vuejs.org/breaking-changes/",
+              "accessedAt": "2026-10-21",
+              "archiveUrl": "https://web.archive.org/web/20261112221159/https://v3-migration.vuejs.org/breaking-changes/",
+              "archivedAt": "2026-11-12"
+            },
+            {
+              "title": "Vue 3 Migration Guide: Global API",
+              "url": "https://v3-migration.vuejs.org/breaking-changes/global-api.html",
+              "accessedAt": "2026-10-21",
+              "archiveUrl": "https://web.archive.org/web/20260824173240/https://v3-migration.vuejs.org/breaking-changes/global-api.html",
+              "archivedAt": "2026-08-24"
+            }
+          ],
+          "reviewedAt": "2026-10-21",
+          "confidence": "tentative",
+          "replacements": [
+            {
+              "purl": "pkg:npm/vue",
+              "vers": "vers:npm/^3.0.0",
+              "name": "vue",
+              "kind": "upgrade"
+            }
+          ],
+          "migration": {
+            "constraints": [
+              "Preserve the behavior the application depends on, and check each Vue 2 behavior listed in the Vue 3 breaking changes against the reported files.",
+              "Keep a single Vue runtime in the build: when the project uses vue-template-compiler, replace it with @vue/compiler-sfc."
+            ],
+            "steps": [
+              {
+                "id": "choose-upgrade-path",
+                "title": "Choose the upgrade path",
+                "instructions": "Upgrade straight to Vue 3, or install @vue/compat at the same version as vue and alias vue to it to run Vue 2 compatible behavior first. vue-cli projects can run vue upgrade to update @vue/cli-service.",
+                "targets": "all"
+              },
+              {
+                "id": "update-vue-dependencies",
+                "title": "Update the Vue dependencies",
+                "instructions": "Set vue to a 3.x version in dependencies, and replace vue-template-compiler with @vue/compiler-sfc in devDependencies when present. Custom webpack setups upgrade vue-loader to ^16.0.0.",
+                "targets": "declaration"
+              },
+              {
+                "id": "replace-vue-global-api",
+                "title": "Replace the Vue 2 global API",
+                "instructions": "At each reported import, replace new Vue() root instances with createApp() and move global configuration onto the application instance.",
+                "targets": "usages"
+              },
+              {
+                "id": "clear-migration-warnings",
+                "title": "Clear migration build warnings",
+                "instructions": "Build and run the application, fix each compatibility warning until none remain, then remove @vue/compat and switch the compiler to Vue 3 mode.",
+                "targets": "all"
+              }
+            ],
+            "verification": [
+              {
+                "command": "npm ls vue",
+                "purpose": "Confirm that one Vue 3 release resolves and no Vue 2 copy remains."
+              },
+              {
+                "command": "npm run build --if-present",
+                "purpose": "Compile the application and surface any remaining compiler warnings."
+              },
+              {
+                "command": "npm test --if-present",
+                "purpose": "Run the repository tests when defined."
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "npm.package.vue.major-2.deprecated",
+          "event": "deprecated",
+          "date": null,
+          "daysLeft": null,
+          "replacement": null,
+          "sources": [
+            {
+              "title": "vue official npm registry metadata",
+              "url": "https://registry.npmjs.org/vue",
+              "accessedAt": "2026-12-19",
+              "archivedAt": "2026-12-09",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/0137159bc76e480892c1534ba60eaf9b102795b30d8e323948474f8b153bbb39.snapshot"
+            }
+          ],
+          "reviewedAt": "2026-12-19",
+          "confidence": "confirmed",
+          "noSuccessor": {
+            "reason": "vendor-names-none",
+            "source": "https://registry.npmjs.org/vue"
+          }
+        }
+      ],
+      "version": "2.7.16",
+      "asOf": "2026-12-30"
+    },
+    {
+      "status": "error",
+      "index": 14,
+      "code": "unknown-product",
+      "message": "Unknown product \"{\"."
+    },
+    {
+      "status": "error",
+      "index": 15,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"SchemaVersion\": 2,\"."
+    },
+    {
+      "status": "error",
+      "index": 16,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"ArtifactName\": \"alpine:3.14\",\"."
+    },
+    {
+      "status": "error",
+      "index": 17,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"ArtifactType\": \"container_image\",\"."
+    },
+    {
+      "status": "error",
+      "index": 18,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"Metadata\": {\"."
+    },
+    {
+      "status": "error",
+      "index": 19,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"OS\": {\"."
+    },
+    {
+      "status": "error",
+      "index": 20,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"Family\": \"alpine\",\"."
+    },
+    {
+      "status": "error",
+      "index": 21,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"Name\": \"3.14.0\"\"."
+    },
+    {
+      "status": "error",
+      "index": 22,
+      "code": "unknown-product",
+      "message": "Unknown product \"},\"."
+    },
+    {
+      "status": "error",
+      "index": 23,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"ImageConfig\": {\"."
+    },
+    {
+      "status": "error",
+      "index": 24,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"architecture\": \"amd64\",\"."
+    },
+    {
+      "status": "error",
+      "index": 25,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"os\": \"linux\"\"."
+    },
+    {
+      "status": "error",
+      "index": 26,
+      "code": "unknown-product",
+      "message": "Unknown product \"}\"."
+    },
+    {
+      "status": "error",
+      "index": 27,
+      "code": "unknown-product",
+      "message": "Unknown product \"},\"."
+    },
+    {
+      "status": "error",
+      "index": 28,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"Results\": [\"."
+    },
+    {
+      "status": "error",
+      "index": 29,
+      "code": "unknown-product",
+      "message": "Unknown product \"{\"."
+    },
+    {
+      "status": "error",
+      "index": 30,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"Target\": \"alpine:3.14 (alpine 3.14.0)\",\"."
+    },
+    {
+      "status": "error",
+      "index": 31,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"Class\": \"os-pkgs\",\"."
+    },
+    {
+      "status": "error",
+      "index": 32,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"Type\": \"alpine\",\"."
+    },
+    {
+      "status": "error",
+      "index": 33,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"Packages\": [\"."
+    },
+    {
+      "status": "error",
+      "index": 34,
+      "code": "unknown-product",
+      "message": "Unknown product \"{\"."
+    },
+    {
+      "status": "error",
+      "index": 35,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"ID\": \"musl@1.2.2-r3\",\"."
+    },
+    {
+      "status": "error",
+      "index": 36,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"Name\": \"musl\",\"."
+    },
+    {
+      "status": "error",
+      "index": 37,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"Identifier\": {\"."
+    },
+    {
+      "status": "error",
+      "index": 38,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"PURL\": \"pkg:apk/alpine/musl@1.2.2-r3?arch=x86_64&distro=alpine-3.14.0\",\"."
+    },
+    {
+      "status": "error",
+      "index": 39,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"UID\": \"musl-uid-1\"\"."
+    },
+    {
+      "status": "error",
+      "index": 40,
+      "code": "unknown-product",
+      "message": "Unknown product \"},\"."
+    },
+    {
+      "status": "error",
+      "index": 41,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"Version\": \"1.2.2-r3\"\"."
+    },
+    {
+      "status": "error",
+      "index": 42,
+      "code": "unknown-product",
+      "message": "Unknown product \"},\"."
+    },
+    {
+      "status": "error",
+      "index": 43,
+      "code": "unknown-product",
+      "message": "Unknown product \"{\"."
+    },
+    {
+      "status": "error",
+      "index": 44,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"ID\": \"busybox@1.33.1-r6\",\"."
+    },
+    {
+      "status": "error",
+      "index": 45,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"Name\": \"busybox\",\"."
+    },
+    {
+      "status": "error",
+      "index": 46,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"Identifier\": {\"."
+    },
+    {
+      "status": "error",
+      "index": 47,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"PURL\": \"pkg:apk/alpine/busybox@1.33.1-r6?arch=x86_64&distro=alpine-3.14.0\",\"."
+    },
+    {
+      "status": "error",
+      "index": 48,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"UID\": \"busybox-uid-1\"\"."
+    },
+    {
+      "status": "error",
+      "index": 49,
+      "code": "unknown-product",
+      "message": "Unknown product \"},\"."
+    },
+    {
+      "status": "error",
+      "index": 50,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"Version\": \"1.33.1-r6\"\"."
+    },
+    {
+      "status": "error",
+      "index": 51,
+      "code": "unknown-product",
+      "message": "Unknown product \"},\"."
+    },
+    {
+      "status": "error",
+      "index": 52,
+      "code": "unknown-product",
+      "message": "Unknown product \"{\"."
+    },
+    {
+      "status": "error",
+      "index": 53,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"ID\": \"ssl_client@1.33.1-r6\",\"."
+    },
+    {
+      "status": "error",
+      "index": 54,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"Name\": \"ssl_client\",\"."
+    },
+    {
+      "status": "error",
+      "index": 55,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"Identifier\": {\"."
+    },
+    {
+      "status": "error",
+      "index": 56,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"PURL\": \"pkg:apk/alpine/ssl_client@1.33.1-r6?arch=x86_64&distro=alpine-3.14.0\"\"."
+    },
+    {
+      "status": "error",
+      "index": 57,
+      "code": "unknown-product",
+      "message": "Unknown product \"},\"."
+    },
+    {
+      "status": "error",
+      "index": 58,
+      "code": "unknown-product",
+      "message": "Unknown product \"\"Version\": \"1.33.1-r6\"\"."
+    },
+    {
+      "status": "error",
+      "index": 59,
+      "code": "unknown-product",
+      "message": "Unknown product \"}\"."
+    },
+    {
+      "status": "error",
+      "index": 60,
+      "code": "unknown-product",
+      "message": "Unknown product \"]\"."
+    },
+    {
+      "status": "error",
+      "index": 61,
+      "code": "unknown-product",
+      "message": "Unknown product \"}\"."
+    },
+    {
+      "status": "error",
+      "index": 62,
+      "code": "unknown-product",
+      "message": "Unknown product \"]\"."
+    },
+    {
+      "status": "error",
+      "index": 63,
+      "code": "unknown-product",
+      "message": "Unknown product \"}\"."
+    }
+  ],
+  "summary": {
+    "total": 64,
+    "byStatus": {
+      "ok": 0,
+      "deprecated": 1,
+      "unsupported": 0,
+      "end-of-life": 1,
+      "removed": 0,
+      "scheduled": 0,
+      "no-data": 12
+    },
+    "byEvent": {
+      "deprecated": 2,
+      "unsupported": 0,
+      "end-of-life": 1,
+      "removed": 0,
+      "scheduled": 0
+    },
+    "errors": 50
+  }
+}

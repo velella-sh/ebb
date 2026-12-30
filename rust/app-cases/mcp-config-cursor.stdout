@@ -1,0 +1,13 @@
+Path: ~/.cursor/mcp.json (or project .cursor/mcp.json)
+{
+  "mcpServers": {
+    "ebb": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@velella/ebb",
+        "mcp"
+      ]
+    }
+  }
+}

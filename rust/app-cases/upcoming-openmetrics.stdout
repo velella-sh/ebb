@@ -1,0 +1,10 @@
+# HELP ebb_component_days_left Days remaining until component lifecycle event deadline.
+# TYPE ebb_component_days_left gauge
+ebb_component_days_left{event="scheduled-end-of-life",purl="pkg:github/nodejs/node",status="scheduled",version="*"} 121
+# HELP ebb_component_status Lifecycle verdict of the software component (1 for active status).
+# TYPE ebb_component_status gauge
+ebb_component_status{event="scheduled-end-of-life",purl="pkg:github/nodejs/node",status="scheduled",version="*"} 1
+# HELP ebb_data_age_seconds Age of the active lifecycle data in seconds.
+# TYPE ebb_data_age_seconds gauge
+[..]
+# EOF

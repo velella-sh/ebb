@@ -1,0 +1,9 @@
+# HELP ebb_component_status Lifecycle verdict of the software component (1 for active status).
+# TYPE ebb_component_status gauge
+ebb_component_status{event="deprecated",purl="pkg:npm/request",status="deprecated",version="2.88.2"} 1
+ebb_component_status{event="none",purl="pkg:generic/node",status="no-data",version="16.0.0"} 1
+ebb_component_status{event="none",purl="pkg:npm/express",status="ok",version="5.1.0"} 1
+# HELP ebb_data_age_seconds Age of the active lifecycle data in seconds.
+# TYPE ebb_data_age_seconds gauge
+[..]
+# EOF

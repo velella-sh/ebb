@@ -1,0 +1,15 @@
+Ebb lifecycle check (as of 2026-12-30):
+
+✖ pkg:npm/request@2.88.2: deprecated (npm.package.request.deprecated, osv.npm.request)
+    Confidence: tentative
+    Replacement: Native fetch or a maintained HTTP client
+    Source: https://www.npmjs.com/package/request
+✓ pkg:npm/express@5.1.0: ok
+? pkg:generic/node@16.0.0: no-data
+
+Summary (3 total):
+  ok:          1
+  no-data:     1
+  deprecated:  1
+
+Data: bundled (0.3.4), [..] (reviewed 2026-12-30)

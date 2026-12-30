@@ -1,0 +1,25 @@
+{
+  "purl": "pkg:npm/request",
+  "version": "2.88.2",
+  "replacement": "Native fetch or a maintained HTTP client",
+  "replacements": [
+    {
+      "purl": "pkg:npm/undici",
+      "name": "undici",
+      "kind": "alternative",
+      "note": "Modern HTTP/1.1 client for Node.js"
+    },
+    {
+      "purl": "pkg:npm/axios",
+      "name": "axios",
+      "kind": "alternative",
+      "note": "Promise-based HTTP client"
+    },
+    {
+      "purl": "pkg:npm/got",
+      "name": "got",
+      "kind": "alternative",
+      "note": "Human-friendly HTTP request library for Node.js"
+    }
+  ]
+}

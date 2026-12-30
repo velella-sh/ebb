@@ -1,0 +1,13 @@
+### Ebb Lifecycle Check: `pkg:npm/request@2.88.2`
+
+| Status | Event | Confidence | Days Left | Replacement | Rule |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| ❌ deprecated | deprecated (2020-02-11) | tentative | - | `Native fetch or a maintained HTTP client` | [`npm.package.request.deprecated`](https://velella.sh/ebb/rules/npm-package-request-deprecated/) |
+| ❌ deprecated | deprecated | tentative | - | - | [`osv.npm.request`](https://velella.sh/ebb/rules/osv-npm-request/) |
+
+**Sources:**
+- <https://www.npmjs.com/package/request>
+- <https://osv.dev/vulnerability/GHSA-p8p7-x288-28g6>
+
+---
+*Lifecycle data: bundled (0.3.4) · [..] (reviewed through 2026-12-30)*

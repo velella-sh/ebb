@@ -1,0 +1,8 @@
+bin.name = "bin"
+args = ["sbom", "enrich", "rust/fixtures/bom.json", "--format", "spdx"]
+env.add.EBB_DATA_DIR = "cache"
+env.add.EBB_DATA_MAX_AGE_DAYS = "100000"
+env.add.EBB_OFFLINE = "1"
+env.add.TZ = "UTC"
+status.code = 2
+fs.sandbox = true

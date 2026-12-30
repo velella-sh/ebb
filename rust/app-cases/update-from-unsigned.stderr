@@ -1,0 +1,3 @@
+Error: Could not read signature file at "rust/fixtures/bom.json.sigstore.json": ENOENT: no such file or directory, open 'rust/fixtures/bom.json.sigstore.json'. Signature file must be present alongside the bundle.
+Fix: Check the update source or signature and retry.
+Docs: https://velella.sh/ebb/errors/#data-update-failed

@@ -1,0 +1,13 @@
+Path: .vscode/mcp.json
+{
+  "servers": {
+    "ebb": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@velella/ebb",
+        "mcp"
+      ]
+    }
+  }
+}

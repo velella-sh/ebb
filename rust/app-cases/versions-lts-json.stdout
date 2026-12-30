@@ -1,0 +1,475 @@
+{
+  "purl": "pkg:github/nodejs/node",
+  "asOf": "2026-12-30",
+  "lines": [
+    {
+      "id": "0.8",
+      "vers": "vers:semver/>=0.8.0|<0.9.0",
+      "status": "ended",
+      "endDate": "2014-07-31",
+      "ruleId": "nodejs.runtime.legacy",
+      "event": "end-of-life",
+      "latest": "0.8.28"
+    },
+    {
+      "id": "0.10",
+      "vers": "vers:semver/>=0.10.0|<0.11.0",
+      "status": "ended",
+      "endDate": "2016-10-31",
+      "ruleId": "nodejs.runtime.legacy",
+      "event": "end-of-life",
+      "latest": "0.10.48"
+    },
+    {
+      "id": "0.12",
+      "vers": "vers:semver/>=0.12.0|<0.13.0",
+      "status": "ended",
+      "endDate": "2016-12-31",
+      "ruleId": "nodejs.runtime.legacy",
+      "event": "end-of-life",
+      "latest": "0.12.18"
+    },
+    {
+      "id": "4.x",
+      "vers": "vers:semver/>=4.0.0|<5.0.0",
+      "status": "ended",
+      "endDate": "2018-04-30",
+      "ruleId": "nodejs.runtime.legacy",
+      "event": "end-of-life",
+      "latest": "4.9.1"
+    },
+    {
+      "id": "5.x",
+      "vers": "vers:semver/>=5.0.0|<6.0.0",
+      "status": "ended",
+      "endDate": "2016-06-30",
+      "ruleId": "nodejs.runtime.legacy",
+      "event": "end-of-life",
+      "latest": "5.12.0"
+    },
+    {
+      "id": "6.x",
+      "vers": "vers:semver/>=6.0.0|<7.0.0",
+      "status": "ended",
+      "endDate": "2019-04-30",
+      "ruleId": "nodejs.runtime.legacy",
+      "event": "end-of-life",
+      "latest": "6.17.1"
+    },
+    {
+      "id": "7.x",
+      "vers": "vers:semver/>=7.0.0|<8.0.0",
+      "status": "ended",
+      "endDate": "2017-06-30",
+      "ruleId": "nodejs.runtime.legacy",
+      "event": "end-of-life",
+      "latest": "7.10.1"
+    },
+    {
+      "id": "8.x",
+      "vers": "vers:semver/>=8.0.0|<9.0.0",
+      "status": "ended",
+      "endDate": "2019-12-31",
+      "ruleId": "nodejs.runtime.legacy",
+      "event": "end-of-life",
+      "latest": "8.17.0"
+    },
+    {
+      "id": "9.x",
+      "vers": "vers:semver/>=9.0.0|<10.0.0",
+      "status": "ended",
+      "endDate": "2018-06-30",
+      "ruleId": "nodejs.runtime.legacy",
+      "event": "end-of-life",
+      "latest": "9.11.2"
+    },
+    {
+      "id": "10.x",
+      "vers": "vers:semver/>=10.0.0|<11.0.0",
+      "status": "ended",
+      "endDate": "2021-04-30",
+      "ruleId": "nodejs.runtime.legacy",
+      "event": "end-of-life",
+      "latest": "10.24.1"
+    },
+    {
+      "id": "11.x",
+      "vers": "vers:semver/>=11.0.0|<12.0.0",
+      "status": "ended",
+      "endDate": "2019-06-01",
+      "ruleId": "nodejs.runtime.legacy",
+      "event": "end-of-life",
+      "latest": "11.15.0"
+    },
+    {
+      "id": "12.x",
+      "vers": "vers:semver/>=12.0.0|<13.0.0",
+      "status": "ended",
+      "endDate": "2022-04-30",
+      "ruleId": "nodejs.runtime.legacy",
+      "event": "end-of-life",
+      "latest": "12.22.12"
+    },
+    {
+      "id": "13.x",
+      "vers": "vers:semver/>=13.0.0|<14.0.0",
+      "status": "ended",
+      "endDate": "2020-06-01",
+      "ruleId": "nodejs.runtime.legacy",
+      "event": "end-of-life",
+      "latest": "13.14.0"
+    },
+    {
+      "id": "14.x",
+      "vers": "vers:semver/>=14.0.0|<15.0.0",
+      "status": "ended",
+      "endDate": "2023-04-30",
+      "ruleId": "nodejs.runtime.legacy",
+      "event": "end-of-life",
+      "latest": "14.21.3"
+    },
+    {
+      "id": "15.x",
+      "vers": "vers:semver/>=15.0.0|<16.0.0",
+      "status": "ended",
+      "endDate": "2021-06-01",
+      "ruleId": "nodejs.runtime.legacy",
+      "event": "end-of-life",
+      "latest": "15.14.0"
+    },
+    {
+      "id": "16.x",
+      "vers": "vers:semver/>=16.0.0|<17.0.0",
+      "status": "ended",
+      "endDate": "2023-09-11",
+      "ruleId": "nodejs.runtime.legacy",
+      "event": "end-of-life",
+      "latest": "16.20.2"
+    },
+    {
+      "id": "17.x",
+      "vers": "vers:semver/>=17.0.0|<18.0.0",
+      "status": "ended",
+      "endDate": "2022-06-01",
+      "ruleId": "nodejs.runtime.legacy",
+      "event": "end-of-life",
+      "latest": "17.9.1"
+    },
+    {
+      "id": "18.x",
+      "vers": "vers:semver/>=18.0.0|<19.0.0",
+      "status": "ended",
+      "endDate": "2025-04-30",
+      "ruleId": "nodejs.runtime.eol-18",
+      "event": "end-of-life",
+      "releaseDate": "2022-04-19",
+      "lts": true,
+      "latest": "18.20.8"
+    },
+    {
+      "id": "19.x",
+      "vers": "vers:semver/>=19.0.0|<20.0.0",
+      "status": "ended",
+      "endDate": "2023-06-01",
+      "ruleId": "nodejs.runtime.eol-19",
+      "event": "end-of-life",
+      "releaseDate": "2022-10-18",
+      "latest": "19.9.0"
+    },
+    {
+      "id": "20.x",
+      "vers": "vers:semver/>=20.0.0|<21.0.0",
+      "status": "ended",
+      "endDate": "2026-04-30",
+      "ruleId": "nodejs.runtime.eol-20",
+      "event": "end-of-life",
+      "releaseDate": "2023-04-18",
+      "lts": true,
+      "latest": "20.20.2"
+    },
+    {
+      "id": "21.x",
+      "vers": "vers:semver/>=21.0.0|<22.0.0",
+      "status": "ended",
+      "endDate": "2024-06-01",
+      "ruleId": "nodejs.runtime.eol-21",
+      "event": "end-of-life",
+      "releaseDate": "2023-10-17",
+      "latest": "21.7.3"
+    },
+    {
+      "id": "22.x",
+      "vers": "vers:semver/>=22.0.0|<23.0.0",
+      "status": "ending",
+      "endDate": "2027-04-30",
+      "ruleId": "nodejs.runtime.eol-22",
+      "event": "scheduled-end-of-life",
+      "releaseDate": "2024-04-24",
+      "lts": true,
+      "latest": "22.24.0"
+    },
+    {
+      "id": "23.x",
+      "vers": "vers:semver/>=23.0.0|<24.0.0",
+      "status": "ended",
+      "endDate": "2025-06-01",
+      "ruleId": "nodejs.runtime.eol-23",
+      "event": "end-of-life",
+      "releaseDate": "2024-10-16",
+      "latest": "23.11.1"
+    },
+    {
+      "id": "24.x",
+      "vers": "vers:semver/>=24.0.0|<25.0.0",
+      "status": "ending",
+      "endDate": "2028-04-30",
+      "ruleId": "nodejs.runtime.eol-24",
+      "event": "scheduled-end-of-life",
+      "releaseDate": "2025-05-06",
+      "lts": true,
+      "latest": "24.24.0"
+    },
+    {
+      "id": "25.x",
+      "vers": "vers:semver/>=25.0.0|<26.0.0",
+      "status": "ended",
+      "endDate": "2026-06-01",
+      "ruleId": "nodejs.runtime.eol-25",
+      "event": "end-of-life",
+      "releaseDate": "2025-10-15",
+      "latest": "25.9.0"
+    },
+    {
+      "id": "26.x",
+      "vers": "vers:semver/>=26.0.0|<27.0.0",
+      "status": "ending",
+      "endDate": "2029-04-30",
+      "ruleId": "nodejs.runtime.eol-26",
+      "event": "scheduled-end-of-life",
+      "releaseDate": "2026-05-05",
+      "lts": true,
+      "latest": "26.15.1"
+    },
+    {
+      "id": "27.x",
+      "vers": "vers:semver/>=27.0.0|<28.0.0",
+      "status": "ending",
+      "endDate": "2030-04-30",
+      "ruleId": "nodejs.runtime.eol-27",
+      "event": "scheduled-end-of-life",
+      "releaseDate": "2027-04-22"
+    }
+  ],
+  "recommendation": {
+    "lineId": "26.x",
+    "reason": "26.x has the latest known end date (2029-04-30). The answer is incomplete."
+  },
+  "reason": "26.x has the latest known end date (2029-04-30). The answer is incomplete.",
+  "complete": false,
+  "notes": [
+    "A rule covers 0.9, but not as its own release line.",
+    "A rule covers 0.11, but not as its own release line.",
+    "Versions older than 0.8 are covered by nodejs.runtime.legacy as one open range, not as separate lines.",
+    "Ebb has no rule for versions newer than 27.x."
+  ],
+  "history": {
+    "source": {
+      "url": "https://nodejs.org/dist/index.json",
+      "accessedAt": "2026-12-20"
+    },
+    "archives": [
+      {
+        "url": "https://github.com/nodejs/node/tags",
+        "accessedAt": "2026-12-20"
+      }
+    ],
+    "lines": [
+      {
+        "id": "0.0",
+        "first": "0.0.1",
+        "latest": "0.0.6"
+      },
+      {
+        "id": "0.1",
+        "first": "0.1.0",
+        "latest": "0.1.104"
+      },
+      {
+        "id": "0.2",
+        "first": "0.2.0",
+        "latest": "0.2.6"
+      },
+      {
+        "id": "0.3",
+        "first": "0.3.0",
+        "latest": "0.3.8"
+      },
+      {
+        "id": "0.4",
+        "first": "0.4.0",
+        "latest": "0.4.12"
+      },
+      {
+        "id": "0.5",
+        "first": "0.5.0",
+        "latest": "0.5.10"
+      },
+      {
+        "id": "0.6",
+        "first": "0.6.0",
+        "latest": "0.6.21"
+      },
+      {
+        "id": "0.7",
+        "first": "0.7.0",
+        "latest": "0.7.12"
+      },
+      {
+        "id": "0.8",
+        "first": "0.8.0",
+        "latest": "0.8.28"
+      },
+      {
+        "id": "0.9",
+        "first": "0.9.0",
+        "latest": "0.9.12"
+      },
+      {
+        "id": "0.10",
+        "first": "0.10.0",
+        "latest": "0.10.48"
+      },
+      {
+        "id": "0.11",
+        "first": "0.11.0",
+        "latest": "0.11.16"
+      },
+      {
+        "id": "0.12",
+        "first": "0.12.0",
+        "latest": "0.12.18"
+      },
+      {
+        "id": "4.x",
+        "first": "4.0.0",
+        "latest": "4.9.1"
+      },
+      {
+        "id": "5.x",
+        "first": "5.0.0",
+        "latest": "5.12.0"
+      },
+      {
+        "id": "6.x",
+        "first": "6.0.0",
+        "latest": "6.17.1"
+      },
+      {
+        "id": "7.x",
+        "first": "7.0.0",
+        "latest": "7.10.1"
+      },
+      {
+        "id": "8.x",
+        "first": "8.0.0",
+        "latest": "8.17.0"
+      },
+      {
+        "id": "9.x",
+        "first": "9.0.0",
+        "latest": "9.11.2"
+      },
+      {
+        "id": "10.x",
+        "first": "10.0.0",
+        "latest": "10.24.1"
+      },
+      {
+        "id": "11.x",
+        "first": "11.0.0",
+        "latest": "11.15.0"
+      },
+      {
+        "id": "12.x",
+        "first": "12.0.0",
+        "latest": "12.22.12"
+      },
+      {
+        "id": "13.x",
+        "first": "13.0.0",
+        "latest": "13.14.0"
+      },
+      {
+        "id": "14.x",
+        "first": "14.0.0",
+        "latest": "14.21.3"
+      },
+      {
+        "id": "15.x",
+        "first": "15.0.0",
+        "latest": "15.14.0"
+      },
+      {
+        "id": "16.x",
+        "first": "16.0.0",
+        "latest": "16.20.2"
+      },
+      {
+        "id": "17.x",
+        "first": "17.0.0",
+        "latest": "17.9.1"
+      },
+      {
+        "id": "18.x",
+        "first": "18.0.0",
+        "latest": "18.20.8"
+      },
+      {
+        "id": "19.x",
+        "first": "19.0.0",
+        "latest": "19.9.0"
+      },
+      {
+        "id": "20.x",
+        "first": "20.0.0",
+        "latest": "20.20.2"
+      },
+      {
+        "id": "21.x",
+        "first": "21.0.0",
+        "latest": "21.7.3"
+      },
+      {
+        "id": "22.x",
+        "first": "22.0.0",
+        "latest": "22.24.0"
+      },
+      {
+        "id": "23.x",
+        "first": "23.0.0",
+        "latest": "23.11.1"
+      },
+      {
+        "id": "24.x",
+        "first": "24.0.0",
+        "latest": "24.24.0"
+      },
+      {
+        "id": "25.x",
+        "first": "25.0.0",
+        "latest": "25.9.0"
+      },
+      {
+        "id": "26.x",
+        "first": "26.0.0",
+        "latest": "26.15.1"
+      }
+    ],
+    "gap": "The early Node.js tags supplement the distribution archive; the separate io.js releases are excluded."
+  },
+  "versionCommand": "node --version",
+  "versionCommandSource": {
+    "url": "https://nodejs.org/api/cli.html#-v---version",
+    "accessedAt": "2026-12-20"
+  }
+}

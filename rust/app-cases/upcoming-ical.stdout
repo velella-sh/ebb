@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Velella//Ebb//EN
+CALSCALE:GREGORIAN
+NAME:Ebb nodejs (180d)
+X-WR-CALNAME:Ebb nodejs (180d)
+BEGIN:VEVENT
+UID:nodejs.runtime.eol-22@velella.sh
+SEQUENCE:0
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Node.js 22 reaches end-of-life on 2027-04-30
+DESCRIPTION:Node.js 22 is scheduled to stop receiving security and bug fixe
+ s on 2027-04-30\, according to the Node.js Release Working Group schedule.
+ \nReplacement: Node.js 24 LTS or later\nhttps://raw.githubusercontent.com/
+ nodejs/Release/main/schedule.json
+URL:https://velella.sh/ebb/api/v1/github/nodejs/node.json
+CATEGORIES:scheduled-end-of-life
+END:VEVENT
+END:VCALENDAR

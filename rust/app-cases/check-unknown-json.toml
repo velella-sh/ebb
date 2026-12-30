@@ -1,0 +1,8 @@
+bin.name = "bin"
+args = ["check", "pkg:npm/demo-unknown@1.0.0", "--as-of", "2026-12-30", "--json"]
+env.add.EBB_DATA_DIR = "cache"
+env.add.EBB_DATA_MAX_AGE_DAYS = "100000"
+env.add.EBB_OFFLINE = "1"
+env.add.TZ = "UTC"
+status.code = 0
+fs.sandbox = true

@@ -1,0 +1,13 @@
+✖ cpe:2.3:a:nodejs:node.js:16.0.0:*:*:*:*:*:*:*@16.0.0: end-of-life
+  Rule: nodejs.runtime.legacy
+  Lifecycle evidence: https://velella.sh/ebb/rules/nodejs-runtime-legacy/
+  Confidence: tentative
+  Event: end-of-life (2023-09-11)
+  Replacement: Node.js 22 LTS or later
+  Sources:
+    - https://nodejs.org/en/about/eol
+    - https://nodejs.org/en/blog/announcements/node-18-eol-support
+    - https://raw.githubusercontent.com/nodejs/Release/main/schedule.json
+    - https://nodejs.org/en/blog/announcements/nodejs16-eol
+
+Data: bundled (0.3.4), [..] (reviewed 2026-12-30)

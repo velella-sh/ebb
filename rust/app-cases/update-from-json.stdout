@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "ebb.data-update.v1",
+  "status": "up-to-date",
+  "from": {
+    "source": "bundled",
+    "version": "0.3.4"
+  },
+  "to": {
+    "source": "bundled",
+    "version": "0.3.4"
+  },
+  "createdAt": null,
+  "contentDigest": null,
+  "signer": null,
+  "rules": {
+    "android": {
+      "before": 7,
+      "after": 6
+    },
+    "ci-images": {
+      "before": 5,
+      "after": 5
+    },
+    "container": {
+      "before": 183,
+      "after": 57
+    },
+    "cpp": {
+      "before": 8,
+      "after": 5
+    },
+    "dart": {
+      "before": 15,
+      "after": 15
+    },
+    "database": {
+      "before": 335,
+      "after": 51
+    },
+    "deno": {
+      "before": 8,
+      "after": 8
+    },
+    "dotnet": {
+      "before": 838,
+      "after": 23
+    },
+    "elixir": {
+      "before": 7,
+      "after": 5
+    },
+    "github-actions": {
+      "before": 189,
+      "after": 54
+    },
+    "go": {
+      "before": 227,
+      "after": 14
+    },
+    "infrastructure": {
+      "before": 175,
+      "after": 22
+    },
+    "java": {
+      "before": 288,
+      "after": 30
+    },
+    "kubernetes": {
+      "before": 254,
+      "after": 80
+    },
+    "nodejs": {
+      "before": 92,
+      "after": 83
+    },
+    "npm": {
+      "before": 410,
+      "after": 90
+    },
+    "osv": {
+      "before": 2,
+      "after": 2
+    },
+    "php": {
+      "before": 425,
+      "after": 25
+    },
+    "python": {
+      "before": 306,
+      "after": 138
+    },
+    "ruby": {
+      "before": 45,
+      "after": 19
+    },
+    "rust": {
+      "before": 23,
+      "after": 6
+    },
+    "scala": {
+      "before": 9,
+      "after": 3
+    },
+    "serverless": {
+      "before": 138,
+      "after": 138
+    },
+    "shell": {
+      "before": 8,
+      "after": 7
+    },
+    "swift": {
+      "before": 10,
+      "after": 3
+    },
+    "terraform": {
+      "before": 23,
+      "after": 33
+    }
+  },
+  "summary": {
+    "totalBefore": 4030,
+    "totalAfter": 922,
+    "delta": -3108
+  },
+  "cacheDirectory": "cache"
+}

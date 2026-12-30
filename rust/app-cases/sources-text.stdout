@@ -1,0 +1,31 @@
+Rule: npm.package.request.deprecated
+Ecosystem: npm
+PURL: pkg:npm/request
+Event: deprecated
+Title: request is deprecated
+Deadline: 2020-02-11
+Replacement: Native fetch or a maintained HTTP client
+Method: manual
+Reviewer: arminazimi, claude-agent (reviewed: 2026-12-06, observed: 2026-10-13)
+Review due: 2027-12-06
+Review checks:
+  schema: pass (2026-12-05, review-trail@0.2.1)
+  rule-cases: pass (2026-12-05, review-trail@0.2.1)
+  schema: pass (2026-12-08, ebb-gates@3)
+  rule-cases: pass (2026-12-08, ebb-gates@3)
+  source-reachable: skipped (2026-12-08, ebb-gates@3)
+  archive-verified: skipped (2026-12-08, ebb-gates@3)
+  claim-on-source: fail (2026-12-08, ebb-gates@3)
+  purl-canonical: pass (2026-12-08, ebb-gates@3)
+  range-sane: pass (2026-12-08, ebb-gates@3)
+  no-conflict: fail (2026-12-08, ebb-gates@3)
+  no-duplicate: fail (2026-12-08, ebb-gates@3)
+  successor-valid: fail (2026-12-08, ebb-gates@3)
+  date-on-source: skipped (2026-12-08, ebb-gates@3)
+
+Sources (1):
+  Single source (sole-publisher): The npm registry is the sole publisher of this deprecation flag. Its message points to the project's discussion in request/request issue 3142, which proposes maintenance mode and does not itself declare the deprecation or its date.
+1. request package deprecation notice [unrecorded]
+   URL: https://www.npmjs.com/package/request
+   Archive: https://web.archive.org/web/20260325022525/https://www.npmjs.com/package/request (archived: 2026-03-25)
+   Accessed: 2026-12-06
