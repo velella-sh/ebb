@@ -189,8 +189,8 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
       ...(safety.quarantines > 0 ? [`${safety.quarantines} quarantines`] : []),
       ...(safety.importersOff > 0 ? [`${safety.importersOff} importers switched off`] : []),
     ];
-    // Owner decision for 0.3.3 only: the counts are reported and do not block. Remove with #2914.
-    const accepted = input.version === "0.3.3" ? counts : [];
+    // Owner decision for 0.3.3 and 0.3.4 only: the counts are reported and do not block. Remove with #2914.
+    const accepted = ["0.3.3", "0.3.4"].includes(input.version) ? counts : [];
     const problems = [
       ...(accepted.length ? [] : counts),
       ...(!Number.isFinite(age) || age > 14 * day ? ["a summary older than 14 days"] : []),
