@@ -111,11 +111,13 @@ export async function prepareRegistryEvidence(
     async fetchText(url: string, options?: FetchOptions) {
       const prior = replies.get(url);
       if (prior && !options?.refresh) return prior.body;
-      // The vendor serves this page under /en/latest/ and answers the cited address with a 302, so read it there.
-      const target = url.replace(
-        "https://packaging.python.org/specifications/",
-        "https://packaging.python.org/en/latest/specifications/",
-      );
+      // Both vendors answer the cited address with a redirect, so read the page where it now lives.
+      const target = url
+        .replace(
+          "https://packaging.python.org/specifications/",
+          "https://packaging.python.org/en/latest/specifications/",
+        )
+        .replace("https://github.blog/changelog/", "https://blog.github.com/changelog/");
       const body = await live.fetchText(target, { ...options, redirect: "error" });
       replies.set(url, { url, body, sha256: sha256(body), at: day });
       return body;
