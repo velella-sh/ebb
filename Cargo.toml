@@ -21,6 +21,8 @@ serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 sha2 = "0.10"
 sigstore-verify = { version = "0.18", default-features = false, features = ["aws-lc-rs"] }
 ureq = "3"
+# `ebb-tools` only: importers read `action.yml` files and Helm indexes.
+yaml-rust2 = { version = "0.13", default-features = false }
 
 # The browser and Workers build, where every byte is downloaded.
 [profile.wasm]
