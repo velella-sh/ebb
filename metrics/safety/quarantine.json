@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52751461053,
+  "lastRun": 52778982602,
   "events": [
     {
       "at": "2026-12-23T15:53:53.640Z",
@@ -332,13 +332,31 @@
       "reasons": [
         "publisher spike: www.nuget.org"
       ]
+    },
+    {
+      "at": "2026-12-30T16:28:00.319Z",
+      "run": "52778982602",
+      "event": "confirmed",
+      "hash": "3f4809c27514d1877efdd0a11e27db287c195c5837a8d8b6f9851160cb8ddcce",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
+    },
+    {
+      "at": "2026-12-30T16:28:00.319Z",
+      "run": "52778982602",
+      "event": "held",
+      "hash": "3f4809c27514d1877efdd0a11e27db287c195c5837a8d8b6f9851160cb8ddcce",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
     "added": "dotnet.package.acl-core.cc1f45615f2b.deprecated-3-3-23"
   },
   "pending": {
-    "hash": "b7d21428d74cb764891c0b2fd6f6be612d2578e1b0e0f44cbc3f0f83f96b3425",
+    "hash": "3f4809c27514d1877efdd0a11e27db287c195c5837a8d8b6f9851160cb8ddcce",
     "confirmed": false,
     "items": {
       "dotnet.package.a3-backend-persistence.1e807c0f985f.deprecated-2-0-9": "47ad7ed210b24ac4",
@@ -838,6 +856,14 @@
       "dotnet.package.birdmessenger.deprecated-3-0-0": "e66cc8f5e6f5a1ca",
       "dotnet.package.blazorade-id.9b095f51b256.deprecated-1-0-0": "68a47e94ea808897",
       "dotnet.package.blazorgraphs.deprecated-2-0-0": "f7e00bc2bf65fbbf",
+      "dotnet.package.blazorjsfastdataexchanger.deprecated-1-0-1": "d802f00ae8b0a54d",
+      "dotnet.package.blazorscrollbarcomponent.deprecated-1-0-0": "064448b5f34a7cdd",
+      "dotnet.package.blazorsplittercomponent.deprecated-1-0-0": "96f315ddd7e07b36",
+      "dotnet.package.blazorsvghelper.deprecated-1-0-0": "9cd9a9d51442aee4",
+      "dotnet.package.blazorvirtualgridcomponent.deprecated-1-0-0": "077a68de43e9522e",
+      "dotnet.package.blazorwebsockethelper.deprecated-1-0-1": "ab2c2c9a826bd82e",
+      "dotnet.package.blazorwebworkerhelper.deprecated-1-0-1": "4db266b44093f83e",
+      "dotnet.package.blazorwindowhelper.deprecated-1-0-0": "2d88cdc809d50797",
       "dotnet.package.blc-bluecrm-bluefinance-crm-objects.eeb7d324a372.deprecated-1-0-0-1": "b87ecc53dbee63e3",
       "dotnet.package.blockflow-core.405525dcec62.deprecated-1-0-3": "30f50574f1204f36",
       "dotnet.package.bluecrafts-blueprint-barcode.27e055a12ec2.deprecated-1-0-41": "f317fda06889fbe3",
@@ -3247,6 +3273,7 @@
       "dotnet.package.scedi2-common.f9a841b91573.deprecated-10-2-0-12220350": "85c825fe4279e1df",
       "dotnet.package.scedi2-tenciareporting.e4c9eeb2a885.deprecated-10-2-0-12220359": "2ee6d047039edee4",
       "dotnet.package.schulit-iccimport.5cf2798ec48c.deprecated-1-0-0": "925da9740a87cdf6",
+      "dotnet.package.scimbridge-templates.507638f0dfd6.deprecated-0-0-1": "57be3e89851d05cb",
       "dotnet.package.screen9-optimizely-cms.380de0c01307.deprecated-1-0-5": "518a238179903789",
       "dotnet.package.sdlvulkan-renderer-debug.0854a4ae73f5.deprecated-7-76-4261-a571ecadee4b93faea03928ff81aa8d4e8eea17d": "1a096713b16a257f",
       "dotnet.package.sdlvulkan-renderer-inspector-client.1218857a307b.deprecated-7-96-4891-cfa7f9d6ff4ba345dc4022ec4e2d7afe68863b6b": "a2d299ff5b1139e8",
