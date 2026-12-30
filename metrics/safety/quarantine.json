@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52612511973,
+  "lastRun": 52674960242,
   "events": [
     {
       "at": "2026-12-23T15:53:53.640Z",
@@ -278,13 +278,31 @@
       "reasons": [
         "publisher spike: www.nuget.org"
       ]
+    },
+    {
+      "at": "2026-12-30T05:16:38.811Z",
+      "run": "52674960242",
+      "event": "confirmed",
+      "hash": "c712ea0bd25cd25bea8c97847d9a51331f660b971689864751e6a42aca1e675d",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
+    },
+    {
+      "at": "2026-12-30T05:16:38.811Z",
+      "run": "52674960242",
+      "event": "held",
+      "hash": "c712ea0bd25cd25bea8c97847d9a51331f660b971689864751e6a42aca1e675d",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
     "added": "dotnet.package.acl-core.cc1f45615f2b.deprecated-3-3-23"
   },
   "pending": {
-    "hash": "a80865f126e0738550a71530c651e7263f1d07251ac4e2c6c4275f1f3bd95df0",
+    "hash": "c712ea0bd25cd25bea8c97847d9a51331f660b971689864751e6a42aca1e675d",
     "confirmed": false,
     "items": {
       "dotnet.package.a3-backend-persistence.1e807c0f985f.deprecated-2-0-9": "47ad7ed210b24ac4",
@@ -745,6 +763,7 @@
       "dotnet.package.audacity01-devkit.5cd1943ea388.deprecated-1-1-0": "1dcd2a69fbdf457a",
       "dotnet.package.aumerial-data-nti.27469ceb87f4.deprecated-4-4-14": "db16511c64a68c92",
       "dotnet.package.aurouscia-fickit-transportpaint.3afba1912947.deprecated-1-3-0": "1c96140b5b5ee4d8",
+      "dotnet.package.authaz-sdk.fb3143b70950.deprecated-0-1-0": "469bfdcfa8878331",
       "dotnet.package.authendpoints.deprecated-1-0-0": "59c13625c13b5c86",
       "dotnet.package.authendpoints.deprecated-2-0-1": "fbb8236896a16550",
       "dotnet.package.authendpoints.deprecated-2-1-1": "3af1d97f315886e0",
@@ -3106,8 +3125,6 @@
       "dotnet.package.ricaun-revittest-testadapter.4fefb20fec5f.deprecated-1-7-1": "cf221880cf31ffc1",
       "dotnet.package.rito-bindings.281fa50b6320.deprecated-4-3-0": "428f17f24b53621a",
       "dotnet.package.rito-nativeassets-webassembly.87888dace3f0.deprecated-4-3-0": "02ffca294274155f",
-      "dotnet.package.rji-mvvm-wpf.8fae7d7d71de.deprecated-1-2-7": "07a70e8fa039fb24",
-      "dotnet.package.rji-mvvm-wpf.8fae7d7d71de.deprecated-2-1-1": "16cdb90791922e89",
       "dotnet.package.rl-paymentproviders-api-core.c8bc1544db94.deprecated-1-0-0": "d27a37dff0906648",
       "dotnet.package.rl-paymentproviders-api-sumup.df479ee64707.deprecated-22-0-0": "65d44b8753b0716b",
       "dotnet.package.rougamo-fody.d2f61e253547.deprecated-1-2-0": "33bffa970b3adc07",
@@ -3534,7 +3551,7 @@
       "dotnet.package.uniphar-sap-odata-client.1378b3b455c9.deprecated-8-4-2": "de5cf833002caeeb",
       "dotnet.package.uniphar-sap-odata-client.1378b3b455c9.deprecated-9-1-0": "2775cf80979f72c2",
       "dotnet.package.uniphar-sap-odata-client.1378b3b455c9.deprecated-9-1-1": "ace43fdc7c8e4435",
-      "dotnet.package.universaloffice-core.1efee9993f71.deprecated-0-9-1": "06361ebcb5aa32dc",
+      "dotnet.package.universaloffice-core.1efee9993f71.deprecated-0-9-1": "37ab9f0ddb53dafa",
       "dotnet.package.unofficial-garmin-connect.c534c4e0cdb4.deprecated-0-5-0": "a914d34fb2fbf98f",
       "dotnet.package.uskinnedsitebuilder.deprecated-2-0-0": "5e10ae5413b5e47b",
       "dotnet.package.uskinnedsitebuilder.deprecated-3-0-0": "3b301645ceb94a0f",
