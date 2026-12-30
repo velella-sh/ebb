@@ -1,0 +1,20 @@
+[package]
+name = "ebb-tools"
+description = "Maintainer tooling for Ebb: importers and, later, the other tools. Never published."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+# Without default features, so that a workspace build does not switch `update` back on for the library.
+velella-ebb = { path = "../ebb", default-features = false }
+chrono.workspace = true
+flate2.workspace = true
+indexmap.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+ureq.workspace = true

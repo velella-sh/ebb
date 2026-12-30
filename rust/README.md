@@ -5,6 +5,9 @@ The plan is `records/rust-migration/ebb.md`. The library and the `ebb` binary ar
 refine its signatures; types TypeScript defines next to the functions are `serde_json::Value` until then. Keep the
 `pub mod` lines a file declares.
 
+The maintainer tools are in `crates/ebb-tools`, which is never published: `cargo run -p ebb-tools -- import --list`.
+Workflows still run the TypeScript tools.
+
 ```bash
 cargo fmt --check
 cargo clippy --all-targets --locked -- -D warnings
