@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-30T14:10:08.798Z",
+  "commit": "85938c902ae430d2625ba7f22b7658f509085b61",
+  "run": "https://github.com/velella-sh/ebb/actions/runs/52766394511",
+  "version": "0.3.4",
+  "packageDigest": {
+    "integrity": "sha512-lW8FU3e4ovNqhx8aYBbU/qU+3+U/V3xvqYN7AcJIQJ033JnHaN9MZJdXrolQ+UDKCymJadJEIawosD8iHNO4Iw=="
+  },
+  "dataVersion": "2026.12.30.1",
+  "graphSize": {
+    "bytes": 253119015,
+    "resolvedReleases": 267,
+    "installedReleases": 272
+  },
+  "graph": "https://github.com/velella-sh/ebb/releases/download/data-v2026.12.30.1/ebb-dependency-history-2026.12.30.1.idx",
+  "package": "jest",
+  "asOf": "2026-12-01",
+  "environment": {
+    "node": "v24.24.0",
+    "npm": "11.21.3"
+  },
+  "difference": {
+    "roots": 1,
+    "compared": 1,
+    "exactTrees": 0,
+    "exactRate": 0,
+    "realPackages": 272,
+    "resolvedPackages": 267,
+    "matched": 266,
+    "recall": 0.9779,
+    "precision": 0.9963,
+    "missingByCause": {
+      "npm-optional": 3,
+      "under-another-difference": 2,
+      "different-version": 1
+    },
+    "extraByCause": {
+      "different-version": 1
+    }
+  },
+  "onlyInstalled": [
+    "@parcel/watcher-linux-x64-glibc@2.6.0",
+    "@pkgjs/parseargs@0.11.0",
+    "@unrs/resolver-binding-linux-x64-gnu@1.13.0",
+    "babel-plugin-istanbul@8.0.0",
+    "react-is@18.3.1",
+    "react-is@19.3.1"
+  ],
+  "onlyResolved": [
+    "babel-plugin-istanbul@8.0.2"
+  ],
+  "issues": [
+    [
+      "npm-optional",
+      "@parcel/watcher-linux-x64-glibc"
+    ],
+    [
+      "npm-optional",
+      "@pkgjs/parseargs"
+    ],
+    [
+      "npm-optional",
+      "@unrs/resolver-binding-linux-x64-gnu"
+    ]
+  ],
+  "failures": [],
+  "result": "pass"
+}
