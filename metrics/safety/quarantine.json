@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52681688985,
+  "lastRun": 52751461053,
   "events": [
     {
       "at": "2026-12-23T15:59:24.571Z",
@@ -348,6 +348,16 @@
         "publisher spike: github.com/charmbracelet",
         "publisher spike: go.opentelemetry.io/collector"
       ]
+    },
+    {
+      "at": "2026-12-30T13:26:44.409Z",
+      "run": "52751461053",
+      "event": "confirmed",
+      "hash": "5fd8aad13e61824ad2d20617f81f83941cb5369319c431c78410ec77d969c21a",
+      "reasons": [
+        "publisher spike: github.com/charmbracelet",
+        "publisher spike: go.opentelemetry.io/collector"
+      ]
     }
   ],
   "resumeAfterFailures": {
@@ -355,7 +365,7 @@
   },
   "pending": {
     "hash": "5fd8aad13e61824ad2d20617f81f83941cb5369319c431c78410ec77d969c21a",
-    "confirmed": false,
+    "confirmed": true,
     "items": {
       "go.module.github.com.datadog.dd.trace.go.contrib.emicklei.go.restful.v3.v2.retracted": "35c88eeaf524b621",
       "go.module.github.com.datadog.dd.trace.go.contrib.envoyproxy.go.control.plane.v2.retracted": "ec65aff683fdb8cc",
