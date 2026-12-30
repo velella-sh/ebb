@@ -12,6 +12,7 @@ use crate::cache_paths::default_cache_directory;
 use crate::data::bundled_data::{BUNDLED_REVIEWED_THROUGH, bundled_text};
 use crate::data::load::{clear_loaded_ecosystems, purl_to_ecosystems};
 use crate::data::loader::DataLoader;
+use crate::data::verdict_data::{VerdictRegistry, verdict_registry};
 use crate::data_bundle::{
     data_bundle_error, data_bundle_integrity_problems, data_bundle_shape_problems, gunzip, is_gzip,
     normalize_legacy_bundle, required_bundle_paths,
@@ -223,6 +224,13 @@ impl DataLoader for ActiveData {
         let document = Arc::new(content);
         lock(&bundle.documents).insert(path.to_owned(), document.clone());
         Ok(document)
+    }
+
+    fn verdict_rules(&self, ecosystem: &str) -> Option<Result<VerdictRegistry, EbbError>> {
+        match self.bundle {
+            None => verdict_registry(ecosystem),
+            Some(_) => None,
+        }
     }
 
     fn registry_owners(&self, identity: &str) -> Option<Vec<String>> {

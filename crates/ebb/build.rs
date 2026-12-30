@@ -9,7 +9,7 @@ use std::io::Write as _;
 use std::path::{Path, PathBuf};
 
 use flate2::{Compression, write::GzEncoder};
-use serde_json::Value;
+use serde_json::{Value, json, value::RawValue};
 
 include!("src/data/ecosystem_names.rs");
 
@@ -91,6 +91,11 @@ fn main() {
             }
         }
         embed(&path, &text, &out);
+        embed(
+            &format!("verdict/{ecosystem}"),
+            &verdict_index(&text, &registry),
+            &out,
+        );
     }
     for path in [
         "registry/github-actions-shas.json",
@@ -119,6 +124,47 @@ fn main() {
         "/// The latest `provenance.reviewedAt` of the bundled rules.\npub const BUNDLED_REVIEWED_THROUGH: &str = {reviewed_through:?};\n\nfn compressed(path: &str) -> Option<&'static [u8]> {{\n    Some(match path {{\n{arms}        _ => return None,\n    }})\n}}\n"
     );
     std::fs::write(out.join("embedded.rs"), code).expect("OUT_DIR is writable");
+}
+
+/// The fields a lookup needs before it has picked a rule, and where the whole rule lies in the registry text, as
+/// TypeScript's packed index keeps them. `src/data/verdict_data.rs` reads it.
+fn verdict_index(text: &str, registry: &Value) -> String {
+    assert!(
+        registry.get("encoding").is_none(),
+        "the bundled registries are read by byte offset, so they cannot be compact"
+    );
+    let parts: std::collections::HashMap<&str, &RawValue> =
+        serde_json::from_str(text).expect("parsed above");
+    let spans: Vec<&RawValue> = parts
+        .get("rules")
+        .map(|rules| serde_json::from_str(rules.get()).expect("an array of rules"))
+        .unwrap_or_default();
+    let rules: Vec<Value> = spans
+        .iter()
+        .zip(registry["rules"].as_array().into_iter().flatten())
+        .map(|(span, rule)| {
+            let mut row = serde_json::Map::new();
+            for key in [
+                "purl",
+                "ecosystem",
+                "vers",
+                "usageScope",
+                "x-usage",
+                "usage",
+                "runtimeSupport",
+            ] {
+                if let Some(value) = rule.get(key) {
+                    row.insert(key.to_owned(), value.clone());
+                }
+            }
+            let start = span.get().as_ptr() as usize - text.as_ptr() as usize;
+            row.insert("span".to_owned(), json!([start, span.get().len()]));
+            row.into()
+        })
+        .collect();
+    let list = |key| registry.get(key).cloned().unwrap_or_else(|| json!([]));
+    json!({ "rules": rules, "unmaintained": list("unmaintained"), "runtimeSupport": list("runtimeSupport") })
+        .to_string()
 }
 
 /// The one array literal of a generated TypeScript file, as JSON: keys quoted, trailing commas dropped.

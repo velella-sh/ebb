@@ -5,9 +5,11 @@ use std::sync::{Arc, OnceLock};
 
 use serde_json::Value;
 
+use crate::confidence::confidence_of;
 use crate::errors::{EbbError, EbbErrorCode};
 use crate::purl::js_trim;
 use crate::types::registry::RegistryRule;
+use crate::types::registry::RuleConfidence;
 use crate::vers::covers::covers_after;
 use crate::vers::errors::vers_error;
 use crate::vers::semver::semver_release;
@@ -22,6 +24,7 @@ pub struct Rule {
     pub typed: RegistryRule,
     pub raw: Value,
     range: OnceLock<VersRange>,
+    confidence: OnceLock<RuleConfidence>,
 }
 
 impl Deref for Rule {
@@ -38,6 +41,7 @@ impl Rule {
             typed,
             raw,
             range: OnceLock::new(),
+            confidence: OnceLock::new(),
         })
     }
 
@@ -47,6 +51,11 @@ impl Rule {
             EbbError::plain(EbbErrorCode::Internal, format!("Invalid rule: {error}"))
         })?;
         Ok(Self::new(typed, raw.clone()))
+    }
+
+    /// [`confidence_of`] the rule, read once: it walks every recorded gate.
+    pub fn confidence(&self) -> RuleConfidence {
+        *self.confidence.get_or_init(|| confidence_of(&self.raw))
     }
 
     pub fn range(&self) -> Result<&VersRange, EbbError> {

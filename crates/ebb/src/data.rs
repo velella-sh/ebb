@@ -5,3 +5,4 @@ pub mod bundled_loader;
 pub mod ecosystems;
 pub mod load;
 pub mod loader;
+pub mod verdict_data;

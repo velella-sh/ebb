@@ -247,46 +247,58 @@ pub(crate) fn day_number(date: &str) -> Option<i64> {
 
 /// True when a rule applies only to evidence of the represented use.
 pub fn is_source_usage_rule(rule: &RegistryRule) -> bool {
-    let scope = match &rule.usage_scope {
-        Some(scope) => Some(scope.as_str()),
-        None => rule
-            .extensions
-            .get("x-usage")
-            .and_then(|hints| hints.get("scope"))
-            .and_then(Value::as_str),
-    };
+    source_scoped(rule.usage_scope.as_deref(), rule.extensions.get("x-usage"))
+}
+
+fn source_scoped(usage_scope: Option<&str>, x_usage: Option<&Value>) -> bool {
+    let scope = usage_scope.or_else(|| x_usage?.get("scope")?.as_str());
     scope == Some("source")
 }
 
 /// Whether this rule can contribute to a component's own lifecycle verdict.
 pub fn is_component_rule(rule: &RegistryRule) -> bool {
-    if is_source_usage_rule(rule) {
-        return false;
-    }
-    match &rule.usage {
-        None => true,
-        Some(usage) => {
-            usage.iter().any(|matcher| {
-                !matches!(matcher, crate::types::domain::UsageMatcher::Symbol { .. })
-            }) || is_browser_symbol_rule(rule)
-        }
-    }
+    component_scoped(
+        &rule.purl,
+        rule.usage_scope.as_deref(),
+        rule.extensions.get("x-usage"),
+        rule.usage.as_deref(),
+    )
+}
+
+/// [`is_component_rule`] on the fields it reads.
+pub(crate) fn component_scoped(
+    purl: &str,
+    usage_scope: Option<&str>,
+    x_usage: Option<&Value>,
+    usage: Option<&[crate::types::domain::UsageMatcher]>,
+) -> bool {
+    use crate::types::domain::UsageMatcher::Symbol;
+    !source_scoped(usage_scope, x_usage)
+        && usage.is_none_or(|usage| {
+            usage
+                .iter()
+                .any(|matcher| !matches!(matcher, Symbol { .. }))
+                || browser_symbol(purl, usage)
+        })
 }
 
 /// A browser symbol PURL identifies an API usage directly.
 pub fn is_browser_symbol_rule(rule: &RegistryRule) -> bool {
+    rule.usage
+        .as_deref()
+        .is_some_and(|usage| browser_symbol(&rule.purl, usage))
+}
+
+fn browser_symbol(purl: &str, usage: &[crate::types::domain::UsageMatcher]) -> bool {
     static SYMBOL_PURL: LazyLock<Regex> = LazyLock::new(|| {
         pattern("^pkg:generic/browser-extension/(?:chrome|edge|firefox)/symbol/([^/]+)$")
     });
-    let Some(symbol) = SYMBOL_PURL.captures(&rule.purl).map(|c| c[1].to_owned()) else {
+    let Some(symbol) = SYMBOL_PURL.captures(purl).map(|c| c[1].to_owned()) else {
         return false;
     };
-    rule.usage.as_ref().is_some_and(|usage| {
-        !usage.is_empty()
-            && usage.iter().all(|matcher| {
-                matches!(matcher, crate::types::domain::UsageMatcher::Symbol { module, symbol: name, .. }
-                    if module.as_ref().is_none_or(String::is_empty) && *name == symbol)
-            })
+    !usage.is_empty() && usage.iter().all(|matcher| {
+        matches!(matcher, crate::types::domain::UsageMatcher::Symbol { module, symbol: name, .. }
+                if module.as_ref().is_none_or(String::is_empty) && *name == symbol)
     })
 }
 

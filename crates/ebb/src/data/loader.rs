@@ -4,11 +4,18 @@ use std::sync::Arc;
 
 use serde_json::Value;
 
+use super::verdict_data::VerdictRegistry;
 use crate::errors::{EbbError, EbbErrorCode};
 
 /// Reads ecosystem data by relative path or ecosystem name, such as `registry/npm.json` or `npm`.
 pub trait DataLoader: Send + Sync {
     fn read(&self, path: &str) -> Result<Arc<Value>, EbbError>;
+
+    /// The verdict index of a registry, when this loader reads the bundled data. Other loaders answer `None` and
+    /// are read and validated in full.
+    fn verdict_rules(&self, _ecosystem: &str) -> Option<Result<VerdictRegistry, EbbError>> {
+        None
+    }
 
     /// Exact owners for identities that need more than the default PURL routing.
     fn registry_owners(&self, _identity: &str) -> Option<Vec<String>> {
