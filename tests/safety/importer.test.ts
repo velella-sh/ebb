@@ -51,6 +51,31 @@ test("planImporter keeps rules the registry retains out of the batch", async () 
   assert.ok(!plan.diff?.added.some(({ id }) => id === other.id));
 });
 
+test("planImporter takes no budget for a draft that only restates a reviewed rule", async () => {
+  const { registry, drafts } = await seededDrafts();
+  const rule = drafts.rules[0]!;
+  const changes = (draft: typeof rule, current = rule) => {
+    const rules = registry.rules.map((item) => (item.id === rule.id ? current : item));
+    return planImporter({ ...registry, rules }, { ...drafts, rules: [draft] }, idle).diff!.changed.length;
+  };
+  const extra = { url: "https://example.com/second", title: "Second source", accessedAt: "2026-12-01" };
+  const reviewed = { ...rule, sources: [...rule.sources, extra] };
+  assert.equal(changes(rule, reviewed), 0);
+  assert.equal(changes({ ...rule, confidence: "tentative", confidenceNote: "Drafted." }), 0);
+  assert.equal(changes({ ...rule, summary: rule.summary + " Changed." }, reviewed), 1);
+  assert.equal(changes({ ...rule, sources: [...rule.sources, extra] }), 1);
+});
+
+test("planImporter never withdraws a tag line Docker stopped declaring", async () => {
+  const registry = validateRegistryV2(await readFile("registry/container.json", "utf8"));
+  assert.ok(registry.rules.some((rule) => rule.provenance.importer === "container-tags"));
+  const none = { importer: "container-tags", ecosystem: "container", observedAt: "2026-12-30", rules: [], notes: [] };
+  const plan = planImporter(registry, { ...none, sourceRows: 3 }, idle);
+  assert.deepEqual(plan.diff!.removed, []);
+  assert.deepEqual(plan.reasons, []);
+  assert.equal(plan.decision.allow, true);
+});
+
 test("planImporter admits an unchanged source, and confirms a held one on the next identical run", async () => {
   const { registry, drafts } = await seededDrafts();
   const first = planImporter(registry, drafts, idle, {}, "https://example.test/source");

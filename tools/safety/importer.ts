@@ -31,6 +31,7 @@ import { packagedRegistries, readSizeBudget, registryPackageBudgets } from "../b
 import { packageBudgetErrors } from "../bench/size.js";
 import { npmBundleBudgetErrors, workerBundleBudgetErrors } from "../bench/bundle-size.js";
 import { history } from "../precision/report.js";
+import { gateConfidence } from "../../src/confidence.js";
 import { precisionSwitch } from "../precision/route.js";
 import { holdAdditions } from "./precision-gate.js";
 import { nextSwitch, type ImporterSwitch } from "./switches.js";
@@ -62,6 +63,17 @@ function onlyChanges(diff: DraftDiff, only: Set<string>): DraftDiff {
   };
 }
 
+/** Promotion never applies these: the gates set confidence, and a draft cannot know the sources a reviewer added. */
+function restates(change: DraftDiff["changed"][number], current: RegistryV2["rules"][number]) {
+  const judged = gateConfidence(current) !== undefined;
+  return (
+    !change.dates.length &&
+    change.fields.every(({ field }) => judged && (field === "confidence" || field === "confidenceNote")) &&
+    !change.sources?.added.length &&
+    !change.sources?.retitled.length
+  );
+}
+
 export function planImporter(
   registry: RegistryV2,
   drafts: DraftRegistry | undefined,
@@ -74,7 +86,12 @@ export function planImporter(
   const retained = new Set(drafts?.rules.filter((rule) => retainedRule(rule, registry.rules)).map(({ id }) => id));
   if (diff) {
     diff.added = diff.added.filter(({ id }) => !retained.has(id));
-    diff.changed = diff.changed.filter(({ id }) => !retained.has(id));
+    // Docker drops the tags of an ended line, so a rule that is no longer drafted is not withdrawn.
+    if (diff.importer === "container-tags") diff.removed = [];
+    const current = new Map(registry.rules.map((rule) => [rule.id, rule]));
+    diff.changed = diff.changed.filter(
+      (change) => !retained.has(change.id) && !restates(change, current.get(change.id)!),
+    );
   }
   const limit = (selected: NonNullable<typeof diff>) =>
     budget(selected, registry.rules.length, state.resumeAfterFailures);
