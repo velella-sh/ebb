@@ -11,6 +11,9 @@ cargo clippy --all-targets --locked -- -D warnings
 cargo test --locked
 ```
 
+The default `update` feature holds the HTTP client and signature verification (`ureq`, `sigstore-verify`). Without it
+the check engine builds with no C code, and refuses downloaded data it cannot verify.
+
 ## Approved crates
 
 `chrono`, `fancy-regex`, `flate2`, `indexmap`, `regex`, `serde`, `serde_json`, `sha2`, `ureq`, and `sigstore-verify`

@@ -355,6 +355,8 @@ jobs:
       # rust-toolchain.toml pins the version and its components; rustup installs them on first use.
       - run: cargo fmt --check
       - run: cargo clippy --all-targets --locked -- -D warnings
+      # The check engine has to keep building without the network and signature code, for WebAssembly.
+      - run: cargo clippy --lib --no-default-features --locked -- -D warnings
       - run: cargo test --locked
 
   rust-windows:
