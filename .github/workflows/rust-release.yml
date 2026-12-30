@@ -4,7 +4,8 @@ name: Rust release
 # Every other trigger is a dry run: it builds, packs and installs, and publishes nothing.
 on:
   push:
-    tags: ["rust-v*"]  pull_request:
+    tags: ["rust-v*"]
+  pull_request:
     paths:
       - ".github/workflows/rust-release.yml"
       - "tools/release/rust-npm.ts"

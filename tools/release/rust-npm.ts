@@ -2,6 +2,7 @@
 // `pack <version> <binaries> <out>` reads <binaries>/<target>/ebb[.exe]. `smoke <version> <out>` installs the packed
 // npm packages and the packed crate on this machine and runs both.
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -121,13 +122,23 @@ export function smoke(version: string, out: string) {
   );
   check(host, `No package for ${process.platform}-${process.arch}.`);
   const consumer = mkdtempSync(join(tmpdir(), "ebb-consumer-"));
-  const tarballs = [platformName(host), "@velella/ebb"].map(
-    (name) => `${name.slice(1).replace("/", "-")}-${version}.tgz`,
-  );
-  for (const file of tarballs) copyFileSync(join(out, file), join(consumer, file));
-  writeFileSync(join(consumer, "package.json"), "{}\n");
-  const flags = ["--offline", "--ignore-scripts", "--no-audit", "--no-fund"];
-  run("npm", ["install", ...flags, ...tarballs.map((file) => `./${file}`)], { cwd: consumer, shell });
+  // Locked to the packed bytes, as tools/ci-pins/install-ebb.ts does.
+  const root = { dependencies: {} as Record<string, string> };
+  const lock = { lockfileVersion: 3, packages: { "": root } as Record<string, object> };
+  for (const name of [platformName(host), "@velella/ebb"]) {
+    const file = `${name.slice(1).replace("/", "-")}-${version}.tgz`;
+    copyFileSync(join(out, file), join(consumer, file));
+    const resolved = `file:${file}`;
+    const integrity = `sha512-${createHash("sha512")
+      .update(readFileSync(join(consumer, file)))
+      .digest("base64")}`;
+    const bin = name === "@velella/ebb" ? { ebb: "bin/ebb.js" } : undefined;
+    root.dependencies[name] = resolved;
+    lock.packages[`node_modules/${name}`] = { version, resolved, integrity, bin };
+  }
+  writeFileSync(join(consumer, "package.json"), JSON.stringify(root));
+  writeFileSync(join(consumer, "package-lock.json"), JSON.stringify(lock));
+  run("npm", ["ci", "--offline", "--ignore-scripts", "--no-audit", "--no-fund"], { cwd: consumer, shell });
   reportsVersion(version, "npm", ["exec", "--offline", "--", "ebb", "--version"], consumer, shell);
 
   const crate = `velella-ebb-${version}`;
