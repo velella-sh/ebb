@@ -150,25 +150,25 @@ The initial merge gate replays the December snapshot against the registry after 
 
 <!-- accuracy-results:start -->
 
-Ebb bundled data 2026.12.23 · endoflife.date fetched 2026-12-23T16:44:11.031Z
+Ebb bundled data 2026.12.30 · endoflife.date fetched 2026-12-30T17:10:03.481Z
 
-- Compared **168** of **3177** rows across **61** mapped products.
-- Exact-day agreement was **88.7%** (149/168).
-- Agreement including coarser dates was **91.7%** (154/168).
-- [Download the raw benchmark JSON](https://raw.githubusercontent.com/velella-sh/ebb/main/metrics/accuracy/2026-12-23.json).
+- Compared **168** of **3180** rows across **61** mapped products.
+- Exact-day agreement was **90.5%** (152/168).
+- Agreement including coarser dates was **93.5%** (157/168).
+- [Download the raw benchmark JSON](https://raw.githubusercontent.com/velella-sh/ebb/main/metrics/accuracy/2026-12-30.json).
 
-- Reproduce this report with `node dist/tools/accuracy/compare.js metrics/accuracy/endoflife-2026-12-23.json metrics/accuracy/2026-12-23.json --recorded` and `node dist/tools/accuracy/page.js metrics/accuracy/2026-12-23.json`.
+- Reproduce this report with `node dist/tools/accuracy/compare.js metrics/accuracy/endoflife-2026-12-30.json metrics/accuracy/2026-12-30.json --recorded` and `node dist/tools/accuracy/page.js metrics/accuracy/2026-12-30.json`.
 
 ### Outcomes
 
 | Outcome | Rows |
 | --- | ---: |
-| Agree | 149 |
+| Agree | 152 |
 | Agree at coarser precision | 5 |
-| Differ | 14 |
-| Missing in Ebb | 247 |
+| Differ | 11 |
+| Missing in Ebb | 248 |
 | Missing in endoflife.date | 9 |
-| Not comparable | 2753 |
+| Not comparable | 2755 |
 
 ### Results by product
 
@@ -536,8 +536,8 @@ Ebb bundled data 2026.12.23 · endoflife.date fetched 2026-12-23T16:44:11.031Z
 
 | Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| eol | 1 | 0 | 1 | 9 | 0 | 0 |
-| support | 0 | 0 | 2 | 9 | 0 | 0 |
+| eol | 2 | 0 | 0 | 9 | 0 | 0 |
+| support | 2 | 0 | 0 | 9 | 0 | 0 |
 | extendedSupport | 0 | 0 | 0 | 0 | 0 | 11 |
 
 #### react-native
@@ -568,9 +568,9 @@ Ebb bundled data 2026.12.23 · endoflife.date fetched 2026-12-23T16:44:11.031Z
 
 | Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| eol | 9 | 0 | 2 | 5 | 1 | 0 |
-| support | 0 | 0 | 0 | 0 | 0 | 17 |
-| extendedSupport | 0 | 0 | 0 | 0 | 0 | 17 |
+| eol | 9 | 0 | 2 | 6 | 1 | 0 |
+| support | 0 | 0 | 0 | 0 | 0 | 18 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 18 |
 
 #### rust
 
@@ -663,9 +663,6 @@ Ebb bundled data 2026.12.23 · endoflife.date fetched 2026-12-23T16:44:11.031Z
 ### Disagreements
 
 - **nodejs 11, eol** — Ebb 2019-06-01, endoflife.date 2019-06-30. Awaiting vendor review. [vendor](https://nodejs.org/en/about/eol) · [vendor](https://nodejs.org/en/about/previous-releases)
-- **rails 8.0, eol** — Ebb 2026-11-07, endoflife.date 2027-01-31. Awaiting vendor review. [vendor](https://rubyonrails.org/maintenance)
-- **rails 8.0, support** — Ebb 2026-05-07, endoflife.date 2027-01-31. Awaiting vendor review. [vendor](https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement) · [vendor](https://rubyonrails.org/maintenance)
-- **rails 8.1, support** — Ebb 2026-10-10, endoflife.date 2027-07-01. Awaiting vendor review. [vendor](https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement) · [vendor](https://rubyonrails.org/maintenance)
 - **ruby 2.5, eol** — Ebb 2021-04-05, endoflife.date 2021-03-31. endoflife.date wrong. Ruby’s branch lifecycle lists the Ebb date in its EOL column, following the end-of-life announcement. [Decision source](https://www.ruby-lang.org/en/downloads/branches/) · [Archive](https://raw.githubusercontent.com/ruby/www.ruby-lang.org/c3364cff1483b42e2f7ca6c90576b7c554b74dff/_data/branches.yml). [vendor](https://www.ruby-lang.org/en/downloads/branches/)
 - **ruby 2.6, eol** — Ebb 2022-04-12, endoflife.date 2022-03-31. endoflife.date wrong. Ruby’s branch lifecycle lists the Ebb date in its EOL column, following the end-of-life announcement. [Decision source](https://www.ruby-lang.org/en/downloads/branches/) · [Archive](https://raw.githubusercontent.com/ruby/www.ruby-lang.org/c3364cff1483b42e2f7ca6c90576b7c554b74dff/_data/branches.yml). [vendor](https://www.ruby-lang.org/en/downloads/branches/)
 - **spring-boot 1.5, extendedSupport** — Ebb 2020-11-30, endoflife.date 2020-11-06. endoflife.date wrong. Spring’s generation API publishes the Ebb date as its commercial support end. [Decision source](https://api.spring.io/projects/spring-boot/generations/1.5.x) · [Archive](https://raw.githubusercontent.com/velella-sh/ebb/main/metrics/accuracy/evidence/spring-boot-1.5.json). [vendor](https://spring.io/projects/spring-boot#support) · [vendor](https://github.com/spring-projects/spring-boot/wiki/Supported-Versions)
