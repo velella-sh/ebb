@@ -11,6 +11,7 @@ repository = "https://github.com/velella-sh/ebb"
 # Dependencies come from the approved list in rust/README.md.
 [workspace.dependencies]
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+fancy-regex = "0.22"
 flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
 indexmap = { version = "2", features = ["serde"] }
 # Members pick regex's features: WebAssembly goes without the speed engines and most Unicode tables.
