@@ -1,7 +1,8 @@
 //! Embeds the data TypeScript reads from the package, gzipped, so the crate stands on its own.
 //!
 //! In the repository the files are read from its root. A packaged crate holds them under `embedded/`, which in the
-//! repository is made of symlinks that `cargo package` follows.
+//! repository is made of symlinks that `cargo package` follows. Some registries are kept in shards and assembled
+//! by `npm run build`; they are assembled here the same way, so the Rust build needs no Node.
 
 use std::fmt::Write as _;
 use std::io::Write as _;
@@ -22,7 +23,7 @@ const TABLES: [&str; 4] = [
 fn main() {
     let manifest = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").expect("set by Cargo"));
     let repository = manifest.join("../..");
-    let root = if repository.join("registry/npm.json").is_file() {
+    let root = if repository.join("registry/shards").is_dir() {
         repository
     } else {
         manifest.join("embedded")
@@ -53,12 +54,24 @@ fn main() {
         .expect("a string");
     };
 
+    // `embedded/registry/shards` is excluded from the package, so a packaged crate has `embedded/shards`.
+    let shards = [root.join("registry/shards"), root.join("shards")]
+        .into_iter()
+        .find(|directory| directory.is_dir())
+        .expect("the registry shards");
+    println!("cargo::rerun-if-changed={}", shards.display());
+
     // Rule purls are canonical and version-less (the registry validation says so), so they are identities.
     let mut owners = serde_json::Map::new();
     let mut reviewed_through = String::new();
     for ecosystem in BUNDLED_ECOSYSTEMS {
         let path = format!("registry/{ecosystem}.json");
-        let text = read(&path);
+        let parts = shards.join(ecosystem);
+        let text = if parts.is_dir() {
+            assemble(&parts)
+        } else {
+            read(&path)
+        };
         let registry: Value =
             serde_json::from_str(&text).unwrap_or_else(|error| panic!("{path}: {error}"));
         for rule in registry["rules"].as_array().into_iter().flatten() {
@@ -126,4 +139,59 @@ fn as_json(source: &str) -> String {
         json.push_str(&line);
     }
     json
+}
+
+/// One registry from its shards, in file name order, as `tools/build/registry-shards.ts` assembles it. That tool
+/// (and `npm run check`) refuses inconsistent headers and duplicate ids.
+fn assemble(directory: &Path) -> String {
+    println!("cargo::rerun-if-changed={}", directory.display());
+    let mut files: Vec<PathBuf> = std::fs::read_dir(directory)
+        .unwrap_or_else(|error| panic!("{}: {error}", directory.display()))
+        .map(|entry| entry.expect("a readable directory").path())
+        .collect();
+    files.sort();
+    let mut document = serde_json::Map::new();
+    // `rules`, `unmaintained`, `runtimeSupport`, `claims`, `fixes`.
+    let mut lists: [Vec<Value>; 5] = Default::default();
+    for file in files {
+        println!("cargo::rerun-if-changed={}", file.display());
+        let text = std::fs::read_to_string(&file)
+            .unwrap_or_else(|error| panic!("{}: {error}", file.display()));
+        let mut part: serde_json::Map<String, Value> = serde_json::from_str(&text)
+            .unwrap_or_else(|error| panic!("{}: {error}", file.display()));
+        let mut context = part.shift_remove("supportContext").unwrap_or_default();
+        let found = [
+            part.shift_remove("rules"),
+            part.shift_remove("unmaintained"),
+            part.shift_remove("runtimeSupport"),
+            context.get_mut("claims").map(Value::take),
+            context.get_mut("fixes").map(Value::take),
+        ];
+        for (list, items) in lists.iter_mut().zip(found) {
+            if let Some(Value::Array(items)) = items {
+                list.extend(items);
+            }
+        }
+        if document.is_empty() {
+            document = part;
+        }
+    }
+    let [rules, unmaintained, runtime_support, claims, fixes] = lists;
+    document.insert("rules".to_owned(), rules.into());
+    for (key, list) in [
+        ("unmaintained", unmaintained),
+        ("runtimeSupport", runtime_support),
+    ] {
+        if !list.is_empty() {
+            document.insert(key.to_owned(), list.into());
+        }
+    }
+    if !claims.is_empty() {
+        let mut context = serde_json::Map::from_iter([("claims".to_owned(), claims.into())]);
+        if !fixes.is_empty() {
+            context.insert("fixes".to_owned(), fixes.into());
+        }
+        document.insert("supportContext".to_owned(), context.into());
+    }
+    Value::Object(document).to_string()
 }

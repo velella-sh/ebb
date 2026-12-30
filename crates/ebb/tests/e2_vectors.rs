@@ -5,6 +5,7 @@ use std::path::Path;
 use std::sync::Arc;
 
 use serde_json::{Value, json};
+use velella_ebb::data::bundled_loader::create_bundled_loader;
 use velella_ebb::data::load::BUNDLED_ECOSYSTEMS;
 use velella_ebb::data_bundle::{
     RollbackCheckTarget, SUPPORTED_BUNDLE_SCHEMA_VERSIONS, check_rollback_guard, sha256_hex,
@@ -193,25 +194,21 @@ fn base64(text: &str) -> Vec<u8> {
     out
 }
 
+/// The embedded registries are the ones assembled from the shards, so this needs no `npm run build`. Where the
+/// assembled file is there too, the two must be equal.
 #[test]
 fn every_registry_loads_to_the_rules_in_its_file() {
+    let loader = create_bundled_loader().unwrap();
     for ecosystem in BUNDLED_ECOSYSTEMS {
-        let document = read(&format!("registry/{ecosystem}.json"));
+        let path = format!("registry/{ecosystem}.json");
+        let document = loader.read(&path).unwrap();
+        if repository(&path).is_file() {
+            assert_eq!(*document, read(&path), "{ecosystem}");
+        }
         let registry =
             validate_registry_v2(&document).unwrap_or_else(|e| panic!("{ecosystem}: {e}"));
         let rules = serde_json::to_value(&registry.rules).unwrap();
-        for (typed, written) in rules
-            .as_array()
-            .unwrap()
-            .iter()
-            .zip(document["rules"].as_array().unwrap())
-        {
-            assert_eq!(typed, written, "{ecosystem}");
-        }
-        assert_eq!(
-            registry.rules.len(),
-            document["rules"].as_array().unwrap().len()
-        );
+        assert_eq!(rules, document["rules"], "{ecosystem}");
     }
 }
 
