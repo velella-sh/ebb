@@ -1,17 +1,19 @@
-//! Ported from `src/data-signature.ts`, with the primitives `sigstore-verify` re-exports.
+//! Ported from `src/data-signature.ts`.
 //!
-//! TypeScript checks the digest, the signature, that a key of the trusted root signed the certificate, and the
-//! identity and issuer. It does not check the transparency log, the SCT or the certificate's validity window, so
-//! the port does not call `sigstore_verify::verify`, which would refuse what TypeScript accepts.
+//! `sigstore-verify` does the cryptography. Around it, this module refuses what TypeScript refuses and leaves out what
+//! TypeScript does not check (the SCT and RFC 3161 timestamps), so that both accept the same signature files.
 
+use std::collections::HashSet;
 use std::sync::{Arc, LazyLock, Mutex, MutexGuard};
 
 use regex::Regex;
 use serde::{Deserialize, Serialize};
-use serde_json::Value;
+use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
-use sigstore_verify::crypto::{SigningScheme, VerificationKey, parse_certificate_info};
-use sigstore_verify::types::{DerCertificate, SignatureBytes};
+use sigstore_verify::crypto::{KeyAlgorithm, VerificationKey, parse_certificate_info};
+use sigstore_verify::trust_root::{CertificateAuthority, TransparencyLog, TrustedRoot};
+use sigstore_verify::types::{Bundle, DerCertificate, DerPublicKey};
+use sigstore_verify::{CertificateError, Error, TransparencyLogError, VerificationPolicy};
 
 use crate::data::bundled_data::bundled_text;
 use crate::data_bundle::{DATA_SIGNER_IDENTITY_PATTERN, DATA_SIGNER_ISSUER};
@@ -152,68 +154,6 @@ fn authority_certificates(authorities: &[Value]) -> impl Iterator<Item = Vec<u8>
         .map(base64_decode)
 }
 
-struct Der<'a> {
-    contents: &'a [u8],
-    whole: &'a [u8],
-    rest: &'a [u8],
-}
-
-/// One DER element.
-fn der_element(input: &[u8]) -> Option<Der<'_>> {
-    let (_, rest) = input.split_first()?;
-    let (&first, mut rest) = rest.split_first()?;
-    let mut length = usize::from(first);
-    if first & 0x80 != 0 {
-        let count = usize::from(first & 0x7f);
-        if count == 0 || count > 4 || count > rest.len() {
-            return None;
-        }
-        length = rest[..count]
-            .iter()
-            .fold(0, |total, byte| (total << 8) | usize::from(*byte));
-        rest = &rest[count..];
-    }
-    if length > rest.len() {
-        return None;
-    }
-    let header = input.len() - rest.len();
-    Some(Der {
-        contents: &rest[..length],
-        whole: &input[..header + length],
-        rest: &rest[length..],
-    })
-}
-
-/// Whether the certificate's signature verifies with the key of `authority`.
-fn signed_by(cert: &[u8], authority: &[u8]) -> Option<bool> {
-    let body = der_element(cert)?.contents;
-    let signed = der_element(body)?;
-    let algorithm = der_element(signed.rest)?;
-    let signature = der_element(algorithm.rest)?.contents;
-    let oid = der_element(algorithm.contents)?.contents;
-    let signed = signed.whole;
-    let key = parse_certificate_info(&certificate(authority.to_vec()))
-        .ok()?
-        .public_key;
-    // ecdsa-with-SHA256 and -SHA384 (1.2.840.10045.4.3.n), on either curve.
-    let schemes = match oid {
-        [0x2a, 0x86, 0x48, 0xce, 0x3d, 0x04, 0x03, 0x02] => [
-            SigningScheme::EcdsaP256Sha256,
-            SigningScheme::EcdsaP384Sha256,
-        ],
-        [0x2a, 0x86, 0x48, 0xce, 0x3d, 0x04, 0x03, 0x03] => [
-            SigningScheme::EcdsaP384Sha384,
-            SigningScheme::EcdsaP256Sha384,
-        ],
-        _ => return Some(false),
-    };
-    let signature = SignatureBytes::from_bytes(signature.get(1..)?);
-    Some(schemes.into_iter().any(|scheme| {
-        VerificationKey::from_spki_with_scheme(&key, scheme)
-            .is_ok_and(|key| key.verify(signed, &signature).is_ok())
-    }))
-}
-
 fn extract_identity(san: &str) -> &str {
     let first = san.split(',').next().unwrap_or_default();
     js_trim(first.split_once(':').map_or(first, |(_, value)| value))
@@ -254,80 +194,215 @@ fn extract_oidc_issuer(cert: &[u8]) -> String {
     String::from_utf8_lossy(&cert[start..end]).into_owned()
 }
 
-fn truthy(value: &Value) -> bool {
-    match value {
-        Value::Null => false,
-        Value::Bool(flag) => *flag,
-        Value::Number(number) => number.as_f64() != Some(0.0),
-        Value::String(text) => !text.is_empty(),
-        Value::Array(_) | Value::Object(_) => true,
-    }
+const BUNDLE_MEDIA_TYPES: [&str; 4] = [
+    "application/vnd.dev.sigstore.bundle.v0.3+json",
+    "application/vnd.dev.sigstore.bundle+json;version=0.3",
+    "application/vnd.dev.sigstore.bundle+json;version=0.2",
+    "application/vnd.dev.sigstore.bundle+json;version=0.1",
+];
+
+/// Canonical base64 only, so that no two readers see different bytes in one signature file.
+fn canonical_base64(value: &Value) -> Option<Vec<u8>> {
+    let text = value.as_str()?;
+    let bytes = base64_decode(text);
+    (base64_encode(&bytes) == text).then_some(bytes)
 }
 
-/// Verifies, offline, that `artifact` was signed by the signer the policy names.
+/// Whether TypeScript would read this entry; `sigstore-verify` also takes other spellings and skips absent proofs.
+fn well_formed(entry: &Value) -> bool {
+    static NUMBER: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"^(?:0|[1-9][0-9]{0,14})$").expect("a valid pattern"));
+    static CHECKPOINT: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(concat!(
+            r"^[^\n]+\n[0-9]{1,15}\n[A-Za-z0-9+/]{43}=\n(?:[^\n]+\n)*",
+            r"\n(?:\x{2014} [!-~]+ [A-Za-z0-9+/]+={0,2}\n)+$"
+        ))
+        .expect("a valid pattern")
+    });
+    let matches =
+        |pattern: &Regex, value: &Value| value.as_str().is_some_and(|t| pattern.is_match(t));
+    let hash = |value: &Value| canonical_base64(value).is_some_and(|bytes| bytes.len() == 32);
+    let proof = &entry["inclusionProof"];
+    canonical_base64(&entry["canonicalizedBody"]).is_some()
+        && canonical_base64(&entry["inclusionPromise"]["signedEntryTimestamp"]).is_some()
+        && hash(&entry["logId"]["keyId"])
+        && hash(&proof["rootHash"])
+        && proof["hashes"]
+            .as_array()
+            .is_some_and(|hashes| hashes.iter().all(hash))
+        && [
+            &entry["logIndex"],
+            &entry["integratedTime"],
+            &proof["logIndex"],
+            &proof["treeSize"],
+        ]
+        .into_iter()
+        .all(|number| matches(&NUMBER, number))
+        && matches(&CHECKPOINT, &proof["checkpoint"]["envelope"])
+}
+
+/// The logs and authorities of the root that can be used. An unusable one is skipped, as in TypeScript, where
+/// `sigstore-verify` refuses the whole root.
+fn usable_root(root: &Value) -> Result<TrustedRoot, serde_json::Error> {
+    let items = |key: &str| root[key].as_array().into_iter().flatten();
+    let bytes = |item: &Value| item["rawBytes"].as_str().map(base64_decode);
+    let mut seen = HashSet::new();
+    let logs: Vec<Value> = items("tlogs")
+        .filter_map(|log| {
+            let id = canonical_base64(&log["logId"]["keyId"]).filter(|id| id.len() == 32)?;
+            if !seen.insert(id) {
+                return None;
+            }
+            let key = bytes(&log["publicKey"])?;
+            VerificationKey::from_spki(&DerPublicKey::new(key.clone())).ok()?;
+            Some(json!({
+                "baseUrl": "",
+                "hashAlgorithm": "SHA2_256",
+                "logId": log["logId"],
+                "publicKey": {
+                    "rawBytes": base64_encode(&key),
+                    "keyDetails": "",
+                    "validFor": log["publicKey"]["validFor"],
+                },
+            }))
+        })
+        .filter(|log| TransparencyLog::deserialize(log).is_ok())
+        .collect();
+    let authorities: Vec<Value> = items("certificateAuthorities")
+        .filter_map(|authority| {
+            let certificates: Vec<Value> = authority_certificates(std::slice::from_ref(authority))
+                .filter(|der| parse_certificate_info(&certificate(der.clone())).is_ok())
+                .map(|der| json!({ "rawBytes": base64_encode(&der) }))
+                .collect();
+            (!certificates.is_empty()).then(|| {
+                json!({
+                    "uri": "",
+                    "certChain": { "certificates": certificates },
+                    "validFor": authority["validFor"],
+                })
+            })
+        })
+        .filter(|authority| CertificateAuthority::deserialize(authority).is_ok())
+        .collect();
+    serde_json::from_value(json!({
+        "mediaType": "",
+        "tlogs": logs,
+        "certificateAuthorities": authorities,
+    }))
+}
+
+/// TypeScript's words for a failure of `sigstore-verify`.
+fn reason(error: &Error) -> String {
+    use TransparencyLogError as Log;
+    match error {
+        // TypeScript catches its own error here and prefixes it again.
+        Error::SignatureInvalid { .. } => {
+            "The signature did not verify: cryptographic signature check failed"
+        }
+        Error::TransparencyLog(Log::UnknownLog { .. } | Log::LogKeyNotValidAt { .. }) => {
+            "transparency log entry is not from a trusted log"
+        }
+        Error::TransparencyLog(Log::InclusionPromise(_)) => {
+            "transparency log entry is not signed by the log"
+        }
+        Error::TransparencyLog(Log::IntegratedTimeInFuture { .. }) => {
+            "transparency log entry is from the future"
+        }
+        Error::TransparencyLog(
+            Log::InclusionProof(_) | Log::Checkpoint(_) | Log::CheckpointRootMismatch { .. },
+        )
+        | Error::Bundle(_) => "transparency log inclusion proof is not valid",
+        Error::TransparencyLog(Log::EntryMismatch(_) | Log::MalformedEntry(_)) => {
+            "transparency log entry is for another signature"
+        }
+        Error::TransparencyLog(Log::IntegratedTimeOutsideCertificate { .. })
+        | Error::Certificate(
+            CertificateError::NotYetValid { .. } | CertificateError::Expired { .. },
+        ) => "certificate was not valid when the signature was logged",
+        Error::Certificate(_) => "certificate was not signed by a trusted root CA",
+        other => return other.to_string(),
+    }
+    .to_owned()
+}
+
+/// Verifies, offline, that `artifact` was signed by the signer the policy names: the signature itself; that every
+/// transparency-log entry is signed by a log of the trusted root, included in it, and records this artifact, signature
+/// and certificate; that the certificate and the authority that issued it were valid at the time the log recorded; and
+/// the certificate identity and issuer.
+///
+/// Not checked: the certificate's signed certificate timestamp (SCT), because the log entry already makes the
+/// certificate public, and RFC 3161 timestamps, because the time comes from the log.
+///
+/// shortcut: Rekor v2 entries (hashedrekord 0.0.2) are refused, as in TypeScript. They need the RFC 3161 timestamps;
+/// allow them in both before data releases are signed through Rekor v2.
 pub fn verify_artifact_signature(
     artifact: &[u8],
     signature_json: &str,
     policy: Option<&SignerPolicy>,
     trusted_root: Option<&Value>,
 ) -> Result<VerifiedSigner, DataSignatureError> {
-    let fail = |message: &str| DataSignatureError(message.to_owned());
     let unverified =
         |reason: String| DataSignatureError(format!("The signature did not verify: {reason}"));
+    let foreign = || {
+        DataSignatureError(
+            "The signature file is not a Sigstore bundle: missing required bundle structure"
+                .to_owned(),
+        )
+    };
     let parsed: Value = serde_json::from_str(signature_json)
-        .map_err(|_| fail("The signature file is not valid JSON."))?;
+        .map_err(|_| DataSignatureError("The signature file is not valid JSON.".to_owned()))?;
     let material = &parsed["verificationMaterial"];
     let message = &parsed["messageSignature"];
-    let complete = [
-        &parsed["mediaType"],
-        material,
-        &material["certificate"],
-        &material["certificate"]["rawBytes"],
-        message,
-        &message["messageDigest"],
-        &message["messageDigest"]["digest"],
-        &message["signature"],
-    ]
-    .into_iter()
-    .all(truthy)
-        && material["tlogEntries"]
-            .as_array()
-            .is_some_and(|entries| !entries.is_empty());
-    if !complete {
-        return Err(fail(
-            "The signature file is not a Sigstore bundle: missing required bundle structure",
-        ));
+    let bytes = |value: &Value| {
+        canonical_base64(value)
+            .filter(|bytes| !bytes.is_empty())
+            .ok_or_else(foreign)
+    };
+    let der = bytes(&material["certificate"]["rawBytes"])?;
+    let digest = bytes(&message["messageDigest"]["digest"])?;
+    bytes(&message["signature"])?;
+    let entries = material["tlogEntries"]
+        .as_array()
+        .filter(|entries| !entries.is_empty())
+        .ok_or_else(foreign)?;
+    if !BUNDLE_MEDIA_TYPES
+        .into_iter()
+        .any(|known| parsed["mediaType"] == known)
+    {
+        return Err(foreign());
     }
-    let text = |value: &Value| value.as_str().unwrap_or_default().to_owned();
 
-    let der = base64_decode(&text(&material["certificate"]["rawBytes"]));
     let info = parse_certificate_info(&certificate(der.clone()))
         .map_err(|error| unverified(format!("invalid certificate: {error}")))?;
-
-    if Sha256::digest(artifact).as_slice()
-        != base64_decode(&text(&message["messageDigest"]["digest"]))
-    {
+    // shortcut: P-256 keys only, which is what Cosign makes; allow others when a release is signed with one.
+    if info.key_algorithm != KeyAlgorithm::EcdsaP256 {
+        return Err(unverified("certificate key is not P-256".to_owned()));
+    }
+    if Sha256::digest(artifact).as_slice() != digest {
         return Err(unverified("digest mismatch".to_owned()));
     }
-
-    let signature = SignatureBytes::from_bytes(&base64_decode(&text(&message["signature"])));
-    // shortcut: Fulcio leaf keys are P-256. A P-384 key would be tried with SHA-256, as Node does.
-    let valid = [
-        SigningScheme::EcdsaP256Sha256,
-        SigningScheme::EcdsaP384Sha256,
-    ]
-    .into_iter()
-    .any(|scheme| {
-        VerificationKey::from_spki_with_scheme(&info.public_key, scheme)
-            .is_ok_and(|key| key.verify(artifact, &signature).is_ok())
-    });
-    if !valid {
-        // TypeScript catches its own error here and prefixes it again.
-        return Err(unverified(
-            "The signature did not verify: cryptographic signature check failed".to_owned(),
-        ));
+    for entry in entries {
+        let kind = &entry["kindVersion"];
+        if kind["kind"] != "hashedrekord" || kind["version"] != "0.0.1" {
+            return Err(unverified(
+                "transparency log entry is not of a supported type".to_owned(),
+            ));
+        }
+        if !well_formed(entry) {
+            return Err(unverified("transparency log entry is malformed".to_owned()));
+        }
     }
 
+    // Only the parts TypeScript reads.
+    let bundle: Bundle = serde_json::from_value(json!({
+        "mediaType": parsed["mediaType"],
+        "verificationMaterial": {
+            "certificate": { "rawBytes": material["certificate"]["rawBytes"] },
+            "tlogEntries": entries,
+        },
+        "messageSignature": { "signature": message["signature"] },
+    }))
+    .map_err(|_| unverified("transparency log entry is malformed".to_owned()))?;
     let default_root;
     let root = match trusted_root {
         Some(root) => root,
@@ -336,16 +411,10 @@ pub fn verify_artifact_signature(
             &default_root
         }
     };
-    let signed_by_root = root["certificateAuthorities"]
-        .as_array()
-        .is_some_and(|authorities| {
-            authority_certificates(authorities).any(|ca| signed_by(&der, &ca) == Some(true))
-        });
-    if !signed_by_root {
-        return Err(unverified(
-            "certificate was not signed by a trusted root CA".to_owned(),
-        ));
-    }
+    let root = usable_root(root).map_err(|error| unverified(error.to_string()))?;
+    let checks = VerificationPolicy::any_identity().skip_sct();
+    sigstore_verify::verify(artifact, &bundle, &checks, &root)
+        .map_err(|error| unverified(reason(&error)))?;
 
     let san = info
         .identity
