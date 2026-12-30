@@ -1,0 +1,16 @@
+[package]
+name = "velella-ebb-wasm"
+description = "Ebb's check engine as WebAssembly, for browsers and Workers."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+name = "velella_ebb_wasm"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+velella-ebb = { path = "../ebb", default-features = false }
+serde_json.workspace = true

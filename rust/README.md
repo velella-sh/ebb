@@ -17,6 +17,22 @@ cargo test --locked
 The default `update` feature holds the HTTP client and signature verification (`ureq`, `sigstore-verify`). Without it
 the check engine builds with no C code, and refuses downloaded data it cannot verify.
 
+## WebAssembly
+
+`crates/ebb-wasm` is `check`, `checkAll` and `rulesFor` for browsers and Workers, with a JSON boundary and hand-written
+glue in `js/`, so it needs no binding generator. `MIGRATION.md` lists what happens to the other exports.
+
+```bash
+rustup target add wasm32-unknown-unknown
+sh crates/ebb-wasm/build.sh
+npm run build && node --test crates/ebb-wasm/test/wasm.test.mjs
+```
+
+On 2026-12-31, `ebb.wasm` with all bundled data was 2,767,651 bytes: 1,585,113 gzipped, 1,424,940 with Brotli. Built
+with the data left out it was 1,705,649, 556,733 and 404,006. The TypeScript browser entry, minified by esbuild, was
+13,812,973, 757,603 and 487,657 with the data. The data is gzipped inside the module, so transport compression gains
+little on it.
+
 ## Approved crates
 
 `chrono`, `fancy-regex`, `flate2`, `indexmap`, `regex`, `serde`, `serde_json`, `sha2`, `ureq`, and `sigstore-verify`
