@@ -338,6 +338,42 @@ export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | 
         return "unverified";
       return row["eol-date"] === rule.deadline ? "agree" : "disagree";
     }
+    case "dart-1": {
+      const data = JSON.parse(await read("https://pub.dev/api/packages/" + name));
+      if (data.name !== name) return "unverified";
+      return data.isDiscontinued === true ? compare("vers:semver/*", data.replacedBy) : "disagree";
+    }
+    case "osv": {
+      // The claim is that no affected range of any cited advisory names a fix.
+      const ids = rule.sources.map((s) => s.url.match(/^https:\/\/osv\.dev\/vulnerability\/([\w-]+)$/)?.[1]);
+      if (ids.some((id) => !id)) return "unverified";
+      for (const id of ids) {
+        const advisory = JSON.parse(await read("https://api.osv.dev/v1/vulns/" + id)) as {
+          withdrawn?: string;
+          affected?: { package?: { name?: string }; ranges?: { events?: { fixed?: string }[] }[] }[];
+        };
+        const events = (advisory.affected ?? [])
+          .filter((entry) => entry.package?.name === name)
+          .flatMap((entry) => entry.ranges ?? [])
+          .flatMap((range) => range.events ?? []);
+        if (!events.length) return "unverified";
+        if (advisory.withdrawn || events.some((event) => event.fixed)) return "disagree";
+      }
+      return compare(`vers:${type}/*`);
+    }
+    case "rust-1": {
+      // Only the newest stable release is supported, so a line ends the day the next one ships.
+      const next = rule.vers.match(/<(1\.\d+)\.0$/)?.[1];
+      if (!next || rule.event !== "end-of-support") return "unverified";
+      const policy = (await read("https://www.rust-lang.org/policies/security")).replace(/\s+/g, " ");
+      if (!policy.includes("only provides support and security updates for the most recent stable release"))
+        return "unverified";
+      const notes = await read("https://raw.githubusercontent.com/rust-lang/rust/master/RELEASES.md");
+      const shipped = notes.match(
+        new RegExp(`^Version ${next.replace(".", "\\.")}\\.0 \\((\\d{4}-\\d\\d-\\d\\d)\\)`, "m"),
+      )?.[1];
+      return !shipped ? "unverified" : shipped === rule.deadline ? "agree" : "disagree";
+    }
     case "maven-relocations":
     case "java-2": {
       if (!source.startsWith("https://repo1.maven.org/")) return "unverified";

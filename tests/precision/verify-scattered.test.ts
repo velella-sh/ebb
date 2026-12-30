@@ -237,3 +237,25 @@ test("a function runtime successor must be a later runtime of the same family", 
   assert.equal(inspectFunctionRuntime(runtime("2026-10-31", "nodejs24"), page), "disagree");
   assert.equal(inspectFunctionRuntime(runtime("2026-10-30", "nodejs24 or nodejs26"), page), undefined);
 });
+
+test("SLES general support is read from the server's own row", () => {
+  const rule = {
+    purl: "pkg:generic/sles",
+    vers: "vers:semver/>=16.1.0|<16.2.0",
+    event: "scheduled-end-of-life",
+    deadline: "2028-11-30",
+    sources: [{ url: "https://www.suse.com/lifecycle/" }],
+  } as unknown as Parameters<typeof inspectTable>[0];
+  const table = (name: string, date: string) =>
+    `<table><tr><th>Releases</th><th>FCS Date</th><th>General Ends</th></tr>` +
+    `<tr><td>${name} 16.1</td><td>10 Nov 2026</td><td>${date}</td></tr></table>`;
+  const server = "SUSE Linux Enterprise Server";
+  assert.equal(
+    inspectTable(rule, table(server + " for NVIDIA", "30 Nov 2027") + table(server, "30&nbsp;Nov&nbsp;2028")),
+    "agree",
+  );
+  assert.equal(inspectTable(rule, table(server, "30 Nov 2027")), "disagree");
+  // The vendor nests each release table inside a layout table.
+  const nested = `<table><tr><td>${table(server, "30 Nov 2028")}</td></tr></table>`;
+  assert.equal(inspectTable(rule, nested), "agree");
+});
