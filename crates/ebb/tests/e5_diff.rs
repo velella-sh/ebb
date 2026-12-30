@@ -82,12 +82,19 @@ fn command(function: &str, files: &Value, args: &[String], work: &Path) -> Strin
         }
     };
     let cwd = std::env::current_dir().unwrap();
-    let out = json!([
-        exit,
-        String::from_utf8(stdout).unwrap(),
-        String::from_utf8(stderr).unwrap()
-    ]);
-    stringify(&out, 0).replace(cwd.to_str().unwrap(), "$CWD")
+    let out = json!([exit, portable(stdout, &cwd), portable(stderr, &cwd)]);
+    stringify(&out, 0)
+}
+
+/// The output with the working directory as `$CWD/`, also where Windows paths are escaped in JSON.
+fn portable(output: Vec<u8>, cwd: &Path) -> String {
+    let cwd = cwd.to_str().unwrap();
+    String::from_utf8(output)
+        .unwrap()
+        .replace(&cwd.replace('\\', "\\\\"), "$CWD")
+        .replace(cwd, "$CWD")
+        .replace("$CWD\\\\", "$CWD/")
+        .replace("$CWD\\", "$CWD/")
 }
 
 fn answer(function: &str, args: &[Value], work: &Path) -> Result<String, EbbError> {
