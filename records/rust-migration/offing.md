@@ -6,9 +6,9 @@ One agent takes one package. Paths under **Owns** are relative to `src/` in `vel
 
 ## Baseline
 
-The port starts from Offing 0.1.9, in progress on 2026-12-30, not from a moving `main`. TypeScript is frozen after that release until the rewrite is done. O0 records the behavior of that release, and every package ports from its tag.
+The port starts from Offing 0.1.9, released on 2026-12-30, not from a moving `main`. TypeScript is frozen until the rewrite is done. O0 records the behavior of that release, and every package ports from its tag.
 
-Baseline: the 0.1.9 release tag. Record its commit here once it is published: **pending**. Nothing but O1 starts before that. Then check that every file under `src/` and `tools/` at the tag still has one owner below.
+Baseline: tag `v0.1.9`, commit `52da4272b3bb7ca75d0ce2c981af70c2c40c07d2`. Every file under `src/` and `tools/` at the tag has one owner below. Since `21f5546d`, only the version and a package size limit changed there.
 
 An urgent TypeScript fix during the freeze needs its own patch release, a new recording for the cases it changes, and the same fix in the Rust package that owns the file.
 
@@ -18,7 +18,7 @@ The order follows the runtime imports at `21f5546d`. A package may start early a
 
 | Step | Packages | Needs merged first |
 | --- | --- | --- |
-| 1 | O0, O1 | O0 needs the baseline tag, O1 needs nothing; neither needs Ebb in Rust |
+| 1 | O0, O1 | nothing; neither needs Ebb in Rust |
 | 2 | O2 | O0 and Ebb E3 |
 | 3 | O5 | O2 |
 | 4 | O3, O4 | O5 |
@@ -66,7 +66,7 @@ npm run check
 
 #### First pull request: CI
 
-Open this on its own after 0.1.9 is published, before recording. Do not change workflows while that release runs. It touches `.github/workflows/` and the tests for them, and needs the `## Workflow changes` section.
+Open this on its own before recording. It touches `.github/workflows/` and the tests for them, and needs the `## Workflow changes` section.
 
 Measured on 2026-12-30, over 13 successful pull request runs and 7 runs on `main`:
 
@@ -83,7 +83,7 @@ Measured on 2026-12-30, over 13 successful pull request runs and 7 runs on `main
 The TypeScript source is frozen after 0.1.9. Do not tune its suites: skip them when only Rust changes.
 
 1. **Take `macos-latest` out of `check-cross-os` on pushes to `main`.** Run it nightly and in the release. The release keeps requiring it.
-2. **Read the Windows failure before 0.1.9 becomes the baseline.** It is run `52741014424`. The baseline should have one green Linux and Windows run on the tagged commit.
+2. **Windows is green at the baseline.** It passed on the release commit `9bb39b4f` and on its parent `3eb9adc7`, where Linux and macOS passed too. The only failed job on the release commit was `hook-latency`, a timing check that took 221 s against a 52 s median. Find out whether the runner was slow or the budget is too tight, and do not let it block Rust-only pull requests.
 3. **Add `rust_only` to the existing `changes` job:** `crates/**`, `rust/**`, `Cargo.toml`, `Cargo.lock` and `rust-toolchain.toml`. For those, skip `check`, `coverage-record`, `coverage-pr`, `hook-latency` and `check-cross-os`. Keep the generated-file check. Unknown paths and errors run everything. `ci-ok` accepts only the skips that the classifier asked for.
 4. **Add the Rust jobs in the shape Ebb uses:** Linux for `fmt`, `clippy`, `test` and the macOS `cargo check`, Windows for `test`, macOS nightly and on release. Skip them when no Rust path changed.
 5. **Halve the release's first-minute macOS jobs.** `first-minute.yml` runs macOS on Node 22 and 24. Keep one there and both on Linux.
