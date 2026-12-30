@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52681688985,
+  "lastRun": 52751461053,
   "events": [
     {
       "at": "2026-12-23T16:26:20.799Z",
@@ -220,6 +220,15 @@
       "reasons": [
         "publisher spike: pypi.org"
       ]
+    },
+    {
+      "at": "2026-12-30T15:52:37.576Z",
+      "run": "52751461053",
+      "event": "confirmed",
+      "hash": "f976b44c3757fd4c30283bbc59414b06f722e587db8ac871beaf48d91162567b",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
@@ -227,7 +236,7 @@
     "changed": "python.package.azure-loganalytics.archived"
   },
   "pending": {
-    "hash": "c848196d7706516449f2f2246c17a9872efacd606412d262e6650e714ee412d9",
+    "hash": "f976b44c3757fd4c30283bbc59414b06f722e587db8ac871beaf48d91162567b",
     "confirmed": false,
     "items": {
       "python.package.ai-api-client-sdk.archived": "7b32b46ec7be2bee",
