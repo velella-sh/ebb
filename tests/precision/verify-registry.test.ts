@@ -354,3 +354,52 @@ test("an npm successor written as prose or in a linked README is confirmed only 
   assert.equal(await ask("@hapi/boom", "Now available at @hapi/boom.", "Please upgrade."), "unverified");
   assert.equal(await ask("convert-source-map", "https://github.com/o/r#deprecated"), "unverified");
 });
+
+const claim = (importer: string, rest: object) => ({ provenance: { importer }, ...rest }) as unknown as RegistryV2Rule;
+
+test("dart-1 reads the discontinued flag and its successor", async () => {
+  const rule = claim("dart-1", {
+    purl: "pkg:pub/demo",
+    vers: "vers:semver/*",
+    event: "deprecated",
+    sources: [{ url: "https://pub.dev/packages/demo" }],
+  });
+  const page = (body: object) => async () => JSON.stringify({ name: "demo", ...body });
+  assert.equal(await verifyRegistry(rule, page({ isDiscontinued: true })), "agree");
+  assert.equal(await verifyRegistry(rule, page({ isDiscontinued: true, replacedBy: "other" })), "disagree");
+  assert.equal(await verifyRegistry(rule, page({})), "disagree");
+});
+
+test("osv confirms only advisories that still name no fix", async () => {
+  const rule = claim("osv", {
+    purl: "pkg:npm/demo",
+    vers: "vers:npm/*",
+    event: "deprecated",
+    sources: [{ url: "https://osv.dev/vulnerability/GHSA-a-b-c" }],
+  });
+  const advisory =
+    (event: object, rest = {}) =>
+    async () =>
+      JSON.stringify({ affected: [{ package: { name: "demo" }, ranges: [{ events: [event] }] }], ...rest });
+  assert.equal(await verifyRegistry(rule, advisory({ introduced: "0" })), "agree");
+  assert.equal(await verifyRegistry(rule, advisory({ fixed: "1.0.0" })), "disagree");
+  assert.equal(await verifyRegistry(rule, advisory({ introduced: "0" }, { withdrawn: "2026-01-01" })), "disagree");
+  assert.equal(await verifyRegistry(rule, async () => "{}"), "unverified");
+});
+
+test("rust-1 dates a line by the next stable release", async () => {
+  const rule = claim("rust-1", {
+    purl: "pkg:github/rust-lang/rust",
+    vers: "vers:semver/>=1.99.0|<1.100.0",
+    event: "end-of-support",
+    deadline: "2026-11-12",
+    sources: [{ url: "https://www.rust-lang.org/policies/security" }],
+  });
+  const read = (date: string) => async (url: string) =>
+    url.endsWith(".md")
+      ? `Version 1.100.0 (${date})\n======\n`
+      : "The Rust project only provides support and security updates for the most recent stable release and more.";
+  assert.equal(await verifyRegistry(rule, read("2026-11-12")), "agree");
+  assert.equal(await verifyRegistry(rule, read("2026-11-13")), "disagree");
+  assert.equal(await verifyRegistry(rule, async () => "no policy"), "unverified");
+});

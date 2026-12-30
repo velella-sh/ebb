@@ -60,8 +60,19 @@ export function column(body: string, heading: RegExp, row: (cells: string[]) => 
 }
 
 const lifecycle = /end-of-(?:life|support|active-support|extended-support)$/;
-type Page = { url: string; purl: string; label: RegExp; heading: (event: string) => RegExp };
+type Page = { url: string; purl: string; label: RegExp; heading: (event: string) => RegExp; nested?: true };
+
+/** A layout table hides the data tables inside it from the table reader, so read the innermost ones alone. */
+const innermost = (body: string) => (body.match(/<table\b(?:(?!<table\b)[\s\S])*?<\/table>/g) ?? []).join("");
 const pages: Page[] = [
+  {
+    url: "https://www.suse.com/lifecycle/",
+    purl: "sles",
+    // The same page lists extensions and variants of the server in their own tables.
+    label: /^SUSE Linux Enterprise Server (\d+\.\d+)$/,
+    heading: () => /^General( Support)? Ends$/,
+    nested: true,
+  },
   {
     url: "https://adoptium.net/support/",
     purl: "eclipse-temurin",
@@ -112,7 +123,11 @@ export function inspectTable(rule: Rule, body: string): Answer {
   const wanted = line(rule);
   const page = pages.find((p) => p.url === source && rule.purl === "pkg:generic/" + p.purl);
   if (!page || !wanted || !rule.deadline || !lifecycle.test(rule.event)) return;
-  const cell = column(body, page.heading(rule.event), (cells) => cells[0]?.match(page.label)?.[1] === wanted);
+  const cell = column(
+    page.nested ? innermost(body) : body,
+    page.heading(rule.event),
+    (cells) => cells[0]?.match(page.label)?.[1] === wanted,
+  );
   return cell === undefined ? undefined : compare(rule, only(cell));
 }
 
