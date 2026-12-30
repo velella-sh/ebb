@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52751461053,
+  "lastRun": 52778982602,
   "events": [
     {
       "at": "2026-12-23T15:52:55.464Z",
@@ -364,6 +364,24 @@
       "reasons": [
         "publisher spike: www.nuget.org"
       ]
+    },
+    {
+      "at": "2026-12-30T19:06:14.377Z",
+      "run": "52778982602",
+      "event": "confirmed",
+      "hash": "47a8af69b71a6e4dcbdf9725d10c79b2a0be97ec459617f0c67d6f693f39d348",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
+    },
+    {
+      "at": "2026-12-30T19:06:14.377Z",
+      "run": "52778982602",
+      "event": "held",
+      "hash": "47a8af69b71a6e4dcbdf9725d10c79b2a0be97ec459617f0c67d6f693f39d348",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
@@ -371,7 +389,7 @@
     "changed": "dotnet.package.aspire-hosting-orchestration-linux-x64.250732f61c00.deprecated-8-0-0"
   },
   "pending": {
-    "hash": "e01182fe63f298147569abe1e3f4dc83f8ab491f570b1242349eb9fb5d88be57",
+    "hash": "47a8af69b71a6e4dcbdf9725d10c79b2a0be97ec459617f0c67d6f693f39d348",
     "confirmed": false,
     "items": {
       "dotnet.package.a3-backend-persistence.1e807c0f985f.deprecated-2-0-9": "1836110cefae4bb7",
@@ -1586,6 +1604,7 @@
       "dotnet.package.particular-platformsample-servicecontrol.df8cd3862931.deprecated-3-6-8": "a8b740a2affd52f0",
       "dotnet.package.particular-platformsample-servicecontrol.df8cd3862931.deprecated-4-0-1": "eac8f4f3b801ef70",
       "dotnet.package.particular-platformsample-servicecontrol.df8cd3862931.deprecated-5-0-0": "dc984287ed8061ae",
+      "dotnet.package.patina-annotations.4653e6b73a18.deprecated-4-0-0": "44fdc05bb939a6b5",
       "dotnet.package.permit.deprecated-0-2-2": "38cf217cb0fc1717",
       "dotnet.package.permitsdk-aspnet.522a60b9d51b.deprecated": "b561e70827c5e2f0",
       "dotnet.package.phoenixmldb-xquery.6c83f5fab9be.deprecated-1-0-0": "83b457d6a52df02c",
@@ -1802,6 +1821,7 @@
       "dotnet.package.tedd-networkmessageprotocol.a3a534b3a0ea.deprecated": "341aecf328b0d2d1",
       "dotnet.package.teknosol-inventory-application-core.2af9d8c43727.deprecated-1-0-0": "ca777c6ffa8bc7ce",
       "dotnet.package.teknosol-inventory-domain-core.323e97a673f7.deprecated-1-0-0": "0ec405cfcf7926c6",
+      "dotnet.package.teknosol-salesandpurchase-prod-persistence-core.722ddb076241.deprecated-1-0-0": "1922bd32d7eb326a",
       "dotnet.package.telegrambotbase.deprecated-5-3-0": "02546ca71e0cffa1",
       "dotnet.package.telerik-sitefinity-amazoncloudsearch.30eadf8d0751.deprecated-14-0-7700": "e0525ca372d5a546",
       "dotnet.package.telerik-sitefinity-amazoncloudsearch.30eadf8d0751.deprecated-15-0-8200": "6493b73db5730b37",
