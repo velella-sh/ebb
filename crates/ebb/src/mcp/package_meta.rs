@@ -1,11 +1,15 @@
-//! Stub for `src/mcp/package-meta.ts`.
-//!
-//! Types to port: InstalledPackageMeta.
+//! Ported from `src/mcp/package-meta.ts`. The binary has no installed package to read, so both are built in.
 
-use crate::errors::EbbError;
-use serde_json::Value;
+use crate::version::VERSION;
 
-/// TS: `readInstalledPackageMeta(fromUrl: string = import.meta.url): InstalledPackageMeta`
-pub fn read_installed_package_meta(_from_url: Option<&str>) -> Result<Value, EbbError> {
-    todo!()
+pub struct InstalledPackageMeta {
+    pub name: &'static str,
+    pub version: &'static str,
+}
+
+pub fn read_installed_package_meta() -> InstalledPackageMeta {
+    InstalledPackageMeta {
+        name: "@velella/ebb",
+        version: VERSION,
+    }
 }
