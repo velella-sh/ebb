@@ -3,29 +3,32 @@
 //! `CheckError` is an [`EbbError`] with the `internal` code and no documentation link.
 
 use std::collections::{HashMap, HashSet};
-use std::sync::{Arc, LazyLock, Mutex, MutexGuard, PoisonError};
+use std::sync::{Arc, LazyLock, Mutex, MutexGuard, OnceLock, PoisonError};
 
 use indexmap::IndexMap;
 use serde_json::{Map, Value, json};
 
-use crate::confidence::confidence_of;
 use crate::consequences::evaluate_rule_consequences;
 use crate::cpe::{Cpe, is_cpe_input, resolve_cpe};
+use crate::data::bundled_data::bundled_text;
 use crate::data::load::{
     BUNDLED_ECOSYSTEMS, Ecosystem, get_data_loader, get_data_loader_version, load_ecosystem,
     load_support_context_data, rule_ecosystems,
 };
+use crate::data::verdict_data::internal;
 use crate::data_update::runtime_support::check_runtime_support;
 use crate::data_update::unmaintained::check_unmaintained;
 use crate::data_update::unpatched::unpatched_after_eol;
 use crate::errors::{EbbError, EbbErrorCode};
 use crate::line_states::{ReleaseLineState, check_line_state};
 use crate::product_name::{
-    ProductRecord, product_version_scope_count, products_from_rules, rank_products_for_name,
+    ProductRecord, ProductRule, group_products, product_version_scope_count, rank_products_for_name,
 };
 use crate::purl::{js_cmp, normalize_purl, parse_purl, purl_identity};
 use crate::purl_alias::registered_rule_alias;
-use crate::registry::{LIFECYCLE_EVENT_PRECEDENCE, deadline_for_version, is_component_rule};
+use crate::registry::{
+    LIFECYCLE_EVENT_PRECEDENCE, component_scoped, deadline_for_version, is_component_rule,
+};
 use crate::result::days_left;
 use crate::rule_match::{Cell, Rule, range_cells, rule_matches_version, rule_version_text};
 use crate::support_context::{
@@ -134,19 +137,97 @@ pub fn version_for_check(
     Ok(parse_purl(&normalize_purl(purl_or_name)?)?.version)
 }
 
-pub(crate) type RuleIndex = IndexMap<String, Vec<Arc<Rule>>>;
+/// An indexed rule. A bundled one is built the first time a lookup picks it.
+struct Entry {
+    purl: String,
+    ecosystem: String,
+    vers: String,
+    component: bool,
+    /// The registry and byte span of a rule that is not built yet.
+    source: Option<(Arc<str>, (usize, usize))>,
+    rule: OnceLock<Arc<Rule>>,
+}
+
+impl ProductRule for Arc<Entry> {
+    fn purl(&self) -> &str {
+        &self.purl
+    }
+    fn ecosystem(&self) -> &str {
+        &self.ecosystem
+    }
+    fn vers(&self) -> &str {
+        &self.vers
+    }
+}
 
 #[derive(Default)]
 struct Index {
     /// The loader version the index was built from.
     version: Option<u64>,
-    rules: RuleIndex,
-    all_rules: RuleIndex,
+    rules: IndexMap<String, Vec<Arc<Entry>>>,
+    all_rules: IndexMap<String, Vec<Arc<Entry>>>,
     unmaintained: HashMap<String, Vec<Value>>,
     runtime: HashMap<String, Value>,
     loaded: HashSet<String>,
-    all: Vec<Arc<Rule>>,
-    catalog: Option<Arc<Vec<ProductRecord>>>,
+    all: Vec<Arc<Entry>>,
+    catalog: Option<Arc<Vec<ProductRecord<Arc<Entry>>>>>,
+    /// The bundled registry texts that rules have been built from.
+    texts: HashMap<Arc<str>, String>,
+}
+
+impl Index {
+    fn add_rows(&mut self, runtime: &[Value], unmaintained: &[Value]) {
+        for row in runtime {
+            let purl = row["purl"].as_str().unwrap_or_default().to_owned();
+            self.runtime.insert(purl, row.clone());
+        }
+        for row in unmaintained {
+            let purl = row["purl"].as_str().unwrap_or_default().to_owned();
+            let evidence = row["evidence"].as_array().into_iter().flatten().cloned();
+            self.unmaintained.entry(purl).or_default().extend(evidence);
+        }
+    }
+
+    fn add(&mut self, entry: Entry, runtime: Option<&Value>) -> Result<(), EbbError> {
+        let identity = purl_identity(&entry.purl)?;
+        if let Some(runtime) = runtime {
+            self.runtime.insert(identity.clone(), runtime.clone());
+        }
+        let entry = Arc::new(entry);
+        if entry.component {
+            self.rules
+                .entry(identity.clone())
+                .or_default()
+                .push(entry.clone());
+        }
+        self.all_rules
+            .entry(identity)
+            .or_default()
+            .push(entry.clone());
+        self.all.push(entry);
+        Ok(())
+    }
+
+    fn build(&mut self, entry: &Entry) -> Result<Arc<Rule>, EbbError> {
+        if let Some(rule) = entry.rule.get() {
+            return Ok(rule.clone());
+        }
+        let (ecosystem, (start, length)) = entry.source.as_ref().expect("a rule or its source");
+        let missing = || check_error(format!("No bundled {ecosystem} rule at byte {start}."));
+        if !self.texts.contains_key(ecosystem) {
+            let text = bundled_text(&format!("registry/{ecosystem}.json")).ok_or_else(missing)?;
+            self.texts.insert(ecosystem.clone(), text);
+        }
+        let json = self.texts[ecosystem]
+            .get(*start..start + length)
+            .ok_or_else(missing)?;
+        let rule = Rule::from_value(&serde_json::from_str(json).map_err(internal)?)?;
+        Ok(entry.rule.get_or_init(|| rule).clone())
+    }
+
+    fn build_all(&mut self, entries: &[Arc<Entry>]) -> Result<Vec<Arc<Rule>>, EbbError> {
+        entries.iter().map(|entry| self.build(entry)).collect()
+    }
 }
 
 static INDEX: LazyLock<Mutex<Index>> = LazyLock::new(Mutex::default);
@@ -180,56 +261,69 @@ where
         if index.loaded.contains(ecosystem) {
             continue;
         }
-        let loaded = load_ecosystem(ecosystem)?;
-        for row in &loaded.runtime_support {
-            let purl = row["purl"].as_str().unwrap_or_default().to_owned();
-            index.runtime.insert(purl, row.clone());
-        }
-        for row in &loaded.unmaintained {
-            let purl = row["purl"].as_str().unwrap_or_default().to_owned();
-            let evidence = row["evidence"].as_array().into_iter().flatten().cloned();
-            index.unmaintained.entry(purl).or_default().extend(evidence);
+        if let Some(packed) = get_data_loader()?.verdict_rules(ecosystem) {
+            let packed = packed?;
+            index.add_rows(&packed.runtime_support, &packed.unmaintained);
+            let name: Arc<str> = ecosystem.into();
+            for rule in packed.rules {
+                let component = component_scoped(
+                    &rule.purl,
+                    rule.usage_scope.as_deref(),
+                    rule.x_usage.as_ref(),
+                    rule.usage.as_deref(),
+                );
+                let entry = Entry {
+                    purl: rule.purl,
+                    ecosystem: rule.ecosystem,
+                    vers: rule.vers,
+                    component,
+                    source: Some((name.clone(), rule.span)),
+                    rule: OnceLock::new(),
+                };
+                index.add(entry, rule.runtime_support.as_ref())?;
+            }
+        } else {
+            let loaded = load_ecosystem(ecosystem)?;
+            index.add_rows(&loaded.runtime_support, &loaded.unmaintained);
+            for rule in ecosystem_rules(&loaded) {
+                let entry = Entry {
+                    purl: rule.purl.clone(),
+                    ecosystem: rule.ecosystem.clone(),
+                    vers: rule.vers.clone(),
+                    component: is_component_rule(&rule),
+                    source: None,
+                    rule: OnceLock::from(rule.clone()),
+                };
+                index.add(entry, rule.runtime_support.as_ref())?;
+            }
         }
         index.loaded.insert(ecosystem.to_owned());
         index.catalog = None;
-        for rule in ecosystem_rules(&loaded) {
-            let identity = purl_identity(&rule.purl)?;
-            if let Some(runtime) = &rule.runtime_support {
-                index.runtime.insert(identity.clone(), runtime.clone());
-            }
-            if is_component_rule(&rule) {
-                index
-                    .rules
-                    .entry(identity.clone())
-                    .or_default()
-                    .push(rule.clone());
-            }
-            index
-                .all_rules
-                .entry(identity)
-                .or_default()
-                .push(rule.clone());
-            index.all.push(rule);
-        }
     }
     Ok(index)
 }
 
 /// Active component rules indexed by canonical package identity.
 pub fn rules_index() -> Result<IndexMap<String, Vec<Arc<Rule>>>, EbbError> {
-    Ok(ensure_ecosystems_loaded(BUNDLED_ECOSYSTEMS)?.rules.clone())
+    let mut index = ensure_ecosystems_loaded(BUNDLED_ECOSYSTEMS)?;
+    let rules = index.rules.clone();
+    rules
+        .into_iter()
+        .map(|(identity, entries)| Ok((identity, index.build_all(&entries)?)))
+        .collect()
 }
 
 /// Every rule registered for a canonical identity, including symbol-level rules.
 pub fn resolve_all_rules_for_identity(identity: &str) -> Result<Vec<Arc<Rule>>, EbbError> {
     let alias = registered_rule_alias(identity);
-    let index = ensure_ecosystems_loaded(rule_ecosystems(identity, alias)?)?;
-    Ok(index
+    let mut index = ensure_ecosystems_loaded(rule_ecosystems(identity, alias)?)?;
+    let entries = index
         .all_rules
         .get(identity)
         .or_else(|| index.all_rules.get(alias.unwrap_or(identity)))
         .cloned()
-        .unwrap_or_default())
+        .unwrap_or_default();
+    index.build_all(&entries)
 }
 
 /// Map a bare product name to its purl with lookup's alias table and ranking.
@@ -239,8 +333,7 @@ fn resolve_product_name(name: &str) -> Result<String, EbbError> {
         match &index.catalog {
             Some(catalog) => catalog.clone(),
             None => {
-                let rules: Vec<_> = index.all.iter().map(|rule| rule.typed.clone()).collect();
-                let catalog = Arc::new(products_from_rules(&rules)?);
+                let catalog = Arc::new(group_products(index.all.iter().cloned())?);
                 index.catalog = Some(catalog.clone());
                 catalog
             }
@@ -295,7 +388,7 @@ fn verdict_candidates(purl_or_name: &str, cpe: Option<&Cpe>) -> Result<Candidate
             None => Ok(Candidates::default()),
         };
     }
-    let (identity, index, alias) = if purl_or_name.to_lowercase().starts_with("pkg:") {
+    let (identity, mut index, alias) = if purl_or_name.to_lowercase().starts_with("pkg:") {
         // User-typed PURLs may need recommended remediation (e.g. mixed-case qualifier keys).
         let identity = purl_identity(&normalize_purl(purl_or_name)?)?;
         let alias = registered_rule_alias(&identity);
@@ -312,8 +405,9 @@ fn verdict_candidates(purl_or_name: &str, cpe: Option<&Cpe>) -> Result<Candidate
     };
     let both = alias.as_deref();
     let rules_of = both.unwrap_or(&identity);
+    let entries = index.rules.get(rules_of).cloned().unwrap_or_default();
     Ok(Candidates {
-        rules: index.rules.get(rules_of).cloned().unwrap_or_default(),
+        rules: index.build_all(&entries)?,
         matched_via: both.map(|_| "alias"),
         evidence: index
             .unmaintained
@@ -507,10 +601,7 @@ pub(crate) fn to_check_match(
         "reviewedAt".to_owned(),
         rule.provenance.reviewed_at.clone().into(),
     );
-    found.insert(
-        "confidence".to_owned(),
-        confidence_of(&rule.raw).as_str().into(),
-    );
+    found.insert("confidence".to_owned(), rule.confidence().as_str().into());
     if let Some(observation) = unpatched_after_eol(rule, as_of) {
         found.insert("unpatchedAfterEol".to_owned(), json!(observation));
     }

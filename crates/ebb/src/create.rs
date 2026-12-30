@@ -11,7 +11,6 @@ use crate::check_core::{
     ecosystem_rules, normalize_version_input, order_matches, put, resolve_version_for_check,
     short_event, status_from_matches, version_for_check,
 };
-use crate::confidence::confidence_of;
 use crate::cpe::{is_cpe_input, resolve_cpe};
 use crate::data::load::{load_ecosystem, load_support_context_data};
 use crate::data_update::runtime_support::check_runtime_support;
@@ -191,10 +190,7 @@ fn to_match(
         "reviewedAt".to_owned(),
         rule.provenance.reviewed_at.clone().into(),
     );
-    found.insert(
-        "confidence".to_owned(),
-        confidence_of(&rule.raw).as_str().into(),
-    );
+    found.insert("confidence".to_owned(), rule.confidence().as_str().into());
     if let Some(observation) = unpatched_after_eol(rule, as_of) {
         found.insert("unpatchedAfterEol".to_owned(), json!(observation));
     }

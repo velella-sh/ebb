@@ -25,8 +25,27 @@ const PRODUCT_ALIASES: [(&str, &str); 14] = [
     ("ruby-on-rails", "rails"),
 ];
 
+/// What a product is grouped by: all a lookup by name reads of a rule.
+pub trait ProductRule {
+    fn purl(&self) -> &str;
+    fn ecosystem(&self) -> &str;
+    fn vers(&self) -> &str;
+}
+
+impl ProductRule for RegistryRule {
+    fn purl(&self) -> &str {
+        &self.purl
+    }
+    fn ecosystem(&self) -> &str {
+        &self.ecosystem
+    }
+    fn vers(&self) -> &str {
+        &self.vers
+    }
+}
+
 #[derive(Clone, Debug)]
-pub struct ProductRecord {
+pub struct ProductRecord<R = RegistryRule> {
     pub id: String,
     pub purl: String,
     pub name: String,
@@ -34,7 +53,7 @@ pub struct ProductRecord {
     pub aliases: IndexSet<String>,
     /// Name of the legacy identity this product replaced, so a bare name keeps ranking as an exact name.
     pub legacy_name: Option<String>,
-    pub rules: Vec<RegistryRule>,
+    pub rules: Vec<R>,
 }
 
 /// Fold a human product name so `"Left Pad"` and `"left-pad"` match.
@@ -77,19 +96,26 @@ fn product_id(purl: &str) -> Result<String, EbbError> {
 
 /// Group rules into products keyed by purl, with aliases from id, name, and namespace segments.
 pub fn products_from_rules(rules: &[RegistryRule]) -> Result<Vec<ProductRecord>, EbbError> {
-    let mut products: IndexMap<&str, ProductRecord> = IndexMap::new();
+    group_products(rules.iter().cloned())
+}
+
+pub(crate) fn group_products<R: ProductRule>(
+    rules: impl IntoIterator<Item = R>,
+) -> Result<Vec<ProductRecord<R>>, EbbError> {
+    let mut products: IndexMap<String, ProductRecord<R>> = IndexMap::new();
     for rule in rules {
-        if !products.contains_key(rule.purl.as_str()) {
-            let parsed = parse_purl(&rule.purl)?;
-            let id = product_id(&rule.purl)?;
+        let purl = rule.purl();
+        if !products.contains_key(purl) {
+            let parsed = parse_purl(purl)?;
+            let id = product_id(purl)?;
             // A canonical key keeps answering to the name of the generic identity it replaced.
             let mut legacy_name = None;
             let mut names = vec![id.clone(), parsed.name.clone()];
             if let Some(namespace) = &parsed.namespace {
                 names.extend(namespace.split('/').map(str::to_owned));
             }
-            if let Some(alias) = registered_rule_alias(&rule.purl) {
-                if alias.starts_with("pkg:generic/") && !rule.purl.starts_with("pkg:generic/") {
+            if let Some(alias) = registered_rule_alias(purl) {
+                if alias.starts_with("pkg:generic/") && !purl.starts_with("pkg:generic/") {
                     legacy_name = Some(parse_purl(alias)?.name);
                 }
                 names.push(product_id(alias)?);
@@ -101,10 +127,10 @@ pub fn products_from_rules(rules: &[RegistryRule]) -> Result<Vec<ProductRecord>,
                 .filter(|name| !name.is_empty())
                 .collect();
             products.insert(
-                &rule.purl,
+                purl.to_owned(),
                 ProductRecord {
                     id,
-                    purl: rule.purl.clone(),
+                    purl: purl.to_owned(),
                     name: parsed.name,
                     ecosystems: Vec::new(),
                     aliases,
@@ -113,13 +139,13 @@ pub fn products_from_rules(rules: &[RegistryRule]) -> Result<Vec<ProductRecord>,
                 },
             );
         }
-        let product = &mut products[rule.purl.as_str()];
-        product.rules.push(rule.clone());
-        if !product.ecosystems.contains(&rule.ecosystem) {
-            product.ecosystems.push(rule.ecosystem.clone());
+        let product = &mut products[purl];
+        if !product.ecosystems.iter().any(|e| e == rule.ecosystem()) {
+            product.ecosystems.push(rule.ecosystem().to_owned());
         }
+        product.rules.push(rule);
     }
-    let mut records: Vec<ProductRecord> = products.into_values().collect();
+    let mut records: Vec<ProductRecord<R>> = products.into_values().collect();
     for product in &mut records {
         product.ecosystems.sort();
     }
@@ -128,32 +154,32 @@ pub fn products_from_rules(rules: &[RegistryRule]) -> Result<Vec<ProductRecord>,
 }
 
 /// Count the version scopes without giving extra weight to separate events on the same range.
-pub fn product_version_scope_count(product: &ProductRecord) -> usize {
+pub fn product_version_scope_count<R: ProductRule>(product: &ProductRecord<R>) -> usize {
     product
         .rules
         .iter()
-        .map(|rule| rule.vers.as_str())
+        .map(ProductRule::vers)
         .collect::<HashSet<_>>()
         .len()
 }
 
 /// Products matching a bare name: prefer an exact product name, then broader version coverage, then id.
-pub fn rank_products_for_name<'a>(
+pub fn rank_products_for_name<'a, R: ProductRule>(
     name: &str,
-    products: &'a [ProductRecord],
-) -> Vec<&'a ProductRecord> {
+    products: &'a [ProductRecord<R>],
+) -> Vec<&'a ProductRecord<R>> {
     let query = product_name_query(name);
     if query.is_empty() {
         return Vec::new();
     }
-    let matches: Vec<&ProductRecord> = products
+    let matches: Vec<&ProductRecord<R>> = products
         .iter()
         .filter(|product| product.aliases.contains(&query))
         .collect();
     if matches.len() <= 1 {
         return matches;
     }
-    let named: Vec<&ProductRecord> = matches
+    let named: Vec<&ProductRecord<R>> = matches
         .iter()
         .copied()
         .filter(|product| {
