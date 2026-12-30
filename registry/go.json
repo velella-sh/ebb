@@ -3690,17 +3690,17 @@
       "replacement": "github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager",
       "sources": [
         {
-          "title": "github.com/aws/aws-sdk-go-v2/feature/s3/manager v1.23.34 go.mod",
-          "url": "https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/feature/s3/manager/@v/v1.23.34.mod",
-          "accessedAt": "2026-12-19",
-          "archiveUrl": "https://raw.githubusercontent.com/aws/aws-sdk-go-v2/663a9e4ba49f0b9592a70e29dd9550318adce35b/feature/s3/manager/go.mod",
-          "archivedAt": "2026-12-02"
+          "title": "github.com/aws/aws-sdk-go-v2/feature/s3/manager v1.23.44 go.mod",
+          "url": "https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/feature/s3/manager/@v/v1.23.44.mod",
+          "accessedAt": "2026-12-30",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/bacbfcf7b554c4c98d0c7423cd354314e5d05897/importer-evidence/registries-rest/2026-12-30/ffa0514add612a65887291456f295cf887031dc5b100248a0660e9a2d8e74d3d",
+          "archivedAt": "2026-12-30"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-19",
-        "reviewer": "ebb-gates@20",
+        "reviewedAt": "2026-12-30",
+        "reviewer": "ebb-gates@73",
         "reviewers": [
           "codex-agent"
         ],
@@ -3711,76 +3711,77 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "at": "2026-12-30",
+            "tool": "ebb-gates@73"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "at": "2026-12-30",
+            "tool": "ebb-gates@73"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "at": "2026-12-30",
+            "tool": "ebb-gates@73"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "at": "2026-12-30",
+            "tool": "ebb-gates@73"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "at": "2026-12-30",
+            "tool": "ebb-gates@73"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "at": "2026-12-30",
+            "tool": "ebb-gates@73"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "at": "2026-12-30",
+            "tool": "ebb-gates@73"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "at": "2026-12-30",
+            "tool": "ebb-gates@73"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "at": "2026-12-30",
+            "tool": "ebb-gates@73"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "at": "2026-12-30",
+            "tool": "ebb-gates@73"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-19",
+            "at": "2026-12-30",
             "tool": "ebb-gates-authority@15"
           }
         ]
       },
       "confidence": "confirmed",
+      "confidenceNote": "The author's go.mod supplies the lifecycle notice.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/feature/s3/manager/@v/v1.23.34.mod",
-        "checkedAt": "2026-12-05"
+        "source": "https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/feature/s3/manager/@v/v1.23.44.mod",
+        "checkedAt": "2026-12-30"
       },
       "replacements": [
         {
