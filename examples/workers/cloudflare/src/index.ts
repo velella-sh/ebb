@@ -1,4 +1,4 @@
-import { check, checkAll, replacementFor, rulesFor } from "@velella/ebb";
+import { check, checkAll, rulesFor } from "@velella/ebb";
 
 export default {
   async fetch(request: Request): Promise<Response> {
@@ -30,7 +30,7 @@ export default {
       if (!purl) {
         return Response.json({ error: "Missing required 'purl' query parameter." }, { status: 400 });
       }
-      const replacement = replacementFor(purl, version);
+      const replacement = check(purl, version).matches.find((match) => match.replacement)?.replacement ?? null;
       return Response.json({ purl, version, replacement });
     }
 

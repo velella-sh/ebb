@@ -1,4 +1,4 @@
-import { check, checkAll, replacementFor } from "@velella/ebb";
+import { check, checkAll } from "@velella/ebb";
 
 export const config = {
   runtime: "edge",
@@ -24,7 +24,7 @@ export default async function handler(request: Request): Promise<Response> {
   }
 
   const result = check(purl, version);
-  const replacement = replacementFor(purl, version);
+  const replacement = result.matches.find((match) => match.replacement)?.replacement ?? null;
 
   return Response.json({
     ...result,
