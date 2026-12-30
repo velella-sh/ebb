@@ -33,3 +33,37 @@ embed the registry of that commit (`rust/.original/registry/`). `--data-status` 
 
 Not recorded: the stale-data warning (it follows the real clock; port its unit test), and a data update that changes
 the active data (every published bundle is older than the bundled data).
+
+## Release
+
+`.github/workflows/rust-release.yml` publishes a `rust-v<version>` tag on `main`: the GitHub Release with checksums, npm
+(`@velella/ebb` under `next`, plus one package per platform) and the `velella-ebb` crate. Only prereleases pass until
+package E13, so npm `latest` stays TypeScript. Run it by hand for a dry run, which builds, packs and installs on Linux,
+macOS and Windows and publishes nothing. Each job can be re-run alone; the macOS build is `build (macOS)`.
+
+`release.yml` moves npm `next` to each stable TypeScript release, so an alpha stays on `next` only until then.
+
+### Before the first tag
+
+Once, by the maintainer. Run the workflow by hand on `main` with version `0.4.0-alpha.0` and download its
+`release-files` and `crate-source` artifacts.
+
+1. npm: publish the seven platform packages, which creates their names. Leave `velella-ebb-0.4.0-alpha.0.tgz` alone.
+
+   ```bash
+   for file in velella-ebb-{linux,darwin,win32}-*.tgz; do npm publish "./$file" --access public --tag next; done
+   ```
+
+2. crates.io: sign in with GitHub, verify the email address, and publish once with an API token.
+
+   ```bash
+   cd velella-ebb-0.4.0-alpha.0 && rm -f Cargo.toml.orig .cargo_vcs_info.json && cargo publish --no-verify
+   ```
+
+   Then add trusted publishing under the crate's settings and revoke the token.
+3. npm: on each of the eight packages, add a GitHub Actions trusted publisher and allow `npm publish`. On
+   `@velella/ebb` add a second one; keep the one for `release.yml`.
+4. GitHub: create the `rust-release` environment. Add required reviewers if a tag alone should not publish.
+
+Every trusted publisher uses owner `velella-sh`, repository `ebb`, workflow `rust-release.yml`, environment
+`rust-release`. npm drops a new one that has not published within two days, so tag `rust-v0.4.0-alpha.1` soon after.
