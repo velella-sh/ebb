@@ -17,11 +17,12 @@ const dataTag = /^data-v\d{4}\.\d{2}\.\d{2}(?:\.[1-9]\d*)?$/;
 const cutoffTag = /^cutoff-\d{4}-\d{2}-\d{2}$/;
 const scanTag = /^repo-scan-\d{4}-\d{2}-\d{2}$/;
 const softwareTag = /^v\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?(?:\+[a-zA-Z0-9.-]+)?$/;
+const rustTag = /^rust-v\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$/;
 
 // v0.2.1 shipped before conformance-asset.yml attested its archive; a hand-uploaded stub there can never verify.
 const unattestedConformance = new Set(["0.2.0", "0.2.1"]);
 
-type Kind = "data" | "software" | "cutoff" | "repo-scan";
+type Kind = "data" | "software" | "rust" | "cutoff" | "repo-scan";
 
 export interface ReleasePlan {
   kind: Kind;
@@ -43,8 +44,8 @@ export function planRelease(tag: string, listing: string[]): ReleasePlan {
     const version = tag.slice(1);
     required = [`velella-ebb-${version}.tgz`];
     if (!unattestedConformance.has(version)) required.push(`ebb-conformance-${version}.tar.gz`);
-  } else if (cutoffTag.test(tag) || scanTag.test(tag)) {
-    kind = tag.startsWith("cutoff") ? "cutoff" : "repo-scan";
+  } else if (cutoffTag.test(tag) || scanTag.test(tag) || rustTag.test(tag)) {
+    kind = tag.startsWith("cutoff") ? "cutoff" : tag.startsWith("rust") ? "rust" : "repo-scan";
     required = [
       "SHA256SUMS",
       ...listing.filter((name) => name !== "SHA256SUMS" && name !== envelope && !name.endsWith(suffix)),
@@ -143,13 +144,13 @@ function verifyRelease(repo: string, tag: string, cwd: string, listing: string[]
     plan.assets.flatMap((name) => [name, `${name}${suffix}`]),
   );
   for (const name of plan.assets) {
-    if (plan.kind === "software") {
+    if (plan.kind === "software" || plan.kind === "rust") {
       verifySoftwareAsset(repo, tag, cwd, name);
     } else {
       verifyBlob(repo, tag, plan.kind, cwd, name);
     }
   }
-  if (plan.kind === "cutoff" || plan.kind === "repo-scan") {
+  if (plan.kind === "cutoff" || plan.kind === "repo-scan" || plan.kind === "rust") {
     const hashes = readAssetChecksums(readFileSync(join(cwd, "SHA256SUMS"), "utf8"));
     const payloads = plan.assets.filter((name) => name !== "SHA256SUMS");
     if (payloads.length !== hashes.size || payloads.some((name) => !hashes.has(name))) {
@@ -173,7 +174,9 @@ function verifyProvenance(repo: string, tag: string, cwd: string, listing: strin
   }
 
   if (!listing.includes(provenance)) throw new Error(`${tag}: no original build provenance was published`);
-  const workflow = { data: "data-release", cutoff: "cutoff-record", "repo-scan": "repo-scan" }[plan.kind];
+  const workflow = { data: "data-release", rust: "rust-release", cutoff: "cutoff-record", "repo-scan": "repo-scan" }[
+    plan.kind
+  ];
   const ref = encodeURIComponent(`refs/tags/${tag}`);
   const commit = command("gh", ["api", `repos/${repo}/commits/${ref}`, "--jq", ".sha"]).trim();
   if (!/^[a-f0-9]{40}$/.test(commit)) throw new Error(`Could not resolve the source commit for ${tag}`);
@@ -214,13 +217,15 @@ function verifySoftwareAsset(repo: string, tag: string, cwd: string, name: strin
     name === `ebb-conformance-${tag.slice(1)}.tar.gz` || name === `ebb-conformance-${tag.slice(1)}.tar.gz.sha256`;
   const report = name === `release-check-report-${tag.slice(1)}.json`;
   const trivy = name === "ebb-trivy-plugin.tar.gz" || name === "ebb-trivy-plugin.tar.gz.sha256";
-  const workflow = conformance
-    ? "conformance-asset.yml"
-    : report
-      ? "release-verify.yml"
-      : trivy
-        ? "trivy-plugin.yml"
-        : "release.yml";
+  const workflow = rustTag.test(tag)
+    ? "rust-release.yml"
+    : conformance
+      ? "conformance-asset.yml"
+      : report
+        ? "release-verify.yml"
+        : trivy
+          ? "trivy-plugin.yml"
+          : "release.yml";
   const verify = [
     "attestation",
     "verify",
@@ -420,7 +425,7 @@ async function main(): Promise<void> {
     !repo ||
     !safeRepository.test(repo) ||
     !tag ||
-    ![dataTag, cutoffTag, scanTag, softwareTag].some((pattern) => pattern.test(tag))
+    ![dataTag, cutoffTag, scanTag, softwareTag, rustTag].some((pattern) => pattern.test(tag))
   ) {
     throw new Error(
       "Usage: release-signatures.ts {verify|verify-provenance} <owner/repo> <release tag> | check-cutoff | append-cutoff",

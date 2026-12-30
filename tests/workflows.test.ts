@@ -192,6 +192,11 @@ test("workflow jobs declare permissions within the inventory's reviewed limits",
       if (file === "ci.yml" && ["changes", "rust", "rust-windows"].includes(id)) allowed = { contents: "read" };
       if ((file === "rust-macos.yml" && id === "rust") || (file === "release.yml" && id === "rust-macos"))
         allowed = { contents: "read" };
+      if (file === "rust-release.yml") {
+        allowed = { contents: "read" };
+        if (["npm", "crates", "mcp-registry"].includes(id)) allowed["id-token"] = "write";
+        if (id === "github-release") allowed = { contents: "write", "id-token": "write", attestations: "write" };
+      }
       if (
         (file === "schedule.yml" || job.uses === "./.github/workflows/_e2e.yml") &&
         job.uses?.startsWith(`./${directory}/`)

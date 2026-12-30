@@ -42,7 +42,7 @@ jobs:
           set -euo pipefail
           name=$(jq -er .name server.json)
           version=$(jq -er .version server.json)
-          test "$TAG" = "v$version"
+          test "${TAG#rust-}" = "v$version"
           test "$(npm view "@velella/ebb@$version" mcpName)" = "$name"
           url="https://registry.modelcontextprotocol.io/v0.1/servers/$(jq -rn --arg name "$name" '$name | @uri')/versions/$version"
           if [ "$(curl -sS --retry 5 -o /dev/null -w '%{http_code}' "$url")" = 200 ]; then
