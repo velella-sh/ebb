@@ -358,6 +358,15 @@ jobs:
       # The check engine has to keep building without the network and signature code, for WebAssembly.
       - run: cargo clippy --lib --no-default-features --locked -- -D warnings
       - run: cargo test --locked
+      # The WebAssembly build is compared with the TypeScript browser entry, so it needs that built too.
+      - uses: ./.github/actions/setup
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm run build --silent
+      - run: rustup target add wasm32-unknown-unknown
+      - run: sh crates/ebb-wasm/build.sh
+      - run: node --test crates/ebb-wasm/test/wasm.test.mjs
 
   rust-windows:
     name: rust (windows-latest)
