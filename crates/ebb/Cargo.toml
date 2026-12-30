@@ -23,8 +23,13 @@ regex.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true
-sigstore-verify.workspace = true
-ureq.workspace = true
+sigstore-verify = { workspace = true, optional = true }
+ureq = { workspace = true, optional = true }
+
+[features]
+default = ["update"]
+# Downloads and signature checks of data updates. Without it the check engine builds with no C code, for WebAssembly.
+update = ["dep:sigstore-verify", "dep:ureq"]
 
 [build-dependencies]
 flate2.workspace = true

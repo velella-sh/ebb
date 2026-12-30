@@ -2,7 +2,6 @@
 
 use std::collections::HashMap;
 use std::io::Read;
-use std::time::Duration;
 
 use serde_json::Value;
 
@@ -49,9 +48,10 @@ pub struct FetchError {
 pub type Fetch = dyn Fn(&str, &[(String, String)]) -> Result<Response, FetchError> + Send + Sync;
 
 /// `fetch` over `ureq`. Like Node's, it ignores the proxy variables.
+#[cfg(feature = "update")]
 pub fn default_fetch(url: &str, headers: &[(String, String)]) -> Result<Response, FetchError> {
     let agent: ureq::Agent = ureq::Agent::config_builder()
-        .timeout_global(Some(Duration::from_secs(30)))
+        .timeout_global(Some(std::time::Duration::from_secs(30)))
         .http_status_as_error(false)
         .proxy(None)
         .build()
@@ -88,6 +88,15 @@ pub fn default_fetch(url: &str, headers: &[(String, String)]) -> Result<Response
         status,
         headers,
         body: Box::new(body),
+    })
+}
+
+/// Without the `update` feature there is no HTTP client, so a caller has to bring its own `Fetch`.
+#[cfg(not(feature = "update"))]
+pub fn default_fetch(_url: &str, _headers: &[(String, String)]) -> Result<Response, FetchError> {
+    Err(FetchError {
+        code: String::new(),
+        message: "This build of Ebb has no HTTP client: the `update` feature is off.".to_owned(),
     })
 }
 
