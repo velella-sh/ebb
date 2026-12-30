@@ -8496,6 +8496,695 @@
         },
         "dangerousWorkflow": 10
       }
+    },
+    {
+      "date": "2026-12-30",
+      "recordedAt": "2026-12-30T11:30:13.470Z",
+      "sources": {
+        "github": "https://api.github.com/repos/velella-sh/ebb",
+        "githubDependents": "https://github.com/velella-sh/ebb/network/dependents",
+        "npm": "https://registry.npmjs.org/%40velella%2Febb",
+        "npmDownloads": "https://api.npmjs.org/downloads/point/last-week/@velella/ebb"
+      },
+      "stars": 5,
+      "forks": 3,
+      "npmLatest": "0.3.4",
+      "npmWeeklyDownloads": 4446,
+      "npmWeeklyDownloadWindow": {
+        "start": "2026-12-23",
+        "end": "2026-12-29"
+      },
+      "githubDependentRepositories": 4,
+      "npmDependentPackages": null,
+      "documentedIntegrations": 7,
+      "release": {
+        "version": "0.3.4",
+        "commit": "85938c902ae430d2625ba7f22b7658f509085b61",
+        "dataVersion": "2026.12.30.1",
+        "tarballSha256": "bd0ebf90a3107cac96b29b3a035cb23262e022878c7606f8ee67e5465b9592bc",
+        "rules": 4948,
+        "precision": {
+          "baselineDisagreements": 18,
+          "candidateDisagreements": 18
+        },
+        "scorecard": {
+          "score": 7.2,
+          "commit": "b4e16622b3cc2f3f8506f2d32d308f2b4c3ab3f9",
+          "date": "2026-12-30T11:15:29Z",
+          "record": "metrics/scorecard/after-0.3.4.json"
+        },
+        "ciLinks": [
+          "https://github.com/velella-sh/ebb/actions/runs/52740032425",
+          "https://github.com/velella-sh/ebb/commit/85938c902ae430d2625ba7f22b7658f509085b61",
+          "https://github.com/velella-sh/ebb/actions/runs/52729525026",
+          "https://github.com/velella-sh/ebb/actions/runs/52733976594",
+          "https://github.com/velella-sh/ebb/actions/runs/52729525021"
+        ],
+        "recordedAt": "2026-12-30T11:30:11.124Z",
+        "candidate": {
+          "run": "https://github.com/velella-sh/ebb/actions/runs/52733976594",
+          "dataTag": "data-v2026.12.30.1",
+          "tarballSha256": "bd0ebf90a3107cac96b29b3a035cb23262e022878c7606f8ee67e5465b9592bc",
+          "acceptance": [
+            {
+              "key": "packed-consumer",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "v1-retire-6",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "api-freeze-check-7",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "code-health-8",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "precision-audit-7",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "supply-chain-8",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "gap-discovery-6",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "static-api",
+              "ok": true,
+              "detail": "Starting smoke test against https://velella.sh/ebb/api/v1...\nSmoke test passed: all requested endpoints validated."
+            },
+            {
+              "key": "pages/ai-models",
+              "ok": true,
+              "detail": "{\"count\":745,\"sample\":\"https://velella.sh/ebb/ai-models/anthropic-api-claude-1-0/\"}"
+            },
+            {
+              "key": "pages/readiness",
+              "ok": true,
+              "detail": "{\"count\":18,\"sample\":\"https://velella.sh/ebb/readiness/dotnet-10-0/\"}"
+            },
+            {
+              "key": "pages/images",
+              "ok": true,
+              "detail": "{\"count\":6,\"sample\":\"https://velella.sh/ebb/images/node-22/\"}"
+            },
+            {
+              "key": "pages/versions",
+              "ok": true,
+              "detail": "{\"count\":41,\"sample\":\"https://velella.sh/ebb/versions/android-com-android-billingclient-billing/\"}"
+            }
+          ],
+          "readers": {
+            "typescript": {
+              "pass": 118,
+              "fail": 0,
+              "skipped": 0
+            },
+            "patchedGo": {
+              "pass": 107,
+              "fail": 0,
+              "skipped": 6
+            },
+            "patchedPython": {
+              "pass": 105,
+              "fail": 0,
+              "skipped": 8
+            },
+            "cpe": {
+              "typescript": 21,
+              "go": 21,
+              "python": 21
+            },
+            "evidenceResolution": {
+              "typescript": 1
+            },
+            "supportContext": {
+              "typescript": 1
+            },
+            "lifecycleConsequences": {
+              "typescript": 1
+            }
+          }
+        },
+        "readers": {
+          "typescript": {
+            "pass": 118,
+            "fail": 0,
+            "skipped": 0
+          },
+          "patchedGo": {
+            "pass": 107,
+            "fail": 0,
+            "skipped": 6
+          },
+          "patchedPython": {
+            "pass": 105,
+            "fail": 0,
+            "skipped": 8
+          },
+          "cpe": {
+            "typescript": 21,
+            "go": 21,
+            "python": 21
+          },
+          "evidenceResolution": {
+            "typescript": 1
+          },
+          "supportContext": {
+            "typescript": 1
+          },
+          "lifecycleConsequences": {
+            "typescript": 1
+          }
+        },
+        "readiness": {
+          "ready": true,
+          "version": "0.3.4",
+          "conditions": [
+            {
+              "id": "milestone-closed",
+              "ok": true,
+              "detail": "The milestone is closed."
+            },
+            {
+              "id": "main-green",
+              "ok": true,
+              "detail": "Every check on main is green."
+            },
+            {
+              "id": "npm-check",
+              "ok": true,
+              "detail": "Node 24 check passed on main."
+            },
+            {
+              "id": "scorecard",
+              "ok": true,
+              "detail": "Scorecard 7.2 is at least 7."
+            },
+            {
+              "id": "no-breaking-change",
+              "ok": true,
+              "detail": "No unannounced breaking contract change."
+            },
+            {
+              "id": "safety-checks",
+              "ok": true,
+              "detail": "Accepted for 0.3.4 (#2914): 110 quarantines, 48 importers switched off."
+            },
+            {
+              "id": "precision-gates",
+              "ok": true,
+              "detail": "Candidate disagreements (18) do not exceed the baseline (18)."
+            },
+            {
+              "id": "recovery-proof",
+              "ok": true,
+              "detail": "Both forced failures recovered without a manual step and the summary matches the metrics."
+            }
+          ],
+          "epics": [
+            {
+              "epic": 2223,
+              "key": "packed-consumer",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2298,
+              "key": "v1-retire-6",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2152,
+              "key": "purl-switch-9",
+              "status": "deferred",
+              "reason": "No runnable check is defined."
+            },
+            {
+              "epic": 2162,
+              "key": "importer-kit-9",
+              "status": "deferred",
+              "reason": "No runnable check is defined."
+            },
+            {
+              "epic": 2172,
+              "key": "workflow-consolidation-8",
+              "status": "deferred",
+              "reason": "No runnable check is defined."
+            },
+            {
+              "epic": 2181,
+              "key": "api-freeze-check-7",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run. [Fixture CI run](https://github.com/velella-sh/ebb/actions/runs/50043250094/job/154270595715)."
+            },
+            {
+              "epic": 2189,
+              "key": "pipeline-health-7",
+              "status": "deferred",
+              "reason": "No runnable check is defined."
+            },
+            {
+              "epic": 2197,
+              "key": "code-health-8",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2206,
+              "key": "precision-audit-7",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2214,
+              "key": "supply-chain-8",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2299,
+              "key": "gap-discovery-6",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2232,
+              "key": "readers-scale-7",
+              "status": "deferred",
+              "reason": "No runnable check is defined."
+            }
+          ]
+        },
+        "verification": {
+          "ok": true,
+          "results": [
+            {
+              "name": "npm install",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "npm pack",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "acceptance keys",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "npm registry",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "GitHub, npm and homepage release numbers",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "site",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "static api",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "npm audit signatures",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "download release asset",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "compare npm and GitHub bytes",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "gh attestation verify",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "scorecard",
+              "ok": true,
+              "detail": "passed"
+            }
+          ],
+          "acceptance": [
+            {
+              "key": "packed-consumer",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "v1-retire-6",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "api-freeze-check-7",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "code-health-8",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "precision-audit-7",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "supply-chain-8",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "gap-discovery-6",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "static-api",
+              "ok": true,
+              "detail": "Starting smoke test against https://velella.sh/ebb/api/v1...\nSmoke test passed: all requested endpoints validated."
+            },
+            {
+              "key": "pages/ai-models",
+              "ok": true,
+              "detail": "{\"count\":745,\"sample\":\"https://velella.sh/ebb/ai-models/anthropic-api-claude-1-0/\"}"
+            },
+            {
+              "key": "pages/readiness",
+              "ok": true,
+              "detail": "{\"count\":18,\"sample\":\"https://velella.sh/ebb/readiness/dotnet-10-0/\"}"
+            },
+            {
+              "key": "pages/images",
+              "ok": true,
+              "detail": "{\"count\":6,\"sample\":\"https://velella.sh/ebb/images/node-22/\"}"
+            },
+            {
+              "key": "pages/versions",
+              "ok": true,
+              "detail": "{\"count\":41,\"sample\":\"https://velella.sh/ebb/versions/android-com-android-billingclient-billing/\"}"
+            }
+          ]
+        },
+        "coverage": {
+          "LF": 98405,
+          "LH": 94203,
+          "BRF": 41571,
+          "BRH": 35409
+        },
+        "mainCI": {
+          "run": "https://github.com/velella-sh/ebb/actions/runs/52729525021",
+          "commit": "85938c902ae430d2625ba7f22b7658f509085b61",
+          "runner": "ubuntu-latest",
+          "node24CheckStepSeconds": 313
+        },
+        "assets": {
+          "software": [
+            {
+              "digest": "sha256:1cda29a759f788372d9615815c94667a8e6d0d001e738e39bd5282d6a0a4ad9c",
+              "name": "candidate-v0.3.4.json"
+            },
+            {
+              "digest": "sha256:fb0fb013c209aaf7560775f2d5f827b56e734a492526f0626b260cf28fa99423",
+              "name": "candidate-v0.3.4.json.sigstore.json"
+            },
+            {
+              "digest": "sha256:6e787ec07e743f35f97c3acaf4f9d31435f4aadf268a307d82988b6ec72085e8",
+              "name": "ebb-conformance-0.3.4.tar.gz"
+            },
+            {
+              "digest": "sha256:12339ed63bc6ed5b26c28f911624bf94a03c078a93118850b0f699f6aa90d194",
+              "name": "ebb-conformance-0.3.4.tar.gz.sha256"
+            },
+            {
+              "digest": "sha256:5db4cb0be97fe808617dbc5a39ed9f345122679c8d4f613b2de057f0555289e6",
+              "name": "ebb-conformance-0.3.4.tar.gz.sha256.sigstore.json"
+            },
+            {
+              "digest": "sha256:5db4cb0be97fe808617dbc5a39ed9f345122679c8d4f613b2de057f0555289e6",
+              "name": "ebb-conformance-0.3.4.tar.gz.sigstore.json"
+            },
+            {
+              "digest": "sha256:82d70bdfa68c4fa15076c50257c2cc01777743499010bc4f12d944b3bffeffd4",
+              "name": "ebb-trivy-plugin.tar.gz"
+            },
+            {
+              "digest": "sha256:42e8f33b7c9bbcd86f68ec142c4d099521acbf1d79cc4a1344a873174635474a",
+              "name": "ebb-trivy-plugin.tar.gz.sha256"
+            },
+            {
+              "digest": "sha256:975e806694122322fd61d0f9208e8991f090e11bb1f622863b5f5d2f4a6b08b9",
+              "name": "ebb-trivy-plugin.tar.gz.sha256.sigstore.json"
+            },
+            {
+              "digest": "sha256:975e806694122322fd61d0f9208e8991f090e11bb1f622863b5f5d2f4a6b08b9",
+              "name": "ebb-trivy-plugin.tar.gz.sigstore.json"
+            },
+            {
+              "digest": "sha256:6f90dbb9b3c4013ba6775d165260042136197b2fb53452ded42c6cacc6af3a72",
+              "name": "size-and-scale-0.3.4.json"
+            },
+            {
+              "digest": "sha256:fb0fb013c209aaf7560775f2d5f827b56e734a492526f0626b260cf28fa99423",
+              "name": "size-and-scale-0.3.4.json.sigstore.json"
+            },
+            {
+              "digest": "sha256:bd0ebf90a3107cac96b29b3a035cb23262e022878c7606f8ee67e5465b9592bc",
+              "name": "velella-ebb-0.3.4.tgz"
+            },
+            {
+              "digest": "sha256:28c616359136e76d37f192e98d6f49ad7ef0230d39e24b65670c26095540792b",
+              "name": "velella-ebb-0.3.4.tgz.intoto.jsonl"
+            },
+            {
+              "digest": "sha256:220de6cbf369fa57d64d37ab7cd5266be50508198476de929ac37092a9ac5571",
+              "name": "velella-ebb-0.3.4.tgz.sha256"
+            },
+            {
+              "digest": "sha256:fb0fb013c209aaf7560775f2d5f827b56e734a492526f0626b260cf28fa99423",
+              "name": "velella-ebb-0.3.4.tgz.sha256.sigstore.json"
+            },
+            {
+              "digest": "sha256:fb0fb013c209aaf7560775f2d5f827b56e734a492526f0626b260cf28fa99423",
+              "name": "velella-ebb-0.3.4.tgz.sigstore.json"
+            }
+          ],
+          "data": [
+            {
+              "digest": "sha256:6ae36d233d46353bf99aaa7d0fb01dba64d187b459df17c526870cd84541390c",
+              "name": "counts-by-ecosystem.csv"
+            },
+            {
+              "digest": "sha256:5e0a93ad67f6aa0790319a33e8d59e950502afad2970d7632fe8a6321e432baa",
+              "name": "counts-by-event.csv"
+            },
+            {
+              "digest": "sha256:7098ef0c8d0c1c7f3b0ba39fc0808571ea329648d6e0e5e4a0f23fda37c71338",
+              "name": "counts-by-month.csv"
+            },
+            {
+              "digest": "sha256:d177e43f9ecda489065a54b0dbefdea57a9a8276d88303ed6cce09e925868eb2",
+              "name": "data-changelog.atom"
+            },
+            {
+              "digest": "sha256:96c05b1d9f1db82c6462286c0273817f49686d53db3fa7393edab2e5f84748e6",
+              "name": "data-diff.json"
+            },
+            {
+              "digest": "sha256:4928804b7b4377274f278b797674cba289d3d1b90207f774efc8ef10077c5c98",
+              "name": "dataset-manifest.json"
+            },
+            {
+              "digest": "sha256:090440ec8236a3989dbd9c7a7a7bf6011e82a6f8365b321f6ed9e6f5730d4d8c",
+              "name": "DATASET-SHA256SUMS"
+            },
+            {
+              "digest": "sha256:63fb2d7868bfd912bb5ee3c642fadf83055d768e2cbfd5b9d0d72062343fb18e",
+              "name": "DATASET-SHA256SUMS.sigstore.json"
+            },
+            {
+              "digest": "sha256:523bc1878417d0468941ed4dac462b9a3e37bd7d6190964236401cadcf8582cb",
+              "name": "ebb-data-2026.12.30.1-dotnet.json"
+            },
+            {
+              "digest": "sha256:0f98e05ff75740db108e8c4ef51c3b84e9c7f55eb3a40453a9b249e38eb0dd15",
+              "name": "ebb-data-2026.12.30.1-dotnet.json.gz"
+            },
+            {
+              "digest": "sha256:9a53f02a83179b93da220f51945ab48f440e5e105f9f9c32593b5b98c94eab5c",
+              "name": "ebb-data-2026.12.30.1-go.json"
+            },
+            {
+              "digest": "sha256:2ae50ba10367f01605bfc6e2ac892ec7948fab44d02a7fd93e4cff626535dab6",
+              "name": "ebb-data-2026.12.30.1-go.json.gz"
+            },
+            {
+              "digest": "sha256:c28c8120faa3e6eafcf0a6ba8235dc3ad142b697df7de16460814a260eb28581",
+              "name": "ebb-data-2026.12.30.1-java.json"
+            },
+            {
+              "digest": "sha256:083e437466806664eb2f5a7da30e1cdf76ee3b4761d43ea937ddc5d8f3ab3d5c",
+              "name": "ebb-data-2026.12.30.1-java.json.gz"
+            },
+            {
+              "digest": "sha256:ca18a17ba963cdc5f91f6d22310dda47088f645bce05d856252bc2ed655d6d1a",
+              "name": "ebb-data-2026.12.30.1-npm.json"
+            },
+            {
+              "digest": "sha256:c16a4e07237c493ab3b63fa951af42cf924b91e7b11ed9a0a445d2fd3ba91f6a",
+              "name": "ebb-data-2026.12.30.1-npm.json.gz"
+            },
+            {
+              "digest": "sha256:d6e6f9ca6c10e21dbbb5d3739e01f6cc03f006fc10fc37b9afcfe70be5bee761",
+              "name": "ebb-data-2026.12.30.1-python.json"
+            },
+            {
+              "digest": "sha256:a5c382d63d5c43c063e6cf686c4276f590d8f38b1f6b21108053f05c03fb1d16",
+              "name": "ebb-data-2026.12.30.1-python.json.gz"
+            },
+            {
+              "digest": "sha256:e41083ed0d0de57a0d8176888f0f80588d45f01b8fc9d328d2d0f707ab310607",
+              "name": "ebb-data-2026.12.30.1-ruby.json"
+            },
+            {
+              "digest": "sha256:60e7a22c42235e4426572b56aeca92789cc1eaed342fca562b30cf81f1261670",
+              "name": "ebb-data-2026.12.30.1-ruby.json.gz"
+            },
+            {
+              "digest": "sha256:54efe05805d4ebd84bb7b51ee1f8df93b4c8a63817e4fb525560b919ce2c82ba",
+              "name": "ebb-data-2026.12.30.1-rust.json"
+            },
+            {
+              "digest": "sha256:bbf05292de8ea3b1ec68f4ca637211b95366726cbd351b484c4d3c4818be612c",
+              "name": "ebb-data-2026.12.30.1-rust.json.gz"
+            },
+            {
+              "digest": "sha256:a44ca6d4f6421f689ed797a0f2471b303cb6cd64401777c88f4a40758e22fb99",
+              "name": "ebb-data-2026.12.30.1.delta.json"
+            },
+            {
+              "digest": "sha256:d06eb20ee0e6efb941ac7dcfdcf9b8082953801df8c67314d679428c2a2cdc4b",
+              "name": "ebb-data-2026.12.30.1.json"
+            },
+            {
+              "digest": "sha256:049e94c58ed9a4cec7594c0b3a8b101fd4f9f75be69940c8aa6a0d617a463b1c",
+              "name": "ebb-data-2026.12.30.1.json.gz"
+            },
+            {
+              "digest": "sha256:3864b1f3148f9a178e0ba597304d10a6c30559bebce1ba87f40274e54350b8ee",
+              "name": "ebb-data-2026.12.30.1.json.sigstore.json"
+            },
+            {
+              "digest": "sha256:a192383d6fcf349a82c75e6660f983c10d7017831c4876127936b0ab58fb2ea6",
+              "name": "ebb-dependencies-2026.12.30.1.idx"
+            },
+            {
+              "digest": "sha256:b71a85f8c0d350b43d2a97aae694a95966c73fd558d41c843187d9e276e1b728",
+              "name": "ebb-dependencies-2026.12.30.1.idx.sigstore.json"
+            },
+            {
+              "digest": "sha256:8c74090ef935b89a1f314e3ea32eb534f67de17bdfbabdb549f5bfb15ecd2461",
+              "name": "ebb-dependency-history-2026.12.30.1.idx"
+            },
+            {
+              "digest": "sha256:29f64a02a800de113cf0c1a2fc1f83776ad06c04f786c9a2f6ecdc904442a7ca",
+              "name": "ebb-dependency-history-2026.12.30.1.idx.sigstore.json"
+            },
+            {
+              "digest": "sha256:4b93957f0f0255c705cb18827443978369fb7d6169f278a787d8e7d02df72873",
+              "name": "ebb-lines-2026.12.30.1.idx"
+            },
+            {
+              "digest": "sha256:1f9a7050f58e4729c560b7603b50e5e52a43f30f78ec8935f04a7e5de1e5bb6e",
+              "name": "ebb-lines-2026.12.30.1.idx.sigstore.json"
+            },
+            {
+              "digest": "sha256:9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+              "name": "LICENSE-DATA"
+            },
+            {
+              "digest": "sha256:02cd2d1b4bfff820f153c90c868059371318c346a4ac790043783bf2f21a0aac",
+              "name": "prediction-table.json"
+            },
+            {
+              "digest": "sha256:dff26c91f4ac38bd49d0b74c1d0db90dae3cadbbe39837f95b80c9aca4079929",
+              "name": "predictions.csv"
+            },
+            {
+              "digest": "sha256:a4df7ef4359bd63a9390b75c04c360fdd24c6d8101cc96636757653051678b0b",
+              "name": "predictions.jsonl"
+            },
+            {
+              "digest": "sha256:e05f78ad5100978406db23d5243417bf35a853586725efb9fab4cb180cea9d0d",
+              "name": "release-log.jsonl"
+            },
+            {
+              "digest": "sha256:ebfb3cbdc69797156e9e9d41880db32d4ac3d870d04208047740fa0b67356790",
+              "name": "release-log.jsonl.sigstore.json"
+            },
+            {
+              "digest": "sha256:0b58e45029027bfb77302ad25989cc31f3fdd2ddf1db43ae72c82cf506384239",
+              "name": "release-notes.md"
+            },
+            {
+              "digest": "sha256:cdf10229c774729fee5c106d6a4858a2c31509c52c8fc18505d6cb20c2c1228d",
+              "name": "release-provenance.intoto.jsonl"
+            },
+            {
+              "digest": "sha256:1769d6afcc7193c40669359693060b5c38a540470f77dd75f2a728cfc9e9c27b",
+              "name": "release-provenance.sigstore.json"
+            },
+            {
+              "digest": "sha256:6e18f063bd86d376867ccf6bbbdc586a704f89d56be5722d1aaf718a2ce6e328",
+              "name": "release-summary.md"
+            },
+            {
+              "digest": "sha256:ae1794a7fad53868f8e13b48ed984ee97f0a8845c84e3a1259920b557858c05a",
+              "name": "rules.csv"
+            },
+            {
+              "digest": "sha256:a138792bf5e046fb82924b2cc1b84430a21bdacdffa499068e18465d76790001",
+              "name": "rules.jsonl"
+            },
+            {
+              "digest": "sha256:f979cdb8d122ba7350655ba89e25ce8a49f46c10230cb22ecf6d96e7a4afb8b8",
+              "name": "SHA256SUMS"
+            }
+          ]
+        },
+        "dangerousWorkflow": 10
+      }
     }
   ]
 }
