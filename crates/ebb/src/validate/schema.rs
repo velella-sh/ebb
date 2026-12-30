@@ -92,8 +92,12 @@ pub struct SchemaError {
 /// The property names a schema and its subschemas evaluated, for `unevaluatedProperties`.
 type Evaluated = HashSet<String>;
 
+/// Says whether a string satisfies the named `format`, as the formats given to ajv do.
+pub type Format = fn(&str, &str) -> bool;
+
 struct Run {
     errors: Vec<SchemaError>,
+    format: Option<Format>,
 }
 
 impl Run {
@@ -304,6 +308,13 @@ fn evaluate(run: &mut Run, root: &Value, schema: &Value, data: &Value, path: &st
                 let message = format!("must match pattern \"{source}\"");
                 run.add(path, "pattern", message, json!({}));
             }
+            if let Some(accepts) = run.format
+                && let Some(name) = schema.get("format").and_then(Value::as_str)
+                && !accepts(name, text)
+            {
+                let message = format!("must match format \"{name}\"");
+                run.add(path, "format", message, json!({ "format": name }));
+            }
         }
         Value::Array(list) => {
             if let Some(most) = limit("maxItems")
@@ -483,7 +494,39 @@ fn unique(run: &mut Run, path: &str, list: &[Value], items: Option<&Value>) {
 /// Validates `data` against the schema with this `$id`. No errors means valid.
 pub fn validate(id: &str, data: &Value) -> Vec<SchemaError> {
     let schema = &SCHEMAS[id];
-    let mut run = Run { errors: Vec::new() };
+    let mut run = Run {
+        errors: Vec::new(),
+        format: None,
+    };
     evaluate(&mut run, schema, schema, data, "");
     run.errors
+}
+
+/// Validates `data` against a schema this package does not embed, such as a vendored one. A `$ref` must stay
+/// inside `schema`; `format` checks the strings that name one.
+pub fn validate_schema(schema: &Value, data: &Value, format: Format) -> Vec<SchemaError> {
+    let mut run = Run {
+        errors: Vec::new(),
+        format: Some(format),
+    };
+    evaluate(&mut run, schema, schema, data, "");
+    run.errors
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_given_schema_follows_its_refs_and_formats() {
+        let schema = json!({
+            "definitions": { "day": { "type": "string", "format": "day" } },
+            "properties": { "at": { "$ref": "#/definitions/day" } },
+        });
+        let day: Format = |name, text| name == "day" && text == "monday";
+        assert!(validate_schema(&schema, &json!({ "at": "monday" }), day).is_empty());
+        let errors = validate_schema(&schema, &json!({ "at": "soon" }), day);
+        assert_eq!(errors[0].message, "must match format \"day\"");
+        assert_eq!(errors[0].instance_path, "/at");
+    }
 }
