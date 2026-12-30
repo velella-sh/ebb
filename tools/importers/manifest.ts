@@ -10,7 +10,7 @@ import { cleImporter } from "./cle.js";
 import { androidTargetSdkImporter } from "./android-1.js";
 import { ciImagesImporter } from "./ci-images-1.js";
 import { containerOfficialImagesImporter } from "./container.js";
-import { containerTagsImporter } from "./container-tags.js";
+import { containerTagsImporter, readContainerTagInputs } from "./container-tags.js";
 import { cmakePolicyImporter } from "./cpp-1.js";
 import { dartDiscontinuedImporter } from "./dart-1.js";
 import { debianSupportDepthImporter } from "./debian-support-depth.js";
@@ -92,6 +92,7 @@ const debianSupportDepthSelection = await readDebianSupportDepthSelection();
 const pypiYankedSelection = await readPypiYankedSelection();
 const nugetVersionHistorySelection = await readNugetVersionHistorySelection();
 const rhelAppstreamsSelection = await readRhelAppstreamsSelection();
+const containerTagImages = (await readContainerTagInputs()).selection.images.length;
 const gemSelection = await readSelection("gem");
 const swiftSelection = await readSelection("swift");
 const distroSelection = JSON.parse(
@@ -114,7 +115,7 @@ const implementations: readonly RegisteredImporter[] = [
   ciImagesImporter,
   cleImporter,
   containerOfficialImagesImporter,
-  containerTagsImporter,
+  readableWhenEmpty(containerTagsImporter, containerTagImages),
   cmakePolicyImporter,
   dartDiscontinuedImporter,
   debianSupportDepthImporter(debianSupportDepthSelection),
