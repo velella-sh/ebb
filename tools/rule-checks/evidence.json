@@ -16067,10 +16067,14 @@
       "sha256": "7a62ced5c9e7c3eef3c61a70c0fc3a9cee9963acdc57229392d5c3e62d42a91e"
     },
     {
+      "url": "https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/feature/s3/manager/@v/v1.23.44.mod",
+      "sha256": "ffa0514add612a65887291456f295cf887031dc5b100248a0660e9a2d8e74d3d",
+      "at": "2026-12-30"
+    },
+    {
       "url": "https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager/@latest",
-      "at": "2026-12-19",
-      "finalUrl": "https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager/@latest",
-      "sha256": "4efb78bb75cf65d589f03615c1bd96ae283c5e24cd8a60e8582015111b78726a"
+      "sha256": "216090af5c76b202e8b808081428611e43454971ea8baa823310d7b2862ccbc8",
+      "at": "2026-12-30"
     },
     {
       "url": "https://proxy.golang.org/github.com/aws/aws-sdk-go/@v/v1.55.8.mod",
@@ -32059,6 +32063,12 @@
       "sha256": "0219de4155586d0b72e307618d79fd318c6b72fb821205e7f1fb662e5c7aba4e",
       "at": "2026-12-29",
       "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/b9282e8251b8e1a76477b676ac8b9c204619f399/importer-evidence/registries-rest/2026-12-29/0219de4155586d0b72e307618d79fd318c6b72fb821205e7f1fb662e5c7aba4e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/bacbfcf7b554c4c98d0c7423cd354314e5d05897/importer-evidence/registries-rest/2026-12-30/ffa0514add612a65887291456f295cf887031dc5b100248a0660e9a2d8e74d3d",
+      "sha256": "ffa0514add612a65887291456f295cf887031dc5b100248a0660e9a2d8e74d3d",
+      "at": "2026-12-30",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/bacbfcf7b554c4c98d0c7423cd354314e5d05897/importer-evidence/registries-rest/2026-12-30/ffa0514add612a65887291456f295cf887031dc5b100248a0660e9a2d8e74d3d"
     },
     {
       "url": "https://raw.githubusercontent.com/velella-sh/ebb/c6e8d6484f11674304b5a24139ec8e86efc5e274/importer-evidence/registries-rest/2026-12-30/f9a61a504f3d480852a3153a2ebbdf82cf1931c919dbdc04a019d0cc2b8b80a1",
@@ -198197,8 +198207,8 @@
     ],
     "go.module.github.com.aws.aws.sdk.go.v2.feature.s3.manager.deprecated": [
       {
-        "url": "https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/feature/s3/manager/@v/v1.23.34.mod",
-        "sha256": "7a62ced5c9e7c3eef3c61a70c0fc3a9cee9963acdc57229392d5c3e62d42a91e",
+        "url": "https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/feature/s3/manager/@v/v1.23.44.mod",
+        "sha256": "ffa0514add612a65887291456f295cf887031dc5b100248a0660e9a2d8e74d3d",
         "pointer": "/module/deprecated"
       }
     ],

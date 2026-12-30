@@ -2089,6 +2089,11 @@
       "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/elastic/go-elasticsearch.v6/v2",
       "version": "v2.12.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/s3/manager",
+      "version": "v1.23.44",
+      "rules": ["go.module.github.com.aws.aws.sdk.go.v2.feature.s3.manager.deprecated"]
     }
   ]
 }
