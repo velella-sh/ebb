@@ -1,0 +1,75 @@
+### Ebb Lifecycle Check Summary (as of 2026-12-30)
+
+| Metric | Count |
+| :--- | :--- |
+| **Total Checked** | 64 |
+| ✅ **ok** | 0 |
+| ❔ **no-data** | 12 |
+| ❌ **deprecated** | 1 |
+| ❌ **end-of-life** | 1 |
+| ⚠️ **errors** | 50 |
+
+#### Findings
+
+| Component | Status | Event | Confidence | Days Left | Replacement | Rule | Source |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `pkg:npm/left-pad@1.3.0` | ❌ deprecated | deprecated | tentative | - | `String.prototype.padStart()` | `npm.package.left-pad.deprecated` | <https://registry.npmjs.org/left-pad> |
+| `pkg:npm/vue@2.7.16` | ❌ end-of-life | end-of-life (2023-12-31) | tentative | - | `Vue 3 (vue@^3), following the Vue 3 migration guide` | `npm.package.vue.eol-2` | <https://v2.vuejs.org/lts/> |
+| `pkg:npm/vue@2.7.16` | ❌ end-of-life | deprecated | confirmed | - | - | `npm.package.vue.major-2.deprecated` | <https://registry.npmjs.org/vue> |
+| `{@` | ❌ error | error | - | - | - | - | Unknown product "{". |
+| `"SchemaVersion": 2,@` | ❌ error | error | - | - | - | - | Unknown product ""SchemaVersion": 2,". |
+| `"ArtifactName": "alpine:3.14",@` | ❌ error | error | - | - | - | - | Unknown product ""ArtifactName": "alpine:3.14",". |
+| `"ArtifactType": "container_image",@` | ❌ error | error | - | - | - | - | Unknown product ""ArtifactType": "container_image",". |
+| `"Metadata": {@` | ❌ error | error | - | - | - | - | Unknown product ""Metadata": {". |
+| `"OS": {@` | ❌ error | error | - | - | - | - | Unknown product ""OS": {". |
+| `"Family": "alpine",@` | ❌ error | error | - | - | - | - | Unknown product ""Family": "alpine",". |
+| `"Name": "3.14.0"@` | ❌ error | error | - | - | - | - | Unknown product ""Name": "3.14.0"". |
+| `},@` | ❌ error | error | - | - | - | - | Unknown product "},". |
+| `"ImageConfig": {@` | ❌ error | error | - | - | - | - | Unknown product ""ImageConfig": {". |
+| `"architecture": "amd64",@` | ❌ error | error | - | - | - | - | Unknown product ""architecture": "amd64",". |
+| `"os": "linux"@` | ❌ error | error | - | - | - | - | Unknown product ""os": "linux"". |
+| `}@` | ❌ error | error | - | - | - | - | Unknown product "}". |
+| `},@` | ❌ error | error | - | - | - | - | Unknown product "},". |
+| `"Results": [@` | ❌ error | error | - | - | - | - | Unknown product ""Results": [". |
+| `{@` | ❌ error | error | - | - | - | - | Unknown product "{". |
+| `"Target": "alpine:3.14 (alpine 3.14.0)",@` | ❌ error | error | - | - | - | - | Unknown product ""Target": "alpine:3.14 (alpine 3.14.0)",". |
+| `"Class": "os-pkgs",@` | ❌ error | error | - | - | - | - | Unknown product ""Class": "os-pkgs",". |
+| `"Type": "alpine",@` | ❌ error | error | - | - | - | - | Unknown product ""Type": "alpine",". |
+| `"Packages": [@` | ❌ error | error | - | - | - | - | Unknown product ""Packages": [". |
+| `{@` | ❌ error | error | - | - | - | - | Unknown product "{". |
+| `"ID": "musl@1.2.2-r3",@` | ❌ error | error | - | - | - | - | Unknown product ""ID": "musl@1.2.2-r3",". |
+| `"Name": "musl",@` | ❌ error | error | - | - | - | - | Unknown product ""Name": "musl",". |
+| `"Identifier": {@` | ❌ error | error | - | - | - | - | Unknown product ""Identifier": {". |
+| `"PURL": "pkg:apk/alpine/musl@1.2.2-r3?arch=x86_64&distro=alpine-3.14.0",@` | ❌ error | error | - | - | - | - | Unknown product ""PURL": "pkg:apk/alpine/musl@1.2.2-r3?arch=x86_64&distro=alpine-3.14.0",". |
+| `"UID": "musl-uid-1"@` | ❌ error | error | - | - | - | - | Unknown product ""UID": "musl-uid-1"". |
+| `},@` | ❌ error | error | - | - | - | - | Unknown product "},". |
+| `"Version": "1.2.2-r3"@` | ❌ error | error | - | - | - | - | Unknown product ""Version": "1.2.2-r3"". |
+| `},@` | ❌ error | error | - | - | - | - | Unknown product "},". |
+| `{@` | ❌ error | error | - | - | - | - | Unknown product "{". |
+| `"ID": "busybox@1.33.1-r6",@` | ❌ error | error | - | - | - | - | Unknown product ""ID": "busybox@1.33.1-r6",". |
+| `"Name": "busybox",@` | ❌ error | error | - | - | - | - | Unknown product ""Name": "busybox",". |
+| `"Identifier": {@` | ❌ error | error | - | - | - | - | Unknown product ""Identifier": {". |
+| `"PURL": "pkg:apk/alpine/busybox@1.33.1-r6?arch=x86_64&distro=alpine-3.14.0",@` | ❌ error | error | - | - | - | - | Unknown product ""PURL": "pkg:apk/alpine/busybox@1.33.1-r6?arch=x86_64&distro=alpine-3.14.0",". |
+| `"UID": "busybox-uid-1"@` | ❌ error | error | - | - | - | - | Unknown product ""UID": "busybox-uid-1"". |
+| `},@` | ❌ error | error | - | - | - | - | Unknown product "},". |
+| `"Version": "1.33.1-r6"@` | ❌ error | error | - | - | - | - | Unknown product ""Version": "1.33.1-r6"". |
+| `},@` | ❌ error | error | - | - | - | - | Unknown product "},". |
+| `{@` | ❌ error | error | - | - | - | - | Unknown product "{". |
+| `"ID": "ssl_client@1.33.1-r6",@` | ❌ error | error | - | - | - | - | Unknown product ""ID": "ssl_client@1.33.1-r6",". |
+| `"Name": "ssl_client",@` | ❌ error | error | - | - | - | - | Unknown product ""Name": "ssl_client",". |
+| `"Identifier": {@` | ❌ error | error | - | - | - | - | Unknown product ""Identifier": {". |
+| `"PURL": "pkg:apk/alpine/ssl_client@1.33.1-r6?arch=x86_64&distro=alpine-3.14.0"@` | ❌ error | error | - | - | - | - | Unknown product ""PURL": "pkg:apk/alpine/ssl_client@1.33.1-r6?arch=x86_64&distro=alpine-3.14.0"". |
+| `},@` | ❌ error | error | - | - | - | - | Unknown product "},". |
+| `"Version": "1.33.1-r6"@` | ❌ error | error | - | - | - | - | Unknown product ""Version": "1.33.1-r6"". |
+| `}@` | ❌ error | error | - | - | - | - | Unknown product "}". |
+| `]@` | ❌ error | error | - | - | - | - | Unknown product "]". |
+| `}@` | ❌ error | error | - | - | - | - | Unknown product "}". |
+| `]@` | ❌ error | error | - | - | - | - | Unknown product "]". |
+| `}@` | ❌ error | error | - | - | - | - | Unknown product "}". |
+
+#### Maintenance signals
+
+- `pkg:npm/left-pad@1.3.0`: Maintenance signal: no publication since 2018-04-09 (low confidence, observed 2026-12-20) https://registry.npmjs.org/left-pad
+
+---
+*Lifecycle data: bundled (0.3.4) · [..] (reviewed through 2026-12-30)*

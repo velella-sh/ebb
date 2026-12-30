@@ -1,0 +1,9 @@
+Found 2 rules for pkg:npm/request:
+- npm.package.request.deprecated [deprecated]
+    Versions: vers:npm/*
+    Deadline: 2020-02-11
+    Replacement: Native fetch or a maintained HTTP client
+    Source: https://www.npmjs.com/package/request
+- osv.npm.request [deprecated]
+    Versions: vers:npm/*
+    Source: https://osv.dev/vulnerability/GHSA-p8p7-x288-28g6

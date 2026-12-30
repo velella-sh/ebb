@@ -1,0 +1,42 @@
+{
+  "results": [
+    {
+      "status": "error",
+      "index": 0,
+      "code": "invalid-purl",
+      "message": "PURL is missing a type: pkg:"
+    },
+    {
+      "status": "error",
+      "index": 1,
+      "code": "unknown-product",
+      "message": "Unknown product \"not a package\"."
+    },
+    {
+      "status": "error",
+      "index": 2,
+      "code": "invalid-version",
+      "message": "Invalid version \"\"."
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "byStatus": {
+      "ok": 0,
+      "deprecated": 0,
+      "unsupported": 0,
+      "end-of-life": 0,
+      "removed": 0,
+      "scheduled": 0,
+      "no-data": 0
+    },
+    "byEvent": {
+      "deprecated": 0,
+      "unsupported": 0,
+      "end-of-life": 0,
+      "removed": 0,
+      "scheduled": 0
+    },
+    "errors": 3
+  }
+}

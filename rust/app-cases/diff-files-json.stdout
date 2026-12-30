@@ -1,0 +1,590 @@
+{
+  "schemaVersion": "ebb.data-diff.v1",
+  "from": {
+    "description": "file rust/fixtures/ebb-data-2026.12.03.json.gz (2026.12.03)",
+    "version": "2026.12.03"
+  },
+  "to": {
+    "description": "file rust/fixtures/ebb-data-2026.12.04.json.gz (2026.12.04)",
+    "version": "2026.12.04"
+  },
+  "summary": {
+    "totalFrom": 922,
+    "totalTo": 922,
+    "added": 0,
+    "changed": 3,
+    "removed": 0,
+    "renamed": 0,
+    "byEcosystem": {
+      "java": {
+        "added": 0,
+        "changed": 3,
+        "removed": 0,
+        "renamed": 0
+      }
+    },
+    "byEvent": {
+      "deprecated": {
+        "added": 0,
+        "changed": 3,
+        "removed": 0
+      }
+    }
+  },
+  "added": [],
+  "changed": [
+    {
+      "id": "java.maven.mysql.mysql-connector-java.relocated",
+      "ecosystem": "java",
+      "purl": "pkg:maven/mysql/mysql-connector-java",
+      "title": "mysql:mysql-connector-java has moved to com.mysql:mysql-connector-j",
+      "changes": [
+        {
+          "field": "provenance",
+          "from": {
+            "importer": "java-2",
+            "method": "imported",
+            "observedAt": "2026-10-17",
+            "reviewedAt": "2026-10-17",
+            "reviewer": "arminazimi",
+            "reviewers": [
+              "arminazimi"
+            ]
+          },
+          "to": {
+            "importer": "java-2",
+            "method": "imported",
+            "observedAt": "2026-10-17",
+            "reviewedAt": "2026-12-04",
+            "reviewer": "codex-agent",
+            "reviewers": [
+              "codex-agent",
+              "arminazimi"
+            ]
+          },
+          "description": "review updated: arminazimi (2026-10-17) → codex-agent (2026-12-04)"
+        }
+      ],
+      "fromRule": {
+        "ecosystem": "java",
+        "event": "deprecated",
+        "id": "java.maven.mysql.mysql-connector-java.relocated",
+        "migration": {
+          "constraints": [
+            "Replace mysql:mysql-connector-java with com.mysql:mysql-connector-j; the relocation in the artifact's POM names the new coordinates, so keep the version unless you intend to upgrade it.",
+            "Update every module and dependency-management block that names the old coordinates, and remove exclusions that mention them."
+          ],
+          "steps": [
+            {
+              "id": "change-coordinates",
+              "instructions": "Replace the reported `mysql:mysql-connector-java` dependency with `com.mysql:mysql-connector-j`.",
+              "targets": "declaration",
+              "title": "Change the dependency coordinates"
+            },
+            {
+              "id": "align-dependency-surfaces",
+              "instructions": "Update every other pom.xml, Gradle build file, version catalog, and BOM override that names the old coordinates.",
+              "targets": "all",
+              "title": "Align other declarations"
+            }
+          ],
+          "verification": [
+            {
+              "command": "./mvnw -B dependency:tree || ./gradlew dependencies",
+              "purpose": "Confirm the old coordinates are gone from the resolved dependency graph."
+            },
+            {
+              "command": "./mvnw -B verify || ./gradlew build",
+              "purpose": "Build and test the project with the new coordinates."
+            }
+          ]
+        },
+        "provenance": {
+          "importer": "java-2",
+          "method": "imported",
+          "observedAt": "2026-10-17",
+          "reviewedAt": "2026-10-17",
+          "reviewer": "arminazimi",
+          "reviewers": [
+            "arminazimi"
+          ]
+        },
+        "purl": "pkg:maven/mysql/mysql-connector-java",
+        "replacement": "com.mysql:mysql-connector-j",
+        "severity": "medium",
+        "sources": [
+          {
+            "accessedAt": "2026-10-17",
+            "archiveUrl": "https://web.archive.org/web/20261017000000/https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.33/mysql-connector-java-8.0.33.pom",
+            "archivedAt": "2026-10-17",
+            "title": "mysql:mysql-connector-java 8.0.33 POM on Maven Central",
+            "url": "https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.33/mysql-connector-java-8.0.33.pom"
+          }
+        ],
+        "summary": "The POM of mysql:mysql-connector-java 8.0.33 declares a relocation to com.mysql:mysql-connector-j. Its message says: \"MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.\"",
+        "title": "mysql:mysql-connector-java has moved to com.mysql:mysql-connector-j",
+        "usage": [
+          {
+            "kind": "import",
+            "language": "java",
+            "module": "com.mysql"
+          },
+          {
+            "kind": "import",
+            "language": "kotlin",
+            "module": "com.mysql"
+          }
+        ],
+        "vers": "vers:maven/>=8.0.31"
+      },
+      "toRule": {
+        "ecosystem": "java",
+        "event": "deprecated",
+        "id": "java.maven.mysql.mysql-connector-java.relocated",
+        "migration": {
+          "constraints": [
+            "Replace mysql:mysql-connector-java with com.mysql:mysql-connector-j; the relocation in the artifact's POM names the new coordinates, so keep the version unless you intend to upgrade it.",
+            "Update every module and dependency-management block that names the old coordinates, and remove exclusions that mention them."
+          ],
+          "steps": [
+            {
+              "id": "change-coordinates",
+              "instructions": "Replace the reported `mysql:mysql-connector-java` dependency with `com.mysql:mysql-connector-j`.",
+              "targets": "declaration",
+              "title": "Change the dependency coordinates"
+            },
+            {
+              "id": "align-dependency-surfaces",
+              "instructions": "Update every other pom.xml, Gradle build file, version catalog, and BOM override that names the old coordinates.",
+              "targets": "all",
+              "title": "Align other declarations"
+            }
+          ],
+          "verification": [
+            {
+              "command": "./mvnw -B dependency:tree || ./gradlew dependencies",
+              "purpose": "Confirm the old coordinates are gone from the resolved dependency graph."
+            },
+            {
+              "command": "./mvnw -B verify || ./gradlew build",
+              "purpose": "Build and test the project with the new coordinates."
+            }
+          ]
+        },
+        "provenance": {
+          "importer": "java-2",
+          "method": "imported",
+          "observedAt": "2026-10-17",
+          "reviewedAt": "2026-12-04",
+          "reviewer": "codex-agent",
+          "reviewers": [
+            "codex-agent",
+            "arminazimi"
+          ]
+        },
+        "purl": "pkg:maven/mysql/mysql-connector-java",
+        "replacement": "com.mysql:mysql-connector-j",
+        "replacements": [
+          {
+            "kind": "successor",
+            "name": "com.mysql:mysql-connector-j",
+            "purl": "pkg:maven/com.mysql/mysql-connector-j"
+          }
+        ],
+        "severity": "medium",
+        "sources": [
+          {
+            "accessedAt": "2026-12-04",
+            "archiveUrl": "https://web.archive.org/web/20261017000000/https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.33/mysql-connector-java-8.0.33.pom",
+            "archivedAt": "2026-10-17",
+            "title": "mysql:mysql-connector-java 8.0.33 POM on Maven Central",
+            "url": "https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.33/mysql-connector-java-8.0.33.pom"
+          }
+        ],
+        "summary": "The POM of mysql:mysql-connector-java 8.0.33 declares a relocation to com.mysql:mysql-connector-j. Its message says: \"MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.\"",
+        "title": "mysql:mysql-connector-java has moved to com.mysql:mysql-connector-j",
+        "usage": [
+          {
+            "kind": "import",
+            "language": "java",
+            "module": "com.mysql"
+          },
+          {
+            "kind": "import",
+            "language": "kotlin",
+            "module": "com.mysql"
+          }
+        ],
+        "vers": "vers:maven/>=8.0.31"
+      }
+    },
+    {
+      "id": "java.maven.org.slf4j.slf4j-log4j12.relocated",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.slf4j/slf4j-log4j12",
+      "title": "org.slf4j:slf4j-log4j12 has moved to org.slf4j:slf4j-reload4j",
+      "changes": [
+        {
+          "field": "provenance",
+          "from": {
+            "importer": "java-2",
+            "method": "imported",
+            "observedAt": "2026-10-17",
+            "reviewedAt": "2026-10-17",
+            "reviewer": "arminazimi",
+            "reviewers": [
+              "arminazimi"
+            ]
+          },
+          "to": {
+            "importer": "java-2",
+            "method": "imported",
+            "observedAt": "2026-10-17",
+            "reviewedAt": "2026-12-04",
+            "reviewer": "codex-agent",
+            "reviewers": [
+              "codex-agent",
+              "arminazimi"
+            ]
+          },
+          "description": "review updated: arminazimi (2026-10-17) → codex-agent (2026-12-04)"
+        }
+      ],
+      "fromRule": {
+        "ecosystem": "java",
+        "event": "deprecated",
+        "id": "java.maven.org.slf4j.slf4j-log4j12.relocated",
+        "migration": {
+          "constraints": [
+            "Replace org.slf4j:slf4j-log4j12 with org.slf4j:slf4j-reload4j; the relocation in the artifact's POM names the new coordinates, so keep the version unless you intend to upgrade it.",
+            "Update every module and dependency-management block that names the old coordinates, and remove exclusions that mention them."
+          ],
+          "steps": [
+            {
+              "id": "change-coordinates",
+              "instructions": "Replace the reported `org.slf4j:slf4j-log4j12` dependency with `org.slf4j:slf4j-reload4j`.",
+              "targets": "declaration",
+              "title": "Change the dependency coordinates"
+            },
+            {
+              "id": "align-dependency-surfaces",
+              "instructions": "Update every other pom.xml, Gradle build file, version catalog, and BOM override that names the old coordinates.",
+              "targets": "all",
+              "title": "Align other declarations"
+            }
+          ],
+          "verification": [
+            {
+              "command": "./mvnw -B dependency:tree || ./gradlew dependencies",
+              "purpose": "Confirm the old coordinates are gone from the resolved dependency graph."
+            },
+            {
+              "command": "./mvnw -B verify || ./gradlew build",
+              "purpose": "Build and test the project with the new coordinates."
+            }
+          ]
+        },
+        "provenance": {
+          "importer": "java-2",
+          "method": "imported",
+          "observedAt": "2026-10-17",
+          "reviewedAt": "2026-10-17",
+          "reviewer": "arminazimi",
+          "reviewers": [
+            "arminazimi"
+          ]
+        },
+        "purl": "pkg:maven/org.slf4j/slf4j-log4j12",
+        "replacement": "org.slf4j:slf4j-reload4j",
+        "severity": "medium",
+        "sources": [
+          {
+            "accessedAt": "2026-10-17",
+            "archiveUrl": "https://web.archive.org/web/20261017000000/https://repo1.maven.org/maven2/org/slf4j/slf4j-log4j12/2.1.0-alpha1/slf4j-log4j12-2.1.0-alpha1.pom",
+            "archivedAt": "2026-10-17",
+            "title": "org.slf4j:slf4j-log4j12 2.1.0-alpha1 POM on Maven Central",
+            "url": "https://repo1.maven.org/maven2/org/slf4j/slf4j-log4j12/2.1.0-alpha1/slf4j-log4j12-2.1.0-alpha1.pom"
+          }
+        ],
+        "summary": "The POM of org.slf4j:slf4j-log4j12 2.1.0-alpha1 declares a relocation to org.slf4j:slf4j-reload4j.",
+        "title": "org.slf4j:slf4j-log4j12 has moved to org.slf4j:slf4j-reload4j",
+        "usage": [
+          {
+            "kind": "import",
+            "language": "java",
+            "module": "org.apache.log4j"
+          },
+          {
+            "kind": "import",
+            "language": "kotlin",
+            "module": "org.apache.log4j"
+          },
+          {
+            "kind": "import",
+            "language": "java",
+            "module": "org.slf4j.impl"
+          },
+          {
+            "kind": "import",
+            "language": "kotlin",
+            "module": "org.slf4j.impl"
+          }
+        ],
+        "vers": "vers:maven/>=2.0.13"
+      },
+      "toRule": {
+        "ecosystem": "java",
+        "event": "deprecated",
+        "id": "java.maven.org.slf4j.slf4j-log4j12.relocated",
+        "migration": {
+          "constraints": [
+            "Replace org.slf4j:slf4j-log4j12 with org.slf4j:slf4j-reload4j; the relocation in the artifact's POM names the new coordinates, so keep the version unless you intend to upgrade it.",
+            "Update every module and dependency-management block that names the old coordinates, and remove exclusions that mention them."
+          ],
+          "steps": [
+            {
+              "id": "change-coordinates",
+              "instructions": "Replace the reported `org.slf4j:slf4j-log4j12` dependency with `org.slf4j:slf4j-reload4j`.",
+              "targets": "declaration",
+              "title": "Change the dependency coordinates"
+            },
+            {
+              "id": "align-dependency-surfaces",
+              "instructions": "Update every other pom.xml, Gradle build file, version catalog, and BOM override that names the old coordinates.",
+              "targets": "all",
+              "title": "Align other declarations"
+            }
+          ],
+          "verification": [
+            {
+              "command": "./mvnw -B dependency:tree || ./gradlew dependencies",
+              "purpose": "Confirm the old coordinates are gone from the resolved dependency graph."
+            },
+            {
+              "command": "./mvnw -B verify || ./gradlew build",
+              "purpose": "Build and test the project with the new coordinates."
+            }
+          ]
+        },
+        "provenance": {
+          "importer": "java-2",
+          "method": "imported",
+          "observedAt": "2026-10-17",
+          "reviewedAt": "2026-12-04",
+          "reviewer": "codex-agent",
+          "reviewers": [
+            "codex-agent",
+            "arminazimi"
+          ]
+        },
+        "purl": "pkg:maven/org.slf4j/slf4j-log4j12",
+        "replacement": "org.slf4j:slf4j-reload4j",
+        "replacements": [
+          {
+            "kind": "successor",
+            "name": "org.slf4j:slf4j-reload4j",
+            "purl": "pkg:maven/org.slf4j/slf4j-reload4j"
+          }
+        ],
+        "severity": "medium",
+        "sources": [
+          {
+            "accessedAt": "2026-12-04",
+            "archiveUrl": "https://web.archive.org/web/20261017000000/https://repo1.maven.org/maven2/org/slf4j/slf4j-log4j12/2.1.0-alpha1/slf4j-log4j12-2.1.0-alpha1.pom",
+            "archivedAt": "2026-10-17",
+            "title": "org.slf4j:slf4j-log4j12 2.1.0-alpha1 POM on Maven Central",
+            "url": "https://repo1.maven.org/maven2/org/slf4j/slf4j-log4j12/2.1.0-alpha1/slf4j-log4j12-2.1.0-alpha1.pom"
+          }
+        ],
+        "summary": "The POM of org.slf4j:slf4j-log4j12 2.1.0-alpha1 declares a relocation to org.slf4j:slf4j-reload4j.",
+        "title": "org.slf4j:slf4j-log4j12 has moved to org.slf4j:slf4j-reload4j",
+        "usage": [
+          {
+            "kind": "import",
+            "language": "java",
+            "module": "org.apache.log4j"
+          },
+          {
+            "kind": "import",
+            "language": "kotlin",
+            "module": "org.apache.log4j"
+          },
+          {
+            "kind": "import",
+            "language": "java",
+            "module": "org.slf4j.impl"
+          },
+          {
+            "kind": "import",
+            "language": "kotlin",
+            "module": "org.slf4j.impl"
+          }
+        ],
+        "vers": "vers:maven/>=2.0.13"
+      }
+    },
+    {
+      "id": "java.maven.org.hibernate.hibernate-entitymanager.relocated",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.hibernate/hibernate-entitymanager",
+      "title": "org.hibernate:hibernate-entitymanager has moved to org.hibernate.orm:hibernate-entitymanager",
+      "changes": [
+        {
+          "field": "provenance",
+          "from": {
+            "importer": "java-2",
+            "method": "imported",
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "arminazimi",
+            "reviewers": [
+              "arminazimi"
+            ]
+          },
+          "to": {
+            "importer": "java-2",
+            "method": "imported",
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-12-04",
+            "reviewer": "codex-agent",
+            "reviewers": [
+              "codex-agent",
+              "arminazimi"
+            ]
+          },
+          "description": "review updated: arminazimi (2026-10-20) → codex-agent (2026-12-04)"
+        }
+      ],
+      "fromRule": {
+        "ecosystem": "java",
+        "event": "deprecated",
+        "id": "java.maven.org.hibernate.hibernate-entitymanager.relocated",
+        "migration": {
+          "constraints": [
+            "Replace org.hibernate:hibernate-entitymanager with org.hibernate.orm:hibernate-entitymanager; the relocation in the artifact's POM names the new coordinates, so keep the version unless you intend to upgrade it.",
+            "Update every module and dependency-management block that names the old coordinates, and remove exclusions that mention them."
+          ],
+          "steps": [
+            {
+              "id": "change-coordinates",
+              "instructions": "Replace the reported `org.hibernate:hibernate-entitymanager` dependency with `org.hibernate.orm:hibernate-entitymanager`.",
+              "targets": "declaration",
+              "title": "Change the dependency coordinates"
+            },
+            {
+              "id": "align-dependency-surfaces",
+              "instructions": "Update every other pom.xml, Gradle build file, version catalog, and BOM override that names the old coordinates.",
+              "targets": "all",
+              "title": "Align other declarations"
+            }
+          ],
+          "verification": [
+            {
+              "command": "./mvnw -B dependency:tree || ./gradlew dependencies",
+              "purpose": "Confirm the old coordinates are gone from the resolved dependency graph."
+            },
+            {
+              "command": "./mvnw -B verify || ./gradlew build",
+              "purpose": "Build and test the project with the new coordinates."
+            }
+          ]
+        },
+        "provenance": {
+          "importer": "java-2",
+          "method": "imported",
+          "observedAt": "2026-10-20",
+          "reviewedAt": "2026-10-20",
+          "reviewer": "arminazimi",
+          "reviewers": [
+            "arminazimi"
+          ]
+        },
+        "purl": "pkg:maven/org.hibernate/hibernate-entitymanager",
+        "replacement": "org.hibernate.orm:hibernate-entitymanager",
+        "severity": "medium",
+        "sources": [
+          {
+            "accessedAt": "2026-10-20",
+            "archiveUrl": "https://web.archive.org/web/20261020000000/https://repo1.maven.org/maven2/org/hibernate/hibernate-entitymanager/6.0.0.Alpha7/hibernate-entitymanager-6.0.0.Alpha7.pom",
+            "archivedAt": "2026-10-20",
+            "title": "org.hibernate:hibernate-entitymanager 6.0.0.Alpha7 POM on Maven Central",
+            "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-entitymanager/6.0.0.Alpha7/hibernate-entitymanager-6.0.0.Alpha7.pom"
+          }
+        ],
+        "summary": "The POM of org.hibernate:hibernate-entitymanager 6.0.0.Alpha7 declares a relocation to org.hibernate.orm:hibernate-entitymanager.",
+        "title": "org.hibernate:hibernate-entitymanager has moved to org.hibernate.orm:hibernate-entitymanager",
+        "vers": "vers:maven/>=6.0.0.Alpha3"
+      },
+      "toRule": {
+        "ecosystem": "java",
+        "event": "deprecated",
+        "id": "java.maven.org.hibernate.hibernate-entitymanager.relocated",
+        "migration": {
+          "constraints": [
+            "Replace org.hibernate:hibernate-entitymanager with org.hibernate.orm:hibernate-entitymanager; the relocation in the artifact's POM names the new coordinates, so keep the version unless you intend to upgrade it.",
+            "Update every module and dependency-management block that names the old coordinates, and remove exclusions that mention them."
+          ],
+          "steps": [
+            {
+              "id": "change-coordinates",
+              "instructions": "Replace the reported `org.hibernate:hibernate-entitymanager` dependency with `org.hibernate.orm:hibernate-entitymanager`.",
+              "targets": "declaration",
+              "title": "Change the dependency coordinates"
+            },
+            {
+              "id": "align-dependency-surfaces",
+              "instructions": "Update every other pom.xml, Gradle build file, version catalog, and BOM override that names the old coordinates.",
+              "targets": "all",
+              "title": "Align other declarations"
+            }
+          ],
+          "verification": [
+            {
+              "command": "./mvnw -B dependency:tree || ./gradlew dependencies",
+              "purpose": "Confirm the old coordinates are gone from the resolved dependency graph."
+            },
+            {
+              "command": "./mvnw -B verify || ./gradlew build",
+              "purpose": "Build and test the project with the new coordinates."
+            }
+          ]
+        },
+        "provenance": {
+          "importer": "java-2",
+          "method": "imported",
+          "observedAt": "2026-10-20",
+          "reviewedAt": "2026-12-04",
+          "reviewer": "codex-agent",
+          "reviewers": [
+            "codex-agent",
+            "arminazimi"
+          ]
+        },
+        "purl": "pkg:maven/org.hibernate/hibernate-entitymanager",
+        "replacement": "org.hibernate.orm:hibernate-entitymanager",
+        "replacements": [
+          {
+            "kind": "successor",
+            "name": "org.hibernate.orm:hibernate-entitymanager",
+            "purl": "pkg:maven/org.hibernate.orm/hibernate-entitymanager"
+          }
+        ],
+        "severity": "medium",
+        "sources": [
+          {
+            "accessedAt": "2026-12-04",
+            "archiveUrl": "https://web.archive.org/web/20261020000000/https://repo1.maven.org/maven2/org/hibernate/hibernate-entitymanager/6.0.0.Alpha7/hibernate-entitymanager-6.0.0.Alpha7.pom",
+            "archivedAt": "2026-10-20",
+            "title": "org.hibernate:hibernate-entitymanager 6.0.0.Alpha7 POM on Maven Central",
+            "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-entitymanager/6.0.0.Alpha7/hibernate-entitymanager-6.0.0.Alpha7.pom"
+          }
+        ],
+        "summary": "The POM of org.hibernate:hibernate-entitymanager 6.0.0.Alpha7 declares a relocation to org.hibernate.orm:hibernate-entitymanager.",
+        "title": "org.hibernate:hibernate-entitymanager has moved to org.hibernate.orm:hibernate-entitymanager",
+        "vers": "vers:maven/>=6.0.0.Alpha3"
+      }
+    }
+  ],
+  "removed": [],
+  "renamed": []
+}

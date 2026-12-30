@@ -1,0 +1,20 @@
+### Ebb Lifecycle Bridge Summary (grype)
+
+Target: alpine:3.14
+Scanner: grype (0.87.0)
+
+| Metric | Count |
+| :--- | :--- |
+| **Total Checked** | 3 |
+| ❌ **end-of-life** | 1 |
+| ❌ **deprecated** | 0 |
+| ❓ **unknown** | 2 |
+| ⚠️ **without purl** | 0 |
+
+> ⚠️ **Warning**: Grype reports list only vulnerable artifacts by default. For a complete package inventory lifecycle evaluation, supply a Syft SBOM document.
+
+#### Lifecycle Findings
+
+| Target | Package ID | PURL | Status | Deadline | Replacement |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| alpine:3.14 | os:alpine | pkg:generic/alpine@3.14.0 | ❌ end-of-life | 2023-05-01 | Alpine Linux 3.21 or later |

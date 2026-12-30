@@ -1,0 +1,6 @@
+### Lifecycle Rules for `pkg:npm/request`
+
+| Rule ID | Event | Range | Deadline | Replacement |
+| :--- | :--- | :--- | :--- | :--- |
+| `npm.package.request.deprecated` | deprecated | `vers:npm/*` | 2020-02-11 | `Native fetch or a maintained HTTP client` |
+| `osv.npm.request` | deprecated | `vers:npm/*` | - | - |

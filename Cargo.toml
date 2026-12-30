@@ -1,0 +1,15 @@
+[workspace]
+members = ["crates/ebb"]
+resolver = "3"
+
+[workspace.package]
+version = "0.3.4"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/velella-sh/ebb"
+
+# Dependencies come from the approved list in rust/README.md.
+[workspace.dependencies]
+indexmap = { version = "2", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }

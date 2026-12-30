@@ -1,0 +1,8 @@
+bin.name = "bin"
+args = ["release-log"]
+env.add.EBB_DATA_DIR = "rust/fixtures/release-log-tampered"
+env.add.EBB_DATA_MAX_AGE_DAYS = "100000"
+env.add.EBB_OFFLINE = "1"
+env.add.TZ = "UTC"
+status.code = 1
+fs.sandbox = true

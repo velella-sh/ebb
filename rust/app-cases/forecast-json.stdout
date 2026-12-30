@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ebb.forecast.v1",
+  "root": ".",
+  "today": "2026-12-30",
+  "until": "2027-06-30",
+  "months": 6,
+  "groups": [
+    {
+      "month": "2027-04",
+      "events": [
+        {
+          "date": "2027-04-30",
+          "ruleId": "nodejs.runtime.eol-22",
+          "ecosystem": "nodejs",
+          "title": "Node.js 22 reaches end-of-life on 2027-04-30",
+          "severity": "low",
+          "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+          "findings": []
+        }
+      ]
+    }
+  ],
+  "affecting": 0,
+  "total": 1
+}

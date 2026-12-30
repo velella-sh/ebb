@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "ebb.lifecycle-consequences.v1",
+  "query": {
+    "purl": "pkg:npm/request",
+    "version": "2.88.2",
+    "asOf": "2026-12-30"
+  },
+  "milestones": [
+    {
+      "id": "npm.package.request.deprecated:legacy",
+      "ruleId": "npm.package.request.deprecated",
+      "event": "deprecation",
+      "operation": "use",
+      "scope": "package",
+      "date": "2020-02-11",
+      "datePrecision": "day",
+      "projection": "documented",
+      "source": {
+        "title": "request package deprecation notice",
+        "url": "https://www.npmjs.com/package/request",
+        "pointer": "rule",
+        "accessedAt": "2026-12-06",
+        "archiveUrl": "https://web.archive.org/web/20260325022525/https://www.npmjs.com/package/request",
+        "archivedAt": "2026-03-25"
+      },
+      "note": "Derived from the legacy rule deadline; no separate operation milestones were documented."
+    }
+  ],
+  "operations": [
+    {
+      "operation": "use",
+      "scope": "package",
+      "status": "deprecated",
+      "evidence": [
+        "npm.package.request.deprecated:legacy"
+      ],
+      "reason": "deprecation applies on 2020-02-11 (npm.package.request.deprecated:legacy)."
+    }
+  ]
+}

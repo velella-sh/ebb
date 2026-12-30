@@ -1,0 +1,18 @@
+### Ebb Lifecycle Bridge Summary (trivy)
+
+Target: alpine:3.14
+Scanner: trivy (0.60.0)
+
+| Metric | Count |
+| :--- | :--- |
+| **Total Checked** | 4 |
+| ❌ **end-of-life** | 1 |
+| ❌ **deprecated** | 0 |
+| ❓ **unknown** | 3 |
+| ⚠️ **without purl** | 0 |
+
+#### Lifecycle Findings
+
+| Target | Package ID | PURL | Status | Deadline | Replacement |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| alpine:3.14 | os:alpine | pkg:generic/alpine@3.14.0 | ❌ end-of-life | 2023-05-01 | Alpine Linux 3.21 or later |

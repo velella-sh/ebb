@@ -1,0 +1,14 @@
+### Ebb Lifecycle Check: `node@16.0.0`
+
+| Status | Event | Confidence | Days Left | Replacement | Rule |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| ❌ end-of-life | end-of-life (2023-09-11) | tentative | - | `Node.js 22 LTS or later` | [`nodejs.runtime.legacy`](https://velella.sh/ebb/rules/nodejs-runtime-legacy/) |
+
+**Sources:**
+- <https://nodejs.org/en/about/eol>
+- <https://nodejs.org/en/blog/announcements/node-18-eol-support>
+- <https://raw.githubusercontent.com/nodejs/Release/main/schedule.json>
+- <https://nodejs.org/en/blog/announcements/nodejs16-eol>
+
+---
+*Lifecycle data: bundled (0.3.4) · [..] (reviewed through 2026-12-30)*

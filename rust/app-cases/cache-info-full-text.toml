@@ -1,0 +1,9 @@
+bin.name = "bin"
+args = ["cache", "info"]
+env.add.EBB_DATA_DIR = "cache"
+env.add.EBB_DATA_MAX_AGE_DAYS = "100000"
+env.add.EBB_OFFLINE = "1"
+env.add.TZ = "UTC"
+status.code = 0
+fs.sandbox = true
+fs.base = "cache-info-full-text.in"

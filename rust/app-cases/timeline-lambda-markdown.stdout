@@ -1,0 +1,15 @@
+## Lifecycle consequences for `pkg:generic/aws-lambda-runtime/nodejs22.x@1.0.0`
+
+As of 2027-06-01.
+
+| Date | Event | Operation | Scope | Projection | Source |
+| --- | --- | --- | --- | --- | --- |
+| 2027-05-30 | `deprecation` | `use` | `runtime` | `documented` | [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) `/supported/nodejs22.x/deprecation-date` |
+| 2027-07-29 | `creation-block` | `create` | `function` | `documented` | [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) `/supported/nodejs22.x/block-function-create` |
+| 2027-08-31 | `update-block` | `update` | `function` | `documented` | [AWS Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) `/supported/nodejs22.x/block-function-update` |
+
+| Operation | Scope | Status | Reason |
+| --- | --- | --- | --- |
+| `use` | `runtime` | `deprecated` | deprecation applies on 2027-05-30 (serverless.aws-lambda.nodejs22.x:deprecation). |
+| `create` | `function` | `available` | Documented boundary: creation-block on 2027-07-29 (serverless.aws-lambda.nodejs22.x:creation-block); the operation remains available before that date. |
+| `update` | `function` | `available` | Documented boundary: update-block on 2027-08-31 (serverless.aws-lambda.nodejs22.x:update-block); the operation remains available before that date. |

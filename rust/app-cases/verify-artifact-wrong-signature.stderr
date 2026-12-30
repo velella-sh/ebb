@@ -1,0 +1,3 @@
+Error: Verification failed for rust/fixtures/bom.json: The signature did not verify: digest mismatch
+Fix: Check that the signature matches the input file and comes from the expected signer.
+Docs: https://velella.sh/ebb/errors/#data-unavailable

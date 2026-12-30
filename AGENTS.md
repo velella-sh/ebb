@@ -9,6 +9,7 @@ Ebb is an open dataset of software lifecycle rules plus a small TypeScript reade
 - `schemas/`: JSON schemas for registry, rules, data bundles, and API results.
 - `tools/` groups scripts by purpose. Keep entry points in subfolders such as `rules/`, `build/` and `release/`. Update callers and `metrics/tools/inventory.json` together.
 - `metrics/<topic>/<name>.json` uses lowercase names and the `schemaVersion`, `measuredAt`, `commit` header. Follow [the metrics format](metrics/README.md) and record moves in `metrics/renames.json`.
+- `crates/ebb/`: the Rust port of `src/`, in progress. See `rust/README.md`.
 - `tests/`: Automated test suite (unit, property, conformance, and consumer contracts).
 - `docs/`: User documentation and API reference, published to the site.
 - `records/`: Decision and release verification records, not published.
@@ -39,6 +40,6 @@ Follow [automatic review](CONTRIBUTING.md#automatic-review-for-outside-forks) fo
 ## The "Do Not" List
 
 - **No unrelated edits:** Keep diffs focused exclusively on the claimed issue. Do not reformat untouched files.
-- **No new runtime dependencies:** The core library is strictly zero-dependency (`dependencies: {}`).
+- **No new runtime dependencies:** The TypeScript library is strictly zero-dependency (`dependencies: {}`). The Rust crates use only the approved list in `rust/README.md`; changing it is its own pull request.
 - **Do not edit vendored fixtures:** Upstream test fixtures (e.g. `tests/purl/fixtures/`) must remain byte-for-byte identical to upstream.
 - **Do not use network in core library:** `src/` must remain completely offline. Network access is reserved solely for CLI updates and tool importers.

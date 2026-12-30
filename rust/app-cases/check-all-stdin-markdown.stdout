@@ -1,0 +1,18 @@
+### Ebb Lifecycle Check Summary (as of 2026-12-30)
+
+| Metric | Count |
+| :--- | :--- |
+| **Total Checked** | 3 |
+| ✅ **ok** | 1 |
+| ❔ **no-data** | 1 |
+| ❌ **deprecated** | 1 |
+
+#### Findings
+
+| Component | Status | Event | Confidence | Days Left | Replacement | Rule | Source |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `pkg:npm/request@2.88.2` | ❌ deprecated | deprecated (2020-02-11) | tentative | - | `Native fetch or a maintained HTTP client` | `npm.package.request.deprecated` | <https://www.npmjs.com/package/request> |
+| `pkg:npm/request@2.88.2` | ❌ deprecated | deprecated | tentative | - | - | `osv.npm.request` | <https://osv.dev/vulnerability/GHSA-p8p7-x288-28g6> |
+
+---
+*Lifecycle data: bundled (0.3.4) · [..] (reviewed through 2026-12-30)*

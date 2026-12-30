@@ -1,0 +1,9 @@
+bin.name = "bin"
+args = ["check-all", "-", "--json", "--as-of", "2026-12-30"]
+env.add.EBB_ACTION_CONTEXT = "1"
+env.add.EBB_DATA_DIR = "cache"
+env.add.EBB_DATA_MAX_AGE_DAYS = "100000"
+env.add.EBB_OFFLINE = "1"
+env.add.TZ = "UTC"
+status.code = 1
+fs.sandbox = true

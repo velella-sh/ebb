@@ -187,6 +187,7 @@ test("workflow jobs declare permissions within the inventory's reviewed limits",
       if (file === "ci.yml" && id === "test") allowed = { contents: "read", actions: "read" }; // Same artifact.
       if (file === "ci.yml" && id === "lint") allowed = { contents: "read" };
       if (file === "ci.yml" && id === "site") allowed = { contents: "read" };
+      if (file === "ci.yml" && id === "rust") allowed = { contents: "read" };
       if (
         (file === "schedule.yml" || job.uses === "./.github/workflows/_e2e.yml") &&
         job.uses?.startsWith(`./${directory}/`)

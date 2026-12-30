@@ -1,0 +1,3 @@
+Error: Expected CycloneDX 1.3–1.7 JSON, SPDX 2.3 JSON, or SPDX 3.0 JSON-LD matching --format.
+Fix: Usage: ebb sbom enrich <file> [--out <file>] [--format cyclonedx|spdx] [--predictions]
+Docs: https://velella.sh/ebb/errors/#data-unavailable

@@ -1,0 +1,602 @@
+{
+  "asOf": "2026-12-30",
+  "within": "2w",
+  "until": "2027-01-13",
+  "count": 26,
+  "items": [
+    {
+      "ruleId": "java.maven.spring-boot.extended-support-3.4",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot",
+      "ecosystem": "java",
+      "event": "end-of-extended-support",
+      "title": "Spring Boot 3.4 commercial support ends on 2026-12-31",
+      "severity": "medium",
+      "deadline": "2026-12-31",
+      "daysLeft": 1,
+      "estimated": false,
+      "replacement": "Spring Boot 4.1.x",
+      "sources": [
+        {
+          "title": "Spring Boot support policy",
+          "url": "https://spring.io/projects/spring-boot#support",
+          "accessedAt": "2026-11-27"
+        },
+        {
+          "title": "Spring Boot 4.1 support dates",
+          "url": "https://api.spring.io/projects/spring-boot/generations/4.1.x",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261205230433/https://api.spring.io/projects/spring-boot/generations/4.1.x",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "ruleId": "container.host-freebsd.end-of-life-14.4",
+      "purl": "pkg:generic/freebsd",
+      "ecosystem": "container",
+      "event": "scheduled-end-of-life",
+      "title": "FreeBSD RELEASE 14.4 end of life",
+      "severity": "low",
+      "deadline": "2026-12-31",
+      "daysLeft": 1,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "FreeBSD Security Information",
+          "url": "https://www.freebsd.org/security/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/2046f0f175fe548ed24d33e82fa8f127f4f788a5edcfad49f487c1ae5405ab98-c0772079b2a9a55bdc01435ed4fcfa14b63fc2384794ecaf52ad8b67cf33d7d9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "ruleId": "database.managed.aws-aurora.postgresql.14.18.standard",
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "ecosystem": "database",
+      "event": "scheduled-end-of-life",
+      "title": "Amazon Aurora PostgreSQL 14.18 reaches the end of standard support",
+      "severity": "low",
+      "deadline": "2026-12-31",
+      "daysLeft": 1,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Amazon Aurora PostgreSQL calendar, 14.18: standard support",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "ruleId": "database.managed.aws-aurora.postgresql.15.13.standard",
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "ecosystem": "database",
+      "event": "scheduled-end-of-life",
+      "title": "Amazon Aurora PostgreSQL 15.13 reaches the end of standard support",
+      "severity": "low",
+      "deadline": "2026-12-31",
+      "daysLeft": 1,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Amazon Aurora PostgreSQL calendar, 15.13: standard support",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "ruleId": "database.managed.aws-aurora.postgresql.16.9.standard",
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "ecosystem": "database",
+      "event": "scheduled-end-of-life",
+      "title": "Amazon Aurora PostgreSQL 16.9 reaches the end of standard support",
+      "severity": "low",
+      "deadline": "2026-12-31",
+      "daysLeft": 1,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Amazon Aurora PostgreSQL calendar, 16.9: standard support",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "ruleId": "database.managed.aws-aurora.postgresql.17.5.standard",
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "ecosystem": "database",
+      "event": "scheduled-end-of-life",
+      "title": "Amazon Aurora PostgreSQL 17.5 reaches the end of standard support",
+      "severity": "low",
+      "deadline": "2026-12-31",
+      "daysLeft": 1,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Amazon Aurora PostgreSQL calendar, 17.5: standard support",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "ruleId": "database.managed.aws-rds.mariadb.10.6.25.standard",
+      "purl": "pkg:generic/aws-rds/mariadb",
+      "ecosystem": "database",
+      "event": "scheduled-end-of-life",
+      "title": "Amazon RDS for MariaDB 10.6.25 reaches the end of standard support",
+      "severity": "low",
+      "deadline": "2026-12-31",
+      "daysLeft": 1,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Amazon RDS for MariaDB calendar, 10.6.25: standard support",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261119003317/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+          "archivedAt": "2026-11-19"
+        }
+      ],
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "ruleId": "database.managed.aws-rds.mariadb.10.6.27.standard",
+      "purl": "pkg:generic/aws-rds/mariadb",
+      "ecosystem": "database",
+      "event": "scheduled-end-of-life",
+      "title": "Amazon RDS for MariaDB 10.6.27 reaches the end of standard support",
+      "severity": "low",
+      "deadline": "2026-12-31",
+      "daysLeft": 1,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Amazon RDS for MariaDB calendar, 10.6.27: standard support",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261119003317/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+          "archivedAt": "2026-11-19"
+        }
+      ],
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "ruleId": "database.managed.aws-rds.mariadb.10.6.28.standard",
+      "purl": "pkg:generic/aws-rds/mariadb",
+      "ecosystem": "database",
+      "event": "scheduled-end-of-life",
+      "title": "Amazon RDS for MariaDB 10.6.28 reaches the end of standard support",
+      "severity": "low",
+      "deadline": "2026-12-31",
+      "daysLeft": 1,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Amazon RDS for MariaDB calendar, 10.6.28: standard support",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261119003317/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+          "archivedAt": "2026-11-19"
+        }
+      ],
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "ruleId": "database.managed.aws-rds.mariadb.10.6.standard",
+      "purl": "pkg:generic/aws-rds/mariadb",
+      "ecosystem": "database",
+      "event": "scheduled-end-of-life",
+      "title": "Amazon RDS for MariaDB 10.6 reaches the end of standard support",
+      "severity": "low",
+      "deadline": "2026-12-31",
+      "daysLeft": 1,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Amazon RDS for MariaDB calendar, 10.6: standard support",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+          "accessedAt": "2026-12-21",
+          "archiveUrl": "https://web.archive.org/web/20261119003317/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+          "archivedAt": "2026-11-19"
+        }
+      ],
+      "reviewedAt": "2026-12-21"
+    },
+    {
+      "ruleId": "infrastructure.bazel.end-of-life-7",
+      "purl": "pkg:github/bazelbuild/bazel",
+      "ecosystem": "infrastructure",
+      "event": "scheduled-end-of-life",
+      "title": "Bazel LTS 7 end of life",
+      "severity": "low",
+      "deadline": "2026-12-31",
+      "daysLeft": 1,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Bazel release model and support matrix",
+          "url": "https://bazel.build/release",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/28fad9bb9c69a37517599fa3001b900b01e7eba4fc845a98c5b2b9b2b443ea80-6943ab93c4337ae177fcc42bbda1fd8e5cfba51429f30af9f2ed5248a174d63e",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-20",
+      "datePrecision": "month"
+    },
+    {
+      "ruleId": "infrastructure.linux.lts-eol-5.10",
+      "purl": "pkg:generic/linux",
+      "ecosystem": "infrastructure",
+      "event": "scheduled-end-of-life",
+      "title": "Upstream Linux 5.10 LTS projected end of life",
+      "severity": "low",
+      "deadline": "2026-12-31",
+      "daysLeft": 1,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "The Linux Kernel Archives: Active kernel releases",
+          "url": "https://www.kernel.org/releases.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261117160824/https://www.kernel.org/releases.html",
+          "archivedAt": "2026-11-17"
+        }
+      ],
+      "reviewedAt": "2026-12-06",
+      "datePrecision": "month"
+    },
+    {
+      "ruleId": "infrastructure.linux.lts-eol-5.15",
+      "purl": "pkg:generic/linux",
+      "ecosystem": "infrastructure",
+      "event": "scheduled-end-of-life",
+      "title": "Upstream Linux 5.15 LTS projected end of life",
+      "severity": "low",
+      "deadline": "2026-12-31",
+      "daysLeft": 1,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "The Linux Kernel Archives: Active kernel releases",
+          "url": "https://www.kernel.org/releases.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261117160824/https://www.kernel.org/releases.html",
+          "archivedAt": "2026-11-17"
+        }
+      ],
+      "reviewedAt": "2026-12-06",
+      "datePrecision": "month"
+    },
+    {
+      "ruleId": "infrastructure.nixos.end-of-life-26.05",
+      "purl": "pkg:generic/nixos",
+      "ecosystem": "infrastructure",
+      "event": "scheduled-end-of-life",
+      "title": "NixOS 26.05 end of life",
+      "severity": "low",
+      "deadline": "2026-12-31",
+      "daysLeft": 1,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "NixOS 26.11 release announcement",
+          "url": "https://nixos.org/blog/announcements/2026/nixos-2611/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/c7820b9ae75515198a1ccb16166a0cd2c09d971f88234133a244ed6bea4ca19b-c25a529efa4ab3c927d3d47add0a2a6b08c8b30fbef8f5c4ca53bc080dfe8ba2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "ruleId": "php.runtime.end-of-active-support-8.4",
+      "purl": "pkg:generic/php",
+      "ecosystem": "php",
+      "event": "end-of-active-support",
+      "title": "PHP 8.4 active support ends on 2026-12-31",
+      "severity": "low",
+      "deadline": "2026-12-31",
+      "daysLeft": 1,
+      "estimated": false,
+      "replacement": "PHP 8.5 or later",
+      "sources": [
+        {
+          "title": "PHP supported versions",
+          "url": "https://www.php.net/supported-versions.php",
+          "accessedAt": "2026-12-13",
+          "archiveUrl": "https://web.archive.org/web/20261129003651/https://www.php.net/supported-versions.php",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "PHP unsupported branches",
+          "url": "https://www.php.net/eol.php",
+          "accessedAt": "2026-12-13",
+          "archiveUrl": "https://web.archive.org/web/20261129093837/https://www.php.net/eol.php",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "reviewedAt": "2026-12-13"
+    },
+    {
+      "ruleId": "php.runtime.eol-8.2",
+      "purl": "pkg:generic/php",
+      "ecosystem": "php",
+      "event": "scheduled-end-of-life",
+      "title": "PHP 8.2 reaches end of security support on 2026-12-31",
+      "severity": "low",
+      "deadline": "2026-12-31",
+      "daysLeft": 1,
+      "estimated": false,
+      "replacement": "PHP 8.5 or later",
+      "sources": [
+        {
+          "title": "PHP supported versions",
+          "url": "https://www.php.net/supported-versions.php",
+          "accessedAt": "2026-12-13",
+          "archiveUrl": "https://web.archive.org/web/20261129003651/https://www.php.net/supported-versions.php",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "PHP unsupported branches",
+          "url": "https://www.php.net/eol.php",
+          "accessedAt": "2026-12-13",
+          "archiveUrl": "https://web.archive.org/web/20261129093837/https://www.php.net/eol.php",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "reviewedAt": "2026-12-13"
+    },
+    {
+      "ruleId": "ai-models.openai-api.gpt-4o-mini-tts-2025-03-20.shutdown",
+      "purl": "pkg:generic/openai-api/gpt-4o-mini-tts-2025-03-20",
+      "ecosystem": "ai-models",
+      "event": "scheduled-end-of-life",
+      "title": "gpt-4o-mini-tts-2025-03-20 shutdown",
+      "severity": "low",
+      "deadline": "2027-01-06",
+      "daysLeft": 7,
+      "estimated": false,
+      "replacement": "gpt-realtime-2.1-mini",
+      "sources": [
+        {
+          "title": "OpenAI API deprecations",
+          "url": "https://developers.openai.com/api/docs/deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/8a484ebecbb15e118a4957b545598cff1bacdb506a6ec806c19f9d869a42ec57-85f76c83180d03ee0c6d2c281556793947a9a1098d6304d71f96415c6649b1a8",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "ruleId": "ai-models.openai-api.gpt-4o-mini-tts-2025-12-15.shutdown",
+      "purl": "pkg:generic/openai-api/gpt-4o-mini-tts-2025-12-15",
+      "ecosystem": "ai-models",
+      "event": "scheduled-end-of-life",
+      "title": "gpt-4o-mini-tts-2025-12-15 shutdown",
+      "severity": "low",
+      "deadline": "2027-01-06",
+      "daysLeft": 7,
+      "estimated": false,
+      "replacement": "gpt-realtime-2.1-mini",
+      "sources": [
+        {
+          "title": "OpenAI API deprecations",
+          "url": "https://developers.openai.com/api/docs/deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/8a484ebecbb15e118a4957b545598cff1bacdb506a6ec806c19f9d869a42ec57-85f76c83180d03ee0c6d2c281556793947a9a1098d6304d71f96415c6649b1a8",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "ruleId": "ai-models.openai-api.gpt-4o-mini-tts.shutdown",
+      "purl": "pkg:generic/openai-api/gpt-4o-mini-tts",
+      "ecosystem": "ai-models",
+      "event": "scheduled-end-of-life",
+      "title": "gpt-4o-mini-tts shutdown",
+      "severity": "low",
+      "deadline": "2027-01-06",
+      "daysLeft": 7,
+      "estimated": false,
+      "replacement": "gpt-realtime-2.1-mini",
+      "sources": [
+        {
+          "title": "OpenAI API deprecations",
+          "url": "https://developers.openai.com/api/docs/deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/8a484ebecbb15e118a4957b545598cff1bacdb506a6ec806c19f9d869a42ec57-85f76c83180d03ee0c6d2c281556793947a9a1098d6304d71f96415c6649b1a8",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "ruleId": "ai-models.openai-api.tts-1-hd.shutdown",
+      "purl": "pkg:generic/openai-api/tts-1-hd",
+      "ecosystem": "ai-models",
+      "event": "scheduled-end-of-life",
+      "title": "tts-1-hd shutdown",
+      "severity": "low",
+      "deadline": "2027-01-06",
+      "daysLeft": 7,
+      "estimated": false,
+      "replacement": "gpt-realtime-2.1-mini",
+      "sources": [
+        {
+          "title": "OpenAI API deprecations",
+          "url": "https://developers.openai.com/api/docs/deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/8a484ebecbb15e118a4957b545598cff1bacdb506a6ec806c19f9d869a42ec57-85f76c83180d03ee0c6d2c281556793947a9a1098d6304d71f96415c6649b1a8",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "ruleId": "ai-models.openai-api.tts-1.shutdown",
+      "purl": "pkg:generic/openai-api/tts-1",
+      "ecosystem": "ai-models",
+      "event": "scheduled-end-of-life",
+      "title": "tts-1 shutdown",
+      "severity": "low",
+      "deadline": "2027-01-06",
+      "daysLeft": 7,
+      "estimated": false,
+      "replacement": "gpt-realtime-2.1-mini",
+      "sources": [
+        {
+          "title": "OpenAI API deprecations",
+          "url": "https://developers.openai.com/api/docs/deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/8a484ebecbb15e118a4957b545598cff1bacdb506a6ec806c19f9d869a42ec57-85f76c83180d03ee0c6d2c281556793947a9a1098d6304d71f96415c6649b1a8",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "ruleId": "ai-models.aws-bedrock.us-east-1.anthropic.claude-opus-4-1-20250805-v1-0.shutdown",
+      "purl": "pkg:generic/aws-bedrock/us-east-1/anthropic.claude-opus-4-1-20250805-v1:0",
+      "ecosystem": "ai-models",
+      "event": "scheduled-end-of-life",
+      "title": "anthropic.claude-opus-4-1-20250805-v1:0 in us-east-1 shutdown",
+      "severity": "low",
+      "deadline": "2027-01-08",
+      "daysLeft": 9,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Amazon Bedrock model lifecycle (Legacy)",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/e94da6b75e5b2185dd56ac9da333d6b8f8e9beefff5558a075172cbca3c2630a-3e86b3e4cbef09d015f3ddb517d105b0d96d5ffc2fcedc8d575974f63c4fd1ab",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "ruleId": "ai-models.aws-bedrock.us-east-2.anthropic.claude-opus-4-1-20250805-v1-0.shutdown",
+      "purl": "pkg:generic/aws-bedrock/us-east-2/anthropic.claude-opus-4-1-20250805-v1:0",
+      "ecosystem": "ai-models",
+      "event": "scheduled-end-of-life",
+      "title": "anthropic.claude-opus-4-1-20250805-v1:0 in us-east-2 shutdown",
+      "severity": "low",
+      "deadline": "2027-01-08",
+      "daysLeft": 9,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Amazon Bedrock model lifecycle (Legacy)",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/e94da6b75e5b2185dd56ac9da333d6b8f8e9beefff5558a075172cbca3c2630a-3e86b3e4cbef09d015f3ddb517d105b0d96d5ffc2fcedc8d575974f63c4fd1ab",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "ruleId": "ai-models.aws-bedrock.us-west-2.anthropic.claude-opus-4-1-20250805-v1-0.shutdown",
+      "purl": "pkg:generic/aws-bedrock/us-west-2/anthropic.claude-opus-4-1-20250805-v1:0",
+      "ecosystem": "ai-models",
+      "event": "scheduled-end-of-life",
+      "title": "anthropic.claude-opus-4-1-20250805-v1:0 in us-west-2 shutdown",
+      "severity": "low",
+      "deadline": "2027-01-08",
+      "daysLeft": 9,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Amazon Bedrock model lifecycle (Legacy)",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/e94da6b75e5b2185dd56ac9da333d6b8f8e9beefff5558a075172cbca3c2630a-3e86b3e4cbef09d015f3ddb517d105b0d96d5ffc2fcedc8d575974f63c4fd1ab",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "ruleId": "container.host-windows-server.end-of-extended-support-2016",
+      "purl": "pkg:generic/windows-server",
+      "ecosystem": "container",
+      "event": "end-of-extended-support",
+      "title": "Windows Server 2016 end of Extended Support",
+      "severity": "low",
+      "deadline": "2027-01-12",
+      "daysLeft": 13,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Windows Server 2016 lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/d7244c52f617d5e5d4c7c112fa1abbfa1bcf1ea27da6855a27f9f657e88ce69d-60fe2191128870fe0ec11f399a0e20d5b26bca0c5a95f925c5686c09febb3f71",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "ruleId": "infrastructure.server.envoy.1.37",
+      "purl": "pkg:generic/envoy",
+      "ecosystem": "infrastructure",
+      "event": "scheduled-end-of-life",
+      "title": "Envoy Proxy 1.37 end of life",
+      "severity": "low",
+      "deadline": "2027-01-13",
+      "daysLeft": 14,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Envoy Proxy release process",
+          "url": "https://raw.githubusercontent.com/envoyproxy/envoy/main/RELEASES.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/bb03f072d7f8f6365a48b854f07873389b48198f405758d79f1eca590d5ce179-77a3919e615f2738bd46b4f16e5852563d2f724bf96be9376dcc3f7c1aacdcac",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-20"
+    }
+  ]
+}

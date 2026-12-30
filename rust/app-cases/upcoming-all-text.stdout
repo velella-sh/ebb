@@ -1,0 +1,62 @@
+Upcoming deadlines within 2w (as of 2026-12-30, until 2027-01-13): 26 events
+
+- 2026-12-31 (1d left) [medium] pkg:maven/org.springframework.boot/spring-boot
+    Rule: java.maven.spring-boot.extended-support-3.4 (end-of-extended-support) - Spring Boot 3.4 commercial support ends on 2026-12-31
+    Replacement: Spring Boot 4.1.x
+- 2026-12-31 (1d left) [low] pkg:generic/freebsd
+    Rule: container.host-freebsd.end-of-life-14.4 (scheduled-end-of-life) - FreeBSD RELEASE 14.4 end of life
+- 2026-12-31 (1d left) [low] pkg:generic/aws-aurora/postgresql
+    Rule: database.managed.aws-aurora.postgresql.14.18.standard (scheduled-end-of-life) - Amazon Aurora PostgreSQL 14.18 reaches the end of standard support
+- 2026-12-31 (1d left) [low] pkg:generic/aws-aurora/postgresql
+    Rule: database.managed.aws-aurora.postgresql.15.13.standard (scheduled-end-of-life) - Amazon Aurora PostgreSQL 15.13 reaches the end of standard support
+- 2026-12-31 (1d left) [low] pkg:generic/aws-aurora/postgresql
+    Rule: database.managed.aws-aurora.postgresql.16.9.standard (scheduled-end-of-life) - Amazon Aurora PostgreSQL 16.9 reaches the end of standard support
+- 2026-12-31 (1d left) [low] pkg:generic/aws-aurora/postgresql
+    Rule: database.managed.aws-aurora.postgresql.17.5.standard (scheduled-end-of-life) - Amazon Aurora PostgreSQL 17.5 reaches the end of standard support
+- 2026-12-31 (1d left) [low] pkg:generic/aws-rds/mariadb
+    Rule: database.managed.aws-rds.mariadb.10.6.25.standard (scheduled-end-of-life) - Amazon RDS for MariaDB 10.6.25 reaches the end of standard support
+- 2026-12-31 (1d left) [low] pkg:generic/aws-rds/mariadb
+    Rule: database.managed.aws-rds.mariadb.10.6.27.standard (scheduled-end-of-life) - Amazon RDS for MariaDB 10.6.27 reaches the end of standard support
+- 2026-12-31 (1d left) [low] pkg:generic/aws-rds/mariadb
+    Rule: database.managed.aws-rds.mariadb.10.6.28.standard (scheduled-end-of-life) - Amazon RDS for MariaDB 10.6.28 reaches the end of standard support
+- 2026-12-31 (1d left) [low] pkg:generic/aws-rds/mariadb
+    Rule: database.managed.aws-rds.mariadb.10.6.standard (scheduled-end-of-life) - Amazon RDS for MariaDB 10.6 reaches the end of standard support
+- 2026-12 [low] pkg:github/bazelbuild/bazel
+    Rule: infrastructure.bazel.end-of-life-7 (scheduled-end-of-life) - Bazel LTS 7 end of life
+- 2026-12 [low] pkg:generic/linux
+    Rule: infrastructure.linux.lts-eol-5.10 (scheduled-end-of-life) - Upstream Linux 5.10 LTS projected end of life
+- 2026-12 [low] pkg:generic/linux
+    Rule: infrastructure.linux.lts-eol-5.15 (scheduled-end-of-life) - Upstream Linux 5.15 LTS projected end of life
+- 2026-12-31 (1d left) [low] pkg:generic/nixos
+    Rule: infrastructure.nixos.end-of-life-26.05 (scheduled-end-of-life) - NixOS 26.05 end of life
+- 2026-12-31 (1d left) [low] pkg:generic/php
+    Rule: php.runtime.end-of-active-support-8.4 (end-of-active-support) - PHP 8.4 active support ends on 2026-12-31
+    Replacement: PHP 8.5 or later
+- 2026-12-31 (1d left) [low] pkg:generic/php
+    Rule: php.runtime.eol-8.2 (scheduled-end-of-life) - PHP 8.2 reaches end of security support on 2026-12-31
+    Replacement: PHP 8.5 or later
+- 2027-01-06 (7d left) [low] pkg:generic/openai-api/gpt-4o-mini-tts-2025-03-20
+    Rule: ai-models.openai-api.gpt-4o-mini-tts-2025-03-20.shutdown (scheduled-end-of-life) - gpt-4o-mini-tts-2025-03-20 shutdown
+    Replacement: gpt-realtime-2.1-mini
+- 2027-01-06 (7d left) [low] pkg:generic/openai-api/gpt-4o-mini-tts-2025-12-15
+    Rule: ai-models.openai-api.gpt-4o-mini-tts-2025-12-15.shutdown (scheduled-end-of-life) - gpt-4o-mini-tts-2025-12-15 shutdown
+    Replacement: gpt-realtime-2.1-mini
+- 2027-01-06 (7d left) [low] pkg:generic/openai-api/gpt-4o-mini-tts
+    Rule: ai-models.openai-api.gpt-4o-mini-tts.shutdown (scheduled-end-of-life) - gpt-4o-mini-tts shutdown
+    Replacement: gpt-realtime-2.1-mini
+- 2027-01-06 (7d left) [low] pkg:generic/openai-api/tts-1-hd
+    Rule: ai-models.openai-api.tts-1-hd.shutdown (scheduled-end-of-life) - tts-1-hd shutdown
+    Replacement: gpt-realtime-2.1-mini
+- 2027-01-06 (7d left) [low] pkg:generic/openai-api/tts-1
+    Rule: ai-models.openai-api.tts-1.shutdown (scheduled-end-of-life) - tts-1 shutdown
+    Replacement: gpt-realtime-2.1-mini
+- 2027-01-08 (9d left) [low] pkg:generic/aws-bedrock/us-east-1/anthropic.claude-opus-4-1-20250805-v1:0
+    Rule: ai-models.aws-bedrock.us-east-1.anthropic.claude-opus-4-1-20250805-v1-0.shutdown (scheduled-end-of-life) - anthropic.claude-opus-4-1-20250805-v1:0 in us-east-1 shutdown
+- 2027-01-08 (9d left) [low] pkg:generic/aws-bedrock/us-east-2/anthropic.claude-opus-4-1-20250805-v1:0
+    Rule: ai-models.aws-bedrock.us-east-2.anthropic.claude-opus-4-1-20250805-v1-0.shutdown (scheduled-end-of-life) - anthropic.claude-opus-4-1-20250805-v1:0 in us-east-2 shutdown
+- 2027-01-08 (9d left) [low] pkg:generic/aws-bedrock/us-west-2/anthropic.claude-opus-4-1-20250805-v1:0
+    Rule: ai-models.aws-bedrock.us-west-2.anthropic.claude-opus-4-1-20250805-v1-0.shutdown (scheduled-end-of-life) - anthropic.claude-opus-4-1-20250805-v1:0 in us-west-2 shutdown
+- 2027-01-12 (13d left) [low] pkg:generic/windows-server
+    Rule: container.host-windows-server.end-of-extended-support-2016 (end-of-extended-support) - Windows Server 2016 end of Extended Support
+- 2027-01-13 (14d left) [low] pkg:generic/envoy
+    Rule: infrastructure.server.envoy.1.37 (scheduled-end-of-life) - Envoy Proxy 1.37 end of life

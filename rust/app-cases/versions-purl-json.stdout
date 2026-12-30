@@ -1,0 +1,156 @@
+{
+  "purl": "pkg:pypi/django",
+  "asOf": "2026-12-30",
+  "lines": [],
+  "recommendation": null,
+  "reason": "Ebb has no release lines for this component.",
+  "complete": false,
+  "notes": [
+    "Ebb has rules for this component, but none of them name a single release line.",
+    "Some rules name individual versions or a span, not a single release line."
+  ],
+  "history": {
+    "source": {
+      "url": "https://github.com/django/django/tags",
+      "accessedAt": "2026-12-20"
+    },
+    "lines": [
+      {
+        "id": "1.0",
+        "first": "1.0",
+        "latest": "1.0.4"
+      },
+      {
+        "id": "1.1",
+        "first": "1.1",
+        "latest": "1.1.4"
+      },
+      {
+        "id": "1.2",
+        "first": "1.2",
+        "latest": "1.2.7"
+      },
+      {
+        "id": "1.3",
+        "first": "1.3",
+        "latest": "1.3.7"
+      },
+      {
+        "id": "1.4",
+        "first": "1.4",
+        "latest": "1.4.22"
+      },
+      {
+        "id": "1.5",
+        "first": "1.5",
+        "latest": "1.5.12"
+      },
+      {
+        "id": "1.6",
+        "first": "1.6",
+        "latest": "1.6.11"
+      },
+      {
+        "id": "1.7",
+        "first": "1.7",
+        "latest": "1.7.11"
+      },
+      {
+        "id": "1.8",
+        "first": "1.8",
+        "latest": "1.8.19"
+      },
+      {
+        "id": "1.9",
+        "first": "1.9",
+        "latest": "1.9.13"
+      },
+      {
+        "id": "1.10",
+        "first": "1.10",
+        "latest": "1.10.8"
+      },
+      {
+        "id": "1.11",
+        "first": "1.11",
+        "latest": "1.11.29"
+      },
+      {
+        "id": "2.0",
+        "first": "2.0",
+        "latest": "2.0.13"
+      },
+      {
+        "id": "2.1",
+        "first": "2.1",
+        "latest": "2.1.15"
+      },
+      {
+        "id": "2.2",
+        "first": "2.2",
+        "latest": "2.2.28"
+      },
+      {
+        "id": "3.0",
+        "first": "3.0",
+        "latest": "3.0.14"
+      },
+      {
+        "id": "3.1",
+        "first": "3.1",
+        "latest": "3.1.14"
+      },
+      {
+        "id": "3.2",
+        "first": "3.2",
+        "latest": "3.2.25"
+      },
+      {
+        "id": "4.0",
+        "first": "4.0",
+        "latest": "4.0.10"
+      },
+      {
+        "id": "4.1",
+        "first": "4.1",
+        "latest": "4.1.13"
+      },
+      {
+        "id": "4.2",
+        "first": "4.2",
+        "latest": "4.2.30"
+      },
+      {
+        "id": "5.0",
+        "first": "5.0",
+        "latest": "5.0.14"
+      },
+      {
+        "id": "5.1",
+        "first": "5.1",
+        "latest": "5.1.15"
+      },
+      {
+        "id": "5.2",
+        "first": "5.2",
+        "latest": "5.2.20"
+      },
+      {
+        "id": "6.0",
+        "first": "6.0",
+        "latest": "6.0.11"
+      },
+      {
+        "id": "6.1",
+        "first": "6.1",
+        "latest": "6.1.4"
+      }
+    ],
+    "gap": "Pre-1.0 development tags are outside the final-release archive."
+  },
+  "versionCommand": "python -m django --version",
+  "versionCommandSource": {
+    "url": "https://docs.djangoproject.com/en/dev/ref/django-admin/#cmdoption-version",
+    "accessedAt": "2026-12-20"
+  }
+}
