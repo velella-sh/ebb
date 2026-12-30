@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52539414104,
+  "lastRun": 52578588922,
   "events": [
     {
       "at": "2026-12-23T16:26:20.799Z",
@@ -175,6 +175,24 @@
       "reasons": [
         "publisher spike: pypi.org"
       ]
+    },
+    {
+      "at": "2026-12-30T00:22:17.920Z",
+      "run": "52578588922",
+      "event": "confirmed",
+      "hash": "356e49c24bbee6840865dca70c1ab6717a05394025fd6f3d021b1dee96f86891",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
+    },
+    {
+      "at": "2026-12-30T00:22:17.920Z",
+      "run": "52578588922",
+      "event": "held",
+      "hash": "356e49c24bbee6840865dca70c1ab6717a05394025fd6f3d021b1dee96f86891",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
@@ -182,7 +200,7 @@
     "changed": "python.package.azure-loganalytics.archived"
   },
   "pending": {
-    "hash": "59c98010135a5945f00e43b62f5194a843b279c9ddb9fedc775e1a98868c45dd",
+    "hash": "356e49c24bbee6840865dca70c1ab6717a05394025fd6f3d021b1dee96f86891",
     "confirmed": false,
     "items": {
       "python.package.ai-api-client-sdk.archived": "7b32b46ec7be2bee",
@@ -257,6 +275,7 @@
       "python.package.urllib3-secure-extra.archived": "2646e428655b0159",
       "python.package.urlobject.archived": "4364a71a4a332aac",
       "python.package.uv-secure.archived": "8e36dcd033f1058a",
+      "python.package.windmill-api.archived": "bee37ff2bf5027f4",
       "python.package.xmlrunner.archived": "eecb53a54a223778",
       "python.package.yaml-rs.archived": "a22937f06f3b54e5",
       "python.package.yorm.archived": "2985c2227dc98a20",
