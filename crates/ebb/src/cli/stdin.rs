@@ -1,9 +1,11 @@
-//! Stub for `src/cli/stdin.ts`.
+//! Ported from `src/cli/stdin.ts`.
+
+use std::io::Read;
 
 use crate::errors::EbbError;
-use serde_json::Value;
 
-/// TS: `readStream(stream: AsyncIterable<string | Buffer>): Promise<string>`
-pub fn read_stream(_stream: &Value) -> Result<String, EbbError> {
-    todo!()
+pub fn read_stream(stream: &mut dyn Read) -> Result<String, EbbError> {
+    let mut bytes = Vec::new();
+    stream.read_to_end(&mut bytes)?;
+    Ok(String::from_utf8_lossy(&bytes).into_owned())
 }

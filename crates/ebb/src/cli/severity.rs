@@ -1,10 +1,20 @@
-//! Stub for `src/cli/severity.ts`.
-//!
-//! Data to port: SEVERITY_LEVELS.
+//! Ported from `src/cli/severity.ts`.
 
-use crate::errors::EbbError;
+pub fn severity_level(status: &str) -> Option<u8> {
+    Some(match status {
+        "ok" | "no-data" => 0,
+        "scheduled" => 1,
+        "deprecated" => 2,
+        "unsupported" => 3,
+        "end-of-life" => 4,
+        "removed" => 5,
+        "error" => 6,
+        _ => return None,
+    })
+}
 
-/// TS: `shouldFail(status: string, threshold: string = "deprecated"): boolean`
-pub fn should_fail(_status: &str, _threshold: Option<&str>) -> Result<bool, EbbError> {
-    todo!()
+pub fn should_fail(status: &str, threshold: &str) -> bool {
+    threshold != "none"
+        && threshold != "never"
+        && severity_level(status).unwrap_or(6) >= severity_level(threshold).unwrap_or(2)
 }

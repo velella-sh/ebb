@@ -1,4 +1,4 @@
-//! Modules of `src/cli/commands/`.
+//! Ported from `src/cli/commands/`.
 
 pub mod as_of;
 pub mod bridge;
