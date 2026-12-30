@@ -386,6 +386,26 @@ test("a file cited at a commit keeps its raw address and is recorded under both"
   }
 });
 
+test("a GitHub changelog page is read where it redirects to and recorded under the cited address", async (t) => {
+  const { temp } = await workspace();
+  try {
+    const page = "https://github.blog/changelog/2024-01-01-gone/";
+    const asked: string[] = [];
+    t.mock.method(globalThis, "fetch", async (url: string | URL) => {
+      asked.push(String(url));
+      return new Response("Gone is deprecated.");
+    });
+    await record(temp, importer, {});
+    await saveGateEvidence(temp, { captures: [], claims: {} });
+    const input = rule("rust.crate.moved.deprecated", "pkg:cargo/moved", page);
+    const prepared = await prepareRegistryEvidence(temp, temp, draft([input]), [input.id], day);
+    assert.ok(asked.includes("https://blog.github.com/changelog/2024-01-01-gone/") && !asked.includes(page));
+    assert.ok(prepared.validation.evidence.captures.some(({ url }) => url === page));
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
 test("cases take versions from an inventory the rule does not cite", async () => {
   const { temp } = await workspace("python");
   try {
