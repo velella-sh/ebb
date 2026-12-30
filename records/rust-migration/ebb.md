@@ -16,8 +16,8 @@ The order follows the runtime imports. A package may start early against the stu
 | 4 | E3 | E2 |
 | 5 | E4, E5 | E3 |
 | 6 | E6, E7, E9 | E4 and E5; `ebb mcp` in E6 also needs E7 |
-| 7 | E10, E11, E12 | E6 |
-| 8 | E13 | everything else, and Offing no longer imports the TypeScript package |
+| 7 | E10 to E12 | E6; their own order is under [E10 to E12](#e10-to-e12-tools) |
+| 8 | E13 | everything else |
 
 Offing's O1 can start now, and O0 once Offing's baseline release is published. Its O2 needs E3. See `offing.md`.
 
@@ -135,26 +135,143 @@ For E8: build both macOS targets in one job on one Apple silicon runner, and giv
 - **Builds:** `crates/ebb-wasm` with `check`, `checkAll` and `rulesFor`, thin JavaScript glue and types. Lists every other npm export with its replacement or `removed` in a migration guide.
 - **Gate:** the browser and Workers examples run on the WASM build. The compressed size is recorded.
 
-### E10 Importers
+## E10 to E12: tools
 
-- **Owns:** `tools/importers/`
-- **Note:** 38,743 lines. Port `kit/` and the runner first, then split the rest by registry among further agents.
-- **Gate:** every recording in `tests/importers/recordings/` replays to the same draft registry.
+The tools move into `crates/ebb-tools`, one binary with subcommands that is never published. It depends on
+`velella-ebb` without default features. **Every workflow keeps running the TypeScript tools.** Switching them over is
+part of E13.
 
-### E11 Rule and data checks
+E10.0 is done with the split. It builds the crate: the shared HTTP client, record and replay, file output, the kit, the
+importer runner and one importer (`nodejs-schedule`) as proof. Each later importer package adds its importers to its own
+file, `crates/ebb-tools/src/importers/e10<letter>.rs`, and its selection flags to `cli.rs`.
 
-- **Owns:** `tools/accuracy/` `tools/autopilot/` `tools/chokepoints/` `tools/conformance/` `tools/contracts/` `tools/contrib/` `tools/coverage/` `tools/declared/` `tools/gap-discovery/` `tools/issue-to-rule/` `tools/pipeline/` `tools/precision/` `tools/predict/` `tools/purl/` `tools/repo-scan/` `tools/rule-checks/` `tools/rules/` `tools/safety/` `tools/schema-evolution/` `tools/source-heal/` `tools/sources/` `tools/spec/` `tools/top-packages/` `tools/tree-accuracy/` `tools/vendor-drift/`
-- **Gate:** the Rust and TypeScript checks give the same verdict on every rule, and on the known-bad fixtures.
+The split follows the imports between the files under `tools/`, not the folders, which depend on each other both ways.
+Packages in one step do not wait for each other. A step starts when the one before it has merged.
 
-### E12 Site, docs, release and benchmark tools
+| Step | Packages |
+| --- | --- |
+| 1 | E10.0 |
+| 2 | E11a |
+| 3 | E10a, E10b, E10c, E10d |
+| 4 | E11b |
+| 5 | E10e |
+| 6 | E11c |
+| 7 | E11d |
+| 8 | E11e, E12a |
+| 9 | E12b |
 
-- **Owns:** `tools/bench/` `tools/build/` `tools/cards/` `tools/ci-pins/` `tools/docs/` `tools/docs-examples/` `tools/ecosystem-report/` `tools/metrics/` `tools/process/` `tools/release/` `tools/scorecard/` `tools/site-data/` `tools/static-api/` `tools/testing/` `tools/workflows/` `bench/` `evals/` `fuzz/`
-- **Gate:** site data, static API and release bundles are identical to the TypeScript output for the same commit.
+`run.ts`, `manifest.ts`, `index.ts` and `recording.ts` call into later packages: they are the registry and the hooks
+those packages fill. `recording.rs` takes the claim-pointer reader as a function, which E11b supplies.
+
+Under **Owns**, a named file overrides a folder, and the longest folder wins. Every file under `tools/`, `bench/`,
+`evals/` and `fuzz/` has exactly one owner, the delete list below included. Lines count `.ts`, `.mjs`, `.js`, `.sh`
+and `.py` files, not data, at `b86c314bc`.
+
+### E10.0 Runner and kit
+
+- **Owns** (2,354 lines): `tools/importers/kit/` `tools/importers/{canonical,example,index,manifest,nodejs,recording,run,types}.ts`
+- **Needs merged first:** E6
+- **Gate:** the `nodejs-schedule` recording replays to the same bytes as TypeScript, summary included.
+
+### E11a Shared readers: sources, vendor text, rule helpers
+
+- **Owns** (4,819 lines): `tools/metrics/` `tools/sources/{archive-reference,check-sources,source-date,source-independence}.ts` `tools/vendor-drift/{content,extract,locator}.ts` `tools/build/registry-shards.ts` `tools/static-api/cle.ts` `tools/rules/{lifecycle-declaration,rule-cases}.ts` `tools/docs/markdown.ts` `tools/release/{data-changelog,prepare}.ts` `tools/safety/{anomaly,budget,git}.ts` `tools/site-data/{release,releases}.ts` `tools/rule-checks/gates.ts` `tools/coverage/runtimes.ts` `tools/importers/{diff,html,readable,registry-text,vendor-lines}.ts`
+- **Needs merged first:** E10.0
+- **Gate:** the ported tests of these modules pass with unchanged inputs and expected values.
+
+### E10a Importers: npm, PyPI, declarations
+
+- **Owns** (6,125 lines): `tools/importers/{browser-extensions,compat-ranges,declared,declared-candidates,declared-index,declared-validate,javascript-compatibility,latest-runtime,npm,npm-cache,npm-candidates,pypi,pypi-candidates,pypi-http,pypi-inactive,pypi-requirements,pypi-yanked,python,python-compatibility,python-release-lines,runtime-support,security-md,support-policies}.ts` `tools/importers/selection/{helm-top,javascript-compatibility,npm-version-depth,pypi-top,pypi-yanked,python-compatibility}.ts` `tools/importers/selection/helm-top.json` `tools/importers/selection/javascript-compatibility.json` `tools/importers/selection/npm-version-depth.json` `tools/importers/selection/pypi-top.json` `tools/importers/selection/pypi-yanked.json` `tools/importers/selection/python-compatibility.json` `tools/coverage/{top-flags,top-lists}.ts`
+- **Needs merged first:** E10.0, E11a
+- **Gate:** every recording of its importers replays to the same draft registry, byte for byte.
+
+### E10b Importers: language registries
+
+- **Owns** (6,611 lines): `tools/importers/{android-1,cargo-yanked,cpp-1,dart-1,dotnet-1,dotnet-2,dotnet-candidates,go-1,go-2,go-mod,go-ranked,go-replacement,go-retract,hex-retirements,java-1,java-2,maven-candidates,nuget-audit,nuget-catalog,nuget-deprecation,nuget-version-history,osv,osv-candidates,osv-lines,packagist-list,php-1,php-2,php-candidates,ruby-1,rust-1,rust-2,rust-candidates,rustsec,swift-1}.ts` `tools/importers/selection/{cargo-yanked,go-top,nuget-top,nuget-version-history,packagist-top}.ts` `tools/importers/selection/maven-top.json` `tools/importers/selection/cargo-yanked.json` `tools/importers/selection/go-top.json` `tools/importers/selection/hex-retirements.json` `tools/importers/selection/nuget-top.json` `tools/importers/selection/nuget-version-history.json` `tools/importers/selection/packagist-top.json`
+- **Needs merged first:** E10.0, E11a
+- **Gate:** as E10a.
+
+### E10c Importers: vendors, distributions, frameworks, compatibility
+
+- **Owns** (8,231 lines): `tools/importers/{adopt,ai-models,alpine-branches,bioconductor-lifecycle,candidate-issues,database-driver-compatibility,debian-support-depth,dev-tools,disagreements,distro-packages,distros,endoflife,endoflife-candidates,frameworks,gpu-compatibility,kubernetes-compatibility,os-releases,overlap-policy,platform-sunsets,rhel-appstreams,ubuntu-esm-depth,vendor-page}.ts` `tools/importers/vendor-pages.json` `tools/importers/selection/{database-driver-compatibility,debian-support-depth,gpu-compatibility,kubernetes-compatibility,rhel-appstreams}.ts` `tools/importers/selection/distro-top.json` `tools/importers/selection/alpine-branches.json` `tools/importers/selection/bioconductor-lifecycle.json` `tools/importers/selection/database-driver-compatibility.json` `tools/importers/selection/debian-support-depth.json` `tools/importers/selection/gpu-compatibility.json` `tools/importers/selection/kubernetes-compatibility.json` `tools/importers/selection/rhel-appstreams.json` `tools/importers/selection/ubuntu-esm-depth.json`
+- **Needs merged first:** E10.0, E11a
+- **Gate:** as E10a.
+
+### E10d Importers: containers, Kubernetes, clouds, databases
+
+- **Owns** (7,035 lines): `tools/importers/{actions-archived,ci-images-1,cle,cle-parse,container,container-tag-history,container-tags,container-tags-capture,database-1,database-2,github-actions,github-actions-candidates,helm-deprecated,image-variants,jvm-images,jvm-vendors,kubernetes-1,kubernetes-2,kubernetes-gates,managed-calendars,managed-draft,repository-archived,runner-images,server-software,serverless-1,serverless-2,shell-1,terraform-1,terraform-2,terraform-3,terraform-schema,terraform-schema-diff}.ts` `tools/importers/cle-feeds.json` `tools/importers/container-lines.json` `tools/importers/terraform-providers.json` `tools/importers/selection/{actions-top,helm-publishers}.ts` `tools/importers/selection/official-image-tag-history.json` `tools/importers/selection/official-image-tags.json` `tools/importers/selection/official-images-policy.json` `tools/importers/selection/rubygems-archived.json` `tools/importers/selection/swiftpm-archived.json` `tools/importers/selection/runner-announcements.json` `tools/importers/selection/actions-top.json` `tools/importers/managed/calendars.json`
+- **Needs merged first:** E10.0, E11a
+- **Gate:** as E10a.
+
+### E11b Evidence gates, and the five importers they form a cycle with
+
+- **Owns** (6,695 lines): `tools/rule-checks/` `tools/purl/{generic-policy,purl-audit}.ts` `tools/sources/{archive-sources,archive-verify,refresh-evidence,refresh-retirement,transitions}.ts` `tools/rules/sha-tags.ts` `tools/safety/release-replay.ts` `tools/importers/{apple-submission-rules,hackage-deprecations,library-api-removals,promote,runtime-api-removals,web-api-removals}.ts` `tools/importers/selection/apple-submission-rules.json` `tools/importers/selection/hackage-deprecations.json` `tools/importers/selection/library-api-removals.json` `tools/importers/selection/runtime-api-removals.json` `tools/importers/selection/web-api-removals.json`
+- **Needs merged first:** E10.0, E10a, E10b, E10c, E10d, E11a
+- **Gate:** the same verdict as TypeScript on every rule and every known-bad fixture; its importers' recordings replay; a written recording has the same `claimPointers`.
+
+### E10e Importers that run the gates, crawls, declarations
+
+- **Owns** (7,611 lines): `tools/declared/` `tools/top-packages/` `tools/importers/{declared-discover,declared-drafts,declared-promote,declared-review,declared-run,freshness,lambda-consequences,line-states,managed-database-depth,managed-kubernetes-depth,manual-audit,maven-ranked,maven-relocations,npm-replacement,npm-version-depth,npm-versions,pr-body,registry-crawl,release-history,release-metadata,serverless-lifecycle,unmaintained}.ts` `tools/importers/acknowledged.json` `tools/importers/release-history-sources.json` `tools/importers/freshness.json` `tools/importers/selection/npm-top.ts` `tools/importers/selection/lambda-consequences.json` `tools/importers/selection/managed-database-depth.json` `tools/importers/selection/managed-kubernetes-depth.json` `tools/importers/selection/maven-relocations.json` `tools/importers/selection/npm-top.json` `tools/importers/selection/serverless-lifecycle.json` `tools/purl/purl-aliases-endoflife.ts` `tools/gap-discovery/apply.ts` `tools/release/build-dependency-graph.ts`
+- **Needs merged first:** E10.0, E10a, E10b, E10c, E10d, E11a, E11b
+- **Gate:** as E10a, and each gated run quarantines the same drafts.
+
+### E11c Coverage, gaps, repository scan
+
+- **Owns** (7,012 lines): `tools/coverage/` `tools/gap-discovery/` `tools/repo-scan/` `tools/ci-pins/` `tools/importers/pypi-audit.ts` `tools/rules/successors-audit.ts` `tools/contrib/{new-product-triage,new-rule-source}.ts` `tools/precision/verify-vendor.ts` `tools/coverage/pypi-inactive.ts`
+- **Needs merged first:** E10.0, E10a, E10b, E10c, E10d, E10e, E11a, E11b
+- **Gate:** the same reports as TypeScript from the same recorded inputs.
+
+### E11d Precision, accuracy, contracts, pipeline, conformance
+
+- **Owns** (7,108 lines): `tools/accuracy/` `tools/autopilot/` `tools/contracts/` `tools/pipeline/` `tools/precision/` `tools/predict/` `tools/schema-evolution/` `tools/spec/` `tools/conformance/` `tools/safety/{precision-gate,switches}.ts` `bench/fixtures/synthetic.ts` `tools/importers/switches.json`
+- **Needs merged first:** E10.0, E10c, E10e, E11a, E11c
+- **Gate:** the same pages, contract verdicts and conformance vectors, byte for byte.
+
+### E11e Contributions, safety net, rule and source upkeep
+
+- **Owns** (6,282 lines): `tools/contrib/` `tools/issue-to-rule/` `tools/rules/` `tools/safety/` `tools/source-heal/` `tools/sources/` `tools/vendor-drift/` `tools/purl/`
+- **Needs merged first:** E10.0, E10a, E10b, E10c, E10d, E10e, E11a, E11b, E11c, E11d
+- **Gate:** the same verdict on every rule, on the known-bad fixtures and on the recorded pull requests.
+
+### E12a Site, static API, docs
+
+- **Owns** (8,121 lines): `tools/site-data/` `tools/static-api/` `tools/cards/` `tools/docs/` `tools/chokepoints/` `tools/ecosystem-report/`
+- **Needs merged first:** E10.0, E10a, E10e, E11a, E11d
+- **Gate:** site data and static API are identical to the TypeScript output for the same commit.
+
+### E12b Release, benchmarks, evals
+
+- **Owns** (8,574 lines): `tools/tree-accuracy/` `tools/release/` `tools/scorecard/` `tools/workflows/` `tools/bench/` `tools/docs-examples/` `tools/build/` `bench/` `evals/`
+- **Needs merged first:** E10a, E10e, E11a, E11d, E11e, E12a
+- **Gate:** release bundles, delta and changelog are identical to the TypeScript output for the same commit.
+
+### Delete instead of porting
+
+Waiting for the maintainer's approval. Nothing is deleted before E13, because `main` still runs the TypeScript. If a
+row is refused, its files go to the package that owns their folder. 4,687 lines in all.
+
+| Files | Why | What else changes when they go |
+| --- | --- | --- |
+| `tools/build/{annotate-jsr-types,build-ecosystem-modules,pack-compact,pack-minify,pack-registry,verify-packed-archives}.ts`, `tools/site-data/pack-routes.ts` | only build the npm and JSR TypeScript package | `contrib/proof.ts` and `safety/importer.ts` drop their packing step |
+| `tools/bench/{size,size-budget,bundle-size}.ts` | measure the npm tarball and the Worker bundle | `safety/importer.ts` loses its size gate; E11e needs a limit on the Rust binary or data instead |
+| `tools/bench/{bench-compare,mcp-start-baseline,mcp-start-ci-check}.ts`, `bench/*.bench.ts`, `bench/{harness,run}.ts`, `bench/fixtures/scale.ts` | benchmark the TypeScript library and CLI | Rust benchmarks start from nothing |
+| `bench/{dependency-graph,line-index}.ts` | one-off measurements behind two format decisions | none |
+| `tools/testing/` | Node test runner, mutation and TypeScript CLI golden files | `cargo test` has no flaky-test history |
+| `fuzz/` | fuzzes the TypeScript parsers | the Rust parsers need their own fuzzing |
+| `tools/contracts/{api-audit,subpaths}.ts`, `tools/docs-examples/run-library.ts` | TypeScript API surface, npm exports and library examples | `contracts/snapshots.ts` and `docs-examples/check.ts` drop those parts |
+| `tools/process/exec.ts` | Node child processes; Rust has `std::process` | none |
+| `tools/importers/kit/after-kit.ts` | accepted one migration, the importer kit | a paragraph in `docs/IMPORTERS.md` |
+| `tools/importers/managed.ts` | previews one managed calendar; the runner does this | a command in `docs/IMPORTERS.md` |
+| `tools/importers/scan-checkpoint.ts` | a one-line re-export for tests | none |
+| `tools/purl/purl-migrate.ts` | the generic PURL migration is done | none |
+| `tools/release/depth-review.ts` | rendered the 0.2.8 roadmap review | its acceptance key and `docs/depth-review.md` stay as written |
+| `tools/release/measure-incremental-updates.ts` | one measurement, already recorded | its test goes with it |
+| `tools/conformance/edge-inventory.ts`, `tools/workflows/inventory.ts`, `tools/contracts/extension-audit.ts` | manual one-off inventories | a line each in `conformance/README.md` and `CONTRIBUTING.md`, the `audit:extensions` script |
 
 ### E13 Cutover
 
 - Remove the TypeScript, move `latest` to the Rust build in a major version, update the docs and `AGENTS.md`.
-- **Gate:** every gate above is green on the release commit, and an alpha has been used by Offing.
+- **Gate:** every gate above is green on the release commit. Offing stays on `@velella/ebb` 0.3.x, so the cutover does not wait for it.
 - **Needs:** the maintainer's explicit go-ahead.
 
 `examples/` stays in the language each example demonstrates.
