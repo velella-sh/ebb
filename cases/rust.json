@@ -209,6 +209,16 @@
       "purl": "pkg:cargo/ahash",
       "version": "0.3.5",
       "rules": []
+    },
+    {
+      "purl": "pkg:cargo/aho-corasick",
+      "version": "0.7.16",
+      "rules": ["rust.crate.aho-corasick.yanked"]
+    },
+    {
+      "purl": "pkg:cargo/aho-corasick",
+      "version": "0.1.0",
+      "rules": []
     }
   ]
 }
