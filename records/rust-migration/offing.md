@@ -170,13 +170,49 @@ The TypeScript source is frozen after 0.1.9. Do not tune its suites: skip them w
 
 ### O14 Release, plugins and tools
 
-- **Owns:** `tools/` `plugins/` `integrations/` `.github/workflows/rust-release.yml`
+- **Owns:** `tools/` except the [website tools](#website-set-aside), `plugins/` `integrations/` `.github/workflows/rust-release.yml`
 - **Builds:** the same pipeline as Ebb E8 with Offing's names, one npm package per platform. Moves plugins and integrations to the binary.
 - **Gate:** a dry run installs the packed npm package and crate on Linux, macOS and Windows. Alphas can only go to the npm `next` tag. Publishing waits for the maintainer.
 
+## Website: set aside
+
+The website is not part of the rewrite, because the site builder will probably change. These files are neither ported
+nor deleted. They stay in TypeScript, and `pages.yml` keeps deploying the site. They belong to no package. Product
+features are not affected: `org-dashboard`, the treemap, the badge and every report the CLI writes stay in scope.
+
+- **Owns:** `tools/{build-dashboard-data,dashboard-accuracy,build-forecast-island,build-campaign-demo,build-sitemap,site-urls,check-site-visual,build-llms-full}.ts` `tools/state-of-eol/report.ts` `tools/launch-readiness/site.ts`
+
+Split between the site and the rest:
+
+| Tool | Stays for the site | Ported in O14 |
+| --- | --- | --- |
+| `tools/coverage-matrix.ts` | `--site` | the committed tables and `--check` |
+| `tools/state-of-eol/` | `report.ts`, which writes the site's collections | the scan, capture and archive |
+| `tools/launch-readiness.ts` | the sitemap check in `launch-readiness/site.ts` | the rest of the report |
+| `tools/check-generated-files.ts` | nothing | all of it; it takes the campaign demo file names from `build-campaign-demo.ts` |
+
+The site tools also import files outside this list: `tools/state-of-eol/`, `tools/launch-readiness/evidence.ts`,
+`tools/coverage-matrix.ts` and `benchmarks/`, including `benchmarks/{comparison,fix-evals}/site.ts`, which only serve
+the site. O15 keeps what they import, and a TypeScript build for it.
+
+Imports from `src/`, checked against the published `@velella/offing` 0.1.9. **None of these is exported:**
+
+| Module | Names | Used by |
+| --- | --- | --- |
+| `src/campaign-board/model.ts` | `campaignBoard` | `build-campaign-demo.ts` |
+| `src/campaign/document.ts` | `readCampaignState` | `build-campaign-demo.ts` |
+| `src/forecast-tool/data.ts` | `forecastDataRelease`, `verifyBundle` | `build-forecast-island.ts` |
+
+`build-forecast-island.ts` also bundles `src/forecast-tool.ts`, which is published as `@velella/offing/forecast-tool`.
+The benchmark modules have their own imports from `src/`; check them when O15 starts.
+
+## Cutover
+
 ### O15 Cutover
 
-- Remove the TypeScript, move `latest` to the Rust build in a major version, update the docs and `AGENTS.md`.
+- First, the website tools switch to the published `@velella/offing` 0.1.x package. The names listed as not exported
+  under [Website: set aside](#website-set-aside) need a release that exports them, or a copy under `tools/`.
+- Remove the TypeScript except what the website needs, move `latest` to the Rust build in a major version, update the docs and `AGENTS.md`.
 - **Gate:** every gate above is green on the release commit.
 - **Needs:** the maintainer's explicit go-ahead.
 
