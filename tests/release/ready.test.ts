@@ -84,17 +84,19 @@ test("every version after 0.3.0 needs the Node 24 check, however far ahead", () 
   assert.equal(newerThan("0.2.10", "0.2.9"), true);
 });
 
-test("only 0.3.3 accepts quarantines and switched-off importers, and still needs a fresh summary", () => {
+test("only 0.3.3 and 0.3.4 accept quarantines and switched-off importers, and still needs a fresh summary", () => {
   const condition = (version: string, patch = {}) =>
     evaluate({
       ...ready,
       version,
       safety: { ...ready.safety!, quarantines: 2, importersOff: 3, ...patch },
     }).conditions.find((c) => c.id === "safety-checks")!;
-  for (const version of ["0.3.2", "0.3.4"]) assert.equal(condition(version).ok, false, version);
-  assert.equal(condition("0.3.3").ok, true);
-  assert.match(condition("0.3.3").detail, /2 quarantines, 3 importers switched off/);
-  assert.equal(condition("0.3.3", { weekEnding: "2026-01-01" }).ok, false);
+  for (const version of ["0.3.2", "0.3.5"]) assert.equal(condition(version).ok, false, version);
+  for (const version of ["0.3.3", "0.3.4"]) {
+    assert.equal(condition(version).ok, true, version);
+    assert.match(condition(version).detail, /2 quarantines, 3 importers switched off/);
+    assert.equal(condition(version, { weekEnding: "2026-01-01" }).ok, false, version);
+  }
 });
 
 test("unreadable facts never count as passing", () => {
