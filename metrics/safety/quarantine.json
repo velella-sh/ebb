@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52751461053,
+  "lastRun": 52778982602,
   "events": [
     {
       "at": "2026-12-23T16:25:17.301Z",
@@ -214,14 +214,23 @@
       "reasons": [
         "publisher spike: pypi.org"
       ]
+    },
+    {
+      "at": "2026-12-30T19:11:52.207Z",
+      "run": "52778982602",
+      "event": "confirmed",
+      "hash": "3ae0634a0398ad7fe10bab24a58d0deb083c94a83b3b2fa8bcc59d1ba15373b9",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
-    "added": "python.package.sqlite-migrate.deprecated",
+    "added": "python.package.awkward0.deprecated",
     "changed": "python.package.mkdocs-material.deprecated"
   },
   "pending": {
-    "hash": "ca60ce34995839b04ddfb70738445f27ecdad7c9e209b2fce9a02b6f6c2ea5e9",
+    "hash": "3ae0634a0398ad7fe10bab24a58d0deb083c94a83b3b2fa8bcc59d1ba15373b9",
     "confirmed": false,
     "items": {
       "python.package.acryl-datahub-classify.deprecated": "3528f285dbed6d87",
