@@ -64,6 +64,34 @@ npm run check
 - **Builds:** `rust-anything app record` cases (6.5.0) for every command, using the example repositories and test fixtures. Uses `--fresh` for commands that write files, so written and removed files are compared too.
 - **Gate:** the TypeScript CLI passes `app replay` against its own recording twice, with a changed clock.
 
+#### First pull request: CI
+
+Open this on its own after 0.1.9 is published, before recording. Do not change workflows while that release runs. It touches `.github/workflows/` and the tests for them, and needs the `## Workflow changes` section.
+
+Measured on 2026-12-30, over 13 successful pull request runs and 7 runs on `main`:
+
+| What | Measured |
+| --- | --- |
+| macOS job on `main` | 6 of 7 runs cancelled after 900 to 1,038 s without a runner; the seventh waited 484 s and ran 683 s |
+| Windows job on `main` | one stop at the 20-minute limit and one failure in `npm run check` in the same 7 runs |
+| Coverage shards on pull requests | 256 to 302 s median, then 93 s to merge them |
+| `check` shard 0, Windows, `hook-latency` on pull requests | 184 s, 208 s, 52 s median |
+| Queue for a Linux runner on pull requests | 2 to 11 s median |
+
+`main` is red mostly because macOS runners never arrive, not because the code is broken. At the time of measuring, two macOS jobs were waiting and none was running in the 12 most recently pushed repositories. So the shortage is GitHub's capacity, not only our own use. Asking for fewer macOS jobs helps, but nothing that blocks a merge may depend on one.
+
+The TypeScript source is frozen after 0.1.9. Do not tune its suites: skip them when only Rust changes.
+
+1. **Take `macos-latest` out of `check-cross-os` on pushes to `main`.** Run it nightly and in the release. The release keeps requiring it.
+2. **Read the Windows failure before 0.1.9 becomes the baseline.** It is run `52741014424`. The baseline should have one green Linux and Windows run on the tagged commit.
+3. **Add `rust_only` to the existing `changes` job:** `crates/**`, `rust/**`, `Cargo.toml`, `Cargo.lock` and `rust-toolchain.toml`. For those, skip `check`, `coverage-record`, `coverage-pr`, `hook-latency` and `check-cross-os`. Keep the generated-file check. Unknown paths and errors run everything. `ci-ok` accepts only the skips that the classifier asked for.
+4. **Add the Rust jobs in the shape Ebb uses:** Linux for `fmt`, `clippy`, `test` and the macOS `cargo check`, Windows for `test`, macOS nightly and on release. Skip them when no Rust path changed.
+5. **Halve the release's first-minute macOS jobs.** `first-minute.yml` runs macOS on Node 22 and 24. Keep one there and both on Linux.
+6. **Correct the merge queue comment.** `ci.yml` says the merge queue is the landing proof, but its last run was on 2026-11-16. Until it is used again, `main` is the only place the full suite runs.
+7. **Record on Linux only.** The O0 recording needs no macOS runner and no browser.
+
+- **CI gate:** a Rust-only pull request starts no macOS, coverage or TypeScript test job, and its longest job runs under 3 minutes. A TypeScript change still runs everything it runs today, except macOS. `main` is green twice in a row. Put links to these runs in the pull request.
+
 ### O1 Risk check
 
 - **Owns:** no source files. Prototypes stay out of the product.

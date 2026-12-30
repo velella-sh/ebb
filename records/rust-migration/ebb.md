@@ -10,8 +10,8 @@ The order follows the runtime imports. A package may start early against the stu
 
 | Step | Packages | Needs merged first |
 | --- | --- | --- |
-| 1 | E0 | nothing; runs alone |
-| 2 | E1, E8 | E0 |
+| 1 | E0 | merged as `51b9aba95` ([velella-sh/ebb#3603](https://github.com/velella-sh/ebb/pull/3603)) |
+| 2 | E1, E8 | E0. E1's CI pull request goes first, before any other Rust pull request |
 | 3 | E2 | E1 |
 | 4 | E3 | E2 |
 | 5 | E4, E5 | E3 |
@@ -58,6 +58,38 @@ npm run check
 
 - **Owns:** `purl.ts` `purl-alias.ts` `purl-alias-data.ts` `cpe.ts` `cpe-alias-data.ts` `product-name.ts` `vers.ts` `vers/` `line-states.ts` `line-index.ts` `image-variants.ts`
 - **Gate:** the upstream PURL and VERS fixtures pass unmodified, as do the conformance vectors `aliases`, `vers-edges`, `range`, `pep440-specifiers`, `image-variants` and `conformance/cpe`. A differential fuzz run against the TypeScript finds no difference.
+
+#### First pull request: CI
+
+Open this on its own before porting anything. It is the one exception to one package per pull request. It touches `.github/workflows/`, `tests/workflows.test.ts` and nothing else.
+
+Measured on 2026-12-30, over 14 successful CI runs, #3603 included:
+
+| What | Measured |
+| --- | --- |
+| `rust (macos-latest)` on #3603 | cancelled after 951 s without a runner; the re-run took 40 s of work |
+| `rust (ubuntu-latest)`, `rust (windows-latest)` | 29 s, 56 s |
+| Install Playwright browsers | 32 to 58 s in 13 of 14 runs, 688 s on #3603; the browser test itself takes 6 to 9 s |
+| Slowest test shard on pull requests | 212 s median; the other three 146 to 165 s |
+| Queue for a Linux runner on pull requests | about 50 to 90 s median, 475 s at worst |
+
+A pull request starts more than 20 jobs. The organization is on GitHub's Free plan, whose limit was 20 concurrent jobs when last known; confirm it in GitHub's documentation. Fewer jobs therefore shortens the queue for everyone. The TypeScript suites are going away, so skip them where they cannot fail instead of tuning them.
+
+1. **Take macOS out of the required check. Do this first.** Since #3603, `check (node 24)` needs a macOS runner, so no pull request can merge while none is available. Move that job to its own `rust-macos.yml`, started daily, by hand and by the release workflow. It is never required for a merge, and always required for a release.
+2. **Split the Rust job by purpose.** Linux runs `fmt`, `clippy`, `test` and `cargo check --target aarch64-apple-darwin`, which catches most macOS compile errors without a macOS runner. Drop that last command if a crate with C code breaks it. Windows runs `test` only.
+3. **Classify the change once.** Add a `changes` job like Offing's:
+   - only `crates/**`, `rust/**`, `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`: run the Rust jobs, `lint` and `contracts`; skip the five TypeScript test jobs;
+   - none of those paths: skip the Rust jobs;
+   - anything else, an empty diff or an error: run everything. Pushes to `main` always run everything.
+4. **Teach `check` about skips.** It fails today when any job is skipped. Accept `skipped` only for jobs the classifier turned off, and still fail if `changes` itself fails.
+5. **Skip the other TypeScript workflows for Rust-only changes:** `bench.yml`, `e2e.yml`, `ebb-action.yml` and `fuzz.yml`, through `paths-ignore`. Do not add path filters to the workflows behind `Registry gates`, `Registry accuracy`, `Registry canary` or `Schema compatibility`. Those are required, and a workflow that never starts leaves the pull request waiting forever.
+6. **Bound Playwright.** Run the browser shard only when `src/**`, `tests/browser/**`, `package-lock.json` or the workflow changes. Cache `~/.cache/ms-playwright` by Playwright version, as `deploy-site.yml` does. Stop the install after 3 minutes and retry once. The log of the 688 s run could not be downloaded, so check first whether the time went to `apt` or to the browser download. If it was `apt`, the cache alone will not help: use the pinned Playwright container image that Offing's `package-smoke.yml` uses.
+7. **Balance the four test shards** by recorded file time, if the flaky-test history already holds it. Otherwise leave them.
+8. **No Cargo cache yet.** Clippy and tests take 10 s together on Linux. Add one, saved only from `main`, when a cold build passes 60 s.
+
+- **CI gate:** a Rust-only pull request starts no macOS, browser or TypeScript test job, and its longest job runs under 3 minutes. A TypeScript-only pull request starts no Rust job. A pull request touching both runs everything. A failing test in each group still turns `check (node 24)` red. Put links to these four runs in the pull request.
+
+For E8: build both macOS targets in one job on one Apple silicon runner, and give the release a way to re-run only the macOS job.
 
 ### E2 Data
 
