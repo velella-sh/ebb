@@ -81,7 +81,8 @@ pub fn unpack_rule_routes(
 /// The signed catalogue of `tools/site-data/public-rule-routes.ts`: an id prefix, then `suffix[:slug]` entries.
 fn signed_catalogue(source: &str) -> IndexMap<String, String> {
     let mut routes = IndexMap::new();
-    for line in source.split('\n') {
+    // A Windows checkout ends lines with CRLF; TypeScript's template literal reads them as LF.
+    for line in source.lines() {
         let mut entries = line.split(' ');
         let prefix = entries.next().unwrap_or_default();
         for entry in entries {
@@ -119,7 +120,7 @@ mod tests {
 
     #[test]
     fn reads_the_catalogue() {
-        let routes = signed_catalogue("a.b c d:e\nf g");
+        let routes = signed_catalogue("a.b c d:e\r\nf g");
         assert_eq!(routes["a.b.c"], "a-b-c");
         assert_eq!(routes["a.b.d"], "e");
         assert_eq!(derive_rule_slug("--A..b--"), "a-b");
