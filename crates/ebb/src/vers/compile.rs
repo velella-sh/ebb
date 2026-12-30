@@ -1,7 +1,6 @@
 //! Ported from `src/vers/compile.ts`.
 //!
-//! shortcut: TypeScript caches the parsed range on the rule object; this parses on each call. Cache it in the
-//! check engine (package E3) if profiles show it.
+//! TypeScript caches the parsed range on the rule object; the check engine does that in `rule_match::Rule`.
 
 use super::{VersRange, parse_vers_lenient};
 use crate::errors::EbbError;
