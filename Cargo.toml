@@ -13,7 +13,8 @@ repository = "https://github.com/velella-sh/ebb"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
 indexmap = { version = "2", features = ["serde"] }
-regex = "1"
+# Members pick regex's features: WebAssembly goes without the speed engines and most Unicode tables.
+regex = { version = "1", default-features = false, features = ["std", "unicode-case", "unicode-perl", "perf-backtrack"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 sha2 = "0.10"

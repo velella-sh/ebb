@@ -21,10 +21,13 @@ flate2.workspace = true
 indexmap.workspace = true
 regex.workspace = true
 serde.workspace = true
-serde_json.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }
 sha2.workspace = true
 sigstore-verify = { workspace = true, optional = true }
 ureq = { workspace = true, optional = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+regex = { workspace = true, features = ["default"] }
 
 [features]
 default = ["update"]

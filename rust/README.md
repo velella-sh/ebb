@@ -28,10 +28,13 @@ sh crates/ebb-wasm/build.sh
 npm run build && node --test crates/ebb-wasm/test/wasm.test.mjs
 ```
 
-On 2026-12-31, `ebb.wasm` with all bundled data was 2,767,651 bytes: 1,585,113 gzipped, 1,424,940 with Brotli. Built
-with the data left out it was 1,705,649, 556,733 and 404,006. The TypeScript browser entry, minified by esbuild, was
-13,812,973, 757,603 and 487,657 with the data. The data is gzipped inside the module, so transport compression gains
-little on it.
+On 2026-12-31, `ebb.wasm` with its data was 2,088,376 bytes: 1,280,592 gzipped, 1,172,537 with Brotli. With the data
+left out it was 1,205,155, 420,437 and 318,238. The TypeScript browser entry, minified by esbuild, was 13,812,973,
+764,464 and 487,657 with the data. The data is gzipped inside the module, so transport compression gains little on it.
+
+To stay small, this target embeds only what the three functions read, builds the verdict index from the registry at run
+time, and takes `regex` without its speed engines (but the backtracker) and without most Unicode tables. A pattern that
+needs one of those tables, such as `\p{L}`, fails only when it is compiled.
 
 ## Approved crates
 

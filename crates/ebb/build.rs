@@ -39,8 +39,10 @@ fn main() {
     let mut embed = |path: &str, text: &str, out: &Path| {
         let name = path.replace('/', "_") + ".gz";
         let mut encoder = GzEncoder::new(Vec::new(), Compression::best());
+        // Whitespace costs bytes even gzipped. The catalogue is not JSON and stays as it is.
+        let minified = serde_json::from_str::<Value>(text).map(|value| value.to_string());
         encoder
-            .write_all(text.as_bytes())
+            .write_all(minified.as_deref().unwrap_or(text).as_bytes())
             .expect("writing to memory");
         std::fs::write(
             out.join(&name),
@@ -61,6 +63,8 @@ fn main() {
         .expect("the registry shards");
     println!("cargo::rerun-if-changed={}", shards.display());
 
+    // The WebAssembly build exports only `check`, `checkAll` and `rulesFor`, so it goes without what they never read.
+    let wasm = std::env::var("CARGO_CFG_TARGET_ARCH").is_ok_and(|arch| arch == "wasm32");
     // Rule purls are canonical and version-less (the registry validation says so), so they are identities.
     let mut owners = serde_json::Map::new();
     let mut reviewed_through = String::new();
@@ -90,19 +94,28 @@ fn main() {
                 }
             }
         }
+        // The verdict index stores byte offsets, so it has to read the bytes that are embedded.
+        let text = registry.to_string();
         embed(&path, &text, &out);
-        embed(
-            &format!("verdict/{ecosystem}"),
-            &verdict_index(&text, &registry),
-            &out,
-        );
+        // WebAssembly reads the index out of the registry instead, so it is not downloaded twice.
+        if !wasm {
+            embed(
+                &format!("verdict/{ecosystem}"),
+                &verdict_index(&text, &registry),
+                &out,
+            );
+        }
     }
-    for path in [
-        "registry/github-actions-shas.json",
-        "data/sigstore-trusted-root.json",
-        "registry/sources.lock.json",
-        "registry/tables/predictions.json",
-    ] {
+    let other: &[&str] = if wasm {
+        &[]
+    } else {
+        &[
+            "data/sigstore-trusted-root.json",
+            "registry/sources.lock.json",
+            "registry/tables/predictions.json",
+        ]
+    };
+    for path in ["registry/github-actions-shas.json"].iter().chain(other) {
         embed(path, &read(path), &out);
     }
     for table in TABLES {
