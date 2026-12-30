@@ -327,8 +327,6 @@ jobs:
     permissions:
       contents: read
     uses: ./.github/workflows/rust-macos.yml
-    with:
-      ref: refs/tags/${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
 
   # Isolated OIDC publish job: holds no repo checkout or npm token secret, only the
   # `npm` environment's OIDC identity for npm trusted publishing.
@@ -356,6 +354,16 @@ jobs:
         with:
           name: npm-release
           path: npm-release
+
+      # rust-macos builds the commit this run started from, so that must be the commit being published.
+      - name: Require the macOS build to cover this commit
+        env:
+          COMMIT: ${{ needs.prepare.outputs.commit }}
+        run: |
+          if [ "$COMMIT" != "$GITHUB_SHA" ]; then
+            echo "::error::Run this workflow from the tag being published, not from another ref."
+            exit 1
+          fi
 
       - name: Publish to npm with provenance
         env:
