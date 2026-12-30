@@ -42,7 +42,7 @@ fn normalize(request: &str, reply: &str) -> String {
     );
     // E4 words a file error as Rust does, not as Node does.
     replace(
-        r"ENOENT: no such file or directory, open 'missing\.json'|No such file or directory \(os error 2\)",
+        r"ENOENT: no such file or directory, open 'missing\.json'|(No such file or directory|The system cannot find the file specified\.) \(os error 2\)",
         "<no file>",
     );
     replace(r"knows \d+ rules", "knows <n> rules");
