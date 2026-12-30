@@ -1,23 +1,43 @@
-//! Stub for `src/index-build.ts`.
-//!
-//! Types to port: PurlRuleMap, PurlProductMap.
+//! Ported from `src/index-build.ts`: PURL identity indexes for rule and product lookups.
+
+use indexmap::IndexMap;
 
 use crate::errors::EbbError;
-use serde_json::Value;
+use crate::product_name::ProductRecord;
+use crate::purl::{identity_of, normalize_purl, parse_purl, purl_identity};
+use crate::types::registry::RegistryRule;
 
-/// TS: `buildPurlIndex(rules: readonly RegistryV2Rule[]): PurlRuleMap`
-pub fn build_purl_index(
-    _rules: &[crate::types::registry::RegistryRule],
-) -> Result<Value, EbbError> {
-    todo!()
+pub type PurlRuleMap<'a> = IndexMap<String, Vec<&'a RegistryRule>>;
+pub type PurlProductMap<'a> = IndexMap<String, &'a ProductRecord>;
+
+pub fn build_purl_index(rules: &[RegistryRule]) -> Result<PurlRuleMap<'_>, EbbError> {
+    let mut map = PurlRuleMap::new();
+    for rule in rules {
+        map.entry(purl_identity(&rule.purl)?)
+            .or_default()
+            .push(rule);
+    }
+    Ok(map)
 }
 
-/// TS: `buildProductPurlIndex(products: readonly ProductRecord[]): PurlProductMap`
-pub fn build_product_purl_index(_products: &[Value]) -> Result<Value, EbbError> {
-    todo!()
+pub fn build_product_purl_index(
+    products: &[ProductRecord],
+) -> Result<PurlProductMap<'_>, EbbError> {
+    products
+        .iter()
+        .map(|product| Ok((purl_identity(&product.purl)?, product)))
+        .collect()
 }
 
-/// TS: `lookupByPurl(index: ReadonlyMap<string, T>, purlOrName: string): T | undefined`
-pub fn lookup_by_purl(_index: &Value, _purl_or_name: &str) -> Result<Option<Value>, EbbError> {
-    todo!()
+/// The identity a user-typed PURL names; `githubactions` is the `github` type the bundled rules use.
+pub(crate) fn typed_identity(purl: &str) -> Result<String, EbbError> {
+    let mut parsed = parse_purl(&normalize_purl(purl)?)?;
+    if parsed.kind == "githubactions" {
+        parsed.kind = "github".to_owned();
+    }
+    identity_of(&parsed)
+}
+
+pub fn lookup_by_purl<'a, T>(index: &'a IndexMap<String, T>, purl_or_name: &str) -> Option<&'a T> {
+    index.get(&typed_identity(purl_or_name).ok()?)
 }

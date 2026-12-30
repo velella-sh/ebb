@@ -1,12 +1,10 @@
-//! Stub for `src/packed/verdict-rules.ts`.
+//! Ported from `src/packed/verdict-rules.ts`.
 //!
-//! Data to port: verdictReaders, ruleEvidence.
+//! TypeScript maps a verdict-only rule object back to its full form. Rust loads whole rules, so there is nothing to
+//! map: the packed index hydrates by position (`PackedIndex::full_rule`).
 
-use crate::errors::EbbError;
+use crate::types::registry::RegistryRule;
 
-/// TS: `fullRule(rule: RegistryV2Rule): RegistryV2Rule`
-pub fn full_rule(
-    _rule: &crate::types::registry::RegistryRule,
-) -> Result<crate::types::registry::RegistryRule, EbbError> {
-    todo!()
+pub fn full_rule(rule: &RegistryRule) -> &RegistryRule {
+    rule
 }
