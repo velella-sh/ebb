@@ -15,8 +15,12 @@ name = "ebb"
 path = "src/main.rs"
 
 [dependencies]
+chrono.workspace = true
 flate2.workspace = true
 indexmap.workspace = true
 regex.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+sha2.workspace = true
+sigstore-verify.workspace = true
+ureq.workspace = true
