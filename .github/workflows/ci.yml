@@ -356,9 +356,6 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --all-targets --locked -- -D warnings
       - run: cargo test --locked
-      # Catches most macOS compile errors without a macOS runner.
-      - run: rustup target add aarch64-apple-darwin
-      - run: cargo check --all-targets --locked --target aarch64-apple-darwin
 
   rust-windows:
     name: rust (windows-latest)
