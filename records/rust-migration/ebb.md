@@ -164,7 +164,7 @@ Packages in one step do not wait for each other. A step starts when the one befo
 those packages fill. `recording.rs` takes the claim-pointer reader as a function, which E11b supplies.
 
 Under **Owns**, a named file overrides a folder, and the longest folder wins. Every file under `tools/`, `bench/`,
-`evals/` and `fuzz/` has exactly one owner, the delete list below included. Lines count `.ts`, `.mjs`, `.js`, `.sh`
+`evals/` and `fuzz/` has exactly one owner: a package, the delete list below, or [the website](#website-set-aside). Lines count `.ts`, `.mjs`, `.js`, `.sh`
 and `.py` files, not data, at `b86c314bc`.
 
 ### E10.0 Runner and kit
@@ -175,9 +175,10 @@ and `.py` files, not data, at `b86c314bc`.
 
 ### E11a Shared readers: sources, vendor text, rule helpers
 
-- **Owns** (4,819 lines): `tools/metrics/` `tools/sources/{archive-reference,check-sources,source-date,source-independence}.ts` `tools/vendor-drift/{content,extract,locator}.ts` `tools/build/registry-shards.ts` `tools/static-api/cle.ts` `tools/rules/{lifecycle-declaration,rule-cases}.ts` `tools/docs/markdown.ts` `tools/release/{data-changelog,prepare}.ts` `tools/safety/{anomaly,budget,git}.ts` `tools/site-data/{release,releases}.ts` `tools/rule-checks/gates.ts` `tools/coverage/runtimes.ts` `tools/importers/{diff,html,readable,registry-text,vendor-lines}.ts`
+- **Owns** (4,665 lines): `tools/metrics/` `tools/sources/{archive-reference,check-sources,source-date,source-independence}.ts` `tools/vendor-drift/{content,extract,locator}.ts` `tools/build/registry-shards.ts` `tools/rules/{lifecycle-declaration,rule-cases}.ts` `tools/docs/markdown.ts` `tools/release/{data-changelog,prepare}.ts` `tools/safety/{anomaly,budget,git}.ts` `tools/rule-checks/gates.ts` `tools/coverage/runtimes.ts` `tools/importers/{diff,html,readable,registry-text,vendor-lines}.ts`
 - **Needs merged first:** E10.0
 - **Gate:** the ported tests of these modules pass with unchanged inputs and expected values.
+- **Split from the website:** the signed release and release log reader, from `tools/site-data/{release,releases}.ts`.
 
 ### E10a Importers: npm, PyPI, declarations
 
@@ -202,6 +203,7 @@ and `.py` files, not data, at `b86c314bc`.
 - **Owns** (7,035 lines): `tools/importers/{actions-archived,ci-images-1,cle,cle-parse,container,container-tag-history,container-tags,container-tags-capture,database-1,database-2,github-actions,github-actions-candidates,helm-deprecated,image-variants,jvm-images,jvm-vendors,kubernetes-1,kubernetes-2,kubernetes-gates,managed-calendars,managed-draft,repository-archived,runner-images,server-software,serverless-1,serverless-2,shell-1,terraform-1,terraform-2,terraform-3,terraform-schema,terraform-schema-diff}.ts` `tools/importers/cle-feeds.json` `tools/importers/container-lines.json` `tools/importers/terraform-providers.json` `tools/importers/selection/{actions-top,helm-publishers}.ts` `tools/importers/selection/official-image-tag-history.json` `tools/importers/selection/official-image-tags.json` `tools/importers/selection/official-images-policy.json` `tools/importers/selection/rubygems-archived.json` `tools/importers/selection/swiftpm-archived.json` `tools/importers/selection/runner-announcements.json` `tools/importers/selection/actions-top.json` `tools/importers/managed/calendars.json`
 - **Needs merged first:** E10.0, E11a
 - **Gate:** as E10a.
+- **Split from the website:** the CLE schema check that `importers/cle-parse.ts` uses, from `tools/static-api/cle.ts`.
 
 ### E11b Evidence gates, and the five importers they form a cycle with
 
@@ -233,26 +235,28 @@ and `.py` files, not data, at `b86c314bc`.
 - **Needs merged first:** E10.0, E10a, E10b, E10c, E10d, E10e, E11a, E11b, E11c, E11d
 - **Gate:** the same verdict on every rule, on the known-bad fixtures and on the recorded pull requests.
 
-### E12a Site, static API, docs
+### E12a Docs and reports
 
-- **Owns** (8,121 lines): `tools/site-data/` `tools/static-api/` `tools/cards/` `tools/docs/` `tools/chokepoints/` `tools/ecosystem-report/`
-- **Needs merged first:** E10.0, E10a, E10e, E11a, E11d
-- **Gate:** site data and static API are identical to the TypeScript output for the same commit.
+- **Owns** (1,633 lines): `tools/docs/` `tools/chokepoints/` `tools/ecosystem-report/`
+- **Needs merged first:** E10e, E11a, E11d
+- **Gate:** the docs pages, numbers and reports are identical to the TypeScript output for the same commit.
+- **Split from the website:** the rule lookup and slugs `docs/tide-report.ts` uses, from `tools/site-data/{rules,slug}.ts`. The report's card is still drawn by the site builder's renderer (`--site-tools`), so that step changes with the builder.
 
 ### E12b Release, benchmarks, evals
 
 - **Owns** (8,574 lines): `tools/tree-accuracy/` `tools/release/` `tools/scorecard/` `tools/workflows/` `tools/bench/` `tools/docs-examples/` `tools/build/` `bench/` `evals/`
 - **Needs merged first:** E10a, E10e, E11a, E11d, E11e, E12a
 - **Gate:** release bundles, delta and changelog are identical to the TypeScript output for the same commit.
+- **Split from the website:** the two files `data-release.yml` commits for the library, `--rule-routes-out` (from `tools/site-data/{slug,routes,public-rule-routes}.ts` and `slugs.lock.json`) and `--cutoff-module` (from `tools/site-data/cutoff.ts`). The Rust build embeds the first. The slugs must stay equal to the site's page addresses, so the gate compares both.
 
 ### Delete instead of porting
 
 Waiting for the maintainer's approval. Nothing is deleted before E13, because `main` still runs the TypeScript. If a
-row is refused, its files go to the package that owns their folder. 4,687 lines in all.
+row is refused, its files go to the package that owns their folder. 4,610 lines in all.
 
 | Files | Why | What else changes when they go |
 | --- | --- | --- |
-| `tools/build/{annotate-jsr-types,build-ecosystem-modules,pack-compact,pack-minify,pack-registry,verify-packed-archives}.ts`, `tools/site-data/pack-routes.ts` | only build the npm and JSR TypeScript package | `contrib/proof.ts` and `safety/importer.ts` drop their packing step |
+| `tools/build/{annotate-jsr-types,build-ecosystem-modules,pack-compact,pack-minify,pack-registry,verify-packed-archives}.ts` | only build the npm and JSR TypeScript package | `contrib/proof.ts` and `safety/importer.ts` drop their packing step |
 | `tools/bench/{size,size-budget,bundle-size}.ts` | measure the npm tarball and the Worker bundle | `safety/importer.ts` loses its size gate; E11e needs a limit on the Rust binary or data instead |
 | `tools/bench/{bench-compare,mcp-start-baseline,mcp-start-ci-check}.ts`, `bench/*.bench.ts`, `bench/{harness,run}.ts`, `bench/fixtures/scale.ts` | benchmark the TypeScript library and CLI | Rust benchmarks start from nothing |
 | `bench/{dependency-graph,line-index}.ts` | one-off measurements behind two format decisions | none |
@@ -268,9 +272,101 @@ row is refused, its files go to the package that owns their folder. 4,687 lines 
 | `tools/release/measure-incremental-updates.ts` | one measurement, already recorded | its test goes with it |
 | `tools/conformance/edge-inventory.ts`, `tools/workflows/inventory.ts`, `tools/contracts/extension-audit.ts` | manual one-off inventories | a line each in `conformance/README.md` and `CONTRIBUTING.md`, the `audit:extensions` script |
 
+## Website: set aside
+
+The website is not part of the rewrite, because the site builder will probably change. These files are neither ported
+nor deleted. They stay in TypeScript, `deploy-site.yml` keeps deploying the site, and the static API addresses keep
+answering.
+
+- **Owns** (6,719 lines): `tools/site-data/` `tools/static-api/` `tools/cards/` `tools/docs/{declared-badge,docs-inventory}.ts`
+
+A tool counts as part of the website when only the site uses what it makes. Tools that write Markdown pages committed
+to the repository (accuracy, coverage, gaps, pipeline, tide report, `llms.txt`) are not: any site builder reads those.
+`chokepoints/rank.ts` also feeds the ecosystem report, so it stays in E12a.
+
+### Tools split between the site and the pipeline
+
+The named mode stays in TypeScript for the site. The rest is ported by the package that owns the file.
+
+| Tool | Stays for the site |
+| --- | --- |
+| `coverage/runtimes.ts`, `coverage/actions.ts` | `--write-docs`, which `deploy-site.yml` runs before the build |
+| `docs/docs-numbers.ts` | `site` (`deploy-site.yml`, the site doctor in `ci.yml`) |
+| `docs/docs-public.ts` | `--built`; the check of GitHub, npm and the homepage is ported |
+| `safety/summary.ts` | `public` |
+| `precision/page.ts` | `public` |
+| `gap-discovery/page.ts` | the check of the published page it runs when called directly |
+| `site-data/`, `static-api/cle.ts` | the reverse case: the parts named under E10d, E11a, E12a and E12b are ported |
+
+`release/accept.ts` runs `static-api/smoke.ts`. The Rust version keeps running it with Node.
+
+### TypeScript the site still needs after E13
+
+The website tools and the site modes above import these files from outside the website. E13 keeps them, their tests and
+a TypeScript build for them. It may first cut a split tool down to its site mode, which shortens this list:
+
+`accuracy/{compare,ebb-side,fetch}.ts`; `chokepoints/rank.ts`; `coverage/{actions,runtimes}.ts`; `docs/{docs-numbers,docs-public,markdown}.ts`; `gap-discovery/page.ts`; `importers/{canonical,declared-index,endoflife-candidates,endoflife,line-states,npm-candidates,npm,nuget-deprecation,pypi-candidates,pypi-inactive,pypi-requirements,pypi,registry-crawl,registry-text,types}.ts`; `importers/kit/{cache,http}.ts`; `metrics/header.ts`; `precision/{page,report,route,sample,verify-frameworks,verify-lines,verify-manual,verify-models,verify-registry,verify-scattered,verify-vendor}.ts`; `process/exec.ts`; `release/build-dependency-graph.ts`; `rules/rule-cases.ts`; `safety/{accuracy,git,precision-gate,summary}.ts`; `top-packages/{build,dumps,sources}.ts`.
+
+### Imports from `src/`
+
+Everything those files import from `src/`, checked against the published `@velella/ebb` 0.3.4.
+
+Exported, so only the import path changes:
+
+| Import from | Names |
+| --- | --- |
+| `@velella/ebb` | `DependencyGraph`, `DependencyPathStep`, `DependencyRelease`, `EvidenceSource`, `LifecycleEvent`, `LineIndex`, `Provenance`, `RegistryV2Rule`, `ReleaseLine`, `ReleaseLineState`, `ReplacementItem`, `RuntimeSupport`, `TreeAtDateNode`, `UnmaintainedEvidence`, `createEbb`, `oldLineIntroducers`, `openDependencyGraph`, `openLineIndex`, `recent`, `resolveTreeAtDate`, `rulesFor`, `sourcesOf`, `supportedVersions`, `toICal`, `upcoming` |
+| `@velella/ebb/browser` | `BUNDLED_ECOSYSTEMS`, `DEFAULT_STATIC_API_BASE_URL`, `purlToApiPath` |
+| `@velella/ebb/compat` | `CompatibilityTable`, `ImageVariantTable`, `baseImageOf`, `createCompatibilityReader`, `resolveEvidence`, `supports` |
+| `@velella/ebb/data` | `BUNDLED_ECOSYSTEMS`, `VerifiedDataBundle`, `compareBundleVersions`, `configureActiveData`, `defaultCacheDirectory`, `getActiveDataSync`, `reviewedThrough`, `routeIdsDigest`, `verify`, `verifyArtifactSignature` |
+| `@velella/ebb/data/load` | `purlToEcosystems` |
+| `@velella/ebb/domain` | `MigrationGuidance` |
+| `@velella/ebb/forecast` | `EolPrediction`, `PredictionTable`, `addDays`, `addMonths`, `isDatedEnd` |
+| `@velella/ebb/purl` | `PurlError`, `VersConstraint`, `VersError`, `createCanonicalAliases`, `formatPurl`, `formatVers`, `normalizePurl`, `parsePurl`, `parseVers`, `pep440Scheme`, `purlIdentity`, `validateVersVersions`, `versContains`, `versionScheme` |
+| `@velella/ebb/registry` | `DEFAULT_MAX_REVIEW_AGE_DAYS`, `RegistryV2`, `deadlineForVersion`, `isBrowserSymbolRule`, `isComponentRule`, `isIsoDate`, `isRegistryFile`, `isSourceUsageRule`, `registryV2Issues`, `validateRegistryV2` |
+| `@velella/ebb/sbom` | `exportCle`, `readSbom` |
+
+**Not exported** (28 names):
+
+| Module | Names | Used by |
+| --- | --- | --- |
+| `src/check-core.ts` | `normalizeVersionInput` | `site-data/explorer.ts` |
+| `src/confidence.ts` | `confidenceOf` | `static-api/generate.ts` |
+| `src/data-release-log.ts` | `ReleaseLogEntry`, `verifyReleaseLog` | `site-data/pages.ts`, `site-data/releases.ts`, `static-api/generate.ts` |
+| `src/data-update/runtime-support.ts` | `checkRuntimeSupport` | `site-data/pages.ts` |
+| `src/data-update/unmaintained.ts` | `visibleUnmaintained` | `site-data/pages.ts` |
+| `src/data-update/unpatched.ts` | `unpatchedAfterEol` | `site-data/pages.ts` |
+| `src/dependency-graph.ts` | `dependencyGraphLimits`, `isDependencyHistory`, `isDependencyRecord` | `release/build-dependency-graph.ts` |
+| `src/dependency-tree.ts` | `dependencyPurl` | `site-data/xray/badges.ts` |
+| `src/export/ical.ts` | `latestReview` | `static-api/calendar.ts` |
+| `src/line-states.ts` | `releaseLineOf` | `importers/line-states.ts`, `importers/registry-crawl.ts`, `release/build-dependency-graph.ts`, `site-data/time-slider/model.ts`, `site-data/xray/build.ts` |
+| `src/purl-alias.ts` | `genericRuleAlias`, `registeredRuleAlias` | `rules/rule-cases.ts`, `site-data/pages.ts`, `site-data/slug.ts` |
+| `src/release-history.ts` | `releaseHistoryFor` | `site-data/version-picker.ts` |
+| `src/rule-versions.ts` | `releaseLineFromVers`, `ruleCoversLineRange` | `accuracy/ebb-side.ts`, `coverage/runtimes.ts`, `site-data/pages.ts`, `static-api/cards.ts`, `static-api/eoldate.ts` |
+| `src/site-routes.ts` | `PackedRoutes`, `deriveRuleSlug` | `site-data/pack-routes.ts`, `site-data/routes.ts`, `site-data/slug.ts` |
+| `src/support-context.ts` | `SupportContextData` | `importers/types.ts` |
+| `src/validate/declaration.ts` | `Declaration`, `manifestComponent`, `milestoneNames` | `importers/declared-index.ts`, `static-api/declared-badge.ts` |
+| `src/vers/index.ts` | `getCompiledVers` | `accuracy/ebb-side.ts` |
+| `src/vers/semver.ts` | `compareStrictSemver`, `isValidStrictSemver` | `chokepoints/rank.ts`, `importers/npm.ts` |
+| `src/version.ts` | `VERSION` | `static-api/openapi.ts` |
+
+Other ties to `src/` that are not imports:
+
+- `deploy-site.yml` regenerates `src/mcp/resources/cutoff-data.ts`, rebuilds, and runs tests that compare the site
+  with the MCP server built from `src/`.
+- `site-data/pack-routes.ts` writes `src/public-rule-routes.json` for the TypeScript package build. It has no use after
+  E13.
+- `crates/ebb/build.rs` reads `tools/site-data/public-rule-routes.ts`. That file stays where it is.
+- `static-api/openapi.ts` publishes `VERSION`, which becomes the version of the 0.3.x package.
+
+## Cutover
+
 ### E13 Cutover
 
-- Remove the TypeScript, move `latest` to the Rust build in a major version, update the docs and `AGENTS.md`.
+- First, the website tools switch to the published `@velella/ebb` 0.3.x package, under [Website: set aside](#website-set-aside).
+  The names listed there as not exported need a 0.3.x release that exports them, or a copy under `tools/`. Do this while
+  `src/` still exists, and deploy the site once from the switched tools.
+- Remove the TypeScript except what the website needs, move `latest` to the Rust build in a major version, update the docs and `AGENTS.md`.
 - **Gate:** every gate above is green on the release commit. Offing stays on `@velella/ebb` 0.3.x, so the cutover does not wait for it.
 - **Needs:** the maintainer's explicit go-ahead.
 
