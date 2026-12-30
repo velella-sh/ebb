@@ -315,12 +315,32 @@ fn the_signed_release_log_is_verified_and_must_name_the_bundle() {
     );
 }
 
+fn copy(from: &Path, to: &Path) {
+    std::fs::create_dir_all(to).unwrap();
+    for entry in std::fs::read_dir(from).unwrap() {
+        let entry = entry.unwrap();
+        let target = to.join(entry.file_name());
+        if entry.file_type().unwrap().is_dir() {
+            copy(&entry.path(), &target);
+        } else {
+            std::fs::copy(entry.path(), target).unwrap();
+        }
+    }
+}
+
 #[test]
 fn the_repository_passes_its_own_checks() {
     let root = root().canonicalize().unwrap();
-    let cases = check_cases(&root, None).unwrap();
+    // The sharded ecosystems have no committed `registry/<name>.json`, so assemble them in a copy.
+    let data = Path::new(env!("CARGO_TARGET_TMPDIR")).join("repository");
+    let _ = std::fs::remove_dir_all(&data);
+    for folder in ["registry", "cases", "tools/coverage/expected"] {
+        copy(&root.join(folder), &data.join(folder));
+    }
+    build_registries(&data).unwrap();
+    let cases = check_cases(&data, None).unwrap();
     assert!(cases.checked > 7000 && cases.failures.is_empty());
-    assert!(check_runtime_coverage(&root).unwrap().complete);
+    assert!(check_runtime_coverage(&data).unwrap().complete);
     // Windows paths are not what the link check reads.
     if cfg!(unix) {
         let text = root.to_string_lossy();
