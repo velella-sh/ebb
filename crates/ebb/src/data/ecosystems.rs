@@ -1,8 +1,7 @@
-//! Stub for `src/data/ecosystems.ts`.
-//!
-//! Types to port: BundledEcosystem.
-//!
-//! Data to port: BUNDLED_ECOSYSTEMS.
+//! Ported from `src/data/ecosystems.ts`. The generated modules under `ecosystems/` are browser bundling artifacts;
+//! the crate embeds the registries through `build.rs`.
+
+include!("ecosystem_names.rs");
 
 pub mod ai_models;
 pub mod android;

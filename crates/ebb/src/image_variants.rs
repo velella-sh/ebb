@@ -1,20 +1,18 @@
 //! Ported from `src/image-variants.ts`. Results stay `Value` so their keys keep the order of the table.
-//!
-//! shortcut: the tables are embedded from the repository root, so the crate cannot be packaged alone yet;
-//! package E2 owns embedding data.
 
+use crate::data::bundled_data::bundled_text;
 use serde_json::{Map, Value, json};
 use std::sync::LazyLock;
 
-fn rows(table: &str) -> Vec<Value> {
-    let mut table: Value = serde_json::from_str(table).expect("a bundled table is JSON");
+fn rows(path: &str) -> Vec<Value> {
+    let text = bundled_text(path).expect("build.rs embeds the table");
+    let mut table: Value = serde_json::from_str(&text).expect("a bundled table is JSON");
     serde_json::from_value(table["rows"].take()).expect("a bundled table has rows")
 }
 
 static VARIANTS: LazyLock<Vec<Value>> =
-    LazyLock::new(|| rows(include_str!("../../../registry/tables/image-variants.json")));
-static CODENAMES: LazyLock<Vec<Value>> =
-    LazyLock::new(|| rows(include_str!("../../../registry/tables/codenames.json")));
+    LazyLock::new(|| rows("registry/tables/image-variants.json"));
+static CODENAMES: LazyLock<Vec<Value>> = LazyLock::new(|| rows("registry/tables/codenames.json"));
 
 fn unknown() -> Value {
     json!({ "status": "unknown" })
