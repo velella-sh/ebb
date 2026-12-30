@@ -85,3 +85,5 @@ pub mod validate;
 pub mod verify;
 pub mod vers;
 pub mod version;
+
+// CI gate demo: Rust only.
