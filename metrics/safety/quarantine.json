@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52674960242,
+  "lastRun": 52681688985,
   "events": [
     {
       "at": "2026-12-23T15:52:55.464Z",
@@ -328,6 +328,24 @@
       "reasons": [
         "publisher spike: www.nuget.org"
       ]
+    },
+    {
+      "at": "2026-12-30T11:13:54.498Z",
+      "run": "52681688985",
+      "event": "confirmed",
+      "hash": "45fd15e43fcd7b5b8daa933c44697dbf26e8a17470a07907f4a512569c845745",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
+    },
+    {
+      "at": "2026-12-30T11:13:54.498Z",
+      "run": "52681688985",
+      "event": "held",
+      "hash": "45fd15e43fcd7b5b8daa933c44697dbf26e8a17470a07907f4a512569c845745",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
@@ -335,7 +353,7 @@
     "changed": "dotnet.package.aspire-hosting-orchestration-linux-x64.250732f61c00.deprecated-8-0-0"
   },
   "pending": {
-    "hash": "3446dddfe70aeccc97cd582418305966b91518d35c7277a36608016cc031b222",
+    "hash": "45fd15e43fcd7b5b8daa933c44697dbf26e8a17470a07907f4a512569c845745",
     "confirmed": false,
     "items": {
       "dotnet.package.a3-backend-persistence.1e807c0f985f.deprecated-2-0-9": "1836110cefae4bb7",
@@ -699,6 +717,7 @@
       "dotnet.package.dynamodbgenerator.deprecated-0-0-0": "4512cdcf813b95ff",
       "dotnet.package.dynamsoft-barcodereaderbundle-maui.b8b820587fd8.deprecated-10-2-1100": "a2ce4b525c83c452",
       "dotnet.package.dynamsoft-barcodereaderbundle-maui.b8b820587fd8.deprecated-10-4-2002": "bc6ff05b2e4c9783",
+      "dotnet.package.easybox.deprecated-1-1-4": "aab1b389a88c40c4",
       "dotnet.package.ecng-compilation-all.73054cb969d9.deprecated-1-0-0": "8dbaad6f1c004701",
       "dotnet.package.editorjsontohtmlconverter.deprecated-1-0-0-4": "1ecd90793c82845b",
       "dotnet.package.egonsofthu-extensions-bcl.3732ff46c981.deprecated-1-0-0": "394e24fc35168d2a",
@@ -719,7 +738,7 @@
       "dotnet.package.energyassembly.deprecated-2-50325-2": "cbcc51cd3e99ccd9",
       "dotnet.package.enterprisedb-edbclient.7aa266c78212.deprecated-7-0-6-2": "d77a13dbdba7304a",
       "dotnet.package.entityframeworkcore-crypto-dataencryption.feabc0171783.deprecated-10-0-0": "623d11a06b8d50e9",
-      "dotnet.package.entityframeworkcore-crypto-dataencryption.feabc0171783.deprecated-8-0-0": "ba1466ab95b59497",
+      "dotnet.package.entityframeworkcore-crypto-dataencryption.feabc0171783.deprecated-8-0-0": "84a12e145f078742",
       "dotnet.package.epplus-extensions.9200c8af0b4b.deprecated-2-0-1": "9e5aa099618590d7",
       "dotnet.package.epsitec-zouflow.5367a9090937.deprecated-1-0-0-2244": "132fccf8eb7e3d07",
       "dotnet.package.epsitec-zouflow.5367a9090937.deprecated-1-3-0-2247": "9d31137e49b6cdc7",
@@ -785,6 +804,7 @@
       "dotnet.package.fli.deprecated-0-6-0": "bc24b990df3f1137",
       "dotnet.package.flowwrightapi10.deprecated-10-6-3-1": "ae81a817ad7cb031",
       "dotnet.package.fluentassertions-web.f922a4076a8d.deprecated-1-0-32": "7230909c0507f8f2",
+      "dotnet.package.fluentdata-core.0404add74be8.deprecated-6-1-1": "f988232ab1fe64ca",
       "dotnet.package.fluenthttpclient.deprecated-1-0-0": "f95e16027de61ce8",
       "dotnet.package.fluentify.deprecated-1-0-0": "920261c9625b11f4",
       "dotnet.package.fmt-models-assets.4f58dad4d457.deprecated-2025-3-5-1624": "d1da279d751ed7b0",
@@ -1444,6 +1464,7 @@
       "dotnet.package.mindbox-yandextracker.c1522bfaaeca.deprecated": "7ec79988af475cc5",
       "dotnet.package.minitwitch-irc.c5845a4c6a0b.deprecated-1-0-0": "06510a627c1643a1",
       "dotnet.package.minitwitch-irc.c5845a4c6a0b.deprecated-1-2-4": "8515b92594381905",
+      "dotnet.package.miniuow.deprecated-1-0-0": "7bb141e312d80032",
       "dotnet.package.miniword.deprecated-0-0-0": "bb149ebddeb813c5",
       "dotnet.package.mintplayer-sourcegenerators-attributes.92910aa7b887.deprecated-11-0-0": "d54c9c23ad0cabc2",
       "dotnet.package.mintplayer-sourcegenerators.c92077d181c2.deprecated-10-21-1": "7f139af7032e12aa",
