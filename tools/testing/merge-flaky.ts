@@ -31,3 +31,5 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   );
   writeFileSync(output, `${JSON.stringify(merged, null, 2)}\n`);
 }
+
+// CI gate demo: TypeScript only.
