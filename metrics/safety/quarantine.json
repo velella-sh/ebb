@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52674960242,
+  "lastRun": 52681688985,
   "events": [
     {
       "at": "2026-12-23T15:59:24.571Z",
@@ -328,20 +328,35 @@
         "publisher spike: github.com/charmbracelet",
         "publisher spike: go.opentelemetry.io/collector"
       ]
+    },
+    {
+      "at": "2026-12-30T08:45:17.794Z",
+      "run": "52681688985",
+      "event": "confirmed",
+      "hash": "5fd8aad13e61824ad2d20617f81f83941cb5369319c431c78410ec77d969c21a",
+      "reasons": [
+        "publisher spike: github.com/charmbracelet",
+        "publisher spike: go.opentelemetry.io/collector"
+      ]
+    },
+    {
+      "at": "2026-12-30T08:45:17.794Z",
+      "run": "52681688985",
+      "event": "held",
+      "hash": "5fd8aad13e61824ad2d20617f81f83941cb5369319c431c78410ec77d969c21a",
+      "reasons": [
+        "publisher spike: github.com/charmbracelet",
+        "publisher spike: go.opentelemetry.io/collector"
+      ]
     }
   ],
   "resumeAfterFailures": {
     "changed": "go.module.cloud.google.com.go.storage.retracted"
   },
   "pending": {
-    "hash": "df67170fb21c27891741948f9b7cb5bf62cb289037662d0ebb7352c6da886db1",
+    "hash": "5fd8aad13e61824ad2d20617f81f83941cb5369319c431c78410ec77d969c21a",
     "confirmed": false,
     "items": {
-      "go.module.github.com.datadog.dd.trace.go.contrib.confluentinc.confluent.kafka.go.kafka.v2.retracted": "db73e2b21a3d2bc2",
-      "go.module.github.com.datadog.dd.trace.go.contrib.confluentinc.confluent.kafka.go.kafka.v2.v2.retracted": "e9ce92bd11a78d5a",
-      "go.module.github.com.datadog.dd.trace.go.contrib.database.sql.v2.retracted": "8f8783c94ee21b92",
-      "go.module.github.com.datadog.dd.trace.go.contrib.dimfeld.httptreemux.v5.v2.retracted": "41ebc5db65421269",
-      "go.module.github.com.datadog.dd.trace.go.contrib.elastic.go.elasticsearch.v6.v2.retracted": "c91aca75b239a0d8",
       "go.module.github.com.datadog.dd.trace.go.contrib.emicklei.go.restful.v3.v2.retracted": "35c88eeaf524b621",
       "go.module.github.com.datadog.dd.trace.go.contrib.envoyproxy.go.control.plane.v2.retracted": "ec65aff683fdb8cc",
       "go.module.github.com.datadog.dd.trace.go.contrib.gin.gonic.gin.v2.retracted": "19a7c7ce0d54e37b",
@@ -394,7 +409,7 @@
       "go.module.github.com.hajimehoshi.oto.v2.deprecated": "b78153c77e61de59",
       "go.module.github.com.hajimehoshi.oto.v2.retracted": "fbad036c242b4a18",
       "go.module.github.com.heimdalr.dag.retracted": "2c689dd334787021",
-      "go.module.github.com.huandu.go.sqlbuilder.retracted": "3f8473db27a4a4fd",
+      "go.module.github.com.huandu.go.sqlbuilder.retracted": "204707676834896a",
       "go.module.github.com.ikawaha.kagome.dict.ipa.retracted": "246302fb245878c7",
       "go.module.github.com.ikawaha.kagome.dict.retracted": "e68b7f89ae4d7401",
       "go.module.github.com.ikawaha.kagome.dict.uni.retracted": "6710f49e168a00ff",
@@ -509,6 +524,11 @@
       "go.module.github.com.datadog.dd.trace.go.contrib.aws.aws.sdk.go.v2.v2.retracted": "e4bee7dc15c7780c",
       "go.module.github.com.datadog.dd.trace.go.contrib.bradfitz.gomemcache.v2.retracted": "aedbb03781f518fa",
       "go.module.github.com.datadog.dd.trace.go.contrib.cloud.google.com.go.pubsub.v1.v2.retracted": "fbd9fc9066d008cf",
+      "go.module.github.com.datadog.dd.trace.go.contrib.confluentinc.confluent.kafka.go.kafka.v2.retracted": "db73e2b21a3d2bc2",
+      "go.module.github.com.datadog.dd.trace.go.contrib.confluentinc.confluent.kafka.go.kafka.v2.v2.retracted": "e9ce92bd11a78d5a",
+      "go.module.github.com.datadog.dd.trace.go.contrib.database.sql.v2.retracted": "8f8783c94ee21b92",
+      "go.module.github.com.datadog.dd.trace.go.contrib.dimfeld.httptreemux.v5.v2.retracted": "41ebc5db65421269",
+      "go.module.github.com.datadog.dd.trace.go.contrib.elastic.go.elasticsearch.v6.v2.retracted": "c91aca75b239a0d8",
       "go.module.github.com.datadog.dd.trace.go.v2.retracted": "b1643a7c19e388aa",
       "go.module.github.com.datadog.go.sqllexer.retracted": "61994fd6c6f75752",
       "go.module.github.com.deepmap.oapi.codegen.deprecated": "ff82597fa3f47bf9",
@@ -612,7 +632,7 @@
       "go.module.github.com.u.root.u.root.retracted": "fec801daf0d479e1",
       "go.module.github.com.uudashr.gocognit.retracted": "84ab94063b8a7fb2",
       "go.module.github.com.vektah.gqlparser.v2.retracted": "f3e98329a0cb71d0",
-      "go.module.github.com.volcengine.volcengine.go.sdk.retracted": "d60244cd8ef6c8fa",
+      "go.module.github.com.volcengine.volcengine.go.sdk.retracted": "825cdb4498e406d8",
       "go.module.github.com.wi2l.jsondiff.retracted": "1e96bb4f29b52b41",
       "go.module.github.com.xanzy.go.gitlab.deprecated": "1534445fd67e317c",
       "go.module.github.com.yandex.cloud.go.sdk.v2.retracted": "6c5447fafe65b0dc",
