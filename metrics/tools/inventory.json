@@ -4778,6 +4778,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/release/rust-npm.ts",
+      "callers": [
+        ".github/workflows/rust-release.yml",
+        "tests/rust-release.test.ts"
+      ],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/release/sync-patch-version.ts",
       "callers": [
         ".github/workflows/data-release.yml",
