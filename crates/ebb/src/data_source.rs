@@ -235,6 +235,15 @@ impl DataLoader for ActiveData {
     fn has_registry_owners(&self) -> bool {
         true
     }
+
+    fn snapshot(&self) -> Option<(String, String, Option<String>)> {
+        let info = &self.info;
+        Some((
+            info.source.to_owned(),
+            info.version.clone(),
+            info.content_digest.clone(),
+        ))
+    }
 }
 
 pub fn cached_bundle_directory(cache: &str, version: &str) -> PathBuf {

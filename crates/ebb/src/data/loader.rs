@@ -19,6 +19,11 @@ pub trait DataLoader: Send + Sync {
     fn has_registry_owners(&self) -> bool {
         false
     }
+
+    /// `(source, version, content digest)` of the data, for loaders that know it.
+    fn snapshot(&self) -> Option<(String, String, Option<String>)> {
+        None
+    }
 }
 
 fn ecosystem_of(path: &str) -> &str {

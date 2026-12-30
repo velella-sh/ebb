@@ -95,6 +95,8 @@ fn main() {
     for path in [
         "registry/github-actions-shas.json",
         "data/sigstore-trusted-root.json",
+        "registry/sources.lock.json",
+        "registry/tables/predictions.json",
     ] {
         embed(path, &read(path), &out);
     }
