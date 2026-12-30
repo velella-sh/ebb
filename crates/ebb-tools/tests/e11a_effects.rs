@@ -1,11 +1,17 @@
 //! The ported tests that need a server, a fake or the repository itself.
 
 use chrono::{DateTime, Utc};
+use ebb_tools::build::registry_shards::{
+    Parts, SHARD_LIMIT, assemble, build_registries, is_sharded, write_registry,
+};
 use ebb_tools::coverage::runtimes::check_runtime_coverage;
 use ebb_tools::docs::markdown::{check_internal_links, get_markdown_files};
 use ebb_tools::http::{Request, Response, Wire};
+use ebb_tools::importers::readable::readable_when_empty;
+use ebb_tools::importers::{Context, Drafted, FetchOptions, Importer, Output};
 use ebb_tools::release::signed::{SiteReleaseInput, read_site_registries, read_site_release_log};
 use ebb_tools::rules::rule_cases::check_cases;
+use ebb_tools::safety::budget::fit_package_budget;
 use ebb_tools::sources::check_sources::*;
 use serde_json::{Value, json};
 use std::io::{BufRead, BufReader, Write};
@@ -321,5 +327,156 @@ fn the_repository_passes_its_own_checks() {
         let mut files = vec![format!("{text}/README.md")];
         files.extend(get_markdown_files(&format!("{text}/docs")).unwrap());
         assert_eq!(check_internal_links(&files, &text).unwrap(), []);
+    }
+}
+
+fn shard_text(value: Value) -> String {
+    let mut document = json!({ "schemaVersion": "ebb.registry.v2", "ecosystem": "npm" });
+    for (key, part) in value.as_object().unwrap() {
+        document[key] = part.clone();
+    }
+    serde_json::to_string_pretty(&document).unwrap() + "\n"
+}
+
+#[test]
+fn shards_keep_corrections_in_their_part_and_append_to_the_last() {
+    let directory = Path::new(env!("CARGO_TARGET_TMPDIR")).join("shards");
+    let _ = std::fs::remove_dir_all(&directory);
+    let shards = directory.join("registry/shards/npm");
+    std::fs::create_dir_all(&shards).unwrap();
+    let rule = |id: &str| json!({ "id": id, "ecosystem": "npm", "title": id });
+    let write = |name: &str, value| std::fs::write(shards.join(name), shard_text(value)).unwrap();
+    write(
+        "01-first.json",
+        json!({ "rules": [rule("npm.a.one")], "unmaintained": [{ "purl": "pkg:npm/a" }],
+                "supportContext": { "claims": [{ "id": "npm.a.claim" }] } }),
+    );
+    write("02-second.json", json!({ "rules": [rule("npm.b.one")] }));
+    build_registries(&directory).unwrap();
+    let path = directory.join("registry/npm.json");
+    let read = |file: &Path| -> Value {
+        serde_json::from_str(&std::fs::read_to_string(file).unwrap()).unwrap()
+    };
+    assert!(is_sharded(&path));
+    assert_eq!(read(&path)["rules"].as_array().unwrap().len(), 2);
+
+    let mut corrected = rule("npm.a.one");
+    corrected["title"] = json!("corrected");
+    let updated = shard_text(json!({
+        "rules": [corrected, rule("npm.b.one"), rule("npm.c.one")],
+        "unmaintained": [{ "purl": "pkg:npm/a" }, { "purl": "pkg:npm/c" }],
+        "runtimeSupport": [{ "purl": "pkg:npm/b" }],
+        "supportContext": { "claims": [{ "id": "npm.a.claim" }, { "id": "npm.b.claim" }] },
+    }));
+    write_registry(&path, &updated).unwrap();
+    assert_eq!(
+        read(&shards.join("01-first.json"))["rules"][0]["title"],
+        "corrected"
+    );
+    assert_eq!(
+        read(&shards.join("02-second.json"))["rules"][1]["id"],
+        "npm.c.one"
+    );
+
+    let reordered = shard_text(json!({ "rules": [rule("npm.b.one"), rule("npm.a.one")] }));
+    let refused = |result: ebb_tools::Result<()>, part: &str| {
+        let message = result.unwrap_err().0;
+        assert!(message.contains(part), "{message}");
+    };
+    refused(write_registry(&path, &reordered), "reorder");
+    let one = |name: &str, text: String| Parts::from_iter([(name.to_owned(), text)]);
+    refused(
+        assemble("npm", &Parts::new()).map(drop),
+        "Empty shard directory",
+    );
+    refused(
+        assemble("pypi", &one("a", updated)).map(drop),
+        "Inconsistent registry header",
+    );
+    let twice = shard_text(json!({ "rules": [rule("npm.a.one"), rule("npm.a.one")] }));
+    refused(
+        assemble("npm", &one("a", twice)).map(drop),
+        "duplicate rule",
+    );
+    let large = "é".repeat(SHARD_LIMIT / 2 + 1);
+    refused(assemble("npm", &one("a", large)).map(drop), "900 KiB");
+    std::fs::write(shards.join("notes.txt"), "").unwrap();
+    refused(build_registries(&directory), "Invalid shard path");
+}
+
+#[test]
+fn the_package_budget_defers_the_last_change_until_it_fits() {
+    let fit = |ids: &[String]| {
+        fit_package_budget(
+            ids,
+            |ids| Ok(ids.to_vec()),
+            |candidate: &Vec<String>| candidate,
+            |candidate| {
+                Ok(if candidate.len() > 1 {
+                    vec!["Packed size exceeds budget".to_owned()]
+                } else {
+                    Vec::new()
+                })
+            },
+        )
+        .unwrap()
+    };
+    let first = fit(&["b".to_owned(), "a".to_owned()]);
+    assert_eq!(
+        (first.candidate, &first.carried[..]),
+        (vec!["a".to_owned()], &["b".to_owned()][..])
+    );
+    assert_eq!(first.reasons, ["Packed size exceeds budget"]);
+    let second = fit(&first.carried);
+    assert_eq!(second.candidate, ["b"]);
+    assert!(second.carried.is_empty());
+}
+
+struct Stub(bool);
+
+impl Importer for Stub {
+    fn id(&self) -> &str {
+        "stub"
+    }
+    fn ecosystem(&self) -> &str {
+        "npm"
+    }
+    fn description(&self) -> &str {
+        ""
+    }
+    fn import(&self, _: &dyn Context) -> ebb_tools::Result<Output> {
+        let rules = if self.0 {
+            vec![Default::default()]
+        } else {
+            Vec::new()
+        };
+        Ok(Output::Drafts(Box::new(Drafted {
+            rules,
+            ..Drafted::default()
+        })))
+    }
+}
+
+struct NoNetwork;
+
+impl Context for NoNetwork {
+    fn now(&self) -> DateTime<Utc> {
+        Utc::now()
+    }
+    fn fetch_text(&self, _: &str, _: &FetchOptions) -> ebb_tools::Result<String> {
+        unreachable!()
+    }
+}
+
+#[test]
+fn an_empty_run_reports_the_rows_it_read() {
+    for (drafted, rows) in [(false, Some(2)), (true, None)] {
+        let output = readable_when_empty(Box::new(Stub(drafted)), 2)
+            .import(&NoNetwork)
+            .unwrap();
+        let Output::Drafts(output) = output else {
+            panic!("drafts")
+        };
+        assert_eq!(output.source_rows, rows);
     }
 }

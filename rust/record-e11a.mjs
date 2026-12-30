@@ -188,6 +188,8 @@ try {
 // The first distinct calls of each function, so the fixture stays readable.
 const kept = new Map();
 for (const line of readFileSync(log, "utf8").split("\n").filter(Boolean)) {
+  // Recorded pages carry maintainers' addresses; the fixture does not need them.
+  if (/[\w.+-]+@(gmail|outlook|hotmail|yahoo|proton)\.[a-z]+/.test(line)) continue;
   const name = JSON.parse(line).f;
   const calls = kept.get(name) ?? new Set();
   if (calls.size < 30) calls.add(line);
