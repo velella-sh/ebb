@@ -17,7 +17,12 @@ mod e10d;
 mod e10e;
 
 pub mod checkpoint;
+pub mod diff;
+pub mod html;
+pub mod readable;
+pub mod registry_text;
 pub mod summary;
+pub mod vendor_lines;
 
 use crate::{Error, Result};
 use chrono::{DateTime, NaiveDate, Utc};
