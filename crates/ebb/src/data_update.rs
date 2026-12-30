@@ -19,6 +19,7 @@ use regex::Regex;
 use serde_json::{Map, Value};
 
 use crate::cache_paths::default_cache_directory;
+use crate::cli::node_fs_error;
 use crate::data_source::{
     ActiveData, BUNDLE_FILE, DataSourceOptions, cached_bundle_directory, resolve_active_data_sync,
 };
@@ -71,10 +72,9 @@ fn up_to_date(before: &ActiveData, cache: &str) -> Result<DataUpdateResult, EbbE
 fn read_file(path: impl AsRef<Path>, what: &str) -> Result<Vec<u8>, EbbError> {
     let path = path.as_ref();
     std::fs::read(path).map_err(|error| {
-        update_failed(format!(
-            "Could not read {what} at \"{}\": {error}",
-            path.display()
-        ))
+        let path = path.display().to_string();
+        let cause = node_fs_error(&error, &path).message;
+        update_failed(format!("Could not read {what} at \"{path}\": {cause}"))
     })
 }
 
@@ -172,6 +172,7 @@ impl Run<'_> {
             .clone()
             .unwrap_or_else(|| format!("{path}.sigstore.json"));
         let signature = std::fs::read(&signature_path).map_err(|error| {
+            let error = node_fs_error(&error, &signature_path).message;
             update_failed(format!(
                 "Could not read signature file at \"{signature_path}\": {error}. Signature file must be present alongside the bundle."
             ))

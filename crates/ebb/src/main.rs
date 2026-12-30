@@ -1,8 +1,7 @@
-fn main() {
-    // shortcut: no commands yet, package E6 replaces this with `cli::run_cli`.
-    eprintln!(
-        "ebb {}: the Rust CLI is not ported yet.",
-        velella_ebb::version::VERSION
-    );
-    std::process::exit(2);
+fn main() -> std::process::ExitCode {
+    let args: Vec<String> = std::env::args_os()
+        .skip(1)
+        .map(|arg| arg.to_string_lossy().into_owned())
+        .collect();
+    velella_ebb::bin::run(&args).into()
 }

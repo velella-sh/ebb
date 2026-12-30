@@ -1,29 +1,25 @@
-//! Stub for `src/bin.ts`.
+//! Ported from `src/bin.ts`: help and the version answer before anything else is read.
 //!
-//! Data to port: MIN_NODE_MAJOR.
+//! The Node version gate has no counterpart: the binary never starts Node.
 
-use crate::errors::EbbError;
-use serde_json::Value;
+use std::io::Write as _;
 
-/// TS: `nodeMajor(version: string = process.version): number`
-pub fn node_major(_version: Option<&str>) -> Result<f64, EbbError> {
-    todo!()
-}
+use crate::cli::help::HELP_TEXT;
+use crate::version::VERSION;
 
-/// TS: `readEnginesNodeRequirement(): string`
-pub fn read_engines_node_requirement() -> Result<String, EbbError> {
-    todo!()
-}
-
-/// TS: `unsupportedNodeMessage(required: string = readEnginesNodeRequirement(), version: string = process.version): string`
-pub fn unsupported_node_message(
-    _required: Option<&str>,
-    _version: Option<&str>,
-) -> Result<String, EbbError> {
-    todo!()
-}
-
-/// TS: `ensureNodeMeetsEngines(version: string = process.version): { ok: true } | { ok: false; message: string }`
-pub fn ensure_node_meets_engines(_version: Option<&str>) -> Result<Value, EbbError> {
-    todo!()
+/// The whole process: arguments in, exit code out.
+pub fn run(args: &[String]) -> u8 {
+    let flag = match args {
+        [flag] => Some(flag.as_str()),
+        _ => None,
+    };
+    let text = if matches!(flag, Some("--version" | "-v" | "version")) {
+        format!("ebb {VERSION}\n")
+    } else if args.is_empty() || matches!(flag, Some("--help" | "-h" | "help")) {
+        HELP_TEXT.to_owned()
+    } else {
+        return crate::cli::start_cli(args);
+    };
+    let _ = std::io::stdout().write_all(text.as_bytes());
+    0
 }
