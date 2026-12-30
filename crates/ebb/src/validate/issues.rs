@@ -1,21 +1,32 @@
-//! Stub for `src/validate/issues.ts`.
-//!
-//! Types to port: Issue, SchemaError, SchemaValidator.
+//! Ported from `src/validate/issues.ts`. The validators are [`super::schema`].
 
-use crate::errors::EbbError;
-use serde_json::Value;
+use serde::Serialize;
 
-/// TS: `standaloneValidators()`
-pub fn standalone_validators() -> Result<Value, EbbError> {
-    todo!()
+use super::schema::SchemaError;
+
+/// Field order is the order TypeScript serializes.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Issue {
+    pub id: String,
+    pub pointer: String,
+    pub message: String,
 }
 
-/// TS: `pointerSegment(value: string)`
-pub fn pointer_segment(_value: &str) -> Result<Value, EbbError> {
-    todo!()
+pub fn pointer_segment(value: &str) -> String {
+    value.replace('~', "~0").replace('/', "~1")
 }
 
-/// TS: `errorPointer({ instancePath, params }: SchemaError): string`
-pub fn error_pointer(_context: &Value) -> Result<String, EbbError> {
-    todo!()
+pub fn error_pointer(error: &SchemaError) -> String {
+    let key = [
+        "missingProperty",
+        "additionalProperty",
+        "unevaluatedProperty",
+    ]
+    .iter()
+    .find_map(|name| error.params.get(*name))
+    .and_then(|key| key.as_str());
+    match key {
+        Some(key) => format!("{}/{}", error.instance_path, pointer_segment(key)),
+        None => error.instance_path.clone(),
+    }
 }
