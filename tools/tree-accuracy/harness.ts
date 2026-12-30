@@ -265,18 +265,19 @@ function flatten(node: TreeAtDateNode, into: Set<string>) {
   return into;
 }
 
-async function compareRoot(
+export async function compareRoot(
   registry: TreeRegistry,
   name: string,
   asOf: string,
   graph: DependencyGraph,
+  resolve = resolveTreeAtDate,
 ): Promise<RootEvidence & { environment?: Record<string, string> }> {
   const cwd = await mkdtemp(join(tmpdir(), "ebb-tree-"));
   const result: RootEvidence = { registry, name, real: null, ours: [], issues: [] };
   try {
     const { real, edges, environment } = await installers[registry](name, asOf, cwd);
     result.real = real.sort();
-    const tree = await resolveTreeAtDate(graph, dependencyPurl(registry, name)!, {
+    const tree = await resolve(graph, dependencyPurl(registry, name)!, {
       asOf,
       ...(environment && { pythonEnvironment: environment }),
     });
