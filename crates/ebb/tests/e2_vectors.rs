@@ -235,3 +235,40 @@ fn a_published_bundle_verifies() {
         "The signature did not verify: digest mismatch"
     );
 }
+
+/// The cases of `tests/data-signature.test.ts`: one fault each, and both implementations answer in the same words.
+#[test]
+fn log_entries_are_checked_as_in_typescript() {
+    let file = read("tests/fixtures/sigstore/log-cases.json");
+    let policy: SignerPolicy = serde_json::from_value(file["policy"].clone()).unwrap();
+    let cases = file["cases"].as_array().unwrap();
+    assert!(cases.len() > 40);
+    for case in cases {
+        let answer = verify_artifact_signature(
+            text(&file["artifact"]).as_bytes(),
+            &case["bundle"].to_string(),
+            Some(&policy),
+            Some(case.get("trustedRoot").unwrap_or(&file["trustedRoot"])),
+        );
+        let refused = answer.err().map(|error| error.0);
+        assert_eq!(
+            refused.as_deref(),
+            case["refused"].as_str(),
+            "{}",
+            case["id"]
+        );
+    }
+}
+
+/// A published signature that carries another release file's genuine log entry.
+#[test]
+fn a_genuine_entry_of_another_file_is_refused() {
+    let log = bytes("conformance/fixtures/distribution/release-log.jsonl");
+    let mut bundle = read("conformance/fixtures/distribution/release-log.jsonl.sigstore.json");
+    verify_artifact_signature(&log, &bundle.to_string(), None, None).unwrap();
+    let data = read("tests/fixtures/published-bundles/ebb-data-2026.12.04.json.sigstore.json");
+    bundle["verificationMaterial"]["tlogEntries"] =
+        data["verificationMaterial"]["tlogEntries"].clone();
+    // That entry was also logged before this certificate was issued, which `sigstore-verify` notices first.
+    assert!(verify_artifact_signature(&log, &bundle.to_string(), None, None).is_err());
+}

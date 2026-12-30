@@ -77,6 +77,49 @@ test("a damaged or foreign signature file is refused with a clear reason", () =>
   refuses(() => verifyArtifactSignature(artifact, JSON.stringify(wrongDigest), cosign), /did not verify/);
 });
 
+interface LogCases {
+  artifact: string;
+  policy: typeof cosign;
+  trustedRoot: TrustedRoot;
+  cases: { id: string; refused?: string; trustedRoot?: TrustedRoot; bundle: unknown }[];
+}
+const fixture = async (path: string) => JSON.parse(await readFile(join(packageRoot, path), "utf8"));
+const outcome = (run: () => unknown) => {
+  try {
+    run();
+    return "accepted";
+  } catch (error) {
+    assert.ok(error instanceof DataSignatureError, String(error));
+    return error.message;
+  }
+};
+
+// crates/ebb/tests/e2_vectors.rs replays the same file, so both implementations give the same answers.
+test("the log entry must be authentic, belong to this signature and fall inside the certificate's validity", async () => {
+  const { artifact, policy, trustedRoot, cases } = (await fixture(
+    "tests/fixtures/sigstore/log-cases.json",
+  )) as LogCases;
+  assert.ok(cases.length > 40);
+  assert.deepEqual(
+    cases.map((item) => [
+      item.id,
+      outcome(() =>
+        verifyArtifactSignature(artifact, JSON.stringify(item.bundle), policy, item.trustedRoot ?? trustedRoot),
+      ),
+    ]),
+    cases.map((item) => [item.id, item.refused ?? "accepted"]),
+  );
+});
+
+test("a published signature carrying another release file's genuine log entry is refused", async () => {
+  const log = await readFile(join(packageRoot, "conformance/fixtures/distribution/release-log.jsonl"));
+  const bundle = await fixture("conformance/fixtures/distribution/release-log.jsonl.sigstore.json");
+  assert.equal(verifyArtifactSignature(log, JSON.stringify(bundle)).issuer, DATA_SIGNER.issuer);
+  const data = await fixture("tests/fixtures/published-bundles/ebb-data-2026.12.04.json.sigstore.json");
+  bundle.verificationMaterial.tlogEntries = data.verificationMaterial.tlogEntries;
+  refuses(() => verifyArtifactSignature(log, JSON.stringify(bundle)), /log entry is for another signature/);
+});
+
 test("a trusted root that knows none of the signing authorities refuses everything", () => {
   const empty = TrustedRoot.fromJSON({
     mediaType: "application/vnd.dev.sigstore.trustedroot+json;version=0.1",
@@ -107,8 +150,9 @@ test("refreshing the trusted root preserves the last valid root after a rejected
   const bundled = getTrustedRoot();
   t.after(resetTrustedRoot);
   const rootBytes = await readFile(join(packageRoot, "data/sigstore-trusted-root.json"));
-  const authorities = JSON.parse(rootBytes.toString("utf8")).certificateAuthorities;
+  const { tlogs, certificateAuthorities: authorities } = JSON.parse(rootBytes.toString("utf8"));
   const root = {
+    tlogs,
     certificateAuthorities: [
       {},
       { certChain: { certificates: [{ rawBytes: "" }, { rawBytes: "not-a-certificate" }] } },
