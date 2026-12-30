@@ -5,6 +5,7 @@ name: Rust release
 on:
   push:
     tags: ["rust-v*"]
+    branches: [rust-e8-release]
   pull_request:
     paths:
       - ".github/workflows/rust-release.yml"
