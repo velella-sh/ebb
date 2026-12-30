@@ -155,27 +155,31 @@ for (const value of anyString) {
   run("productNameQuery", [value], product.productNameQuery);
 }
 
+// The replay must not read files that change on their own, so the committed cases carry a sample of the rules.
 const rules = files("registry", (f) => /^[^/]+\.json$/.test(f))
   .map((file) => json(file))
-  .flatMap((registry) => (registry.schemaVersion === "ebb.registry.v2" ? registry.rules : []));
+  .flatMap((registry) => (registry.schemaVersion === "ebb.registry.v2" ? registry.rules : []))
+  .filter((_, i) => fuzz > 1 || i % 40 === 0);
 const products = product.productsFromRules(rules);
 const digest = (record) => [record.id, record.purl, record.name, record.ecosystems, [...record.aliases], record.legacyName ?? null, product.productVersionScopeCount(record)];
-run("products", [], () => products.map((record) => digest(record).join("\u0001")).filter((_, i) => i % (fuzz > 1 ? 1 : 97) === 0));
-run("productOrder", [], () => products.map((record) => record.purl).join("\n").length);
+run("products", [rules], () => products.map(digest));
 const names = [...new Set(products.flatMap((record) => [...record.aliases]))].sort();
 for (let i = 0; i < 300 * fuzz; i++) run("rank", [pick(names)], (name) => product.rankProductsForName(name, products).map((record) => record.purl));
 
-const tags = json("registry/tables/image-variants.json").rows;
-for (let i = 0; i < 300 * fuzz; i++) {
-  const row = pick(tags);
-  const tag = random(3) ? row.tag : row.digests?.length ? `${row.tag}@${pick(row.digests).digest}` : mutate(row.tag);
-  run("baseImageOf", [row.imagePurl, tag], images.baseImageOf);
-}
-for (const family of ["debian", "ubuntu", "nodejs-lts", "alpine"])
-  for (const name of [...json("registry/tables/codenames.json").rows.map((row) => row.codename), "Bookworm", "nope"]) {
-    run("codename", [family, name], images.codename);
-    run("nextCodename", [family, name], images.nextCodename);
+// The image functions read tables that data updates rewrite, so only a fuzz run compares them.
+if (fuzz > 1) {
+  const tags = json("registry/tables/image-variants.json").rows;
+  for (let i = 0; i < 300 * fuzz; i++) {
+    const row = pick(tags);
+    const tag = random(3) ? row.tag : row.digests?.length ? `${row.tag}@${pick(row.digests).digest}` : mutate(row.tag);
+    run("baseImageOf", [row.imagePurl, tag], images.baseImageOf);
   }
+  for (const family of ["debian", "ubuntu", "nodejs-lts", "alpine"])
+    for (const name of [...json("registry/tables/codenames.json").rows.map((row) => row.codename), "Bookworm", "nope"]) {
+      run("codename", [family, name], images.codename);
+      run("nextCodename", [family, name], images.nextCodename);
+    }
+}
 
 const row = { purl: "pkg:npm/a", line: "1", state: "active", date: "2026-01-01", url: "u", observed: "2026-06-01" };
 for (const version of ["1.2.3", "v1", "2.0", "0.4.1", "x"])

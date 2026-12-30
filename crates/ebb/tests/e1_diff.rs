@@ -6,36 +6,12 @@ use std::path::{Path, PathBuf};
 use velella_ebb::errors::EbbError;
 use velella_ebb::product_name::{self, ProductRecord};
 use velella_ebb::purl::{self, PackageUrl};
-use velella_ebb::types::registry::{Registry, RegistryRule};
+use velella_ebb::types::registry::RegistryRule;
 use velella_ebb::vers::{self, pep440, semver};
 use velella_ebb::{cpe, image_variants, line_index, line_states, purl_alias};
 
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
-}
-
-fn rules() -> Vec<RegistryRule> {
-    let mut paths: Vec<PathBuf> = std::fs::read_dir(root().join("registry"))
-        .unwrap()
-        .map(|entry| entry.unwrap().path())
-        .filter(|path| {
-            path.extension()
-                .is_some_and(|extension| extension == "json")
-        })
-        .collect();
-    paths.sort();
-    paths
-        .into_iter()
-        .filter_map(|path| {
-            let value: Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
-            (value["schemaVersion"] == "ebb.registry.v2").then(|| {
-                serde_json::from_value::<Registry>(value)
-                    .unwrap_or_else(|error| panic!("{}: {error}", path.display()))
-                    .rules
-            })
-        })
-        .flatten()
-        .collect()
 }
 
 fn base64(text: &str) -> Vec<u8> {
@@ -176,7 +152,7 @@ fn typescript_and_rust_answer_the_same() {
         PathBuf::from,
     );
     let text = std::fs::read_to_string(&path).unwrap();
-    let products = product_name::products_from_rules(&rules()).unwrap();
+    let mut products = Vec::new();
     let mut failures: BTreeMap<String, (usize, String)> = BTreeMap::new();
     let mut total = 0;
     for line in text.lines() {
@@ -184,36 +160,23 @@ fn typescript_and_rust_answer_the_same() {
         let (op, args, expected): (String, Vec<Value>, Value) = serde_json::from_str(line).unwrap();
         let actual = match op.as_str() {
             "products" => {
-                let all: Vec<String> = products
+                let rules: Vec<RegistryRule> = serde_json::from_value(args[0].clone()).unwrap();
+                products = product_name::products_from_rules(&rules).unwrap();
+                ok(products
                     .iter()
                     .map(|p| {
-                        // `Array.join` prints nested arrays with commas and null as nothing.
-                        [
-                            p.id.clone(),
-                            p.purl.clone(),
-                            p.name.clone(),
-                            p.ecosystems.join(","),
-                            p.aliases.iter().cloned().collect::<Vec<_>>().join(","),
-                            p.legacy_name.clone().unwrap_or_default(),
-                            product_name::product_version_scope_count(p).to_string(),
-                        ]
-                        .join("\u{1}")
+                        (
+                            &p.id,
+                            &p.purl,
+                            &p.name,
+                            &p.ecosystems,
+                            &p.aliases,
+                            &p.legacy_name,
+                            product_name::product_version_scope_count(p),
+                        )
                     })
-                    .collect();
-                let step = if expected["ok"].as_array().unwrap().len() == all.len() {
-                    1
-                } else {
-                    97
-                };
-                ok(all.iter().step_by(step).collect::<Vec<_>>())
+                    .collect::<Vec<_>>())
             }
-            "productOrder" => ok(products
-                .iter()
-                .map(|p| p.purl.as_str())
-                .collect::<Vec<_>>()
-                .join("\n")
-                .encode_utf16()
-                .count()),
             _ => evaluate(&op, &args, &products),
         };
         if actual != expected {
