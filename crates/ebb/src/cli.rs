@@ -1,4 +1,4 @@
-//! Ported from `src/cli.ts`, with `src/cli/contract.ts` (the dispatch table) and `src/cli/stdin.ts`.
+//! Ported from `src/cli.ts`.
 //!
 //! `parseArgs` and the `fail` and `inputError` closures live here.
 
@@ -6,6 +6,7 @@ pub mod cache;
 pub mod commands;
 pub mod confidence;
 pub mod context;
+pub mod contract;
 pub mod errors;
 pub mod format;
 pub mod help;
@@ -14,52 +15,21 @@ pub mod line_states;
 pub mod mcp_config;
 pub mod release_log;
 pub mod severity;
+pub mod stdin;
 
-use std::io::{IsTerminal, Read, Write};
+use std::io::{IsTerminal, Write};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use crate::cli::context::{
     CliIo, CliValues, CommandContext, DEFAULT_FAIL_ON, DEFAULT_FORMAT, OutputFormat,
 };
+use crate::cli::contract::find_command;
 use crate::cli::errors::{CliErrorOptions, wants_json, write_cli_error};
 use crate::cli::format::color::{create_colors, is_color_supported};
 use crate::data_status::{DataStatus, DataStatusOptions, data_status};
 use crate::errors::{EbbError, EbbErrorCode};
 use crate::registry::parse_day;
 use crate::version::VERSION;
-
-type Command = fn(&mut CommandContext<'_>) -> Result<u8, EbbError>;
-
-/// `commands` of `contract.ts`. `mcp` is dispatched before the output options are read.
-fn find_command(name: &str) -> Option<Command> {
-    use commands::*;
-    if name.to_lowercase().starts_with("pkg:") || name.contains('/') {
-        return Some(check::run_check);
-    }
-    Some(match name {
-        "check" => check::run_check,
-        "as-of" => as_of::run_as_of,
-        "check-all" => check_all::run_check_all,
-        "bridge" => bridge::run_bridge,
-        "replacement" => replacement::run_replacement,
-        "versions" => versions::run_versions,
-        "rules" => rules::run_rules,
-        "upcoming" => upcoming::run_upcoming,
-        "forecast" => forecast::run_forecast,
-        "recent" => recent::run_recent,
-        "timeline" => timeline::run_timeline,
-        "stale" => stale::run_stale,
-        "sources" => sources::run_sources,
-        "verify" => verify::run_verify,
-        "update" => update::run_update,
-        "diff" => diff::run_diff,
-        "decision-diff" => decision_diff::run_decision_diff,
-        "data-status" => data_status::run_data_status,
-        "cache" => cache::run_cache,
-        "release-log" => release_log::run_release_log,
-        _ => return None,
-    })
-}
 
 /// Commands whose answer depends on how fresh the data is.
 const STALE_WARNED: [&str; 12] = [
@@ -389,13 +359,6 @@ fn instant(text: &str) -> Option<SystemTime> {
     } else {
         UNIX_EPOCH.checked_add(offset)
     }
-}
-
-/// `readStream`
-pub(crate) fn read_stream(stream: &mut dyn Read) -> Result<String, EbbError> {
-    let mut bytes = Vec::new();
-    stream.read_to_end(&mut bytes)?;
-    Ok(String::from_utf8_lossy(&bytes).into_owned())
 }
 
 /// A file error worded as Node words it.

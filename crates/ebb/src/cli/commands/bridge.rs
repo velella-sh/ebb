@@ -8,7 +8,8 @@ use crate::bridge::trivy::read_trivy_report;
 use crate::cli::context::{CommandContext, OutputFormat};
 use crate::cli::format::{list, text};
 use crate::cli::severity::{severity_level, should_fail};
-use crate::cli::{node_fs_error, read_stream, stdin_is_terminal};
+use crate::cli::stdin::read_stream;
+use crate::cli::{node_fs_error, stdin_is_terminal};
 use crate::errors::{EbbError, EbbErrorCode};
 use crate::validate::discover::resolve;
 
