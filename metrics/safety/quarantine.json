@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52578588922,
+  "lastRun": 52612511973,
   "events": [
     {
       "at": "2026-12-23T15:59:24.571Z",
@@ -288,13 +288,33 @@
         "publisher spike: github.com/charmbracelet",
         "publisher spike: go.opentelemetry.io/collector"
       ]
+    },
+    {
+      "at": "2026-12-30T01:12:12.032Z",
+      "run": "52612511973",
+      "event": "confirmed",
+      "hash": "753e9272504667ac70ae6686a3c2f56c49e8d8d19fcc4b03c7157ce5ba8577a0",
+      "reasons": [
+        "publisher spike: github.com/charmbracelet",
+        "publisher spike: go.opentelemetry.io/collector"
+      ]
+    },
+    {
+      "at": "2026-12-30T01:12:12.032Z",
+      "run": "52612511973",
+      "event": "held",
+      "hash": "753e9272504667ac70ae6686a3c2f56c49e8d8d19fcc4b03c7157ce5ba8577a0",
+      "reasons": [
+        "publisher spike: github.com/charmbracelet",
+        "publisher spike: go.opentelemetry.io/collector"
+      ]
     }
   ],
   "resumeAfterFailures": {
     "changed": "go.module.cloud.google.com.go.storage.retracted"
   },
   "pending": {
-    "hash": "3c49dd7bb34fad030b57a5257f694b464d39d10029094c2e253ad065df15f8ff",
+    "hash": "753e9272504667ac70ae6686a3c2f56c49e8d8d19fcc4b03c7157ce5ba8577a0",
     "confirmed": false,
     "items": {
       "go.module.github.com.datadog.dd.trace.go.contrib.confluentinc.confluent.kafka.go.kafka.v2.retracted": "db73e2b21a3d2bc2",
@@ -395,7 +415,7 @@
       "go.module.github.com.qiniu.x.retracted": "a5af389d7aa753fe",
       "go.module.github.com.twmb.avro.retracted": "6a4168985f3e3f9e",
       "go.module.github.com.veraison.go.cose.retracted": "a936e2d018b5f44a",
-      "go.module.github.com.ydb.platform.ydb.go.sdk.v3.retracted": "36fa4f86edea63eb",
+      "go.module.github.com.ydb.platform.ydb.go.sdk.v3.retracted": "0e769ee4dc8b8ad7",
       "go.module.go.opentelemetry.io.collector.connector.forwardconnector.retracted": "5ae606867360c1dc",
       "go.module.go.opentelemetry.io.collector.exporter.otlpexporter.retracted": "6ca6d1111c7c8ae3",
       "go.module.go.opentelemetry.io.collector.exporter.otlphttpexporter.retracted": "ec4a325e12ca9e79",
