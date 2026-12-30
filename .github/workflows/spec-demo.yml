@@ -5,6 +5,7 @@ on:
     paths:
       - "docs/demo/spec.*"
       - ".github/workflows/spec-demo.yml"
+      - ".github/requirements/spec-demo.txt"
       - "src/**"
       - "schemas/lifecycle/**"
       - "conformance/**"
@@ -15,6 +16,7 @@ on:
     paths:
       - "docs/demo/spec.*"
       - ".github/workflows/spec-demo.yml"
+      - ".github/requirements/spec-demo.txt"
       - "src/**"
       - "schemas/lifecycle/**"
       - "conformance/**"

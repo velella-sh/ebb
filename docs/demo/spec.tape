@@ -1,6 +1,7 @@
 # Run from the repository root after installing the adapters as in spec-demo.yml.
 # Activate the Python environment and export EBB_DEMO_DIR before recording.
 # Record with: vhs docs/demo/spec.tape
+# The released adapters stay paired with the v0.2.1 vectors; upgrade both together.
 Output "scratch/ebb-spec-demo.gif"
 
 Set Shell "bash"
