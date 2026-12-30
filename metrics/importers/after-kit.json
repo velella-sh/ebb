@@ -1,0 +1,1102 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": null,
+  "commit": "73b78f520ad2e9fbb11dd8b5dbb34793cb3bacf9",
+  "run": {
+    "url": "https://github.com/velella-sh/ebb/actions/runs/50805617157",
+    "headSha": "73b78f520ad2e9fbb11dd8b5dbb34793cb3bacf9",
+    "conclusion": "failure"
+  },
+  "baseline": "metrics/importers/inventory.json",
+  "comparison": "The baseline recorded logical importer reads and job durations, without verified selection pins. The kit records actual HTTP attempts and source acquisition time. No deltas are calculated across these measurements.",
+  "importers": [
+    {
+      "id": "actions-archived",
+      "schedule": "weekly",
+      "conclusion": "failure",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "actions-archived"
+        ],
+        "selection": null,
+        "requests": 259,
+        "durationMs": 96821,
+        "failed": true
+      }
+    },
+    {
+      "id": "android-1",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "ci-images-1",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "ci-images-1"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 139,
+        "failed": false
+      }
+    },
+    {
+      "id": "cle",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "cle"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 603,
+        "failed": false
+      }
+    },
+    {
+      "id": "container-official-images",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "container-official-images"
+        ],
+        "selection": null,
+        "requests": 4,
+        "durationMs": 258,
+        "failed": false
+      }
+    },
+    {
+      "id": "container-tags",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "container-tags"
+        ],
+        "selection": null,
+        "requests": 29,
+        "durationMs": 2547,
+        "failed": false
+      }
+    },
+    {
+      "id": "cpp-1",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "cpp-1"
+        ],
+        "selection": null,
+        "requests": 3,
+        "durationMs": 1043,
+        "failed": false
+      }
+    },
+    {
+      "id": "dart-1",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "dart-1"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 184,
+        "failed": false
+      }
+    },
+    {
+      "id": "database-1",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "database-1"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 500,
+        "failed": false
+      }
+    },
+    {
+      "id": "database-2",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "database-2"
+        ],
+        "selection": null,
+        "requests": 2,
+        "durationMs": 291,
+        "failed": false
+      }
+    },
+    {
+      "id": "database-driver-compatibility",
+      "schedule": "monthly",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "debian-support-depth",
+      "schedule": "weekly",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "declared",
+      "schedule": "weekly-opt-in",
+      "conclusion": "skipped",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "declared"
+        ],
+        "selection": null,
+        "requests": 1994,
+        "durationMs": 187704,
+        "failed": false
+      }
+    },
+    {
+      "id": "distro-alpine",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "distro-alpine"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 470,
+        "failed": false
+      }
+    },
+    {
+      "id": "distro-debian",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "distro-debian"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 157,
+        "failed": false
+      }
+    },
+    {
+      "id": "distro-packages",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "distro-ubuntu",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "distro-ubuntu"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 15122,
+        "failed": false
+      }
+    },
+    {
+      "id": "dotnet-1",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "dotnet-1"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 228,
+        "failed": false
+      }
+    },
+    {
+      "id": "dotnet-2",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "dotnet-2"
+        ],
+        "selection": "568980aa29d2f344a80eff6696a1d7d9ff140b0c63ca2b580a972c6e9a362119",
+        "requests": 40013,
+        "durationMs": 4280102,
+        "failed": false
+      }
+    },
+    {
+      "id": "endoflife-date",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "endoflife-date"
+        ],
+        "selection": null,
+        "requests": 24,
+        "durationMs": 3474,
+        "failed": false
+      }
+    },
+    {
+      "id": "framework-angular",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "framework-angularjs",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "framework-electron",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "framework-laravel",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "framework-phpunit",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "framework-quarkus",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "framework-rails",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "framework-react-native",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "framework-spring-framework",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "framework-symfony",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "github-actions-runtime",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "github-actions-runtime"
+        ],
+        "selection": null,
+        "requests": 1407,
+        "durationMs": 114502,
+        "failed": false
+      }
+    },
+    {
+      "id": "go-1",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "go-1"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 204,
+        "failed": false
+      }
+    },
+    {
+      "id": "go-2",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "go-2"
+        ],
+        "selection": "459ed42da0c55b600abadc49bad75dc7a5fa9890d1b3401eae8cb8061f9ebb45",
+        "requests": 8640,
+        "durationMs": 1079188,
+        "failed": false
+      }
+    },
+    {
+      "id": "gpu-compatibility",
+      "schedule": "monthly",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "helm-deprecated",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "helm-deprecated"
+        ],
+        "selection": null,
+        "requests": 184,
+        "durationMs": 30843,
+        "failed": false
+      }
+    },
+    {
+      "id": "image-variants",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "image-variants"
+        ],
+        "selection": null,
+        "requests": 32,
+        "durationMs": 453,
+        "failed": false
+      }
+    },
+    {
+      "id": "java-1",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "java-1"
+        ],
+        "selection": null,
+        "requests": 2,
+        "durationMs": 555,
+        "failed": false
+      }
+    },
+    {
+      "id": "java-2",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "java-2"
+        ],
+        "selection": "647cbb2f12831d81fc3cf9073b880d4f7cd829f14337e718cd0458da2e5fe3ca",
+        "requests": 902,
+        "durationMs": 129008,
+        "failed": false
+      }
+    },
+    {
+      "id": "javascript-compatibility",
+      "schedule": "monthly",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "jvm-vendors",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "kubernetes-1",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "kubernetes-1"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 349,
+        "failed": false
+      }
+    },
+    {
+      "id": "kubernetes-2",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "kubernetes-compatibility",
+      "schedule": "monthly",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "kubernetes-gates",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "kubernetes-gates"
+        ],
+        "selection": "d10165c25f39a0f549dd7a7ec09b84fd7c6dab0d",
+        "requests": 0,
+        "durationMs": 24,
+        "failed": false
+      }
+    },
+    {
+      "id": "managed-aws-database",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "managed-aws-database"
+        ],
+        "selection": null,
+        "requests": 14,
+        "durationMs": 1615,
+        "failed": false
+      }
+    },
+    {
+      "id": "managed-aws-kubernetes",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "managed-aws-kubernetes"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 363,
+        "failed": false
+      }
+    },
+    {
+      "id": "managed-azure-database",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "managed-azure-database"
+        ],
+        "selection": null,
+        "requests": 3,
+        "durationMs": 1383,
+        "failed": false
+      }
+    },
+    {
+      "id": "managed-azure-kubernetes",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "managed-azure-kubernetes"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 327,
+        "failed": false
+      }
+    },
+    {
+      "id": "managed-google-database",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "managed-google-database"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 566,
+        "failed": false
+      }
+    },
+    {
+      "id": "managed-google-kubernetes",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "managed-google-kubernetes"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 634,
+        "failed": false
+      }
+    },
+    {
+      "id": "managed-heroku-database",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "managed-heroku-database"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 95,
+        "failed": false
+      }
+    },
+    {
+      "id": "models-anthropic-api",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "models-aws-bedrock",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "models-gemini-api",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "models-openai-api",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "nodejs-schedule",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "nodejs-schedule"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 96,
+        "failed": false
+      }
+    },
+    {
+      "id": "npm-deprecated",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "npm-deprecated",
+          "npm-deprecated-versions"
+        ],
+        "selection": "9a17fc51a256b9d4e3fa0814b71219634c3368006564557440dde012ae9dcfbb",
+        "requests": 3152,
+        "durationMs": 1192216,
+        "failed": false
+      }
+    },
+    {
+      "id": "npm-deprecated-versions",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "npm-deprecated",
+          "npm-deprecated-versions"
+        ],
+        "selection": "9a17fc51a256b9d4e3fa0814b71219634c3368006564557440dde012ae9dcfbb",
+        "requests": 3152,
+        "durationMs": 1192216,
+        "failed": false
+      }
+    },
+    {
+      "id": "npm-version-depth",
+      "schedule": "weekly",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "nuget-version-history",
+      "schedule": "weekly",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "osv",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "osv"
+        ],
+        "selection": null,
+        "requests": 2,
+        "durationMs": 356,
+        "failed": false
+      }
+    },
+    {
+      "id": "php-1",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "php-1"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 281,
+        "failed": false
+      }
+    },
+    {
+      "id": "php-2",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "php-2"
+        ],
+        "selection": "f0bbff07d1c419671d5f632ee636498b951afc43b6a0a547ea93b5e947ad629e",
+        "requests": 53354,
+        "durationMs": 11268485,
+        "failed": false
+      }
+    },
+    {
+      "id": "platform-ad-manager",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "platform-aws-java",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "platform-aws-js",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "platform-azure-servicebus",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "platform-github-rest",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "platform-google-genai",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "pypi-inactive",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "pypi-inactive"
+        ],
+        "selection": "d502e930718526669932733ad284d921e2bcd6b315148c810382a9d20113c9e0",
+        "requests": 15944,
+        "durationMs": 4011266,
+        "failed": false
+      }
+    },
+    {
+      "id": "pypi-status",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "pypi-status"
+        ],
+        "selection": "c61f8f5e16516517b64e0ee848bcc1548d7e3a76fba39466ba3f14d54a523bc4",
+        "requests": 31720,
+        "durationMs": 7960930,
+        "failed": false
+      }
+    },
+    {
+      "id": "pypi-yanked",
+      "schedule": "weekly",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "python-compatibility",
+      "schedule": "weekly",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "python-release-cycle",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "python-release-cycle"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 195,
+        "failed": false
+      }
+    },
+    {
+      "id": "python-release-lines",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "rhel-appstreams",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "ruby-1",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "ruby-1"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 181,
+        "failed": false
+      }
+    },
+    {
+      "id": "rubygems-archived",
+      "schedule": "weekly",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "runner-images",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "runner-images"
+        ],
+        "selection": null,
+        "requests": 13,
+        "durationMs": 3741,
+        "failed": false
+      }
+    },
+    {
+      "id": "runtime-support",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "rust-1",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "rust-1"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 185,
+        "failed": false
+      }
+    },
+    {
+      "id": "rust-2",
+      "schedule": "weekly",
+      "conclusion": "failure",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "rust-2"
+        ],
+        "selection": "012e7565b0e5f4887370b181572e665c43b5fa25936314f28e639dead27f1a8d",
+        "requests": 0,
+        "durationMs": 805,
+        "failed": true
+      }
+    },
+    {
+      "id": "rustsec",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "rustsec"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 240,
+        "failed": false
+      }
+    },
+    {
+      "id": "security-md-lines",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "server-software-container",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "server-software-database",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "server-software-infrastructure",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "server-software-java",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "serverless-1",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "serverless-1"
+        ],
+        "selection": null,
+        "requests": 2,
+        "durationMs": 335,
+        "failed": false
+      }
+    },
+    {
+      "id": "serverless-2",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "serverless-2"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 697,
+        "failed": false
+      }
+    },
+    {
+      "id": "shell-1",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "shell-1"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 509,
+        "failed": false
+      }
+    },
+    {
+      "id": "support-policies",
+      "schedule": "weekly",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "swift-1",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "swift-1"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 254,
+        "failed": false
+      }
+    },
+    {
+      "id": "swiftpm-archived",
+      "schedule": "weekly",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "terraform-1",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "terraform-1"
+        ],
+        "selection": null,
+        "requests": 19,
+        "durationMs": 4966,
+        "failed": false
+      }
+    },
+    {
+      "id": "terraform-2",
+      "schedule": "manual",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "terraform-3",
+      "schedule": "monthly",
+      "conclusion": null,
+      "measurement": null
+    },
+    {
+      "id": "vendor-rds-postgres",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "vendor-rds-postgres"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 86,
+        "failed": false
+      }
+    },
+    {
+      "id": "vendor-rhel",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "vendor-rhel"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 452,
+        "failed": false
+      }
+    },
+    {
+      "id": "vendor-sles",
+      "schedule": "weekly",
+      "conclusion": "success",
+      "measurement": {
+        "version": 1,
+        "importers": [
+          "vendor-sles"
+        ],
+        "selection": null,
+        "requests": 1,
+        "durationMs": 987,
+        "failed": false
+      }
+    }
+  ]
+}

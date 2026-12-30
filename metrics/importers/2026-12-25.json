@@ -6,7 +6,7 @@
   "method": "Job start and end times and failed job logs of the last six completed runs. A source is its draft job plus its propose job.",
   "baselineMedianSeconds": 15601,
   "projectedMedianSeconds": 11598,
-  "projectionMethod": "Not yet measured. Replays each run with dotnet-2, php-2, pypi-inactive, pypi-status drafted and proposed as a second wave, ignoring runner queue time.",
+  "projectionMethod": "Replay made before any second-wave run; see measured. Replays each run with dotnet-2, php-2, pypi-inactive, pypi-status drafted and proposed as a second wave, ignoring runner queue time.",
   "measured": [
     {
       "runId": 51942977563,
@@ -14,6 +14,20 @@
       "measuredAt": "2026-12-26",
       "wallSeconds": 20993,
       "note": "First run with the second wave. nuget-version-history had no saved state and took 17090 s in the first wave (154024 requests spaced 100 ms apart), which held back every proposal."
+    },
+    {
+      "runId": 52158147708,
+      "head": "c4c6c7c62",
+      "measuredAt": "2026-12-27",
+      "wallSeconds": 16918,
+      "note": "First completed run containing 9329c252. No saved NuGet state: nuget-version-history took 6344 s without HTTP 429. dotnet-2 was the slowest path at 16329 s."
+    },
+    {
+      "runId": 52681688985,
+      "head": "fb8d848af",
+      "measuredAt": "2026-12-30",
+      "wallSeconds": 12041,
+      "note": "Below the baseline. Manual dispatch, timed from first job creation to last job end, so the wait for the importers concurrency group is excluded. nuget-version-history restored its saved state, took 706 s and hit no HTTP 429. php-2 was the slowest path at 11466 s."
     }
   ],
   "runs": [

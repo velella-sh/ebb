@@ -87,6 +87,21 @@ type Workflow = {
   jobs: Record<string, { permissions?: Permissions; uses?: string }>;
 };
 
+test("a caller grants every permission its reusable workflow asks for", async () => {
+  const rank = { none: 0, read: 1, write: 2 };
+  const read = async (file: string) => parse(await readFile(`.github/workflows/${file}`, "utf8")) as Workflow;
+  const walk = async (file: string, granted: Permissions | undefined): Promise<void> => {
+    const workflow = await read(file);
+    for (const [id, job] of Object.entries(workflow.jobs)) {
+      const asked = job.permissions ?? workflow.permissions ?? granted ?? {};
+      for (const [scope, level] of Object.entries(granted ? asked : {}))
+        assert.ok(rank[level] <= rank[granted?.[scope] ?? "none"], `${file}:${id} asks ${scope}: ${level}`);
+      if (job.uses?.startsWith("./")) await walk(job.uses.split("/").at(-1) as string, asked);
+    }
+  };
+  for (const file of await readdir(".github/workflows")) if (/\.ya?ml$/.test(file)) await walk(file, undefined);
+});
+
 test("workflow jobs declare permissions within the inventory's reviewed limits", async () => {
   const inventory = JSON.parse(await readFile("metrics/workflows/inventory.json", "utf8")) as {
     workflows: { file: string; jobs: Record<string, { permissions: Permissions }> }[];
@@ -118,6 +133,8 @@ test("workflow jobs declare permissions within the inventory's reviewed limits",
         allowed = limits.get("nuget-drafts.yml")?.[id === "dry-run" ? "draft" : id]?.permissions ?? {};
       if (file === "schedule.yml" && id === "data-release") allowed = { actions: "write" }; // Dispatch and poll only.
       if (file === "_e2e.yml" || file === "e2e.yml") allowed = { contents: "read" };
+      // GitHub checks the called review job's read scope even for this monthly selection.
+      if (file === "schedule.yml" && id === "npm") allowed = { ...allowed, actions: "read" };
       if (file === "_wait-for-data.yml") allowed = { actions: "read", "pull-requests": "read" };
       // These jobs were introduced or extended after the inventory was recorded.
       if (
