@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52578588922,
+  "lastRun": 52612511973,
   "events": [
     {
       "at": "2026-12-23T15:52:55.464Z",
@@ -292,6 +292,24 @@
       "reasons": [
         "publisher spike: www.nuget.org"
       ]
+    },
+    {
+      "at": "2026-12-30T03:35:33.755Z",
+      "run": "52612511973",
+      "event": "confirmed",
+      "hash": "503fff07e97a68e5af95ae0151fac2f6f3ef21fa73b1be7f9c52cbfca70a1bef",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
+    },
+    {
+      "at": "2026-12-30T03:35:33.755Z",
+      "run": "52612511973",
+      "event": "held",
+      "hash": "503fff07e97a68e5af95ae0151fac2f6f3ef21fa73b1be7f9c52cbfca70a1bef",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
@@ -299,7 +317,7 @@
     "changed": "dotnet.package.aspire-hosting-orchestration-linux-x64.250732f61c00.deprecated-8-0-0"
   },
   "pending": {
-    "hash": "4fadec4f5c3004c4a99afdf00fa4c9cbdc52f1f6a3e53cce43ac9e68430eb6ef",
+    "hash": "503fff07e97a68e5af95ae0151fac2f6f3ef21fa73b1be7f9c52cbfca70a1bef",
     "confirmed": false,
     "items": {
       "dotnet.package.a3-backend-persistence.1e807c0f985f.deprecated-2-0-9": "1836110cefae4bb7",
@@ -1516,6 +1534,7 @@
       "dotnet.package.picovoice-orca.988d7f82ba10.deprecated-1-0-0": "043d3ac94cb8e98f",
       "dotnet.package.pitstop-infrastructure-messaging.5f2b04d2f4d9.deprecated-2-2-0": "e618d0b80e269c1b",
       "dotnet.package.playerone-sdk.876a66a2c566.deprecated": "0177fea5c762330e",
+      "dotnet.package.porcupine.deprecated-1-8-9": "2235bdf5e46832a2",
       "dotnet.package.posm-ct-kafkaandloggingextensions.f45ea66091e2.deprecated-0-1-0": "f723530d7726b39b",
       "dotnet.package.ppds-cli.6f23591274f8.deprecated-1-0-0": "6c16422b54d62586",
       "dotnet.package.primefuncpack-core-unit.5db2ca30ba0a.deprecated-1-0-0": "faf6998b6986a67e",
@@ -1691,6 +1710,7 @@
       "dotnet.package.sustainsys-saml2-owin.33475ea8bb74.deprecated-0-23-0": "5b6dbfac096b924e",
       "dotnet.package.sustainsys-saml2-owin.33475ea8bb74.deprecated-1-0-3": "52b1c65268ba49e6",
       "dotnet.package.svbony-sdk.510dffedbfc1.deprecated": "507e633d331ff5ec",
+      "dotnet.package.swedishidentitynumbers.deprecated-1-0-0": "283909367be592a8",
       "dotnet.package.system-collections-immutable.5cf387559bfc.deprecated-1-1-36": "ed8096928179eda2",
       "dotnet.package.system-collections-immutable.5cf387559bfc.deprecated-5-0-0": "3b181a7d1ae0a75d",
       "dotnet.package.system-collections-immutable.5cf387559bfc.deprecated-6-0-0": "1bdbc2660a80428c",
