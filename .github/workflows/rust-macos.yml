@@ -1,0 +1,32 @@
+name: Rust on macOS
+
+# A macOS runner is not always available, so this never blocks a merge. release.yml calls it and does not publish
+# without it.
+
+on:
+  schedule:
+    - cron: "47 3 * * *"
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit or tag to build; the caller's commit when empty.
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    name: rust (macos-latest)
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      # rust-toolchain.toml pins the version and its components; rustup installs them on first use.
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked

@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import { readdir, readFile } from "node:fs/promises";
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { parse } from "yaml";
 
@@ -187,7 +189,9 @@ test("workflow jobs declare permissions within the inventory's reviewed limits",
       if (file === "ci.yml" && id === "test") allowed = { contents: "read", actions: "read" }; // Same artifact.
       if (file === "ci.yml" && id === "lint") allowed = { contents: "read" };
       if (file === "ci.yml" && id === "site") allowed = { contents: "read" };
-      if (file === "ci.yml" && id === "rust") allowed = { contents: "read" };
+      if (file === "ci.yml" && ["changes", "rust", "rust-windows"].includes(id)) allowed = { contents: "read" };
+      if ((file === "rust-macos.yml" && id === "rust") || (file === "release.yml" && id === "rust-macos"))
+        allowed = { contents: "read" };
       if (
         (file === "schedule.yml" || job.uses === "./.github/workflows/_e2e.yml") &&
         job.uses?.startsWith(`./${directory}/`)
@@ -391,4 +395,76 @@ test("The Pages deploy reuses the built tools and never cancels a running deploy
     steps.some((step) => step.uses?.startsWith(`actions/${action}@`) && step.with?.name === "site-tools-dist");
   assert.ok(artifact(jobs.build.steps, "upload-artifact"));
   assert.ok(artifact(jobs.deploy.steps, "download-artifact"));
+});
+
+const ciScript = async (job: string, step: string): Promise<string> =>
+  (await load("ci")).jobs[job].steps.find((entry: { name?: string }) => entry.name === step).run;
+
+test("CI classifies a pull request into its Rust, TypeScript and browser halves", async (t) => {
+  const script = await ciScript("changes", "Classify the change set");
+  const directory = await mkdtemp(join(tmpdir(), "ebb-changes-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const git = (...args: string[]) =>
+    execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { cwd: directory });
+  git("init", "--quiet");
+  git("commit", "--quiet", "--allow-empty", "-m", "base");
+  const classify = async (files: string[], event = "pull_request") => {
+    for (const file of files) {
+      await mkdir(dirname(join(directory, file)), { recursive: true });
+      await writeFile(join(directory, file), event);
+    }
+    git("add", "-A");
+    git("commit", "--quiet", "--allow-empty", "-m", "change");
+    const output = join(directory, ".git", "output");
+    await writeFile(output, "");
+    execFileSync("bash", ["-e", "-c", script], {
+      cwd: directory,
+      env: { ...process.env, EVENT_NAME: event, GITHUB_OUTPUT: output },
+    });
+    git("reset", "--quiet", "--hard", "HEAD^");
+    return (await readFile(output, "utf8")).trim().replaceAll("\n", " ");
+  };
+  const all = "rust=true typescript=true browser=true";
+  assert.equal(await classify(["crates/ebb/src/a.rs", "Cargo.lock"]), "rust=true typescript=false browser=false");
+  assert.equal(await classify(["tools/a.ts"]), "rust=false typescript=true browser=false");
+  assert.equal(await classify(["src/a.ts"]), "rust=false typescript=true browser=true");
+  assert.equal(await classify(["rust/README.md", "tools/a.ts"]), "rust=true typescript=true browser=false");
+  assert.equal(await classify([".github/workflows/ci.yml"]), all);
+  assert.equal(await classify([]), all);
+  assert.equal(await classify(["crates/a.rs"], "push"), all);
+});
+
+test("the required check accepts a skip only from a job that changes turned off", async () => {
+  const script = await ciScript("check", "Require every check");
+  const needs: string[] = (await load("ci")).jobs.check.needs;
+  const passes = (results: Record<string, string>, outputs = { rust: "true", typescript: "true" }) => {
+    const value = Object.fromEntries(needs.map((id) => [id, { result: results[id] ?? "success", outputs: {} }]));
+    value.changes = { result: results.changes ?? "success", outputs };
+    const env = { ...process.env, NEEDS: JSON.stringify(value) };
+    return spawnSync("bash", ["-e", "-c", script], { env }).status === 0;
+  };
+  assert.ok(passes({}));
+  assert.ok(passes({ test: "skipped" }, { rust: "true", typescript: "false" }));
+  assert.ok(passes({ rust: "skipped", "rust-windows": "skipped" }, { rust: "false", typescript: "true" }));
+  for (const id of needs) {
+    assert.equal(passes({ [id]: "failure" }), false, id);
+    assert.equal(passes({ [id]: "cancelled" }), false, id);
+    assert.equal(passes({ [id]: "skipped" }), false, id);
+  }
+  assert.equal(passes({ lint: "skipped" }, { rust: "false", typescript: "false" }), false);
+  assert.equal(passes({ changes: "failure", test: "skipped", rust: "skipped" }, { rust: "", typescript: "" }), false);
+});
+
+test("the browser image matches the installed playwright", async () => {
+  const lock = JSON.parse(await readFile("package-lock.json", "utf8")) as {
+    packages: Record<string, { version: string }>;
+  };
+  const version = lock.packages["node_modules/playwright"]!.version;
+  assert.ok((await ciScript("test", "Run browser tests without network")).includes(`/playwright:v${version}-noble@`));
+});
+
+test("a release does not publish without the macOS build, and no merge waits for it", async () => {
+  assert.equal((await load("release")).jobs["rust-macos"].uses, "./.github/workflows/rust-macos.yml");
+  assert.ok((await load("release")).jobs.publish.needs.includes("rust-macos"));
+  assert.doesNotMatch(await readFile(".github/workflows/ci.yml", "utf8"), /runs-on: macos|uses: \.\/.*rust-macos/);
 });

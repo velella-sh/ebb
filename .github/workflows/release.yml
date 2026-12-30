@@ -322,11 +322,19 @@ jobs:
             npm-release/*.intoto.jsonl
           if-no-files-found: error
 
+  rust-macos:
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/rust-macos.yml
+    with:
+      ref: refs/tags/${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+
   # Isolated OIDC publish job: holds no repo checkout or npm token secret, only the
   # `npm` environment's OIDC identity for npm trusted publishing.
   publish:
     name: Publish to npm
-    needs: [prepare, attest]
+    needs: [prepare, attest, rust-macos]
     if: github.event_name != 'pull_request' && needs.prepare.outputs.published != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10

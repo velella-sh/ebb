@@ -21,6 +21,44 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Which half of the repository a pull request touches. Anything else than a clear answer runs everything.
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      rust: ${{ steps.classify.outputs.rust }}
+      typescript: ${{ steps.classify.outputs.typescript }}
+      browser: ${{ steps.classify.outputs.browser }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # The merge commit and its first parent, which is the pull request base.
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Classify the change set
+        id: classify
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          rust=false typescript=false browser=false
+          if [ "$EVENT_NAME" = pull_request ] && files=$(git diff --name-only --no-renames HEAD^1 HEAD) && [ -n "$files" ]; then
+            while IFS= read -r file; do
+              case "$file" in
+                crates/* | rust/* | Cargo.toml | Cargo.lock | rust-toolchain.toml) rust=true ;;
+                # This file defines both halves.
+                .github/workflows/ci.yml) rust=true typescript=true ;;
+                *) typescript=true ;;
+              esac
+              case "$file" in
+                src/* | tests/browser/* | package-lock.json | .github/workflows/ci.yml) browser=true ;;
+              esac
+            done <<< "$files"
+          else
+            rust=true typescript=true browser=true
+          fi
+          printf 'rust=%s\ntypescript=%s\nbrowser=%s\n' "$rust" "$typescript" "$browser" | tee -a "$GITHUB_OUTPUT"
+
   contracts:
     name: Public contracts
     runs-on: ubuntu-latest
@@ -66,13 +104,15 @@ jobs:
   # The suite runs on Node 24; the lint job smoke-tests the package on Node 22.
   test:
     name: offline tests (node ${{ matrix.node }}, ${{ matrix.shard }})
+    needs: changes
+    if: needs.changes.outputs.typescript == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         node: [24]
-        shard: [1, 2, 3, 4, browser]
+        shard: ${{ fromJSON(needs.changes.outputs.browser == 'true' && '[1,2,3,4,"browser"]' || '[1,2,3,4]') }}
     permissions:
       contents: read
       actions: read
@@ -90,9 +130,6 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           cache: npm
-      - name: Install Playwright browsers
-        if: matrix.shard == 'browser'
-        run: ./node_modules/.bin/playwright install --with-deps chromium firefox webkit
       - name: Set up Deno
         uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
         with:
@@ -126,9 +163,23 @@ jobs:
           mkdir -p "$RUNNER_TEMP/tarball"
           archive=$(npm run pack:release --silent -- "$RUNNER_TEMP/tarball")
           echo "EBB_TEST_TARBALL=$RUNNER_TEMP/tarball/$archive" >> "$GITHUB_ENV"
+      # The image carries the browsers and their system libraries. Installing them with apt took up to 11 minutes.
+      # Its tag follows the playwright version in package-lock.json.
+      - name: Run browser tests without network
+        if: matrix.shard == 'browser'
+        run: |
+          mkdir -p "$RUNNER_TEMP/flaky"
+          docker run --rm --network none --ipc=host --user "$(id -u):$(id -g)" --workdir "$GITHUB_WORKSPACE" \
+            --mount "type=bind,src=$GITHUB_WORKSPACE,dst=$GITHUB_WORKSPACE" \
+            --mount "type=bind,src=$RUNNER_TEMP,dst=$RUNNER_TEMP" \
+            -e HOME=/tmp -e CI=true -e GITHUB_STEP_SUMMARY -e EBB_TEST_CONCURRENCY -e EBB_TEST_SHARD=browser \
+            -e EBB_TEST_TARBALL -e EBB_FLAKY_HISTORY \
+            mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199 \
+            node dist/tools/testing/flaky.js --suite
       - name: Run test suite without network
+        if: matrix.shard != 'browser'
         env:
-          EBB_TEST_SHARD: ${{ matrix.shard == 'browser' && 'browser' || format('{0}/4', matrix.shard) }}
+          EBB_TEST_SHARD: ${{ format('{0}/4', matrix.shard) }}
         run: |
           # Create an isolated network namespace with only loopback interface (no route out)
           sudo ip netns add offline
@@ -290,14 +341,13 @@ jobs:
             --out "$RUNNER_TEMP/site-records" --mizzen-out docs/_data/site-records --package-maintenance
           "$tools/node_modules/.bin/mizzen" doctor docs --theme "$tools/node_modules/@velella/lateen" --out "$RUNNER_TEMP/site"
 
+  # macOS runs in rust-macos.yml, so that a missing macOS runner cannot block a merge.
   rust:
-    name: rust (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
+    name: rust (ubuntu-latest)
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
+    runs-on: ubuntu-latest
     timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -306,11 +356,26 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --all-targets --locked -- -D warnings
       - run: cargo test --locked
+      # Catches most macOS compile errors without a macOS runner.
+      - run: rustup target add aarch64-apple-darwin
+      - run: cargo check --all-targets --locked --target aarch64-apple-darwin
 
-  # The required status check. It passes only when every job it waits for passed.
+  rust-windows:
+    name: rust (windows-latest)
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: cargo test --locked
+
+  # The required status check. It passes only when every job it waits for passed, or was turned off by `changes`.
   check:
     name: check (node 24)
-    needs: [contracts, test, lint, site, rust]
+    needs: [changes, contracts, test, lint, site, rust, rust-windows]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -319,8 +384,15 @@ jobs:
       actions: read
     steps:
       - name: Require every check
-        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')
-        run: exit 1
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          jq -e '
+            .changes.outputs as $on
+            | {test: $on.typescript, rust: $on.rust, "rust-windows": $on.rust} as $classified
+            | [to_entries[] | select(.value.result != "success"
+                and (.value.result != "skipped" or $classified[.key] != "false"))]
+            | length == 0' <<< "$NEEDS"
       - if: ${{ always() && github.event_name == 'push' }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
