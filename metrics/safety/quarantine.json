@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52612511973,
+  "lastRun": 52674960242,
   "events": [
     {
       "at": "2026-12-23T15:59:24.571Z",
@@ -308,13 +308,33 @@
         "publisher spike: github.com/charmbracelet",
         "publisher spike: go.opentelemetry.io/collector"
       ]
+    },
+    {
+      "at": "2026-12-30T05:30:28.250Z",
+      "run": "52674960242",
+      "event": "confirmed",
+      "hash": "df67170fb21c27891741948f9b7cb5bf62cb289037662d0ebb7352c6da886db1",
+      "reasons": [
+        "publisher spike: github.com/charmbracelet",
+        "publisher spike: go.opentelemetry.io/collector"
+      ]
+    },
+    {
+      "at": "2026-12-30T05:30:28.250Z",
+      "run": "52674960242",
+      "event": "held",
+      "hash": "df67170fb21c27891741948f9b7cb5bf62cb289037662d0ebb7352c6da886db1",
+      "reasons": [
+        "publisher spike: github.com/charmbracelet",
+        "publisher spike: go.opentelemetry.io/collector"
+      ]
     }
   ],
   "resumeAfterFailures": {
     "changed": "go.module.cloud.google.com.go.storage.retracted"
   },
   "pending": {
-    "hash": "753e9272504667ac70ae6686a3c2f56c49e8d8d19fcc4b03c7157ce5ba8577a0",
+    "hash": "df67170fb21c27891741948f9b7cb5bf62cb289037662d0ebb7352c6da886db1",
     "confirmed": false,
     "items": {
       "go.module.github.com.datadog.dd.trace.go.contrib.confluentinc.confluent.kafka.go.kafka.v2.retracted": "db73e2b21a3d2bc2",
@@ -374,7 +394,7 @@
       "go.module.github.com.hajimehoshi.oto.v2.deprecated": "b78153c77e61de59",
       "go.module.github.com.hajimehoshi.oto.v2.retracted": "fbad036c242b4a18",
       "go.module.github.com.heimdalr.dag.retracted": "2c689dd334787021",
-      "go.module.github.com.huandu.go.sqlbuilder.retracted": "b2b78c9f2b2b2cb1",
+      "go.module.github.com.huandu.go.sqlbuilder.retracted": "3f8473db27a4a4fd",
       "go.module.github.com.ikawaha.kagome.dict.ipa.retracted": "246302fb245878c7",
       "go.module.github.com.ikawaha.kagome.dict.retracted": "e68b7f89ae4d7401",
       "go.module.github.com.ikawaha.kagome.dict.uni.retracted": "6710f49e168a00ff",
