@@ -260,27 +260,15 @@ fn answer(function: &str, args: &[Value], readers: &Readers) -> Result<Value, Eb
         "semverRange" => {
             let cargo = args[1] == true;
             let found = dependency_tree::semver_range::semver_range(text(0), cargo);
-            let versions = if cargo {
-                [
-                    "0.0.1",
-                    "0.2.0",
-                    "1.0.0",
-                    "1.2.3",
-                    "2.0.0-rc.1",
-                    "2.0.0",
-                    "10.0.0+x",
-                ]
-            } else {
-                [
-                    "0.0.1",
-                    "0.2.0",
-                    "1.0.0",
-                    "1.2.3",
-                    "2.0.0-rc.1",
-                    "2.0.0",
-                    "10.0.0+x",
-                ]
-            };
+            let versions = [
+                "0.0.1",
+                "0.2.0",
+                "1.0.0",
+                "1.2.3",
+                "2.0.0-rc.1",
+                "2.0.0",
+                "10.0.0+x",
+            ];
             json!(found.map(|matches| {
                 versions
                     .iter()
