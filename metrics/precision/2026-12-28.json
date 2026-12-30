@@ -250,26 +250,24 @@
     },
     {
       "sampled": 1,
-      "checked": 0,
-      "confirmed": 0,
+      "checked": 1,
+      "confirmed": 1,
       "disagreed": 0,
-      "coverage": 0,
-      "correctness": null,
+      "coverage": 1,
+      "correctness": 1,
       "importer": "dart-1",
       "population": 1,
       "ids": [
         "dart.package.analysis-server-client.discontinued"
       ],
       "size": 1,
-      "precision": 0,
+      "precision": 1,
       "interval": [
-        0,
-        0.7934567085261071
+        0.20654329147389294,
+        1
       ],
       "disagreements": [],
-      "unverified": [
-        "dart.package.analysis-server-client.discontinued"
-      ]
+      "unverified": []
     },
     {
       "sampled": 5,
@@ -2179,10 +2177,10 @@
     },
     {
       "sampled": 97,
-      "checked": 40,
-      "confirmed": 40,
+      "checked": 39,
+      "confirmed": 39,
       "disagreed": 0,
-      "coverage": 0.41237113402061853,
+      "coverage": 0.4020618556701031,
       "correctness": 1,
       "importer": "manual",
       "population": 959,
@@ -2286,10 +2284,10 @@
         "kubernetes.rbac-authorization-k8s-io.role.v1beta1.removed"
       ],
       "size": 97,
-      "precision": 0.41237113402061853,
+      "precision": 0.4020618556701031,
       "interval": [
-        0.31957165687936323,
-        0.5118471226719331
+        0.3100204025376806,
+        0.5015652922549447
       ],
       "disagreements": [],
       "unverified": [
@@ -2345,6 +2343,7 @@
         "java.cle.maven.28278.18dc95cae120f2e3",
         "python.symbol.gettext.codeset.removed",
         "java.cle.maven.28283.fbe2bd3ac3ee066f",
+        "serverless.google-appengine-runtime.nodejs18",
         "ruby.runtime.eol-2.2",
         "ruby.gem.rails-8.1.scheduled-end-of-life",
         "github-actions.go-dependency-submission.node20",
@@ -3122,11 +3121,11 @@
     },
     {
       "sampled": 2,
-      "checked": 0,
-      "confirmed": 0,
+      "checked": 2,
+      "confirmed": 2,
       "disagreed": 0,
-      "coverage": 0,
-      "correctness": null,
+      "coverage": 1,
+      "correctness": 1,
       "importer": "osv",
       "population": 2,
       "ids": [
@@ -3134,16 +3133,13 @@
         "osv.npm.request"
       ],
       "size": 2,
-      "precision": 0,
+      "precision": 1,
       "interval": [
-        0,
-        0.6576280471103807
+        0.3423719528896193,
+        1
       ],
       "disagreements": [],
-      "unverified": [
-        "osv.pypi.pycrypto",
-        "osv.npm.request"
-      ]
+      "unverified": []
     },
     {
       "sampled": 97,
@@ -3650,11 +3646,11 @@
     },
     {
       "sampled": 2,
-      "checked": 2,
-      "confirmed": 2,
+      "checked": 0,
+      "confirmed": 0,
       "disagreed": 0,
-      "coverage": 1,
-      "correctness": 1,
+      "coverage": 0,
+      "correctness": null,
       "importer": "rubygems-archived",
       "population": 2,
       "ids": [
@@ -3662,13 +3658,16 @@
         "ruby.gem.htmlentities.repository-archived"
       ],
       "size": 2,
-      "precision": 1,
+      "precision": 0,
       "interval": [
-        0.3423719528896193,
-        1
+        0,
+        0.6576280471103807
       ],
       "disagreements": [],
-      "unverified": []
+      "unverified": [
+        "ruby.gem.xcpretty-travis-formatter.repository-archived",
+        "ruby.gem.htmlentities.repository-archived"
+      ]
     },
     {
       "sampled": 18,
@@ -3712,26 +3711,24 @@
     },
     {
       "sampled": 1,
-      "checked": 0,
-      "confirmed": 0,
+      "checked": 1,
+      "confirmed": 1,
       "disagreed": 0,
-      "coverage": 0,
-      "correctness": null,
+      "coverage": 1,
+      "correctness": 1,
       "importer": "rust-1",
       "population": 1,
       "ids": [
         "rust.toolchain.end-of-support-1.99-and-older"
       ],
       "size": 1,
-      "precision": 0,
+      "precision": 1,
       "interval": [
-        0,
-        0.7934567085261071
+        0.20654329147389294,
+        1
       ],
       "disagreements": [],
-      "unverified": [
-        "rust.toolchain.end-of-support-1.99-and-older"
-      ]
+      "unverified": []
     },
     {
       "sampled": 9,
@@ -4039,11 +4036,11 @@
     },
     {
       "sampled": 25,
-      "checked": 24,
-      "confirmed": 24,
+      "checked": 0,
+      "confirmed": 0,
       "disagreed": 0,
-      "coverage": 0.96,
-      "correctness": 1,
+      "coverage": 0,
+      "correctness": null,
       "importer": "serverless-2",
       "population": 25,
       "ids": [
@@ -4074,14 +4071,38 @@
         "serverless.google-cloud-functions.ruby30"
       ],
       "size": 25,
-      "precision": 0.96,
+      "precision": 0,
       "interval": [
-        0.8045552759497747,
-        0.9929039496133009
+        0,
+        0.13319649395317873
       ],
       "disagreements": [],
       "unverified": [
-        "serverless.google-cloud-functions.java11"
+        "serverless.google-cloud-functions.nodejs10",
+        "serverless.google-cloud-functions.python38",
+        "serverless.google-cloud-functions.python37",
+        "serverless.google-cloud-functions.dotnet3",
+        "serverless.google-cloud-functions.go121",
+        "serverless.google-cloud-functions.java11",
+        "serverless.google-cloud-functions.go119",
+        "serverless.google-cloud-functions.nodejs12",
+        "serverless.google-cloud-functions.php74",
+        "serverless.google-cloud-functions.ruby27",
+        "serverless.google-cloud-functions.go122",
+        "serverless.google-cloud-functions.dotnet6",
+        "serverless.google-cloud-functions.go116",
+        "serverless.google-cloud-functions.nodejs14",
+        "serverless.google-cloud-functions.php81",
+        "serverless.google-cloud-functions.python39",
+        "serverless.google-cloud-functions.ruby32",
+        "serverless.google-cloud-functions.go113",
+        "serverless.google-cloud-functions.go118",
+        "serverless.google-cloud-functions.ruby26",
+        "serverless.google-cloud-functions.nodejs16",
+        "serverless.google-cloud-functions.go123",
+        "serverless.google-cloud-functions.nodejs20",
+        "serverless.google-cloud-functions.go120",
+        "serverless.google-cloud-functions.ruby30"
       ]
     },
     {
@@ -4201,26 +4222,24 @@
     },
     {
       "sampled": 1,
-      "checked": 0,
-      "confirmed": 0,
+      "checked": 1,
+      "confirmed": 1,
       "disagreed": 0,
-      "coverage": 0,
-      "correctness": null,
+      "coverage": 1,
+      "correctness": 1,
       "importer": "vendor-sles",
       "population": 1,
       "ids": [
         "container.host-sles.eol-16.1"
       ],
       "size": 1,
-      "precision": 0,
+      "precision": 1,
       "interval": [
-        0,
-        0.7934567085261071
+        0.20654329147389294,
+        1
       ],
       "disagreements": [],
-      "unverified": [
-        "container.host-sles.eol-16.1"
-      ]
+      "unverified": []
     },
     {
       "sampled": 18,
@@ -4282,10 +4301,10 @@
   ],
   "totals": {
     "sampled": 2274,
-    "checked": 2019,
-    "confirmed": 2018,
+    "checked": 1997,
+    "confirmed": 1996,
     "disagreed": 1,
-    "coverage": 0.8878627968337731,
-    "correctness": 0.9995047052996533
+    "coverage": 0.8781882145998241,
+    "correctness": 0.99949924887331
   }
 }
