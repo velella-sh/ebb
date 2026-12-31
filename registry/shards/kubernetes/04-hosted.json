@@ -2408,15 +2408,15 @@
         {
           "title": "Amazon EKS: Understand the Kubernetes version lifecycle",
           "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
-          "accessedAt": "2026-12-06",
+          "accessedAt": "2026-12-31",
           "archiveUrl": "https://web.archive.org/web/20261120100244/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
           "archivedAt": "2026-11-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-03",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-31",
+        "reviewer": "ebb-gates@73",
         "reviewers": [
           "arminazimi",
           "codex-agent"
@@ -2426,92 +2426,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "at": "2026-12-31",
+            "tool": "ebb-gates@73"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "at": "2026-12-31",
+            "tool": "ebb-gates@73"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-11-30",
-            "tool": "review-trail@cee2d49"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-11",
-            "tool": "review-trail@11a55673"
-          },
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "source-reachable",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "at": "2026-12-31",
+            "tool": "ebb-gates@73"
           },
           {
             "check": "archive-verified",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-31",
+            "tool": "ebb-gates@73"
           },
           {
             "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-31",
+            "tool": "ebb-gates@73"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "at": "2026-12-31",
+            "tool": "ebb-gates@73"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "at": "2026-12-31",
+            "tool": "ebb-gates@73"
           },
           {
             "check": "no-conflict",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-31",
+            "tool": "ebb-gates@73"
           },
           {
             "check": "no-duplicate",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-31",
+            "tool": "ebb-gates@73"
           },
           {
             "check": "successor-valid",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-31",
+            "tool": "ebb-gates@73"
           },
           {
             "check": "date-on-source",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-31",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-31",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -2562,8 +2544,7 @@
           }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
