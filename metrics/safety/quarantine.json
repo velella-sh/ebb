@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52778982602,
+  "lastRun": 52970852924,
   "events": [
     {
       "at": "2026-12-23T16:16:08.952Z",
@@ -82,11 +82,37 @@
         "publisher spike: registry.npmjs.org",
         "publisher spike: www.npmjs.com"
       ]
+    },
+    {
+      "at": "2026-12-31T14:17:04.176Z",
+      "run": "52970852924",
+      "event": "confirmed",
+      "hash": "ca2eaedc44d9b3c97558b793ebc9bb5d8da645934b5f277707007a92e92f76d2",
+      "reasons": [
+        "publisher spike: %40babel",
+        "publisher spike: %40ldapjs",
+        "publisher spike: %40types",
+        "publisher spike: registry.npmjs.org",
+        "publisher spike: www.npmjs.com"
+      ]
+    },
+    {
+      "at": "2026-12-31T14:17:04.176Z",
+      "run": "52970852924",
+      "event": "held",
+      "hash": "ca2eaedc44d9b3c97558b793ebc9bb5d8da645934b5f277707007a92e92f76d2",
+      "reasons": [
+        "publisher spike: %40babel",
+        "publisher spike: %40ldapjs",
+        "publisher spike: %40types",
+        "publisher spike: registry.npmjs.org",
+        "publisher spike: www.npmjs.com"
+      ]
     }
   ],
   "pending": {
-    "hash": "120262e508f7f57db3709035427166320b12be088081dfff6944dfd641c471c8",
-    "confirmed": true,
+    "hash": "ca2eaedc44d9b3c97558b793ebc9bb5d8da645934b5f277707007a92e92f76d2",
+    "confirmed": false,
     "items": {
       "npm.package.abstract-leveldown.deprecated": "c4e7ca602b62171a",
       "npm.package.acorn-dynamic-import.deprecated": "0e13205dfb587cb1",
@@ -162,12 +188,14 @@
       "npm.package.leveldown.deprecated": "6dc3fa4a5ff505b9",
       "npm.package.levelup.deprecated": "9875429748c47668",
       "npm.package.libnpx.deprecated": "ce3b9402339295ae",
+      "npm.package.license-checker-rseidelsohn.deprecated": "55199816017a161b",
+      "npm.package.license-checker.deprecated": "0d825fe5ba7624db",
       "npm.package.lodash.get.deprecated": "a02d8ecbce0ae739",
       "npm.package.lodash.isarray.deprecated": "661518819ea03ced",
       "npm.package.lodash.isequal.deprecated": "cf8049645f3399ed",
       "npm.package.lodash.pick.deprecated": "92ff135adb082124",
       "npm.package.lower-case-first.deprecated": "d70d0bac5c0b2dd4",
-      "npm.package.lucide-vue-next.deprecated": "e669cf5f0a0960f6",
+      "npm.package.lucide-vue-next.deprecated": "7e2f2fa4d03d05dd",
       "npm.package.material-ui.core.deprecated": "a8a55feb9e8ca339",
       "npm.package.material-ui.lab.deprecated": "ba20dc2c17ac4e6d",
       "npm.package.material-ui.styles.deprecated": "ea31793fbcdfcd2b",
@@ -193,6 +221,7 @@
       "npm.package.oclif.errors.deprecated": "382e44f1de843b62",
       "npm.package.oclif.help.deprecated": "e3ebda1037c9ade2",
       "npm.package.oclif.parser.deprecated": "f272194647c71a65",
+      "npm.package.openapi-typescript.deprecated": "143f2a2041830f0f",
       "npm.package.os-tmpdir.deprecated": "43e33dfc650bdf69",
       "npm.package.oslojs.asn1.deprecated": "de144313d6e57158",
       "npm.package.oslojs.binary.deprecated": "971cb4372b4b20d7",
@@ -242,7 +271,7 @@
       "npm.package.types.react-native.deprecated": "07e99f4f67b5bab3",
       "npm.package.types.redux.deprecated": "730752a447aa02a1",
       "npm.package.types.set-cookie-parser.deprecated": "e1b322255b6fda4f",
-      "npm.package.types.signature-pad.deprecated": "6dc41ed3f0ef556b",
+      "npm.package.types.signature-pad.deprecated": "f06569393b3e86d1",
       "npm.package.types.slice-ansi.deprecated": "e73c3f4d52b99917",
       "npm.package.types.source-map.deprecated": "6ffe1ee3566c53e5",
       "npm.package.types.strip-bom.deprecated": "9d2788a126d8d6f2",
@@ -290,7 +319,7 @@
       "npm.package.har-validator.deprecated": "0830194a8751d62b",
       "npm.package.header-case.deprecated": "717a9261aaa02824",
       "npm.package.hoek.deprecated": "3a0e5603fd29d211",
-      "npm.package.i18next-parser.deprecated": "fc4d897a4b105f0b",
+      "npm.package.i18next-parser.deprecated": "ad770638aa47c2d9",
       "npm.package.inflight.deprecated": "e296bbc8a07ef90a",
       "npm.package.intersection-observer.deprecated": "d56785610847f633",
       "npm.package.is-finite.deprecated": "9c604fcef0259871",
@@ -352,7 +381,7 @@
       "npm.package.types.emoji-regex.deprecated": "2f833b84da777d38",
       "npm.package.types.eslint-scope.deprecated": "587d3817d44227be",
       "npm.package.types.form-data.deprecated": "a23aefb25cbb1f01",
-      "npm.package.types.glob.deprecated": "19bc56e50da2b6dd",
+      "npm.package.types.glob.deprecated": "aee7dea33844a032",
       "npm.package.types.history.deprecated": "896b47c8527178d0",
       "npm.package.types.json5.deprecated": "2dabb1788aa99cd8",
       "npm.package.types.koa-helmet.deprecated": "a364a242710c1276",
@@ -361,10 +390,10 @@
       "npm.package.types.mime.deprecated": "77b33d6eb4f8bcbc",
       "npm.package.types.pako.deprecated": "85185faa6d6631ba",
       "npm.package.types.prettier.deprecated": "66ab61aede7b030e",
-      "npm.package.types.react-virtualized-auto-sizer.deprecated": "597c4d01b9559fd2",
-      "npm.package.types.react-window.deprecated": "5367877be0ca9bb8",
+      "npm.package.types.react-virtualized-auto-sizer.deprecated": "3ad58a8ca4f35702",
+      "npm.package.types.react-window.deprecated": "00afff7cde4f4d4f",
       "npm.package.types.refractor.deprecated": "b00868c347195857",
-      "npm.package.types.rimraf.deprecated": "bd6924f3b5b35e3e",
+      "npm.package.types.rimraf.deprecated": "32a51dbdddcd6777",
       "npm.package.types.sanitize-filename.deprecated": "f9dfc16cf918f03c",
       "npm.package.types.sequelize.deprecated": "07187ff26cef916a",
       "npm.package.types.socket.io-client.deprecated": "650d7811765ec058",
