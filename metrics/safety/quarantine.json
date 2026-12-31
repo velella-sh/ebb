@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52778982602,
+  "lastRun": 52970852924,
   "events": [
     {
       "at": "2026-12-23T15:54:43.276Z",
@@ -148,13 +148,22 @@
       "reasons": [
         "publisher spike: library"
       ]
+    },
+    {
+      "at": "2026-12-31T13:54:23.826Z",
+      "run": "52970852924",
+      "event": "confirmed",
+      "hash": "e1a324c1358529025c8dd3633f7ee34c9eaecef007d06e03db963162edd7cd1a",
+      "reasons": [
+        "publisher spike: library"
+      ]
     }
   ],
   "resumeAfterFailures": {
-    "changed": "container.mariadb.eol-10.10-and-older"
+    "changed": "container.traefik.eol-3.6-and-older"
   },
   "pending": {
-    "hash": "79cdd7a8b410107d2541cb51e575245b9cb54a07cc3345b27c47dca5be7bfa03",
+    "hash": "e1a324c1358529025c8dd3633f7ee34c9eaecef007d06e03db963162edd7cd1a",
     "confirmed": false,
     "items": {
       "container.amazonlinux.eol-2018.03-and-older": "b47803fd537cd21e",
@@ -167,7 +176,6 @@
       "container.drupal.eol-11.4-and-older": "f66988003ee55c32",
       "container.drupal.eol-11.5-and-older": "a4ba18d1f2d9574e",
       "container.drupal.eol-12.0-and-older": "14321d275a8c7c72",
-      "container.mariadb.eol-13.0-and-older": "173644859d3250b2",
       "container.mariadb.eol-13.1-and-older": "feb3ff942a44752a",
       "container.matomo.eol-4-and-older": "72d5c39f519c6e29",
       "container.matomo.eol-5-and-older": "62dbf0731951abf7",
