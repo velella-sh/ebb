@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52778982602,
+  "lastRun": 52970852924,
   "events": [
     {
       "at": "2026-12-23T16:34:49.434Z",
@@ -96,14 +96,36 @@
         "publisher spike: api.osv.dev",
         "publisher spike: index.crates.io"
       ]
+    },
+    {
+      "at": "2026-12-31T14:31:26.990Z",
+      "run": "52970852924",
+      "event": "confirmed",
+      "hash": "d11af7bf59f76a8308a58dbabbee8304187add837eeb40a0f1c51184d8ca019c",
+      "reasons": [
+        "event share shifted: removed",
+        "publisher spike: api.osv.dev",
+        "publisher spike: index.crates.io"
+      ]
+    },
+    {
+      "at": "2026-12-31T14:31:26.990Z",
+      "run": "52970852924",
+      "event": "held",
+      "hash": "d11af7bf59f76a8308a58dbabbee8304187add837eeb40a0f1c51184d8ca019c",
+      "reasons": [
+        "event share shifted: removed",
+        "publisher spike: api.osv.dev",
+        "publisher spike: index.crates.io"
+      ]
     }
   ],
   "resumeAfterFailures": {
     "changed": "rust.crate.ansi-term.unmaintained"
   },
   "pending": {
-    "hash": "5d40106a2d30db7719755de5623bfb385f847f29eb010b65773865f9c386036e",
-    "confirmed": true,
+    "hash": "d11af7bf59f76a8308a58dbabbee8304187add837eeb40a0f1c51184d8ca019c",
+    "confirmed": false,
     "items": {
       "rust.crate.alloc-cortex-m.unmaintained": "e5a3b55166045d7c",
       "rust.crate.allocative.yanked": "6d3f0105b0ec7379",
@@ -932,6 +954,7 @@
       "rust.crate.zantetsu-ffi.unmaintained": "135c2ad63c40d117",
       "rust.crate.zantetsu-trainer.unmaintained": "6e79a213f8b5b029",
       "rust.crate.zbus-names.unmaintained": "f300460d0e80a244",
+      "rust.crate.zbus-secret-service-keyring-store.yanked": "31571c6d41af1bb4",
       "rust.crate.zbus.yanked": "58924133dbce5b3a",
       "rust.crate.zerocopy-derive.yanked": "62fa212f75ba11bd",
       "rust.crate.zerocopy.yanked": "56da317a83d68d08",
