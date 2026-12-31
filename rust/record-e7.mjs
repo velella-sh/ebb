@@ -328,7 +328,8 @@ for (const request of requests) {
   session.push([request, (output.read() ?? "").split("\n").filter(Boolean)]);
 }
 
-const header = options.full ? {} : { fixtures };
+// The replay masks this date where the replies state the run date.
+const header = options.full ? {} : { recordedOn: new Date().toISOString().slice(0, 10), fixtures };
 const lines = [{ ...header, files, binary }, ...session].map((entry) => JSON.stringify(entry));
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, `${lines.join("\n")}\n`);

@@ -27,7 +27,7 @@ impl DataLoader for Documents {
 }
 
 /// Replaces what follows a release, the signed data or the clock, so the committed session does not age.
-fn normalize(request: &str, reply: &str) -> String {
+fn normalize(request: &str, reply: &str, day: &str) -> String {
     let mut out = reply.to_owned();
     let mut replace = |pattern: &str, with: &str| {
         out = Regex::new(pattern)
@@ -51,9 +51,9 @@ fn normalize(request: &str, reply: &str) -> String {
     if request.contains("ebb://cutoff/") {
         replace(r#""text":".*"}]}}"#, r#""text":"<digest>"}]}}"#);
     }
+    // Only where a reply states the run date, so a rule's own date never matches.
+    replace(&format!(r#"(asOf\\*": ?\\*"|as of ){day}"#), "$1<today>");
     if !request.contains("as_of") && !request.contains("asOf") && !request.contains("\"to\":") {
-        let today = chrono::Utc::now().format("%Y-%m-%d").to_string();
-        replace(&today, "<today>");
         replace(r#"(daysLeft\\?": ?)-?\d+"#, "$1<days>");
     }
     out
@@ -150,6 +150,10 @@ fn replays_the_recorded_session() {
         set_data_loader(Arc::new(Documents(fixtures.clone())));
     }
 
+    // The run date of each side: the recording's for TypeScript, this one's for Rust.
+    let recorded = header["recordedOn"].as_str().unwrap_or_default();
+    let today = chrono::Utc::now().format("%Y-%m-%d").to_string();
+
     let mut server = McpServer::default();
     let mut failures = Vec::new();
     for line in lines {
@@ -161,19 +165,19 @@ fn replays_the_recorded_session() {
             .split_terminator('\n')
             .map(str::to_owned)
             .collect();
-        let shown = |replies: &[String]| -> Vec<String> {
+        let shown = |replies: &[String], day: &str| -> Vec<String> {
             replies
                 .iter()
                 .map(|reply| {
                     if exact {
                         reply.clone()
                     } else {
-                        normalize(&request, reply)
+                        normalize(&request, reply, day)
                     }
                 })
                 .collect()
         };
-        let (expected, found) = (shown(&expected), shown(&found));
+        let (expected, found) = (shown(&expected, recorded), shown(&found, &today));
         if expected != found {
             let (a, b) = (expected.join("\n"), found.join("\n"));
             let at = a.bytes().zip(b.bytes()).take_while(|(a, b)| a == b).count();
