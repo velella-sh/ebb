@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52778982602,
+  "lastRun": 52970852924,
   "events": [
     {
       "at": "2026-12-23T16:25:17.301Z",
@@ -223,14 +223,32 @@
       "reasons": [
         "publisher spike: pypi.org"
       ]
+    },
+    {
+      "at": "2026-12-31T16:25:14.850Z",
+      "run": "52970852924",
+      "event": "confirmed",
+      "hash": "d2bdbd140482b5a595db95bc65b3bf68ebac910c5e49298a196930d37f88515d",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
+    },
+    {
+      "at": "2026-12-31T16:25:14.850Z",
+      "run": "52970852924",
+      "event": "held",
+      "hash": "d2bdbd140482b5a595db95bc65b3bf68ebac910c5e49298a196930d37f88515d",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
-    "added": "python.package.awkward0.deprecated",
+    "added": "python.package.aws-cdk-aws-cloudformation.deprecated",
     "changed": "python.package.mkdocs-material.deprecated"
   },
   "pending": {
-    "hash": "3ae0634a0398ad7fe10bab24a58d0deb083c94a83b3b2fa8bcc59d1ba15373b9",
+    "hash": "d2bdbd140482b5a595db95bc65b3bf68ebac910c5e49298a196930d37f88515d",
     "confirmed": false,
     "items": {
       "python.package.acryl-datahub-classify.deprecated": "3528f285dbed6d87",
@@ -295,7 +313,6 @@
       "python.package.django-stdimage.deprecated": "00fa1ff6f5258e04",
       "python.package.dodgy.deprecated": "d7d8c4faf286845d",
       "python.package.edx-ccx-keys.deprecated": "33934c6d952c1fc3",
-      "python.package.eulerapisdk.deprecated": "60773608086e5e20",
       "python.package.fake-factory.deprecated": "d64ffea2af3c7dba",
       "python.package.fireblocks-sdk.deprecated": "ca9b835c1407603b",
       "python.package.flux-local.deprecated": "f7e0f1c3841eac94",
@@ -332,7 +349,7 @@
       "python.package.azure.deprecated": "364a43dca8bbff63",
       "python.package.bumpversion.deprecated": "50d17a0fb57fb22a",
       "python.package.click-plugins.deprecated": "a1da0a741674d73f",
-      "python.package.daytona-sdk.deprecated": "71df7dbb8cc627b6",
+      "python.package.daytona-sdk.deprecated": "b04a2311e44f1090",
       "python.package.hijri-converter.deprecated": "c83d374472179929",
       "python.package.jsonfield.deprecated": "46ff5810a6ac31ce",
       "python.package.mkdocs-material.deprecated": "7e7528de74d8bb36",
