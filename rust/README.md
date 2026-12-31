@@ -44,7 +44,8 @@ needs one of those tables, such as `\p{L}`, fails only when it is compiled.
 pull request.
 
 `node rust/record-e11a.mjs` (after `npm run build`) records what the TypeScript modules of E11a answer in their own
-tests, for `crates/ebb-tools/tests/e11a.rs`.
+tests, for `crates/ebb-tools/tests/e11a.rs`. `node rust/record-e10d.mjs` does the same for E10d and
+`crates/ebb-tools/tests/e10d.rs`.
 
 ## CLI recording
 

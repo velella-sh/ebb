@@ -13,7 +13,7 @@ pub mod run;
 mod e10a;
 mod e10b;
 mod e10c;
-mod e10d;
+pub mod e10d;
 mod e10e;
 
 pub mod checkpoint;

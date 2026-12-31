@@ -7,7 +7,9 @@ use crate::{Error, Result, output, recording};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
-const VALUES: [&str; 8] = [
+const VALUES: [&str; 10] = [
+    "--gate-website",
+    "--terraform-snapshots",
     "--out",
     "--now",
     "--record",
@@ -65,6 +67,13 @@ pub fn run(arguments: &[String]) -> Result<()> {
     };
 
     let path = |name: &str| values.get(name).map(|value| PathBuf::from(*value));
+    let selected = super::e10d::selected(
+        id,
+        path("--terraform-snapshots").as_deref(),
+        path("--gate-website").as_deref(),
+        values.contains_key("--record") || values.contains_key("--replay"),
+    )?;
+    let importer = selected.as_ref().unwrap_or(importer);
     let options = Options {
         record: path("--record"),
         replay: path("--replay"),
