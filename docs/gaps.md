@@ -17,6 +17,7 @@ Routed counts new package identities sent to importers. Closed counts packages w
 
 | Week of (UTC) | Routed | Closed | Drafted | No event | Repeated failures | Unmatched |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-28 | 37 | 0 | 0 | 0 | 0 | 412 |
 | 2026-12-21 | 37 | 6636 | 60 | 6576 | 0 | 414 |
 | 2026-12-14 | 8684 | 0 | 0 | 0 | 0 | 431 |
 
@@ -26,7 +27,7 @@ Routed counts new package identities sent to importers. Closed counts packages w
 
 <!-- coverage:begin -->
 
-Reference date 2026-12-24 UTC · Signed data 2026.12.19
+Reference date 2026-12-31 UTC · Signed data 2026.12.30.1
 
 ## Coverage of flagged top packages
 
@@ -35,29 +36,9 @@ Package flags were checked on 2026-12-05 UTC against checkout `471bdaf2737e31907
 - npm: 4 of 8 flagged packages covered (50.0%). Sample: 1000 packages, 0 unavailable or without a reported status. Ranking snapshot 2026-12-05, SHA-256 `5eb065b43fffd68cc689ee13ea8e53b789d2190bb671afddaa6e141345b3bb5c`.
 - PyPI: 0 of 3 flagged packages covered (0.0%). Sample: 1000 packages, 0 unavailable or without a reported status. Ranking snapshot 2026-12-01, SHA-256 `d502e930718526669932733ad284d921e2bcd6b315148c810382a9d20113c9e0`.
 
-## Runtime release lines (19)
+## Runtime release lines (0)
 
-| Component | Reason | Starting evidence | Contribution |
-| --- | --- | --- | --- |
-| java 27 | month-precision end 2027-03 needs endOfLifeMonth=2027-03 on the covering scheduled rule | [Source](https://adoptium.net/support/) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
-| linux-cip 4.19 | month-precision end 2029-01 needs endOfLifeMonth=2029-01 on the covering scheduled rule | [Source](https://wiki.linuxfoundation.org/civilinfrastructureplatform/start) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
-| linux-cip 4.4 | month-precision end 2027-01 needs endOfLifeMonth=2027-01 on the covering scheduled rule | [Source](https://wiki.linuxfoundation.org/civilinfrastructureplatform/start) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
-| linux-cip 5.10 | month-precision end 2031-01 needs endOfLifeMonth=2031-01 on the covering scheduled rule | [Source](https://wiki.linuxfoundation.org/civilinfrastructureplatform/start) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
-| linux-cip 6.1 | month-precision end 2033-08 needs endOfLifeMonth=2033-08 on the covering scheduled rule | [Source](https://wiki.linuxfoundation.org/civilinfrastructureplatform/start) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
-| linux-cip 6.12 | month-precision end 2035-06 needs endOfLifeMonth=2035-06 on the covering scheduled rule | [Source](https://wiki.linuxfoundation.org/civilinfrastructureplatform/start) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
-| linux 5.10 | month-precision end 2026-12 needs endOfLifeMonth=2026-12 on the covering scheduled rule | [Source](https://www.kernel.org/releases.html) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
-| linux 5.15 | month-precision end 2026-12 needs endOfLifeMonth=2026-12 on the covering scheduled rule | [Source](https://www.kernel.org/releases.html) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
-| linux 6.1 | month-precision end 2027-12 needs endOfLifeMonth=2027-12 on the covering scheduled rule | [Source](https://www.kernel.org/releases.html) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
-| linux 6.12 | month-precision end 2028-12 needs endOfLifeMonth=2028-12 on the covering scheduled rule | [Source](https://www.kernel.org/releases.html) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
-| linux 6.18 | month-precision end 2028-12 needs endOfLifeMonth=2028-12 on the covering scheduled rule | [Source](https://www.kernel.org/releases.html) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
-| linux 6.6 | month-precision end 2027-12 needs endOfLifeMonth=2027-12 on the covering scheduled rule | [Source](https://www.kernel.org/releases.html) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
-| python 3.11 | month-precision end 2027-10 needs endOfLifeMonth=2027-10 on the covering scheduled rule | [Source](https://devguide.python.org/versions/) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
-| python 3.12 | month-precision end 2028-10 needs endOfLifeMonth=2028-10 on the covering scheduled rule | [Source](https://devguide.python.org/versions/) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
-| python 3.13 | month-precision end 2029-10 needs endOfLifeMonth=2029-10 on the covering scheduled rule | [Source](https://devguide.python.org/versions/) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
-| python 3.14 | month-precision end 2030-10 needs endOfLifeMonth=2030-10 on the covering scheduled rule | [Source](https://devguide.python.org/versions/) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
-| python 3.15 | month-precision end 2031-10 needs endOfLifeMonth=2031-10 on the covering scheduled rule | [Source](https://devguide.python.org/versions/) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
-| python 3.16 | month-precision end 2032-10 needs endOfLifeMonth=2032-10 on the covering scheduled rule | [Source](https://devguide.python.org/versions/) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
-| scala 3.3 | month-precision end 2027-09 needs endOfLifeMonth=2027-09 on the covering scheduled rule | [Source](https://www.scala-lang.org/development/) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
+No gaps were recorded in this category.
 
 ## Text-only successors (0)
 
