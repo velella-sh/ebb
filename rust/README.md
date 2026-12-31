@@ -39,8 +39,9 @@ needs one of those tables, such as `\p{L}`, fails only when it is compiled.
 ## Approved crates
 
 `chrono`, `fancy-regex`, `flate2`, `indexmap`, `regex`, `serde`, `serde_json`, `sha2`, `ureq`, and `sigstore-verify`
-(package E2 checks it against `conformance/fixtures/distribution/` before relying on it). Adding one to `Cargo.toml`,
-or any crate not listed, is its own pull request.
+(package E2 checks it against `conformance/fixtures/distribution/` before relying on it), and, in `ebb-tools` only,
+`yaml-rust2` (the YAML 1.2 files the importers read). Adding one to `Cargo.toml`, or any crate not listed, is its own
+pull request.
 
 `node rust/record-e11a.mjs` (after `npm run build`) records what the TypeScript modules of E11a answer in their own
 tests, for `crates/ebb-tools/tests/e11a.rs`.
