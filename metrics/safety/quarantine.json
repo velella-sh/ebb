@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52970852924,
+  "lastRun": 53146847809,
   "events": [
     {
       "at": "2026-12-23T15:54:43.276Z",
@@ -157,13 +157,22 @@
       "reasons": [
         "publisher spike: library"
       ]
+    },
+    {
+      "at": "2027-01-01T14:18:19.453Z",
+      "run": "53146847809",
+      "event": "confirmed",
+      "hash": "9d0943e0529ab09b512855233d292a5afdd54247a136cb1facd1e9be70cbf207",
+      "reasons": [
+        "publisher spike: library"
+      ]
     }
   ],
   "resumeAfterFailures": {
-    "changed": "container.traefik.eol-3.6-and-older"
+    "changed": "container.couchdb.eol-3.3-and-older"
   },
   "pending": {
-    "hash": "e1a324c1358529025c8dd3633f7ee34c9eaecef007d06e03db963162edd7cd1a",
+    "hash": "9d0943e0529ab09b512855233d292a5afdd54247a136cb1facd1e9be70cbf207",
     "confirmed": false,
     "items": {
       "container.amazonlinux.eol-2018.03-and-older": "b47803fd537cd21e",
