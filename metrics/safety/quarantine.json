@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52970852924,
+  "lastRun": 53146847809,
   "events": [
     {
       "at": "2026-12-23T16:03:32.093Z",
@@ -202,13 +202,22 @@
       "reasons": [
         "publisher spike: kubernetes/feature-gate"
       ]
+    },
+    {
+      "at": "2027-01-01T14:29:14.782Z",
+      "run": "53146847809",
+      "event": "confirmed",
+      "hash": "5f976b7e2148174c7a1520068761e9f254c74a450fb6007005995f59f86bc22e",
+      "reasons": [
+        "publisher spike: kubernetes/feature-gate"
+      ]
     }
   ],
   "resumeAfterFailures": {
     "changed": "kubernetes.feature-gate.defaulthostnetworkhostportsinpodtemplates.removed"
   },
   "pending": {
-    "hash": "2cbf1587621f13811c426323baaedef75e62bdb1964dc06cafc46e4aedd36db9",
+    "hash": "5f976b7e2148174c7a1520068761e9f254c74a450fb6007005995f59f86bc22e",
     "confirmed": false,
     "items": {
       "kubernetes.feature-gate.admissionwebhookmatchconditions.removed": "d6cce1374e7896be",
