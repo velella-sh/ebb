@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 52970852924,
+  "lastRun": 53146847809,
   "events": [
     {
       "at": "2026-12-23T16:34:49.434Z",
@@ -118,13 +118,24 @@
         "publisher spike: api.osv.dev",
         "publisher spike: index.crates.io"
       ]
+    },
+    {
+      "at": "2027-01-01T14:55:46.252Z",
+      "run": "53146847809",
+      "event": "confirmed",
+      "hash": "a6de3947b3f5c8c59c9fe374736f30cfc67c94cc65e645bbea41fc44b24abc1f",
+      "reasons": [
+        "event share shifted: removed",
+        "publisher spike: api.osv.dev",
+        "publisher spike: index.crates.io"
+      ]
     }
   ],
   "resumeAfterFailures": {
     "changed": "rust.crate.ansi-term.unmaintained"
   },
   "pending": {
-    "hash": "d11af7bf59f76a8308a58dbabbee8304187add837eeb40a0f1c51184d8ca019c",
+    "hash": "a6de3947b3f5c8c59c9fe374736f30cfc67c94cc65e645bbea41fc44b24abc1f",
     "confirmed": false,
     "items": {
       "rust.crate.alloc-cortex-m.unmaintained": "e5a3b55166045d7c",
