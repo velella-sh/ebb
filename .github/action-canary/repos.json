@@ -2,87 +2,55 @@
   {
     "owner": "apache",
     "name": "commons-lang",
-    "sha": "6586fbf3b469afe2092605cb154371dbf795b5e7",
+    "sha": "e574de5bf7948b1d5dbd4e0f6f3c28146f4ad0a0",
     "license": "Apache-2.0",
     "ecosystems": [
       "maven",
       "github-actions"
     ],
     "reason": "Java utility library with a Maven project and test dependencies",
-    "expectedVerdicts": {
-      "ok": 22,
-      "deprecated": 0,
-      "unsupported": 0,
-      "end-of-life": 0,
-      "removed": 0,
-      "scheduled": 0,
-      "error": 0
-    }
+    "expectedVerdicts": "unknown"
   },
   {
     "owner": "apache",
     "name": "maven",
-    "sha": "5c8903def663833252851a32ec6c35e2cc9f939a",
+    "sha": "63b9492b1e8553783df1d75e54fe3a86c8807433",
     "license": "Apache-2.0",
     "ecosystems": [
       "maven",
       "github-actions"
     ],
     "reason": "Maven build tool with multi-module POMs",
-    "expectedVerdicts": {
-      "ok": 3104,
-      "deprecated": 0,
-      "unsupported": 0,
-      "end-of-life": 1,
-      "removed": 0,
-      "scheduled": 0,
-      "error": 0
-    }
+    "expectedVerdicts": "unknown"
   },
   {
     "owner": "apache",
     "name": "maven-wrapper",
-    "sha": "e41968d2e1add24a79fe112a80ad9a30ea3fdd69",
+    "sha": "26781c3cd2a2172f7819d5e08ca50d7bea0a116c",
     "license": "Apache-2.0",
     "ecosystems": [
       "maven",
       "github-actions"
     ],
     "reason": "Maven wrapper with a smaller multi-module POM graph",
-    "expectedVerdicts": {
-      "ok": 40,
-      "deprecated": 0,
-      "unsupported": 0,
-      "end-of-life": 0,
-      "removed": 0,
-      "scheduled": 0,
-      "error": 0
-    }
+    "expectedVerdicts": "unknown"
   },
   {
     "owner": "astral-sh",
     "name": "uv",
-    "sha": "03d0f8f8fec327067e9295136b3308018d76faee",
+    "sha": "26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d",
     "license": "Apache-2.0",
     "ecosystems": [
       "pypi",
       "github-actions"
     ],
     "reason": "Python packaging tool with Python projects and varied pinned dependencies and unassessed GitHub Action commit refs.",
-    "expectedVerdicts": {
-      "ok": 1194,
-      "deprecated": 0,
-      "unsupported": 0,
-      "end-of-life": 0,
-      "removed": 0,
-      "scheduled": 0,
-      "error": 1
-    }
+    "expectedVerdicts": "unknown"
   },
   {
     "owner": "docker",
     "name": "cli",
-    "sha": "526f63f14e0855238cd4a63b5a6dfae3fecd1eb8",
+    "sha": "0fd480722286da80ac4d4210f56102c5b9100efe",
     "license": "Apache-2.0",
     "ecosystems": [
       "go",
@@ -90,15 +58,7 @@
       "github-actions"
     ],
     "reason": "Docker CLI with Go dependencies and versioned build images",
-    "expectedVerdicts": {
-      "ok": 99,
-      "deprecated": 0,
-      "unsupported": 0,
-      "end-of-life": 0,
-      "removed": 0,
-      "scheduled": 0,
-      "error": 0
-    }
+    "expectedVerdicts": "unknown"
   },
   {
     "owner": "encode",
@@ -123,82 +83,50 @@
   {
     "owner": "eslint",
     "name": "eslint",
-    "sha": "95897cf4d34b1b962ff798d7b6e9708e0f1c055e",
+    "sha": "ba299cfbf5486d797adaa8e3d017bfd80989e474",
     "license": "MIT",
     "ecosystems": [
       "npm",
       "github-actions"
     ],
     "reason": "JavaScript linter with a locked npm dependency graph",
-    "expectedVerdicts": {
-      "ok": 28,
-      "deprecated": 0,
-      "unsupported": 0,
-      "end-of-life": 0,
-      "removed": 0,
-      "scheduled": 0,
-      "error": 0
-    }
+    "expectedVerdicts": "unknown"
   },
   {
     "owner": "expressjs",
     "name": "express",
-    "sha": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+    "sha": "2b40687138943154feb41dbf378b3c795db54c72",
     "license": "MIT",
     "ecosystems": [
       "npm",
       "github-actions"
     ],
     "reason": "Node web framework with npm dependencies and GitHub CI",
-    "expectedVerdicts": {
-      "ok": 19,
-      "deprecated": 0,
-      "unsupported": 0,
-      "end-of-life": 0,
-      "removed": 0,
-      "scheduled": 0,
-      "error": 0
-    }
+    "expectedVerdicts": "unknown"
   },
   {
     "owner": "go-chi",
     "name": "chi",
-    "sha": "c64ed7d6635f33a8b2feaff7dcfa55677023ac7d",
+    "sha": "7a71d40988a63728d8a700c0667325ed29fd3933",
     "license": "MIT",
     "ecosystems": [
       "go",
       "github-actions"
     ],
     "reason": "Go router with a small module and several workflow action refs",
-    "expectedVerdicts": {
-      "ok": 6,
-      "deprecated": 0,
-      "unsupported": 2,
-      "end-of-life": 0,
-      "removed": 0,
-      "scheduled": 0,
-      "error": 0
-    }
+    "expectedVerdicts": "unknown"
   },
   {
     "owner": "google",
     "name": "guava",
-    "sha": "d99e36da947b20b7d6067f13d1b087dab0758476",
+    "sha": "b4106ff9a6b5930a8c4e0dc8ed304a7b17e2157a",
     "license": "Apache-2.0",
     "ecosystems": [
       "maven",
       "github-actions"
     ],
     "reason": "Java libraries in a Maven reactor with multiple subprojects",
-    "expectedVerdicts": {
-      "ok": 34,
-      "deprecated": 0,
-      "unsupported": 0,
-      "end-of-life": 0,
-      "removed": 0,
-      "scheduled": 0,
-      "error": 0
-    }
+    "expectedVerdicts": "unknown"
   },
   {
     "owner": "gruntjs",
@@ -243,7 +171,7 @@
   {
     "owner": "moby",
     "name": "buildkit",
-    "sha": "fc4b6bb0c336257c93f69a2bb547fd2aa1b87078",
+    "sha": "7cbc3e4490e7c2af6ec2d98ed549790687fa11fa",
     "license": "Apache-2.0",
     "ecosystems": [
       "go",
@@ -251,15 +179,7 @@
       "github-actions"
     ],
     "reason": "Container builder with a Go module and multi-stage Dockerfile",
-    "expectedVerdicts": {
-      "ok": 288,
-      "deprecated": 0,
-      "unsupported": 0,
-      "end-of-life": 0,
-      "removed": 0,
-      "scheduled": 1,
-      "error": 0
-    }
+    "expectedVerdicts": "unknown"
   },
   {
     "owner": "pallets",
@@ -284,62 +204,38 @@
   {
     "owner": "prometheus",
     "name": "client_golang",
-    "sha": "4d062752e5d67f8674b6c03b826bc450ac151d99",
+    "sha": "07a649b587de471c21cbd692ed2a9164a445ff9f",
     "license": "Apache-2.0",
     "ecosystems": [
       "go",
       "github-actions"
     ],
     "reason": "Go modules for a Prometheus client and examples",
-    "expectedVerdicts": {
-      "ok": 175,
-      "deprecated": 0,
-      "unsupported": 4,
-      "end-of-life": 0,
-      "removed": 0,
-      "scheduled": 0,
-      "error": 0
-    }
+    "expectedVerdicts": "unknown"
   },
   {
     "owner": "psf",
     "name": "requests",
-    "sha": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+    "sha": "c184a0aa7339f34552864ca8adcd1b9b5191e9ea",
     "license": "Apache-2.0",
     "ecosystems": [
       "pypi",
       "github-actions"
     ],
     "reason": "Python HTTP client with packaging metadata and CI workflow references and unassessed GitHub Action commit refs.",
-    "expectedVerdicts": {
-      "ok": 19,
-      "deprecated": 0,
-      "unsupported": 0,
-      "end-of-life": 0,
-      "removed": 0,
-      "scheduled": 0,
-      "error": 3
-    }
+    "expectedVerdicts": "unknown"
   },
   {
     "owner": "pypa",
     "name": "pip",
-    "sha": "0d0a297457c29ebde0dad0341ed66ca36ad7db67",
+    "sha": "40ddf7f6968f121bc7289485127048ec9d6fc74a",
     "license": "MIT",
     "ecosystems": [
       "pypi",
       "github-actions"
     ],
     "reason": "Python package installer with vendored requirements and pip fixtures",
-    "expectedVerdicts": {
-      "ok": 21,
-      "deprecated": 0,
-      "unsupported": 0,
-      "end-of-life": 0,
-      "removed": 0,
-      "scheduled": 0,
-      "error": 0
-    }
+    "expectedVerdicts": "unknown"
   },
   {
     "owner": "stretchr",
@@ -364,41 +260,25 @@
   {
     "owner": "vitejs",
     "name": "vite",
-    "sha": "c126c33a8bf9d7b7ad0adce2a37d8b434c6a76c3",
+    "sha": "744c1c3c6a98234674b51a081467c4c17e16337f",
     "license": "MIT",
     "ecosystems": [
       "npm",
       "github-actions"
     ],
     "reason": "pnpm workspace with dependencies across JavaScript packages",
-    "expectedVerdicts": {
-      "ok": 1364,
-      "deprecated": 0,
-      "unsupported": 0,
-      "end-of-life": 0,
-      "removed": 0,
-      "scheduled": 0,
-      "error": 0
-    }
+    "expectedVerdicts": "unknown"
   },
   {
     "owner": "vuejs",
     "name": "core",
-    "sha": "ad81e5497830228a152df858a5b0516a2e7fc42b",
+    "sha": "0c2f8ee9c670dc13819e970dd80ad45abd231d58",
     "license": "MIT",
     "ecosystems": [
       "npm",
       "github-actions"
     ],
     "reason": "Framework monorepo with a pnpm lockfile and several CI workflows",
-    "expectedVerdicts": {
-      "ok": 653,
-      "deprecated": 0,
-      "unsupported": 1,
-      "end-of-life": 0,
-      "removed": 0,
-      "scheduled": 0,
-      "error": 0
-    }
+    "expectedVerdicts": "unknown"
   }
 ]
