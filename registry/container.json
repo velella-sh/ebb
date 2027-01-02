@@ -13540,7 +13540,7 @@
       "ecosystem": "container",
       "purl": "pkg:generic/freebsd",
       "vers": "vers:semver/14.4.0-RELEASE|14.4.0",
-      "event": "scheduled-end-of-life",
+      "event": "end-of-life",
       "title": "FreeBSD RELEASE 14.4 end of life",
       "summary": "FreeBSD Security Information gives 2026-12-31 as the end of life date for FreeBSD RELEASE 14.4.",
       "severity": "low",
@@ -13549,7 +13549,7 @@
         {
           "title": "FreeBSD Security Information",
           "url": "https://www.freebsd.org/security/",
-          "accessedAt": "2026-12-20",
+          "accessedAt": "2027-01-02",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/2046f0f175fe548ed24d33e82fa8f127f4f788a5edcfad49f487c1ae5405ab98-c0772079b2a9a55bdc01435ed4fcfa14b63fc2384794ecaf52ad8b67cf33d7d9",
           "archivedAt": "2026-12-20"
         }
@@ -13558,21 +13558,81 @@
         "method": "imported",
         "importer": "os-releases",
         "observedAt": "2026-12-20",
-        "reviewedAt": "2026-12-20",
-        "reviewer": "ebb-gates@27",
+        "reviewedAt": "2027-01-02",
+        "reviewer": "ebb-gates@73",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2027-01-02",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2027-01-02",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2027-01-02",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2027-01-02",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2027-01-02",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2027-01-02",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2027-01-02",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2027-01-02",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2027-01-02",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2027-01-02",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2027-01-02",
+            "tool": "ebb-gates@73"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2027-01-02",
+            "tool": "ebb-gates-authority@15"
+          }
         ]
       },
       "confidence": "confirmed",
