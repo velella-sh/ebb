@@ -3,7 +3,7 @@
   "measuredAt": null,
   "commit": null,
   "version": 1,
-  "lastRun": 53146847809,
+  "lastRun": 53296495605,
   "events": [
     {
       "at": "2026-12-23T16:25:17.301Z",
@@ -250,14 +250,23 @@
       "reasons": [
         "publisher spike: pypi.org"
       ]
+    },
+    {
+      "at": "2027-01-02T15:31:56.163Z",
+      "run": "53296495605",
+      "event": "confirmed",
+      "hash": "0634792b45f0e25fd81ff8625080c6670fa544c6d4a370fcc321794aa37ac942",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
-    "added": "python.package.aws-cdk-aws-ecr-assets.deprecated",
+    "added": "python.package.aws-cdk-aws-imagebuilder.deprecated",
     "changed": "python.package.mkdocs-material.deprecated"
   },
   "pending": {
-    "hash": "ad7db30e6921a30ee8c30922ca1bf26b065500b9320c6b25b086671fd8ba823e",
+    "hash": "0634792b45f0e25fd81ff8625080c6670fa544c6d4a370fcc321794aa37ac942",
     "confirmed": false,
     "items": {
       "python.package.acryl-datahub-classify.deprecated": "3528f285dbed6d87",
